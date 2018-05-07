@@ -45126,6 +45126,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 新玩家TRIP訊息.
+        /// </summary>
+        public static string txtSMS_TRIP {
+            get {
+                return ResourceManager.GetString("txtSMS_TRIP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不活躍復甦.
         /// </summary>
         public static string txtSMSAGENTFOLLOWUPD_ACT {

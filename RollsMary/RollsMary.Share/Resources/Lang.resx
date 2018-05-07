@@ -26477,4 +26477,7 @@
   <data name="txtActiveAgentInfoCompleteRatio_Percent" xml:space="preserve">
     <value>開工戶口資料完成度(%)</value>
   </data>
+  <data name="txtSMS_TRIP" xml:space="preserve">
+    <value>新玩家TRIP訊息</value>
+  </data>
 </root>

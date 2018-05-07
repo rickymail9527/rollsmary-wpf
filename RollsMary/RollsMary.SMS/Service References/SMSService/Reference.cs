@@ -1426,6 +1426,9 @@ namespace RollsMary.SMS.SMSService {
         private string pTranTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTripTableNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pUpBodyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1990,6 +1993,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((object.ReferenceEquals(this.pTranTypeField, value) != true)) {
                     this.pTranTypeField = value;
                     this.RaisePropertyChanged("pTranType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTripTableName {
+            get {
+                return this.pTripTableNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTripTableNameField, value) != true)) {
+                    this.pTripTableNameField = value;
+                    this.RaisePropertyChanged("pTripTableName");
                 }
             }
         }

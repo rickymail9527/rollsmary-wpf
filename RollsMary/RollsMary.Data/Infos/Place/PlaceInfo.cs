@@ -2263,7 +2263,7 @@ namespace RollsMary.Data.Infos.Place {
                     string _pDtlXMLStr = Transform.ToXML<GetMDContactNotesDtlLstResult>(pRt.pDltLst).InnerXml;
                     pDtlXML = XElement.Parse(_pDtlXMLStr);
 
-                    _dc.SetProcessMDContactNotes(pXML, pDtlXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    _rtnRowID = _dc.SetProcessMDContactNotes(pXML, pDtlXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).Select(s => s.RowID).FirstOrDefault();
 
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -2831,6 +2831,24 @@ namespace RollsMary.Data.Infos.Place {
                     _dc.WriteErrorLog(pRt.pMainCompNo, pRt.pCompNo, pRt.pFormID, pRt.pError, ref _errCode, ref _errMessage);
 
                 }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetSMSCustWinLossTripResult> GetSMSCustWinLossTrip(GetSMSCustWinLossTripRt pRt, ref long? pTripRid, ref string pMsg) {
+            List<GetSMSCustWinLossTripResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSCustWinLossTrip(pRt.pTableRid, pRt.pTableName, ref pTripRid).ToList();
+                }
+
+                pMsg = "";
+                return _rtnList;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);

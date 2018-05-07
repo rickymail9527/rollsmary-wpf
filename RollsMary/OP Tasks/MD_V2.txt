@@ -1,4 +1,13 @@
 ﻿==============================================================================================
+OP#18741, SunPeople 新玩家TRIP訊息
+SP:
+spq.GetSMSCustWinLossTrip
+spa.SetProcessMDContactNotes
+spq.GetSMSMDContactNotesTrip
+spq.GetSMSExpCategoryTrip
+spq.GetSMSCustWinLossRemarkTrip
+spq.GetSMSAgentAuth_BOSS
+==============================================================================================
 OP#17811,SUNPEOPLE 戶口歸屬變動群組 優化
 OP#17832,系統戶口結構 分類命名 優化, David, 02/05/2018
 SP:

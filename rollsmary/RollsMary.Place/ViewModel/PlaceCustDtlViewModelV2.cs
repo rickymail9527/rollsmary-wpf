@@ -1506,7 +1506,7 @@ namespace RollsMary.Place.ViewModel {
                 }
                 bool _isPreStatusAddCap = false;
                 CustWinLossData.wUpdBy = this.UpdateUserRid;
-                CustWinLossData.wUpdDt = DateTime.UtcNow.AddHours(8);
+                //CustWinLossData.wUpdDt = DateTime.UtcNow.AddHours(8);
                 if (CustWinLossData.wIsShareGame != 'Y')
                     CustWinLossData.wIsShareGame = 'N';
                 if (CustWinLossData.wIsGambleTableUp != 'Y')
@@ -1833,7 +1833,34 @@ namespace RollsMary.Place.ViewModel {
                         smsModelList.Add(_sms_GamblersModel);
                     }
 
+                    GetSMSCustWinLossTripRp _rp = await __repository.GetSMSCustWinLossTripAsync(new GetSMSCustWinLossTripRt {
+                        pTableName = "eCustWinLossTran",
+                        pTableRid = pCustWinLossRowID
+                    });
+
+                    if ((_rp.msg == "" || _rp.msg == "OK") && _rp.wLst.Count() > 0 && _rp.wTripRid != null && _rp.wTripRid != 0) {
+
+                        Share.Models.SMS.SetSMSModel _sms_GamblersV2Model = new Share.Models.SMS.SetSMSModel();
+                        _sms_GamblersV2Model.wAgentCodeIn = pCustWinLossData.wAgentCodeIn;
+                        _sms_GamblersV2Model.wCurrCode = pCustWinLossData.wCurrCode;
+                        _sms_GamblersV2Model.pRefNoBPlay = pCustWinLossData.wRefNoBPlay;
+                        _sms_GamblersV2Model.SMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2;
+                        _sms_GamblersV2Model.MainCompNo = LoginInfo.wCompMainNo;
+                        _sms_GamblersV2Model.ActionType = pAction;
+                        _sms_GamblersV2Model.RowID = pCustWinLossRowID;
+                        _sms_GamblersV2Model.pUpdBy = base.UpdateUserRid ?? 0;
+                        _sms_GamblersV2Model.pRolling = CapitalAmt * 10000;
+                        _sms_GamblersV2Model.pPrevStatus = PrevStatus;
+                        _sms_GamblersV2Model.pIsAddCapital = pIsAddCapital;
+                        _sms_GamblersV2Model.pIsPreStatusAddCap = _isPreStatusAddCap;
+                        _sms_GamblersV2Model.pCustWinLossDiffStr = pSmsDiff;
+                        _sms_GamblersV2Model.pTripTableName = "eCustWinLossTran";
+
+                        smsModelList.Add(_sms_GamblersV2Model);
+                    }
+
                     BaseSetSMS(smsModelList);
+
                 }
             } finally { }
         }
