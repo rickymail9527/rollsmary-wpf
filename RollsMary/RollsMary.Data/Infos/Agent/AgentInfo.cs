@@ -1537,7 +1537,7 @@ namespace RollsMary.Data.Infos.Agent {
             List<GetAgentCredit_AgentSummaryResult> _rtn = new List<GetAgentCredit_AgentSummaryResult>();
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
-                    _rtn = _dc.GetAgentCredit_AgentSummary(pRt.pAgentCodeIn, pRt.pCurrCode).ToList();
+                    _rtn = _dc.GetAgentCredit_AgentSummary(pRt.pAgentCodeIn, pRt.pCurrCode,pRt.pType).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
