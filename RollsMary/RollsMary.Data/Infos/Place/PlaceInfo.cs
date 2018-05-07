@@ -1894,8 +1894,10 @@ namespace RollsMary.Data.Infos.Place {
                         case "SUNCRM_GetAgentMeetUp":
                             _rtnList.Meet = _dc.SUNCRM_GetAgentMeetUpV2(param[0]).ToList();
                             break;
-                        case "SUNCRM_GetAgentComment":
+                        case "SUNCRM_GetAgentRequest":
                             _rtnList.Request = _dc.SUNCRM_GetAgentComment(param[0], "R").ToList();
+                            break;
+                        case "SUNCRM_GetAgentComplaint":
                             _rtnList.Complaint = _dc.SUNCRM_GetAgentComment(param[0], "C").ToList();
                             break;
                         case "SUNCRM_GetAgentShoppingRecord":
