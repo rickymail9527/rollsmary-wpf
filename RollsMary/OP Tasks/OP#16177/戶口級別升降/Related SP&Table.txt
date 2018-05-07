@@ -6,7 +6,6 @@
 --[RollsMary].[spa].[SetQueProcs]
 --[RollsMary].[spq].[GetSMSAccountTypeUpV2]
 --[RollsMary].[spq].[GetSMSAccountTypeNearlyDownV2]
---[RollsMary].[spq].[GetSMSAgentFollow_AccountTypeUpV2]
 --[RollsMary].[spq].[GetSMSAgentFollow]
 
 --2. Insert data to mSysTable
@@ -100,7 +99,7 @@ VALUES	(NULL, -- wSMSLex1Id - int
 		'ko-KO', -- wLang - varchar(10)
 		6, -- wRecipientType - int
 		N'SMS Template - Agent AccountType Up Or Down', -- wTemplateDesc - nvarchar(100)
-		N'<wAgentCName><w2Sex>, 선시티 그룹의 <w2AccountTypeName> 멤버쉽으로 승급된 것을 축하 드립니다! 고객님은 푸짐한 선물을 받을 것이며, 더욱 다양한 서비스와 프리미엄 혜택을 누릴 수 있습니다. 본 그룹은 이미 고객님의 업그레이드 축하 선물을 준비했습니다. 자세한 문의 사항은,<w2VIPFollowStaff><w2MDFollowStaff><w2VIPAndMDFollowStaff>.<w2OptionalNextRolling>'),
+		N'<wAgentCName><w2Sex>, 선시티 그룹의 <w2AccountTypeName> 멤버쉽으로 승급된 것을 축하 드립니다! 고객님은 푸짐한 선물을 받을 것이며, 더욱 다양한 서비스와 프리미엄 혜택을 누릴 수 있습니다. 본 그룹은 이미 고객님의 업그레이드 축하 선물을 준비했습니다. 자세한 문의 사항은<w2VIPFollowStaff><w2MDFollowStaff><w2VIPAndMDFollowStaff>.<w2OptionalNextRolling>'),
 
 		(NULL, -- wSMSLex1Id - int
 		'SMS_ACCOUNTTYPEUP_V2', -- wTemplateType - varchar(50)
@@ -1161,7 +1160,7 @@ VALUES  (NULL, -- wSMSLex2Id - int
          'w2VIPFollowStaff', -- wTemplateName - varchar(50)
          NULL, -- wPreCondition - nvarchar(1000)
          N'(AgentAccountType.wIsExistVIPFollow == ''Y'' && AgentAccountType.wIsExistMDFollow == ''N'')', -- wIfCondition - nvarchar(1000)
-         N'VIP 서비스 및 고객관계 관리부 또는 시장부의 고객님 담당 직원<wVIPFollowStaffCName> (<wVIPFollowStaffTel>)에게 연락주시기 바랍니다', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'VIP 서비스 및 고객관계 관리부의 고객 담당 직원<wVIPFollowStaffCName> (<wVIPFollowStaffTel>) 연락주시기 바랍니다', -- wIfTrueTemplateValue - nvarchar(1000)
          '', -- wIfFalseTemplateValue - nvarchar(1000)
 		 NULL, -- wL2FunctionCall - nvarchar(500)
          NULL, -- wL3FormatCode - nvarchar(100)
@@ -1179,7 +1178,7 @@ VALUES  (NULL, -- wSMSLex2Id - int
          'w2MDFollowStaff', -- wTemplateName - varchar(50)
          NULL, -- wPreCondition - nvarchar(1000)
          N'(AgentAccountType.wIsExistVIPFollow == ''N'' && AgentAccountType.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
-         N'請致電您的市場拓展部專屬助理 <wMDFollowStaffCName> (<wMDFollowStaffTel>)', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'시장부의 고객님 담당 직원 <wMDFollowStaffCName> (<wMDFollowStaffTel>)에게 연락주시기 바랍니다', -- wIfTrueTemplateValue - nvarchar(1000)
          '', -- wIfFalseTemplateValue - nvarchar(1000)
 		 NULL, -- wL2FunctionCall - nvarchar(500)
          NULL, -- wL3FormatCode - nvarchar(100)
@@ -1197,7 +1196,7 @@ VALUES  (NULL, -- wSMSLex2Id - int
          'w2VIPAndMDFollowStaff', -- wTemplateName - varchar(50)
          NULL, -- wPreCondition - nvarchar(1000)
          N'(AgentAccountType.wIsExistVIPFollow == ''Y'' && AgentAccountType.wIsExistMDFollow == ''Y'')', -- wIfCondition - nvarchar(1000)
-         N'請致電您的貴賓服務及客戶關係發展部專屬助理 <wVIPFollowStaffCName> (<wVIPFollowStaffTel>)或市場拓展部專屬助理 <wMDFollowStaffCName> (<wMDFollowStaffTel>)', -- wIfTrueTemplateValue - nvarchar(1000)
+         N'VIP 서비스 및 고객관계 관리부의 고객 담당 직원<wVIPFollowStaffCName> (<wVIPFollowStaffTel>) 또는 시장부의 고객님 담당 직원 <wMDFollowStaffCName> (<wMDFollowStaffTel>)에게 연락주시기 바랍니다', -- wIfTrueTemplateValue - nvarchar(1000)
          '', -- wIfFalseTemplateValue - nvarchar(1000)
 		 NULL, -- wL2FunctionCall - nvarchar(500)
          NULL, -- wL3FormatCode - nvarchar(100)
@@ -2113,7 +2112,7 @@ VALUES	(NULL, -- wSMSLex1Id - int
 		'ko-KO', -- wLang - varchar(10)
 		6, -- wRecipientType - int
 		N'SMS Template - Agent AccountType Nearly Down', -- wTemplateDesc - nvarchar(100)
-		N'<wAgentCName><w2Sex>: <wToday>까지 현재, 고객님의 계정 <wAgentCode_Old> 의 월간 누적 현금 롤링액이 <wRollingStr> 달러입니다. 이 달 말까지 현금 롤링액이 <wRollingLeftStr> 달러를 추가 달성하시면  <w2AccountTypeName> 회원자격을 유지할 수 있습니다. 고객님이 지속적으로 더 많은 롤링액을 달성하시고  푸짐한 선물과 다양한 서비스 및 특별 혜택을 누리시기 바랍니다! 자세한 문의  상항은 시장부 고객님 전속 담당직원 <wMDFollowStaffCName> 에게 연락 주시기 바랍니다. (<wMDFollowStaffTel>)'),
+		N'<wAgentCName><w2Sex>: <wToday>까지 현재, 고객님의 계정 <wAgentCode_Old> 의 월간 누적 현금 롤링액이 <wRollingStr> 달러입니다. 이 달 말까지 현금 롤링액이 <wRollingLeftStr> 달러를 추가 달성하시면  <w2AccountTypeName> 회원자격을 유지할 수 있습니다. 고객님이 지속적으로 더 많은 롤링액을 달성하시고  푸짐한 선물과 다양한 서비스 및 특별 혜택을 누리시기 바랍니다! 자세한 문의  상항은 시장부의 고객님 전속 담당직원 <wMDFollowStaffCName> 에게 연락 주시기 바랍니다. (<wMDFollowStaffTel>)'),
 
 		(NULL, -- wSMSLex1Id - int
 		'SMS_ACCOUNTTYPENEARLYDOWN_V2', -- wTemplateType - varchar(50)
