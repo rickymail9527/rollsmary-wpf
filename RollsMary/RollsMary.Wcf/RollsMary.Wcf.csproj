@@ -1248,6 +1248,7 @@
     <Compile Include="ResponseModels\BPlay\SetBPlaySetRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCashRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetActionRemoteOperationRp.cs" />
+    <Compile Include="ResponseModels\Rolling\SetRollingBatchRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetTelebetRollingRequestRp.cs" />
     <Compile Include="ResponseModels\Rolling\UpdateTelbStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentByCodeInRp.cs" />

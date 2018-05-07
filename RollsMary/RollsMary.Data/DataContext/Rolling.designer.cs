@@ -822,6 +822,15 @@ namespace RollsMary.Data.DataContext.RollingContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBatchGuid, pStatus);
 			return ((ISingleResult<GetRollingCenterSourceHistory_RollingCardResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetRollingV2")]
+		public ISingleResult<SetRollingV2Result> SetRollingV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pRollTranXml, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pRollTranDtl, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pMainCompNo, pRollTranXml, pRollTranDtl, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<SetRollingV2Result>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetCounterBalResult
@@ -26537,6 +26546,32 @@ namespace RollsMary.Data.DataContext.RollingContext
 				if ((this._wAgentCName != value))
 				{
 					this._wAgentCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetRollingV2Result
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetRollingV2Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

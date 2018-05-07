@@ -724,6 +724,41 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public List<SetRollingV2Result> SetRollingV2(SetRollingBatchRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingV2Result> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    List<RollingHeaderModel> _rollHdrLst = new List<RollingHeaderModel>();
+                    List<RollingDetailModel> _rollDtlLst = new List<RollingDetailModel>();
+                    _rollHdrLst = pRt.pRollingModel.RollingHdr;
+                    _rollDtlLst = pRt.pRollingModel.RollingDtl;
+
+                    XElement pHeaderXML = null;
+                    XElement pDetailXML = null;
+                    string _pHdrXMLStr = Transform.ToXML<RollingHeaderModel>(_rollHdrLst).InnerXml;
+                    string _pDtlXMLStr = Transform.ToXML<RollingDetailModel>(_rollDtlLst).InnerXml;
+                    pHeaderXML = XElement.Parse(_pHdrXMLStr);
+                    pDetailXML = XElement.Parse(_pDtlXMLStr);
+
+                    // if (pRt.bActionType.ToString() == ConstantString.ACTIONTYPE_INSERT)
+                    _rtnList = _dc.SetRollingV2(pRt.wCompNo, pHeaderXML, pDetailXML, ref pErrCode, ref pMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public void ERollTranRecordInsertXML(ERollTranRecordInsertXMLRt pRt, ref int? pErrCode, ref string pMsg, ref long? pRollTranDtlRID, ref long? pRollTranRID, ref string pAgentMsg) {
 
             try {

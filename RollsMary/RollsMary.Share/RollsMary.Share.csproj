@@ -808,6 +808,7 @@
     <Compile Include="Models\CiscoModel.cs" />
     <Compile Include="Models\PlaceOfIssueModel.cs" />
     <Compile Include="Models\NationModel.cs" />
+    <Compile Include="Models\RollingCentreModel.cs" />
     <Compile Include="Models\RollSourceModel.cs" />
     <Compile Include="Models\FinancialDisplayModel.cs" />
     <Compile Include="Models\FinancialTypeComboModel.cs" />

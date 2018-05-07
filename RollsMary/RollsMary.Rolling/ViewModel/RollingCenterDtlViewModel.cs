@@ -1026,7 +1026,7 @@ namespace RollsMary.Rolling.ViewModel {
             base.Run_CloseCommand();
         }
         public override void Run_SaveCommand() {
-            //SaveData();
+            SaveData();
         }
         public override bool Before_SaveCommand() {
 
@@ -1695,7 +1695,7 @@ namespace RollsMary.Rolling.ViewModel {
                 wIOUAmt = 0,
                 wCIOUAmt = 0,
                 wMIOUAmt = 0,
-                wSetType = "NORM",
+                wSetType = "KEY",
                 wIsKeyType = false,
                 wSeqNo = _SeqNo
 
@@ -1816,6 +1816,79 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
+        private async void SaveData() {
+            try {
+                IsBusy = true;
+                RollingBatchModel rbm = new RollingBatchModel();
+                rbm.RollingHdr.Add(new RollingHeaderModel() {
+                    wTmpRowID = 1,
+                    wAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                    wCompNo = LoginInfo.wCompNo,
+                    wCageCodeIn = LoginInfo.wCageCodeIn,
+                    wCounter = LoginInfo.wCounter,
+                    wDate = LoginInfo.wInputDate ?? DateTime.UtcNow.AddHours(8).Date,
+                    wShift = Convert.ToChar(LoginInfo.wInputShift),
+                    wRollDateTime = DateTime.UtcNow.AddHours(8),
+                    wChipCode = wChipCode,
+                    wCurrCode = UcCompanyCurrVM.wCurrCode,
+                    wStatus = 'O',
+                    wCustType = 'N', //????????????
+                    wPlayType = wPlayType,
+                    wSettleCurrCode = UcCompanyCurrVM.wCurrCode,
+                    wUpdBy = (base.UpdateUserRid ?? AssignUpdateUserRid) ?? 0,
+                    wUpdDt = DateTime.UtcNow.AddHours(8),
+                    wBatchGuid = curBatchGuid,
+                    wIsMthInterestRoll = 'N', //??????????
+                    wIsLocalCapital = 'N', //??????????
+                    wIsSkipNation = Convert.ToChar(wIsSkipNation),
+                    wPeriodCodeIn = LoginInfo.wPeriodCodeIn
+
+                });
+                foreach (GetRollTranDtlByTranNoResult rollData in CardListData) {
+                    if (rollData.wCashAmt != 0 || rollData.wCapitalAmt != 0 || rollData.wIOUAmt != 0 || rollData.wMIOUAmt != 0 || rollData.wCIOUAmt != 0) {
+                        rbm.RollingDtl.Add(new RollingDetailModel() {
+                            wTmpHdrRowID = 1,
+                            wAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                            wTranRowID = 0,
+                            wTranNo = "",
+                            wCardCode = rollData.wCardCode,
+                            wCashAmt = rollData.wCashAmt ?? 0,
+                            wCapitalAmt = rollData.wCapitalAmt ?? 0,
+                            wIOUAmt = rollData.wIOUAmt ?? 0,
+                            wCIOUAmt = rollData.wCIOUAmt ?? 0,
+                            wMIOUAmt = rollData.wMIOUAmt,
+                            wSettleInstantTranNo = "",
+                            wRefNoOperate = rollData.wRefNoOperate,
+                            wRefNoForeign = rollData.wRefNoForeign,
+                            wRefNoBPlay = rollData.wRefNoBPlay,
+                            wIOURefNo = rollData.wIOURefNo,
+                            wShowType = "",
+                            wTelbSessionID = rollData.wTelbSessionID ?? 0,
+                            wRemark = rollData.wRemark,
+                            wSetType = rollData.wShowType,
+                            wGuid = __Guid,
+                            wRolling = rollData.wShowType == "KEY" ? ((rollData.wCashAmt ?? 0) + (rollData.wCapitalAmt ?? 0) + (rollData.wIOUAmt ?? 0) + (rollData.wCIOUAmt ?? 0) + (rollData.wMIOUAmt)) : rollData.wRolling,
+                            //wRollSource VARCHAR(15),
+                            wChipType = "A",
+                            wIsRealCash = wDrawAmount != 0 ? "Y" : "N"
+                        });
+                    }
+                }
+
+
+
+            } catch (Exception ex) {
+                //SaveStatus = "Error";
+
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + ex.InnerException.Message);
+
+            } finally {
+                //SaveStatus = "";
+                //__isSaveRolling = false;
+                //__ConfirmSave = false;
+                IsBusy = false;
+            }
+        }
 
 
         #endregion

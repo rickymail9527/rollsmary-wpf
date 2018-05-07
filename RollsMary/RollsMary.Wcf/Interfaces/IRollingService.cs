@@ -367,6 +367,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreAgentInfo")]
         GetRollingCentreAgentInfoRp GetRollingCentreAgentInfo(GetRollingCentreAgentInfoRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingV2")]
+        SetRollingBatchRp SetRollingV2(SetRollingBatchRt pRt);
+
 
     }
 }

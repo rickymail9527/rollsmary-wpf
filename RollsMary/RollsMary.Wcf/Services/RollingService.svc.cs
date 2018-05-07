@@ -1,11 +1,9 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Data;
-using RollsMary.Data.DataContext.RollingContext;
 using RollsMary.Data.Infos.Rolling;
 using RollsMary.Data.RequestModels.Rolling;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
-using RollsMary.Share.Models;
 using RollsMary.Wcf.Helpers;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Rolling;
@@ -568,6 +566,24 @@ namespace RollsMary.Wcf.Services {
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wRollTranDtlRID = 0;
+            }
+
+            return _rp;
+        }
+
+        public SetRollingBatchRp SetRollingV2(SetRollingBatchRt pRt) {
+            SetRollingBatchRp _rp = new SetRollingBatchRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.SetRollingV2(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
             }
 
             return _rp;
