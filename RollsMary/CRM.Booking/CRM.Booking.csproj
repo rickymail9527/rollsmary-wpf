@@ -169,7 +169,7 @@
     <Compile Include="Provider\PickupServiceSupplierSuggestionProvider.cs" />
     <Compile Include="Provider\HotelSupplierSuggestionProvider.cs" />
     <Compile Include="Provider\VisaSupplierSuggestionProvider.cs" />
-    <Compile Include="Provider\TeavelPackageSupplierSuggestionProvider.cs" />
+    <Compile Include="Provider\TravelPackageSupplierSuggestionProvider.cs" />
     <Compile Include="Provider\SupplierSuggestionProvider.cs" />
     <Compile Include="Provider\HeliRouteSuggestionProvider.cs" />
     <Compile Include="Provider\FerryRouteSuggestionProvider.cs" />
