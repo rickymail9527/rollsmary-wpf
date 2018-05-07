@@ -8007,6 +8007,7 @@
       <Column Name="wLocationType" Type="System.String" DbType="NVarChar(2) NOT NULL" CanBeNull="false" />
       <Column Name="wLocationTypeEName" Type="System.String" DbType="NVarChar(8) NOT NULL" CanBeNull="false" />
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCommSettleCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wFxRateDivide" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
       <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
@@ -8041,6 +8042,20 @@
       <Column Name="wDnAgentAll_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
       <Column Name="wAllAgent_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
       <Column Name="wAllAgent_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
+      <Column Name="wAgentC_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentC_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentS_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentS_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentMI_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentMI_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentTotIOU_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentTotIOU_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentAll_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentAll_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
+      <Column Name="wDnAgentAll_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wDnAgentAll_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
+      <Column Name="wAllAgent_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAllAgent_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetSettleTranInstantDtlSum_Report" Method="GetSettleTranInstantDtlSum_Report">
