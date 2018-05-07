@@ -89,3 +89,5 @@ IF EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetRptCreditIsDire
 BEGIN
 	UPDATE util.mUnitTest SET wInputJson = N'{"pFDate":"2014-04-18 00:00:00","pTDate":"2014-04-20 23:59:59","pYearMth":"201501","pIncludeAll":"N","pDirectCreditAcc":"Y","pDisplayInactiveAccount":"N","pNoBadDebts":"Y","pLineGrp":""}' WHERE wFunctionName = 'GetRptCreditIsDirectAccExpire'
 END
+
+5.需要deploy excel template: RptCreditIsDirectAccExpire.xlsx
