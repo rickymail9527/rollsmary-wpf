@@ -2504,6 +2504,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 _trm.wIOUBody = "";
                                 _SMSEbola.Data.Add("iou", _dataTableRollIOU);
                             }
+                            if (pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2)
+                                _SMSEbola.Data.Add("WinLossLatest", _WLTripLatest);
 
                             if (_dataHeader.wCapitalIOU == 0) {
                                 _trm.wBPlayAgentPortionStr = _dataHeader.wBPlayAgentPortionStr;
