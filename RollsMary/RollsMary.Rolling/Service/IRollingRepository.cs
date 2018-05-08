@@ -140,6 +140,8 @@ namespace RollsMary.Rolling.Service {
 
         Task<GetRollingCentreAgentInfoRp> GetRollingCentreAgentInfoAsync(GetRollingCentreAgentInfoRt pRt);
 
+        Task<SetRollingBatchRp> SetRollingV2(SetRollingBatchRt pRt);
+
         Task<GetRollingBatchGuidByTranNoRp> GetRollingBatchGuidByTranNoAsync(GetRollingBatchGuidByTranNoRt pRt);
 
         Task<SetRollingCentreChipIRp> SetRollingCentreChipIAsync(SetRollingCentreChipIRt pRt);

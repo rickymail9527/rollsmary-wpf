@@ -743,7 +743,7 @@ namespace RollsMary.Data.Infos.Rolling {
                     pDetailXML = XElement.Parse(_pDtlXMLStr);
 
                     // if (pRt.bActionType.ToString() == ConstantString.ACTIONTYPE_INSERT)
-                    _rtnList = _dc.SetRollingV2(pRt.wCompNo, pHeaderXML, pDetailXML, ref pErrCode, ref pMsg).ToList();
+                    _rtnList = _dc.SetRollingV2(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pBatchGuid, pHeaderXML, pDetailXML, ref pErrCode, ref pMsg).ToList();
 
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {

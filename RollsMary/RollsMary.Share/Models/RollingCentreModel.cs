@@ -34,6 +34,8 @@ namespace RollsMary.Share.Models {
         public string wMonth { get; set; }
         public decimal wFxRate { get; set; }
         public decimal wFxRateChip { get; set; }
+        public string wIsRealCash { get; set; }
+        public decimal wCashAmt { get; set; }
     }
 
     public class RollingDetailModel {
@@ -66,6 +68,5 @@ namespace RollsMary.Share.Models {
         public string wRollSource { get; set; }
         public char wPassShowTypeCheck { get; set; }
         public string wChipType { get; set; }
-        public string wIsRealCash { get; set; }
     }
 }

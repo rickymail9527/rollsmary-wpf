@@ -968,6 +968,20 @@ namespace RollsMary.Rolling.Service {
             }
             return _rtn;
         }
+        public async Task<SetRollingBatchRp> SetRollingV2(SetRollingBatchRt pRt) {
+            SetRollingBatchRp _rtn = new SetRollingBatchRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetRollingV2Async(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
 
         public async Task<GetRollingBatchGuidByTranNoRp> GetRollingBatchGuidByTranNoAsync(GetRollingBatchGuidByTranNoRt pRt) {
             GetRollingBatchGuidByTranNoRp _rtn = new GetRollingBatchGuidByTranNoRp();

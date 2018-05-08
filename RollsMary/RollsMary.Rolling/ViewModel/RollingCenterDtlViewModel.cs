@@ -1939,6 +1939,8 @@ namespace RollsMary.Rolling.ViewModel {
             try {
                 IsBusy = true;
                 RollingBatchModel rbm = new RollingBatchModel();
+                rbm.RollingHdr = new List<RollingHeaderModel>();
+                rbm.RollingDtl = new List<RollingDetailModel>();
                 rbm.RollingHdr.Add(new RollingHeaderModel() {
                     wTmpRowID = 1,
                     wAgentCodeIn = UcAgentVM.wAgentCodeIn,
@@ -1960,8 +1962,9 @@ namespace RollsMary.Rolling.ViewModel {
                     wIsMthInterestRoll = 'N', //??????????
                     wIsLocalCapital = 'N', //??????????
                     wIsSkipNation = Convert.ToChar(wIsSkipNation),
-                    wPeriodCodeIn = LoginInfo.wPeriodCodeIn
-
+                    wPeriodCodeIn = LoginInfo.wPeriodCodeIn,
+                    wIsRealCash = wDrawAmount != 0 ? "Y" : "N",
+                    wCashAmt = wDrawAmount
                 });
                 foreach (GetRollTranDtlByTranNoResult rollData in CardListData) {
                     if (rollData.wCashAmt != 0 || rollData.wCapitalAmt != 0 || rollData.wIOUAmt != 0 || rollData.wMIOUAmt != 0 || rollData.wCIOUAmt != 0) {
@@ -1984,16 +1987,23 @@ namespace RollsMary.Rolling.ViewModel {
                             wShowType = "",
                             wTelbSessionID = rollData.wTelbSessionID ?? 0,
                             wRemark = rollData.wRemark,
-                            wSetType = rollData.wShowType,
+                            wSetType = rollData.wSetType,
                             wGuid = __Guid,
-                            wRolling = rollData.wShowType == "KEY" ? ((rollData.wCashAmt ?? 0) + (rollData.wCapitalAmt ?? 0) + (rollData.wIOUAmt ?? 0) + (rollData.wCIOUAmt ?? 0) + (rollData.wMIOUAmt)) : rollData.wRolling,
+                            wRolling = rollData.wSetType == "KEY" ? ((rollData.wCashAmt ?? 0) + (rollData.wCapitalAmt ?? 0) + (rollData.wIOUAmt ?? 0) + (rollData.wCIOUAmt ?? 0) + (rollData.wMIOUAmt)) : rollData.wRolling,
                             //wRollSource VARCHAR(15),
                             wChipType = "A",
-                            wIsRealCash = wDrawAmount != 0 ? "Y" : "N"
+                            wIsOperateTran = 'N',
+                            wPassShowTypeCheck = 'N'
                         });
                     }
                 }
 
+                SetRollingBatchRt rt = new SetRollingBatchRt();
+                rt.pCompNo = LoginInfo.wCompNo;
+                rt.pRollingModel = rbm;
+                rt.pAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                rt.pBatchGuid = curBatchGuid;
+                SetRollingBatchRp _rtn = await _repository.SetRollingV2(rt);
 
 
             } catch (Exception ex) {
