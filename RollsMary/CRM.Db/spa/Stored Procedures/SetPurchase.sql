@@ -99,7 +99,7 @@ AS /*
                              FROM   #sDataSet_SetPurchase
                            )
                 BEGIN			                    
-                    SET @pErrMsg=dbo.fnGetErroMsg('2002','zh-TW');
+                    SET @pErrMsg=dbo.fnGetErrorMsg('2002','zh-TW');
                     THROW 70002, @pErrMsg, 1;
                 END;
 
@@ -113,7 +113,7 @@ AS /*
                                                                AND ds.RecordState = 'I'
                                                                AND (p.wPurchaseStatus='COMPLETE' OR p.wStatus!='T'))
                 BEGIN				 
-                    SET @pErrMsg=dbo.fnGetErroMsg('2003','zh-TW');
+                    SET @pErrMsg=dbo.fnGetErrorMsg('2003','zh-TW');
                     THROW 50001,  @pErrMsg, 1;
                 END;
 			
@@ -141,7 +141,7 @@ AS /*
                          INNER JOIN #sDataSet_SetPurchase tmp ON movementitem.wPurchaseRid=tmp.RowID AND movementitem.wStatus='A'
                        )>0                      
                        BEGIN;
-                            SET @pErrMsg=dbo.fnGetErroMsg('2004','zh-TW');
+                            SET @pErrMsg=dbo.fnGetErrorMsg('2004','zh-TW');
                             THROW 50001, @pErrMsg, 1;
                        END;
                END;
@@ -219,9 +219,9 @@ AS /*
                                     wSettleBy ,
                                     wSettleDt ,
                                     wStatus ,
-                                    @sNow ,
+                                    wCrtDt ,
                                     wCrtBy ,
-                                    @sNow ,
+                                    wUpdDt ,
                                     wUpdBy,
                                     wNoticeRecord,
                                     wStoreLocation,
@@ -250,7 +250,7 @@ AS /*
                             wSettleBy = tmp.wSettleBy ,
                             wSettleDt = tmp.wSettleDt ,
                             wStatus = tmp.wStatus ,
-                            wUpdDt = @sNow ,
+                            wUpdDt = tmp.wUpdDt ,
                             wUpdBy = tmp.wUpdBy,
                             wNoticeRecord=tmp.wNoticeRecord,
                             wStoreLocation=tmp.wStoreLocation,

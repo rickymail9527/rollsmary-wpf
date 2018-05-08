@@ -213,7 +213,7 @@ namespace CRM.Master.ViewModel {
         #region search
         public override void Run_SearchCommand() {
             GetFilterResult(false);
-
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadEventCodeData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -224,8 +224,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = EventCodeResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.EVENTCODEDTL };
             CreatePopup(typeof(EventCodeDtlView), "", _param, true, ActionType.UPDATE);
-            LoadEventCodeData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
 
@@ -246,7 +245,7 @@ namespace CRM.Master.ViewModel {
         }
         #endregion
 
-        private void OnDeleteData(GetEventCodeResult pRecord) {
+        private async void OnDeleteData(GetEventCodeResult pRecord) {
             IsBusy = true;
             try {
                 GetEventCodeResult result = pRecord;
@@ -258,8 +257,8 @@ namespace CRM.Master.ViewModel {
                         wCName = result.wCName,
                         wEName = result.wEName,
                         wRegion = result.wRegion,
-                        wStartDt = (DateTime)result.wStartDt,
-                        wEndDt = (DateTime)result.wEndDt,
+                        wStartDt = result.wStartDt,
+                        wEndDt = result.wEndDt,
                         wRemark = result.wRemark,
                         wYear = result.wYear,
                         wStatus = 'A',
@@ -273,14 +272,20 @@ namespace CRM.Master.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
-                __repository.SetEventCode(rt, ActionType.DELETE);
+                var _rp = __repository.SetEventCode(rt, ActionType.DELETE);
+                if (_rp?.msg == "OK") {
+
+                    LoadEventCodeData();
+
+                    CRM.Share.Global.OptionLst.EventCodeLst.ClearEventCodeLst();
+                } else {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wEventCode, ActionType.DELETE.ToString(), _rp?.msg));
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", Lang.wEventCode, ex.Message));
             } finally {
                 IsBusy = false;
             }
-
-            LoadEventCodeData();
         }
 
         #region ProcessAction
@@ -291,12 +296,9 @@ namespace CRM.Master.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
+            __spvm?.Reset();
 
-            GetFilterResult(true);
-            LoadEventCodeData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -376,7 +378,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadEventCodeData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadEventCodeData();
+                    }
+
                     break;
             }
         }

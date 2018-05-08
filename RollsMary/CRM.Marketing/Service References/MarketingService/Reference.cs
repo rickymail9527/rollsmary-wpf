@@ -311,13 +311,19 @@ namespace CRM.Marketing.MarketingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EnameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wAdviceRidField;
+        private long wAdviceRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wApproverField;
+        private long wApproverField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wApproverDateField;
@@ -332,9 +338,6 @@ namespace CRM.Marketing.MarketingService {
         private System.Nullable<System.DateTime> wAssistantDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCancelRemarkField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCategoryCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -345,9 +348,6 @@ namespace CRM.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wContactTypeNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wContentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCrtByField;
@@ -395,6 +395,9 @@ namespace CRM.Marketing.MarketingService {
         private string wRegionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -417,6 +420,32 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChName {
+            get {
+                return this.ChNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChNameField, value) != true)) {
+                    this.ChNameField = value;
+                    this.RaisePropertyChanged("ChName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Ename {
+            get {
+                return this.EnameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EnameField, value) != true)) {
+                    this.EnameField = value;
+                    this.RaisePropertyChanged("Ename");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long RowID {
             get {
                 return this.RowIDField;
@@ -430,7 +459,7 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wAdviceRid {
+        public long wAdviceRid {
             get {
                 return this.wAdviceRidField;
             }
@@ -443,7 +472,7 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wApprover {
+        public long wApprover {
             get {
                 return this.wApproverField;
             }
@@ -508,19 +537,6 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCancelRemark {
-            get {
-                return this.wCancelRemarkField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCancelRemarkField, value) != true)) {
-                    this.wCancelRemarkField = value;
-                    this.RaisePropertyChanged("wCancelRemark");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCategoryCd {
             get {
                 return this.wCategoryCdField;
@@ -568,19 +584,6 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wContactTypeNameField, value) != true)) {
                     this.wContactTypeNameField = value;
                     this.RaisePropertyChanged("wContactTypeName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wContent {
-            get {
-                return this.wContentField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wContentField, value) != true)) {
-                    this.wContentField = value;
-                    this.RaisePropertyChanged("wContent");
                 }
             }
         }
@@ -776,6 +779,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wRegionField, value) != true)) {
                     this.wRegionField = value;
                     this.RaisePropertyChanged("wRegion");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
                 }
             }
         }
@@ -6146,7 +6162,10 @@ namespace CRM.Marketing.MarketingService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime pDateField;
+        private System.Nullable<System.DateTime> pDateFromField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pDateToField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pDeptCdField;
@@ -6177,12 +6196,22 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime pDate {
+        public System.Nullable<System.DateTime> pDateFrom {
             get {
-                return this.pDateField;
+                return this.pDateFromField;
             }
             set {
-                this.pDateField = value;
+                this.pDateFromField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pDateTo {
+            get {
+                return this.pDateToField;
+            }
+            set {
+                this.pDateToField = value;
             }
         }
         
@@ -7299,6 +7328,130 @@ namespace CRM.Marketing.MarketingService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRptGiftRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Marketing")]
+    [System.SerializableAttribute()]
+    public partial class GetRptGiftRt : CRM.Share.ShareService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pDateFromField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pDateToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDeptCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pIsReceivedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pReasonCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pReqCounterRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTypeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pDateFrom {
+            get {
+                return this.pDateFromField;
+            }
+            set {
+                this.pDateFromField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pDateTo {
+            get {
+                return this.pDateToField;
+            }
+            set {
+                this.pDateToField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDeptCd {
+            get {
+                return this.pDeptCdField;
+            }
+            set {
+                this.pDeptCdField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pIsReceived {
+            get {
+                return this.pIsReceivedField;
+            }
+            set {
+                this.pIsReceivedField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pReasonCd {
+            get {
+                return this.pReasonCdField;
+            }
+            set {
+                this.pReasonCdField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pReqCounterRid {
+            get {
+                return this.pReqCounterRidField;
+            }
+            set {
+                this.pReqCounterRidField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                this.pStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pType {
+            get {
+                return this.pTypeField;
+            }
+            set {
+                this.pTypeField = value;
             }
         }
     }
@@ -15547,6 +15700,26 @@ namespace CRM.Marketing.MarketingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRptGiftRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Marketing")]
+    [System.SerializableAttribute()]
+    public partial class GetRptGiftRp : CRM.Share.ShareService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private byte[] pDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public byte[] pData {
+            get {
+                return this.pDataField;
+            }
+            set {
+                this.pDataField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPreferenceOptionsRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Marketing")]
     [System.SerializableAttribute()]
     public partial class GetPreferenceOptionsRp : CRM.Share.ShareService.BaseListRp {
@@ -17843,6 +18016,12 @@ namespace CRM.Marketing.MarketingService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/SetGift", ReplyAction="http://tempuri.org/IMarketingService/SetGiftResponse")]
         System.Threading.Tasks.Task<CRM.Marketing.MarketingService.SetGiftRp> SetGiftAsync(CRM.Marketing.MarketingService.SetGiftRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetRptGift", ReplyAction="http://tempuri.org/IMarketingService/GetRptGiftResponse")]
+        CRM.Marketing.MarketingService.GetRptGiftRp GetRptGift(CRM.Marketing.MarketingService.GetRptGiftRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetRptGift", ReplyAction="http://tempuri.org/IMarketingService/GetRptGiftResponse")]
+        System.Threading.Tasks.Task<CRM.Marketing.MarketingService.GetRptGiftRp> GetRptGiftAsync(CRM.Marketing.MarketingService.GetRptGiftRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetPreferenceOptions", ReplyAction="http://tempuri.org/IMarketingService/GetPreferenceOptionsResponse")]
         CRM.Marketing.MarketingService.GetPreferenceOptionsRp GetPreferenceOptions(CRM.Marketing.MarketingService.GetPreferenceOptionsRt pRt);
         
@@ -18257,6 +18436,14 @@ namespace CRM.Marketing.MarketingService {
         
         public System.Threading.Tasks.Task<CRM.Marketing.MarketingService.SetGiftRp> SetGiftAsync(CRM.Marketing.MarketingService.SetGiftRt pRt) {
             return base.Channel.SetGiftAsync(pRt);
+        }
+        
+        public CRM.Marketing.MarketingService.GetRptGiftRp GetRptGift(CRM.Marketing.MarketingService.GetRptGiftRt pRt) {
+            return base.Channel.GetRptGift(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Marketing.MarketingService.GetRptGiftRp> GetRptGiftAsync(CRM.Marketing.MarketingService.GetRptGiftRt pRt) {
+            return base.Channel.GetRptGiftAsync(pRt);
         }
         
         public CRM.Marketing.MarketingService.GetPreferenceOptionsRp GetPreferenceOptions(CRM.Marketing.MarketingService.GetPreferenceOptionsRt pRt) {

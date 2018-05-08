@@ -35,8 +35,12 @@
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{x:Static lang:Lang.typeTEAMTARGET_SETTING_Core}" />
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+        <local:SearchPanelView DataContext="{Binding SearchPanelVM}"  />
+            <Button x:Name="btnCopy" Content="{x:Static lang:Lang.txtCopyLastMth}" IsEnabled="{Binding IsCopyLastMthEnabled}" Command="{Binding CopyLastMthCommand}" Padding="5" Width="100" Margin="0,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom"  />
+        </StackPanel>
 
-        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
+        
         <!--<TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.txtBPLAYSET_Remark}" Style="{StaticResource TextStyle_Data}"/>-->
         <AdornerDecorator>
             <b:ListViewEx

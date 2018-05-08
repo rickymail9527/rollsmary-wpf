@@ -9,20 +9,20 @@
 //------------------------------------------------------------------------------
 
 namespace RollsMary.Queue.Properties {
-    
-    
+
+
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "14.0.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
-        
+
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
-        
+
         public static Settings Default {
             get {
                 return defaultInstance;
             }
         }
-        
+
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
@@ -33,7 +33,7 @@ namespace RollsMary.Queue.Properties {
                 return ((string)(this["CRMConnectionString"]));
             }
         }
-        
+
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
@@ -44,26 +44,16 @@ namespace RollsMary.Queue.Properties {
                 return ((string)(this["RollsMary_SyncConnectionString"]));
             }
         }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=win7-outsource;Initial Catalog=RollsMary;User ID=crmSA;Password=1qaz@" +
-            "WSX")]
-        public string RollsMaryConnectionString {
-            get {
-                return ((string)(this["RollsMaryConnectionString"]));
-            }
-        }
-        
+
+
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
         [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=" +
             "sa;Password=781401314")]
-        public string RollsMaryConnectionString1 {
+        public string RollsMaryConnectionString {
             get {
-                return ((string)(this["RollsMaryConnectionString1"]));
+                return ((string)(this["RollsMaryConnectionString"]));
             }
         }
     }

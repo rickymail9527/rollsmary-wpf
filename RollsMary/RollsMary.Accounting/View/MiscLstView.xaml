@@ -69,7 +69,7 @@
             </AdornerDecorator>
             <!-- Group -->
             <AdornerDecorator>
-                <StackPanel Orientation="Vertical">
+                <StackPanel Orientation="Vertical" Visibility="Collapsed">
                     <StackPanel Orientation="Horizontal" >
                         <TextBlock TextAlignment="Left" Style="{StaticResource LabelStyle}"><Run FontWeight="Bold" Text="{x:Static lang:Lang.CompanyGroup}" />
                         </TextBlock>

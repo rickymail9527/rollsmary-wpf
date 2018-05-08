@@ -1,5 +1,4 @@
-﻿using Newtonsoft.Json;
-using NLog;
+﻿using NLog;
 using RollsMary.SignalR.Hubs;
 using RollsMary.SignalR.Model;
 using System;

@@ -1147,13 +1147,6 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetHotelRequestByRid_Share" Method="GetHotelRequestByRid_Share">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetHotelRequestByRid_ShareResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRequestNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentAuthList_ByAgentCodeIn" Method="GetAgentAuthList_ByAgentCodeIn">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
@@ -1254,15 +1247,6 @@
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wCreatedByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetRoomBookingRefNoByRid" Method="GetRoomBookingRefNoByRid">
-    <Parameter Name="pBookingRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pBookingRoomRid" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetRoomBookingRefNoByRidResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wBookingRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spa.SetTaskSheetUsr" Method="SetTaskSheetUsr">
@@ -1384,6 +1368,84 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetComplaintForShare" Method="GetComplaintForShare">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetComplaintForShareResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTranDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wComplainantName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wPersonRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wComplainantNickname" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wComplainantTitle" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wComplainantTel" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wChannel" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wReceivedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wReceivedDeptCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wReceivedLocation" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wComplainBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wComplainDeptCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wComplainLocation" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wComplainCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wContent" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="wComplaintStatus" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCancelRemark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wIntroduction" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetHotelRequestNoForShare" Method="GetHotelRequestNoForShare">
+    <Parameter Name="pHotelRequestRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pHotelRequestDtlRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetHotelRequestNoForShareResult">
+      <Column Name="wHotelRequestDtlRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelRequestRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRequestNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetServiceCounter" Method="GetServiceCounter">
+    <Parameter Name="pDefaultHotelCode" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pRegion" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pName" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetServiceCounterResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCode" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wSmsRoomID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollexCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wRollexCompName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRegion" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="RegionTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wDefaultHotelCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCollectionPointCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wStoreAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wStoreAgentCodeIn_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wHandlingFee" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCreatedByCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAddress" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wSMSName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetTravelAgencyListForShare" Method="GetTravelAgencyListForShare">
     <Parameter Name="pwCode" Type="System.String" DbType="NVarChar(30)" />
     <Parameter Name="pwName" Type="System.String" DbType="NVarChar(30)" />
@@ -1398,12 +1460,50 @@
       <Column Name="wIsTourGuide" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wIsLeading" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wIsPickup" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsShip" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsHelicopter" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsPrivatePlane" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsRestaurant" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsCheckIn" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsVisa" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsTravelPac" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wSeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetUserByRowId" Method="GetUserByRowId">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetUserByRowIdResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wDept" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wPrivateTel" Type="System.String" DbType="VarChar(8000) NOT NULL" CanBeNull="false" />
+      <Column Name="wChName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wEname" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSSendToSunPeopleForInventory" Method="GetSMSSendToSunPeopleForInventory">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetSMSSendToSunPeopleForInventoryResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRoomBookingRefNoForShare" Method="GetRoomBookingRefNoForShare">
+    <Parameter Name="pBookingRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pBookingRoomRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetRoomBookingRefNoForShareResult">
+      <Column Name="wBookingRoomRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wBookingRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

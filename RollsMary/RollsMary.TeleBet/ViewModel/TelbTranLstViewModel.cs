@@ -485,39 +485,46 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private async void OnRetryCommand(GetTelebetTranLst_TelebetResult pData) {
-            SCMv2APIRespModel _v2RespModel = new SCMv2APIRespModel();
+            try {
+                IsBusy = true;
+                SCMv2APIRespModel _v2RespModel = new SCMv2APIRespModel();
 
-            //if ((pData.wSysStage == "202" && IsEastBetNewFlow == "Y") || IsEastBetNewFlow == "N") {
+                //if ((pData.wSysStage == "202" && IsEastBetNewFlow == "Y") || IsEastBetNewFlow == "N") {
 
-            GetTelebetTranInfoResult _GetTelebetTranInfoResult = new GetTelebetTranInfoResult();
-            _GetTelebetTranInfoResult.RowID = pData.RowID;
-            _GetTelebetTranInfoResult.wCustomerID = pData.wTelbCustomerID;
-            _GetTelebetTranInfoResult.wCustCName = pData.wCustCName;
-            _GetTelebetTranInfoResult.wSessionID = pData.wSessionID;
-            _GetTelebetTranInfoResult.wAmount = pData.wAmount;
-            _GetTelebetTranInfoResult.wCurrCode = pData.wCurrCode;
-            _GetTelebetTranInfoResult.wChipCode = pData.wChipCode;
-            _GetTelebetTranInfoResult.wCustomerRid = pData.wCustomerRid;
-            _GetTelebetTranInfoResult.wAgentCode_Old = pData.wAgentCode_Old;
-            _GetTelebetTranInfoResult.wAgentCodeIn = pData.wAgentCodeIn;
-            _GetTelebetTranInfoResult.wAmount_C = pData.wAmount_C;
-            _GetTelebetTranInfoResult.wAmount_CI = pData.wAmount_CI;
-            _GetTelebetTranInfoResult.wAmount_I = pData.wAmount_I;
-            _GetTelebetTranInfoResult.wAmount_MI = pData.wAmount_MI;
-            _GetTelebetTranInfoResult.wAmount_S = pData.wAmount_S;
-            _GetTelebetTranInfoResult.wCompNo = pData.wCompNo;
-            _GetTelebetTranInfoResult.wCageCodeIn = pData.wCageCodeIn;
+                GetTelebetTranInfoResult _GetTelebetTranInfoResult = new GetTelebetTranInfoResult();
+                _GetTelebetTranInfoResult.RowID = pData.RowID;
+                _GetTelebetTranInfoResult.wCustomerID = pData.wTelbCustomerID;
+                _GetTelebetTranInfoResult.wCustCName = pData.wCustCName;
+                _GetTelebetTranInfoResult.wSessionID = pData.wSessionID;
+                _GetTelebetTranInfoResult.wAmount = pData.wAmount;
+                _GetTelebetTranInfoResult.wCurrCode = pData.wCurrCode;
+                _GetTelebetTranInfoResult.wChipCode = pData.wChipCode;
+                _GetTelebetTranInfoResult.wCustomerRid = pData.wCustomerRid;
+                _GetTelebetTranInfoResult.wAgentCode_Old = pData.wAgentCode_Old;
+                _GetTelebetTranInfoResult.wAgentCodeIn = pData.wAgentCodeIn;
+                _GetTelebetTranInfoResult.wAmount_C = pData.wAmount_C;
+                _GetTelebetTranInfoResult.wAmount_CI = pData.wAmount_CI;
+                _GetTelebetTranInfoResult.wAmount_I = pData.wAmount_I;
+                _GetTelebetTranInfoResult.wAmount_MI = pData.wAmount_MI;
+                _GetTelebetTranInfoResult.wAmount_S = pData.wAmount_S;
+                _GetTelebetTranInfoResult.wCompNo = pData.wCompNo;
+                _GetTelebetTranInfoResult.wCageCodeIn = pData.wCageCodeIn;
 
-            CallPreFundInCompleteRt pRt = new CallPreFundInCompleteRt() { pData = _GetTelebetTranInfoResult, pTelebetTranDtlRid = pData.wLastTelbTranDtlRid ?? 0, pIsEastBetNewFlow = IsEastBetNewFlow };
+                CallPreFundInCompleteRt pRt = new CallPreFundInCompleteRt() { pData = _GetTelebetTranInfoResult, pTelebetTranDtlRid = pData.wLastTelbTranDtlRid ?? 0, pIsEastBetNewFlow = IsEastBetNewFlow };
 
-            _v2RespModel = await _repository.CallPreFundInComplete(pRt);
-            //}
-            if (_v2RespModel.errCd == 0) {
-                LoadData();
-                //LoadDtlData();
-                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _v2RespModel.errMsg);
+                _v2RespModel = await _repository.CallPreFundInComplete(pRt);
+                //}
+                if (_v2RespModel.errCd == 0) {
+                    LoadData();
+                    //LoadDtlData();
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _v2RespModel.errMsg);
+                }
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
             }
         }
 

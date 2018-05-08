@@ -113,8 +113,8 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
         }
 
-        private DataList<Option> __travelAgencyLst;
-        public DataList<Option> TravelAgencyLst {
+        private ObservableCollection<Option> __travelAgencyLst;
+        public ObservableCollection<Option> TravelAgencyLst {
             get { return __travelAgencyLst; }
             set { Set(() => TravelAgencyLst, ref __travelAgencyLst, value); }
         }
@@ -237,15 +237,13 @@ namespace CRM.Booking.ViewModel {
             OnDeleteData(pParam.bData as GetBookingTravelPackageLstResult);
         }
 
-        public async override void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = BookingTravelPackageData, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
             CreatePopup(typeof(BookingTravelPackageDtlView), "", _param, true, ActionType.INSERT);
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM?.Reset();
             #region Custom Query
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingTravelPackageLstResult));
@@ -257,14 +255,13 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(obj => obj.IsSelected) == null);
             #endregion Custom Query
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_SearchCommand() {
             SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -285,9 +282,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await this.LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
@@ -333,7 +334,11 @@ namespace CRM.Booking.ViewModel {
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
-                bIp = LoginInfo.wCurrentIp
+                bIp = LoginInfo.wCurrentIp,
+                pFromDebitDate = __fromDebitDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
+                pToDebitDate = __toDebitDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
+                pStartDate = __startDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
+                pEndDate = __endDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME)
             };
 
             return __repository.GetBookingTravelPackageLst(request);
@@ -481,7 +486,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 DataList<Option> _serviceCounterLst = null;
                 DataList<Option> _departmentLst = null;
-                DataList<Option> _travelAgencyLst = null;
+                ObservableCollection<Option> _travelAgencyLst = null;
                 DataList<Option> _cityLst = null;
                 DataList<Option> _paymentMethodLst = null;
                 DataList<Option> _pkgTypeCdLst = null;
@@ -544,15 +549,8 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> LoadStatus() {
             return Helper.Utils.GetLookupList(CRMConstant.TravelPackageStatus, false);
         }
-        private DataList<Option> LoadTravelAgency() {
-            var _rp = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            var _travelAgencyLst = new DataList<Option>() { new Option { Title = string.Empty, Key = "0" } };
-            if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
-                foreach (var item in _rp.wLst.Where(item => item.wIsTravelPac == 'Y'))
-                    _travelAgencyLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
-            }
-
-            return _travelAgencyLst;
+        private ObservableCollection<Option> LoadTravelAgency() {
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTravePacTravelAgencyLst(isIncludeTerminate: true);
         }
 
         private async void OnDeleteData(GetBookingTravelPackageLstResult pRecord) {
@@ -621,6 +619,7 @@ namespace CRM.Booking.ViewModel {
                 //ActionBookingTravelPackageResultData.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
                 ActionBookingTravelPackageResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionBookingTravelPackageResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionBookingTravelPackageResultData.pBookingResult.wBookingStatus = "DL";
 
                 //ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wUpdBy = (Int64)LoginInfo.wUserRid;
                 ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wUpdBy = base.UpdateUserRid ?? 0;
@@ -693,9 +692,7 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);

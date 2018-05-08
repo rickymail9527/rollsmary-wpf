@@ -62,6 +62,8 @@ namespace CRM.Booking.ViewModel {
         private GetRoomAllotmentRp __RoomAllotmentRp;
         private List<GetRoomPricingDetailsByRoomIdAllotmentIdResult> __roomPricingDetails;
         private string __chargeGuid;
+        private string __roomDepositDebitDate;
+        private string __roomDepositAmt;
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
@@ -561,7 +563,7 @@ namespace CRM.Booking.ViewModel {
 
                     TotalAmount = HotelChangeDateCheckInByBookingRoomIdResultData.wCurrTotalAmount;
                     TotalCost = HotelChangeDateCheckInByBookingRoomIdResultData.wCurrTotalCost;
-                    AllotmentGroup = HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentName;
+                    AllotmentGroup = HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid?.ToString();
                     if (HotelChangeDateCheckInByBookingRoomIdResultData.wHotelRoomRid > 0) {
                         IsUseExtraAllotment = HotelChangeDateCheckInByBookingRoomIdResultData.wUseExtraAllotment;
                         IsUseUpAllotment = HotelChangeDateCheckInByBookingRoomIdResultData.wUseUpAllotment;
@@ -756,16 +758,35 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.wRoomNumber);
                 return false;
             }
+            if (ParamIn?.bMsg != null) {
+                string[] strarr = ParamIn.bMsg.Split(',');
+                __roomDepositDebitDate = strarr[0]; //房間按金日期
+                __roomDepositAmt = strarr[1]; //房間按金
+            }
 
-            if (MessageBox.Show(Lang.msg_ConfirmChangeCheckIn, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
-                if ((HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "GC" || HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "RC0") && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wStaffReqForBooking)));
-                    return false;
+            if (ParamIn?.bMsg != null && !string.IsNullOrEmpty(__roomDepositDebitDate) && Convert.ToDecimal(__roomDepositAmt) > 0
+                && HotelChangeDateCheckInByBookingRoomIdResultData.wDebitDate != null && Convert.ToDateTime(__roomDepositDebitDate).Date != Convert.ToDateTime(HotelChangeDateCheckInByBookingRoomIdResultData.wDebitDate).Date) {
+                if (MessageBox.Show(Lang.msg_DifferenceDates_IsChangeCheckIn, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
+                    if ((HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "GC" || HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "RC0") && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
+                        ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wStaffReqForBooking)));
+                        return false;
+                    } else {
+                        return true;
+                    }
                 } else {
-                    return true;
+                    return false;
                 }
             } else {
-                return false;
+                if (MessageBox.Show(Lang.msg_ConfirmChangeCheckIn, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
+                    if ((HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "GC" || HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "RC0") && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
+                        ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wStaffReqForBooking)));
+                        return false;
+                    } else {
+                        return true;
+                    }
+                } else {
+                    return false;
+                }
             }
         }
 
@@ -799,11 +820,11 @@ namespace CRM.Booking.ViewModel {
                         HotelChangeDateCheckInByBookingRoomIdResultData.wReqUserRid = _wStaffRequested;
                         HotelChangeDateCheckInByBookingRoomIdResultData.wRequestStaffRid = _wStaffRequested;
                         HotelChangeDateCheckInByBookingRoomIdResultData.wApprovalAgentCodeIn = string.IsNullOrEmpty(UcStrCounterAndAccountVM.wOwnerCode) ? string.Empty : UcStrCounterAndAccountVM.wOwnerCode;
-                        if (!string.IsNullOrEmpty(AllotmentGroup))
-                            HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = __RoomAllotmentRp.wLst.Where(x => x.wName == AllotmentGroup).FirstOrDefault().RowID;
-                        else
-                            HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = -1;
-                        HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentName = AllotmentGroup;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = AllotmentGroup.TryParse<long>(-1);
+                        //if (!string.IsNullOrEmpty(AllotmentGroup))
+                        //    HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = __RoomAllotmentRp.wLst.FirstOrDefault(x => x.RowID.ToString() == AllotmentGroup)?.RowID ?? -1;
+                        //else
+                        //    HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = -1;
                         HotelChangeDateCheckInByBookingRoomIdResultData.wRemark = string.IsNullOrEmpty(HotelChangeDateCheckInByBookingRoomIdResultData.wRemark) ? string.Empty : HotelChangeDateCheckInByBookingRoomIdResultData.wRemark;
                         HotelChangeDateCheckInByBookingRoomIdResultData.wDateChange = DateChange;
                         ActionHotelChangeCheckInRt _rt = new ActionHotelChangeCheckInRt();
@@ -824,14 +845,11 @@ namespace CRM.Booking.ViewModel {
                             wAction = item.wAction,
                             wAllotmentRid = item.wAllotmentRid ?? 0,
                             wAmountChange = item.wAmountChange ?? 0,
-                            wAsstBooker = item.wAsstBooker,
-                            wAsstBookerPhone = item.wAssistanceBookerPhone,
                             wCashReceiptNo = item.wCashReceiptNo,
                             wCashTransferReceiptNo = item.wCashTransferReceiptNo,
                             wChangeCheckinPwd = item.UpdateCheckInPass ?? 'N',
                             wCurrCode = item.wCurrCode,
                             wDayOfStay = item.wDayOfStay,
-                            wDebitDt = item.wDebitDate,
                             wDebitDate = item.wDebitDate == null ? string.Empty : item.wDebitDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE),
                             wGetKeyMethod = item.wGetKeyMethod,
                             wOriStartDate = item.wStartDate,
@@ -846,9 +864,6 @@ namespace CRM.Booking.ViewModel {
                             wPaymentMethod = item.wPaymentMethod,
                             wReGetKey = item.wReGetKey,
                             wRemark = item.wRemark,
-                            wReqCounterRid = item.wReqCounterRid,
-                            wRequestDeptCd = item.wReqDepartment,
-                            wRequestStaffRid = item.wRequestStaffRid ?? 0,
                             wRoomBookingRid = item.wRoomBookingRid,
                             wUseExtraAllotment = item.wUseExtraAllotment,
                             wUseUpAllotment = item.wUseUpAllotment,
@@ -857,7 +872,6 @@ namespace CRM.Booking.ViewModel {
                             wUpdBy = item.wUpdBy,
                             wUpdDt = item.wUpdDt,
                             wVoucherNo = string.Empty,
-                            wExpDt = item.wUpdDt,
                             wUseMemeberCard = item.UseBlackCard,
                             wCostChange = item.wCostChange ?? 0,
                             wTotalAmount = item.wTotalAmount,
@@ -1035,7 +1049,7 @@ namespace CRM.Booking.ViewModel {
 
         private GetRoomAllotmentRp LoadRoomAllotmentData() {
             var request = new GetRoomAllotmentRt() {
-                pStatus = 'A',
+                pStatus = ' ',
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
                 bIp = LoginInfo.wCurrentIp
@@ -1050,7 +1064,7 @@ namespace CRM.Booking.ViewModel {
                 foreach (var result in _rp.wLst) {
                     var _option = roomAllotNameLst.FirstOrDefault(item => item.Key == result.RowID.ToString());
                     if (_option == null)
-                        roomAllotNameLst.Add(new Option { Title = result.wName, Key = result.wName });
+                        roomAllotNameLst.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
                 }
             }
 
@@ -1561,7 +1575,7 @@ namespace CRM.Booking.ViewModel {
         private void EnableAllotment() {
             if (HotelChangeDateCheckInByBookingRoomIdResultData != null)
                 if (HotelChangeDateCheckInByBookingRoomIdResultData.wHotelRoomRid > 0) {
-                    AllotmentGroup = HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentName;
+                    AllotmentGroup = HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid.ToString();
                     if (wAction == "EX" || wAction == "ECI")
                         IsEnabledAllotment = true;
                     else
@@ -1668,7 +1682,7 @@ namespace CRM.Booking.ViewModel {
                 __roomPricingDetails = new List<GetRoomPricingDetailsByRoomIdAllotmentIdResult>();
                 GetRoomPricingDetailsByRoomIdAllotmentIdRt _req = new GetRoomPricingDetailsByRoomIdAllotmentIdRt() {
                     pwRoomRid = HotelChangeDateCheckInByBookingRoomIdResultData.wHotelRoomRid,
-                    pwAllotmentGroupId = __RoomAllotmentRp.wLst.Where(x => x.wName == AllotmentGroup).Select(s => s.RowID).FirstOrDefault(),
+                    pwAllotmentGroupId = __RoomAllotmentRp.wLst.Where(x => x.RowID.ToString() == AllotmentGroup).Select(s => s.RowID).FirstOrDefault(),
                     pwStartDate = StartDate,
                     pwEndDate = EndDate,
                     bIp = LoginInfo.wCurrentIp

@@ -80,13 +80,8 @@ namespace CRM.Other.ViewModel {
 
         #region Command
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __statusKey = "";
-            __typeKey = "";
-            __deptKey = "";
-            LoadData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -98,19 +93,17 @@ namespace CRM.Other.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __statusKey = __spvm.UcList1VM.Key;
             __typeKey = __spvm.UcList3VM.Key;
             __deptKey = __spvm.UcList2VM.Key;
             __UcPagerVM.PageNum = 1;
-            LoadData();
-            LoadDepartment();
-            base.Run_SearchCommand();
         }
 
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = AdviceLstData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ADVICELST };
             CreatePopup(typeof(AdviceDtlView), "", _param, true, ActionType.INSERT);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_ExportCommand() {
@@ -404,7 +397,12 @@ namespace CRM.Other.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

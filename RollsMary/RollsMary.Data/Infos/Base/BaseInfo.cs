@@ -668,9 +668,9 @@ namespace RollsMary.Data.Infos.Base {
         public void WriteRequestLog(WriteRequestLogRt pRt) {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
-                    _dc.WriteRequestLog(pRt.pDBName, pRt.pIISName, pRt.pThreadID, pRt.pType, pRt.pModuleName, pRt.pOperateName, pRt.pParams, (Int64)pRt.pTimeSpent.TotalMilliseconds, pRt.pDataLength, pRt.pTimeSpent);
+                    _dc.WriteRequestLog(pRt.pDBName, pRt.pIISName, pRt.pThreadID, pRt.pType, pRt.pModuleName, pRt.pOperateName, pRt.pParams, (Int64)pRt.pTimeSpent.TotalMilliseconds, pRt.pDataLength, pRt.pTimeSpent, pRt.pTraceID, pRt.pIP, DateTime.Parse(pRt.bClientRtDt));
                 }
-            } catch (Exception) {
+            } catch (Exception ex) {
 
             }
         }
@@ -1120,7 +1120,7 @@ namespace RollsMary.Data.Infos.Base {
 
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
-                    _rtnList = _dc.GetAgentSummary_RollingMonthLst(pRt.pAgentCodeIn, pRt.pYear, pRt.pCompNo, pRt.pCageCodeIn, pRt.pLocationGrp).ToList();
+                    _rtnList = _dc.GetAgentSummary_RollingMonthLst(pRt.pAgentCodeIn, pRt.pYear, pRt.pCompNo, pRt.pCageCodeIn, pRt.pLocationGrp, pRt.pShowSubLevel).ToList();
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -1658,7 +1658,7 @@ namespace RollsMary.Data.Infos.Base {
             List<GetAgentSummaryCredit_FreezeDtlResult> _rtnList = new List<GetAgentSummaryCredit_FreezeDtlResult>();
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetAgentSummaryCredit_FreezeDtl(pRt.pAgentCodeIn, pRt.pIsUpAgent).ToList();
+                    _rtnList = _dc.GetAgentSummaryCredit_FreezeDtl(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCurrCode).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -1836,7 +1836,7 @@ namespace RollsMary.Data.Infos.Base {
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAgentSummaryCredit_IOUPenalty_V2(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pMType).ToList();
+                    _rtnList = _dc.GetAgentSummaryCredit_IOUPenalty_V2(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pMType, pRt.pCurrCode).ToList();
                     pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 }
             } catch (Exception _ex) {
@@ -2630,6 +2630,36 @@ namespace RollsMary.Data.Infos.Base {
                 AcsUtils.WriteEvtLog("GetAgentPointExp_V2", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<GetRollComboResult> GetRollCombo(GetRollComboRt pRt, ref string pMsg) {
+            List<GetRollComboResult> _rtnList = null;
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _rtnList = _dc.GetRollCombo(pRt.pCompNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetUsrSMSTel_ByAgentCodeInResult> GetUsrSMSTel_ByAgentCodeIn(GetUsrSMSRt pRt, ref string pMsg) {
+            List<GetUsrSMSTel_ByAgentCodeInResult> _rtnList = new List<GetUsrSMSTel_ByAgentCodeInResult>();
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    _rtnList = _dc.GetUsrSMSTel_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetUsrSMSTel_ByAgentCodeInResult", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
         }
     }
 

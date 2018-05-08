@@ -106,11 +106,11 @@ BEGIN
 						);
 			END;
 
-			IF @sAllotmentGroupId>0
+			/*IF @sAllotmentGroupId>0
 			BEGIN
 				DECLARE @errorMessage VARCHAR(100)= (SELECT TOP 1 wName FROM dbo.mAllotmentGroup WHERE RowID=@sAllotmentGroupId);
 				RAISERROR (@errorMessage,16,5);
-			END
+			END*/
 
 			IF @sIsSpecialPeriodDate='Y'
 			BEGIN
@@ -120,7 +120,7 @@ BEGIN
 						AND wRoomRid IN (SELECT TOP 1 wRoomRid FROM dbo.eAllotmentHotel WHERE RowID=@pAllotmentHotelRid)) ALTN
 					INNER JOIN dbo.eAllotmentHotelDtl ALTDN ON ALTDN.wAllotmentHotelRid=ALTN.RowID) x;
 			    
-                IF (SELECT COUNT(1)
+                /*IF (SELECT COUNT(1)
                   FROM dbo.eAllotmentHotelDaily DLY
                   INNER JOIN  dbo.eHotelCheckIn AS e ON DLY.wRoomRid = e.wRoomRid AND DLY.wAllotmentGroupRid = e.wAllotmentGroupRid  AND DLY.wDate = e.wBookingDate AND e.wStatus = 'A' 
                   INNER JOIN dbo.eBookingRoom AS room ON e.wRoomBookingRid=room.RowID AND room.wBookingStatus !='P' 
@@ -140,7 +140,7 @@ BEGIN
                 BEGIN
                 SET @pErrMsg=dbo.fnGetErroMsg('3001','zh-TW');
                     THROW 50001, @pErrMsg, 1;
-                END;
+                END;*/
 
 				UPDATE DLY
 					SET DLY.wStatus='T',
@@ -168,7 +168,7 @@ BEGIN
 			ELSE
 			BEGIN
 
-                IF (SELECT COUNT(1)
+                /*IF (SELECT COUNT(1)
                   FROM dbo.eAllotmentHotelDaily DLY
                   INNER JOIN  dbo.eHotelCheckIn AS e ON DLY.wRoomRid = e.wRoomRid AND DLY.wAllotmentGroupRid = e.wAllotmentGroupRid  AND DLY.wDate = e.wBookingDate AND e.wStatus = 'A' 
                   INNER JOIN dbo.eBookingRoom AS room ON e.wRoomBookingRid=room.RowID AND room.wBookingStatus !='P' 
@@ -188,7 +188,7 @@ BEGIN
                 BEGIN
                 SET @pErrMsg=dbo.fnGetErroMsg('3001','zh-TW');
                     THROW 50001, @pErrMsg, 1;
-                END;
+                END;*/
                            
 				UPDATE DLY
 				SET DLY.wStatus='T',
@@ -535,7 +535,7 @@ BEGIN
 						WHERE wHotelRid = (SELECT TOP 1 wHotelRid FROM dbo.eAllotmentHotel WHERE RowId = @pAllotmentHotelRid)
 						AND wRoomRid = (SELECT TOP 1 wRoomRid FROM dbo.eAllotmentHotel WHERE RowId = @pAllotmentHotelRid)
 						AND wStatus = 'A')
-			OR wDate > (SELECT DATEADD(DAY,-1, MAX(ISNULL(h.wEndDate, '9999-12-31'))) FROM dbo.eAllotmentHotel h INNER JOIN dbo.eAllotmentHotelDtl d ON d.wAllotmentHotelRid=h.RowID
+			OR wDate > (SELECT DATEADD(DAY,0, MAX(ISNULL(h.wEndDate, '9999-12-31'))) FROM dbo.eAllotmentHotel h INNER JOIN dbo.eAllotmentHotelDtl d ON d.wAllotmentHotelRid=h.RowID
 						WHERE wHotelRid = (SELECT TOP 1 wHotelRid FROM dbo.eAllotmentHotel WHERE RowId = @pAllotmentHotelRid)
 						AND wRoomRid = (SELECT TOP 1 wRoomRid FROM dbo.eAllotmentHotel WHERE RowId = @pAllotmentHotelRid)
 						AND wStatus = 'A')

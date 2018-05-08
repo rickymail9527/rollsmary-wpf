@@ -834,5 +834,15 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentPointExp_V2")]
         GetAgentPointExp_V2Rp GetAgentPointExp_V2(GetAgentPointExp_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollCombo")]
+        GetRollComboRp GetRollCombo(GetRollComboRt pRt);
+		
+		[OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUsrSMSTel_ByAgentCodeIn")]
+        GetUsrSMSTel_ByAgentCodeInRp GetUsrSMSTel_ByAgentCodeIn(GetUsrSMSRt rt);
     }
 }

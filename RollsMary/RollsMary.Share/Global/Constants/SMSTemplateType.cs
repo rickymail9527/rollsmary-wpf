@@ -20,6 +20,8 @@
         public const string SMS_WELCOMEUNDER = "SMS_WELCOMEUNDER";
         public const string SMS_WELCOMEUNDERXZ = "SMS_WELCOMEUNDERXZ";
         public const string SMS_WELCOME_UPAGENT_NOTICE = "SMS_WELCOME_UPAGENT_NOTICE";
+        public const string SMS_WELCOME_V2 = "SMS_WELCOME_V2";
+        public const string SMS_WELCOME_LVL4TO9 = "SMS_WELCOME_LVL4TO9";
         public const string SMS_EXP = "SMS_EXP";
         public const string SMS_MONTHLYINT = "SMS_MONTHLYINT";
         public const string SMS_IOUWARN = "SMS_IOUWARN";
@@ -41,9 +43,12 @@
         public const string SMS_CUSTWINLOSS_EXIT = "SMS_CUSTWINLOSS_EXIT";
         public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP = "SMS_CUSTWINLOSS_GAMBLERS_TRIP";//玩家行程訊息（OP#15883）
         public const string SMS_ACCOUNTTYPE = "SMS_ACCOUNTTYPE";
+        public const string SMS_ACCOUNTTYPEUP_V2 = "SMS_ACCOUNTTYPEUP_V2";
+        public const string SMS_ACCOUNTTYPENEARLYDOWN_V2 = "SMS_ACCOUNTTYPENEARLYDOWN_V2";
         public const string SMS_EXPDAILY = "SMS_EXPDAILY";
         public const string SMS_DAIROLLRPT = "SMS_DAIROLLRPT";
         public const string SMS_BECOMESHAREHOLDER = "SMS_BECOMESHAREHOLDER";
+        public const string SMS_BECOMESHAREHOLDER_V2 = "SMS_BECOMESHAREHOLDER_V2";
         public const string SMS_MONTH_END_SETTLE = "SMS_MONTH_END_SETTLE"; //出糧管理 > 出佣SMS
         public const string SMS_MONTH_END_SETTLE_CANCEL = "SMS_MONTH_END_SETTLE_CANCEL"; //出糧管理 > 取消出佣SMS
         public const string SMS_BONUSPOINTS = "SMS_BONUSPOINTS"; //贈送積分批核後出SMS
@@ -123,6 +128,7 @@
         public const string SMS_TELB_RESET_SH_PW = "SMS_TELB_RESET_SH_PW";
         public const string SMS_EASYBET_FUNDIN = "SMS_EASYBET_FUNDIN";
         public const string SMS_EASYBET_AGENTDAILY = "SMS_EASYBET_AGENTDAILY";
+        public const string SMS_TELB_AGENT_WALLET = "SMS_TELB_AGENT_WALLET";
 
         public const string SMS_CUSTSTORE = "SMS_CUSTSTORE";
         public const string SMS_MONTH_END_SETTLE_COMPLEX = "SMS_MONTH_END_SETTLE_COMPLEX";
@@ -146,6 +152,8 @@
         public const string SMS_PLACE_POTENTIAL_FOREIGN_AGENT = "SMS_PLACE_POTENTIAL_FOREIGN_AGENT";
         public const string SMS_PLACE_POTENTIAL_GAMBLERS = "SMS_PLACE_POTENTIAL_GAMBLERS";
         public const string SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS = "SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS";
+
+        public const string SMS_SPECIAL_AGENT_CATEGORY = "SMS_SPECIAL_AGENT_CATEGORY";
 
         // CRM
         public const string SMS_CRM_RESTAURANTBOOKING = "SMS_CRM_RESTAURANTBOOKING";
@@ -215,6 +223,8 @@
 
         //庫存
         public const string SMS_CRM_INVENTORY_PURCHASE = "SMS_CRM_INVENTORY_PURCHASE";
+        //客戶入場存貨提示
+        public const string SMS_CRM_INV_CUSTWINLOSS_OPEN = "SMS_CRM_INV_CUSTWINLOSS_OPEN";
 
         // 會計每天集團SMS
         public const string SMS_DAILY_ACCOUNT = "SMS_DAILY_ACCOUNT";
@@ -254,8 +264,20 @@
         public const string SMS_MONTH_END_SETTLE_REWARDS = "SMS_MONTH_END_SETTLE_REWARDS";
         public const string SMS_MONTH_END_SETTLE_CANCEL_REWARDS = "SMS_MONTH_END_SETTLE_CANCEL_REWARDS";
 
-        //SunPeople 新玩家TRIP訊息
-        public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 = "SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2";
+        //2018-03-22 R#45990,OP#16177,Feature 新開戶及新會籍SMS， 介紹助理部分
+        public const string SMS_INTRODUCE_FOLLOWSTAFF = "SMS_INTRODUCE_FOLLOWSTAFF";
+        public const string SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3 = "SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL3";
+        public const string SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9 = "SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9";
+        public const string SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3 = "SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3";
 
+        //OP#16177 生日訊息(系統發送給華哥)
+        public const string SMS_BIRTHDAY_REMIND_BOSS = "SMS_BIRTHDAY_REMIND_BOSS";
+        //OP#16177 生日訊息(系統發送給華哥及太陽城集團高層)
+        public const string SMS_BIRTHDAY_REMIND_MANAGE = "SMS_BIRTHDAY_REMIND_MANAGE";
+        //OP#16177 生日訊息(公司發送給生日之客戶)
+        public const string SMS_BIRTHDAY_REMIND_CLIENT = "SMS_BIRTHDAY_REMIND_CLIENT";
+
+		//SunPeople 新玩家TRIP訊息
+		public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 = "SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2";
     }
 }

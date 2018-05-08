@@ -56,8 +56,14 @@ namespace RollsMary.Core {
             __registered = false;
             __active = false;
 
+            ClearConnection();
+        }
+
+        private void ClearConnection() {
             if (__connection != null) {
                 __connection.Stop();
+                __connection.StateChanged -= __connection_StateChanged;
+                __connection.Error -= __connection_Error;
                 __connection.Dispose();
                 __connection = null;
             }
@@ -119,11 +125,12 @@ namespace RollsMary.Core {
                     _channelStr = "&device=CISCO_" + _channelName;
                 }
 
+                if (__connection != null) {
+                    ClearConnection();
+                }
 
                 __connection = new HubConnection(SysInfo.mSysTable.Where(w => w.wItemCode == "SIGNAL_R_URL").Select(s => s.wValue).FirstOrDefault() ?? "", "group=" + pCompNo + _channelStr);
-
-                //__connection = new HubConnection("http://202.181.199.242:8900", "group=" + pCompNo);
-                // __connection = new HubConnection("http://192.168.240.55:8900", "group=" + pCompNo + _channelStr);
+                //__connection = new HubConnection("http://192.168.0.50:9900", "group =" + pCompNo + _channelStr);                
 
                 __proxy = __connection.CreateHubProxy("RollsMaryHub");
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateCount", OnUpdateCount);
@@ -150,9 +157,6 @@ namespace RollsMary.Core {
                 while (__active && (__connection.State == ConnectionState.Connecting || __connection.State == ConnectionState.Connected)) {
                     Thread.Sleep(100);
                 }
-
-                __connection.StateChanged -= __connection_StateChanged;
-                __connection.Error -= __connection_Error;
 
                 if (!__active) {
                     //Inactive
@@ -461,9 +465,7 @@ namespace RollsMary.Core {
         protected virtual void Dispose(bool disposing) {
             if (!__disposed) {
                 if (disposing) {
-                    __connection.Stop();
-                    __connection.Dispose();
-                    __connection = null;
+                    ClearConnection();
 
                     if (__registered) UnRegisterListener();
                 }

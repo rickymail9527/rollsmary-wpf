@@ -60,6 +60,7 @@ namespace CRM.Master.ViewModel {
             SearchStr = __spvm.GetSearchStr();
 
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             //LoadSpaDatailData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -68,12 +69,9 @@ namespace CRM.Master.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
+            __spvm?.Reset();
 
-            GetFilterResult(true);
-            LoadSpaDatailData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -82,9 +80,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = SpaDetailData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.SPADTL };
             CreatePopup(typeof(SpaSettingsDtlView), "", _param, true, ActionType.UPDATE);
-            LoadSpaDatailData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #region EditSpaCommand
@@ -141,7 +137,10 @@ namespace CRM.Master.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
-                __repository.SetSpaDetail(rt, ActionType.DELETE);
+                var _rp = __repository.SetSpaDetail(rt, ActionType.DELETE);
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Spa Delete ", _rp.msg));
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Spa Delete", ex.Message));
             } finally {
@@ -387,7 +386,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadSpaDatailData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadSpaDatailData();
+                    }
+
                     break;
             }
         }

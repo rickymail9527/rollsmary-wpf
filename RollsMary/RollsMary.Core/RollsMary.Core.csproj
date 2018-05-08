@@ -105,18 +105,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.SignalR\Microsoft.AspNet.SignalR.Client.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.AspNet.SignalR.Core, Version=2.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\Microsoft.SignalR\Microsoft.AspNet.SignalR.Core.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.AspNet.SignalR.Owin, Version=1.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\Microsoft.SignalR\Microsoft.AspNet.SignalR.Owin.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.AspNet.SignalR.SystemWeb, Version=2.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\Microsoft.SignalR\Microsoft.AspNet.SignalR.SystemWeb.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
@@ -206,6 +194,7 @@
     <Compile Include="ViewModel\UserControls\AgentNavigateHistoryViewModel.cs" />
     <Compile Include="ViewModel\MainViewModel.cs" />
     <Compile Include="ViewModel\UserControls\MenuViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\SearchCRMBookingViewModel.cs" />
     <Compile Include="ViewModel\UserControls\SearchDepositViewModel.cs" />
     <Compile Include="ViewModel\UserControls\SearchMarkerViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CiscoBarViewModel.cs" />
@@ -364,9 +353,6 @@
     <None Include="Service References\CoreService\CoreService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\CoreService\CoreService1111.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\CoreService\CoreService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -425,6 +411,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCreditDaySetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCRMBookingByBookingRefNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCRMDBLookupRp.datasource">
@@ -579,6 +568,10 @@
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
       <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share.IM\RollsMary.Share.IM.csproj">
+      <Project>{8f469513-5e76-4723-922c-ff6b47d853d7}</Project>
+      <Name>RollsMary.Share.IM</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>

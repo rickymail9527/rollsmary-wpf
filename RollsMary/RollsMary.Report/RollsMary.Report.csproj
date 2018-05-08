@@ -359,18 +359,6 @@
     <None Include="Service References\ReportService\ReportService8.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ReportService\ReportService81.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService82.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService83.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService84.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\ReportService\ReportService9.xsd">
       <SubType>Designer</SubType>
     </None>

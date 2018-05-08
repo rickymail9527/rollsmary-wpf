@@ -109,6 +109,10 @@ namespace RollsMary.Share.Models.SMS {
 
         public System.Nullable<int> wDaysAfterLastCheckIn { get; set; }
 
+        public string wDaysAfterLastCheckInComp { get; set; }
+
+        public DateTime wDaysAfterLastCheckInDate { get; set; }
+
         public string wCompStaffTel { get; set; }
 
         public string wUpdBy { get; set; }
@@ -192,6 +196,11 @@ namespace RollsMary.Share.Models.SMS {
         public string wDaysAfterLastCheckInStr {
             get { return wDaysAfterLastCheckIn == null ? "" : ((int)wDaysAfterLastCheckIn).ToString(); }
             set { wDaysAfterLastCheckInStr = value; }
+        }
+
+        public string wDaysAfterLastCheckInDateStr {
+            get { return wDaysAfterLastCheckInDate == null ? "" : ("(" + wDaysAfterLastCheckInDate.ToString("yyyy-MM-dd") + ")"); }
+            set { wDaysAfterLastCheckInDateStr = value; }
         }
 
         public string wEndTimeStr {

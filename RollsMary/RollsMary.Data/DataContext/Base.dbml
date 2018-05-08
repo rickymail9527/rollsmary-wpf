@@ -739,22 +739,6 @@
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentSummaryCredit_FreezeDtl" Method="GetAgentSummaryCredit_FreezeDtl">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
-    <Parameter Name="pIsUpAgent" Type="System.Char" DbType="Char(1)" />
-    <ElementType Name="GetAgentSummaryCredit_FreezeDtlResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="wFreezeAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wFreezeAgentCode" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wFreezeAgentCode_Display" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="wFreezeAgentCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="wOutstanding" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="CRMspq.GetAgentCredit" Method="GetAgentCredit">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetAgentCreditResult">
@@ -1542,30 +1526,6 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentSummaryCredit_IOUPenalty_V2" Method="GetAgentSummaryCredit_IOUPenalty_V2">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pIsUpAgent" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pMType" Type="System.String" DbType="VarChar(5)" />
-    <ElementType Name="GetAgentSummaryCredit_IOUPenalty_V2Result">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wPenaltyStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wBFRemain" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wRtnDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wPenaltyDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPenaltyRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wInAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wOutstandAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentAuthList_ByAgentCode" Method="GetAgentAuthList_ByAgentCode">
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(500)" />
     <ElementType Name="GetAgentAuthList_ByAgentCodeResult">
@@ -1596,16 +1556,6 @@
       <Column Name="wFxRateDivide" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
       <Column Name="wFxRateDaily" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
       <Column Name="wFxRateDivideDaily" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetAgentSummary_RollingMonthLst" Method="GetAgentSummary_RollingMonthLst">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pYear" Type="System.String" DbType="VarChar(4)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
-    <ElementType Name="GetAgentSummary_RollingMonthLstResult">
-      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetCheckActionAuthority" Method="GetCheckActionAuthority">
@@ -2289,19 +2239,6 @@
       <Column Name="wTripDateStr" Type="System.String" DbType="NVarChar(83) NOT NULL" CanBeNull="false" />
       <Column Name="wTripType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
     </ElementType>
-  </Function>
-  <Function Name="spa.WriteRequestLog" Method="WriteRequestLog">
-    <Parameter Name="pDBName" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pIISName" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pThreadID" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pModuleName" Type="System.String" DbType="VarChar(100)" />
-    <Parameter Name="pOperateName" Type="System.String" DbType="VarChar(100)" />
-    <Parameter Name="pParams" Type="System.String" DbType="NVarChar(MAX)" />
-    <Parameter Name="pDuration" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pDataLength" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pTimeSpent" Type="System.TimeSpan" DbType="Time" />
-    <Return Type="System.Int32" />
   </Function>
   <Function Name="spq.GetTeamMemberList_MDD" Method="GetTeamMemberList_MDD">
     <Parameter Name="pUsrRID" Type="System.Int64" DbType="BigInt" />
@@ -3813,33 +3750,47 @@
       <Column Name="wCambodia_USD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentPointExp_V2" Method="GetAgentPointExp_V2">
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+  <Function Name="spq.GetAgentSummary_RollingMonthLst" Method="GetAgentSummary_RollingMonthLst">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
-    <ElementType Name="GetAgentPointExp_V2Result">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wAmount_Share" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wAmount_NonShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    <Parameter Name="pYear" Type="System.String" DbType="VarChar(4)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetAgentSummary_RollingMonthLstResult">
+      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentPointAndCommByYearMth" Method="GetAgentPointAndCommByYearMth">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <ElementType Name="GetAgentPointAndCommByYearMthResult">
-      <Column Name="wCurrCodeCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+  <Function Name="spq.GetRollCombo" Method="GetRollCombo">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetRollComboResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wChipCode" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="wTotCommOrg" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wTotDrinkShareOrg" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wTotDrinkNonShareOrg" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wPaidComm" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wShowType" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wCounterChipCode" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wIOUCurrCode" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wRollComboCName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wRollComboEName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wRollCombo" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetUsrSMSTel_ByAgentCodeIn" Method="GetUsrSMSTel_ByAgentCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetUsrSMSTel_ByAgentCodeInResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCustomerRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wUserLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wManageLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wSeq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCountryCode" Type="System.String" DbType="Char(3)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetTeamList_Base" Method="GetTeamList_Base">
@@ -3929,10 +3880,109 @@
       <Column Name="wMDAgentCodeIn" Type="System.String" DbType="NVarChar(14)" CanBeNull="true" />
       <Column Name="wMDBossCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wMDBossNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wIsMDCount" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wMDAdjust" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="wPhotoGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wPhotoSizeType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsMDCount" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wMDAdjust" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.WriteRequestLog" Method="WriteRequestLog">
+    <Parameter Name="pDBName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pIISName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pThreadID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pModuleName" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pOperateName" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pParams" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pDuration" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pDataLength" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTimeSpent" Type="System.TimeSpan" DbType="Time" />
+    <Parameter Name="pTraceID" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pIp" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pClientRtDt" Type="System.DateTime" DbType="DateTime2" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.GetAgentPointExp_V2" Method="GetAgentPointExp_V2">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <ElementType Name="GetAgentPointExp_V2Result">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAmount_Share" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAmount_NonShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentPointAndCommByYearMth" Method="GetAgentPointAndCommByYearMth">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetAgentPointAndCommByYearMthResult">
+      <Column Name="wCurrCodeCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wTotCommOrg" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wTotDrinkShareOrg" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wTotDrinkNonShareOrg" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wPaidComm" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentSummaryCredit_FreezeDtl" Method="GetAgentSummaryCredit_FreezeDtl">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIsUpAgent" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetAgentSummaryCredit_FreezeDtlResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wFreezeAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wFreezeAgentCode" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wFreezeAgentCode_Display" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wFreezeAgentCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wOutstanding" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wToCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wOutstandingRateTo" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentSummaryCredit_IOUPenalty_V2" Method="GetAgentSummaryCredit_IOUPenalty_V2">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIsUpAgent" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMType" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pToCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <ElementType Name="GetAgentSummaryCredit_IOUPenalty_V2Result">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCodeIn1" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wPenaltyStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wToCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wBFRemain" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wBFRemain_RatedTo" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRtnAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRtnAmt_RatedTo" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRtnDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wPenaltyDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPenaltyRate" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wInAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wInAmt_RatedTo" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstandAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOutstandAmt_RatedTo" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUPenalty" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wIOUPenalty_RatedTo" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

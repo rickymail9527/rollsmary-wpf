@@ -95,7 +95,7 @@ namespace CRM.Inventory.ViewModel {
             }
             __spvm.UcList1VM.SelectedValue = "A";
             __statusKey = "A";
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -105,6 +105,7 @@ namespace CRM.Inventory.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __statusKey = __spvm.UcList1VM.Key;
             __UcPagerVM.PageNum = 1;
             //LoadData();This command is run inside __UcPagerVM Property Changed.
@@ -115,8 +116,7 @@ namespace CRM.Inventory.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ITEMCATEGORYLST };
             CreatePopup(typeof(ItemCategoryDtlView), "", _param, true, ActionType.INSERT);
-            LoadData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -284,7 +284,12 @@ namespace CRM.Inventory.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

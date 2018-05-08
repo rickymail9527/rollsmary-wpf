@@ -23,7 +23,7 @@
         <convert:CRMDateConverter x:Key="DateConverterKey" />
         <convert:CRMLookupConverter x:Key="CRMLookupConverter" />
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-        <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter"/>
+        <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
         <DataTemplate x:Key="AutoTemplate">
             <TextBlock Text="{Binding Path=Title}" />
         </DataTemplate>
@@ -178,7 +178,6 @@
                             Width="220"
                             Margin="5,0,0,0"
                             HorizontalAlignment="Right"
-                            IsEnabled="{Binding IsEnableCost}"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding PassengerInfoModel.GetPassengerDetailsResult.wCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                     </StackPanel>

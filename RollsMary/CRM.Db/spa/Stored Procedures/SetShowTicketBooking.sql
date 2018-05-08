@@ -129,7 +129,18 @@ AS
             IF @errorMsg <> ''
                 THROW 50001, @errorMsg, 1;
 */
-
+            -------退款，把成本、消費還原到原來的值，因為Code傳過來可能值變成0，導致射數不正確---------------
+            IF @pActionType IN ('U')
+            BEGIN
+                UPDATE dbs
+                SET wTotalAmt = bs.wTotalAmt,
+                    wExpenseAmt = bs.wExpenseAmt,
+                    wTotalCost = bs.wTotalCost
+                FROM #sDataSet_SetShowTicketBooking AS dbs
+                INNER JOIN dbo.eBookingShow AS bs ON bs.RowID = dbs.RowID
+                WHERE dbs.wBookingStatus = 'RF' AND bs.wBookingStatus = 'C'
+            END;
+            ---------------------------------------------------------------------------------------------
             
 
             ---------------------------------------------------------------------------------------------

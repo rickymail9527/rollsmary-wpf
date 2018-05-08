@@ -3,17 +3,11 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
-    xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
-    FontSize="14"
-    mc:Ignorable="d">
+    FontSize="14">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <convert:VisDataSummaryPeriodConverter x:Key="VisDataSummaryPeriodConverter" />
@@ -94,6 +88,7 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition MinWidth="150" />
                     <ColumnDefinition MinWidth="230" />
+                    <ColumnDefinition MinWidth="170" />
                     <ColumnDefinition MinWidth="60" />
                 </Grid.ColumnDefinitions>
                 <!--  BorderThickness="1,0,0,1"  -->
@@ -103,9 +98,7 @@
                     Grid.ColumnSpan="1"
                     Height="40"
                     Style="{StaticResource Boder_Search}">
-                    <uc:UcDateView
-                        x:Name="UcDate"
-                        DataContext="{Binding UcDateVM}" />
+                    <uc:UcDateView x:Name="UcDate" DataContext="{Binding UcDateVM}" />
                 </Border>
                 <Border
                     Grid.Row="0"
@@ -117,8 +110,27 @@
                 </Border>
                 <Border
                     Grid.Row="0"
-                    Grid.RowSpan="1"
                     Grid.Column="2"
+                    Grid.ColumnSpan="1"
+                    Height="40"
+                    Style="{StaticResource Boder_Search}">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton
+                            Margin="10,0,0,0"
+                            Content="{x:Static lang:Lang.global_txtStanda}"
+                            GroupName="ShowAgentLevel"
+                            IsChecked="{Binding wRbStanda, Mode=TwoWay}" />
+                        <RadioButton
+                            Margin="10,0,0,0"
+                            Content="{x:Static lang:Lang.global_txtWithUnderAgent}"
+                            GroupName="ShowAgentLevel"
+                            IsChecked="{Binding wRbNameShow, Mode=TwoWay}" />
+                    </StackPanel>
+                </Border>
+                <Border
+                    Grid.Row="0"
+                    Grid.RowSpan="1"
+                    Grid.Column="3"
                     Grid.ColumnSpan="1"
                     Height="40"
                     Style="{StaticResource Boder_Search}">

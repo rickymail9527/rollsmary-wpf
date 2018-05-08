@@ -2299,6 +2299,7 @@ namespace RollsMary.Base.ViewModel {
                 //Load when using control
                 if (_UcAgentCodeVM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.AgentCode).Any()) {
                     _UcAgentCodeVM = new UserControls.UcAgentViewModel(__ParentFunctionCd);
+                    _UcAgentCodeVM.IncludeTerminate = "I";
                     _UcAgentCodeVM.wAgentCodeText = Get_Record(SearchControl.AgentCode).pAgentCode_Text;
                     _UcAgentCodeVM.IncludeTerminate = "I";
                 }

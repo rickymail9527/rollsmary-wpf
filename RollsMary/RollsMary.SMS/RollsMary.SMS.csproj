@@ -172,12 +172,6 @@
     <None Include="Service References\SMSService\SMSService4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SMSService\SMSService41.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SMSService\SMSService42.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\SMSService\SMSService5.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -187,10 +181,13 @@
     <None Include="Service References\SMSService\SMSService7.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SMSService\SMSService8.xsd">
+    <None Include="Service References\SMSService\SMSService71.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SMSService\SMSService81.xsd">
+    <None Include="Service References\SMSService\SMSService73.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SMSService\SMSService8.xsd">
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>
@@ -217,21 +214,6 @@
     <WCFMetadataStorage Include="Service References\SMSService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\SMSOperateDbService\SMSOperateDbService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\SMSOperateDbService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\SMSOperateDbService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\SMSOperateDbService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\SMSService\SMSService.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -242,6 +224,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\SMSService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SMSOperateDbService\SMSOperateDbService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SMSOperateDbService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SMSOperateDbService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SMSOperateDbService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

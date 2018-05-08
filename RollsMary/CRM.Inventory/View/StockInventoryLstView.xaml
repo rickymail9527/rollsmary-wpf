@@ -18,20 +18,6 @@
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter" />
         <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-        <Style x:Key="flatButton" TargetType="Button">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Foreground" Value="Blue" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}">
-                            <ContentPresenter />
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
     </local:BaseCore.Resources>
 
     <AdornerDecorator>
@@ -59,7 +45,49 @@
                                 Style="{StaticResource LabelStyle}"
                                 Text="{x:Static lang:Lang.txtInventoryStatus}" />
                             <b:ListViewEx
-                                ItemsSource="{Binding StockInventorySummaryLstData}"
+                                ItemsSource="{Binding StockInventoryTotalLst}"
+                                SelectionMode="Single"
+                                Tag="TagLstData"
+                                SelectedItem="{Binding StockInventoryTotalLstResult, Mode=TwoWay}"
+                                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ContextMenu="{StaticResource Template_ContextMenu_All}"
+                                b:GridViewSort.DataSort="True"
+                                b:GridViewSort.PagerObj="{Binding ElementName=lvInventoryLst}"
+                                HorizontalAlignment="Left">
+                                <b:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtWarehouse}" DisplayMemberBinding="{Binding wWarehouseName}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wItemName}" DisplayMemberBinding="{Binding wItemName}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtItemCategory}" DisplayMemberBinding="{Binding wCategoryName}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtCurrentQty}" DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wOriQty}" DisplayMemberBinding="{Binding wOriQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.wHoldQty}" DisplayMemberBinding="{Binding wOnHoldQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+                            <uc:UcPagerView
+                                Margin="0,10"
+                                HorizontalAlignment="Right"
+                                DataContext="{Binding UcPagerVMTotalLst}" />
+                        </StackPanel>
+                    </Border>
+                    <!--  Inventory wLotNo  -->
+                    <Border
+                        Margin="5"
+                        Padding="2"
+                        BorderBrush="LightGray"
+                        BorderThickness="0,0,0,1"
+                        VerticalAlignment="Top"
+                        HorizontalAlignment="Left">
+                        <StackPanel>
+                            <TextBlock
+                                TextAlignment="Left"
+                                FontWeight="Bold"
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.wLotNo}" />
+                            <b:ListViewEx
+                                ItemsSource="{Binding StockInventorySummaryLst}"
                                 SelectionMode="Single"
                                 Tag="TagLstData"
                                 SelectedItem="{Binding StockInventorySummaryLstResult, Mode=TwoWay}"
@@ -71,6 +99,16 @@
                                 HorizontalAlignment="Left">
                                 <b:ListViewEx.View>
                                     <GridView>
+                                        <GridViewColumn Header="">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button
+                                                        Command="{Binding Path=DataContext.EditCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
                                         <GridViewColumn Header="{x:Static lang:Lang.txtWarehouse}" DisplayMemberBinding="{Binding wWarehouseName}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.wItemName}" DisplayMemberBinding="{Binding wItemName}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.txtItemCategory}" DisplayMemberBinding="{Binding wCategoryName}" />
@@ -85,230 +123,6 @@
                                 Margin="0,10"
                                 HorizontalAlignment="Right"
                                 DataContext="{Binding UcPagerVM}" />
-                        </StackPanel>
-                    </Border>
-
-                    <!--  Purchase History  -->
-                    <Border
-                        Margin="5"
-                        Padding="2"
-                        BorderBrush="LightGray"
-                        BorderThickness="0,0,0,1"
-                        VerticalAlignment="Top"
-                        HorizontalAlignment="Left"
-                        Visibility="{Binding IsVisPurchaseHist}">
-                        <StackPanel>
-                            <TextBlock
-                                TextAlignment="Left"
-                                FontWeight="Bold"
-                                Style="{StaticResource LabelStyle}"
-                                Text="{x:Static lang:Lang.txtPurchaseHist}" />
-                            <b:ListViewEx
-                                ItemsSource="{Binding PurchaseDtlLstByItemData}"
-                                SelectionMode="Single"
-                                Tag="TagPurchaseDtlLstByItemData"
-                                ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                ContextMenu="{StaticResource Template_ContextMenu_All}"
-                                HorizontalAlignment="Left">
-                                <b:ListViewEx.View>
-                                    <GridView>
-                                        <GridViewColumn Header="">
-                                            <GridViewColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.editGrid_PurchaseHist, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                                </DataTemplate>
-                                            </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>
-                                        <GridViewColumn Header="{x:Static lang:Lang.wLotNo}" DisplayMemberBinding="{Binding wLotNo}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wBatchNo}" DisplayMemberBinding="{Binding wBatchNo}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wVendorName}" DisplayMemberBinding="{Binding wVendorName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wInWarehouse}" DisplayMemberBinding="{Binding wWarehouseName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wItemName}" DisplayMemberBinding="{Binding wItemName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtCurrency}" DisplayMemberBinding="{Binding wCurrCode}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wCurrRate}" DisplayMemberBinding="{Binding wCurrRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_ZEROFOUR}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wQuantity}" DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtCRMCost}" DisplayMemberBinding="{Binding wCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_NoZero}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wPurchaseStatus}" DisplayMemberBinding="{Binding wPurchaseStatusName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wUpdDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                                    </GridView>
-                                </b:ListViewEx.View>
-                            </b:ListViewEx>
-                            <uc:UcPagerView
-                                Margin="0,10"
-                                HorizontalAlignment="Right"
-                                DataContext="{Binding UcPagerVM_PurchaseHist}" />
-                        </StackPanel>
-                    </Border>
-
-                    <!--  Stock Adjustment History  -->
-                    <Border
-                        Margin="5"
-                        Padding="2"
-                        BorderBrush="LightGray"
-                        BorderThickness="0,0,0,1"
-                        VerticalAlignment="Top"
-                        HorizontalAlignment="Left"
-                        Visibility="{Binding IsVisStockAdjustmentHist}">
-                        <StackPanel>
-                            <TextBlock
-                                TextAlignment="Left"
-                                FontWeight="Bold"
-                                Style="{StaticResource LabelStyle}"
-                                Text="{x:Static lang:Lang.txtStockAdjustmentHist}" />
-                            <b:ListViewEx
-                                ItemsSource="{Binding StockAdjustmentDtlLstByItemData}"
-                                SelectionMode="Single"
-                                Tag="TagStockAdjustmentDtlLstByItemData"
-                                ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                ContextMenu="{StaticResource Template_ContextMenu_All}"
-                                HorizontalAlignment="Left">
-                                <b:ListViewEx.View>
-                                    <GridView>
-                                        <GridViewColumn Header="">
-                                            <GridViewColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.editGrid_StockAdjustmentHist, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                                </DataTemplate>
-                                            </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtWarehouse}" DisplayMemberBinding="{Binding wWarehouseName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wAdjustDt}" DisplayMemberBinding="{Binding wAdjustDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtApprovePerson}" DisplayMemberBinding="{Binding wApprovalByName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wItemName}" DisplayMemberBinding="{Binding wItemName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wPurchaseCost}" DisplayMemberBinding="{Binding wPurchaseCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtAdjustItemQuantity}" DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wAdjustmentStatus}" DisplayMemberBinding="{Binding wAdjustmentStatusName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wUpdDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                                    </GridView>
-                                </b:ListViewEx.View>
-                            </b:ListViewEx>
-                            <uc:UcPagerView
-                                Margin="0,10"
-                                HorizontalAlignment="Right"
-                                DataContext="{Binding UcPagerVM_AdjustmentHist}" />
-                        </StackPanel>
-                    </Border>
-
-                    <!--  Stock Movement History  -->
-                    <Border
-                        Margin="5"
-                        Padding="2"
-                        BorderBrush="LightGray"
-                        BorderThickness="0,0,0,1"
-                        VerticalAlignment="Top"
-                        HorizontalAlignment="Left"
-                        Visibility="{Binding IsVisStockMovementHist}">
-                        <StackPanel>
-                            <TextBlock
-                                TextAlignment="Left"
-                                FontWeight="Bold"
-                                Style="{StaticResource LabelStyle}"
-                                Text="{x:Static lang:Lang.txtStockMovementHist}" />
-                            <b:ListViewEx
-                                ItemsSource="{Binding StockMovementDtlLstByItemData}"
-                                SelectionMode="Single"
-                                Tag="TagStockMovementDtlLstByItemData"
-                                ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                ContextMenu="{StaticResource Template_ContextMenu_All}"
-                                HorizontalAlignment="Left">
-                                <b:ListViewEx.View>
-                                    <GridView>
-                                        <GridViewColumn Header="">
-                                            <GridViewColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.editGrid_StockMovementHist, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                                </DataTemplate>
-                                            </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>
-                                        <GridViewColumn Header="{x:Static lang:Lang.wOutWarehouse}" DisplayMemberBinding="{Binding wOutWarehouseName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wInWarehouse}" DisplayMemberBinding="{Binding wInWarehouseName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wItemName}" DisplayMemberBinding="{Binding wItemName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wTotalItemCost}" DisplayMemberBinding="{Binding wTotalCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wItemQuantity}" DisplayMemberBinding="{Binding wItemQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wMovementStatus}" DisplayMemberBinding="{Binding wMovementStatusName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wUpdDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                                    </GridView>
-                                </b:ListViewEx.View>
-                            </b:ListViewEx>
-                            <uc:UcPagerView
-                                Margin="0,10"
-                                HorizontalAlignment="Right"
-                                DataContext="{Binding UcPagerVM_MovementHist}" />
-                        </StackPanel>
-                    </Border>
-
-                    <!--  Stock Sales History  -->
-                    <Border
-                        Margin="5"
-                        Padding="2"
-                        BorderBrush="LightGray"
-                        BorderThickness="0,0,0,1"
-                        VerticalAlignment="Top"
-                        HorizontalAlignment="Left"
-                        Visibility="{Binding IsVisStockSalesHist}">
-                        <StackPanel>
-                            <TextBlock
-                                TextAlignment="Left"
-                                FontWeight="Bold"
-                                Style="{StaticResource LabelStyle}"
-                                Text="{x:Static lang:Lang.txtStockSalesHist}" />
-                            <b:ListViewEx
-                                ItemsSource="{Binding StockSalesDtlLstByItemData}"
-                                SelectionMode="Single"
-                                Tag="TagStockSalesDtlLstByItemData"
-                                ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                ContextMenu="{StaticResource Template_ContextMenu_All}"
-                                HorizontalAlignment="Left">
-                                <b:ListViewEx.View>
-                                    <GridView>
-                                        <GridViewColumn Header="">
-                                            <GridViewColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <Button
-                                                        Command="{Binding Path=DataContext.editGrid_StockSalesHist, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                        CommandParameter="{Binding}"
-                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                                </DataTemplate>
-                                            </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>
-                                        <GridViewColumn Header="{x:Static lang:Lang.wRefNo}" DisplayMemberBinding="{Binding wRefNo}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wPaymentMethod}" DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE'}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wSalesDateTime}" DisplayMemberBinding="{Binding wSalesDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wSalesman}" DisplayMemberBinding="{Binding wSalesmanName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wDebitAccount}" CellTemplate="{StaticResource Template_DebitAgentCode_Display}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wItemName}" DisplayMemberBinding="{Binding wItemName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wTotalItemCost}" DisplayMemberBinding="{Binding wTotalCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wItemTotalPrice}" DisplayMemberBinding="{Binding wTotalPriceHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wItemQuantity}" DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wSalesStatus}" DisplayMemberBinding="{Binding wSalesStatusName}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                                        <GridViewColumn Header="{x:Static lang:Lang.wUpdDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
-                                    </GridView>
-                                </b:ListViewEx.View>
-                            </b:ListViewEx>
-                            <uc:UcPagerView
-                                Margin="0,10"
-                                HorizontalAlignment="Right"
-                                DataContext="{Binding UcPagerVM_SalesHist}" />
                         </StackPanel>
                     </Border>
                 </StackPanel>

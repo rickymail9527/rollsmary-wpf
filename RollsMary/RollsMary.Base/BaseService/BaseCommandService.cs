@@ -623,7 +623,7 @@ namespace RollsMary.Base.ViewModel {
 
                 if (pListView is GridControl) {
                     if (_listSource.Count > 0) {
-                        Share.Helper.Report.ExportToExcel.ExportFromGridControl<object>(_listView, _listSource);
+                        ExportFromGridControl<object>(_listView, _listSource);
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }

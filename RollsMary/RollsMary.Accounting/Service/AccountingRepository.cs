@@ -1,18 +1,16 @@
 ﻿using RollsMary.Accounting.AccountingService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
 using System.Collections.Generic;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Accounting.Service {
     public class AccountingRepository : IAccountingRepository {
         private AccountingServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             AccountingServiceClient _client = new AccountingServiceClient(_certBaseBinding, ConnectionSet.AccountingEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<AccountingService.IAccountingService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IAccountingService>(_client);
             return _client;
         }
         public async Task<GetGlDeptListRp> GetGlDeptListAsync(GetGlDeptListRt pRt) {
@@ -590,7 +588,29 @@ namespace RollsMary.Accounting.Service {
             }
             return _rtn;
         }
+        public async Task<GetAccountingIncomeLstByGrpRp> GetAccountingIncomeLstByGrpAsync(GetAccountingIncomeLstByGrpRt pRt) {
+            GetAccountingIncomeLstByGrpRp _rtn = new GetAccountingIncomeLstByGrpRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingIncomeLstByGrpAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
+        public GetAccountingIncomeLstByGrpRp GetAccountingIncomeLstByGrp(GetAccountingIncomeLstByGrpRt pRt) {
+            GetAccountingIncomeLstByGrpRp _rtn = new GetAccountingIncomeLstByGrpRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingIncomeLstByGrp(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         public GetAccountingIncomeRp GetAccountingIncome(GetAccountingIncomeRt pRt) {
             GetAccountingIncomeRp _rtn = new GetAccountingIncomeRp();
             using (var _client = CreateClient()) {

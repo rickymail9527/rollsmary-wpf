@@ -4,7 +4,6 @@ using CRM.Booking.Helper;
 using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-using CRM.Share.Global;
 using CRM.Share.ShareService;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
@@ -729,12 +728,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            var _travelAgencyLst = new ObservableCollection<Option>();
-            var _list = Common.GetTravelAgencyList();
-            if (_list?.Length > 0)
-                _travelAgencyLst.AddRange(_list.Where(item => item.wIsHotel == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
-
-            return _travelAgencyLst;
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetHotelTravelAgencyLst(isIncludeTerminate: false);
         }
 
         private async Task<bool> LoadData(long pBookingRid) {
@@ -981,6 +975,7 @@ namespace CRM.Booking.ViewModel {
             _rt.pBookingHotelResult.wStartDt = _rt.pBookingHotelResult.wStartDate.ToString(ConstantString.STR_DATE);
             _rt.pBookingHotelResult.wEndDt = _rt.pBookingHotelResult.wEndDate.ToString(ConstantString.STR_DATE);
             _rt.pBookingResult.wExpDateTime = _rt.pBookingResult.wExpDt.ToString(ConstantString.STR_DATETIME);
+            _rt.pBookingResult.wBookingStatus = BookingHotelResult?.wBookingStatus ?? "P";
 
             //SetDefualtValue(_rt);
             var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingHotel(_rt, ParamIn.bActionType));

@@ -19,25 +19,6 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         #region PUBLIC PROPERTIES
-
-        private bool __isEnableAddAdditionalExpBtn = true;
-        public bool IsEnableAddAdditionalExpBtn {
-            get { return __isEnableAddAdditionalExpBtn; }
-            set { Set(() => IsEnableAddAdditionalExpBtn, ref __isEnableAddAdditionalExpBtn, value); }
-        }
-
-        private bool __isEnableDeleteAdditionalExpBtn = true;
-        public bool IsEnableDeleteAdditionalExpBtn {
-            get { return __isEnableDeleteAdditionalExpBtn; }
-            set { Set(() => IsEnableDeleteAdditionalExpBtn, ref __isEnableDeleteAdditionalExpBtn, value); }
-        }
-
-        private bool __isEnableEditAdditionalExpBtn = true;
-        public bool IsEnableEditAdditionalExpBtn {
-            get { return __isEnableEditAdditionalExpBtn; }
-            set { Set(() => IsEnableEditAdditionalExpBtn, ref __isEnableEditAdditionalExpBtn, value); }
-        }
-
         private bool __isVisibleAddAdditionalExpBtn = true;
         public bool IsVisibleAddAdditionalExpBtn {
             get { return __isVisibleAddAdditionalExpBtn; }
@@ -52,14 +33,8 @@ namespace CRM.Share.ViewModel.UserControls {
 
         private bool __isVisibleEditAdditionalExpBtn = true;
         public bool IsVisibleEditAdditionalExpBtn {
-            get { return this.__isVisibleEditAdditionalExpBtn; }
+            get { return __isVisibleEditAdditionalExpBtn; }
             set { Set(() => IsVisibleEditAdditionalExpBtn, ref __isVisibleEditAdditionalExpBtn, value); }
-        }
-
-        private AdditionalExpensesModel __additionalExpensesDtl;
-        public AdditionalExpensesModel AdditionalExpensesDtl {
-            get { return __additionalExpensesDtl ?? (__additionalExpensesDtl = new AdditionalExpensesModel()); }
-            set { Set(() => AdditionalExpensesDtl, ref __additionalExpensesDtl, value); }
         }
 
         private List<AdditionalExpensesDetails> __additionalExpensesList;
@@ -73,13 +48,7 @@ namespace CRM.Share.ViewModel.UserControls {
             get { return __wOtherExpText; }
             set { Set(() => wOtherExpText, ref __wOtherExpText, value); }
         }
-
-        private bool __isEnable = true;
-        public bool IsEnable {
-            get { return this.__isEnable; }
-            set { Set(() => IsEnable, ref __isEnable, value); }
-        }
-        #endregion PUBLIC PROPERTIES
+        #endregion
 
         #region ICOMMANDS
 

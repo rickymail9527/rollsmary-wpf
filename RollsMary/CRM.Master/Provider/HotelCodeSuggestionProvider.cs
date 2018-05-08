@@ -1,5 +1,4 @@
-﻿using CRM.Share.Global;
-using RollsMary.Share.Models;
+﻿using RollsMary.Share.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -14,7 +13,7 @@ namespace CRM.Master.Provider {
         }
 
         public void LoadData(string wRegion) {
-            HotelCodeLst = Common.GetHotelLst(wRegion);
+            HotelCodeLst = CRM.Share.Global.OptionLst.HotelLst.GetHotelLst(wRegion);
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

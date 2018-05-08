@@ -1,18 +1,16 @@
 ﻿using RollsMary.Rolling.RollingService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
 using System.Collections.Generic;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Rolling.Service {
     public class RollingRepository : IRollingRepository {
         private RollingServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             RollingServiceClient _client = new RollingServiceClient(_certBaseBinding, ConnectionSet.RollingEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<RollingService.IRollingService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IRollingService>(_client);
             return _client;
         }
 
@@ -896,6 +894,18 @@ namespace RollsMary.Rolling.Service {
                 }
             }
 
+            return _rtn;
+        }
+
+        public async Task<GetSMSIntroduceFollowStaffTemplateTypeRp> GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt) {
+            GetSMSIntroduceFollowStaffTemplateTypeRp _rtn = new GetSMSIntroduceFollowStaffTemplateTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSMSIntroduceFollowStaffTemplateTypeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
             return _rtn;
         }
 

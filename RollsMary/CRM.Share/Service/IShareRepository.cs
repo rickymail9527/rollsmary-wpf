@@ -30,7 +30,7 @@ namespace CRM.Share.Service {
 
         #region Voucher
 
-        Task<GetVoucher_ShareRp> GetVoucherAsync(GetVoucher_ShareRt GetVoucherRt);
+        GetVoucher_ShareRp GetVoucher(GetVoucher_ShareRt GetVoucherRt);
 
         SetVoucher_ShareRp SetVoucher(SetVoucher_ShareRt SetVoucher_ShareRt, ActionType type);
 
@@ -45,8 +45,6 @@ namespace CRM.Share.Service {
         #region mUSER
 
         GetMUsr_ById_ShareRp GetMUsr_ById(GetMUsr_ById_ShareRt pRt);
-
-        Task<GetMUsr_ById_ShareRp> GetMUsr_ByIdAsync(GetMUsr_ById_ShareRt pRt);
 
         #endregion`
 
@@ -93,6 +91,7 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Service Counter Dept users
+        GetUserByRowIdRp GetUserByRowId(GetUserByRowIdRt pRt);
 
         GetUsers_ByDept_ShareRp GetUsers_ByDept(GetUsers_ByDept_ShareRt pRt);
 
@@ -199,6 +198,8 @@ namespace CRM.Share.Service {
         GetAgentSMSPreferenceRp GetAgentSMSPreference(GetAgentSMSPreferenceRt pRt);
 
         GetSMSSendToSunPeopleRp GetSMSSendToSunPeople(GetSMSSendToSunPeopleRt pRt);
+
+        GetSMSSendToSunPeopleForInventoryRp GetSMSSendToSunPeopleForInventory(GetSMSSendToSunPeopleForInventoryRt pRt);
         #endregion
 
         #region Event Code
@@ -270,9 +271,9 @@ namespace CRM.Share.Service {
         #region Booking
         GetBooking_ShareRp GetBooking(GetBooking_ShareRt pRt);
 
-        GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt);
+        GetRoomBookingRefNoForShareRp GetRoomBookingRefNoForShare(GetRoomBookingRefNoForShareRt pRt);
 
-        GetHotelRequestByRid_ShareRp GetHotelRequestByRid(GetHotelRequestByRid_ShareRt pRt);
+        GetHotelRequestNoForShareRp GetHotelRequestNoForShare(GetHotelRequestNoForShareRt pRt);
         #endregion
 
         #region get static AirportList
@@ -286,6 +287,14 @@ namespace CRM.Share.Service {
 
         #region GetTravelAgencyList
         GetTravelAgencyList_ShareRp GetTravelAgencyList(GetTravelAgencyList_ShareRt pRt);
+        #endregion
+
+        #region Complaint
+        GetComplaintForShareRp GetComplaintForShare(GetComplaintForShareRt pRt);
+        #endregion
+
+        #region GetServiceCounterAllList
+        GetServiceCounter_ShareRp GetServiceCounterAllList();
         #endregion
     }
 }

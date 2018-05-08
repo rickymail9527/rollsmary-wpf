@@ -12,6 +12,7 @@
              xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
              xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
              xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+             xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
              mc:Ignorable="d" 
              d:DesignHeight="500" d:DesignWidth="1000">
     <local:BaseCore.Resources>
@@ -150,6 +151,14 @@
                                         </i:Interaction.Triggers>
                                     </ComboBox>
                                 </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding DataContext.VisSettleCurrCode,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" >
+                                <TextBlock Text="{x:Static lang:Lang.txtSettleCurrCode}" Style="{StaticResource LabelStyle}" />
+                                <ComboBox ItemsSource="{Binding DataContext.SettleCurrCodeList,RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}"  DisplayMemberPath="wCName" SelectedValuePath="wCurrCode" Width="100" SelectedIndex="0">
+                                    <ComboBox.SelectedValue>
+                                        <Binding Mode="TwoWay" Path="wSettleCurrCode" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                                 <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static lang:Lang.wIsMthInterestRoll}" Margin="80,0,0,0" >
@@ -292,8 +301,9 @@
                           b:AdornerBehaviour.ShowAdorner="{Binding IsRollTranBusy}"
                           b:GridViewSort.DataSort="True"
                           b:GridViewSort.PagerObj = "{Binding ElementName=pvRolling}"
-                          Tag="GetRollTranForUpdateByCageResult" VerticalAlignment="Stretch"
-                          b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                          VerticalAlignment="Stretch"
+                          b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                          base:ListViewBehavior.HideColumns="{Binding HideColumns}">
 
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="SelectionChanged">
@@ -326,6 +336,7 @@
                                 <GridViewColumn DisplayMemberBinding="{Binding wInDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wInDateTime}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wChipCode}" Header="{x:Static lang:Lang.wChipCode}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.txtSettleCurrCode}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wCustWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCustWinLoss}"/>
                                 <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.global_txtRefNo}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wShowType}"  Header="{x:Static lang:Lang.wRollShowType}"/>

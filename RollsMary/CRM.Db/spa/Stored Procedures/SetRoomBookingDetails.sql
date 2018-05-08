@@ -179,7 +179,7 @@ AS
                      OR(@sOldBookingStatus='C' AND @roomBookingStatus IN('P','CL','UQ'))--状态变成已入住后,不能再把状态更改为'P','CL','UQ'
                      OR(@sOldBookingStatus='CO' AND @roomBookingStatus NOT IN('CI','CO'))-- 状态变成已退房后,状态只能更改为已入住                 
                 BEGIN
-                   SET @pErrMsg = dbo.fnGetErroMsg('1001','zh-TW');
+                   SET @pErrMsg = dbo.fnGetErrorMsg('1001','zh-TW');
                    THROW 50001, @pErrMsg, 1;
                 END
             END

@@ -1,18 +1,20 @@
-﻿using RollsMary.Data.DataContext.WebApiContext;
-using RollsMary.Data.Infos.WebApi;
-using RollsMary.Data.RequestModels.WebApi;
+﻿//using RollsMary.Data.DataContext.WebApiContext;
+//using RollsMary.Data.Infos.WebApi;
+//using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.Share;
 using RollsMary.Share.Helper;
-using RollsMary.WebAPI.LIMO.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
+using RollsMary.WebAPI.LIMO.Service;
+using RollsMary.WebAPI.LIMO.Models;
+using RollsMary.WebAPI.LIMO.DataContext;
 
 namespace RollsMary.WebAPILIMO.Controllers.V1 {
 
     public class ApiLIMOController : ApiController {
-        WebApiInfo _webApiInfo = new WebApiInfo();
+        LimoWebApiInfo _webApiInfo = new LimoWebApiInfo();
         private string __errMsg = string.Empty;
         private string __dtFormat = "yyyy-MM-dd HH:mm:ss";
         private string __dFormat = "yyyy-MM-dd";
@@ -162,7 +164,7 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                                 AgentCodeSrc = _item.AgentCodeSrc,
                                 LineGrp = _item.LineGrp,
                                 IsShareholder = _item.IsShareholder,
-                                AgentLevel = _item.AgentLevel,
+                                AgentLevel = _item.AgentLevel.GetValueOrDefault(),
                                 MarketLevelType = _item.MarketLevelType,
                                 StopExp = _item.StopExp.ToString(),
                                 PhoneNo = _item.PhoneNo,
@@ -204,7 +206,7 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                                         wSMSGrp = Telitem.wSMSGrp,
                                         wDialCode = Telitem.wDialCode,
                                         wTel = Telitem.wTel,
-                                        wSeq = Telitem.wSeq
+                                        wSeq = Telitem.wSeq.GetValueOrDefault()
                                     });
                                 }
                             }
@@ -328,7 +330,7 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                                         wSMSGrp = Telitem.wSMSGrp,
                                         wDialCode = Telitem.wDialCode,
                                         wTel = Telitem.wTel,
-                                        wSeq = Telitem.wSeq
+                                        wSeq = Telitem.wSeq.GetValueOrDefault()
                                     });
                                 }
                             }

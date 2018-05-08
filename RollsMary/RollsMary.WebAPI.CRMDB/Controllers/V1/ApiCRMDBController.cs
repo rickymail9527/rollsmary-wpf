@@ -1,16 +1,18 @@
-﻿using RollsMary.Data.DataContext.WebApiContext;
-using RollsMary.Data.Infos.WebApi;
-using RollsMary.Data.RequestModels.WebApi;
+﻿//using RollsMary.Data.DataContext.WebApiContext;
+//using RollsMary.Data.Infos.WebApi;
+//using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.WebAPI.CRMDB.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
+using RollsMary.WebAPI.CRMDB.DataContext;
+using RollsMary.WebAPI.CRMDB.Service;
 
 namespace RollsMary.WebAPICRMDB.Controllers.V1 {
 
     public class ApiCRMDBController : ApiController {
-        WebApiInfo _webApiInfo = new WebApiInfo();
+        CrmDBWebApiInfo _webApiInfo = new CrmDBWebApiInfo();
         private string __errMsg = string.Empty;
 
         [HttpPost]
@@ -32,7 +34,7 @@ namespace RollsMary.WebAPICRMDB.Controllers.V1 {
                         _isValid = false;
                     }
                 } else if (_rp == null) {
-                    _rtn.wSuccess = false;
+                    _rtn.wSuccess = false;  
                     _rtn.wMsg += "Missing All parameters;";
                     _isValid = false;
                 }
@@ -442,6 +444,7 @@ namespace RollsMary.WebAPICRMDB.Controllers.V1 {
             return _rtn;
         }
 
+
         //  9.0 Get 對上 x 次的入場記錄
         [HttpPost]
         public AgentSummaryPlaceLst GetAgentInHouseSummary(CRMDB_GetAgentInHouseSummaryRt _rp) {
@@ -634,6 +637,7 @@ namespace RollsMary.WebAPICRMDB.Controllers.V1 {
             return _rtn;
         }
         // 12.0 跟進組別
+
 
         [HttpPost]
         public CRMDB_GetAgentFollowLst GetAgentFollow(CRMDB_GetAgentFollowRt _rp) {
