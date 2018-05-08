@@ -66,7 +66,7 @@
                                     <Run Text="{Binding ActionBookingHelicopterResultData.pBookingHeliResult.wChangeOrderCount}" />
                                 </TextBlock>
                             </StackPanel>
-                            <TextBlock Style="{StaticResource TextStyle_Data}">
+                            <TextBlock Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center">
                                 <Run Text="{x:Static lang:Lang.wBookingRefNo}" />
                                 <Run Text="{Binding TicketNo}" />
                             </TextBlock>
@@ -74,7 +74,8 @@
                                 Margin="10,0,0.4,-0.4"
                                 Command="{Binding CopyOrder}"
                                 ToolTip="{x:Static lang:Lang.global_txtCopy}"
-                                Visibility="{Binding IsShowCopy}">
+                                Visibility="{Binding IsShowCopy}"
+                                VerticalAlignment="Center">
                                 <TextBlock Style="{StaticResource FontAwesome}">
                                     <Run Text="&#xf055;" />
                                     <Run Text="{x:Static lang:Lang.global_txtCopy}" />
@@ -83,6 +84,7 @@
                             <TextBlock
                                 Margin="10,0,0,0"
                                 Foreground="Red"
+                                VerticalAlignment="Center"
                                 Style="{StaticResource TextStyle_Data}"
                                 Text="{Binding AddionalExpInProgressMsg}" />
                         </DockPanel>

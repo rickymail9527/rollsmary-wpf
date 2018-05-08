@@ -2136,4 +2136,11 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSMSIntroduceFollowStaffTemplateType" Method="GetSMSIntroduceFollowStaffTemplateType">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetSMSIntroduceFollowStaffTemplateTypeResult">
+      <Column Name="wTemplateType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIsNeedSend" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

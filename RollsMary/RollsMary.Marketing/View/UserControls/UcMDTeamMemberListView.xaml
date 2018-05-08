@@ -379,7 +379,7 @@
                             </DataGridTextColumn.HeaderStyle>
                         </DataGridTextColumn>
 
-                        <DataGridTextColumn Binding="{Binding wDinnerMeetingInCompleteRatio}" Header="{x:Static lang:Lang.txtDinnerMeetingInCompleteRatio}">
+                        <DataGridTextColumn Binding="{Binding wDinnerMeetingInCompleteRatio}" Header="{x:Static lang:Lang.txtDinnerMeetingInCompleteRatio_Percent}">
                             <DataGridTextColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -389,7 +389,7 @@
                             </DataGridTextColumn.HeaderStyle>
                         </DataGridTextColumn>
 
-                        <DataGridTextColumn Binding="{Binding wAgentLossRatio}" Header="{x:Static lang:Lang.txtAgentLossRatio}">
+                        <DataGridTextColumn Binding="{Binding wAgentLossRatio}" Header="{x:Static lang:Lang.txtAgentLossRatio_Percent}">
                             <DataGridTextColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -399,7 +399,7 @@
                             </DataGridTextColumn.HeaderStyle>
                         </DataGridTextColumn>
 
-                        <DataGridTextColumn Binding="{Binding wCreditUsageRatio}" Header="{x:Static lang:Lang.txtCreditUsageRatio}">
+                        <DataGridTextColumn Binding="{Binding wCreditUsageRatio}" Header="{x:Static lang:Lang.txtCreditUsageRatio_Percent}">
                             <DataGridTextColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -409,7 +409,7 @@
                             </DataGridTextColumn.HeaderStyle>
                         </DataGridTextColumn>
 
-                        <DataGridTextColumn Binding="{Binding wNonFollowBookingRatio}" Header="{x:Static lang:Lang.txtNonFollowBookingRatio}">
+                        <DataGridTextColumn Binding="{Binding wNonFollowBookingRatio}" Header="{x:Static lang:Lang.txtNonFollowBookingRatio_Percent}">
                             <DataGridTextColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -419,7 +419,7 @@
                             </DataGridTextColumn.HeaderStyle>
                         </DataGridTextColumn>
 
-                        <DataGridTextColumn Binding="{Binding wActiveAgentInfoCompleteRatio}" Header="{x:Static lang:Lang.txtActiveAgentInfoCompleteRatio}">
+                        <DataGridTextColumn Binding="{Binding wActiveAgentInfoCompleteRatio}" Header="{x:Static lang:Lang.txtActiveAgentInfoCompleteRatio_Percent}">
                             <DataGridTextColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />

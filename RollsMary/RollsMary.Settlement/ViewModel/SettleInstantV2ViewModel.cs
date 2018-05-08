@@ -808,7 +808,7 @@ namespace RollsMary.Settlement.ViewModel {
                     //wYear = YearMonthVM.YearMth.Substring(0, 4),
                     //wMonth = YearMonthVM.YearMth.Substring(4, 2),
                     wCurrCode = "",
-                    //HideColumns = "2,3",
+                    HideColumns = "2,4",
                     ListViewHeight = 200,
                     VisYearMth = Visibility.Collapsed,
                     VisComboCurrency = Visibility.Collapsed,
@@ -1019,6 +1019,9 @@ namespace RollsMary.Settlement.ViewModel {
             if (__rtnStatus != "OK") {
                 ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
                 return false;
+            } else if (UcMthEndFxRateVM.MthEndFxRateLst == null || UcMthEndFxRateVM.MthEndFxRateLst.Count() == 0) {
+                ShowMessage(DialogType.Caution, Lang.txtInvalidFxRate + Lang.global_txtPreparing);
+                return false;
             } else if (__curYearMth != YearMonthVM.YearMth) {
                 MessageBox.Show(Lang.txtHasPeriodUpdate);
                 return false;
@@ -1044,6 +1047,15 @@ namespace RollsMary.Settlement.ViewModel {
                 return false;
             }
             return base.Before_SaveCommand();
+        }
+
+        public override bool Before_PreviewCommand() {
+            if (UcMthEndFxRateVM.MthEndFxRateLst == null || UcMthEndFxRateVM.MthEndFxRateLst.Count() == 0) {
+                ShowMessage(DialogType.Caution, Lang.txtInvalidFxRate + Lang.global_txtPreparing);
+                return false;
+            }
+
+            return base.Before_PreviewCommand();
         }
         public override void Run_SavePrintCommand() {
             base.Run_SaveCommand();
@@ -1203,9 +1215,9 @@ namespace RollsMary.Settlement.ViewModel {
                 _pLst.Add(new SettlementCurrList() {
                     wTableType = "",
                     wCurr = _data.wCurrCode,
-                    wFxRate = _data.wFxRate.ToString(),
+                    wFxRate = "1",
                     wFxRateDivide = _data.wFxRateDivide.ToString(),
-                    wFxRateDaily = _data.wFxRateDaily.ToString(),
+                    wFxRateDaily = "1",
                     wFxRateDivideDaily = _data.wFxRateDivideDaily.ToString(),
                     wToCurr = _data.wToCurrCode
                 });
@@ -1341,7 +1353,8 @@ namespace RollsMary.Settlement.ViewModel {
                         wCurrCode = _data.wCurrCode,
                         wCommRate = _data.wCommRate,
                         wCommRate_MI = _data.wCommRate_MI,
-                        wDrinkRate = _data.wDrinkRate
+                        wDrinkRate = _data.wDrinkRate,
+                        wSettleCurrCode = _data.wSettleCurrCode
                     });
                 }
             }
@@ -1361,7 +1374,8 @@ namespace RollsMary.Settlement.ViewModel {
                         wCurrCode = _data.wCurrCode,
                         wCommRate = _data.wCommRate,
                         wCommRate_MI = _data.wCommRate_MI,
-                        wDrinkRate = _data.wDrinkRate
+                        wDrinkRate = _data.wDrinkRate,
+                        wSettleCurrCode = _data.wSettleCurrCode
                     });
                 }
             }

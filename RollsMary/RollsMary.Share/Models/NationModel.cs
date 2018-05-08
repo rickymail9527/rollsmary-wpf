@@ -5,6 +5,8 @@ namespace RollsMary.Share.Models {
     public class NationModel {
         public string wAgentCodeIn { get; set; }
 
+        public string wNationality { get; set; }
+
         public string wProvinceCode { get; set; }
 
         public string wCountyCode { get; set; }

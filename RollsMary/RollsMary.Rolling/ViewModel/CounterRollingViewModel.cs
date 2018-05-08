@@ -2098,6 +2098,9 @@ namespace RollsMary.Rolling.ViewModel {
             string.Concat("\r\n Log wCIOUAmount : ", wCIOUAmount) +
             string.Concat("\r\n Log wIOUAmount : ", wIOUAmount) +
             string.Concat("\r\n Log wMTHINTAmount : ", wMTHINTAmount) +
+            string.Concat("\r\n Log wNationality : ", UcAgentVM.AgentData.wNationality) +
+            string.Concat("\r\n Log wProvinceCode : ", UcNationVM.EnteredProvince == null ? "" : UcNationVM.EnteredProvince.wCountryCode ?? "") +
+            string.Concat("\r\n Log wIsSkipNation : ", wIsSkipNation) +
             "\r\n"
             );
 
@@ -2232,6 +2235,9 @@ namespace RollsMary.Rolling.ViewModel {
                 string.Concat("\r\n Log wCIOUAmount : ", wCIOUAmount) +
                 string.Concat("\r\n Log wIOUAmount : ", wIOUAmount) +
                 string.Concat("\r\n Log wMTHINTAmount : ", wMTHINTAmount) +
+                string.Concat("\r\n Log wNationality : ", UcAgentVM.AgentData.wNationality) +
+                string.Concat("\r\n Log wProvinceCode : ", UcNationVM.EnteredProvince == null ? "" : UcNationVM.EnteredProvince.wCountryCode ?? "") +
+                string.Concat("\r\n Log wIsSkipNation : ", wIsSkipNation) +
                 "\r\n"
                 );
 
@@ -2273,6 +2279,7 @@ namespace RollsMary.Rolling.ViewModel {
                     _nationModel.wUpdDt = DateTime.UtcNow.AddHours(8);
                     _nationModel.wAuthBy = base.UpdateAuthRid ?? 0;
                     _nationModel.wActionType = _action;
+                    _nationModel.wNationality = UcAgentVM.AgentData.wNationality;
                 }
 
 
@@ -2342,6 +2349,9 @@ namespace RollsMary.Rolling.ViewModel {
                     string.Concat("\r\n Log wCIOUAmount : ", wCIOUAmount) +
                     string.Concat("\r\n Log wIOUAmount : ", wIOUAmount) +
                     string.Concat("\r\n Log wMTHINTAmount : ", wMTHINTAmount) +
+                    string.Concat("\r\n Log wNationality : ", _nationModel.wNationality) +
+                    string.Concat("\r\n Log wProvinceCode : ", _nationModel.wProvinceCode) +
+                    string.Concat("\r\n Log wIsSkipNation : ", _RollTranDtl.wIsSkipNation) +
                     "\r\n"
                     );
 
@@ -2386,13 +2396,17 @@ namespace RollsMary.Rolling.ViewModel {
                                 wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + _afrp.wLst.Select(s => s.wTeamName).FirstOrDefault() ?? "" + "-" + _afrp.wLst.Select(s => s.wUsrCName).FirstOrDefault() ?? ""),
                                 wADAccounts = _ADAccount
                             });
+
+                            if (!string.IsNullOrEmpty(_afrp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault())) {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+                                SendIntroduceFollowStaffSMS(_afrp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault());
+                            }
                         }
 
                         LoadData(true);
 
 
                         if (_RollTranDtl.wTelbSessionID != null && _RollTranDtl.wSetType == "KEY") {
-                            long? _SessionID = (_RollTranDtl.wTelbSessionID ?? -1);
+                            //long? _SessionID = (_RollTranDtl.wTelbSessionID ?? -1);
 
                             UpdateTelbStatusRt _utsRt = new UpdateTelbStatusRt {
                                 pCompNo = LoginInfo.wCompNo,
@@ -2401,7 +2415,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 pTelebetRid = wTelebetRid,
                                 pOperateType = "CAGE",
                                 pTelbCustId = wTelbCustomerID,
-                                pSessionID = _SessionID,
+                                pSessionID = _RollTranDtl.wTelbSessionID,
                                 pRollTranID = _rtn.wRollTranRID,
                                 pRolling = _RollTranDtl.wRolling,
                                 pRtnStatus = 'S',
@@ -2921,12 +2935,16 @@ namespace RollsMary.Rolling.ViewModel {
                                 wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + _afrp.wLst.Select(s => s.wTeamName).FirstOrDefault() ?? "" + "-" + _afrp.wLst.Select(s => s.wUsrCName).FirstOrDefault() ?? ""),
                                 wADAccounts = _ADAccount
                             });
+
+                            if (!string.IsNullOrEmpty(_afrp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault())) {//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
+                                SendIntroduceFollowStaffSMS(_afrp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault());
+                            }
                         }
 
                         LoadData(true);
 
                         if (_RollTranDtl.wTelbSessionID != null && _RollTranDtl.wSetType == "KEY") {
-                            long? _SessionID = (_RollTranDtl.wTelbSessionID ?? -1);
+                            //long? _SessionID = (_RollTranDtl.wTelbSessionID ?? -1);
 
                             UpdateTelbStatusRt _utsRt = new UpdateTelbStatusRt {
                                 pCompNo = LoginInfo.wCompNo,
@@ -2935,7 +2953,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 pTelebetRid = wTelebetRid,
                                 pOperateType = "CAGE",
                                 pTelbCustId = wTelbCustomerID,
-                                pSessionID = _SessionID,
+                                pSessionID = _RollTranDtl.wTelbSessionID,
                                 pRollTranID = _rtn_wRollTranRID,
                                 pRolling = _RollTranDtl.wRolling,
                                 pRtnStatus = 'S',
@@ -3133,6 +3151,37 @@ namespace RollsMary.Rolling.ViewModel {
                 BaseSetSMS(smsModelList);
             });
 
+        }
+
+        private async void SendIntroduceFollowStaffSMS(string pAgentCodeIn) {
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_INTRODUCE_FOLLOWSTAFF", "") == "Y") {
+                GetSMSIntroduceFollowStaffTemplateTypeRp _rp = await __repository.GetSMSIntroduceFollowStaffTemplateType(new GetSMSIntroduceFollowStaffTemplateTypeRt() {
+                    pAgentCodeIn = pAgentCodeIn
+                });
+                if (_rp.msg == "OK") {
+                    GetSMSIntroduceFollowStaffTemplateTypeResult _result = new GetSMSIntroduceFollowStaffTemplateTypeResult();
+                    if (_rp.wLst.Count() > 0) {
+                        _result = _rp.wLst.FirstOrDefault();
+                    }
+
+                    if (_result.wIsNeedSend == "Y") {
+                        List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+
+                        SetSMSModel _smsModel = new SetSMSModel();
+                        _smsModel.wAgentCodeIn = pAgentCodeIn;
+                        _smsModel.SMSType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF;
+                        _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                        _smsModel.ActionType = 'I';
+                        _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                        _smsModel.pResult = _result.wTemplateType;
+                        smsModelList.Add(_smsModel);
+                        BaseSetSMS(smsModelList);
+                    }
+
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                }
+            }
         }
 
         private void SetSlip(GetRollTranDtlByTranNoResult RollTranDtl) {

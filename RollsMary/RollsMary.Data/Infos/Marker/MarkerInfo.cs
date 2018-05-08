@@ -1422,6 +1422,45 @@ namespace RollsMary.Data.Infos.Marker {
         }
         #endregion
 
+        public List<GetTelebetAgentWalletTranByRowIDResult> GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt, ref string pMsg) {
+            List<GetTelebetAgentWalletTranByRowIDResult> _rtnList = new List<GetTelebetAgentWalletTranByRowIDResult>();
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTelebetAgentWalletTranByRowID(pRt.pRowID).ToList();
+                }
+                pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+        public long SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+            SetProcessTelebetAgentWalletTranResult _rst = new SetProcessTelebetAgentWalletTranResult();
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTelebetAgentWalletTranByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rst = _dc.SetProcessTelebetAgentWalletTran(pXML, pRt.bMainCompNo, 0, pRt.pNonceToken, 'Y', ref pErrCode, ref pMsg).FirstOrDefault();
+                    _rtnRowId = _rst == null ? 0 : _rst.RowID;
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         //Move to Base
         //public string GetCentroidPersonCheckHTML(GetCentroidPersonCheckHTMLRt pRt, ref string pMsg) {
         //    //GetCentroidPersonCheckHTMLRp _rtn = new GetCentroidPersonCheckHTMLRp();

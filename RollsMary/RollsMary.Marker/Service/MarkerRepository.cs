@@ -1015,5 +1015,32 @@ namespace RollsMary.Marker.Service {
             }
             return _rtn;
         }
+        public GetTelebetAgentWalletTranByRowIDRp GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt) {
+            GetTelebetAgentWalletTranByRowIDRp _rtn = new GetTelebetAgentWalletTranByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetTelebetAgentWalletTranByRowID(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetProcessTelebetAgentWalletTranRp SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt) {
+            SetProcessTelebetAgentWalletTranRp _rtn = new SetProcessTelebetAgentWalletTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.SetProcessTelebetAgentWalletTran(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }

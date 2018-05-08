@@ -50,6 +50,8 @@ namespace RollsMary.Accounting.Service {
         GetAccountingIncomeItemRp GetAccountingIncomeItem(GetAccountingIncomeItemRt pRt);
         Task<GetAccountingIncomeItemRp> GetAccountingIncomeItemAsync(GetAccountingIncomeItemRt pRt);
         Task<GetAccountingIncomeLstRp> GetAccountingIncomeLstAsync(GetAccountingIncomeLstRt pRt);
+        Task<GetAccountingIncomeLstByGrpRp> GetAccountingIncomeLstByGrpAsync(GetAccountingIncomeLstByGrpRt pRt);
+        GetAccountingIncomeLstByGrpRp GetAccountingIncomeLstByGrp(GetAccountingIncomeLstByGrpRt pRt);
         GetAccountingIncomeLstRp GetAccountingIncomeLst(GetAccountingIncomeLstRt pRt);
         GetAccountingIncomeRp GetAccountingIncome(GetAccountingIncomeRt pRt);
         Task<GetAccountingIncomeRp> GetAccountingIncomeAsync(GetAccountingIncomeRt pRt);

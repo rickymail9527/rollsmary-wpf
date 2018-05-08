@@ -7,6 +7,8 @@ using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.IM.Helper;
+using RollsMary.Share.IM.Service;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -65,7 +67,45 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public ObservableCollection<RoomResponseModel> RoomResponseLst {
             get { return __roomResponseLst ?? (__roomResponseLst = new ObservableCollection<RoomResponseModel>()); }
             private set { this.SetValue(ref __roomResponseLst, value); }
+
         }
+
+        #region WeChat
+        private bool __isIMChatOpened;
+        public bool IsIMChatOpened {
+            get { return __isIMChatOpened; }
+            set { this.SetValue(ref __isIMChatOpened, value); }
+        }
+
+        public string IMChatDeptColor => DeptLst.GetDeptColor(this.IMChatDept);
+
+        private string __imChatDept;
+        public string IMChatDept {
+            get { return __imChatDept?.Trim(); }
+            set {
+                this.SetValue(ref __imChatDept, value);
+                this.NotifyPropertyChanged(nameof(IMChatDeptColor));
+            }
+        }
+
+        private string __imChatNickName;
+        public string IMChatNickName {
+            get { return __imChatNickName; }
+            set { this.SetValue(ref __imChatNickName, value); }
+        }
+
+        private string __imChatMessage;
+        public string IMChatMessage {
+            get { return __imChatMessage; }
+            set { this.SetValue(ref __imChatMessage, value); }
+        }
+
+        private ulong __unreadMessageCount;
+        public ulong UnreadMessageCount {
+            get { return __unreadMessageCount; }
+            set { this.SetValue(ref __unreadMessageCount, value); }
+        }
+        #endregion
 
         public RoomResponseViewModel() {
             this.__repositoty = new BookingRepository();
@@ -73,6 +113,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.RollingLst.Add(new RollingModel(this.AgentCodeIn) { Date = DateTime.Now.Date });
             this.RollingLst.Add(new RollingModel(this.AgentCodeIn) { Date = DateTime.Now.Date.AddMonths(-1) });
             this.RollingLst.Add(new RollingModel(this.AgentCodeIn) { Date = DateTime.Now.Date.AddMonths(-2) });
+
+
         }
 
         public ICommand RoomResponseSaveCommand {
@@ -165,6 +207,21 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
+        private void OnPropertyChanged(object sender, PropertyChangedEventArgs e) {
+            var _roomResponse = sender as RoomResponseModel;
+            if (_roomResponse != null) {
+                switch (e.PropertyName) {
+                    case nameof(_roomResponse.RoomTypeRid):
+                    case nameof(_roomResponse.CheckInDate):
+                    case nameof(_roomResponse.CheckOutDate):
+                        this.LoadHotelRoomAmount(_roomResponse);
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
         public void RoomResponseVisibleChanged(Visibility visibility) {
             this.__isVisible = visibility == Visibility.Visible;
 
@@ -172,6 +229,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 this.LoadRollingSummary();
 
             this.LoadDeptResponseRoom();
+
+            if (this.__isVisible)
+                this.LoadLastMessage(RequestNo);
         }
 
         public void CreateRoomResponse() {
@@ -288,21 +348,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 if (rp.wLst?.Length > 0) {
                     var list = rp.wLst.Select(result => this.ConvertToRoomResponseModel(result)).Where(item => item != null);
                     this.RoomResponseLst.AddRange(list);
-                }
-            }
-        }
 
-        private void OnPropertyChanged(object sender, PropertyChangedEventArgs e) {
-            var _roomResponse = sender as RoomResponseModel;
-            if (_roomResponse != null) {
-                switch (e.PropertyName) {
-                    case nameof(_roomResponse.RoomTypeRid):
-                    case nameof(_roomResponse.CheckInDate):
-                    case nameof(_roomResponse.CheckOutDate):
-                        this.LoadHotelRoomAmount(_roomResponse);
-                        break;
-                    default:
-                        break;
                 }
             }
         }
@@ -330,6 +376,21 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     });
                 }
             }
+        }
+
+        public async void LoadLastMessage(string requestno) {
+            var xmpp = XMPPChatService.GetSingleton();
+            var msg = await Task.Factory.StartNew(() => xmpp.GetLastMessageInChatRoom(XMPPHelper.GetRoomStr("roomchat_" + requestno)));
+            if (msg != null) {
+                var dept = "";
+                var userid = "";
+                var name = "";
+                xmpp.ProccessMessage(msg.toJIDResource, ref dept, ref userid, ref name);
+                IMChatNickName = name + ": ";
+                IMChatDept = dept;
+                IMChatMessage = msg.body;
+            }
+            //IMChatNickName = "test";
         }
 
         private SetDeptResponseRoomRp SaveDeptResponseRoom(RoomResponseModel pRoomResponse, char pActionType) {

@@ -45,10 +45,11 @@
                     b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                     b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                     <!--  資本資料  -->
-                    <Border Margin="0,0,0,5" Style="{StaticResource BorderStyle_Header}">
-                        <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtBasicInfo}" />
-                    </Border>
-                    <StackPanel Orientation="Horizontal">
+                    <StackPanel Visibility="{Binding IsVisBasicInfo, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Border Margin="0,0,0,5" Style="{StaticResource BorderStyle_Header}">
+                            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtBasicInfo}" />
+                        </Border>
+                        <StackPanel Orientation="Horizontal" >
                         <StackPanel>
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentCode}" />
@@ -58,14 +59,6 @@
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtName}" />
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding AgentSummaryData.wCName}" />
 
-                                <TextBlock
-                                    Margin="10,0,0,0"
-                                    Style="{StaticResource LabelStyle}"
-                                    Text="{x:Static lang:Lang.txtNickName}" />
-                                <TextBox
-                                    Width="100"
-                                    Style="{StaticResource TextBoxStyle}"
-                                    Text="{Binding AgentSummaryData.wNickName}" />
                             </StackPanel>
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                 <!--OP#12731 - 代理,玩家及股東級別
@@ -167,10 +160,10 @@
                                     ItemsSource="{x:Static opt:SexOptLst.Options}"
                                     SelectedItem="{Binding Path=AgentExtByAgentCodeIn.wMDBossSex, Converter={StaticResource StatusConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}"
                                     SelectedValuePath="Key" />
-                                
-                              
+
+
                             </StackPanel>
-                            
+
 
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAgentTypeRemark}" />
@@ -192,15 +185,26 @@
                                 <uc:UcPhotoView DataContext="{Binding UcPhotoVM}" />
                             </Border>
                         </WrapPanel>
-                        <!--</toolkit:BusyIndicator>-->
+                    </StackPanel>
+                    <!--</toolkit:BusyIndicator>-->
                     </StackPanel>
 
-                    <!--  聯絡資料  -->
+                    <!--  戶口資料  -->
                     <StackPanel Margin="0,10,0,10" Visibility="{Binding IsVisContactDetail, Converter={StaticResource BoolToVisibilityConverter}}">
                         <Border Margin="0,0,0,5" Style="{StaticResource BorderStyle_Header}">
-                            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtAgentContactDetail}" />
+                            <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.global_txtAgentInfo}" />
                         </Border>
                         <StackPanel>
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock
+                                        Margin="10,0,0,0"
+                                        Style="{StaticResource LabelStyle}"
+                                        Text="{x:Static lang:Lang.txtNickName}" />
+                                <TextBox
+                                        Width="100"
+                                        Style="{StaticResource TextBoxStyle}"
+                                        Text="{Binding AgentSummaryData.wNickName}" />
+                            </StackPanel>
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEmail}" />
                                 <TextBox

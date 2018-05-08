@@ -1,16 +1,14 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections.ObjectModel;
 
 namespace RollsMary.Base.BaseService {
     public partial class GetMDAgentList_MDD_V2Result {
-        private List<GetFollowTeamMember_ByAgentCodeInResult> _GetFollowTeamMember_ByAgentCodeInLst;
-        public List<GetFollowTeamMember_ByAgentCodeInResult> GetFollowTeamMember_ByAgentCodeInLst {
-            get {
-
-                return _GetFollowTeamMember_ByAgentCodeInLst;
-            }
+        private ObservableCollection<GetFollowTeamMember_ByAgentCodeInResult> _GetFollowTeamMember_ByAgentCodeInLst;
+        public ObservableCollection<GetFollowTeamMember_ByAgentCodeInResult> GetFollowTeamMember_ByAgentCodeInLst {
+            get { return _GetFollowTeamMember_ByAgentCodeInLst; }
             set {
+                if (GetFollowTeamMember_ByAgentCodeInLst == value) return;
                 _GetFollowTeamMember_ByAgentCodeInLst = value;
-
+                RaisePropertyChanged("GetFollowTeamMember_ByAgentCodeInLst");
             }
         }
 

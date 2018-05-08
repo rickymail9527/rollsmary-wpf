@@ -52,15 +52,19 @@ namespace CRM.Share.Global.OptionLst {
             GetRoute_ShareResult[] _lst = null;
 
             if (__routeLst?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __routeLst.Where(item => item.wStatus == 'A' && item.wVehicle == "FERRY")?.ToArray();
-                } else {
+                if (isIncludeTerminate) {
                     _lst = __routeLst.Where(item => item.wVehicle == "FERRY")?.ToArray();
+                } else {
+                    _lst = __routeLst.Where(item => item.wStatus == 'A' && item.wVehicle == "FERRY")?.ToArray();
                 }
                 _roueLst.AddRange(_lst?.OrderBy(item => item.wRouteFromCode).ThenBy(item => item.wRouteTo)
                         .Select(item => new Option { Title = item.wRouteFromCode + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteToCode + ", " + item.wRouteFrom + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteTo, Key = item.RowID.ToString() }));
             }
             return _roueLst;
+        }
+
+        public static Option GetFerryRoute(long pRouteRid) {
+            return GetFerryRouteLst(true)?.FirstOrDefault(item => item.Key == pRouteRid.ToString());
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]

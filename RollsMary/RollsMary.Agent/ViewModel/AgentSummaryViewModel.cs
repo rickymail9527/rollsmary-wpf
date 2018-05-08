@@ -278,6 +278,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowTelNoColumnCommand = new RelayCommand(OnShowTelNoColumnCommand);
             ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
             Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
+            ShowECommunicationCommand = new RelayCommand(OnShowECommunicationCommand);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
         }
@@ -333,6 +334,9 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowIVRStatusCommand { get; private set; }
 
         public RelayCommand Agent_SelectionChangedCommand { get; private set; }
+
+        public RelayCommand ShowECommunicationCommand { get; private set; }
+
         private ICommand __RemarkHisListCommand;
 
         public ICommand RemarkHisListCommand {
@@ -3568,6 +3572,8 @@ namespace RollsMary.Agent.ViewModel {
             IsBusy = false;
         }
 
+
+
         private void EditAuthData(object pRecord) {
             var obj = (GetAgentSummary_AgentAuthResult)pRecord;
             string _helpKey = "EditAgent";
@@ -4119,6 +4125,30 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private void OnShowECommunicationCommand()
+        {
+            AuthorizedModel _Authorized = __Authorized;
+            __Authorized = null;
+
+           // SearchStr = "查數易 - 地址";
+            Check_ActionCodeProcess("VIEW", new ModelBase { bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION, bType = "ShoweCommunication" }, ViewModelCode.AGENT_ECOMMUNICATION, _Authorized);
+           // SearchStr = "";
+
+            //// GetAgentSummaryResult data = AgentSummaryData;
+            //CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView), "",
+            //        new ModelBase()
+            //        {
+            //            bRowID = AgentSummaryData.RowID,
+            //            // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
+            //            bAgentCodeIn = CreditControlAgent.wAgentCodeIn,
+            //            bData = AgentSummaryData,
+            //            bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION
+                    
+            //        },
+            //       true, ActionType.EDIT);
+        }
+
+
         private void Set_AgentRelation(Char pOtherAgent) {
             if (CreditControlAgent != null) {
                 if (CreatePopup(typeof(Base.View.Popup.PopupAgentRelateView).Module.Name,
@@ -4265,6 +4295,22 @@ namespace RollsMary.Agent.ViewModel {
                     break;
                 case "AGENTDTL":
                     CreatePage(typeof(AgentDtlView).Module.Name, typeof(AgentDtlView).FullName, "AGENTDTL", pParam, pParam.bActionType);
+                    break;
+
+                case ViewModelCode.AGENT_ECOMMUNICATION:
+                 
+                        CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView), "",
+                            new ModelBase()
+                            {
+                                bRowID = AgentSummaryData.RowID,
+                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
+                                bAgentCodeIn = CreditControlAgent.wAgentCodeIn,
+                                bData = AgentSummaryData,
+                                bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION
+
+                            },
+                           true, ActionType.EDIT);
+                    
                     break;
             }
         }

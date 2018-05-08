@@ -2,11 +2,11 @@
     x:Class="CRM.Booking.View.BookingFerryDtlView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:editors="http://wpfcontrols.com/"
-    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -64,7 +64,7 @@
                     </Button>
                     <TextBlock Foreground="Red" Style="{StaticResource TextStyle_Data}" Text="{Binding AddionalExpInProgressMsg}" />
                 </DockPanel>
-                <StackPanel DockPanel.Dock="Top" IsEnabled="{Binding IsucCounterEnable}">
+                <StackPanel DockPanel.Dock="Top" IsEnabled="{Binding IsCounterViewEnable}">
                     <ucShare:UcDebitDateView DataContext="{Binding UcDebitDateVM}" />
                     <ucShare:UcStrCounterAndAccountView Margin="0,10" DataContext="{Binding UcStrCounterAndAccountVM}" />
                     <ucShare:UcTravelPackageView DataContext="{Binding UcTravelPackageVM}" />
@@ -93,7 +93,6 @@
                         <TextBox
                             Width="220"
                             Margin="5,0,0,0"
-                            IsEnabled="True"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding BookingFerryResult.wReceiptNo}" />
                         <Button
@@ -123,7 +122,6 @@
                         <TextBox
                             Width="220"
                             Margin="5,0,0,0"
-                            IsEnabled="True"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding BookingFerryResult.wOrderNo}" />
                         <TextBlock Style="{StaticResource LabelStyle}">
@@ -262,7 +260,6 @@
                             Margin="5,0,0,0"
                             CharacterCasing="Upper"
                             DisplayMember="Title"
-                            IsEnabled="True"
                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                             Provider="{Binding ShipSupplierSuggestionProvider, Mode=OneWay, IsAsync=True}"
                             Text="{Binding SupplierName, Mode=TwoWay}"
@@ -279,7 +276,6 @@
                         <TextBox
                             Width="220"
                             Margin="5,0,0,0"
-                            IsEnabled="True"
                             Style="{StaticResource TextBoxStyle}"
                             Text="{Binding Cost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                     </StackPanel>
@@ -383,7 +379,7 @@
                             Margin="15,0"
                             Command="{Binding AddPassengerCommand}"
                             Style="{StaticResource GridAddButton}"
-                            IsEnabled="{Binding IsClientEnable}" />
+                            IsEnabled="{Binding PassengerGridStatusHandler.AddVisibility}" />
                         <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wClientInfo}" />
                     </DockPanel>
                     <Rectangle Margin="0,5" Fill="Black" Height="2" />
@@ -427,14 +423,14 @@
                     </b:ListViewEx>
                 </StackPanel>
 
-                <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0" IsEnabled="{Binding IsVoucherEnable}">
+                <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0">
                     <DockPanel>
                         <Button
+                            DockPanel.Dock="Right"
                             Margin="15,0"
                             Command="{Binding AddVoucherCommand}"
-                            DockPanel.Dock="Right"
                             Style="{StaticResource GridAddButton}"
-                            Visibility="{Binding VoucherGridStatusHandler.AddVisibility, Converter={StaticResource VisiblityConverter}}" />
+                            IsEnabled="{Binding VoucherGridStatusHandler.AddVisibility}" />
                         <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wVoucher}" />
                     </DockPanel>
                     <Rectangle Margin="0,5" Fill="Black" Height="2" />
@@ -445,14 +441,14 @@
                         SelectionMode="Single">
                         <b:ListViewEx.View>
                             <GridView>
-                                <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding VoucherGridStatusHandler.DeleteVisibility}" Header="">
+                                <GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <Button
                                                 Command="{Binding Path=DataContext.RemoveVoucherCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
                                                 CommandParameter="{Binding}"
                                                 Style="{StaticResource ButtonStyle_ListView_Del}"
-                                                Visibility="{Binding wStatus, Converter={StaticResource CRMBookingIsDisableStatusConverter}}" />
+                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMBookingIsDisableStatusConverter}}"/>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -490,7 +486,7 @@
                             Margin="15,0"
                             Command="{Binding AddAllotmentCommand}"
                             Style="{StaticResource GridAddButton}"
-                            Visibility="{Binding AllotmentGridStatusHandler.AddVisibility, Converter={StaticResource VisiblityConverter}}" />
+                            IsEnabled="{Binding AllotmentGridStatusHandler.AddVisibility}" />
                         <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wTicketAllotments}" />
                     </DockPanel>
                     <Rectangle Margin="0,5" Fill="Black" Height="2" />

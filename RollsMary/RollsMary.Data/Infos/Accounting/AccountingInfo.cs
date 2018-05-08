@@ -682,7 +682,21 @@ namespace RollsMary.Data.Infos.Accounting {
             }
             return _rtnList;
         }
-
+        public List<GetAccountingIncomeLstByGrpResult> GetAccountingIncomeLstByGrp(GetAccountingIncomeLstByGrpRt pRt, ref string pMsg) {
+            List<GetAccountingIncomeLstByGrpResult> _rtnList = null;
+            try {
+                using (AccountingDepartmentDataContext _dc = new AccountingDepartmentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAccountingIncomeLstByGrp(pRt.pYearMth, pRt.pGroup, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
         public List<GetAccountingIncomeResult> GetAccountingIncome(GetAccountingIncomeRt pRt, ref string pMsg) {
             List<GetAccountingIncomeResult> _rtnList = null;
             try {

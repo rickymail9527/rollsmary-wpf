@@ -2195,6 +2195,22 @@ namespace CRM.Data.Infos.Inventory {
             }
         }
 
+        public List<GetStockInventoryTotalLstResult> GetStockInventoryTotalLst(GetStockInventoryTotalLstRt pRt, ref string pMsg) {
+            List<GetStockInventoryTotalLstResult> _rtnList = new List<GetStockInventoryTotalLstResult>();
+            try {
+                using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetStockInventoryTotalLst(pRt.pWarehouseRid, pRt.pItemRid, pRt.pCategoryRid, pRt.pAgentCodeIn, pRt.pLang, pRt.pStatus, pRt.pLotNo, pRt.pHadStockGoods, pRt.pPageNum, pRt.pPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetStockInventoryTotalLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetPurchaseDtlLstByItemResult> GetPurchaseDtlLstByItem(GetPurchaseDtlLstByItemRt pRt, ref string pMsg) {
             List<GetPurchaseDtlLstByItemResult> _rtnList = new List<GetPurchaseDtlLstByItemResult>();
             try {

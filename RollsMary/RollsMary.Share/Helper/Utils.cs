@@ -1331,7 +1331,7 @@ namespace RollsMary.Share {
             // prefer local are connection ip first
             var _niLst = System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces().Where(q => q.NetworkInterfaceType == System.Net.NetworkInformation.NetworkInterfaceType.Ethernet).ToList();
 
-            var _localAreaNetworkLst = _niLst.Where(q => q.Name.Equals("Local Area Connection") || q.Name.Equals(RollsMary.Share.Resources.Lang.txtLocalAreaNetwork));
+            var _localAreaNetworkLst = _niLst.Where(q => q.Name.Equals("Local Area Connection") || q.Name.Equals(Resources.Lang.txtLocalAreaNetwork));
             if (_localAreaNetworkLst.Any()) {
                 _niLst = _localAreaNetworkLst.ToList();
             }
@@ -1341,7 +1341,6 @@ namespace RollsMary.Share {
                     if (Regex.IsMatch(a.Address.ToString(), _IPv4Pattern)) {
                         return a.Address.ToString();
                     }
-
                 }
             }
 

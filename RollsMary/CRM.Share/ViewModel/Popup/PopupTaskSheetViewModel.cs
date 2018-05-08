@@ -125,10 +125,11 @@ namespace CRM.Share.ViewModel.Popup {
             if ((MessageBoxResult.OK == dialogResult)) {
                 SetTaskSheet();
                 if (base.Before_SaveCommand()) {
-                    Check_ActionCodeProcess("INSERT", new ModelBase() { bData = TaskSheetResultData, bActionType = ActionType.INSERT });
-                    if (SaveResults()) {
-                        Close(PopupResultType.Success);
-                    }
+                    Check_ActionCodeProcess("UPDATE", new ModelBase() { bData = TaskSheetResultData, bActionType = ActionType.INSERT }, this.FunctionCd);
+                    if (base.UpdateUserRid > 0)
+                        if (SaveResults()) {
+                            Close(PopupResultType.Success);
+                        }
                 }
             }
         }
@@ -175,7 +176,7 @@ namespace CRM.Share.ViewModel.Popup {
                 } else {
                     if (_rp != null && _rp.wLst.Count() > 0) {
                         TaskSheetResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
-
+                        ParamIn.bData = TaskSheetResultData;
                         //if (ParamIn.bActionType == ActionType.INSERT)
                         //    LoadTaskSheet(_rp.wLst.FirstOrDefault().RowID);
                     }

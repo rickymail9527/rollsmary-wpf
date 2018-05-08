@@ -132,5 +132,7 @@ namespace RollsMary.Marker.Service {
         Task<SetIOUTranRoveRefNoRp> SetIOUTranRoveRefNo(SetIOUTranRoveRefNoRt pRt);
 
         Task<GetIOUTranForRoveRefNoRp> GetIOUTranForRoveRefNo(GetIOUTranForRoveRefNoRt pRt);
+        GetTelebetAgentWalletTranByRowIDRp GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt);
+        SetProcessTelebetAgentWalletTranRp SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt);
     }
 }

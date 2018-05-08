@@ -266,13 +266,15 @@ namespace RollsMary.Marker.ViewModel {
                 wCashIOUContractNo = _data.wCashIOUContractNo,
                 wIsVoid = 'N',
                 wSettleCompNo = LoginInfo.wCompNo,
-                wPeriodCodeIn = LoginInfo.wPeriodCodeIn
+                wPeriodCodeIn = LoginInfo.wPeriodCodeIn,
+                wSourceCurrCode = _data.wSourceCurrCode
             };
 
             //这里缺少LoadAuth()
             LoadAuth();
             if (IOUTranData.wRateType == 'M') {//月Rate
                 UcAmountVM.IsMonthRate = true;
+                UcAmountVM.wSourceCurrCode = IOUTranData.wSourceCurrCode;
             }
             //UcAmountVM.wAmount = (IOUTranData.wAmount + IOUTranData.wPenaltyRtnAmount ?? 0);
 
@@ -692,6 +694,7 @@ namespace RollsMary.Marker.ViewModel {
 
                         wPenaltyRtnAmount = item.wTTLPenalty;
                         UcAmountVM.wAmount = item.wTTLPendingAmount;
+
 
                         __MaxPendingAmount = item.wTTLPendingAmount;
                         __MaxPenaltyAmount = item.wTTLPenalty;

@@ -127,11 +127,9 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override async void Run_ResetCommand() {
-            SearchPanelVM.Reset();
-            this.IsBusy = true;
-            await LoadData();
-            this.IsBusy = false;
+        public override void Run_ResetCommand() {
+            SearchPanelVM?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 

@@ -2348,7 +2348,7 @@
             </Trigger>
         </Style.Triggers>
     </Style>
-    
+
     <!--  CRM Button  -->
     <Style
         x:Key="ButtonStyle_CRM_ListView_Phone"
@@ -2585,7 +2585,7 @@
     </Style>
 
     <Style
-        x:Key="ButtonStyle_ListView_Down_CRM"
+        x:Key="ButtonStyle_ListView_Download"
         BasedOn="{StaticResource {x:Type Button}}"
         TargetType="Button">
         <Setter Property="ToolTip" Value="{x:Static lang:Lang.global_btnDownload}" />
@@ -2603,7 +2603,7 @@
                     <TextBlock
                         Foreground="{StaticResource Brush_PathForeground}"
                         Style="{StaticResource FontAwesome}"
-                        Text="&#xf03e;" />
+                        Text="&#xf019;" />
                 </DataTemplate>
             </Setter.Value>
         </Setter>
@@ -2783,7 +2783,10 @@
                 <DataTemplate>
                     <TextBlock>
                         <TextBlock.Inlines>
-                            <Image Width="15" Height="15" Source="/RollsMary.Share;Component/Resources/images/compare-icon.png" />
+                            <Image
+                                Width="15"
+                                Height="15"
+                                Source="/RollsMary.Share;Component/Resources/images/compare-icon.png" />
                             <Run
                                 FontWeight="Bold"
                                 Foreground="White"
@@ -2831,7 +2834,10 @@
                 <DataTemplate>
                     <TextBlock>
                         <TextBlock.Inlines>
-                            <Image Width="15" Height="15" Source="/RollsMary.Share;Component/Resources/images/compare-icon.png" />
+                            <Image
+                                Width="15"
+                                Height="15"
+                                Source="/RollsMary.Share;Component/Resources/images/compare-icon.png" />
                             <Run
                                 FontWeight="Bold"
                                 Foreground="White"

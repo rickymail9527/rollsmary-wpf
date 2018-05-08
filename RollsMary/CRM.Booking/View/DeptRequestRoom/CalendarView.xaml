@@ -84,7 +84,7 @@
                     Style="{StaticResource DropDownToggleButtonStyle}">
                     <Path Style="{StaticResource DropdownPathStyle}" />
                 </ToggleButton>
-                <TextBlock VerticalAlignment="Center" FontSize="16" Foreground="#FF3A3F4B">
+                <TextBlock VerticalAlignment="Center" FontWeight="Bold" FontSize="16" Foreground="#FF3A3F4B">
                     <Run Text="{Binding SelectedHotel.Title, Mode=OneWay}" />
                     <Run Text="{Binding SelectedRoom.Title, Mode=OneWay, StringFormat={}({0})}" />
                 </TextBlock>
@@ -122,6 +122,7 @@
                                         Padding="16,0"
                                         VerticalAlignment="Center"
                                         FontSize="16"
+                                        FontWeight="Bold"
                                         Foreground="#FF3A3F4B"
                                         TextAlignment="Center">
                                         <Run Text="{Binding YearMonth.Year, Mode=OneWay}" />
@@ -285,7 +286,8 @@
                                                     HorizontalAlignment="Center"
                                                     VerticalAlignment="Center"
                                                     FontSize="16"
-                                                    FontWeight="Medium"
+                                                    FontFamily="Yu Gothic UI Semibold"
+                                                    FontWeight="Bold"
                                                     Foreground="#FF36485E">
                                                     <TextBlock.Style>
                                                         <Style TargetType="{x:Type TextBlock}">
@@ -401,7 +403,7 @@
                                                     HorizontalAlignment="Center"
                                                     VerticalAlignment="Center"
                                                     FontSize="14"
-                                                    FontWeight="Medium"
+                                                    FontWeight="Bold"
                                                     Text="{Binding Date.Day}">
                                                     <i:Interaction.Triggers>
                                                         <ei:DataTrigger Binding="{Binding Date}" Value="{Binding DataContext.SystemDate, RelativeSource={RelativeSource AncestorType=ListBox}}">
@@ -410,7 +412,7 @@
                                                         </ei:DataTrigger>
                                                         <ei:DataTrigger Binding="{Binding Date}" Comparison="NotEqual" Value="{Binding DataContext.SystemDate, RelativeSource={RelativeSource AncestorType=ListBox}}">
                                                             <ei:ChangePropertyAction PropertyName="Foreground" TargetObject="{Binding ElementName=CalendarDayText}" Value="#FF475F77" />
-                                                            <ei:ChangePropertyAction PropertyName="FontWeight" TargetObject="{Binding ElementName=CalendarDayText}" Value="Medium" />
+                                                            <ei:ChangePropertyAction PropertyName="FontWeight" TargetObject="{Binding ElementName=CalendarDayText}" Value="Bold" />
                                                         </ei:DataTrigger>
                                                     </i:Interaction.Triggers>
                                                 </TextBlock>
@@ -646,6 +648,7 @@
                             <Setter Property="BorderBrush" Value="#FF8F8F8F" />
                             <Setter Property="BorderThickness" Value="0,0,1,1" />
                             <Setter Property="Foreground" Value="#FF3A3F4B" />
+                            <Setter Property="FontWeight" Value="Bold"/>
                             <Setter Property="SnapsToDevicePixels" Value="True" />
                             <Setter Property="Template">
                                 <Setter.Value>

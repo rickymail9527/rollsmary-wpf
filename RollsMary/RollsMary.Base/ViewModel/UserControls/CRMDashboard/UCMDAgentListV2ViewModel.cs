@@ -691,10 +691,11 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                     pAgentCodeIn = ((GetMDAgentList_MDD_V2Result)pData).wAgentCodeIn,
                     pDeptCode = "DEVELOP"
                 });
+
                 if (_u.wRecordCount > 0) {
-                    ((GetMDAgentList_MDD_V2Result)pData).GetFollowTeamMember_ByAgentCodeInLst = _u.wLst.ToList();
+                    ((GetMDAgentList_MDD_V2Result)pData).GetFollowTeamMember_ByAgentCodeInLst = new ObservableCollection<GetFollowTeamMember_ByAgentCodeInResult>(_u.wLst.ToList());
                 } else {
-                    ((GetMDAgentList_MDD_V2Result)pData).GetFollowTeamMember_ByAgentCodeInLst = new List<GetFollowTeamMember_ByAgentCodeInResult>();
+                    ((GetMDAgentList_MDD_V2Result)pData).GetFollowTeamMember_ByAgentCodeInLst = new ObservableCollection<GetFollowTeamMember_ByAgentCodeInResult>();
                 }
 
             }

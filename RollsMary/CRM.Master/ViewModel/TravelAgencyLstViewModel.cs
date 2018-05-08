@@ -90,11 +90,7 @@ namespace CRM.Master.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
-            __txt1 = "";
-            __txt2 = "";
-            __statusKey1 = " ";
-
-            LoadTravelAgencyData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion

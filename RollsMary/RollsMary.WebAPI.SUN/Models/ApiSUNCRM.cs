@@ -693,6 +693,8 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "suggest_comp_amount_HKD")]
         public decimal wSuggestRefuneAmtHKD { get; set; }
+        [JsonProperty(PropertyName = "this_month_suggest_comp_amount_HKD")]
+        public decimal wThisMonthSuggestRefuneAmtHKD { get; set; }
 
         public AgentExpensesModel() {
             Code = "";

@@ -1,4 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="CRM" EntityNamespace="RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext" ContextNamespace="RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext" Class="CRMApiSCDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="CRMConnectionString1" Provider="System.Data.SqlClient" />
   <Function Name="spq.SC_GetServiceCounter" Method="SC_GetServiceCounter">
     <Parameter Name="pName" Type="System.String" DbType="NVarChar(20)" />
     <Parameter Name="pCode" Type="System.Int32" DbType="Int" Direction="InOut" />
@@ -158,23 +159,24 @@
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spa.SC_SetGrpAdviceAndReq" Method="SC_SetGrpAdviceAndReq">
-    <Parameter Name="pAdviceAndReqXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pTaskSheetXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
-    <ElementType Name="SC_SetGrpAdviceAndReqResult">
-      <Column Name="wDataSetName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wResponseType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SC_SetComplaintAndFollow" Method="SC_SetComplaintAndFollow">
     <Parameter Name="pComplaintXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pFollowXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
     <ElementType Name="SC_SetComplaintAndFollowResult">
+      <Column Name="wDataSetName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wResponseType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SC_SetGrpAdviceAndReq" Method="SC_SetGrpAdviceAndReq">
+    <Parameter Name="pUpdBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAdviceAndReqXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pTaskSheetXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <ElementType Name="SC_SetGrpAdviceAndReqResult">
       <Column Name="wDataSetName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="wRefRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wResponseType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />

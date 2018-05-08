@@ -88,9 +88,13 @@ namespace CRM.Share.ViewModel.UserControls {
         }
 
         private void AddTaskSheetCommand() {
-            ModelBase _param = new TaskSheetModel() { bData = null, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd, bRowID = TaskSheetLstRt.pRelatedRid, pRelatedType = TaskSheetLstRt.pRelatedType, pRelateAgentCodeIn = TaskSheetLstRt.pRelateAgentCodeIn };
-            CreatePopup(typeof(TaskSheetDtlView), ViewModelCode.CRM_TASKSHEETDTL, _param, true, ActionType.INSERT);
-            LoadData();
+            if (this.TaskSheetLstRt.pRelatedRid <= 0) {
+                ShowMessage(DialogType.Information, Lang.Msg_SaveBookingValidationMessage);
+            } else {
+                ModelBase _param = new TaskSheetModel() { bData = null, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd, bRowID = TaskSheetLstRt.pRelatedRid, pRelatedType = TaskSheetLstRt.pRelatedType, pRelateAgentCodeIn = TaskSheetLstRt.pRelateAgentCodeIn };
+                CreatePopup(typeof(TaskSheetDtlView), ViewModelCode.CRM_TASKSHEETDTL, _param, true, ActionType.INSERT);
+                LoadData();
+            }
         }
 
         private ICommand __editTaskSheetCmd;

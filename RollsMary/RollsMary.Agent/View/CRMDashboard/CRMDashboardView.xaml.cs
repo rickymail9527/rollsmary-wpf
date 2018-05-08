@@ -6,12 +6,12 @@ namespace RollsMary.Agent.View {
     /// </summary>
     public partial class CRMDashboardView : BaseCore {
         public CRMDashboardView() {
-            //this.DataContext = Agent.ViewModel.ViewModelLocator.AgentDashboard(null);
+            this.DataContext = Agent.ViewModel.ViewModelLocator.AgentDashboard(null);
             InitializeComponent();
         }
 
         public CRMDashboardView(string pKey = null) {
-            //this.DataContext = Agent.ViewModel.ViewModelLocator.AgentDashboard(pKey);
+            this.DataContext = Agent.ViewModel.ViewModelLocator.AgentDashboard(pKey);
             InitializeComponent();
         }
 

@@ -181,7 +181,7 @@ namespace CRM.Booking.ViewModel {
             this.IsBusy = false;
         }
 
-        public override async void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             if (SearchPanelVM != null) {
                 SearchPanelVM.UcList2VM.SelectedItem = null;
                 SearchPanelVM.UcList3VM.SelectedItem = null;
@@ -190,9 +190,7 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcDateVM.wDate = null;
                 SearchPanelVM.UcDate2VM.wDate = null;
             }
-            this.IsBusy = true;
-            await this.LoadRoomAllotmentDailyRecordData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override bool Before_SearchCommand() {

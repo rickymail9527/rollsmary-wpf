@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Net;
 using System.Net.Mail;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -56,5 +58,36 @@ namespace RollsMary.SignalR.Helper {
 				//WriteEventLog(LogSourceType.Error, "Outer Layer Enhandled Exception: " + ex.Message + Environment.NewLine + ex.StackTrace);
 			}
 		}
-	}
+
+        public static List<T> DataTableToList<T>(this DataTable table) where T : class, new() {
+            try {
+                List<T> list = new List<T>();
+
+                foreach (var row in table.AsEnumerable()) {
+                    T obj = new T();
+
+                    foreach (var prop in obj.GetType().GetProperties()) {
+                        try {
+                            PropertyInfo propertyInfo = obj.GetType().GetProperty(prop.Name);
+
+                            Type _t = Nullable.GetUnderlyingType(propertyInfo.PropertyType) ?? propertyInfo.PropertyType;
+
+                            if (row.Table.Columns.Contains(prop.Name)) {
+                                object _safeValue = (row[prop.Name] == DBNull.Value) ? null : Convert.ChangeType(row[prop.Name], _t);
+                                propertyInfo.SetValue(obj, _safeValue, null);
+                            }
+                        } catch {
+                            continue;
+                        }
+                    }
+
+                    list.Add(obj);
+                }
+
+                return list;
+            } catch {
+                return null;
+            }
+        }
+    }
 }

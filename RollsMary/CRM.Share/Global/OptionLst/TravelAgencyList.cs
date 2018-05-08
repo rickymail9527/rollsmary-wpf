@@ -85,7 +85,7 @@ namespace CRM.Share.Global.OptionLst {
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetShowTicTravelAgencyLst(bool isIncludeTerminate = false) {
+        public static ObservableCollection<Option> GetShowTicketTravelAgencyLst(bool isIncludeTerminate = false) {
             if (__travelAgencyList?.Any() != true) {
                 var _rp = Get();
                 if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
@@ -111,7 +111,7 @@ namespace CRM.Share.Global.OptionLst {
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetAirTicTravelAgencyLst(bool isIncludeTerminate = false) {
+        public static ObservableCollection<Option> GetAirTicketTravelAgencyLst(bool isIncludeTerminate = false) {
             if (__travelAgencyList?.Any() != true) {
                 var _rp = Get();
                 if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
