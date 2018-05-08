@@ -4,6 +4,7 @@ using RollsMary.Share.Global.Constants;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DataDynamics.ActiveReports;
 
 namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// <summary>
@@ -12,6 +13,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
     public partial class AtRptChipTran2Invoice : DataDynamics.ActiveReports.ActiveReport {
         private List<GetRptChipTranDtlResult> __SubDataList;
         private Dictionary<string, string> __langDict = new Dictionary<string, string>();
+        bool __pShowUsrId;
+
         public AtRptChipTran2Invoice() {
             //
             // Required for Windows Form Designer support
@@ -24,7 +27,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.PageSettings.Margins = new Margins((float)0.05, (float)0.05, (float)0.05, (float)0.05);
         }
 
-        public void SetParam(List<GetRptChipTranDtlResult> _SubDatalst, Dictionary<string, string> _LangLst) {
+        public void SetParam(List<GetRptChipTranDtlResult> _SubDatalst, Dictionary<string, string> _LangLst, bool _pShowUsrId) {
             __SubDataList = _SubDatalst;
             __langDict = _LangLst;
 
@@ -46,12 +49,17 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             hBalance.Text = __langDict["txtBalance"];
             hCustomer.Text = __langDict["txtCustomer"];
             hUpdBy.Text = __langDict["txtUpdBy"];
-            // hRemark.Text = __langDict["txtRemark"]; -- R#42805 OP#15760, 存碼細數表PDF移走備註欄  (Branch: GZ-LittleTasks) 20180119
+            // hRemark.Text = __langDict["txtRemark"]; -- R#42805 OP#15760, 存碼?數表PDF移走備註欄  (Branch: GZ-LittleTasks) 20180119
 
             tbChipTotal.Text = __langDict["txtChipTotal"] + ":";
+            __pShowUsrId = _pShowUsrId;
         }
 
         private void detail_Format(object sender, EventArgs e) {
+           if(__pShowUsrId)
+                wUpUserName.DataField = "wUpUserName";
+           else
+                wUpUserName.DataField = "wUpUsrId";
         }
 
         private void pageFooter_Format(object sender, EventArgs e) {
