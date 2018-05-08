@@ -89,7 +89,14 @@ namespace CRM.Other.ViewModel {
         private string __selectedStatus;
         public string SelectedStatus {
             get { return this.__selectedStatus; }
-            set { Set(() => SelectedStatus, ref __selectedStatus, value); }
+            set {
+                Set(() => SelectedStatus, ref __selectedStatus, value);
+                if (value == "T") {
+                    IsVisible = Visibility.Visible;
+                } else {
+                    IsVisible = Visibility.Collapsed;
+                }
+            }
         }
 
         private long _pointsTradingRid;
@@ -168,6 +175,12 @@ namespace CRM.Other.ViewModel {
             }
         }
 
+        private Visibility _isVisible;
+        public Visibility IsVisible {
+            get { return _isVisible; }
+            set { Set(() => IsVisible, ref _isVisible, value); }
+        }
+
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
@@ -180,6 +193,7 @@ namespace CRM.Other.ViewModel {
             this.IsBusy = true;
             IsEnable_Agent = true;
             UcAgentVM.wIsEnabled = true;
+            IsVisible = Visibility.Collapsed;
 
             PointsTradingHistoryResult = new GetPointsTradingHistoryResult {
                 wPoint = 0,
@@ -205,6 +219,7 @@ namespace CRM.Other.ViewModel {
                         base.PopupClose();
                         return;
                     }
+
                     PointsTradingHistoryResult.wStatus = 'T';
                     SelectedStatus = "T";
                     ParamIn.bActionType = ActionType.UPDATE;

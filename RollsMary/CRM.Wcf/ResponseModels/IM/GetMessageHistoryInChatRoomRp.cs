@@ -1,4 +1,4 @@
-﻿using CRM.Data.DataContext;
+﻿using CRM.Data.DataContext.IMChatDataContext;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 

@@ -6,8 +6,12 @@ namespace RollsMary.Share.IM.Service {
 
         GetMessageHistoryInChatRoomRp GetMessageHistoryInChatRoom(GetMessageHistoryInChatRoomRt pRt);
 
-        //SetUserReadMessageRp SetUserReadMessage(SetUserReadMessageRt pRt);
+        SetUserReadMessageRp SetUserReadMessage(SetUserReadMessageRt pRt);
 
-        //GetUserReadMessageRp GetUserReadMessage(GetUserReadMessageRt pRt);
+        GetUserReadMessageRp GetUserReadMessage(GetUserReadMessageRt pRt);
+
+        SetUserReadMessageRp SetUserReadMessageByRoomId(SetUserReadMessageByRoomIdRt pRt);
+
+        GetUnreadMessageCountRp GetUnreadMessageCount(GetUnreadMessageCountRt pRt);
     }
 }

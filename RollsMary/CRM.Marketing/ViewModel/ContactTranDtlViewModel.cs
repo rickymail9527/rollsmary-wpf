@@ -955,8 +955,8 @@ namespace CRM.Marketing.ViewModel {
                 foreach (var item in pRt.wLst) {
                     item.wFromDt = item.wDateFrom.ToString(ConstantString.STR_DATETIME);
                     item.wToDt = item.wDateTo.ToString(ConstantString.STR_DATETIME);
-                    item.wAssistantDate = item.wAssistantDt.ToString(ConstantString.STR_DATETIME);
-                    item.wApproverDate = item.wApproverDt.ToString(ConstantString.STR_DATETIME);
+                    item.wAssistantDate = item.wAssistantDt?.ToString(ConstantString.STR_DATETIME);
+                    item.wApproverDate = item.wApproverDt?.ToString(ConstantString.STR_DATETIME);
                 }
                 SetContactTranRp _rp = await _repository.SetContactTranAsync(pRt);
 

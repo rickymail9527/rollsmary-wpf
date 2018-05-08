@@ -876,10 +876,12 @@ namespace RollsMary.Queue {
             string _agentFollow = "";
             Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
             List<GetSMSAgentFollowResult> _lst = new List<GetSMSAgentFollowResult>();
+            GetSMSAccountStructureResult _rtn = new GetSMSAccountStructureResult();
             SMSAgentFollowUpdModel _smsfollowUpd = new SMSAgentFollowUpdModel();
 
             try {
                 _lst = __info.GetSMSAgentFollow("SMS_AGENT_FOLLOW_UPD", 0, pAgentCodeIn, "", "N");
+                _rtn = __info.GetSMSAccountStructure(pAgentCodeIn);
 
                 foreach (var s in _lst) {
                     _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
@@ -889,7 +891,7 @@ namespace RollsMary.Queue {
                 _smsfollowUpd = new SMSAgentFollowUpdModel() {
                     wAgentCodeIn = pAgentCodeIn,
                     wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
-                    wContent = "戶口超180日不活躍",
+                    wContent = _rtn != null ? _rtn.wGroupName : "",
                     wAgentFollow = _agentFollow,
                     wADAccounts = _ADAccounts
                 };

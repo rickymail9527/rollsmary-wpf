@@ -22,5 +22,8 @@ namespace RollsMary.Data.RequestModels.Agent {
 
         [DataMember]
         public string pCurrCode { get; set; }
+
+        [DataMember]
+        public string pToCurrCode { get; set; }
     }
 }

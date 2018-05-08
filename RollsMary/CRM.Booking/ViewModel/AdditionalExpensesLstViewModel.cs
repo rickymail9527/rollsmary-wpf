@@ -119,10 +119,10 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
         }
 
-        private ObservableCollection<Option> __statusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return __statusLst; }
-            set { Set(() => StatusLst, ref __statusLst, value); }
+        private ObservableCollection<Option> __bookingStatusLst;
+        public ObservableCollection<Option> BookingStatusLst {
+            get { return __bookingStatusLst; }
+            set { Set(() => BookingStatusLst, ref __bookingStatusLst, value); }
         }
 
         #region Custom Query
@@ -276,7 +276,7 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _expenseTypeLst = null;
                 ObservableCollection<Option> _expenseSubTypeLst = null;
                 ObservableCollection<Option> _departmentLst = null;
-                ObservableCollection<Option> _statusLst = null;
+                ObservableCollection<Option> _bookingStatusLst = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
@@ -284,14 +284,14 @@ namespace CRM.Booking.ViewModel {
                         () => _expenseTypeLst = this.LoadExpenseType(),
                         () => _expenseSubTypeLst = this.LoadExpenseSubType(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _statusLst = Helper.Utils.GetLookupList("ADDITIONAL_EXPENSES_STATUS", false));
+                        () => _bookingStatusLst = Helper.Utils.GetLookupList("ADDITIONAL_EXPENSES_STATUS", false));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;
                 ExpenseTypeLst = _expenseTypeLst;
                 ExpenseSubTypeLst = _expenseSubTypeLst;
                 DepartmentLst = _departmentLst;
-                StatusLst = _statusLst;
+                BookingStatusLst = _bookingStatusLst;
 
                 this.SearchPanelVM = this.GetSearchPanelVM();
             } catch (Exception e) {
@@ -519,7 +519,8 @@ namespace CRM.Booking.ViewModel {
             return result == null ? null : new SetBookingResult {
                 RowID = result.wBookingRefRid,
                 wCancelBy = pUpdBy,
-                wUpdBy = pUpdBy
+                wUpdBy = pUpdBy,
+                wBookingStatus = "DL"
             };
         }
 
@@ -676,7 +677,7 @@ namespace CRM.Booking.ViewModel {
                     pVisibility = true,
                     pSeq = 11,
                     pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = StatusLst.ToList(),
+                    pUcList_ItemList = BookingStatusLst.ToList(),
                     pUcList_ItemListName = Lang.wStatus,
                     pUcList_SelectionMode = SelectionMode.Multiple,
                     pUcList_ShowType = UcListShowType.ListBox
@@ -750,13 +751,13 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcList6VM.ItemList.Where(item => item.IsSelected).Foreach(item => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = item.Key }); });
             }
         }
-
         private void SetDateCustomQuery() {
             if (SearchPanelVM.SelectedItem?.Key == "ADDITIONALEXPENSESLST_TODAY") {
                 SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
                 SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
             }
         }
+
         #region Custom Query
         private void ResetCustomQuery() {
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetAdditionalExpenseLstResult));

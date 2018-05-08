@@ -105,9 +105,9 @@ namespace RollsMary.Marker.Service {
 
         Task<GetSpecialIOUPenalty_DtlRp> GetSpecialIOUPenalty_Dtl(GetSpecialIOUPenalty_DtlRt pRt);
 
-        GetAgentCapitalRp GetAgentCapital(GetByAgentCodeIn pRt);
+        GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt);
 
-        GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetByAgentCodeIn pRt);
+        GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt);
 
         Task<GetPrintData_IOUTranRp> GetPrintData_IOUTran(GetPrintData_IOUTranRt pRt);
 

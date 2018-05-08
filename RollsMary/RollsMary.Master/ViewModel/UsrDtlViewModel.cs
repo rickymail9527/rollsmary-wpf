@@ -210,7 +210,6 @@ namespace RollsMary.Master.ViewModel {
 
             SetUsrRp _rtn = await __repository.SetUsr(new List<GetUsr_ByRowIDResult>() { UsrResult }, bActionType == null ? ((EditUsrMessage)ParamIn).pActionType : bActionType.Value);
             if (_rtn.msg == "OK") {
-                //XMPPHelper.CreateUser(UsrResult.wUsrId, XMPPHelper.LoginKey);
                 UsrResult.RowID = _rtn.ReturnRowID;
                 ((EditUsrMessage)ParamIn).RowId = UsrResult.RowID;
                 ((EditUsrMessage)ParamIn).pActionType = 'U';

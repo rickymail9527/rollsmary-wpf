@@ -23,7 +23,7 @@
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
-    <DefineConstants>TRACE;DEBUG;CODE_ANALYSIS</DefineConstants>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <RunCodeAnalysis>true</RunCodeAnalysis>
@@ -169,6 +169,8 @@
     <Compile Include="ViewModel\MDAgentInfoViewModel.cs" />
     <Compile Include="ViewModel\RoleTargetDtlViewModel.cs" />
     <Compile Include="ViewModel\CRMContactTranLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartNotStandardViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartExcelPerformanceViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartTeamMemberCompareViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcRoleTargetSettingViewModel.cs" />
     <Compile Include="View\MDAgentInfoDtlView.xaml.cs">
@@ -254,6 +256,12 @@
     <Compile Include="View\TripLstView.xaml.cs">
       <DependentUpon>TripLstView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\UcMDChartNotStandardView.xaml.cs">
+      <DependentUpon>UcMDChartNotStandardView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartExcelPerformanceView.xaml.cs">
+      <DependentUpon>UcMDChartExcelPerformanceView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\UcMDChartTeamMemberCompareView.xaml.cs">
       <DependentUpon>UcMDChartTeamMemberCompareView.xaml</DependentUpon>
     </Compile>
@@ -330,6 +338,7 @@
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -345,16 +354,10 @@
     <None Include="Service References\MarketingService\MarketingService10.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MarketingService\MarketingService102.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MarketingService\MarketingService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService217.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService3.xsd">
@@ -376,15 +379,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService91.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService93.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GenAccessTokenRp.datasource">
@@ -420,7 +414,7 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetDocumentByRefRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp1.datasource">
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDCompInfoRp.datasource">
@@ -499,6 +493,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_ContactRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.datasource">
@@ -711,6 +708,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\TripLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartNotStandardView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartExcelPerformanceView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

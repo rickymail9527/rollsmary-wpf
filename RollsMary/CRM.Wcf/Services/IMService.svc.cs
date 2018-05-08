@@ -58,5 +58,70 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+
+        public SetUserReadMessageRp SetUserReadMessage(SetUserReadMessageRt pRt) {
+            SetUserReadMessageRp _rp = new SetUserReadMessageRp();
+            string _msg = String.Empty;
+            try {
+                IMInfo _info = new IMInfo();
+                _info.SetUserReadMessage(pRt, ref _msg);
+                //_rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                //_rp.wResult = null;
+            }
+            return _rp;
+        }
+
+        public SetUserReadMessageRp SetUserReadMessageByRoomId(SetUserReadMessageByRoomIdRt pRt) {
+            SetUserReadMessageRp _rp = new SetUserReadMessageRp();
+            string _msg = String.Empty;
+            try {
+                IMInfo _info = new IMInfo();
+                _info.SetUserReadMessageByRoomId(pRt, ref _msg);
+                //_rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                //_rp.wResult = null;
+            }
+            return _rp;
+        }
+
+        public GetUserReadMessageRp GetUserReadMessage(GetUserReadMessageRt pRt) {
+            GetUserReadMessageRp _rp = new GetUserReadMessageRp();
+            string _msg = String.Empty;
+            try {
+                IMInfo _info = new IMInfo();
+                _rp.wLst = _info.GetUserReadMessage(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetUnreadMessageCountRp GetUnreadMessageCount(GetUnreadMessageCountRt pRt) {
+            GetUnreadMessageCountRp _rp = new GetUnreadMessageCountRp();
+            string _msg = String.Empty;
+            try {
+                IMInfo _info = new IMInfo();
+                _rp.wCount = _info.GetUnreadMessageCount(pRt, ref _msg);
+
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wCount = 0;
+            }
+            return _rp;
+        }
     }
 }

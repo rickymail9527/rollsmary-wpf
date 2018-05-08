@@ -248,6 +248,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Others.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\Place.cs">
+      <DependentUpon>Place.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\Place.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -1559,6 +1562,7 @@
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeTranListRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeTranV2LstRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAnyTranRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentCapitalRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCardInfoRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCardInfo_MDDRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCommDrinkDtl_AgentRt.cs" />
@@ -1761,6 +1765,7 @@
     <Compile Include="RequestModels\BPlay\SetBPlaySettleItemSetRt.cs" />
     <Compile Include="RequestModels\BPlay\SetTelebetTranDtlRt.cs" />
     <Compile Include="RequestModels\Core\GetAgentByTelNoRt.cs" />
+    <Compile Include="RequestModels\Core\GetCRMBookingByBookingRefNoRt.cs" />
     <Compile Include="RequestModels\Core\GetCRMDBLookupRt.cs" />
     <Compile Include="RequestModels\Core\GetCustExternalRollDtlRt.cs" />
     <Compile Include="RequestModels\Core\GetDeviceListRt.cs" />
@@ -1777,6 +1782,7 @@
     <Compile Include="RequestModels\Core\SetDeviceIdentityMappingRt.cs" />
     <Compile Include="RequestModels\Core\SetQNDataRt.cs" />
     <Compile Include="RequestModels\Core\WriteApiLog_CoreRt.cs" />
+    <Compile Include="RequestModels\CreditControl\GetAgentCapitalRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentCredit_AgentCodeInRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentSummary_BAmountByCurrCodeRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentSummary_CapitalTran_DtlRt.cs" />
@@ -1873,6 +1879,7 @@
     <Compile Include="RequestModels\IVR\SetAPIRedialRt.cs" />
     <Compile Include="RequestModels\IVR\SetAPIClickToDialRt.cs" />
     <Compile Include="RequestModels\IVR\Setdb_ivr_queueRt.cs" />
+    <Compile Include="RequestModels\Marker\GetAgentCapitalRt.cs" />
     <Compile Include="RequestModels\Marker\GetCentroidPersonCheckHTMLRt.cs" />
     <Compile Include="RequestModels\Marker\GetCheckAgentCreditExpiryDateRt.cs" />
     <Compile Include="RequestModels\Marker\GetCreditTranPresetByAgentCodeInRt.cs" />
@@ -2107,6 +2114,7 @@
     <Compile Include="RequestModels\Place\GetAgentByKeyRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentFollowMD_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTypeRatioRt.cs" />
+    <Compile Include="RequestModels\Place\GetCustWinLossRt.cs" />
     <Compile Include="RequestModels\Place\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Place\GetFollowTeamMember_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetVersionRt.cs" />
@@ -2944,7 +2952,7 @@
     <Compile Include="RequestModels\Place\GetBPlayTranAgentRt.cs" />
     <Compile Include="RequestModels\Place\GetBPlayTranDtlRt.cs" />
     <Compile Include="RequestModels\Place\GetCustWinLossRemarkRt.cs" />
-    <Compile Include="RequestModels\Place\GetCustWinLossRt.cs" />
+    <Compile Include="RequestModels\Place\GetSMSCustWinLossTripRt.cs" />
     <Compile Include="RequestModels\Place\GetCompTableRt.cs" />
     <Compile Include="RequestModels\Place\GetCustomerRt.cs" />
     <Compile Include="RequestModels\Place\GetRemarkRt.cs" />

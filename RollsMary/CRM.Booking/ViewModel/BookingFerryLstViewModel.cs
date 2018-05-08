@@ -157,10 +157,10 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => WaivedLst, ref __waivedLst, value); }
         }
 
-        private ObservableCollection<Option> __statusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return __statusLst; }
-            set { Set(() => StatusLst, ref __statusLst, value); }
+        private ObservableCollection<Option> __bookingStatusLst;
+        public ObservableCollection<Option> BookingStatusLst {
+            get { return __bookingStatusLst; }
+            set { Set(() => BookingStatusLst, ref __bookingStatusLst, value); }
         }
 
         #region Custom Query
@@ -250,7 +250,10 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            this.AddBookingFerry();
+            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.BOOKINGFERRYDTL };
+            CreatePopup(typeof(BookingFerryDtlView), string.Empty, _param, true, ActionType.INSERT);
+
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_ResetCommand() {
@@ -318,7 +321,7 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _ticketCollectionCdLst = null;
                 ObservableCollection<Option> _ticketTypeLst = null;
                 ObservableCollection<Option> _travelAgencyLst = null;
-                ObservableCollection<Option> _statusLst = null;
+                ObservableCollection<Option> _bookingStatusLst = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
@@ -331,7 +334,7 @@ namespace CRM.Booking.ViewModel {
                         () => _travelAgencyLst = this.LoadTravelAgency(),
                         () => _ticketTypeLst = Helper.Utils.GetLookupList(CRMConstant.FerryTicketType, false),
                         () => _classCdLst = Helper.Utils.GetLookupList(CRMConstant.FerryClass, true),
-                        () => _statusLst = Helper.Utils.GetLookupList("FERRY_STATUS", false));
+                        () => _bookingStatusLst = Helper.Utils.GetLookupList("FERRY_STATUS", false));
                 });
 
                 WaivedLst = _waivedLst;
@@ -340,7 +343,7 @@ namespace CRM.Booking.ViewModel {
                 DepartmentLst = _departmentLst;
                 RouteLst = _routeLst;
                 ServiceCounterLst = _serviceCounterLst;
-                StatusLst = _statusLst;
+                BookingStatusLst = _bookingStatusLst;
                 TicketCollectionCdLst = _ticketCollectionCdLst;
                 TicketTypeLst = _ticketTypeLst;
                 TravelAgencyLst = _travelAgencyLst;
@@ -551,20 +554,13 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region PRIVATE FUNCTIONS
-        private void AddBookingFerry() {
-            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.BOOKINGFERRYDTL };
-            CreatePopup(typeof(BookingFerryDtlView), "", _param, true, ActionType.INSERT);
-
-            Run_Base_Command(CommandLst.SearchCommand);
-        }
-
         private async void EditBookingFerry(GetBookingFerryLstResult result) {
             ModelBase _param = new ModelBase() {
                 bRowID = result.wBookingRid,
                 bActionType = ActionType.UPDATE,
                 bFunctionCd = ViewModelCode.BOOKINGFERRYLST
             };
-            CreatePopup(typeof(BookingFerryDtlView), "", _param, true, ActionType.UPDATE);
+            CreatePopup(typeof(BookingFerryDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
             this.IsBusy = true;
             await this.LoadData();
@@ -618,7 +614,8 @@ namespace CRM.Booking.ViewModel {
             return result == null ? null : new SetBookingResult {
                 RowID = result.wBookingRid,
                 wCancelBy = pUpdBy,
-                wUpdBy = pUpdBy
+                wUpdBy = pUpdBy,
+                wBookingStatus = "DL"
             };
         }
 
@@ -884,7 +881,7 @@ namespace CRM.Booking.ViewModel {
                     pVisibility = true,
                     pSeq = 18,
                     pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = StatusLst.ToList(),
+                    pUcList_ItemList = BookingStatusLst.ToList(),
                     pUcList_SelectionMode = SelectionMode.Multiple,
                     pUcList_ShowType = UcListShowType.ListBox
                 });
@@ -982,7 +979,6 @@ namespace CRM.Booking.ViewModel {
                     __isTicketCollectedKey = "false";
             }
         }
-
         private void SetDateCustomQuery() {
             if (SearchPanelVM.SelectedItem?.Key == "BOOKINGFERRYLST_TODAYBOOKING") {
                 SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;

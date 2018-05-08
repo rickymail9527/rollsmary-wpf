@@ -2459,6 +2459,7 @@ namespace RollsMary.Marker.ViewModel {
 
             // Text
             GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridViewColumn _Col_wToCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
 
             // Amount
 
@@ -2467,7 +2468,8 @@ namespace RollsMary.Marker.ViewModel {
             GridViewColumn _Col_wCapitalAmtHKD = new GridViewColumn { Header = Lang.wCapitalAmtHKD, DisplayMemberBinding = new Binding("wCapitalAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCreditAmt = new GridViewColumn { Header = Lang.txtCreditAmt, DisplayMemberBinding = new Binding("wCreditAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCreditAmtHKD = new GridViewColumn { Header = Lang.wCreditAmtHKD, DisplayMemberBinding = new Binding("wCreditAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-
+            GridViewColumn _Col_wCreditAmtRatedTo = new GridViewColumn { Header = Lang.wCreditAmtRatedTo, DisplayMemberBinding = new Binding("wCreditAmtRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wCapitalAmtRatedTo = new GridViewColumn { Header = Lang.txtCapitalAmtRatedTo10K, DisplayMemberBinding = new Binding("wCapitalAmtRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             #endregion Define GridViewColumn
 
             #region Grid Template
@@ -2477,13 +2479,17 @@ namespace RollsMary.Marker.ViewModel {
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wCapitalAmt);
                     _GridView.Columns.Add(_Col_wForeignCapitalAmt);
-                    _GridView.Columns.Add(_Col_wCapitalAmtHKD);
+                    //_GridView.Columns.Add(_Col_wCapitalAmtHKD);
+                    _GridView.Columns.Add(_Col_wToCurrCode);
+                    _GridView.Columns.Add(_Col_wCapitalAmtRatedTo);
                     break;
 
                 case "CREDIT":
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wCreditAmt);
-                    _GridView.Columns.Add(_Col_wCreditAmtHKD);
+                    _GridView.Columns.Add(_Col_wToCurrCode);
+                    _GridView.Columns.Add(_Col_wCreditAmtRatedTo);
+                    //_GridView.Columns.Add(_Col_wCreditAmtHKD);
                     break;
             }
 
@@ -2494,7 +2500,7 @@ namespace RollsMary.Marker.ViewModel {
 
                     #region PopCAPITAL
 
-                    GetAgentCapitalRp _Pop_wCapitalAmtData = _repository.GetAgentCapital(new GetByAgentCodeIn() { pAgentCodeIn = UcAgentCdVM.wAgentCodeIn });
+                    GetAgentCapitalRp _Pop_wCapitalAmtData = _repository.GetAgentCapital(new GetAgentCapitalRt() { pAgentCodeIn = UcAgentCdVM.wAgentCodeIn, pCurrCode = "HKD" });
                     if (_Pop_wCapitalAmtData.msg == "OK") {
                         if (_Pop_wCapitalAmtData.wRecordCount > 0) {
                             CreatePopup_List(new PopupListModel() {
@@ -2517,7 +2523,7 @@ namespace RollsMary.Marker.ViewModel {
 
                     #region PopCAPITAL
 
-                    GetAgentCredit_AgentSummaryRp _Pop_wCreditAmtData = _repository.GetAgentCredit_AgentSummary(new GetByAgentCodeIn() { pAgentCodeIn = UcAgentCdVM.wAgentCodeIn });
+                    GetAgentCredit_AgentSummaryRp _Pop_wCreditAmtData = _repository.GetAgentCredit_AgentSummary(new GetAgentCapitalRt() { pAgentCodeIn = UcAgentCdVM.wAgentCodeIn, pCurrCode = "HKD" });
                     if (_Pop_wCreditAmtData.msg == "OK") {
                         if (_Pop_wCreditAmtData.wRecordCount > 0) {
                             CreatePopup_List(new PopupListModel() {
@@ -2551,6 +2557,7 @@ namespace RollsMary.Marker.ViewModel {
 
             // Text
             GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridViewColumn _Col_wToCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wToCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
             GridViewColumn _Col_wCompCName = new GridViewColumn { Header = Lang.wComp, DisplayMemberBinding = new Binding("wCompCName") };
             GridViewColumn _Col_wRefNo_Text = new GridViewColumn { Header = Lang.wRefNo, DisplayMemberBinding = new Binding("wRefNo") };
             GridViewColumn _Col_wDepositor = new GridViewColumn { Header = Lang.wDepositor, DisplayMemberBinding = new Binding("wDepositor") };
@@ -2570,6 +2577,7 @@ namespace RollsMary.Marker.ViewModel {
             GridViewColumn _Col_wCapitalAmtHKD = new GridViewColumn { Header = Lang.wCapitalAmtHKD, DisplayMemberBinding = new Binding("wCapitalAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCreditAmt = new GridViewColumn { Header = Lang.txtCreditAmt, DisplayMemberBinding = new Binding("wCreditAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCreditAmtHKD = new GridViewColumn { Header = Lang.wCreditAmtHKD, DisplayMemberBinding = new Binding("wCreditAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wCreditAmtRatedTo = new GridViewColumn { Header = Lang.wCreditAmtRatedTo, DisplayMemberBinding = new Binding("wCreditAmtRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCashChip = new GridViewColumn { Header = Lang.wCashChip_Tenk, DisplayMemberBinding = new Binding("wCashChip") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
             //DateTime

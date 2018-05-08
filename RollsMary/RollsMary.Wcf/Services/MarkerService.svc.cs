@@ -974,7 +974,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentCapitalRp GetAgentCapital(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt) {
+        public GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt) {
             GetAgentCapitalRp _rp = new GetAgentCapitalRp();
             string _msg = string.Empty;
             try {
@@ -990,7 +990,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt) {
+        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt) {
             GetAgentCredit_AgentSummaryRp _rp = new GetAgentCredit_AgentSummaryRp();
             string _msg = string.Empty;
             try {

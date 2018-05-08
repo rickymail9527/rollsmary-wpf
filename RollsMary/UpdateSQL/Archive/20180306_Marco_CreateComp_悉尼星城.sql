@@ -169,7 +169,7 @@ GO
 	----
 	INSERT INTO dbo.mRollCombo ( wLocationGrp, wPlayType, wChipCode, wCurrCode, wShowType, wCounterChipCode, wIOUCurrCode, wRollComboCName, wRollComboEName,
 	                             wRollCombo, wCompNoAvailable )
-	SELECT wLocationGrp, wPlayType, wChipCode, 'AUD' AS wCurrCode, wShowType, 'AUD' AS wCounterChipCode, 'AUD' AS wIOUCurrCode, N'´ä¹ô½X½ä¿D¬w¹ô' AS wRollComboCName, N'HKD Chip Play AUD' AS wRollComboEName,
+	SELECT wLocationGrp, wPlayType, wChipCode, 'AUD' AS wCurrCode, wShowType, 'HKD' AS wCounterChipCode, 'AUD' AS wIOUCurrCode, N'´ä¹ô½X½ä¿D¬w¹ô' AS wRollComboCName, N'HKD Chip Play AUD' AS wRollComboEName,
 	        'HKD|AUD' AS wRollCombo, '53' AS wCompNoAvailable 
 		FROM dbo.mRollCombo r
 		WHERE wLocationGrp = 'aust01' AND wChipCode = 'HKD' AND wCurrCode = 'HKD'	

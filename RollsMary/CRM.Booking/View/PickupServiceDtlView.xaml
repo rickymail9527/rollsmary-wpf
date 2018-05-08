@@ -311,8 +311,7 @@
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTotalCost}" />
                                         <TextBox
                                             Width="220"
-                                            Margin="5,0,0,0"
-                                            IsEnabled="{Binding IsFieldDisable}"
+                                            Margin="5,0,0,0" 
                                             Style="{StaticResource TextBoxStyle}"
                                             Text="{Binding BookingPickUpResultData.wTotalCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </StackPanel>

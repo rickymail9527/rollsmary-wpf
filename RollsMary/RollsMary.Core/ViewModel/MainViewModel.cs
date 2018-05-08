@@ -67,6 +67,7 @@ namespace RollsMary.Core.ViewModel {
         private NavigationBarViewModel __navigationBarViewModel = null;
         private SearchDepositViewModel __searchDepositVM = null;
         private SearchMarkerViewModel __searchMarkerVM = null;
+        private SearchCRMBookingViewModel __searchCRMBookingVM = null;
         private DispatcherTimer __timer;
         private DispatcherTimer __telbTimer;
         private bool __cardReaderInited = false;
@@ -142,7 +143,7 @@ namespace RollsMary.Core.ViewModel {
 
             ShowTelbDet = false;
             wUserId = LoginInfo.wUserId;
-           
+
             if (SysInfo.IsTouchDevice) {
                 OnFunctionMessage(new FunctionMessage {
                     pLibraryName = "RollsMary.Place.dll",
@@ -946,8 +947,7 @@ namespace RollsMary.Core.ViewModel {
 
         private bool __tracing = false;
 
-        public bool Tracing
-        {
+        public bool Tracing {
             get { return __tracing; }
             set { Set(() => Tracing, ref __tracing, value); }
         }
@@ -1086,6 +1086,13 @@ namespace RollsMary.Core.ViewModel {
                 return __searchMarkerVM ?? new SearchMarkerViewModel();
             }
         }
+
+        public SearchCRMBookingViewModel SearchCRMBookingVM {
+            get {
+                return __searchCRMBookingVM ?? new SearchCRMBookingViewModel();
+            }
+        }
+
 
         private string __appTitle = ConstantString.APP_TITLE + " " + SysInfo.SysVer + " (" + SysInfo.STR_ENDPOINT + ")"
             + (!string.IsNullOrEmpty(LoginInfo.TelExt) ? (" " + Lang.global_txtTelExtIn + ": " + LoginInfo.TelExt) : "") + (LoginInfo.wExt > 0 ? (" " + Lang.global_txtTelExtOut + ": " + LoginInfo.wExt) : "")
@@ -2986,13 +2993,11 @@ namespace RollsMary.Core.ViewModel {
             CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RemoteOperationLst", "", new ModelBase() { });
         }
 
-        private void OnStartTrace()
-        {
+        private void OnStartTrace() {
             Tracing = true;
             RollsMary.Share.Global.Variable.bIsTracing = true;
             RollsMary.Share.Global.Variable.TraceID = Environment.MachineName + DateTime.Now.ToString("yyyyMMddHHmmss");
-            Messenger.Default.Send(new DialogMessage
-            {
+            Messenger.Default.Send(new DialogMessage {
                 dialogType = DialogType.Information,
                 Message = "Start Trace. ID: " + RollsMary.Share.Global.Variable.TraceID,
                 timeoutInMilliseconds = 3 * 1000,
@@ -3000,13 +3005,11 @@ namespace RollsMary.Core.ViewModel {
             });
         }
 
-        private void OnEndTrace()
-        {
+        private void OnEndTrace() {
             Tracing = false;
             RollsMary.Share.Global.Variable.bIsTracing = false;
             RollsMary.Share.Global.Variable.TraceID = null;
-            Messenger.Default.Send(new DialogMessage
-            {
+            Messenger.Default.Send(new DialogMessage {
                 dialogType = DialogType.Information,
                 Message = "End Trace",
                 timeoutInMilliseconds = 3 * 1000,
@@ -4186,6 +4189,7 @@ namespace RollsMary.Core.ViewModel {
             RaisePropertyChanged("VisExt3");
             RaisePropertyChanged("VisExt4");
             RaisePropertyChanged("VisExt5");
+            RaisePropertyChanged("IsSearchBookingShow");
         }
 
         private void OnDeptNotificationDetailCommand() {

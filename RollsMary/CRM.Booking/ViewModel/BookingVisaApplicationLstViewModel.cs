@@ -1011,6 +1011,7 @@ namespace CRM.Booking.ViewModel {
                 //ActionBookingVisaDtlResultData.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
                 ActionBookingVisaDtlResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionBookingVisaDtlResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionBookingVisaDtlResultData.pBookingResult.wBookingStatus = "DL";
             }
         }
         #endregion PRIVATE FUNCTIONS

@@ -37,6 +37,9 @@
             <converter:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
             <BindingProxy x:Key="CanRaisePreviewMouseWheelEvent" Value="{StaticResource Boolean_True}" />
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+            <!--  是否過濾掉信息全部已讀的房間需求  -->
+            <!--  true:只顯示有信息未讀的房間需求；false: 顯示所有房間需求  -->
+            <BindingProxy x:Key="FilterReadedReqRoomRequestProxy" Value="{StaticResource Boolean_False}" />
 
             <BitmapImage x:Key="Phone_Icon" UriSource="/CRM.Booking;component/Resources/phone-button.png" />
             <BitmapImage x:Key="MD_People_Icon" UriSource="/CRM.Booking;component/Resources/md-people-icon.png" />
@@ -434,7 +437,7 @@
             </ToggleButton>
             <!--  Header  -->
             <StackPanel Grid.Column="1" HorizontalAlignment="Right" Orientation="Horizontal">
-                <StackPanel Height="32" DockPanel.Dock="Right" Orientation="Horizontal">
+                <StackPanel Height="32" Margin="20,0" Orientation="Horizontal">
                     <StackPanel.Style>
                         <Style TargetType="{x:Type StackPanel}">
                             <Style.Triggers>
@@ -444,7 +447,11 @@
                             </Style.Triggers>
                         </Style>
                     </StackPanel.Style>
-                    <TextBlock VerticalAlignment="Center" Foreground="#FF347BCC" Text="{Binding Source={x:Static lang:Lang.txtManualFilterTitle}, StringFormat={}{0}：}" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontWeight="Bold"
+                        Foreground="#FF347BCC"
+                        Text="{Binding Source={x:Static lang:Lang.txtManualFilterTitle}, StringFormat={}{0}：}" />
                     <ComboBox
                         Name="ManualFilterLst"
                         Width="200"
@@ -459,6 +466,59 @@
                         <Path Stroke="#FF347BCC" Style="{StaticResource PlusSignPathStyle}" />
                     </Button>
                 </StackPanel>
+                <ToggleButton Height="26" Width="54" IsChecked="{Binding Source={StaticResource FilterReadedReqRoomRequestProxy}, Path=Value, Mode=TwoWay, IsAsync=True}">
+                    <ToggleButton.Resources>
+                        <Style TargetType="{x:Type ToggleButton}">
+                            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                            <Setter Property="Foreground" Value="WhiteSmoke" />
+                            <Setter Property="Border.CornerRadius" Value="10" />
+                            <Setter Property="SnapsToDevicePixels" Value="True" />
+                            <Setter Property="IsThreeState" Value="False" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                        <Grid>
+                                            <Border x:Name="PART_Background" Margin="1" CornerRadius="{TemplateBinding Border.CornerRadius}">
+                                                <Border.Clip>
+                                                    <RectangleGeometry RadiusX="13" RadiusY="13" Rect="0,0 52,24" />
+                                                </Border.Clip>
+                                                <Border
+                                                    BorderThickness="2"
+                                                    Margin="-2"
+                                                    BorderBrush="{TemplateBinding Background}"
+                                                    CornerRadius="12">
+                                                    <Border.Effect>
+                                                        <DropShadowEffect BlurRadius="8" Direction="0" ShadowDepth="0" />
+                                                    </Border.Effect>
+                                                </Border>
+                                            </Border>
+                                            <Border
+                                                x:Name="PART_ChatBorder"
+                                                Padding="5"
+                                                Background="{TemplateBinding Foreground}"
+                                                Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
+                                                CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
+                                                <Image x:Name="PART_ChatIcon" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                            </Border>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="False">
+                                                <Setter TargetName="PART_Background" Property="Background" Value="#FF8CBE5C" />
+                                                <Setter TargetName="PART_ChatBorder" Property="HorizontalAlignment" Value="Left" />
+                                                <Setter TargetName="PART_ChatIcon" Property="Source" Value="{Binding Source={StaticResource SunChat_icon}, Converter={util:ReplceBitmapColor Color=#FF8CBE5C}}" />
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="PART_Background" Property="Background" Value="#FFD88082" />
+                                                <Setter TargetName="PART_ChatBorder" Property="HorizontalAlignment" Value="Right" />
+                                                <Setter TargetName="PART_ChatIcon" Property="Source" Value="{Binding Source={StaticResource SunChat_icon}, Converter={util:ReplceBitmapColor Color=#FFD88082}}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ToggleButton.Resources>
+                </ToggleButton>
                 <Button
                     Width="90"
                     Height="26"
@@ -751,8 +811,9 @@
                                         <TextBlock
                                             VerticalAlignment="Center"
                                             Foreground="#FF347BCC"
-                                            Text="{Binding Title, StringFormat={}{0}：}"
-                                            TextAlignment="Right" />
+                                            TextAlignment="Right"
+                                            FontWeight="Bold"
+                                            Text="{Binding Title, StringFormat={}{0}：}" />
                                     </DockPanel>
                                 </ControlTemplate>
                             </Setter.Value>
@@ -773,6 +834,7 @@
                                 <Setter Property="FontSize" Value="16" />
                                 <Setter Property="Foreground" Value="#FF3A3F4B" />
                                 <Setter Property="Padding" Value="4" />
+                                <Setter Property="FontWeight" Value="Bold" />
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="{x:Type ListBoxItem}">
@@ -920,6 +982,7 @@
                             <Setter Property="HorizontalContentAlignment" Value="Left" />
                             <Setter Property="VerticalContentAlignment" Value="Center" />
                             <Setter Property="SnapsToDevicePixels" Value="True" />
+                            <Setter Property="FontWeight" Value="Bold" />
                             <Setter Property="util:ItemsControlUtils.CanResizeColumn" Value="True" />
                             <Setter Property="Template">
                                 <Setter.Value>
@@ -1007,7 +1070,11 @@
                                                                         BorderThickness="{TemplateBinding BorderThickness}"
                                                                         CornerRadius="8">
                                                                         <StackPanel VerticalAlignment="Center">
-                                                                            <TextBlock Padding="0,2" Foreground="#FF4B515F" Text="{Binding Date, Mode=OneWay, StringFormat={x:Static lang:Lang.txtYearMonthFormat}}" />
+                                                                            <TextBlock
+                                                                                Padding="0,2"
+                                                                                FontWeight="Bold"
+                                                                                Foreground="#FF4B515F"
+                                                                                Text="{Binding Date, Mode=OneWay, StringFormat={x:Static lang:Lang.txtYearMonthFormat}}" />
                                                                             <StackPanel Margin="0,2" Orientation="Horizontal">
                                                                                 <Border Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Background="#FF347BCC" CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}">
                                                                                     <TextBlock
@@ -1094,11 +1161,11 @@
                                                 <DockPanel>
                                                     <ToggleButton
                                                         x:Name="WeChatButton"
-                                                        DockPanel.Dock="Left"
                                                         Width="56"
-                                                        BorderThickness="0,0,1,0"
                                                         BorderBrush="{StaticResource BorderBrush}"
-                                                        IsChecked="{Binding IsWeChatOpened}">
+                                                        BorderThickness="0,0,1,0"
+                                                        DockPanel.Dock="Left"
+                                                        IsChecked="{Binding IsIMChatOpened}">
                                                         <i:Interaction.Triggers>
                                                             <i:EventTrigger EventName="Click">
                                                                 <i:Interaction.Behaviors>
@@ -1113,16 +1180,16 @@
                                                         </i:Interaction.Triggers>
                                                         <ToggleButton.Resources>
                                                             <Style TargetType="{x:Type Rectangle}">
-                                                                <Setter Property="Fill" Value="#FFD4D4D4" />
+                                                                <Setter Property="Stroke" Value="#FFD4D4D4" />
                                                                 <Setter Property="Opacity" Value="0.5" />
                                                                 <Setter Property="Effect">
                                                                     <Setter.Value>
-                                                                        <DropShadowEffect BlurRadius="16" ShadowDepth="0" Opacity="0.5" />
+                                                                        <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
                                                                     </Setter.Value>
                                                                 </Setter>
                                                             </Style>
 
-                                                            <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource StandardToggleButtonStyle}">
+                                                            <Style BasedOn="{StaticResource StandardToggleButtonStyle}" TargetType="{x:Type ToggleButton}">
                                                                 <Style.Triggers>
                                                                     <Trigger Property="IsChecked" Value="{StaticResource Boolean_True}">
                                                                         <Setter Property="IsEnabled" Value="False" />
@@ -1131,27 +1198,8 @@
                                                                         <Setter Property="Template">
                                                                             <Setter.Value>
                                                                                 <ControlTemplate TargetType="{x:Type ToggleButton}">
-                                                                                    <Grid ClipToBounds="True" Background="{TemplateBinding Background}">
-                                                                                        <Rectangle
-                                                                                            Width="16"
-                                                                                            Margin="-15,0,0,0"
-                                                                                            HorizontalAlignment="Left"
-                                                                                            Fill="{TemplateBinding BorderBrush}" />
-                                                                                        <Rectangle
-                                                                                            Height="16"
-                                                                                            Margin="0,-15,0,0"
-                                                                                            VerticalAlignment="Top"
-                                                                                            Fill="{TemplateBinding BorderBrush}" />
-                                                                                        <Rectangle
-                                                                                            Width="16"
-                                                                                            Margin="0,0,-15,0"
-                                                                                            HorizontalAlignment="Right"
-                                                                                            Fill="{TemplateBinding BorderBrush}" />
-                                                                                        <Rectangle
-                                                                                            Height="16"
-                                                                                            Margin="0,0,0,-15"
-                                                                                            VerticalAlignment="Bottom"
-                                                                                            Fill="{TemplateBinding BorderBrush}" />
+                                                                                    <Grid Background="{TemplateBinding Background}" ClipToBounds="True">
+                                                                                        <Rectangle StrokeThickness="4" Margin="-4" />
                                                                                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                                                                                     </Grid>
                                                                                 </ControlTemplate>
@@ -1168,7 +1216,7 @@
                                                             Stretch="Uniform" />
                                                     </ToggleButton>
                                                     <TextBlock Padding="8" VerticalAlignment="Center" TextWrapping="Wrap">
-                                                        <TextBlock Foreground="White" Background="{Binding IMChatDeptColor, Mode=OneWay}" Text="{Binding IMChatDept}" />
+                                                        <TextBlock Background="{Binding IMChatDeptColor, Mode=OneWay}" Foreground="White" Text="{Binding IMChatDept}" />
                                                         <Run Text="{Binding IMChatNickName}" />
                                                         <Run Text="{Binding IMChatMessage}" />
                                                     </TextBlock>
@@ -1828,6 +1876,13 @@
                                     </MultiDataTrigger.Conditions>
                                     <Setter Property="Background" Value="{StaticResource SelectedItem_EnabledBackground}" />
                                 </MultiDataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding Source={StaticResource FilterReadedReqRoomRequestProxy}, Path=Value}" Value="{StaticResource Boolean_True}" />
+                                        <Condition Binding="{Binding RoomResponse.UnreadMessageCount}" Value="0" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </ListView.Resources>
@@ -2221,55 +2276,90 @@
                                                     </ComboBox.Style>
                                                 </ComboBox>
                                                 <TextBlock
-                                                    DockPanel.Dock="Right"
                                                     Margin="1"
                                                     Padding="2,1,2,2"
+                                                    VerticalAlignment="Center"
+                                                    Background="{Binding IMChatDeptColor}"
+                                                    DataContext="{Binding RoomResponse}"
+                                                    DockPanel.Dock="Right"
                                                     FontSize="12"
                                                     Foreground="White"
-                                                    VerticalAlignment="Center" 
-                                                    DataContext="{Binding RoomResponse}"
-                                                    Background="{Binding IMChatDeptColor}"
                                                     Text="{Binding IMChatDept}">
                                                     <i:Interaction.Triggers>
                                                         <i:EventTrigger EventName="Loaded">
-                                                            <i:CallMethodAction MethodName="LoadLastMessage" TargetObject="{Binding}" Parameter="{Binding RequestNo}"/>
+                                                            <i:CallMethodAction MethodName="LoadLastMessage" Parameter="{Binding RequestNo}" TargetObject="{Binding}" />
                                                         </i:EventTrigger>
                                                     </i:Interaction.Triggers>
                                                     <TextBlock.Style>
                                                         <Style TargetType="{x:Type TextBlock}">
                                                             <Style.Triggers>
                                                                 <Trigger Property="Text" Value="">
-                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
                                                                 </Trigger>
                                                                 <Trigger Property="Text" Value="{x:Null}">
-                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
                                                                 </Trigger>
                                                             </Style.Triggers>
                                                         </Style>
                                                     </TextBlock.Style>
                                                 </TextBlock>
                                             </DockPanel>
-                                            <TextBlock FontSize="12">
-                                                <TextBlock.Style>
-                                                    <Style TargetType="{x:Type TextBlock}">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding RowId}" Value="0">
-                                                                <Setter Property="Visibility" Value="Hidden" />
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding RowId}" Value="-1">
-                                                                <Setter Property="Visibility" Value="Hidden" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                                <TextBlock.Text>
-                                                    <MultiBinding StringFormat="{}{0}/{1}/{2}">
-                                                        <Binding Mode="OneWay" Path="CompletedRoomAmt" />
-                                                        <Binding Mode="OneWay" Path="ApprovedRoomAmt" />
-                                                        <Binding Mode="OneWay" Path="RequestRoomAmt" />
-                                                    </MultiBinding>
-                                                </TextBlock.Text>
-                                            </TextBlock>
+                                            <DockPanel LastChildFill="False">
+                                                <TextBlock FontSize="12">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="{x:Type TextBlock}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding RowId}" Value="0">
+                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding RowId}" Value="-1">
+                                                                    <Setter Property="Visibility" Value="Hidden" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                    <TextBlock.Text>
+                                                        <MultiBinding StringFormat="{}{0}/{1}/{2}">
+                                                            <Binding Mode="OneWay" Path="CompletedRoomAmt" />
+                                                            <Binding Mode="OneWay" Path="ApprovedRoomAmt" />
+                                                            <Binding Mode="OneWay" Path="RequestRoomAmt" />
+                                                        </MultiBinding>
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                                <Border
+                                                    DockPanel.Dock="Right"
+                                                    Width="20"
+                                                    Height="20"
+                                                    CornerRadius="10"
+                                                    Background="#FFC0504D"
+                                                    DataContext="{Binding RoomResponse}">
+                                                    <Border.Style>
+                                                        <Style TargetType="{x:Type Border}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding UnreadMessageCount}" Value="0">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <TextBlock
+                                                        Foreground="White"
+                                                        FontSize="12"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="{x:Type TextBlock}">
+                                                                <Setter Property="Text" Value="{Binding UnreadMessageCount}"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding UnreadMessageCount, Converter={ei:Comparison Operator=GreaterThan, Value=99 }}" Value="{StaticResource Boolean_True}">
+                                                                        <Setter Property="Text" Value="99+"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Border>
+                                            </DockPanel>
                                         </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>

@@ -454,6 +454,13 @@ namespace RollsMary.Data.DataContext.CoreContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo);
 			return ((ISingleResult<GetRollComboResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCRMBookingByBookingRefNo")]
+		public ISingleResult<GetCRMBookingByBookingRefNoResult> GetCRMBookingByBookingRefNo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pBookingRefNO)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBookingRefNO);
+			return ((ISingleResult<GetCRMBookingByBookingRefNoResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetChipResult
@@ -12689,6 +12696,50 @@ namespace RollsMary.Data.DataContext.CoreContext
 				if ((this._wSettleCurrCode != value))
 				{
 					this._wSettleCurrCode = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCRMBookingByBookingRefNoResult
+	{
+		
+		private string _wBookingType;
+		
+		private long _wBookingRid;
+		
+		public GetCRMBookingByBookingRefNoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBookingType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wBookingType
+		{
+			get
+			{
+				return this._wBookingType;
+			}
+			set
+			{
+				if ((this._wBookingType != value))
+				{
+					this._wBookingType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBookingRid", DbType="BigInt NOT NULL")]
+		public long wBookingRid
+		{
+			get
+			{
+				return this._wBookingRid;
+			}
+			set
+			{
+				if ((this._wBookingRid != value))
+				{
+					this._wBookingRid = value;
 				}
 			}
 		}

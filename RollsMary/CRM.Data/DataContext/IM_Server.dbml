@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="OpenFire" Class="IM_ServerDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="OpenFire" EntityNamespace="CRM.Data.DataContext.IMChatDataContext" ContextNamespace="CRM.Data.DataContext.IMChatDataContext" Class="IM_ServerDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Connection Mode="AppSettings" ConnectionString="Data Source=gz-sql08r2;Initial Catalog=OpenFire;User ID=sa" SettingsObjectName="CRM.Data.Properties.Settings" SettingsPropertyName="IMConnectionString" Provider="System.Data.SqlClient" />
   <Table Name="dbo.ofMessageArchive" Member="ofMessageArchives">
     <Type Name="ofMessageArchive">
@@ -11,6 +11,14 @@
       <Column Name="sentDate" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="stanza" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="body" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ofUserReadMessage" Member="ofUserReadMessages">
+    <Type Name="ofUserReadMessage">
+      <Column Name="rowID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="userID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="requestRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="messageID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </Type>
   </Table>
 </Database>

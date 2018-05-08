@@ -181,6 +181,12 @@
     <None Include="Service References\SMSService\SMSService7.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\SMSService\SMSService71.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SMSService\SMSService73.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\SMSService\SMSService8.xsd">
       <SubType>Designer</SubType>
     </None>

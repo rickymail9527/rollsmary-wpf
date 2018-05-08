@@ -1129,5 +1129,11 @@
         public const string TELBAGENTWALLETTRANLST = "TELBAGENTWALLETTRANLST";
 
         public const string TELBAGENTWALLETTRANDTL = "TELBAGENTWALLETTRANDTL";
+		
+		//業績優異接觸
+        public const string UCMDCHARTEXCELPERFORMANCE = "UCMDCHARTEXCELPERFORMANCE";
+
+        //不達標約見
+        public const string UCMDCHARTNOTSTANDARD = "UCMDCHARTNOTSTANDARD";
     }
 }

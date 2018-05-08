@@ -295,7 +295,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
             tmpRowNumber = tmpRowNumber + 2;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Merged = true;
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Value = Lang.wAffectedAgent + ":" + obj.wRelateAgentName + obj.wRelatePersonName + "（" + obj.wRoleName + ")";
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Value = Lang.wAffectedAgent + ":" + obj.wRelateAgentName + obj.wRelatePersonName + "(" + obj.wRoleName + ")";
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Style = conTextCellStyle;
             workSheet.Rows[tmpRowNumber + 1].Height = 150 * 20;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
@@ -492,7 +492,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
             tmpRowNumber = tmpRowNumber + 2;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Merged = true;
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Value = Lang.wAffectedAgent + ":" + obj.wRelateAgentName + obj.wRelatePersonName + "（" + obj.wRoleName + ")";
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Value = Lang.wAffectedAgent + ":" + obj.wRelateAgentName + obj.wRelatePersonName + "(" + obj.wRoleName + ")";
             workSheet.Rows[tmpRowNumber + 1].Height = 150 * 20;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Style = conTextCellStyle;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
@@ -567,7 +567,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
             tmpRowNumber = tmpRowNumber + 2;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Merged = true;
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Value = Lang.wAffectedAgent + ":" + obj.wRelateAgentName + obj.wRelatePersonName + "（" + obj.wRoleName + ")";
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Value = Lang.wAffectedAgent + ":" + obj.wRelateAgentName + obj.wRelatePersonName + "(" + obj.wRoleName + ")";
             workSheet.Rows[tmpRowNumber + 1].Height = 150 * 20;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Style = conTextCellStyle;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);

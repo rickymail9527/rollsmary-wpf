@@ -1894,8 +1894,10 @@ namespace RollsMary.Data.Infos.Place {
                         case "SUNCRM_GetAgentMeetUp":
                             _rtnList.Meet = _dc.SUNCRM_GetAgentMeetUpV2(param[0]).ToList();
                             break;
-                        case "SUNCRM_GetAgentComment":
+                        case "SUNCRM_GetAgentRequest":
                             _rtnList.Request = _dc.SUNCRM_GetAgentComment(param[0], "R").ToList();
+                            break;
+                        case "SUNCRM_GetAgentComplaint":
                             _rtnList.Complaint = _dc.SUNCRM_GetAgentComment(param[0], "C").ToList();
                             break;
                         case "SUNCRM_GetAgentShoppingRecord":
@@ -2899,5 +2901,23 @@ namespace RollsMary.Data.Infos.Place {
 
         }
         #endregion
+		
+		public List<GetSMSCustWinLossTripResult> GetSMSCustWinLossTrip(GetSMSCustWinLossTripRt pRt, ref long? pTripRid, ref string pMsg) {
+            List<GetSMSCustWinLossTripResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSCustWinLossTrip(pRt.pTableRid, pRt.pTableName, ref pTripRid).ToList();
+                }
+
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

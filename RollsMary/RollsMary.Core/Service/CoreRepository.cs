@@ -573,6 +573,18 @@ namespace RollsMary.Core.Service {
             return _rtnList;
         }
 
+        public GetCRMBookingByBookingRefNoRp GetCRMBookingByBookingRefNo(GetCRMBookingByBookingRefNoRt pRt) {
+            GetCRMBookingByBookingRefNoRp _rtnList = new GetCRMBookingByBookingRefNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = _client.GetCRMBookingByBookingRefNo(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
         public async Task<GetCustomerCountTelebetTranRp> GetCustomerCountTelebetTran(GetCustomerCountTelebetTranRt pRt) {
             GetCustomerCountTelebetTranRp _rtnList = new GetCustomerCountTelebetTranRp();
             using (var _client = CreateClient()) {

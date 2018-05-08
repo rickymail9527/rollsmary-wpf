@@ -2332,6 +2332,7 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
         public void SetMDTripSMS() {
             try {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
@@ -2579,6 +2580,20 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
+        }
+		
+		public GetSMSAccountStructureResult GetSMSAccountStructure(string pAgentCodeIn) {
+            GetSMSAccountStructureResult _rtn = new GetSMSAccountStructureResult();
+
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtn = _dc.GetSMSAccountStructure(pAgentCodeIn).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
         }
     }
 }

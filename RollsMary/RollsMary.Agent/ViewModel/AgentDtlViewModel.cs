@@ -3381,10 +3381,13 @@ namespace RollsMary.Agent.ViewModel {
 
         private void LoadAgentCapital(string wAgentCodeIn) {
             if (wAgentCodeIn != string.Empty) {
-                GetAgentCapitalRp _rp = _repository.GetAgentCapital(new GetByAgentCodeIn {
-                    pAgentCodeIn = wAgentCodeIn
+                GetAgentCapitalRp _rp = _repository.GetAgentCapital(new GetAgentCapitalRt {
+                    pAgentCodeIn = wAgentCodeIn,
+                    pCurrCode = "HKD"
+
+
                 });
-                if (_rp.wLst != null && _rp.wLst.Count() > 0 && _rp.wLst.Sum(r => r.wCapitalAmtHKD) > 0) {
+                if (_rp.wLst != null && _rp.wLst.Count() > 0 && _rp.wLst.Sum(r => r.wCapitalAmtRatedTo) > 0) {
                     IsShareAgent = true;
                 } else {
                     IsShareAgent = false;
@@ -4292,8 +4295,11 @@ namespace RollsMary.Agent.ViewModel {
 
                                 if (rp.msg == "OK") {
                                     foreach (var s in rp.wLst) {
-                                        _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
-                                        _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
+                                        if (!_ADAccounts.ContainsKey(s.wUsrRid)) {
+                                            _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
+                                            _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
+                                        }
+
                                     }
 
                                     if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦

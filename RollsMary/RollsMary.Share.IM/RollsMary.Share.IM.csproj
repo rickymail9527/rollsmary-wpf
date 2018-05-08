@@ -105,8 +105,11 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Resources\cs-people-icon.png" />
-    <Content Include="Resources\md-people-icon.png" />
+    <Resource Include="Resources\cs-people-icon.png" />
+    <Resource Include="Resources\md-people-icon.png" />
+    <None Include="Service References\IMChatService\IMService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\IMChatService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -145,7 +148,16 @@
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetMessageHistoryInChatRoomRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUnreadMessageCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUserLstForIM_Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUserReadMessageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetUserReadMessageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
   </ItemGroup>

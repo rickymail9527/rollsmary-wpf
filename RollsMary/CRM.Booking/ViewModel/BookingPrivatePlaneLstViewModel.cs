@@ -467,7 +467,8 @@ namespace CRM.Booking.ViewModel {
                     _rt.pBookingResult = new SetBookingResult() {
                         RowID = result.wBookingRid,
                         wUpdBy = base.UpdateUserRid ?? 0,
-                        wCancelBy = LoginInfo.wUserRid.GetValueOrDefault()
+                        wCancelBy = LoginInfo.wUserRid.GetValueOrDefault(),
+                        wBookingStatus = "DL"
                     };
                     _rt.pBookingPrivatePlaneResult = this.GetBookingPrivatPlaneDetails(result);
                     _rt.pVoucherResult = await this.LoadVoucher(result.wBookingRid);

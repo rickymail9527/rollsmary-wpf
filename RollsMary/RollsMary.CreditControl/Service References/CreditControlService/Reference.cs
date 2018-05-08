@@ -2724,6 +2724,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         private System.Nullable<char> pStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pToCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> pTypeField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -2773,6 +2776,16 @@ namespace RollsMary.CreditControl.CreditControlService {
             }
             set {
                 this.pStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pToCurrCode {
+            get {
+                return this.pToCurrCodeField;
+            }
+            set {
+                this.pToCurrCodeField = value;
             }
         }
         
@@ -2925,13 +2938,16 @@ namespace RollsMary.CreditControl.CreditControlService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummary_MthInterestByCompRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentCapitalRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
         "l")]
     [System.SerializableAttribute()]
-    public partial class GetAgentSummary_MthInterestByCompRt : RollsMary.Base.BaseService.BaseListRt {
+    public partial class GetAgentCapitalRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
@@ -2940,6 +2956,50 @@ namespace RollsMary.CreditControl.CreditControlService {
             }
             set {
                 this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                this.pCurrCodeField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummary_MthInterestByCompRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.CreditContro" +
+        "l")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentSummary_MthInterestByCompRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                this.pCurrCodeField = value;
             }
         }
     }
@@ -30194,6 +30254,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         private decimal wAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmountRatedToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -30228,6 +30291,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSysRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpdByCNameField;
@@ -30293,6 +30359,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((this.wAmountField.Equals(value) != true)) {
                     this.wAmountField = value;
                     this.RaisePropertyChanged("wAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmountRatedTo {
+            get {
+                return this.wAmountRatedToField;
+            }
+            set {
+                if ((this.wAmountRatedToField.Equals(value) != true)) {
+                    this.wAmountRatedToField = value;
+                    this.RaisePropertyChanged("wAmountRatedTo");
                 }
             }
         }
@@ -30449,6 +30528,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((object.ReferenceEquals(this.wSysRemarkField, value) != true)) {
                     this.wSysRemarkField = value;
                     this.RaisePropertyChanged("wSysRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToCurrCode {
+            get {
+                return this.wToCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToCurrCodeField, value) != true)) {
+                    this.wToCurrCodeField = value;
+                    this.RaisePropertyChanged("wToCurrCode");
                 }
             }
         }
@@ -34409,13 +34501,16 @@ namespace RollsMary.CreditControl.CreditControlService {
         private decimal wCapitalAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wCapitalAmtHKDField;
+        private System.Nullable<decimal> wCapitalAmtRatedToField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wForeignCapitalAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToCurrCodeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -34467,14 +34562,14 @@ namespace RollsMary.CreditControl.CreditControlService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wCapitalAmtHKD {
+        public System.Nullable<decimal> wCapitalAmtRatedTo {
             get {
-                return this.wCapitalAmtHKDField;
+                return this.wCapitalAmtRatedToField;
             }
             set {
-                if ((this.wCapitalAmtHKDField.Equals(value) != true)) {
-                    this.wCapitalAmtHKDField = value;
-                    this.RaisePropertyChanged("wCapitalAmtHKD");
+                if ((this.wCapitalAmtRatedToField.Equals(value) != true)) {
+                    this.wCapitalAmtRatedToField = value;
+                    this.RaisePropertyChanged("wCapitalAmtRatedTo");
                 }
             }
         }
@@ -34501,6 +34596,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((this.wForeignCapitalAmtField.Equals(value) != true)) {
                     this.wForeignCapitalAmtField = value;
                     this.RaisePropertyChanged("wForeignCapitalAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToCurrCode {
+            get {
+                return this.wToCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToCurrCodeField, value) != true)) {
+                    this.wToCurrCodeField = value;
+                    this.RaisePropertyChanged("wToCurrCode");
                 }
             }
         }
@@ -34568,7 +34676,10 @@ namespace RollsMary.CreditControl.CreditControlService {
         private System.Nullable<decimal> wMthInterestAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wMthInterestAmtHKDField;
+        private System.Nullable<decimal> wMthInterestAmtRatedToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToCurrCodeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -34672,14 +34783,27 @@ namespace RollsMary.CreditControl.CreditControlService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wMthInterestAmtHKD {
+        public System.Nullable<decimal> wMthInterestAmtRatedTo {
             get {
-                return this.wMthInterestAmtHKDField;
+                return this.wMthInterestAmtRatedToField;
             }
             set {
-                if ((this.wMthInterestAmtHKDField.Equals(value) != true)) {
-                    this.wMthInterestAmtHKDField = value;
-                    this.RaisePropertyChanged("wMthInterestAmtHKD");
+                if ((this.wMthInterestAmtRatedToField.Equals(value) != true)) {
+                    this.wMthInterestAmtRatedToField = value;
+                    this.RaisePropertyChanged("wMthInterestAmtRatedTo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToCurrCode {
+            get {
+                return this.wToCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToCurrCodeField, value) != true)) {
+                    this.wToCurrCodeField = value;
+                    this.RaisePropertyChanged("wToCurrCode");
                 }
             }
         }
@@ -34735,10 +34859,13 @@ namespace RollsMary.CreditControl.CreditControlService {
         private decimal wCreditAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wCreditAmtHKDField;
+        private System.Nullable<decimal> wCreditAmtRatedToField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToCurrCodeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -34790,14 +34917,14 @@ namespace RollsMary.CreditControl.CreditControlService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wCreditAmtHKD {
+        public System.Nullable<decimal> wCreditAmtRatedTo {
             get {
-                return this.wCreditAmtHKDField;
+                return this.wCreditAmtRatedToField;
             }
             set {
-                if ((this.wCreditAmtHKDField.Equals(value) != true)) {
-                    this.wCreditAmtHKDField = value;
-                    this.RaisePropertyChanged("wCreditAmtHKD");
+                if ((this.wCreditAmtRatedToField.Equals(value) != true)) {
+                    this.wCreditAmtRatedToField = value;
+                    this.RaisePropertyChanged("wCreditAmtRatedTo");
                 }
             }
         }
@@ -34811,6 +34938,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToCurrCode {
+            get {
+                return this.wToCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToCurrCodeField, value) != true)) {
+                    this.wToCurrCodeField = value;
+                    this.RaisePropertyChanged("wToCurrCode");
                 }
             }
         }
@@ -38077,10 +38217,10 @@ namespace RollsMary.CreditControl.CreditControlService {
         System.Threading.Tasks.Task<RollsMary.CreditControl.CreditControlService.GetCreditControlCreditSumRp> GetCreditControlCreditSumAsync(RollsMary.CreditControl.CreditControlService.GetCreditControlCreditSumRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditControlService/GetAgentCapital", ReplyAction="http://tempuri.org/ICreditControlService/GetAgentCapitalResponse")]
-        RollsMary.CreditControl.CreditControlService.GetAgentCapitalRp GetAgentCapital(RollsMary.CreditControl.CreditControlService.GetByAgentCodeIn pRt);
+        RollsMary.CreditControl.CreditControlService.GetAgentCapitalRp GetAgentCapital(RollsMary.CreditControl.CreditControlService.GetAgentCapitalRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditControlService/GetAgentCapital", ReplyAction="http://tempuri.org/ICreditControlService/GetAgentCapitalResponse")]
-        System.Threading.Tasks.Task<RollsMary.CreditControl.CreditControlService.GetAgentCapitalRp> GetAgentCapitalAsync(RollsMary.CreditControl.CreditControlService.GetByAgentCodeIn pRt);
+        System.Threading.Tasks.Task<RollsMary.CreditControl.CreditControlService.GetAgentCapitalRp> GetAgentCapitalAsync(RollsMary.CreditControl.CreditControlService.GetAgentCapitalRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditControlService/GetAgentSummary_MthInterestByComp", ReplyAction="http://tempuri.org/ICreditControlService/GetAgentSummary_MthInterestByCompRespons" +
             "e")]
@@ -38091,10 +38231,10 @@ namespace RollsMary.CreditControl.CreditControlService {
         System.Threading.Tasks.Task<RollsMary.CreditControl.CreditControlService.GetAgentSummary_MthInterestByCompRp> GetAgentSummary_MthInterestByCompAsync(RollsMary.CreditControl.CreditControlService.GetAgentSummary_MthInterestByCompRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditControlService/GetAgentCredit_AgentSummary", ReplyAction="http://tempuri.org/ICreditControlService/GetAgentCredit_AgentSummaryResponse")]
-        RollsMary.CreditControl.CreditControlService.GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.CreditControl.CreditControlService.GetByAgentCodeIn pRt);
+        RollsMary.CreditControl.CreditControlService.GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.CreditControl.CreditControlService.GetAgentCapitalRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditControlService/GetAgentCredit_AgentSummary", ReplyAction="http://tempuri.org/ICreditControlService/GetAgentCredit_AgentSummaryResponse")]
-        System.Threading.Tasks.Task<RollsMary.CreditControl.CreditControlService.GetAgentCredit_AgentSummaryRp> GetAgentCredit_AgentSummaryAsync(RollsMary.CreditControl.CreditControlService.GetByAgentCodeIn pRt);
+        System.Threading.Tasks.Task<RollsMary.CreditControl.CreditControlService.GetAgentCredit_AgentSummaryRp> GetAgentCredit_AgentSummaryAsync(RollsMary.CreditControl.CreditControlService.GetAgentCapitalRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditControlService/GetAgentFollowGroupDetail", ReplyAction="http://tempuri.org/ICreditControlService/GetAgentFollowGroupDetailResponse")]
         RollsMary.CreditControl.CreditControlService.GetAgentFollowGroupDetailRp GetAgentFollowGroupDetail(RollsMary.CreditControl.CreditControlService.GetByAgentCodeIn pRt);
@@ -38786,11 +38926,11 @@ namespace RollsMary.CreditControl.CreditControlService {
             return base.Channel.GetCreditControlCreditSumAsync(pRt);
         }
         
-        public RollsMary.CreditControl.CreditControlService.GetAgentCapitalRp GetAgentCapital(RollsMary.CreditControl.CreditControlService.GetByAgentCodeIn pRt) {
+        public RollsMary.CreditControl.CreditControlService.GetAgentCapitalRp GetAgentCapital(RollsMary.CreditControl.CreditControlService.GetAgentCapitalRt pRt) {
             return base.Channel.GetAgentCapital(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.CreditControl.CreditControlService.GetAgentCapitalRp> GetAgentCapitalAsync(RollsMary.CreditControl.CreditControlService.GetByAgentCodeIn pRt) {
+        public System.Threading.Tasks.Task<RollsMary.CreditControl.CreditControlService.GetAgentCapitalRp> GetAgentCapitalAsync(RollsMary.CreditControl.CreditControlService.GetAgentCapitalRt pRt) {
             return base.Channel.GetAgentCapitalAsync(pRt);
         }
         
@@ -38802,11 +38942,11 @@ namespace RollsMary.CreditControl.CreditControlService {
             return base.Channel.GetAgentSummary_MthInterestByCompAsync(pRt);
         }
         
-        public RollsMary.CreditControl.CreditControlService.GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.CreditControl.CreditControlService.GetByAgentCodeIn pRt) {
+        public RollsMary.CreditControl.CreditControlService.GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.CreditControl.CreditControlService.GetAgentCapitalRt pRt) {
             return base.Channel.GetAgentCredit_AgentSummary(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.CreditControl.CreditControlService.GetAgentCredit_AgentSummaryRp> GetAgentCredit_AgentSummaryAsync(RollsMary.CreditControl.CreditControlService.GetByAgentCodeIn pRt) {
+        public System.Threading.Tasks.Task<RollsMary.CreditControl.CreditControlService.GetAgentCredit_AgentSummaryRp> GetAgentCredit_AgentSummaryAsync(RollsMary.CreditControl.CreditControlService.GetAgentCapitalRt pRt) {
             return base.Channel.GetAgentCredit_AgentSummaryAsync(pRt);
         }
         
