@@ -206,7 +206,7 @@
                         Width="220"
                         Margin="2,0,0,0"
                         Style="{StaticResource TextBoxStyle}"
-                        Text="{Binding ContactTranResultData.wDateTo, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
+                        Text="{Binding ContactTranResultData.wDateTo, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                         <i:Interaction.Behaviors>
                             <basebehav:ClickSelectAllBehavior />
                         </i:Interaction.Behaviors>

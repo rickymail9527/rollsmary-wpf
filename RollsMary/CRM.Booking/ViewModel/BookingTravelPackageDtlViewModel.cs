@@ -3382,8 +3382,7 @@ namespace CRM.Booking.ViewModel {
                 passenger.wPassengerBookingStatus = "DL";
                 passenger.wStatus = "T";
 
-                __passengerTravelDocLst.RemoveAll(x => x.wSeqNo == passenger.wPassengerSeqNo);
-                __passengerTravelDocLst.RemoveAll(x => x.wPassengerDetailsRid == passenger.RowID);
+                //__passengerTravelDocLst.RemoveAll(x => (passenger.RowID > 0 && x.wPassengerDetailsRid == passenger.RowID) || x.wPassengerDetailsRid == passenger.wPassengerSeqNo);
 
                 wNoOfPassenger = PassengerLst.Count(x => x.wStatus == "A" && x.wPassengerBookingStatus != "DL");
             }
@@ -3394,7 +3393,7 @@ namespace CRM.Booking.ViewModel {
             if (newPassenger?.GetPassengerDetailsResult != null) {
                 // 刪除舊記錄
                 GetPassengerDetailsByBookingId_BookingResult _passenger = null;
-                while ((_passenger = PassengerLst.FirstOrDefault(x => x.RowID == newPassenger.GetPassengerDetailsResult.RowID || x.wPassengerSeqNo == newPassenger.GetPassengerDetailsResult.wPassengerSeqNo)) != null)
+                while ((_passenger = PassengerLst.FirstOrDefault(x => (newPassenger.GetPassengerDetailsResult.RowID > 0 && x.RowID == newPassenger.GetPassengerDetailsResult.RowID) || x.wPassengerSeqNo == newPassenger.GetPassengerDetailsResult.wPassengerSeqNo)) != null)
                     PassengerLst.Remove(_passenger);
 
                 _passenger = newPassenger.GetPassengerDetailsResult;
@@ -3402,8 +3401,7 @@ namespace CRM.Booking.ViewModel {
 
                 PassengerLst.Add(_passenger);
 
-                __passengerTravelDocLst.RemoveAll(x => x.wPassengerDetailsRid == _passenger.wPassengerSeqNo);
-                __passengerTravelDocLst.RemoveAll(x => x.wPassengerDetailsRid == _passenger.RowID);
+                __passengerTravelDocLst.RemoveAll(x => (_passenger.RowID > 0 && x.wPassengerDetailsRid == _passenger.RowID) || x.wPassengerDetailsRid == _passenger.wPassengerSeqNo);
 
                 if (newPassenger.SetPassengerTravelDocResult?.Count > 0)
                     __passengerTravelDocLst.AddRange(newPassenger.SetPassengerTravelDocResult);
@@ -3434,7 +3432,7 @@ namespace CRM.Booking.ViewModel {
                 _ucPassenger.GetPassengerDetailsResult.wStatus = "A";
             } else {
                 if (result != null) {
-                    _ucPassenger.BookingClientStatus = result.wStatus;
+                    _ucPassenger.BookingClientStatus = result.wPassengerBookingStatus;
                     _ucPassenger.ReqAgentCodeIn = result.wRequesterAcc;
                     _ucPassenger.BookingRefNo = Utils.GetPassengerRefNo(BookingResult.wRefNo, result.wPassengerSeqNo);
 

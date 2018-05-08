@@ -44,9 +44,17 @@
     </local:BaseCore.Resources>
     <!--  禁用 Popup Window ScrollViewer Bar（不顯示）  -->
     <i:Interaction.Triggers>
-        <i:EventTrigger EventName="Loaded">
-            <ei:ChangePropertyAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ScrollViewer}}" PropertyName="VerticalScrollBarVisibility" Value="Disabled" />
-            <ei:ChangePropertyAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:BaseCore}}" PropertyName="Height" Value="{Binding RelativeSource={RelativeSource AncestorType=ScrollViewer}, Path=ActualHeight}" />
+        <i:EventTrigger EventName="SizeChanged">
+            <i:Interaction.Behaviors>
+                <ei:ConditionBehavior>
+                    <ei:ConditionalExpression ForwardChaining="And">
+                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}" Operator="NotEqual" RightOperand="{x:Null}"/>
+                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Control}}" Operator="NotEqual" RightOperand="{x:Null}"/>
+                    </ei:ConditionalExpression>
+                </ei:ConditionBehavior>
+            </i:Interaction.Behaviors>
+            <ei:ChangePropertyAction TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}}" PropertyName="VerticalScrollBarVisibility" Value="Disabled" />
+            <ei:ChangePropertyAction TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Control}}" PropertyName="Height" Value="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ScrollViewer}, Path=ActualHeight}" />
         </i:EventTrigger>
     </i:Interaction.Triggers>
 
@@ -491,7 +499,7 @@
                                 <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wDebitAccount}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wTicketCollection}" Header="{x:Static lang:Lang.wTicketCollection}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtTotalAmt}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wCurrency}" Header="{x:Static lang:Lang.wCurrency}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.wCurrency}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.wOrderNumberCnf}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.wIsTicketCollected}">
                                     <GridViewColumn.CellTemplate>
@@ -893,7 +901,11 @@
                 <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0">
                     <DockPanel>
                         <Button DockPanel.Dock="Right" Margin="15,0" Style="{StaticResource GridAddButton}">
-                            <i:CallMethodAction MethodName="AddBookingVisa" TargetObject="{Binding}" />
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <i:CallMethodAction MethodName="AddBookingVisa" TargetObject="{Binding}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
                         </Button>
                         <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wVisaApplication}" />
                     </DockPanel>

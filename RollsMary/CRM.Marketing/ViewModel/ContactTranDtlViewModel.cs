@@ -431,10 +431,12 @@ namespace CRM.Marketing.ViewModel {
             } else if (_period == "DINNER") {
                 ContactTranResultData.wDateFrom = DateTime.Now.Date.AddHours(18);
                 ContactTranResultData.wDateTo = DateTime.Now.Date.AddHours(23);
-            } else {
-                ContactTranResultData.wDateFrom = DateTime.Now;
-                ContactTranResultData.wDateTo = DateTime.Now;
             }
+            // 約會週期為空時，不需要把時間自動設置為當前時間
+            //else {
+            //    ContactTranResultData.wDateFrom = DateTime.Now;
+            //    ContactTranResultData.wDateTo = DateTime.Now;
+            //}
         }
 
         private Option __selectedDeparture;
