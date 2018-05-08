@@ -303,6 +303,13 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreChipI")]
+        SetRollingCentreChipIRp SetRollingCentreChipI(SetRollingCentreChipIRt pRt);
+
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCounterRolling")]
         SetCounterRollingRp SetCounterRolling(SetCounterRollingRt pRt);
 
@@ -372,6 +379,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetRollingV2")]
         SetRollingBatchRp SetRollingV2(SetRollingBatchRt pRt);
 
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingBatchGuidByTranNo")]
+        GetRollingBatchGuidByTranNoRp GetRollingBatchGuidByTranNo(GetRollingBatchGuidByTranNoRt pRt);
 
     }
 }

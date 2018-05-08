@@ -29,7 +29,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.ROLLINGEDITREFNO;
+            FunctionCd = ViewModelCode.POPROLLINGOUTSIDE;
             this.TitleName = Lang.txtOutSite;
 
             //TitleName = Lang.txtContactRecord;

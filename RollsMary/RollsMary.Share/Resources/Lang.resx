@@ -27373,5 +27373,11 @@
   <data name="txtRefType" xml:space="preserve">
     <value>單種類</value>
   </data>
+   <data name="msgFillCardNo" xml:space="preserve">
+    <value>請先填好卡號碼</value>
+  </data>
+  <data name="txtOnHold" xml:space="preserve">
+    <value>暫離</value>
+  </data>
   
 </root>

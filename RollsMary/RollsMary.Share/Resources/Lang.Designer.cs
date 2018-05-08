@@ -12247,6 +12247,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請先填好卡號碼.
+        /// </summary>
+        public static string msgFillCardNo {
+            get {
+                return ResourceManager.GetString("msgFillCardNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 送禮/特批副類型輸入不正確，請重新填寫.
         /// </summary>
         public static string msgGiftSubtypeError {
@@ -37542,6 +37551,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOneYear {
             get {
                 return ResourceManager.GetString("txtOneYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 暫離.
+        /// </summary>
+        public static string txtOnHold {
+            get {
+                return ResourceManager.GetString("txtOnHold", resourceCulture);
             }
         }
         

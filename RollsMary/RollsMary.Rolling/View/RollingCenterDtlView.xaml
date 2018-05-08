@@ -270,6 +270,26 @@
                         </ListView.Resources>
                         <b:ListViewEx.View>
                         <GridView>
+                                <!--<GridViewColumn Header="{}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Command="{Binding Path=DataContext.printDtlGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}" Style="{StaticResource GridPrintButton}" />
+
+                                                --><!--<Border Margin="10,0,0,0" Style="{StaticResource BorderStyle_Tag}" Visibility="{Binding wSetType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='KEY'}">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Color="#F09F00" Offset="0"/>
+                                                            <GradientStop Color="#E19400" Offset="0.5"/>
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                    <TextBlock Text="{x:Static lang:Lang.txtAddCapital}" />
+                                                </Border>--><!--
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>-->
 
                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" DisplayMemberBinding="{Binding wCardCode}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtCapital10k}" DisplayMemberBinding="{Binding wCaptialAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
@@ -277,6 +297,28 @@
                                 <GridViewColumn Header="{x:Static lang:Lang.wInDateTime}" DisplayMemberBinding="{Binding wInDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                                 <GridViewColumn Header="{x:Static lang:Lang.wOutDateTime}" DisplayMemberBinding="{Binding wOutDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wCardStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:CardExitOptLst.Options}}" Header="{x:Static lang:Lang.wStatus}" />
+                               
+                                <GridViewColumn>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Command="{Binding DataContext.OnHoldCommand,  RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                    CommandParameter="{Binding}"
+                                                    Content="{x:Static lang:Lang.txtInsSave}" VerticalAlignment="Center" Width="50" >
+
+                                                <Button.Style>
+                                                    <Style TargetType="Button">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding wCardStatus}" Value="C">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
                                 <GridViewColumn>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -336,7 +378,7 @@
                                     <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" IsEnabled="False" />
                                     <uc:UcDateShiftView DataContext="{Binding UcDateShiftVM}" IsEnabled="False" />
                                     <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
-                                    <uc:UcNationView DataContext="{Binding UcNationVM}"/>
+                                    <uc:UcNationView DataContext="{Binding UcNationVM}"  IsEnabled="False"/>
 
                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                         <TextBlock Text="{x:Static lang:Lang.txtOwnerNotInPlace}" Style="{StaticResource LabelStyle}" />
@@ -390,7 +432,7 @@
                 </AdornerDecorator >
                     <!--資金來源-->
                     <AdornerDecorator Margin="0,0,0,10">
-                            <StackPanel Margin="0,0,0,10" IsEnabled="{Binding IsEnableAgentInfo}">
+                            <StackPanel Margin="0,0,0,10" >
                             <Border Style="{StaticResource BorderStyle_Header}">
 
                                 <TextBlock
@@ -416,6 +458,7 @@
                                             ItemContainerStyle="{StaticResource ListBoxItemStyle_CC}"
                                             ItemsSource="{x:Static opt:TypeCROptLst.Options}"
                                             SelectedValue="{Binding TypeCR}"
+                                            
                                             SelectedValuePath="Key"
                                             Style="{StaticResource ListBoxStyle}"
                                             />
@@ -460,11 +503,24 @@
                                                 <GridView>
 
                                                     <GridViewColumn Header="{x:Static lang:Lang.txtSourceType}" DisplayMemberBinding="{Binding wType}"/>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" DisplayMemberBinding="{Binding wAmount}"/>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.txtWithdrawTime}" DisplayMemberBinding="{Binding wCurrDateTime}"/>
-                                                    
+                                                        <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.txtWithdrawTime}" DisplayMemberBinding="{Binding wCurDateTime}"/>
 
-                                                    <!--<GridViewColumn>
+                                                        <GridViewColumn Header="">
+                                                            <GridViewColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <StackPanel Orientation="Horizontal">
+                                                                        <Button x:Name="btnDetail" ToolTipService.ToolTip="{x:Static lang:Lang.txtDetailInfo}"
+                                                                        Content="{x:Static lang:Lang.txtDetailInfo}"
+                                                                        DataContext="{Binding}"
+                                                                        Command="{Binding DataContext.PopChipTranDetail, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+										                                CommandParameter="{Binding}" />
+                                                                    </StackPanel>
+                                                                </DataTemplate>
+                                                            </GridViewColumn.CellTemplate>
+                                                        </GridViewColumn>
+
+                                                        <!--<GridViewColumn>
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <CheckBox IsChecked="{Binding wHasIVRPwd, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}" IsEnabled="False" />
@@ -483,7 +539,7 @@
                             </Border>
 
                             <!--提單-->
-                            <Border Style="{StaticResource BorderStyle_Label}"  Background="#4286f4">
+                            <!--<Border Style="{StaticResource BorderStyle_Label}"  Background="#4286f4">
 
                                 <TextBlock Style="{StaticResource TitleLabel_Style}" Text="{x:Static lang:Lang.type_ICR}" Margin="0" FontSize="18" Foreground="GhostWhite"/>
 
@@ -523,14 +579,14 @@
                                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtRefNo}" DisplayMemberBinding="{Binding wRefNo}"/>
                                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                                 
-                                                <!--<GridViewColumn>
+                                                --><!--<GridViewColumn>
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <CheckBox IsChecked="{Binding wHasIVRPwd, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}" IsEnabled="False" />
 
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>-->
+                                                </GridViewColumn>--><!--
 
                                             </GridView>
                                         </b:ListViewEx.View>
@@ -539,7 +595,7 @@
 
 
                                 </StackPanel>
-                            </Border>
+                            </Border>-->
 
                             <!--借貸-->
                             <Border Style="{StaticResource BorderStyle_Label}"  Background="#4286f4">
@@ -583,6 +639,20 @@
                                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtRefNo}" DisplayMemberBinding="{Binding wRefNo}"/>
                                                     <GridViewColumn DisplayMemberBinding="{Binding wTranType,Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollIOUTranTypeLst.Options}}" Header="{x:Static lang:Lang.wRollSource}" />
                                                     <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+
+                                                    <GridViewColumn Header="">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Button x:Name="btnDetail" ToolTipService.ToolTip="{x:Static lang:Lang.txtDetailInfo}"
+                                                                    Content="{x:Static lang:Lang.txtDetailInfo}"
+                                                                    DataContext="{Binding}"
+                                                                    Command="{Binding DataContext.PopCreditDetail, RelativeSource={RelativeSource AncestorType={x:Type ListView}, Mode=FindAncestor}}"
+										                            CommandParameter="{Binding}" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
 
 
                                                     <!--<GridViewColumn>
@@ -628,6 +698,7 @@
                                 VerticalAlignment="Stretch"
                                 b:GridViewSort.DataSort="True"
                                 ItemsSource="{Binding CardListData, Mode=TwoWay}"
+                                SelectedItem="{Binding SelectedCardData, Mode=TwoWay}"
                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                 ScrollViewer.VerticalScrollBarVisibility="Visible"
                                         
@@ -715,14 +786,26 @@
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
-                                                    <GridViewColumn Header="{x:Static lang:Lang.ROLL_C}">
+                                                    <!--<GridViewColumn Header="{x:Static lang:Lang.ROLL_C}">
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <CheckBox IsChecked="{Binding wIsKeyType, Converter={StaticResource CheckBoxValConverter}, Mode=OneWay}" IsEnabled="False" />
 
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>-->
+
+                                                    <GridViewColumn Header="{x:Static lang:Lang.txtTotalAmount10k}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <TextBox
+                                                                Style="{StaticResource TextBoxStyle}"
+                                                                Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                />
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
+
                                                     <GridViewColumn Header="{x:Static lang:Lang.txtShowShareCredit}">
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
@@ -883,8 +966,8 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <!--<Button Command="{Binding Path=DataContext.printDtlGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}" Style="{StaticResource GridPrintButton}" />-->
+                                                    <Button Command="{Binding Path=DataContext.printDtlGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}" Style="{StaticResource GridPrintButton}" />
 
                                                     <Border Margin="10,0,0,0" Style="{StaticResource BorderStyle_Tag}" Visibility="{Binding wSetType, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='KEY'}">
                                                         <Border.Background>

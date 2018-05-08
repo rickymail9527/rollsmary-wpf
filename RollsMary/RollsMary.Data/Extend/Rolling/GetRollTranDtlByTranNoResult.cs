@@ -34,6 +34,15 @@ namespace RollsMary.Data.DataContext.RollingContext {
             set { _wIsKeyType = value; }
         }
 
+        private bool _wIsEditTotal = false;
+        [DataMember]
+        public bool wIsEditTotal {
+            get {
+                return _wIsEditTotal;
+            }
+            set { _wIsEditTotal = value; }
+        }
+
         private string _wRefTranNo = "";
         [DataMember]
         public string wRefTranNo {

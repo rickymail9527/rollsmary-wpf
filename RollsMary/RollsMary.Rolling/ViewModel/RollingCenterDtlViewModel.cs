@@ -8,6 +8,7 @@ using RollsMary.Rolling.View.Popup;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -15,6 +16,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 
 namespace RollsMary.Rolling.ViewModel {
@@ -304,92 +307,91 @@ namespace RollsMary.Rolling.ViewModel {
                 }
                 String _ucAgentVM_AgentData_wAgentCodeIn = UcAgentVM.AgentData == null ? "" : UcAgentVM.AgentData.wAgentCodeIn;
 
-                __Guid = GenGuid(__GuidType);
+                if (string.IsNullOrEmpty(curBatchGuid) && !string.IsNullOrEmpty(_ucAgentVM_AgentData_wAgentCodeIn)) {
+                    //if ((UcAgentVM.wCardCode ?? "").ToUpper().Contains("R")) {
+                    //    _UcCompanyCurrVM.wCurrCode = "CNY";
+                    //    var _qRollCompBo = RollComboLst.Where(w => w.wCurrCode == _UcCompanyCurrVM.wCurrCode);
+                    //} else {
+                    //    wRollCombo = "";
+                    //}
 
-                //if ((UcAgentVM.wCardCode ?? "").ToUpper().Contains("R")) {
-                //    _UcCompanyCurrVM.wCurrCode = "CNY";
-                //    var _qRollCompBo = RollComboLst.Where(w => w.wCurrCode == _UcCompanyCurrVM.wCurrCode);
-                //} else {
-                //    wRollCombo = "";
-                //}
+                    //send message
+                    //if (LoginInfo.wIsCounter && UcAgentVM.AgentData != null) {
+                    //    Func.SendMoniterMessage(new DualMonDataModel() {
+                    //        wAgentCode = UcAgentVM.AgentData.wAgentCode + UcAgentVM.wCardCode,
+                    //        wAgentCName = UcAgentVM.AgentData.wCName,
+                    //        wType = "ROLLING",
+                    //        wAmount = null,
+                    //        wChipCode = null,
+                    //        wCurrCode = null,
+                    //        wTotalAmount = null,
+                    //        wCurDateTime = DateTime.UtcNow.AddHours(8)
+                    //    });
 
-                //send message
-                //if (LoginInfo.wIsCounter && UcAgentVM.AgentData != null) {
-                //    Func.SendMoniterMessage(new DualMonDataModel() {
-                //        wAgentCode = UcAgentVM.AgentData.wAgentCode + UcAgentVM.wCardCode,
-                //        wAgentCName = UcAgentVM.AgentData.wCName,
-                //        wType = "ROLLING",
-                //        wAmount = null,
-                //        wChipCode = null,
-                //        wCurrCode = null,
-                //        wTotalAmount = null,
-                //        wCurDateTime = DateTime.UtcNow.AddHours(8)
-                //    });
+                    //    if (e.PropertyName == "AgentData") {
+                    //        PostIPad3Bo(IPAD3BOType.Post_Profile, new Ipad3Bo_PostAgentProfileActionModel() {
+                    //            pdevice = LoginInfo.wDevice,
+                    //            ptoken = "",
+                    //            wAccountType = UcAgentVM.AgentData.wAccountType,
+                    //            wAgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn,
+                    //            wAgentCode = UcAgentVM.AgentData.wAgentCode + UcAgentVM.wCardCode,
+                    //            wCName = UcAgentVM.AgentData.wCName,
+                    //            pGender = UcAgentVM.AgentData.wSex.ToString(),
+                    //            wLanguage = UcAgentVM.AgentData.wLang1,
+                    //            pAgentType_AP = "A"
 
-                //    if (e.PropertyName == "AgentData") {
-                //        PostIPad3Bo(IPAD3BOType.Post_Profile, new Ipad3Bo_PostAgentProfileActionModel() {
-                //            pdevice = LoginInfo.wDevice,
-                //            ptoken = "",
-                //            wAccountType = UcAgentVM.AgentData.wAccountType,
-                //            wAgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn,
-                //            wAgentCode = UcAgentVM.AgentData.wAgentCode + UcAgentVM.wCardCode,
-                //            wCName = UcAgentVM.AgentData.wCName,
-                //            pGender = UcAgentVM.AgentData.wSex.ToString(),
-                //            wLanguage = UcAgentVM.AgentData.wLang1,
-                //            pAgentType_AP = "A"
+                    //        });
+                    //    }
+                    //}
 
-                //        });
-                //    }
-                //}
+                    //UcAgentRollingInfoVM.wCardCode = UcAgentVM.wCardCode;
+                    //UcAgentRollingInfoVM.wAgentCodeIn = _ucAgentVM_AgentData_wAgentCodeIn;
 
-                //UcAgentRollingInfoVM.wCardCode = UcAgentVM.wCardCode;
-                //UcAgentRollingInfoVM.wAgentCodeIn = _ucAgentVM_AgentData_wAgentCodeIn;
+                    //if (SelectedRollCombo == null) {
+                    //    GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, _ucAgentVM_AgentData_wAgentCodeIn, UcAgentVM.wCardCode, _UcCompanyCurrVM.wCurrCode);
+                    //} else {
+                    //    GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, _ucAgentVM_AgentData_wAgentCodeIn, UcAgentVM.wCardCode, SelectedRollCombo.wIOUCurrCode);
+                    //}
 
-                //if (SelectedRollCombo == null) {
-                //    GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, _ucAgentVM_AgentData_wAgentCodeIn, UcAgentVM.wCardCode, _UcCompanyCurrVM.wCurrCode);
-                //} else {
-                //    GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, _ucAgentVM_AgentData_wAgentCodeIn, UcAgentVM.wCardCode, SelectedRollCombo.wIOUCurrCode);
-                //}
+                    //if (UcAgentVM.AgentData != null) {
+                    //    ResetDetail();
+                    //    agentStaffName = string.Empty;
 
-                //if (UcAgentVM.AgentData != null) {
-                //    ResetDetail();
-                //    agentStaffName = string.Empty;
+                    //    __UcWriteTempCardVM.wCardCode = UcAgentVM.wCardCode;
+                    //    __UcWriteTempCardVM.wAgentCode = string.IsNullOrEmpty(UcAgentVM.AgentData.wAgentCode_Old) ? UcAgentVM.AgentData.wAgentCode : UcAgentVM.AgentData.wAgentCode_Old;
+                    //    __UcWriteTempCardVM.wCName = UcAgentVM.AgentData.wCName;
+                    //}
 
-                //    __UcWriteTempCardVM.wCardCode = UcAgentVM.wCardCode;
-                //    __UcWriteTempCardVM.wAgentCode = string.IsNullOrEmpty(UcAgentVM.AgentData.wAgentCode_Old) ? UcAgentVM.AgentData.wAgentCode : UcAgentVM.AgentData.wAgentCode_Old;
-                //    __UcWriteTempCardVM.wCName = UcAgentVM.AgentData.wCName;
-                //}
+                    wIsSkipNation = "N";
+                    _ProvinceCode_Org = "";
+                    _CountyCode_Org = "";
+                    _CityCode_Org = "";
+                    UcNationVM.StartAddressList = new AddressList {
+                        CountryCode = string.Empty,
+                        CityCode = string.Empty,
+                        CountyCode = string.Empty,
+                        ProvinceCode = string.Empty
+                    };
+                    UcNationVM.VisDetail = Visibility.Collapsed;
 
-                wIsSkipNation = "N";
-                _ProvinceCode_Org = "";
-                _CountyCode_Org = "";
-                _CityCode_Org = "";
-                UcNationVM.StartAddressList = new AddressList {
-                    CountryCode = string.Empty,
-                    CityCode = string.Empty,
-                    CountyCode = string.Empty,
-                    ProvinceCode = string.Empty
-                };
-                UcNationVM.VisDetail = Visibility.Collapsed;
+                    if (UcAgentVM.AgentData != null && IsSysEnableNationVM) {
+                        if (UcAgentVM.AgentData.wIsOtherLineGrp == 'Y') {
+                            IsEnableNationVM = false;
+                            IsNationVMVisibility = Visibility.Collapsed;
+                        } else {
+                            IsEnableNationVM = true;
+                            IsNationVMVisibility = Visibility.Visible;
+                        }
 
-                if (UcAgentVM.AgentData != null && IsSysEnableNationVM) {
-                    if (UcAgentVM.AgentData.wIsOtherLineGrp == 'Y') {
-                        IsEnableNationVM = false;
-                        IsNationVMVisibility = Visibility.Collapsed;
-                    } else {
-                        IsEnableNationVM = true;
-                        IsNationVMVisibility = Visibility.Visible;
+                        if (IsSysEnableNationVM && IsEnableNationVM) {
+                            LoadAgentExt(UcAgentVM.AgentData.wAgentCodeIn);
+                        }
                     }
 
-                    if (IsSysEnableNationVM && IsEnableNationVM) {
-                        LoadAgentExt(UcAgentVM.AgentData.wAgentCodeIn);
-                    }
+                    //SearchByRollingTranData();
+                    if (!string.IsNullOrEmpty(_ucAgentVM_AgentData_wAgentCodeIn))
+                        LoadAgentInfo(UcAgentVM.AgentData.wAgentCodeIn, curBatchGuid);
                 }
-
-                //SearchByRollingTranData();
-                if (!string.IsNullOrEmpty(_ucAgentVM_AgentData_wAgentCodeIn))
-                    LoadAgentInfo(UcAgentVM.AgentData.wAgentCodeIn, curBatchGuid);
-
             }
 
             if (new string[] { "AgentData", "wAgentCodeIn", "wCardCode", "wRealCardCode" }.Contains(e.PropertyName)) {
@@ -606,7 +608,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
             set {
                 Set(() => TypeCR, ref _TypeCR, value);
-                if (TypeCR == "RECORD") {
+                if (TypeCR == "ECHIP_B") {
                     ShowCRAmt = Visibility.Collapsed;
                     ShowCRRecord = Visibility.Visible;
                 } else {
@@ -628,6 +630,21 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
 
+        private string _rtbPrintContenttxt;
+        public string rtbPrintContenttxt {
+            get { return _rtbPrintContenttxt; }
+            set {
+                Set(() => rtbPrintContenttxt, ref _rtbPrintContenttxt, value);
+            }
+        }
+
+        private RichTextBox _rtbPrintContent;
+        public RichTextBox rtbPrintContent {
+            get { return _rtbPrintContent; }
+            set {
+                Set(() => rtbPrintContent, ref _rtbPrintContent, value);
+            }
+        }
 
 
         private List<GetRollingCenterSourceHistoryResult> _GetRollingCenterSourceHistoryRst;
@@ -827,6 +844,27 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private GetRollTranDtlByTranNoResult _SelectedCardData;
+        public GetRollTranDtlByTranNoResult SelectedCardData {
+            get {
+                if (_SelectedCardData == null)
+                    _SelectedCardData = new GetRollTranDtlByTranNoResult();
+
+                return _SelectedCardData;
+            }
+            set {
+
+                Set(() => SelectedCardData, ref _SelectedCardData, value);
+                if (SelectedCardData != null) {
+                    SelectedCardData.PropertyChanged -= SelectedCardData_PropertyChanged;
+                    SelectedCardData.PropertyChanged += SelectedCardData_PropertyChanged;
+
+                }
+
+            }
+        }
+
+
         private DataList<GetRollingCenterSourceHistoryModel> _ChipTranLst;
         public DataList<GetRollingCenterSourceHistoryModel> ChipTranLst {
             get {
@@ -975,6 +1013,35 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private ICommand _printDtlGrid;
+        public ICommand printDtlGrid {
+            get {
+                if (_printDtlGrid == null) {
+                    _printDtlGrid = new RelayCommand<object>((param) => SetSlip((GetRollTranDtlByTranNoResult)param));
+                }
+                return _printDtlGrid;
+            }
+        }
+
+        private ICommand _PopChipTranDetail;
+        public ICommand PopChipTranDetail {
+            get {
+                if (_PopChipTranDetail == null) {
+                    _PopChipTranDetail = new RelayCommand<object>((param) => OnPopChipTranDetail(param));
+                }
+                return _PopChipTranDetail;
+            }
+        }
+
+        private ICommand _PopCreditDetail;
+        public ICommand PopCreditDetail {
+            get {
+                if (_PopCreditDetail == null) {
+                    _PopCreditDetail = new RelayCommand<object>((param) => OnPopCreditDetail(param));
+                }
+                return _PopCreditDetail;
+            }
+        }
 
         #endregion
 
@@ -999,14 +1066,18 @@ namespace RollsMary.Rolling.ViewModel {
             wShowType = "";
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
+                if (ParamIn.bData is GetRollingCenterLstResult) {
+                    IsEnableAgentInfo = false;
+                    GetRollingCenterLstResult GetRollingCenterLstRst = (GetRollingCenterLstResult)ParamIn.bData;
+                    curBatchGuid = GetRollingCenterLstRst.wBatchGuid;
+                    LoadData(GetRollingCenterLstRst.wBatchGuid);
+                    UcAgentVM.wAgentCodeIn = GetRollingCenterLstRst.wAgentCodeIn;
+                    //LoadAgentInfo(GetRollingCenterLstRst.wAgentCodeIn, GetRollingCenterLstRst.wBatchGuid);
+                    LoadRollingCentreDtl(GetRollingCenterLstRst.wBatchGuid);
+                } else if (ParamIn.bData is GetCounterRollingRollTranResult) {
 
-                IsEnableAgentInfo = false;
-                GetRollingCenterLstResult GetRollingCenterLstRst = (GetRollingCenterLstResult)ParamIn.bData;
-                curBatchGuid = GetRollingCenterLstRst.wBatchGuid;
-                LoadData(GetRollingCenterLstRst.wBatchGuid);
-                UcAgentVM.wAgentCodeIn = GetRollingCenterLstRst.wAgentCodeIn;
-                //LoadAgentInfo(GetRollingCenterLstRst.wAgentCodeIn, GetRollingCenterLstRst.wBatchGuid);
-                LoadRollingCentreDtl(GetRollingCenterLstRst.wBatchGuid);
+                    LoadRollingBatchGuidByTranNo(((GetCounterRollingRollTranResult)ParamIn.bData).wTranNo, "ROLLING", ((GetCounterRollingRollTranResult)ParamIn.bData).wAgentCodeIn);
+                }
             }
 
             base.Preload();
@@ -1159,16 +1230,18 @@ namespace RollsMary.Rolling.ViewModel {
 
                 GetRollingCentreAgentInfoRp _a = await _repository.GetRollingCentreAgentInfoAsync(_rt);
                 if (_a.msg == "OK" && _a.wRecordCount > 0) {
-                    IsEnableAgentInfo = false;
+                    //IsEnableAgentInfo = false;
 
                     wRollCombo = _a.wLst.FirstOrDefault().wChipCode + "|" + _a.wLst.FirstOrDefault().wCurrCode;
                     UcCompanyCurrVM.wCurrCode = _a.wLst.FirstOrDefault().wCurrCode;
                     RateType = _a.wLst.FirstOrDefault().wRareType;
                     wIsSkipNation = _a.wLst.FirstOrDefault().wIsSkipNation;
 
-                    if (string.IsNullOrEmpty(pBatchGuid) && _a.wLst.Where(x => x.wStatus == 'O').Any()) {
+                    if (_a.wLst.Where(x => x.wStatus == 'O').Any()) {
+                        curBatchGuid = _a.wLst.FirstOrDefault().wBatchGuid;
                         LoadData(_a.wLst.FirstOrDefault().wBatchGuid);
                         LoadRollingCentreDtl(_a.wLst.FirstOrDefault().wBatchGuid);
+
                         // LoadCardDtl(_a.wLst.FirstOrDefault().wBatchGuid);
 
                     }
@@ -1178,8 +1251,8 @@ namespace RollsMary.Rolling.ViewModel {
 
 
                 } else {
-                    IsEnableAgentInfo = true;
-
+                    // IsEnableAgentInfo = true;
+                    curBatchGuid = GenGuid(__GuidType);
                 }
 
             } catch (Exception ex) {
@@ -1303,6 +1376,21 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
+        private string GetChipSourceTypeStringByRst(List<GetRollingCenterSourceHistoryResult> pRst) {
+            string rtn = "";
+
+            foreach (var item in pRst
+                    .Where(x => (x.wType == "CASH" || x.wType == "ECHIP_B"))) {
+                if (rtn != "")
+                    rtn = rtn + "/";
+
+                rtn = rtn + SourceTypeOptLst.Options.Where(x => x.Key == item.wSourceType).FirstOrDefault().Title;
+            }
+
+            return rtn;
+
+        }
+
         //private string GetChipISourceTypeString(string pGuid) {
         //    string rtn = "";
 
@@ -1396,7 +1484,8 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void ResetAgent() {
-            UcAgentVM.Reset();
+            if (UcAgentVM != null)
+                UcAgentVM.Reset();
             // selectedRollTran = null;
             // UcAgentRollingInfoVM.wAgentCodeIn = string.Empty;
             UcNationVM.StartAddressList = new AddressList {
@@ -1414,6 +1503,25 @@ namespace RollsMary.Rolling.ViewModel {
             //}
         }
 
+        private async void LoadRollingBatchGuidByTranNo(string pTranNo, string pType, string pAgentCodeIn) {
+
+            GetRollingBatchGuidByTranNoRt _rt = new GetRollingBatchGuidByTranNoRt() {
+                pTranNo = pTranNo,
+                pType = pType
+            };
+
+            GetRollingBatchGuidByTranNoRp _a = await _repository.GetRollingBatchGuidByTranNoAsync(_rt);
+            if (_a.msg == "OK" && _a.wRecordCount > 0) {
+                curBatchGuid = _a.wLst.Select(x => x.wBatchGuid).FirstOrDefault();
+
+                IsEnableAgentInfo = false;
+
+                LoadData(_a.wLst.Select(x => x.wBatchGuid).FirstOrDefault());
+                UcAgentVM.wAgentCodeIn = pAgentCodeIn;
+                LoadRollingCentreDtl(_a.wLst.Select(x => x.wBatchGuid).FirstOrDefault());
+            }
+        }
+
         private async void LoadRollingCentreDtl(string pBatchGuid) {
 
             try {
@@ -1427,30 +1535,35 @@ namespace RollsMary.Rolling.ViewModel {
 
                 GetRollingCenterSourceHistoryRp _a = await _repository.GetRollingCenterSourceHistoryAsync(_rt);
                 if (_a.msg == "OK" && _a.wRecordCount > 0) {
-                    var _list = _a.wLst.ToList();
 
-                    if (_list.Where(x => x.wType == "CASH").Any()) {
+
+                    var _RstLst = _a.wLst.ToList();
+                    GetRollingCenterSourceHistoryRst = _RstLst;
+
+                    if (_RstLst.Where(x => x.wType == "CASH").Any()) {
 
                         TypeCR = "CASH";
-                        wDrawAmount = _list.Where(x => x.wType == "CASH").Select(x => x.wAmount).FirstOrDefault();
+                        wDrawAmount = _RstLst.Where(x => x.wType == "CASH").Select(x => x.wAmount).FirstOrDefault();
 
-                    } else if (_list.Where(x => x.wType == "CARD").Any()) {
+                    } else if (_RstLst.Where(x => x.wType == "CARD").Any()) {
 
                         TypeCR = "CARD";
-                        wDrawAmount = _list.Where(x => x.wType == "CARD").Select(x => x.wAmount).FirstOrDefault();
+                        wDrawAmount = _RstLst.Where(x => x.wType == "CARD").Select(x => x.wAmount).FirstOrDefault();
 
-                    } else if (_list.Where(x => x.wType == "ECHIP_B").Any()) {
+                    } else if (_RstLst.Where(x => x.wType == "ECHIP_B").Any()) {
 
+                        RateType = "D";
                         TypeCR = "ECHIP_B";
 
                         List<GetRollingCenterSourceHistoryModel> _Lst = new List<GetRollingCenterSourceHistoryModel>();
-                        var _Rst = GetRollingCenterSourceHistoryRst.Where(x => x.wType == "ECHIP_B")
+                        var _Rst = _RstLst.Where(x => x.wType == "ECHIP_B")
                                 .GroupBy(l => l.wGuid)
                                 .Select(cl => new {
                                     wGuid = cl.First().wGuid,
                                     wAgentCode_Display = cl.First().wAgentCode_Display,
                                     wCurrCode = cl.First().wCurrCode,
-                                    wAmount = cl.Sum(c => c.wAmount)
+                                    wAmount = cl.Sum(c => c.wAmount),
+                                    wCurDateTime = cl.First().wCurDateTime
                                 }).ToList();
 
                         foreach (var item in _Rst) {
@@ -1459,17 +1572,19 @@ namespace RollsMary.Rolling.ViewModel {
                                 wCurrCode = item.wCurrCode,
                                 wGuid = item.wGuid,
                                 wAmount = item.wAmount,
-                                wType = GetChipSourceTypeString(item.wGuid)
+                                wType = GetChipSourceTypeString(item.wGuid),
+                                wCurDateTime = item.wCurDateTime
                             });
                         }
 
                         ChipTranLst = new DataList<GetRollingCenterSourceHistoryModel>(_Lst);
 
+
                     }
 
 
-                    ChipILst = new DataList<GetRollingCenterSourceHistoryResult>(_list.Where(x => x.wType == "ECHIP_I"));
-                    IOULst = new DataList<GetRollingCenterSourceHistoryResult>(_list.Where(x => x.wType == "EIOU" || x.wType == "ESPIOU"));
+                    ChipILst = new DataList<GetRollingCenterSourceHistoryResult>(_RstLst.Where(x => x.wType == "ECHIP_I"));
+                    IOULst = new DataList<GetRollingCenterSourceHistoryResult>(_RstLst.Where(x => x.wType == "EIOU" || x.wType == "ESPIOU"));
 
 
 
@@ -1541,8 +1656,8 @@ namespace RollsMary.Rolling.ViewModel {
                 CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
                     bAgentCodeIn = UcAgentVM.wAgentCodeIn,
                     pDisplayType = FinancialDisplayType.ALL,
-                    wCurrCode = UcCompanyCurrVM.wCurrCode
-
+                    wCurrCode = UcCompanyCurrVM.wCurrCode,
+                    wRollingBatchGuid = curBatchGuid
                 }, true, ActionType.NONE, false);
             } else {
 
@@ -1555,12 +1670,7 @@ namespace RollsMary.Rolling.ViewModel {
                 if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2", "") == "Y") {
 
                     CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", ViewModelCode.MARKERDTLV2,
-                        new ModelBase() { bAgentCodeIn = UcAgentVM.wAgentCodeIn, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTLV2 }, true, ActionType.INSERT, false);
-
-                } else {
-
-                    CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlView", ViewModelCode.MARKERDTLV2,
-                        new ModelBase() { bAgentCodeIn = UcAgentVM.wAgentCodeIn, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTL }, true, ActionType.INSERT, false);
+                        new ModelBase() { bAgentCodeIn = UcAgentVM.wAgentCodeIn, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ROLLCENTERDTL, bRollingBatchGuid = curBatchGuid }, true, ActionType.INSERT, false);
 
                 }
             } else {
@@ -1682,8 +1792,13 @@ namespace RollsMary.Rolling.ViewModel {
             //});
             int _SeqNo = 0;
 
-            if (CardListData.Count > 0)
+            if (CardListData.Count > 0) {
+                if (CardListData.Where(x => x.wCardCode == "").Any()) {
+                    ShowMessage(DialogType.Warning, Lang.msgFillCardNo);
+                    return;
+                }
                 _SeqNo = CardListData.Max(x => x.wSeqNo) + 1;
+            }
 
             GetRollTranDtlByTranNoResult NewRst = new GetRollTranDtlByTranNoResult() {
                 RowID = 0,
@@ -1726,7 +1841,8 @@ namespace RollsMary.Rolling.ViewModel {
                                 wGuid = cl.First().wGuid,
                                 wAgentCode_Display = cl.First().wAgentCode_Display,
                                 wCurrCode = cl.First().wCurrCode,
-                                wAmount = cl.Sum(c => c.wAmount)
+                                wAmount = cl.Sum(c => c.wAmount),
+                                wCurDateTime = cl.First().wCurDateTime
                             }).ToList();
 
                     foreach (var item in _Rst) {
@@ -1736,9 +1852,12 @@ namespace RollsMary.Rolling.ViewModel {
                                 wCurrCode = item.wCurrCode,
                                 wGuid = item.wGuid,
                                 wAmount = item.wAmount,
-                                wType = GetChipSourceTypeString(item.wGuid)
+                                wType = GetChipSourceTypeStringByRst(_a.wLst.Where(x => x.wGuid == item.wGuid).ToList()),
+                                wCurDateTime = item.wCurDateTime
                             });
                     }
+
+
 
                     foreach (var item in chipmodelLst) {
                         ChipTranLst.Add(item);
@@ -1890,6 +2009,240 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private void SelectedCardData_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+
+            //to do checking
+
+            GetRollTranDtlByTranNoResult SelectData = ((GetRollTranDtlByTranNoResult)sender);
+
+            switch (e.PropertyName) {
+                case "wRolling":
+                    SelectData.wIsEditTotal = true;
+                    //Step:
+                    //1. Find Used Amount
+                    //2. Find Avaliable Source Amount
+                    //3. Set Card Amount
+                    decimal wRolling = SelectData.wRolling;
+                    decimal ResourceCash_Avaliable = 0;
+                    decimal ResourceCapital_Avaliable = 0;
+                    decimal ResourceIOU_Avaliable = 0;
+                    decimal ResourceMIOU_Avaliable = 0;
+                    decimal ResourceCIOU_Avaliable = 0;
+
+                    //1. Find Used Amount
+                    decimal ResourceCash_Used = this.CardListData.Where(x => x.wCardCode != SelectData.wCardCode).Select(x => x.wCashAmt).Sum() ?? 0;
+                    decimal ResourceCapital_Used = this.CardListData.Where(x => x.wCardCode != SelectData.wCardCode).Select(x => x.wCapitalAmt).Sum() ?? 0;
+                    decimal ResourceIOU_Used = this.CardListData.Where(x => x.wCardCode != SelectData.wCardCode).Select(x => x.wIOUAmt).Sum() ?? 0;
+                    decimal ResourceMIOU_Used = this.CardListData.Where(x => x.wCardCode != SelectData.wCardCode).Select(x => x.wMIOUAmt).Sum();
+                    decimal ResourceCIOU_Used = this.CardListData.Where(x => x.wCardCode != SelectData.wCardCode).Select(x => x.wCIOUAmt).Sum() ?? 0;
+
+                    //2. Find Avaliable Source Amount
+                    if (RateType == "D")
+                        ResourceCash_Avaliable = wDrawAmount - ResourceCash_Used;
+                    else
+                        ResourceCash_Avaliable = (ChipTranLst.Select(x => x.wAmount).Sum() + IOULst.Where(x => x.wSourceType == "HOLD_STORE").Select(x => x.wAmount).Sum()) - ResourceCash_Used;
+
+                    ResourceCapital_Avaliable = IOULst.Where(x => (x.wSourceType == "CAPITAL" || x.wSourceType == "CAPITAL_M" ||
+                                                                        x.wSourceType == "CREDIT" || x.wSourceType == "HOLD_COMM" || x.wSourceType == "MTHINT_M"))
+                                                                .Select(x => x.wAmount).Sum() - ResourceCapital_Used;
+                    ResourceIOU_Avaliable = IOULst.Where(x => x.wSourceType == "IOU").Select(x => x.wAmount).Sum() - ResourceIOU_Used;
+                    ResourceCIOU_Avaliable = IOULst.Where(x => x.wSourceType == "CIO").Select(x => x.wAmount).Sum() - ResourceCIOU_Used;
+                    ResourceMIOU_Avaliable = IOULst.Where(x => x.wSourceType == "MTHINT").Select(x => x.wAmount).Sum() - ResourceMIOU_Used;
+
+                    //3. Set Card Amount
+
+                    //Capital
+                    if (ResourceCapital_Avaliable > 0) {
+                        if (ResourceCapital_Avaliable >= wRolling) {
+                            SelectData.wCapitalAmt = wRolling;
+                            return;
+                        } else {
+                            SelectData.wCapitalAmt = ResourceCapital_Avaliable;
+                            wRolling = wRolling - ResourceCapital_Avaliable;
+                            if (wRolling == 0) {
+                                return;
+                            }
+                        }
+                    }
+
+                    //Cash
+                    if (ResourceCash_Avaliable > 0) {
+                        if (ResourceCash_Avaliable >= wRolling) {
+                            SelectData.wCashAmt = wRolling;
+                            return;
+                        } else {
+                            SelectData.wCashAmt = ResourceCash_Avaliable;
+                            wRolling = wRolling - ResourceCash_Avaliable;
+                            if (wRolling == 0) {
+                                return;
+                            }
+                        }
+                    }
+
+                    //MINT
+                    if (ResourceMIOU_Avaliable > 0) {
+                        if (ResourceMIOU_Avaliable >= wRolling) {
+                            SelectData.wMIOUAmt = wRolling;
+                            return;
+                        } else {
+                            SelectData.wMIOUAmt = ResourceMIOU_Avaliable;
+                            wRolling = wRolling - ResourceMIOU_Avaliable;
+                            if (wRolling == 0) {
+                                return;
+                            }
+                        }
+                    }
+
+                    //IOU
+                    if (ResourceIOU_Avaliable > 0) {
+                        if (ResourceIOU_Avaliable >= wRolling) {
+                            SelectData.wIOUAmt = wRolling;
+                            return;
+                        } else {
+                            SelectData.wIOUAmt = ResourceIOU_Avaliable;
+                            wRolling = wRolling - ResourceIOU_Avaliable;
+                            if (wRolling == 0) {
+                                return;
+                            }
+                        }
+                    }
+
+                    //CIOU
+                    if (ResourceCIOU_Avaliable > 0) {
+                        if (ResourceIOU_Avaliable >= wRolling) {
+                            SelectData.wCIOUAmt = wRolling;
+                            return;
+                        } else {
+                            SelectData.wCIOUAmt = ResourceCIOU_Avaliable;
+                            wRolling = wRolling - ResourceCIOU_Avaliable;
+                            if (wRolling == 0) {
+                                return;
+                            }
+                        }
+                    }
+                    //SelectedCardData = SelectData;
+
+                    break;
+                case "wCapitalAmt":
+                case "wCashAmt":
+                case "wMIOUAmt":
+                case "wIOUAmt":
+                case "wCIOUAmt":
+                    if (!SelectData.wIsEditTotal)
+                        SelectData.wRolling = (SelectData.wCapitalAmt + SelectData.wCashAmt + SelectData.wMIOUAmt + SelectData.wIOUAmt + SelectData.wCIOUAmt) ?? 0;
+                    else
+                        SelectData.wIsEditTotal = false;
+                    //SelectedCardData = SelectData;
+                    break;
+            }
+        }
+
+        public override void Run_SavePrintCommand() {
+            base.Run_SavePrintCommand();
+            //__isSavePrintSlip = true;
+            //__pRecord = RollingTranData.Where(w => w.wAgentCodeIn == UcAgentVM.wAgentCodeIn && w.wCardCode == UcAgentVM.wCardCode).FirstOrDefault();
+            //if (__pRecord != null)
+            //    wShowType = __pRecord.wShowType;
+            //if (wShowType == "BG")
+            //    SaveData_New();
+            //else
+            //    SaveData();
+            //IOURecordSelected = null;
+        }
+
+        private void SetSlip(GetRollTranDtlByTranNoResult RollTranDtl) {
+            DateTimeToLocalConverter _localDatetimeConverter = new DateTimeToLocalConverter();
+
+            rtbPrintContent = new RichTextBox();
+            string richTextData = LoginInfo.wLineGrpCompCName + "\r\n";
+            string _currChipStr = " " + RollTranDtl.wChipCode + "/" + RollTranDtl.wCurrCode;
+            richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
+            richTextData += Lang.wRollDateTime + ": " + ((DateTime)_localDatetimeConverter.Convert(RollTranDtl.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATETIME) + "\r\n";
+            if (RollTranDtl.wSetType == "KEY") {
+                string _printAmt = "";
+                if (RollTranDtl.wCapitalAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(RollTranDtl.wCapitalAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
+                if (RollTranDtl.wCashAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(RollTranDtl.wCashAmt).ToString(ConstantString.STR_AMT_FORMAT), "C");    // Lang.cashShort
+                if (RollTranDtl.wIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");   // IOU
+                if (RollTranDtl.wCIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wCIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");    // Lang.ciouShort
+                if (RollTranDtl.wMIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wMIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
+                //PRINT MORE DETAIL HERE
+                richTextData += Lang.wRolling_10K + ": " + _printAmt + _currChipStr + "\r\n";
+            } else {
+                richTextData += Lang.wRolling_10K + ": " + Func.GetValueByBase(RollTranDtl.wRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
+            }
+            richTextData += Lang.wDailyBal + ": " + Func.GetValueByBase(RollTranDtl.wCageDailyBal).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
+            richTextData += Lang.wGame10K + ": " + Func.GetValueByBase(RollTranDtl.wRollTranRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
+            FlowDocument myFlowDoc = new FlowDocument();
+
+            rtbPrintContenttxt = richTextData;
+
+            //if (PrintQRCode) {
+            //    var _str = selectedRollTran.wAgentCode + "|" + selectedRollTran.wCardCode + "|" + selectedRollTran.wCName;
+            //    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+            //    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+            //    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+            //    var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+
+            //    BasePrintSlipWithQRCode(rtbPrintContenttxt, _qrCode, RollTranDtl.wAgentCode + " " + RollTranDtl.wCardCode, LoginInfo.wPrinterRolling);
+            //} else {
+            BasePrintSlip(rtbPrintContenttxt, LoginInfo.wPrinterRolling);
+            //}
+
+            //Print(LoginInfo.wPrinterRolling, _printDoc_PrintPage, _printDoc_EndPrint);
+        }
+
+        private void SavePrintSlip(GetRollTranDtlByTranNoResult RollTranDtl) {
+            DateTimeToLocalConverter _localDatetimeConverter = new DateTimeToLocalConverter();
+
+            rtbPrintContent = new RichTextBox();
+            string richTextData = LoginInfo.wLineGrpCompCName + "\r\n";
+            string _currChipStr = " " + wChipCode + "/" + UcCompanyCurrVM.wCurrCode;
+            richTextData += Lang.wAgent + ": " + RollTranDtl.wAgentCode + RollTranDtl.wCardCode + "\r\n";
+            richTextData += Lang.wRollDateTime + ": " + ((DateTime)_localDatetimeConverter.Convert(RollTranDtl.wRollDateTime, null, null, null)).ToString(ConstantString.STR_DATETIME) + "\r\n";
+            if (RollTranDtl.wSetType == "KEY") {
+                string _printAmt = "";
+                if (RollTranDtl.wCapitalAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(RollTranDtl.wCapitalAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
+                if (RollTranDtl.wCashAmt != 0) _printAmt += string.Format("{0} ({1}) ", Func.GetValueByBase(RollTranDtl.wCashAmt).ToString(ConstantString.STR_AMT_FORMAT), "C");    // Lang.cashShort
+                if (RollTranDtl.wIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");   // IOU
+                if (RollTranDtl.wCIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wCIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");    // Lang.ciouShort
+                if (RollTranDtl.wMIOUAmt != 0) _printAmt += string.Format("{0} ({1})  ", Func.GetValueByBase(RollTranDtl.wMIOUAmt).ToString(ConstantString.STR_AMT_FORMAT), "M");
+                //PRINT MORE DETAIL HERE
+                richTextData += Lang.wRolling_10K + ": " + _printAmt + _currChipStr + "\r\n";
+            } else {
+                richTextData += Lang.wRolling_10K + ": " + Func.GetValueByBase(RollTranDtl.wRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
+            }
+            richTextData += Lang.wDailyBal + ": " + Func.GetValueByBase(RollTranDtl.wCageDailyBal).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
+            richTextData += Lang.wGame10K + ": " + Func.GetValueByBase(RollTranDtl.wRollTranRolling).ToString(ConstantString.STR_AMT_FORMAT) + _currChipStr + "\r\n";
+            FlowDocument myFlowDoc = new FlowDocument();
+
+            rtbPrintContenttxt = richTextData;
+
+            BasePrintSlip(rtbPrintContenttxt, LoginInfo.wPrinterRolling);
+
+        }
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            if (pFunctionCd == ViewModelCode.MARKERDTLV2.ToString() && pRtnType == PopupResultType.Success) {
+                GetIOUList(curBatchGuid);
+                IsEnableAgentInfo = false;
+            }
+
+            if (pFunctionCd == ViewModelCode.FINANCIAL_CENTRE.ToString() && pRtnType == PopupResultType.Success) {
+                GetChipTranList(curBatchGuid);
+                IsEnableAgentInfo = false;
+            }
+
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+        }
+
+
+        private void OnPopChipTranDetail(object pRecord) {
+            CreatePopup_TransferAllTran(((GetRollingCenterSourceHistoryModel)pRecord).wGuid);
+        }
+
+        private void OnPopCreditDetail(object pRecord) {
+            CreatePopup_TransferAllTran(((GetRollingCenterSourceHistoryResult)pRecord).wGuid);
+        }
 
         #endregion
 

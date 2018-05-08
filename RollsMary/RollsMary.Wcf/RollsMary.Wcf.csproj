@@ -1225,6 +1225,7 @@
     <Compile Include="ResponseModels\Rolling\GetCompSummaryTotalRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCustomerTelebetLog_RollingRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetIOUTranForRollingUpdateRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetRollingBatchGuidByTranNoRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCenterLstRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCenterSourceHistory_RollingCardRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentreAgentInfoRp.cs" />
@@ -1249,6 +1250,7 @@
     <Compile Include="ResponseModels\Rolling\GetRollingCashRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetActionRemoteOperationRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingBatchRp.cs" />
+    <Compile Include="ResponseModels\Rolling\SetRollingCentreChipIRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetTelebetRollingRequestRp.cs" />
     <Compile Include="ResponseModels\Rolling\UpdateTelbStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentByCodeInRp.cs" />

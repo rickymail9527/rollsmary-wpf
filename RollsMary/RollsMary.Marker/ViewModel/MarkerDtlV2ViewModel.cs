@@ -1264,29 +1264,33 @@ namespace RollsMary.Marker.ViewModel {
         public override void Preload() {
             GenTransferGuid();
 
-            if (ParamIn is MarkerModel) {
-                PageMarkerType = ((MarkerModel)ParamIn).wMarkerType;
-                wRollingBatchGuid = ((MarkerModel)ParamIn).wRollingBatchGuid;
-            } else {
-                switch (ParamIn.bFunctionCd) {
-                    case "MARKERDTLV2":
-                    case "MARKERIVR":
-                        PageMarkerType = MarkerType.IOU;
-                        break;
+            //if (ParamIn is MarkerModel) {
+            //    PageMarkerType = ((MarkerModel)ParamIn).wMarkerType;
+            //    wRollingBatchGuid = ((MarkerModel)ParamIn).bRollingBatchGuid;
+            //} else {
+            switch (ParamIn.bFunctionCd) {
+                case "MARKERDTLV2":
+                case "MARKERIVR":
+                    PageMarkerType = MarkerType.IOU;
+                    break;
 
-                    case "MARKERDTLV2_C":
-                        PageMarkerType = MarkerType.CH;
-                        break;
+                case "MARKERDTLV2_C":
+                    PageMarkerType = MarkerType.CH;
+                    break;
 
-                    case "MARKERDTLV2_Y":
-                        PageMarkerType = MarkerType.Y;
-                        break;
+                case "MARKERDTLV2_Y":
+                    PageMarkerType = MarkerType.Y;
+                    break;
 
-                    case "MARKERDTLV2_F":
-                        PageMarkerType = MarkerType.F;
-                        break;
-                }
+                case "MARKERDTLV2_F":
+                    PageMarkerType = MarkerType.F;
+                    break;
+                case "ROLLCENTERDTL":
+                    PageMarkerType = MarkerType.IOU;
+                    wRollingBatchGuid = ((ModelBase)ParamIn).bRollingBatchGuid;
+                    break;
             }
+            //}
             PageActionType = ParamIn.bActionType;
             RaisePropertyChanged("IsPageActionNew");
 

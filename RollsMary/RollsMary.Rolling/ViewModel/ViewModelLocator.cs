@@ -33,6 +33,7 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<RollingCenterListViewModel>();
                 SimpleIoc.Default.Register<RollingCenterDtlViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupRollingCenterLeaveViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCenterChipIViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<Rolling.Service.IRollingRepository, Rolling.Service.RollingRepository>();
@@ -57,7 +58,7 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<RollingCenterListViewModel>();
                 SimpleIoc.Default.Register<RollingCenterDtlViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupRollingCenterLeaveViewModel>();
-
+                SimpleIoc.Default.Register<Popup.PopupRollingCenterChipIViewModel>();
             }
 
 
@@ -115,6 +116,13 @@ namespace RollsMary.Rolling.ViewModel {
         public static Popup.PopupRollingCenterLeaveViewModel PopupRollingCenterLeaveView(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopupRollingCenterLeaveViewModel>(pKey);
             Popup.PopupRollingCenterLeaveViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingCenterLeaveViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static Popup.PopupRollingCenterChipIViewModel PopupRollingCenterChipIView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRollingCenterChipIViewModel>(pKey);
+            Popup.PopupRollingCenterChipIViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingCenterChipIViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -219,7 +227,7 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Unregister<RollingCenterListViewModel>();
             SimpleIoc.Default.Unregister<RollingCenterDtlViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupRollingCenterLeaveViewModel>();
-
+            SimpleIoc.Default.Unregister<Popup.PopupRollingCenterChipIViewModel>();
         }
     }
 }

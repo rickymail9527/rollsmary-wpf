@@ -361,6 +361,9 @@
         public const string ROLLCENTERLST = "ROLLCENTERLST";
         public const string ROLLCENTERDTL = "ROLLCENTERDTL";
 
+        public const string POPROLLINGOUTSIDE = "POPROLLINGOUTSIDE";
+        public const string POPROLLINGCHIPI = "POPROLLINGCHIPI";
+
         //Store
         public const string CHIPTRAN_B_LST = "CHIPTRAN_B_LST";
         public const string CHIPTRAN_B_DTL = "CHIPTRAN_B_DTL";

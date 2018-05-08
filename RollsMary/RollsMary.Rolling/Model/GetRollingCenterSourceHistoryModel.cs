@@ -83,6 +83,14 @@ namespace RollsMary.Rolling.Model {
             }
         }
 
+        private DateTime? _wCurDateTime;
+        public DateTime? wCurDateTime {
+            get { return _wCurDateTime; }
+            set {
+                _wCurDateTime = value;
+                OnPropertyChanged("wCurDateTime");
+            }
+        }
         private string _wType;
         public string wType {
             get { return _wType; }
@@ -137,7 +145,14 @@ namespace RollsMary.Rolling.Model {
             }
         }
 
-
+        private bool _IsSuspend = false;
+        public bool IsSuspend {
+            get { return _IsSuspend; }
+            set {
+                _IsSuspend = value;
+                OnPropertyChanged("IsSuspend");
+            }
+        }
 
 
         public event PropertyChangedEventHandler PropertyChanged;

@@ -2170,5 +2170,47 @@ namespace RollsMary.Data.Infos.Rolling {
 
         }
 
+        public List<GetRollingBatchGuidByTranNoResult> GetRollingBatchGuidByTranNo(GetRollingBatchGuidByTranNoRt pRt, ref string pMsg) {
+            List<GetRollingBatchGuidByTranNoResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingBatchGuidByTranNo(pRt.pTranNo, pRt.pType).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingBatchGuidByTranNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<SetRollingCentreChipIResult> SetRollingCentreChipI(SetRollingCentreChipIRt pRt, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreChipIResult> _rtnList = new List<SetRollingCentreChipIResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentreChipIModel>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.SetRollingCentreChipI(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRt.bNonceToken, pRt.pTryRun, ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreChipI", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

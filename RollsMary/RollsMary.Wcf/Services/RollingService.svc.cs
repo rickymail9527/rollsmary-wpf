@@ -1034,6 +1034,28 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SetRollingCentreChipIRp SetRollingCentreChipI(SetRollingCentreChipIRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            string _GUID = pRt.pGUID;
+
+            SetRollingCentreChipIRp _rp = new SetRollingCentreChipIRp();
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.SetRollingCentreChipI(pRt, ref _GUID, ref _ErrCode, ref _msg);
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+                _rp.wGUID = _GUID;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+
+
         public SetTelebetRollingRequestRp SetTelebetRollingRequest(SetTelebetRollingRequestRt pRt) {
             SetTelebetRollingRequestRp _rp = new SetTelebetRollingRequestRp();
             string _msg = String.Empty;
@@ -1227,7 +1249,20 @@ namespace RollsMary.Wcf.Services {
         }
 
 
-
+        public GetRollingBatchGuidByTranNoRp GetRollingBatchGuidByTranNo(GetRollingBatchGuidByTranNoRt pRt) {
+            GetRollingBatchGuidByTranNoRp _rp = new GetRollingBatchGuidByTranNoRp();
+            string _msg = string.Empty;
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetRollingBatchGuidByTranNo(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
 
 
     }

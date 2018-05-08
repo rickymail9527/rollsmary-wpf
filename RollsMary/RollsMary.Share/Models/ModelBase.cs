@@ -37,5 +37,7 @@ namespace RollsMary.Share.Models {
         public int bCompNo { get; set; }
 
         public string bCageCodeIn { get; set; }
+
+        public string bRollingBatchGuid { get; set; }
     }
 }

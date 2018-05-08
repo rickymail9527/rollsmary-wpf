@@ -12,7 +12,7 @@ namespace RollsMary.Share.Global.OptionLst {
         static TypeCROptLst() {
             __lst.Add(new Option() { Key = "CASH", Title = Lang.txtCash });
             __lst.Add(new Option() { Key = "CARD", Title = Lang.type_CR });
-            __lst.Add(new Option() { Key = "RECORD", Title = Lang.txtCRRecord });
+            __lst.Add(new Option() { Key = "ECHIP_B", Title = Lang.txtCRRecord });
 
             __lstAll.Add(new Option() { Key = string.Empty, Title = Lang.global_txtAll });
             __lstAll.AddRange(__lst);

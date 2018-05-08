@@ -37,7 +37,7 @@ namespace RollsMary.Marker.Model {
 
         public long wTelebetWalletRowID { get; set; }
 
-        public string wRollingBatchGuid { get; set; }
+
 
 
     }
