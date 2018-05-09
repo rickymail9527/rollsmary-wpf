@@ -52,7 +52,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             hBalance.Text = __langDict["txtBalance"];
             hCustomer.Text = __langDict["txtCustomer"];
             hUpdBy.Text = __langDict["txtUpdBy"];
-            //hRemark.Text = __langDict["txtRemark"]; -- R#42805 OP#15760, 存碼細數表PDF移走備註欄  (Branch: GZ-LittleTasks) 20180119
+            //hRemark.Text = __langDict["txtRemark"]; -- R#42805 OP#15760, 存碼?數表PDF移走備註欄  (Branch: GZ-LittleTasks) 20180119
         }
 
         private void detail_Format(object sender, EventArgs e) {
