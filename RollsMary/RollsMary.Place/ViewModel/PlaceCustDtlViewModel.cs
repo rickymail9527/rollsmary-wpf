@@ -1588,7 +1588,7 @@ namespace RollsMary.Place.ViewModel {
                 string[] PostCapitalLst = PostCustWinLossData.wCapitalRemark.Split('+');
 
                 if (pSPActionType != 'I' && PreCustWinLossData.wOpenSMSStatus != 'N') {
-                    if (IsUpdateCapital() && PreCapitalLst.Count() != PostCapitalLst.Count()) {
+                    if (IsUpdateCapital() && (PreCapitalLst.Count() != PostCapitalLst.Count() || PreCapitalLst.Except(PostCapitalLst).Any() || PostCapitalLst.Except(PreCapitalLst).Any())) {
                         foreach (GetRemark_PLACEResult changeDate in __capitalRemarkChangeList) {
                             if (changeDate.RecordState == "I" && changeDate.wIsAddCapital == 'Y') {
                                 _isAddCapital = true;
@@ -2065,7 +2065,7 @@ namespace RollsMary.Place.ViewModel {
                         pTableRid = pCustWinLossRowID
                     });
 
-                    if ((_rp.msg == "" || _rp.msg == "OK") && _rp.wLst.Count() > 0 && _rp.wTripRid != null && _rp.wTripRid != 0) {
+                    if ((_rp.msg == "" || _rp.msg == "OK") && _rp.wLst.Count() > 0) {
 
                         Share.Models.SMS.SetSMSModel _sms_GamblersV2Model = new Share.Models.SMS.SetSMSModel();
                         _sms_GamblersV2Model.wAgentCodeIn = pCustWinLossData.wAgentCodeIn;
