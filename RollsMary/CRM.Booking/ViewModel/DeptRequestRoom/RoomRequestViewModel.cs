@@ -939,13 +939,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             var dept_crm = SysInfo.Department
                             .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
                             .Select(x => x.wDeptCode_CRM).FirstOrDefault();
-            foreach (var item in list) {
+            var query = list.Select(x => new { RowId = x.RowId, RequestNo = x.RequestNo }).ToList();
+            foreach (var item in query) {
                 var roomid = XMPPHelper.RoomId_Prefix + item.RequestNo;
                 await Task.Factory.StartNew(() => {
-                    item.RoomResponse.UnreadMessageCount = (ulong)__xmpp.GetUnreadMessageCount(item.RowId, LoginInfo.wUserRid ?? 0, item.RequestNo, LoginInfo.wUserId);
-                    //SysInfo.Department.Where(x => x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper()).Select(x => x.wDeptCode_CRM).FirstOrDefault();
-                    __xmpp.EnterRoom((String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm) + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, roomid);
-                    //item.UnreadMessageCount = 25;
+                    var model = list.Where(x => x.RowId == item.RowId).FirstOrDefault();
+                    if (model != null) {
+                        model.RoomResponse.UnreadMessageCount = (ulong)__xmpp.GetUnreadMessageCount(item.RowId, LoginInfo.wUserRid ?? 0, item.RequestNo, LoginInfo.wUserId);
+                        __xmpp.EnterRoom((String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm) + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, roomid);
+                    }
                 });
             }
         }
