@@ -35881,6 +35881,8 @@ namespace RollsMary.Data.DataContext.SMSContext
 		
 		private System.Nullable<long> _wLastTripRid;
 		
+		private string _wAgentCodeIn;
+		
 		private string _wAgentCode;
 		
 		private string _wAgentCode_Display;
@@ -36135,6 +36137,22 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wLastTripRid != value))
 				{
 					this._wLastTripRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
 				}
 			}
 		}

@@ -2435,6 +2435,7 @@
       <Column Name="wTripRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
       <Column Name="wTripStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wLastTripRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
