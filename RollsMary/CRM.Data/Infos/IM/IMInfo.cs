@@ -86,7 +86,9 @@ namespace CRM.Data.Infos.IM {
             try {
                 using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
                     var readMsgIDs = _dc.ofUserReadMessages.Where(x => x.userID == pRt.pUserRid && x.requestRID == pRt.pRequestRid).Select(x => x.messageID);
-                    var msgIDs = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId && !x.fromJID.StartsWith(pRt.pUserId) && !readMsgIDs.Contains(x.messageID ?? 0)).Select(x => x.messageID);
+                    var msgIDs = _dc.ofMessageArchives
+                        .Where(x => x.toJID == pRt.pRoomId && x.fromJID != null && x.fromJID.Substring(0, x.fromJID.IndexOf('@')) != pRt.pUserId
+                    && !readMsgIDs.Contains(x.messageID ?? 0)).Select(x => x.messageID);
 
                     var objs = new List<ofUserReadMessage>();
                     foreach (var id in msgIDs) {
@@ -130,5 +132,65 @@ namespace CRM.Data.Infos.IM {
                 throw new Exception(_ex.Message);
             }
         }
+
+        //public List<string> GetUserRoom(GetUserRoomRt pRt, ref string pMsg) {
+        //    List<string> _rtn;
+        //    try {
+        //        using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            var query = (from p in _dc.ofConParticipants
+        //                         join c in _dc.ofConversations on p.conversationID equals c.conversationID
+        //                         where c.room != null && p.bareJID.StartsWith(pRt.pUserID)
+        //                         select c.room).Distinct();
+
+        //            _rtn = query.ToList();
+        //        }
+        //        return _rtn;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("GetUserRoom", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
+
+        //public void EditMessage(EditMessageRt pRt, ref string pMsg) {
+        //    //string _rtn;此消息已被删除
+        //    try {
+        //        using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+        //            var msg = _dc.ofMessageArchives.Where(x => x.fromJID.StartsWith(pRt.pUserID) && x.body == pRt.pOldMessage)
+        //                .OrderByDescending(x => x.messageID).FirstOrDefault();
+        //            msg.stanza.Replace(pRt.pOldMessage, pRt.pNewMessage);
+        //            msg.body = pRt.pNewMessage;
+
+        //            _dc.SubmitChanges();
+        //        }
+        //        //return pRt.pNewMessage;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("EditMessage", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
+
+        //public void DeleteMessage(EditMessageRt pRt, ref string pMsg) {
+        //    try {
+        //        using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+        //            var msg = _dc.ofMessageArchives.Where(x => x.fromJID.StartsWith(pRt.pUserID) && x.body == pRt.pOldMessage)
+        //                .OrderByDescending(x => x.messageID).FirstOrDefault();
+
+        //            _dc.ofMessageArchives.DeleteOnSubmit(msg);
+
+        //            _dc.SubmitChanges();
+        //        }
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("EditMessage", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
     }
 }
