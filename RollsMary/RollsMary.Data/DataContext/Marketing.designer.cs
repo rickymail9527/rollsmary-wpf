@@ -658,6 +658,29 @@ namespace RollsMary.Data.DataContext.MarketingContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrRid, pYearMth, pLineGrp, pRole, pTeamRID);
 			return ((ISingleResult<GetMD_AgentDataAnalysis_V2_Manage_ContactResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetEReturnMCommSet")]
+		public ISingleResult<GetEReturnMCommSetResult> GetEReturnMCommSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(9,4)")] System.Nullable<decimal> pCommRate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pUpdDt)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pCommRate, pStatus, pUpdBy, pUpdDt);
+			return ((ISingleResult<GetEReturnMCommSetResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetEReturnMCommSet")]
+		public ISingleResult<SetEReturnMCommSetResult> SetEReturnMCommSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pMainCompNo, pNonceToken, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<SetEReturnMCommSetResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetReturnMCommSet")]
+		public ISingleResult<GetReturnMCommSetResult> GetReturnMCommSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pStatus)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pStatus);
+			return ((ISingleResult<GetReturnMCommSetResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgent_MDMonthlyReportResult
@@ -22051,6 +22074,300 @@ namespace RollsMary.Data.DataContext.MarketingContext
 				if ((this._wGroupAgentList != value))
 				{
 					this._wGroupAgentList = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetEReturnMCommSetResult
+	{
+		
+		private long _RowID;
+		
+		private string _wYearMth;
+		
+		private decimal _wCommRate;
+		
+		private string _wStatus;
+		
+		private long _wUpdBy;
+		
+		private string _wUsername;
+		
+		private System.DateTime _wUpdDt;
+		
+		public GetEReturnMCommSetResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommRate", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCommRate
+		{
+			get
+			{
+				return this._wCommRate;
+			}
+			set
+			{
+				if ((this._wCommRate != value))
+				{
+					this._wCommRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsername", DbType="NVarChar(30)")]
+		public string wUsername
+		{
+			get
+			{
+				return this._wUsername;
+			}
+			set
+			{
+				if ((this._wUsername != value))
+				{
+					this._wUsername = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetEReturnMCommSetResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetEReturnMCommSetResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetReturnMCommSetResult
+	{
+		
+		private long _RowID;
+		
+		private string _wYearMth;
+		
+		private decimal _wCommRate;
+		
+		private string _wStatus;
+		
+		private long _wUpdBy;
+		
+		private string _wUpDtCName;
+		
+		private System.DateTime _wUpdDt;
+		
+		public GetReturnMCommSetResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommRate", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCommRate
+		{
+			get
+			{
+				return this._wCommRate;
+			}
+			set
+			{
+				if ((this._wCommRate != value))
+				{
+					this._wCommRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpDtCName", DbType="NVarChar(30)")]
+		public string wUpDtCName
+		{
+			get
+			{
+				return this._wUpDtCName;
+			}
+			set
+			{
+				if ((this._wUpDtCName != value))
+				{
+					this._wUpDtCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
 				}
 			}
 		}

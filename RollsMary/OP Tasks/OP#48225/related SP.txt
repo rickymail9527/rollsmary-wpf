@@ -1,0 +1,2 @@
+[spq].[GetReturnMCommSet]
+[spa].[SetEReturnMCommSet]

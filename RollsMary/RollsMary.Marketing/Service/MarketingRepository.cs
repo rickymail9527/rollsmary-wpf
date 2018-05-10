@@ -1101,5 +1101,41 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetEReturnMCommSetRp> GetEReturnMCommSetAsync(GetEReturnMCommSetRt rt)
+        {
+            GetEReturnMCommSetRp _rtn = new GetEReturnMCommSetRp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    _rtn = await _client.GetEReturnMCommSetAsync(rt);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetEReturnMCommSetRp SetEReturnMCommSet(SetEReturnMCommSetRt rt)
+        {
+            SetEReturnMCommSetRp _rtn = new SetEReturnMCommSetRp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    _rtn = _client.SetEReturnMCommSet(rt);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }

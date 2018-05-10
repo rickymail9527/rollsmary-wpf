@@ -253,8 +253,8 @@
         public const string SERVICE_COUNTER_LOGDTBOOK = "SERVICE_COUNTER_LOGDTBOOK";
         public const string SPECIALAGENTCATEGORYDTL = "SPECIALAGENTCATEGORYDTL";
         public const string SPECIALAGENTCATEGORYLST = "SPECIALAGENTCATEGORYLST";
-
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
+        public const string RETURNMCOMMISSIONSETTING = "RETURNMCOMMISSIONSETTING";
         //User Control
         public const string USRDTL = "USRDTL";
 
