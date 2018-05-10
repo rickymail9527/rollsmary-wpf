@@ -67,7 +67,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
-                        <GridViewColumn Header="{x:Static lang:Lang.statusPlsSelect}">
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.statusPlsSelect}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <ComboBox  x:Name="cbActiveStatus" ItemsSource="{x:Static opt:ActiveStatusLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="120">
@@ -77,9 +77,9 @@
                                     </ComboBox>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                        </GridViewColumn>-->
 
-                        <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpDtCName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
 
                     </GridView>

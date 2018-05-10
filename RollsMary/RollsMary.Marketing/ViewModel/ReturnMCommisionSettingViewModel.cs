@@ -143,9 +143,8 @@ namespace RollsMary.Marketing.ViewModel
 
         public override void Run_SaveCommand()
         {
-
             Save_Data();
-
+            __AddedRecord = 0;
             base.Run_SaveCommand();
         }
 
@@ -175,8 +174,7 @@ namespace RollsMary.Marketing.ViewModel
 
         public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
 
-        public bool DeleteVisibility = false;
-
+        public int __AddedRecord = 0;
         //#endregion
 
         //#region Function
@@ -195,8 +193,6 @@ namespace RollsMary.Marketing.ViewModel
                 _rt.pStatus = "A"; //only display active record
 
                 GetEReturnMCommSetRp _u = await _repository.GetEReturnMCommSetAsync(_rt);
-               
-
 
                 if (_u.wRecordCount > 0)
                 {
@@ -225,23 +221,24 @@ namespace RollsMary.Marketing.ViewModel
 
         private void Insert_Data()
         {
-            EReturnMCommSetData.Add(new GetReturnMCommSetResult()
-            {
-                DeleteVisibility = Visibility.Visible,
-                wYearMth = null,
-                // _rt.pCommRate = _spvm.UcCompanyVM.wCompNo;
-                wCommRate = 0,
-                wStatus = "A",
-                wUpdBy = 0,
-                wUpdDt = DateTime.Now
-                
-            });
-
+            if (__AddedRecord == 0) {
+                EReturnMCommSetData.Add(new GetReturnMCommSetResult() {
+                    DeleteVisibility = Visibility.Visible,
+                    wYearMth = _spvm.UcDateVM.wYearMth,
+                    // _rt.pCommRate = _spvm.UcCompanyVM.wCompNo;
+                    wCommRate = 0,
+                    wStatus = "A",
+                    wUpdBy = 0,
+                    wUpdDt = DateTime.Now
+                });
+                __AddedRecord++;
+            }
         }
 
         private void Del_Data(GetReturnMCommSetResult pItem)
         {
             EReturnMCommSetData.Remove(pItem);
+            __AddedRecord--;
         }
 
         private void Save_Data()

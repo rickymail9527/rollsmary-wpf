@@ -1434,7 +1434,7 @@ namespace RollsMary.Data.Infos.Marketing {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString))
                 {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    _rtnLst = _dc.GetReturnMCommSet(rt.pYearMth, rt.pStatus).ToList();
+                    _rtnLst = _dc.GetReturnMCommSet(rt.pYearMth).ToList();
                     foreach(GetReturnMCommSetResult data in _rtnLst) {
                         data.DeleteVisibility = System.Windows.Visibility.Collapsed;
                     }
@@ -1445,7 +1445,7 @@ namespace RollsMary.Data.Infos.Marketing {
             catch (Exception _ex)
             {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_Manage_Contact", _ex);
+                AcsUtils.WriteEvtLog("GetReturnMCommSet", _ex);
                 throw new Exception(_ex.Message);
             }
         }
