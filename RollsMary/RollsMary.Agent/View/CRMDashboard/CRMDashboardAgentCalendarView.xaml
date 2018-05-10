@@ -1,0 +1,163 @@
+﻿<base:BaseCore
+    x:Class="RollsMary.Agent.View.CRMDashboard.CRMDashboardAgentCalendarView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:bm="clr-namespace:RollsMary.Base.Model;assembly=RollsMary.Base"
+    xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share">
+    <base:BaseCore.Resources>
+        <buc:UcBusyCtrl x:Key="AgentCalendarBusyCtrl" />
+    </base:BaseCore.Resources>
+    <DockPanel>
+        <StackPanel Height="0" DockPanel.Dock="Top">
+            <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+                <DockPanel LastChildFill="False">
+                    <StackPanel
+                        HorizontalAlignment="Left"
+                        DockPanel.Dock="Left"
+                        Orientation="Horizontal">
+
+                        <TextBlock
+                            Margin="10,0,40,0"
+                            Cursor="Hand"
+                            Style="{StaticResource TextStyle_CRMDashboardSubHeader}"
+                            Text="{x:Static lang:Lang.txtCalendar}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </StackPanel>
+        <!--<StackPanel Height="0" DockPanel.Dock="Left" />
+        <StackPanel Height="0" DockPanel.Dock="Bottom" />
+        <StackPanel Height="0" DockPanel.Dock="Right" />-->
+        <StackPanel
+            b:AdornerBehaviour.Control="{StaticResource AgentCalendarBusyCtrl}"
+            b:AdornerBehaviour.ShowAdorner="{Binding IsAgentCalendarBusy}"
+            Visibility="{Binding IsShowAgentCalendar, Converter={StaticResource BoolToVisibilityConverter}}">
+            <DockPanel>
+                <!--  right  -->
+                <StackPanel
+                    Width="700"
+                    Margin="10,0,0,0"
+                    DockPanel.Dock="Right">
+                    <StackPanel Visibility="{Binding VisUcDaySchlVM}">
+                        <buc:UcDayScheduleView DataContext="{Binding UcDaySchlVM}" Visibility="{Binding VisUcDaySchlVM}" />
+                    </StackPanel>
+                    <StackPanel Width="670" Visibility="{Binding VisUcWeekSumSchlVM}">
+                        <buc:UcWeekSumScheduleView DataContext="{Binding UcWeekSumSchlVM}" Visibility="{Binding VisUcWeekSumSchlVM}" />
+                    </StackPanel>
+
+                </StackPanel>
+                <StackPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                            <StackPanel>
+                                <Button
+                                    Command="{Binding PreCommand}"
+                                    CommandParameter="{Binding}"
+                                    Style="{StaticResource ButtonStyle_Photo_Calendar_Previous}"
+                                    ToolTip="{Binding PreCmmdTitle}" />
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Bottom">
+                                <DatePicker
+                                    MinWidth="120"
+                                    bm:DatePickerCalendarControl.IsMonthYear="True"
+                                    SelectedDate="{Binding StartTime, Mode=TwoWay}"
+                                    SelectedDateChanged="DatePicker_SelectedDateChanged"
+                                    Style="{StaticResource DatePickerStyle}"
+                                    Visibility="{Binding VisDpStartTime}" />
+
+                            </StackPanel>
+                            <StackPanel
+                                x:Name="MainPanel"
+                                VerticalAlignment="Bottom"
+                                Visibility="{Binding VisPopupCalendar}">
+                                <StackPanel>
+                                    <Button
+                                        Width="auto"
+                                        Height="auto"
+                                        Margin="0,-30,0,0"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Background="#FFFFFF"
+                                        Command="{Binding ShowCalendarCommand}"
+                                        Content="{Binding TxtWeekDate, Mode=TwoWay}"
+                                        Foreground="#000000" />
+                                </StackPanel>
+                                <Popup
+                                    x:Name="ModalDialog"
+                                    IsOpen="{Binding IsShowCalender, Mode=TwoWay}"
+                                    Placement="Center"
+                                    StaysOpen="True"
+                                    VerticalOffset="90">
+                                    <StackPanel>
+                                        <Calendar
+                                            MouseLeave="Calendar_MouseLeave"
+                                            SelectedDatesChanged="Calendar_SelectedDatesChanged"
+                                            SelectionMode="SingleDate">
+                                            <!--<i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="Click">
+                                                    <i:InvokeCommandAction Command="{Binding Calendar_SelectedDateChangedCommand}" CommandParameter="{Binding}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>-->
+
+                                        </Calendar>
+                                    </StackPanel>
+                                </Popup>
+                            </StackPanel>
+                            <StackPanel>
+                                <Button
+                                    Command="{Binding NextCommand}"
+                                    CommandParameter="{Binding}"
+                                    Style="{StaticResource ButtonStyle_Photo_Calendar_Next}"
+                                    ToolTip="{Binding NextCmmdTitle}" />
+                            </StackPanel>
+
+                        </StackPanel>
+
+                        <StackPanel
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom"
+                            DockPanel.Dock="Right"
+                            Orientation="Horizontal">
+                            <StackPanel>
+                                <Button
+                                    Command="{Binding MthCalCommand}"
+                                    CommandParameter="{Binding}"
+                                    Content="{x:Static lang:Lang.month}"
+                                    Style="{StaticResource ButtonStyle_Calendar_Month}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <Button
+                                    Command="{Binding WeekCalCommand}"
+                                    CommandParameter="{Binding}"
+                                    Style="{StaticResource ButtonStyle_Calendar_Week}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <Button
+                                    Margin="10,5,0,0"
+                                    VerticalAlignment="Bottom"
+                                    Command="{Binding AddCommand}"
+                                    CommandParameter="{Binding}"
+                                    Style="{StaticResource ButtonStyle_ListView_Add}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                    </DockPanel>
+                    <!--  Uc Schedule  -->
+                    <StackPanel Visibility="{Binding VisUcMthSchlVM}">
+                        <buc:UcMonthScheduleView DataContext="{Binding UcMthSchlVM}" Visibility="{Binding VisUcMthSchlVM}" />
+                    </StackPanel>
+                    <StackPanel Visibility="{Binding VisUcWeekSchlVM}">
+                        <buc:UcFullWeekScheduleView DataContext="{Binding UcWeekSchlVM}" Visibility="{Binding VisUcWeekSchlVM}" />
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+
+
+        </StackPanel>
+
+
+    </DockPanel>
+</base:BaseCore>

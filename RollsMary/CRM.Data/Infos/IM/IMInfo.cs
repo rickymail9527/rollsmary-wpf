@@ -1,0 +1,134 @@
+﻿using CRM.Data.DataContext;
+using CRM.Data.DataContext.IMChatDataContext;
+using CRM.Data.Helpers;
+using CRM.Data.RequestModels.IM;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace CRM.Data.Infos.IM {
+    public class IMInfo {
+        private string crmConnectionString = CRM.Data.Properties.Settings.Default.CRMConnectionString;
+        private string imConnectionString = CRM.Data.Properties.Settings.Default.IMConnectionString;
+        public List<GetUserLstForIMResult> GetUserLstForIM(GetUserLstForIM_Rt pRt, ref string pMsg) {
+            List<GetUserLstForIMResult> _rtnList = null;
+            try {
+                using (IMDataContext _dc = new IMDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetUserLstForIM(pRt.pDept, pRt.pStatus, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetUserLstForIM", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public ofMessageArchive GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt, ref string pMsg) {
+            ofMessageArchive _rtn;
+
+            try {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId).OrderByDescending(x => x.sentDate).FirstOrDefault();
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetLastMessageInChatRoom", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<ofMessageArchive> GetMessageHistoryInChatRoom(GetMessageHistoryInChatRoomRt pRt, ref string pMsg) {
+            List<ofMessageArchive> _rtn;
+
+            try {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId).OrderBy(x => x.sentDate).ToList();
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetLastMessageInChatRoom", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public int GetUnreadMessageCount(GetUnreadMessageCountRt pRt, ref string pMsg) {
+            int _rtn;
+            try {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    var readMsgIDs = _dc.ofUserReadMessages.Where(x => x.userID == pRt.pUserRid && x.requestRID == pRt.pRequestRid).Select(x => x.messageID);
+                    var totalMsgCount = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId
+                                            && !readMsgIDs.Contains(x.messageID ?? 0)
+                                            && !x.fromJID.StartsWith(pRt.pUserId)).Count();
+                    _rtn = totalMsgCount;
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetUnreadMessageCount", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public void SetUserReadMessageByRoomId(SetUserReadMessageByRoomIdRt pRt, ref string pMsg) {
+            try {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+                    var readMsgIDs = _dc.ofUserReadMessages.Where(x => x.userID == pRt.pUserRid && x.requestRID == pRt.pRequestRid).Select(x => x.messageID);
+                    var msgIDs = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId && !x.fromJID.StartsWith(pRt.pUserId) && !readMsgIDs.Contains(x.messageID ?? 0)).Select(x => x.messageID);
+
+                    var objs = new List<ofUserReadMessage>();
+                    foreach (var id in msgIDs) {
+                        objs.Add(new ofUserReadMessage() { userID = pRt.pUserRid, requestRID = pRt.pRequestRid, messageID = id ?? 0 });
+                    }
+                    _dc.ofUserReadMessages.InsertAllOnSubmit(objs);
+                    _dc.SubmitChanges();
+
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetUserReadMessageByRoomId", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetUserReadMessage(SetUserReadMessageRt pRt, ref string pMsg) {
+            try {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+                    _dc.ofUserReadMessages.InsertAllOnSubmit(pRt.pLst);
+                    _dc.SubmitChanges();
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetUserReadMessage", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<ofUserReadMessage> GetUserReadMessage(GetUserReadMessageRt pRt, ref string pMsg) {
+            List<ofUserReadMessage> _rtn;
+            try {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.ofUserReadMessages.Where(x => x.userID == pRt.pUserRid && x.requestRID == pRt.pRequestRid).ToList();
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetUserReadMessage", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+    }
+}
