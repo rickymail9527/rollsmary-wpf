@@ -648,8 +648,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     _wechat = null;
                 }
             };
-            var title = string.Format("{0} - 訂房對話", roomRequest.RequestNo);
-            Messenger.Default.Send<string>(title, "WeChat_Title");
+            //var title = string.Format("{0} - 訂房對話", roomRequest.RequestNo);
+            Messenger.Default.Send<string>(roomRequest.RequestNo, "WeChat_Title");
 
             this.wechat.Show();
         }
@@ -666,6 +666,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     Monitor.Exit(thisLock);
                 }
             }
+
+            ////tagging
+            //if (message.Contains("@" + LoginInfo.wCName)) {
+
+            //}
 
         }
         #endregion
@@ -711,8 +716,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     this.ConvertToRoomRequestModel(ref roomRequest, _rp.wLst.First());
 
                     // 如果是 Add, 自動打開Response，否則保存原來的狀態
-                    if (pActionType == 'I')
+                    if (pActionType == 'I') {
                         roomRequest.IsExpanded = true;
+                        EnterRoom(new[] { roomRequest });
+                    }
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
@@ -935,7 +942,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        private async void EnterRoom(ObservableCollection<RoomRequestModel<RoomResponseViewModel>> list) {
+        private async void EnterRoom(IEnumerable<RoomRequestModel<RoomResponseViewModel>> list) {
             var dept_crm = SysInfo.Department
                             .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
                             .Select(x => x.wDeptCode_CRM).FirstOrDefault();
