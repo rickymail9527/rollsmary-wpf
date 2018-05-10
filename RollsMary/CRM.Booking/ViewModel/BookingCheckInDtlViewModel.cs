@@ -957,7 +957,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (CheckInServiceResultData?.wSupplier.ToString() != null) {
-                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetCheckInTravelAgencyLst(isIncludeTerminate: true);
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgency.GetCheckInTravelAgencyLst(true);
                 SelectedSupplier = _supplierLst.Where(dl => dl.Key == CheckInServiceResultData.wSupplier.ToString()).FirstOrDefault();
             }
 
@@ -1356,7 +1356,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetCheckInTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetCheckInTravelAgencyLst(false);
         }
 
         private ObservableCollection<Option> LoadAirport() {

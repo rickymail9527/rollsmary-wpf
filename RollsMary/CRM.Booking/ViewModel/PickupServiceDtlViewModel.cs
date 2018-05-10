@@ -1045,7 +1045,7 @@ namespace CRM.Booking.ViewModel {
             SelectedDestination = _result?.Where(dl => dl.Key == BookingPickUpResultData?.wDestination).FirstOrDefault();
             SelectedDepartAirport = _result?.Where(dl => dl.Key == BookingPickUpResultData?.wDepartAirport).FirstOrDefault();
 
-            var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetPickupTravelAgencyLst(isIncludeTerminate: true);
+            var _supplierLst = CRM.Share.Global.OptionLst.TravelAgency.GetPickupTravelAgencyLst(true);
             SelectedSupplier = _supplierLst.Where(dl => dl.Key == BookingPickUpResultData.wTravelAgencyRid.ToString()).FirstOrDefault();
 
             UcStrCounterAndAccountVM.IsInitState = false;
@@ -2782,7 +2782,7 @@ namespace CRM.Booking.ViewModel {
             return CRM.Share.Global.OptionLst.AirportLst.GetAirportLst(isIncludeTerminate: false);
         }
         private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetPickupTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetPickupTravelAgencyLst(false);
         }
 
         private void LockUnLockFields(string pStatus) {

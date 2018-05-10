@@ -923,7 +923,7 @@ namespace CRM.Booking.Service {
 
         #region "Visa Repository"
 
-        public ActionBookingVisaRp ActionBookingVisaListResult(ActionBookingVisaRt pActionBookingVisaRt, long bookingId, ActionType pActionType) {
+        public ActionBookingVisaRp ActionBookingVisa(ActionBookingVisaRt pActionBookingVisaRt, long bookingId, ActionType pActionType) {
             ActionBookingVisaRp _rtn = new ActionBookingVisaRp();
             using (var _client = CreateClient()) {
                 try {
@@ -2046,51 +2046,16 @@ namespace CRM.Booking.Service {
 
         #region Booking Travel Package
 
-        public async Task<GetBookingTravelPackageRp> GetBookingTravelPackageAsync(GetBookingTravelPackageRt getBookingTravelPackageRt) {
-            GetBookingTravelPackageRp _rtn = new GetBookingTravelPackageRp();
+        public GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageLstRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBookingTravelPackageAsync(getBookingTravelPackageRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetBookingTravelPackageLst(pRt);
             }
-            return _rtn;
         }
 
-        public async Task<GetBookingTravelPackageLstRp> GetBookingTravelPackageLstAsync(GetBookingTravelPackageRt getBookingTravelPackageRt) {
-            GetBookingTravelPackageLstRp _rtn = new GetBookingTravelPackageLstRp();
+        public GetBookingTravelPackageByBookingRidRp GetBookingTravelPackageByBookingRid(GetBookingTravelPackageByBookingRidRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBookingTravelPackageLstAsync(getBookingTravelPackageRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetBookingTravelPackageByBookingRid(pRt);
             }
-            return _rtn;
-        }
-        public GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageRt getBookingTravelPackageRt) {
-            GetBookingTravelPackageLstRp _rtn = new GetBookingTravelPackageLstRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetBookingTravelPackageLst(getBookingTravelPackageRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt) {
-            GetBookingTravelPackageRp _rtn = new GetBookingTravelPackageRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetBookingTravelPackage(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
         }
 
         public async Task<GetHeliDetailsByPackageIdRp> GetHeliDetailsByPackageIdAsync(GetHeliDetailsByPackageIdRt getHeliDetailsByPackageIdRt) {

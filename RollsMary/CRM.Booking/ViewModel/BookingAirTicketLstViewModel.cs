@@ -356,7 +356,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return Share.Global.OptionLst.TravelAgencyList.GetAirTicketTravelAgencyLst(true);
+            return Share.Global.OptionLst.TravelAgency.GetAirTicketTravelAgencyLst(true);
         }
 
         private ObservableCollection<Option> LoadIsTicketCollected() {

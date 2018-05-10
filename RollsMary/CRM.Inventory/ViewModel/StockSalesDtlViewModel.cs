@@ -972,10 +972,7 @@ namespace CRM.Inventory.ViewModel {
         private string __itemId;
         public string ItemId {
             get { return this.__itemId; }
-            set {
-                Set(() => ItemId, ref __itemId, value);
-                RaisePropertyChanged("ItemLst");
-            }
+            set { Set(() => ItemId, ref __itemId, value); }
         }
         private ObservableCollection<Option> __itemLst;
         public ObservableCollection<Option> ItemLst {
@@ -1316,7 +1313,7 @@ namespace CRM.Inventory.ViewModel {
                 SelectedItem_Pickup = ItemLst_Pickup.FirstOrDefault(obj => obj.Key == SelectedItem_PickupId);
 
             //添加被T掉的数据
-            OutWarehouseLst.AddRange(WarehouseLstResult.Where(item => item.wStatus != 'A' && item.wDepartmentCode == LoginInfo.wDept && item.wCounterRid == LoginInfo.wServiceCounterRid && item.RowID.ToString() == SelectedOutWarehouse)
+            OutWarehouseLst.AddRange(WarehouseLstResult.Where(item => (item.wStatus != 'A' || item.wDepartmentCode != LoginInfo.wDept || item.wCounterRid != LoginInfo.wServiceCounterRid) && item.RowID.ToString() == SelectedOutWarehouse)
                     .Select(item => new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? item.wCName : item.wEName), Key = item.RowID.ToString() }));
 
             if (OutWarehouseLst != null && OutWarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedOutWarehouse)) {
@@ -1529,7 +1526,8 @@ namespace CRM.Inventory.ViewModel {
 
                 SelectedCategory_PickupId = "";
                 SelectedItem_PickupId = "";
-
+                SelectedCategory_Pickup = null;
+                SelectedItem_Pickup = null;
 
                 // Call Item List
 
@@ -1642,7 +1640,9 @@ namespace CRM.Inventory.ViewModel {
             InputBarcode = "";
             InputSerialNo = "";
             SelectedCategoryId = "";
+            SelectedCategory = null;
             ItemId = "";
+            SelectedItem = null;
             wTotalPriceHKD = 0;
             wQty = 0;
 
