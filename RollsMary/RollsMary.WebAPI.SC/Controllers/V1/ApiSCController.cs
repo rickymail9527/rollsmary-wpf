@@ -892,7 +892,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 } else {
                     SC_GetTelRequestResult _tr = _webApiInfo.SC_GetTelRequest(_guid, ref _SC_GetTelErrCode, ref _SC_GetTelErrMsg);
 
-                    if (_SC_GetTelErrCode == 0) {
+                    if (_SC_GetTelErrCode == 0  && _tr != null) {
                         UpdateStatusModel _model = new UpdateStatusModel() {
                             guid = _guid
                             , type = "CISCO"
