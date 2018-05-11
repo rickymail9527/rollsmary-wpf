@@ -31,6 +31,8 @@ namespace RollsMary.Base.Model {
 
         public string wBatchGuid { get; set; }
 
+        public string wGuid { get; set; }
+
         public char? wRareType { get; set; }
 
         public string[] wUsedIOU { get; set; }
@@ -41,6 +43,8 @@ namespace RollsMary.Base.Model {
         public decimal wTableCheckOutAmt { get; set; }
         public decimal wTips { get; set; }
         public decimal wWinLoss { get; set; }
+        public char wSuspend { get; set; }
+
 
     }
 }

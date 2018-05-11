@@ -9,7 +9,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lst = new List<Option>();
 
         static CardExitOptLst() {
-            __lst.Add(new Option() { Key = "P", Title = Lang.wNotExit });
+            __lst.Add(new Option() { Key = "O", Title = Lang.wNotExit });
             __lst.Add(new Option() { Key = "C", Title = Lang.typeStatusBPlay_Exit });
 
         }

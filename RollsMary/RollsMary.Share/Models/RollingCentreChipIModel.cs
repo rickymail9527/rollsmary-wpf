@@ -14,6 +14,8 @@ namespace RollsMary.Share.Models {
 
         public string wAgentCodeIn { get; set; }
 
+        public string wCurrCode { get; set; }
+
         public long wUpdBy { get; set; }
 
         public long wAuthBy { get; set; }

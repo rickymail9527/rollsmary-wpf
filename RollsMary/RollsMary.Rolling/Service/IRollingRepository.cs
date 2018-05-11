@@ -145,5 +145,7 @@ namespace RollsMary.Rolling.Service {
         Task<GetRollingBatchGuidByTranNoRp> GetRollingBatchGuidByTranNoAsync(GetRollingBatchGuidByTranNoRt pRt);
 
         Task<SetRollingCentreChipIRp> SetRollingCentreChipIAsync(SetRollingCentreChipIRt pRt);
+
+        Task<GetRollingCenterSourceHistoryICR_RollingCardRp> GetRollingCenterSourceHistoryICR_RollingCardAsync(GetRollingCenterSourceHistoryICR_RollingCardRt pRt);
     }
 }

@@ -1230,6 +1230,7 @@
     <Compile Include="ResponseModels\Rolling\GetIOUTranForRollingUpdateRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingBatchGuidByTranNoRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCenterLstRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetRollingCenterSourceHistoryICR_RollingCardRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCenterSourceHistory_RollingCardRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentreAgentInfoRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCentreAgentIOURp.cs" />

@@ -27451,5 +27451,22 @@
   <data name="txtSMS_TRIP" xml:space="preserve">
     <value>新玩家TRIP訊息</value>
   </data>
-  
+  <data name="msgRepeatCardCode" xml:space="preserve">
+    <value>不能使用重複的卡號碼</value>
+  </data>
+  <data name="txtResume" xml:space="preserve">
+    <value>再入場</value>
+  </data>
+  <data name="typePOPROLLINGCHIPI_Core" xml:space="preserve">
+    <value>存單</value>
+  </data>
+  <data name="typePOPROLLINGICR_Core" xml:space="preserve">
+    <value>提單</value>
+  </data>
+  <data name="typePOPROLLINGOUTSIDE_Core" xml:space="preserve">
+    <value>離場</value>
+  </data>
+  <data name="txtAddAmount" xml:space="preserve">
+    <value>加入金額(萬)</value>
+  </data>
 </root>

@@ -1264,6 +1264,21 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetRollingCenterSourceHistoryICR_RollingCardRp GetRollingCenterSourceHistoryICR_RollingCard(GetRollingCenterSourceHistoryICR_RollingCardRt pRt) {
+            GetRollingCenterSourceHistoryICR_RollingCardRp _rp = new GetRollingCenterSourceHistoryICR_RollingCardRp();
+            string _msg = string.Empty;
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetRollingCenterSourceHistoryICR_RollingCard(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
 
     }
 }

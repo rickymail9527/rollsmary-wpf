@@ -1009,7 +1009,17 @@ namespace RollsMary.Rolling.Service {
             }
             return _rtn;
         }
-
+        public async Task<GetRollingCenterSourceHistoryICR_RollingCardRp> GetRollingCenterSourceHistoryICR_RollingCardAsync(GetRollingCenterSourceHistoryICR_RollingCardRt pRt) {
+            GetRollingCenterSourceHistoryICR_RollingCardRp _rtn = new GetRollingCenterSourceHistoryICR_RollingCardRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollingCenterSourceHistoryICR_RollingCardAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
     }
 }

@@ -363,7 +363,7 @@
 
         public const string POPROLLINGOUTSIDE = "POPROLLINGOUTSIDE";
         public const string POPROLLINGCHIPI = "POPROLLINGCHIPI";
-
+        public const string POPROLLINGICR = "POPROLLINGICR";
         //Store
         public const string CHIPTRAN_B_LST = "CHIPTRAN_B_LST";
         public const string CHIPTRAN_B_DTL = "CHIPTRAN_B_DTL";
@@ -1129,8 +1129,8 @@
         public const string TELBAGENTWALLETTRANLST = "TELBAGENTWALLETTRANLST";
 
         public const string TELBAGENTWALLETTRANDTL = "TELBAGENTWALLETTRANDTL";
-		
-		//業績優異接觸
+
+        //業績優異接觸
         public const string UCMDCHARTEXCELPERFORMANCE = "UCMDCHARTEXCELPERFORMANCE";
 
         //不達標約見

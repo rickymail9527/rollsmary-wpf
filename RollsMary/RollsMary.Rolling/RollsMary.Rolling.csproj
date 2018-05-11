@@ -119,7 +119,8 @@
     <Compile Include="ViewModel\CounterRollOutSideViewModel.cs" />
     <Compile Include="ViewModel\CustChipTranTBShiftViewModel.cs" />
     <Compile Include="ViewModel\ForeignItemViewModel.cs" />
-    <Compile Include="ViewModel\PopupRollingCenterChipIViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupRollingCenterChipIViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupRollingCenterICRViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupRollingCenterLeaveViewModel.cs" />
     <Compile Include="ViewModel\RollingCenterDtlViewModel.cs" />
     <Compile Include="ViewModel\RollingCenterListViewModel.cs" />
@@ -164,6 +165,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupRollingCenterChipIView.xaml.cs">
       <DependentUpon>PopupRollingCenterChipIView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupRollingCenterICRView.xaml.cs">
+      <DependentUpon>PopupRollingCenterICRView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupRollingCenterLeaveView.xaml.cs">
       <DependentUpon>PopupRollingCenterLeaveView.xaml</DependentUpon>
@@ -251,6 +255,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupRollingCenterChipIView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupRollingCenterICRView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -474,6 +482,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCenterLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCenterSourceHistoryICR_RollingCardRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCenterSourceHistoryRp.datasource">

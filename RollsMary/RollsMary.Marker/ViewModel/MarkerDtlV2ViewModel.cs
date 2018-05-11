@@ -1288,6 +1288,9 @@ namespace RollsMary.Marker.ViewModel {
                 case "ROLLCENTERDTL":
                     PageMarkerType = MarkerType.IOU;
                     wRollingBatchGuid = ((ModelBase)ParamIn).bRollingBatchGuid;
+                    UcAmountVM.wCurrCode = ((ModelBase)ParamIn).bCurrCode;
+                    UcAgentVM.wIsEnabled = false;
+                    UcAmountVM.IsEnabledwCurrCode = false;
                     break;
             }
             //}

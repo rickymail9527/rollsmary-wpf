@@ -515,6 +515,7 @@
     <Compile Include="Extend\Report\GetSettleTranDtl_ReportResult.cs" />
     <Compile Include="Extend\Report\SetSettleInstantV3Result.cs" />
     <Compile Include="Extend\Rolling\GetRollingCenterSourceHistoryResult.cs" />
+    <Compile Include="Extend\Rolling\GetRollingCenterSourceHistory_RollingCardResult.cs" />
     <Compile Include="Extend\Rolling\GetRollingCentreAgentIOUResult.cs" />
     <Compile Include="Extend\Rolling\GetRollTranDtlByTranNoResult.cs" />
     <Compile Include="Extend\Rolling\GetCounterRollingRollTranResult.cs" />
@@ -2125,6 +2126,7 @@
     <Compile Include="RequestModels\Rolling\GetAgentExtByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingBatchGuidByTranNoRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCenterLstRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetRollingCenterSourceHistoryICR_RollingCardRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCenterSourceHistoryRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCentreAgentInfoRt.cs" />
     <Compile Include="RequestModels\Rolling\GetRollingCentreAgentIOURt.cs" />

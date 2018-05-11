@@ -51,9 +51,9 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             __wCurrCode = (((RollingTranModel)ParamIn).wCurrCode);
             __CName = (((RollingTranModel)ParamIn).wCName);
 
-            //GetAgentIOUList(wAgentCodeIn, ((RollingTranModel)ParamIn).wRareType, __wCurrCode, ((RollingTranModel)ParamIn).wUsedIOU);
+            GetAgentIOUList(wAgentCodeIn, ((RollingTranModel)ParamIn).wRareType, __wCurrCode, ((RollingTranModel)ParamIn).wUsedIOU);
 
-            GetAgentIOUList("1000010180", 'D', "HKD", ((RollingTranModel)ParamIn).wUsedIOU);
+            //GetAgentIOUList("1000010180", 'D', "HKD", ((RollingTranModel)ParamIn).wUsedIOU);
             base.Preload();
         }
 

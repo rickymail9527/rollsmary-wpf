@@ -2107,7 +2107,7 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRollingCenterSourceHistory(pRt.pBatchGuid, pRt.pGuid, pRt.pStatus, pRt.pType).ToList();
+                    _rtnList = _dc.GetRollingCenterSourceHistory(pRt.pBatchGuid, pRt.pGuid, pRt.pRefNo, pRt.pStatus, pRt.pType).ToList();
                     pMsg = "OK";
                     return _rtnList;
                 }
@@ -2124,7 +2124,7 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRollingCenterSourceHistory_RollingCard(pRt.pBatchGuid, pRt.pStatus).ToList();
+                    _rtnList = _dc.GetRollingCenterSourceHistory_RollingCard(pRt.pBatchGuid, pRt.pGuid).ToList();
                     pMsg = "OK";
                     return _rtnList;
                 }
@@ -2210,6 +2210,23 @@ namespace RollsMary.Data.Infos.Rolling {
                 AcsUtils.WriteEvtLog("SetRollingCentreChipI", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<GetRollingCenterSourceHistoryICR_RollingCardResult> GetRollingCenterSourceHistoryICR_RollingCard(GetRollingCenterSourceHistoryICR_RollingCardRt pRt, ref string pMsg) {
+            List<GetRollingCenterSourceHistoryICR_RollingCardResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollingCenterSourceHistoryICR_RollingCard(pRt.pBatchGuid, pRt.pRefNo, pRt.pSourceType).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollingCenterSourceHistoryICR_RollingCard", _ex);
+                throw new Exception(_ex.Message);
+            }
+
         }
 
     }

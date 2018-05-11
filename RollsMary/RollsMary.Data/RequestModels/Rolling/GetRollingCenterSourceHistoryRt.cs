@@ -15,6 +15,10 @@ namespace RollsMary.Data.RequestModels.Rolling {
         public string pType { get; set; }
 
 
+        [DataMember]
+        public string pRefNo { get; set; }
+
+
 
 
 

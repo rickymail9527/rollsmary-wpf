@@ -34,6 +34,8 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<RollingCenterDtlViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupRollingCenterLeaveViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupRollingCenterChipIViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCenterICRViewModel>();
+
 
             } else {
                 SimpleIoc.Default.Register<Rolling.Service.IRollingRepository, Rolling.Service.RollingRepository>();
@@ -59,6 +61,7 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<RollingCenterDtlViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupRollingCenterLeaveViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupRollingCenterChipIViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupRollingCenterICRViewModel>();
             }
 
 
@@ -126,6 +129,14 @@ namespace RollsMary.Rolling.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static Popup.PopupRollingCenterICRViewModel PopupRollingCenterICRView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupRollingCenterICRViewModel>(pKey);
+            Popup.PopupRollingCenterICRViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupRollingCenterICRViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
         public static CustChipTranTBShiftViewModel CustChipTranTBShift(string pKey) {
             string _key = Func.Get_RealKey<CustChipTranTBShiftViewModel>(pKey);
@@ -228,6 +239,7 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Unregister<RollingCenterDtlViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupRollingCenterLeaveViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupRollingCenterChipIViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupRollingCenterICRViewModel>();
         }
     }
 }

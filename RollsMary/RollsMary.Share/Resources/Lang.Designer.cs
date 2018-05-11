@@ -12913,6 +12913,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 不能使用重複的卡號碼.
+        /// </summary>
+        public static string msgRepeatCardCode {
+            get {
+                return ResourceManager.GetString("msgRepeatCardCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 該出碼要求已經正在進行中....
         /// </summary>
         public static string msgRequestInProgress {
@@ -16473,6 +16482,15 @@ namespace RollsMary.Share.Resources {
         public static string txtADAccount {
             get {
                 return ResourceManager.GetString("txtADAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 加入金額(萬).
+        /// </summary>
+        public static string txtAddAmount {
+            get {
+                return ResourceManager.GetString("txtAddAmount", resourceCulture);
             }
         }
         
@@ -43434,6 +43452,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 再入場.
+        /// </summary>
+        public static string txtResume {
+            get {
+                return ResourceManager.GetString("txtResume", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 零售業.
         /// </summary>
         public static string txtRetailIndustry {
@@ -61228,6 +61255,33 @@ namespace RollsMary.Share.Resources {
         public static string typePOINTTRANSFERRPT_Report {
             get {
                 return ResourceManager.GetString("typePOINTTRANSFERRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存單.
+        /// </summary>
+        public static string typePOPROLLINGCHIPI_Core {
+            get {
+                return ResourceManager.GetString("typePOPROLLINGCHIPI_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 提單.
+        /// </summary>
+        public static string typePOPROLLINGICR_Core {
+            get {
+                return ResourceManager.GetString("typePOPROLLINGICR_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 離場.
+        /// </summary>
+        public static string typePOPROLLINGOUTSIDE_Core {
+            get {
+                return ResourceManager.GetString("typePOPROLLINGOUTSIDE_Core", resourceCulture);
             }
         }
         
