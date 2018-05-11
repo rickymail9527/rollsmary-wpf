@@ -2391,13 +2391,18 @@
     </ElementType>
   </Function>
   <Function Name="spq.GetSMSExpCategoryTrip" Method="GetSMSExpCategoryTrip">
-    <Parameter Name="pTripRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pStartDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEndDateTime" Type="System.DateTime" DbType="DateTime2" />
     <ElementType Name="GetSMSExpCategoryTripResult">
       <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wExpCats" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetSMSMDContactNotesTrip" Method="GetSMSMDContactNotesTrip">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pStartDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEndDateTime" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pTripRid" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetSMSMDContactNotesTripResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
@@ -2413,7 +2418,6 @@
       <Column Name="wFollowDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wRefRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spq.GetSMSCustWinLossTrip" Method="GetSMSCustWinLossTrip">
@@ -2431,12 +2435,14 @@
       <Column Name="wTripRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
       <Column Name="wTripStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wLastTripRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wAgentWrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wCustName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRollCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wIsGrpFirst" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wCapital" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wCapitalRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
@@ -2462,7 +2468,6 @@
       <Column Name="wCounty" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wStreet" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wCRMAgentIdentity" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wCheckInCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wFinishAdviceComplaint" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wTotalAdviceComplaint" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
@@ -2472,6 +2477,12 @@
       <Column Name="wLastTripWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wGiftAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wLastGiftAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wAdviceComplaintType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wAdviceComplaintRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wGiftRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wLastGiftRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wContactRemark" Type="System.String" DbType="NVarChar(3800)" CanBeNull="true" />
+      <Column Name="wOnSiteRemark" Type="System.String" DbType="NVarChar(3800)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

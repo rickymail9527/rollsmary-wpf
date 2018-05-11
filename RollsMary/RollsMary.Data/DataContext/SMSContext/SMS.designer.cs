@@ -624,16 +624,16 @@ namespace RollsMary.Data.DataContext.SMSContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSExpCategoryTrip")]
-		public ISingleResult<GetSMSExpCategoryTripResult> GetSMSExpCategoryTrip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTripRid)
+		public ISingleResult<GetSMSExpCategoryTripResult> GetSMSExpCategoryTrip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pStartDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pEndDateTime)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTripRid);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pStartDateTime, pEndDateTime);
 			return ((ISingleResult<GetSMSExpCategoryTripResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSMDContactNotesTrip")]
-		public ISingleResult<GetSMSMDContactNotesTripResult> GetSMSMDContactNotesTrip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTripRid)
+		public ISingleResult<GetSMSMDContactNotesTripResult> GetSMSMDContactNotesTrip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pStartDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pEndDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTripRid)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTripRid);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pStartDateTime, pEndDateTime, pTripRid);
 			return ((ISingleResult<GetSMSMDContactNotesTripResult>)(result.ReturnValue));
 		}
 		
@@ -35645,8 +35645,6 @@ namespace RollsMary.Data.DataContext.SMSContext
 		
 		private System.DateTime _wUpdDt;
 		
-		private long _wRefRid;
-		
 		public GetSMSMDContactNotesTripResult()
 		{
 		}
@@ -35858,22 +35856,6 @@ namespace RollsMary.Data.DataContext.SMSContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefRid", DbType="BigInt NOT NULL")]
-		public long wRefRid
-		{
-			get
-			{
-				return this._wRefRid;
-			}
-			set
-			{
-				if ((this._wRefRid != value))
-				{
-					this._wRefRid = value;
-				}
-			}
-		}
 	}
 	
 	public partial class GetSMSCustWinLossTripResult
@@ -35899,6 +35881,8 @@ namespace RollsMary.Data.DataContext.SMSContext
 		
 		private System.Nullable<long> _wLastTripRid;
 		
+		private string _wAgentCodeIn;
+		
 		private string _wAgentCode;
 		
 		private string _wAgentCode_Display;
@@ -35910,6 +35894,8 @@ namespace RollsMary.Data.DataContext.SMSContext
 		private string _wAgentWrittenLang;
 		
 		private string _wCustName;
+		
+		private System.Nullable<int> _wRollCount;
 		
 		private string _wIsGrpFirst;
 		
@@ -35961,8 +35947,6 @@ namespace RollsMary.Data.DataContext.SMSContext
 		
 		private string _wCRMAgentIdentity;
 		
-		private System.Nullable<int> _wCheckInCount;
-		
 		private System.Nullable<int> _wFinishAdviceComplaint;
 		
 		private System.Nullable<int> _wTotalAdviceComplaint;
@@ -35980,6 +35964,18 @@ namespace RollsMary.Data.DataContext.SMSContext
 		private System.Nullable<decimal> _wGiftAmount;
 		
 		private System.Nullable<decimal> _wLastGiftAmount;
+		
+		private string _wAdviceComplaintType;
+		
+		private System.Nullable<long> _wAdviceComplaintRowID;
+		
+		private System.Nullable<long> _wGiftRid;
+		
+		private System.Nullable<long> _wLastGiftRid;
+		
+		private string _wContactRemark;
+		
+		private string _wOnSiteRemark;
 		
 		public GetSMSCustWinLossTripResult()
 		{
@@ -36145,6 +36141,22 @@ namespace RollsMary.Data.DataContext.SMSContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
 		public string wAgentCode
 		{
@@ -36237,6 +36249,22 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wCustName != value))
 				{
 					this._wCustName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollCount", DbType="Int")]
+		public System.Nullable<int> wRollCount
+		{
+			get
+			{
+				return this._wRollCount;
+			}
+			set
+			{
+				if ((this._wRollCount != value))
+				{
+					this._wRollCount = value;
 				}
 			}
 		}
@@ -36641,22 +36669,6 @@ namespace RollsMary.Data.DataContext.SMSContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCheckInCount", DbType="Int")]
-		public System.Nullable<int> wCheckInCount
-		{
-			get
-			{
-				return this._wCheckInCount;
-			}
-			set
-			{
-				if ((this._wCheckInCount != value))
-				{
-					this._wCheckInCount = value;
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFinishAdviceComplaint", DbType="Int")]
 		public System.Nullable<int> wFinishAdviceComplaint
 		{
@@ -36797,6 +36809,102 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wLastGiftAmount != value))
 				{
 					this._wLastGiftAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdviceComplaintType", DbType="VarChar(30)")]
+		public string wAdviceComplaintType
+		{
+			get
+			{
+				return this._wAdviceComplaintType;
+			}
+			set
+			{
+				if ((this._wAdviceComplaintType != value))
+				{
+					this._wAdviceComplaintType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAdviceComplaintRowID", DbType="BigInt")]
+		public System.Nullable<long> wAdviceComplaintRowID
+		{
+			get
+			{
+				return this._wAdviceComplaintRowID;
+			}
+			set
+			{
+				if ((this._wAdviceComplaintRowID != value))
+				{
+					this._wAdviceComplaintRowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGiftRid", DbType="BigInt")]
+		public System.Nullable<long> wGiftRid
+		{
+			get
+			{
+				return this._wGiftRid;
+			}
+			set
+			{
+				if ((this._wGiftRid != value))
+				{
+					this._wGiftRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastGiftRid", DbType="BigInt")]
+		public System.Nullable<long> wLastGiftRid
+		{
+			get
+			{
+				return this._wLastGiftRid;
+			}
+			set
+			{
+				if ((this._wLastGiftRid != value))
+				{
+					this._wLastGiftRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContactRemark", DbType="NVarChar(3800)")]
+		public string wContactRemark
+		{
+			get
+			{
+				return this._wContactRemark;
+			}
+			set
+			{
+				if ((this._wContactRemark != value))
+				{
+					this._wContactRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOnSiteRemark", DbType="NVarChar(3800)")]
+		public string wOnSiteRemark
+		{
+			get
+			{
+				return this._wOnSiteRemark;
+			}
+			set
+			{
+				if ((this._wOnSiteRemark != value))
+				{
+					this._wOnSiteRemark = value;
 				}
 			}
 		}
