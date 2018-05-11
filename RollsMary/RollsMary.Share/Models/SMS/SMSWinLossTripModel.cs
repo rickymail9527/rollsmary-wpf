@@ -312,7 +312,7 @@ namespace RollsMary.Share.Models.SMS {
                     else
                         _upDown = "<wtxtLoss>";
 
-                    return "\r\n" + "上下數：" + _upDown + Func.FormatAmtWithBillionString(Func.GetValueByBase(wWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace(" - ", "") + wCurrCode;
+                    return "\r\n" + "上下數：" + _upDown + Func.FormatAmtWithBillionString(Func.GetValueByBase(wWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + wCurrCode;
                 } else {
                     return "";
                 }
@@ -481,7 +481,7 @@ namespace RollsMary.Share.Models.SMS {
         public string wStayArea {
             get {
                 string _rtn = "";
-                _rtn += "\r\n" + "<wtxtStayArea>" + "：" + wCountry;
+                _rtn += "<wtxtStayArea>" + "：" + wCountry;
                 if (wCountry == "中國")
                     _rtn += " " + wProvince + " " + wCity + " " + wCounty;
                 return _rtn;
@@ -545,7 +545,7 @@ namespace RollsMary.Share.Models.SMS {
             get {
                 var _link = wAdviceComplaintRowID != 0 ? string.Format("(crm://{0}?section=schedule&type={1}&id={2})", wAgentCodeIn, wAdviceComplaintType, wAdviceComplaintRowID) : "";
 
-                return wFinishAdviceComplaint + " / " + wTotalAdviceComplaint + " (" + ((wTotalAdviceComplaint != 0 ? (wFinishAdviceComplaint * 1.0 / wTotalAdviceComplaint * 1.0) : 0) * 100.0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT) + ")" + _link;
+                return "[" + wFinishAdviceComplaint + " / " + wTotalAdviceComplaint + " (" + ((wTotalAdviceComplaint != 0 ? (wFinishAdviceComplaint * 1.0 / wTotalAdviceComplaint * 1.0) : 0) * 100.0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT) + ")]" + _link;
             }
             set { wAdviceComplaintStr = value; }
         }
@@ -554,7 +554,7 @@ namespace RollsMary.Share.Models.SMS {
                 string _rtn = "";
 
                 foreach (var _item in wTripExpTransLst) {
-                    _rtn = _rtn + "\r\n" + _item.Key.Value.ToString(ConstantString.STR_DATE) + _item.Value + string.Format("](crm://{0}?section=schedule&type=BOOKING&date={1})", wAgentCodeIn, _item.Key.Value.ToString(ConstantString.STR_DATE));
+                    _rtn = _rtn + "\r\n[" + _item.Key.Value.ToString(ConstantString.STR_DATE) + _item.Value + string.Format("](crm://{0}?section=schedule&type=BOOKING&date={1})", wAgentCodeIn, _item.Key.Value.ToString(ConstantString.STR_DATE));
                 }
 
                 return _rtn;
@@ -581,7 +581,7 @@ namespace RollsMary.Share.Models.SMS {
                     _upDown = "<wtxtLoss>";
 
                 if (wLastTripRid != 0)
-                    return "\r\n" + "上次行程上下數：" + _upDown + Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastTripWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
+                    return "\r\n" + "上次行程上下數：" + _upDown + Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastTripWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + wCurrCode;
                 else
                     return "";
             }
@@ -603,7 +603,7 @@ namespace RollsMary.Share.Models.SMS {
                 else
                     _upDown = "<wtxtLoss>";
 
-                return _upDown + Func.FormatAmtWithBillionString(Func.GetValueByBase(wTotalWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
+                return _upDown + Func.FormatAmtWithBillionString(Func.GetValueByBase(wTotalWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + wCurrCode;
             }
             set { wMaxRollingKeyStr = value; }
         }
@@ -616,7 +616,7 @@ namespace RollsMary.Share.Models.SMS {
         }
         public string wTotalWinLossRollingRatioStr {
             get {
-                return ((wTotalRolling == 0 ? 0 : (wTotalWinLoss / wTotalRolling)) * new decimal(100)).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+                return ((wTotalRolling == 0 ? 0 : ((wTotalWinLoss * -1) / wTotalRolling)) * new decimal(100)).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
             }
             set { wTotalWinLossRollingRatioStr = value; }
         }
@@ -637,7 +637,7 @@ namespace RollsMary.Share.Models.SMS {
                 var _link = wLastGiftRid != 0 ? string.Format("(crm://{0}?section=customer_contact&type=GIFT&id={1})", wAgentCodeIn, wLastGiftRid) : "";
 
                 if (wLastTripRid != 0)
-                    return "上次禮遇額：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastGiftAmount), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode + _link + "\r\n";
+                    return "上次禮遇額：[" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastGiftAmount), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode + "]" + _link + "\r\n";
                 else
                     return "";
             }
@@ -646,14 +646,17 @@ namespace RollsMary.Share.Models.SMS {
         public string wGiftAmountStr {
             get {
                 var _link = wGiftRid != 0 ? string.Format("(crm://{0}?section=customer_contact&type=GIFT&id={1})", wAgentCodeIn, wGiftRid) : "";
-
-                return Func.FormatAmtWithBillionString(Func.GetValueByBase(wGiftAmount), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode + _link;
+                if (wGiftRid != 0)
+                    return "[" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wGiftAmount), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode + "]" + _link;
+                else
+                    return Func.FormatAmtWithBillionString(Func.GetValueByBase(wGiftAmount), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
             }
             set { wGiftAmountStr = value; }
         }
         public string wCheckInCount {
             get {
-                return (wCheckInCount_O + wCheckInCount_C).ToString() + " (" + (wCheckInCount_O > 0 ? "<wtxtStay>" : "<txtCheckOut>") + ")";
+                var _link = string.Format("(crm://{0}?section=check_in_dynamics)", wAgentCodeIn);
+                return "[" + (wCheckInCount_O + wCheckInCount_C).ToString() + " (" + (wCheckInCount_O > 0 ? "<wtxtStay>" : "<wtxtCheckOut>") + ")]" + _link;
             }
             set { wCheckInCount = value; }
         }
