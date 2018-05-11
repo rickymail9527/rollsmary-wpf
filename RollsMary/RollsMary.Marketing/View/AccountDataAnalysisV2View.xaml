@@ -224,6 +224,13 @@
                                 <ucMkt:UcMDChartTeamMemberCompareView DataContext="{Binding UcMDChartTeamMemberCompareVM}" />
                             </StackPanel>
 
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisExcelPerfContact, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartExcelPerformanceView DataContext="{Binding UcMDChartExcelPerformanceVM}" />
+                            </StackPanel>
+
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisNotStandardContact, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartNotStandardView DataContext="{Binding UcMDChartNotStandardVM}" />
+                            </StackPanel>
 
                         </StackPanel>
 

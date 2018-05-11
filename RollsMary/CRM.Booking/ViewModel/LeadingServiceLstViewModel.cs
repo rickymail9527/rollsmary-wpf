@@ -538,7 +538,7 @@ namespace CRM.Booking.ViewModel {
             return Helper.Utils.GetLookupList("LEADING_SERVICE_STATUS", false);
         }
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetLeadingTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetLeadingTravelAgencyLst(false);
         }
 
         private void LoadVocherLst(List<GeteVoucherResult> pResult) {
@@ -588,6 +588,7 @@ namespace CRM.Booking.ViewModel {
                 //ActionLeadingBookingResultData.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
                 ActionLeadingBookingResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionLeadingBookingResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionLeadingBookingResultData.pBookingResult.wBookingStatus = "DL";
 
                 _rt = ActionLeadingBookingResultData;
                 _rt.bActionType = 'D';

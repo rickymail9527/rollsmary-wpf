@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using RollsMary.CreditControl.CreditControlService;
 using System.Threading.Tasks;
-using RollsMary.CreditControl.CreditControlService;
 
 namespace RollsMary.CreditControl.Service {
     public interface ICreditControlRepository {
@@ -88,11 +84,11 @@ namespace RollsMary.CreditControl.Service {
         SetCreditControlPenaltyProblemRp SetCreditControlPenaltyProblem(SetCreditControlPenaltyProblemRt pLst);
         SetCreditControlTmpCreditRp SetCreditControlTmpCredit(SetCreditControlTmpCreditRt pLst);
 
-		GetCreditControlFilterSetRp GetCreditControlFilterSet(GetCreditControlFilterSetRt pRt);
-		Task<GetCreditControlAgentListByFilterSetRp> GetCreditControlAgentListByFilterSet(GetCreditControlAgentListByFilterSetRt pRt);
-		GetCreditControlCreditSumRp GetCreditControlCreditSum(GetCreditControlCreditSumRt pRt);
+        GetCreditControlFilterSetRp GetCreditControlFilterSet(GetCreditControlFilterSetRt pRt);
+        Task<GetCreditControlAgentListByFilterSetRp> GetCreditControlAgentListByFilterSet(GetCreditControlAgentListByFilterSetRt pRt);
+        GetCreditControlCreditSumRp GetCreditControlCreditSum(GetCreditControlCreditSumRt pRt);
 
-        GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetByAgentCodeIn pRt);
+        GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt);
 
         GetAgentSummary_MthInterestByCompRp GetAgentSummary_MthInterestByComp(GetAgentSummary_MthInterestByCompRt pRt);
 

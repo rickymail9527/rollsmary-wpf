@@ -2406,7 +2406,7 @@ namespace RollsMary.Rolling.ViewModel {
 
 
                         if (_RollTranDtl.wTelbSessionID != null && _RollTranDtl.wSetType == "KEY") {
-                            long? _SessionID = (_RollTranDtl.wTelbSessionID ?? -1);
+                            //long? _SessionID = (_RollTranDtl.wTelbSessionID ?? -1);
 
                             UpdateTelbStatusRt _utsRt = new UpdateTelbStatusRt {
                                 pCompNo = LoginInfo.wCompNo,
@@ -2415,7 +2415,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 pTelebetRid = wTelebetRid,
                                 pOperateType = "CAGE",
                                 pTelbCustId = wTelbCustomerID,
-                                pSessionID = _SessionID,
+                                pSessionID = _RollTranDtl.wTelbSessionID,
                                 pRollTranID = _rtn.wRollTranRID,
                                 pRolling = _RollTranDtl.wRolling,
                                 pRtnStatus = 'S',
@@ -2944,7 +2944,7 @@ namespace RollsMary.Rolling.ViewModel {
                         LoadData(true);
 
                         if (_RollTranDtl.wTelbSessionID != null && _RollTranDtl.wSetType == "KEY") {
-                            long? _SessionID = (_RollTranDtl.wTelbSessionID ?? -1);
+                            //long? _SessionID = (_RollTranDtl.wTelbSessionID ?? -1);
 
                             UpdateTelbStatusRt _utsRt = new UpdateTelbStatusRt {
                                 pCompNo = LoginInfo.wCompNo,
@@ -2953,7 +2953,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 pTelebetRid = wTelebetRid,
                                 pOperateType = "CAGE",
                                 pTelbCustId = wTelbCustomerID,
-                                pSessionID = _SessionID,
+                                pSessionID = _RollTranDtl.wTelbSessionID,
                                 pRollTranID = _rtn_wRollTranRID,
                                 pRolling = _RollTranDtl.wRolling,
                                 pRtnStatus = 'S',

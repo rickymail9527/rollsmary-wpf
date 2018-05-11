@@ -6,7 +6,7 @@ using System.Runtime.Serialization;
 namespace CRM.Data.RequestModels.Booking {
 
     [DataContract]
-    public class GetBookingTravelPackageRt : BaseListRt {
+    public class GetBookingTravelPackageLstRt : BaseListRt {
         [DataMember]
         public string pRefNo { get; set; }
 
@@ -57,9 +57,6 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public string pSort { get; set; }
-
-        [DataMember]
-        public long pwBookingId { get; set; }
 
         [DataMember]
         public string pFromDebitDate { get; set; }

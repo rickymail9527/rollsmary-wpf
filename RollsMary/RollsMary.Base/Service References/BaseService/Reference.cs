@@ -2357,6 +2357,9 @@ namespace RollsMary.Base.BaseService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pIsUpAgentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2371,6 +2374,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
                     this.pAgentCodeInField = value;
                     this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
                 }
             }
         }
@@ -12555,6 +12571,9 @@ namespace RollsMary.Base.BaseService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pIsUpAgentField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -12576,6 +12595,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
                     this.pAgentCodeInField = value;
                     this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCurrCodeField, value) != true)) {
+                    this.pCurrCodeField = value;
+                    this.RaisePropertyChanged("pCurrCode");
                 }
             }
         }
@@ -56898,6 +56930,9 @@ namespace RollsMary.Base.BaseService {
         private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFreezeAgentCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -56913,7 +56948,13 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<decimal> wOutstandingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wOutstandingRateToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToCurrCodeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -56973,6 +57014,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
                     this.wAgentCode_DisplayField = value;
                     this.RaisePropertyChanged("wAgentCode_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrCode {
+            get {
+                return this.wCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
+                    this.wCurrCodeField = value;
+                    this.RaisePropertyChanged("wCurrCode");
                 }
             }
         }
@@ -57043,6 +57097,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wOutstandingRateTo {
+            get {
+                return this.wOutstandingRateToField;
+            }
+            set {
+                if ((this.wOutstandingRateToField.Equals(value) != true)) {
+                    this.wOutstandingRateToField = value;
+                    this.RaisePropertyChanged("wOutstandingRateTo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wRefNo {
             get {
                 return this.wRefNoField;
@@ -57051,6 +57118,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
                     this.wRefNoField = value;
                     this.RaisePropertyChanged("wRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToCurrCode {
+            get {
+                return this.wToCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToCurrCodeField, value) != true)) {
+                    this.wToCurrCodeField = value;
+                    this.RaisePropertyChanged("wToCurrCode");
                 }
             }
         }
@@ -59054,10 +59134,19 @@ namespace RollsMary.Base.BaseService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeIn1Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wAgentLevelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wBFRemainField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wBFRemain_RatedToField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCompCNameField;
@@ -59066,10 +59155,22 @@ namespace RollsMary.Base.BaseService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wIOUPenaltyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wIOUPenalty_RatedToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wInAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wInAmt_RatedToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wOutstandAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wOutstandAmt_RatedToField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wPenaltyDaysField;
@@ -59090,7 +59191,13 @@ namespace RollsMary.Base.BaseService {
         private System.Nullable<decimal> wRtnAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wRtnAmt_RatedToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wRtnDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wToCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpdCNameField;
@@ -59135,6 +59242,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn1 {
+            get {
+                return this.wAgentCodeIn1Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeIn1Field, value) != true)) {
+                    this.wAgentCodeIn1Field = value;
+                    this.RaisePropertyChanged("wAgentCodeIn1");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wAgentCode_Display {
             get {
                 return this.wAgentCode_DisplayField;
@@ -59148,6 +59268,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wAgentLevel {
+            get {
+                return this.wAgentLevelField;
+            }
+            set {
+                if ((this.wAgentLevelField.Equals(value) != true)) {
+                    this.wAgentLevelField = value;
+                    this.RaisePropertyChanged("wAgentLevel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wBFRemain {
             get {
                 return this.wBFRemainField;
@@ -59156,6 +59289,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wBFRemainField.Equals(value) != true)) {
                     this.wBFRemainField = value;
                     this.RaisePropertyChanged("wBFRemain");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wBFRemain_RatedTo {
+            get {
+                return this.wBFRemain_RatedToField;
+            }
+            set {
+                if ((this.wBFRemain_RatedToField.Equals(value) != true)) {
+                    this.wBFRemain_RatedToField = value;
+                    this.RaisePropertyChanged("wBFRemain_RatedTo");
                 }
             }
         }
@@ -59187,6 +59333,32 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wIOUPenalty {
+            get {
+                return this.wIOUPenaltyField;
+            }
+            set {
+                if ((this.wIOUPenaltyField.Equals(value) != true)) {
+                    this.wIOUPenaltyField = value;
+                    this.RaisePropertyChanged("wIOUPenalty");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wIOUPenalty_RatedTo {
+            get {
+                return this.wIOUPenalty_RatedToField;
+            }
+            set {
+                if ((this.wIOUPenalty_RatedToField.Equals(value) != true)) {
+                    this.wIOUPenalty_RatedToField = value;
+                    this.RaisePropertyChanged("wIOUPenalty_RatedTo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wInAmt {
             get {
                 return this.wInAmtField;
@@ -59200,6 +59372,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wInAmt_RatedTo {
+            get {
+                return this.wInAmt_RatedToField;
+            }
+            set {
+                if ((this.wInAmt_RatedToField.Equals(value) != true)) {
+                    this.wInAmt_RatedToField = value;
+                    this.RaisePropertyChanged("wInAmt_RatedTo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wOutstandAmt {
             get {
                 return this.wOutstandAmtField;
@@ -59208,6 +59393,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wOutstandAmtField.Equals(value) != true)) {
                     this.wOutstandAmtField = value;
                     this.RaisePropertyChanged("wOutstandAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wOutstandAmt_RatedTo {
+            get {
+                return this.wOutstandAmt_RatedToField;
+            }
+            set {
+                if ((this.wOutstandAmt_RatedToField.Equals(value) != true)) {
+                    this.wOutstandAmt_RatedToField = value;
+                    this.RaisePropertyChanged("wOutstandAmt_RatedTo");
                 }
             }
         }
@@ -59291,6 +59489,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wRtnAmt_RatedTo {
+            get {
+                return this.wRtnAmt_RatedToField;
+            }
+            set {
+                if ((this.wRtnAmt_RatedToField.Equals(value) != true)) {
+                    this.wRtnAmt_RatedToField = value;
+                    this.RaisePropertyChanged("wRtnAmt_RatedTo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> wRtnDate {
             get {
                 return this.wRtnDateField;
@@ -59299,6 +59510,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wRtnDateField.Equals(value) != true)) {
                     this.wRtnDateField = value;
                     this.RaisePropertyChanged("wRtnDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wToCurrCode {
+            get {
+                return this.wToCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wToCurrCodeField, value) != true)) {
+                    this.wToCurrCodeField = value;
+                    this.RaisePropertyChanged("wToCurrCode");
                 }
             }
         }

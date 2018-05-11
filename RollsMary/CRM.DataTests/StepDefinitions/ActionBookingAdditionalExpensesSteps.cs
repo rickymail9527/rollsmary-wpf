@@ -712,7 +712,7 @@ namespace CRM.DataTests.StepDefinitions {
             __actionAdditionalExpensesResultData.pBookingResult.wDebitCounterRid = __bookingResultData.wDebitCounterRid;
             __actionAdditionalExpensesResultData.pBookingResult.wDebitCustomerRid = __bookingResultData.wDebitCustomerRid;
             __actionAdditionalExpensesResultData.pBookingResult.wDepositAmt = __bookingResultData.wDepositAmt;
-            __actionAdditionalExpensesResultData.pBookingResult.wDepositDebitDt = __bookingResultData.wDepositDebitDt ?? DateTime.Today;
+            __actionAdditionalExpensesResultData.pBookingResult.wDepositDebitDt = __bookingResultData.wDepositDebitDt;
             __actionAdditionalExpensesResultData.pBookingResult.wDebitDt = __bookingResultData.wDebitDt;
             __actionAdditionalExpensesResultData.pBookingResult.wExpDt = __bookingResultData.wExpDt;
             __actionAdditionalExpensesResultData.pBookingResult.wGUID = __bookingResultData.wGUID;

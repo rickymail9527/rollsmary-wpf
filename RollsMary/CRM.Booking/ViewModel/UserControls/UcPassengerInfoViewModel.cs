@@ -700,8 +700,9 @@ namespace CRM.Booking.ViewModel.UserControls {
                 }
             }
 
-            // 異步方法
-            LoadCasinoList(passengerInfo.GetPassengerDetailsResult.wPersonRid);
+            // 異步方法 上面LoadPerson時給ClientId賦值后就會執行一次了
+            if (ClientId <= 0)
+                await LoadCasinoList(passengerInfo.GetPassengerDetailsResult.wPersonRid);
             UCDebitDateVM.Status = BookingClientStatus;
 
             switch (BookingType) {
@@ -1486,9 +1487,8 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
         }
 
-        private async void LoadCasinoList(long wPersonRid) {
-            CasinoCardList.Clear();
-
+        private async Task LoadCasinoList(long wPersonRid) {
+            CasinoCardList?.Clear();
             if (wPersonRid > 0) {
                 var _rt = new GetCasinoByPersonRt {
                     pPersonRID = wPersonRid,
@@ -1533,11 +1533,11 @@ namespace CRM.Booking.ViewModel.UserControls {
             }
         }
 
-        private void SetClientData(long clientId) {
+        private async void SetClientData(long clientId) {
             if (clientId > 0) {
                 ClientData = ClientLst.FirstOrDefault(item => item.RowID == clientId);
                 if (BookingType == BookingType.HOTEL)
-                    LoadCasinoList(clientId);
+                    await LoadCasinoList(clientId);
 
                 LoadPersonTravelDocData();
                 SelectedClient = ClientProvider.ClientLst.FirstOrDefault(item => item.KeyID == clientId);

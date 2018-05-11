@@ -1,4 +1,3 @@
-﻿
 using System.Runtime.Serialization;
 
 namespace RollsMary.Data.RequestModels.SMS {

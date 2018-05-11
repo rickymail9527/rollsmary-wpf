@@ -555,7 +555,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetPickupTravelAgencyLst(isIncludeTerminate: true);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetPickupTravelAgencyLst(true);
         }
 
 
@@ -618,6 +618,7 @@ namespace CRM.Booking.ViewModel {
                 //ActionPickUpBookingResultData.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
                 ActionPickUpBookingResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionPickUpBookingResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionPickUpBookingResultData.pBookingResult.wBookingStatus = "DL";
 
                 _rt = ActionPickUpBookingResultData;
                 _rt.bActionType = 'D';

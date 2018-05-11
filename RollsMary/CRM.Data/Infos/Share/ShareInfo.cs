@@ -1035,18 +1035,18 @@ namespace CRM.Data.Infos.Share {
 
         #region Booking
 
-        public List<GetRoomBookingRefNoByRidResult> GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt, ref string pMsg) {
-            List<GetRoomBookingRefNoByRidResult> list = null;
+        public List<GetRoomBookingRefNoForShareResult> GetRoomBookingRefNoForShare(GetRoomBookingRefNoForShareRt pRt, ref string pMsg) {
+            List<GetRoomBookingRefNoForShareResult> list = null;
 
             try {
                 using (var dc = new ShareDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetRoomBookingRefNoByRid(pRt.pBookingRid, pRt.pBookingRoomRid).ToList();
+                    list = dc.GetRoomBookingRefNoForShare(pRt.pBookingRid, pRt.pBookingRoomRid).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("ShareInfo.GetRoomBookingRefNoByRid", e);
+                AcsUtils.WriteEvtLog("ShareInfo.GetRoomBookingRefNoForShare", e);
             }
 
             return list;

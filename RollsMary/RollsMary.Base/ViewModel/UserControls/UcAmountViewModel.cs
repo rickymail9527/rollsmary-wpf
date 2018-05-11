@@ -284,9 +284,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 } else {
                     int _wCompNo = VisCompNo || VisLocationGrp ? wCompNo : LoginInfo.wCompNo;
                     _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' && SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList();
-                    if (!_rtn.Where(q => wCurrCode.Contains(q.wCurrCode)).Any() && !string.IsNullOrEmpty(wCurrCode)) {
-                        if (_rtn.Any()) {
-                            wCurrCode = _rtn.FirstOrDefault().wCurrCode;
+                    if (!string.IsNullOrEmpty(wCurrCode)) {
+                        if (!_rtn.Where(q => wCurrCode.Contains(q.wCurrCode)).Any()) {
+                            if (_rtn.Any()) {
+                                wCurrCode = _rtn.FirstOrDefault().wCurrCode;
+                            }
                         }
                     }
                 }

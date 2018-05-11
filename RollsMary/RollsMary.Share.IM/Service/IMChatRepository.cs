@@ -38,28 +38,52 @@ namespace RollsMary.Share.IM.Service {
             return _rtn;
         }
 
-        //public SetUserReadMessageRp SetUserReadMessage(SetUserReadMessageRt pRt) {
-        //    SetUserReadMessageRp _rtn = new SetUserReadMessageRp();
-        //    using (var _client = CreateClient()) {
-        //        try {
-        //            _rtn = _client.SetUserReadMessage(pRt);
-        //        } catch (Exception ex) {
-        //            throw ex;
-        //        }
-        //    }
-        //    return _rtn;
-        //}
+        public SetUserReadMessageRp SetUserReadMessage(SetUserReadMessageRt pRt) {
+            SetUserReadMessageRp _rtn = new SetUserReadMessageRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetUserReadMessage(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
-        //public GetUserReadMessageRp GetUserReadMessage(GetUserReadMessageRt pRt) {
-        //    GetUserReadMessageRp _rtn = new GetUserReadMessageRp();
-        //    using (var _client = CreateClient()) {
-        //        try {
-        //            _rtn = _client.GetUserReadMessage(pRt);
-        //        } catch (Exception ex) {
-        //            throw ex;
-        //        }
-        //    }
-        //    return _rtn;
-        //}
+        public SetUserReadMessageRp SetUserReadMessageByRoomId(SetUserReadMessageByRoomIdRt pRt) {
+            SetUserReadMessageRp _rtn = new SetUserReadMessageRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetUserReadMessageByRoomId(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetUserReadMessageRp GetUserReadMessage(GetUserReadMessageRt pRt) {
+            GetUserReadMessageRp _rtn = new GetUserReadMessageRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUserReadMessage(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetUnreadMessageCountRp GetUnreadMessageCount(GetUnreadMessageCountRt pRt) {
+            GetUnreadMessageCountRp _rtn = new GetUnreadMessageCountRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUnreadMessageCount(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

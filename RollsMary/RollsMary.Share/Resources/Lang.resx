@@ -13462,10 +13462,10 @@
     <value>公司</value>
   </data>
   <data name="typeCRM_CONTACTTRANDTL_Core" xml:space="preserve">
-    <value>約會記錄</value>
+    <value>約會/接觸</value>
   </data>
   <data name="typeCRM_CONTACTTRANLST_Core" xml:space="preserve">
-    <value>約會管理</value>
+    <value>約會/接觸</value>
   </data>
   <data name="typeCRM_CONTACTTRANUSRDTL_Core" xml:space="preserve">
     <value>參與員工</value>
@@ -25743,7 +25743,7 @@
   </data>
   <data name="txtDatingType" xml:space="preserve">
     <value>約會類型</value>
-  </data>
+  </data>  
   <data name="txtDatingTypeOverview" xml:space="preserve">
     <value>約會類型概況</value>
   </data>
@@ -27208,6 +27208,12 @@
   <data name="txtPatialNullADAccount" xml:space="preserve">
     <value>部份跟進人沒有SunPeople賬號，是否繼續發送SMS？</value>
   </data>
+  <data name="txtSearchCRMBookingNo" xml:space="preserve">
+    <value>搜尋預訂單號</value>
+  </data>
+  <data name="typeSEARCHBOOKING_Core" xml:space="preserve">
+    <value>預訂單號搜尋</value>
+  </data>
   <data name="typeTELBAGENTWALLETTRANDTL_Core" xml:space="preserve">
     <value>好E投錢包記錄</value>
   </data>
@@ -27273,5 +27279,71 @@
   </data>
   <data name="wTotalRealBFExpCard" xml:space="preserve">
     <value>總尚餘卡欠費(港幣)(萬)</value>
+  </data>
+  <data name="txtFreezeAmtOrg10K" xml:space="preserve">
+    <value>原凍結(萬)</value>
+  </data>
+  <data name="txtRatedIOUFreeze10K" xml:space="preserve">
+    <value>兌換凍結(萬)</value>
+  </data>
+  <data name="txtCapitalAmtRatedTo10K" xml:space="preserve">
+    <value>兌換股本(萬)</value>
+  </data>
+  <data name="wMthInterestAmtRatedTo10K" xml:space="preserve">
+    <value>兌換月息(萬)</value>
+  </data>
+  <data name="wAmountRatedTo10K" xml:space="preserve">
+    <value>兌換金額(萬)</value>
+  </data>
+  <data name="wCreditAmtRatedTo" xml:space="preserve">
+    <value>兌換信貸額總值(萬)</value>
+  </data>
+<data name="global_txtPenaltyAmt10K_RatedTo" xml:space="preserve">
+    <value>兌換罰息金額(萬)</value>
+  </data>
+<data name="txtIOUPenaltyAmt10K_RatedTo" xml:space="preserve">
+    <value>兌換罰息扣結算金額（萬）</value>
+  </data>
+<data name="txtOutstandAmt10K_RatedTo" xml:space="preserve">
+    <value>兌換未歸還(萬)</value>
+  </data>
+<data name="txtRtnAmt10K_RatedTo" xml:space="preserve">
+    <value>兌換歸還(萬)</value>
+  </data>
+<data name="txtShowRemainPenalty_RatedTo" xml:space="preserve">
+    <value>兌換罰息餘額</value>
+  </data>
+  <data name="txtExcelPerfContact" xml:space="preserve">
+    <value>業績優異</value>
+  </data>
+  <data name="txtNotStandardContact" xml:space="preserve">
+    <value>不達標約見</value>
+  </data>
+  <data name="txtMeetingType" xml:space="preserve">
+    <value>約見類型</value>
+  </data>
+  <data name="txtEntertainType" xml:space="preserve">
+    <value>應酬類型</value>
+  </data>
+  <data name="txtAppointmentValidRatio_Percent" xml:space="preserve">
+    <value>有效預約率(%)</value>
+  </data>
+  <data name="txtDinnerMeetingInCompleteRatio_Percent" xml:space="preserve">
+    <value>約見/飯局 /不達標 完成度(%)</value>
+  </data>
+  <data name="txtAgentLossRatio_Percent" xml:space="preserve">
+    <value>戶口流失率(%)</value>
+  </data>
+  <data name="txtCreditUsageRatio_Percent" xml:space="preserve">
+    <value>戶口批額使用率(%)</value>
+  </data>
+  <data name="txtNonFollowBookingRatio_Percent" xml:space="preserve">
+    <value>戶口自助訂務比例(%)</value>
+  </data>
+  <data name="txtActiveAgentInfoCompleteRatio_Percent" xml:space="preserve">
+    <value>開工戶口資料完成度(%)</value>
+  </data>
+  <data name="txtSMS_TRIP" xml:space="preserve">
+    <value>新玩家TRIP訊息</value>
   </data>
 </root>

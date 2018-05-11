@@ -588,6 +588,11 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "result")]
         public List<GetManagementCategoryResultModel> wResult { get; set; }
     }
+
+    public class GetTeamListRp : SUNMDApiResponseBase {
+        [JsonProperty("result")]
+        public List<GetTeamListResultModel> wResult { get; set; }
+    }
     #endregion
 
     #region Data Models
@@ -1645,6 +1650,18 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     }
 
+    public class GetTeamListResultModel {
+        [JsonProperty("teamRid")]
+        public long wTeamRid { get; set; }
+        [JsonProperty("teamName")]
+        public string wTeamName { get; set; }
+        [JsonProperty("deptCd")]
+        public string wDeptCd { get; set; }
+        [JsonProperty("numOfMember")]
+        public long wNumOfMember { get; set; }
+        [JsonProperty("tempGroup")]
+        public string wTeamGroupID { get; set; }
+    }
     #endregion
 
 }
