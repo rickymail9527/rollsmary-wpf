@@ -13,7 +13,7 @@ namespace RollsMary.Data.RequestModels.Marketing {
         public string pYearMth { get; set; }
 
         [DataMember]
-        public string pStatus { get; set; }
+        public string pRole { get; set; }
 
     }
 }

@@ -669,9 +669,9 @@ namespace RollsMary.Data.DataContext.MarketingContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetReturnMCommSet")]
-		public ISingleResult<GetReturnMCommSetResult> GetReturnMCommSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pYearMth)
+		public ISingleResult<GetReturnMCommSetResult> GetReturnMCommSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pRole)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pRole);
 			return ((ISingleResult<GetReturnMCommSetResult>)(result.ReturnValue));
 		}
 	}
@@ -22105,6 +22105,8 @@ namespace RollsMary.Data.DataContext.MarketingContext
 		
 		private string _wYearMth;
 		
+		private string _wRole;
+		
 		private decimal _wCommRate;
 		
 		private string _wStatus;
@@ -22147,6 +22149,22 @@ namespace RollsMary.Data.DataContext.MarketingContext
 				if ((this._wYearMth != value))
 				{
 					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRole", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wRole
+		{
+			get
+			{
+				return this._wRole;
+			}
+			set
+			{
+				if ((this._wRole != value))
+				{
+					this._wRole = value;
 				}
 			}
 		}

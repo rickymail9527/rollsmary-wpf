@@ -1,9 +1,12 @@
-﻿using System.Runtime.Serialization;
+﻿using System;
+using System.Runtime.Serialization;
 using System.Windows;
 
 namespace RollsMary.Data.DataContext.MarketingContext {
     public partial class GetReturnMCommSetResult {
         private string _RecordState = "N";
+        private string _YearMth_Year = "";
+        private string _YearMth_Month ="";
 
         [DataMember]
         public string RecordState {
@@ -18,6 +21,16 @@ namespace RollsMary.Data.DataContext.MarketingContext {
                 __DeleteVisibility = value;
                 // RaisePropertyChanged("DeleteVisibility");
             }
+        }
+
+        public string YearMth_Year {
+            get { return _YearMth_Year; }
+            set { _YearMth_Year = value; }
+        }
+
+        public string YearMth_Month {
+            get { return _YearMth_Month; }
+            set { _YearMth_Month = value; }
         }
 
     }

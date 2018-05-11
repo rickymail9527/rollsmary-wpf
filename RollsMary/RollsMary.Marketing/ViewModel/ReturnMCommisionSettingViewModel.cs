@@ -1,6 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Model;
 using RollsMary.Marketing.Service;
@@ -28,6 +29,11 @@ namespace RollsMary.Marketing.ViewModel
             _spvm.Cleanup();
             base.Cleanup();
 
+            if (_UcPagerVM != null) {
+                _UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
+                _UcPagerVM.Cleanup();
+            }
+
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ReturnMCommisionSettingViewModel>(TypeKey);
         }
 
@@ -47,8 +53,11 @@ namespace RollsMary.Marketing.ViewModel
         {
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
+            //Run_Base_Command(CommandLst.SearchCommand);
+            // _UcPagerVM.PageNum = 1;
             Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
+            Load_Data();
         }
 
         //public override void Run_ListViewExportCommand(object pListView) {
@@ -67,8 +76,7 @@ namespace RollsMary.Marketing.ViewModel
                 {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel
-                    {
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.Date,
                         pSeq = 1,
                         pVisibility = true,
@@ -77,21 +85,8 @@ namespace RollsMary.Marketing.ViewModel
                         pDateIsShowYearMth = true,
                         pDate_YearMthText = Lang.wYearMth,
                     });
-                    //_spvm.SearchPanelModel.Add(new SearchPanelModel
-                    //{
-                    //    pControl = SearchControl.Company,
-                    //    pSeq = 1,
-                    //    pVisibility = true,
-                    //    pParentPanel = ParentPanel.NormalPanel,
-                    //    pCompIsShowCurrCode = false,
-                    //    pCompIsShowLocation = false,
-                    //    pCompIsShowAllCompany = true,
-                    //    pCompIsShowBPlayCompany = false
 
-
-                    //});
-                    //_spvm.UcCompanyVM.IsBPlayCompany = true;
-                    //_spvm.UcCompanyVM.IsShowComp = true;
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.TeamRoleLst.RoleTargetOptionsAll, pUcList_ItemListName = Lang.wRole, pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single });
                 }
                 return _spvm;
             }
@@ -109,7 +104,7 @@ namespace RollsMary.Marketing.ViewModel
 
         public override void Run_SearchCommand()
         {
-            Load_Data();
+            Load_Data(true);
             base.Run_SearchCommand();
         }
 
@@ -125,7 +120,6 @@ namespace RollsMary.Marketing.ViewModel
         {
 
             Insert_Data();
-
             base.Run_AddCommand();
         }
 
@@ -162,13 +156,30 @@ namespace RollsMary.Marketing.ViewModel
             }
         }
 
+        private UcPagerViewModel _UcPagerVM;
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (_UcPagerVM == null) {
+                    _UcPagerVM = new UcPagerViewModel();
+                    _UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+                }
+                return _UcPagerVM;
+            }
+        }
+
         #endregion
 
         #region Data Binding
 
         private DataList<GetReturnMCommSetResult> __EReturnMCommSetData = null;
 
-        public DataList<GetReturnMCommSetResult> EReturnMCommSetData { get { return __EReturnMCommSetData; } set { Set(() => EReturnMCommSetData, ref __EReturnMCommSetData, value); } }
+        public DataList<GetReturnMCommSetResult> EReturnMCommSetData {
+            get { return __EReturnMCommSetData; }
+            set {
+                Set(() => EReturnMCommSetData, ref __EReturnMCommSetData, value);
+                _UcPagerVM.PageNum = 1;
+            }
+        }
 
         private string __HideColumns = "30";
 
@@ -179,18 +190,44 @@ namespace RollsMary.Marketing.ViewModel
 
         //#region Function
 
-        private async void Load_Data()
+        //_UcUnderPagerVM_PropertyChanged
+        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                       // Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        Load_Data();
+                    }
+                    break;
+            }
+        }
+
+        private async void Load_Data(bool search = false)
         {
             try
             {
+                int pageSize = _UcPagerVM.PageSize;
+                int pageNum = _UcPagerVM.PageNum;
+
+
+                __AddedRecord = 0;
                 IsBusy = true;
                 //bool _IsAllSelectRollModeComp = SysInfo.IsAllSelectRollModeComp(SearchPanelVM.UcCompanyVM.wCompNo);
 
                 //HideColumns = _IsAllSelectRollModeComp ? "" : "3,5,6";
                 GetEReturnMCommSetRt _rt = new GetEReturnMCommSetRt() { };
+                if (search) {
+                    _rt.pYearMth = _spvm.UcDateVM.wYearMth;
+                    _rt.pRole = _spvm.UcList1VM.SelectedItem.Key;
 
-                _rt.pYearMth = _spvm.UcDateVM.wYearMth;
-                _rt.pStatus = "A"; //only display active record
+                } else {
+                    _rt.pYearMth = "";
+                    _rt.pRole = "";
+                }
+
+                
 
                 GetEReturnMCommSetRp _u = await _repository.GetEReturnMCommSetAsync(_rt);
 
@@ -201,13 +238,19 @@ namespace RollsMary.Marketing.ViewModel
                     //    t.DeleteVisibility = Visibility.Hidden;
                     //}
                     EReturnMCommSetData = new DataList<GetReturnMCommSetResult>(_u.wLst);
+                    EReturnMCommSetData.Skip(pageNum * pageSize).Take(pageSize); //paging
+
+                    _UcPagerVM.RecordCount = EReturnMCommSetData.Count();
 
                     if (SearchPanelVM != null)
                         SearchPanelVM.ShowShortSearchPanel();
+
+
                 }
                 else
                 {
                     EReturnMCommSetData = new DataList<GetReturnMCommSetResult>();
+                    _UcPagerVM.RecordCount = 0;
                 }
 
                 Set_CommandEnable(CommandLst.AddCommand, true, false);
@@ -224,8 +267,7 @@ namespace RollsMary.Marketing.ViewModel
             if (__AddedRecord == 0) {
                 EReturnMCommSetData.Add(new GetReturnMCommSetResult() {
                     DeleteVisibility = Visibility.Visible,
-                    wYearMth = _spvm.UcDateVM.wYearMth,
-                    // _rt.pCommRate = _spvm.UcCompanyVM.wCompNo;
+                    wYearMth = "",
                     wCommRate = 0,
                     wStatus = "A",
                     wUpdBy = 0,
@@ -245,12 +287,14 @@ namespace RollsMary.Marketing.ViewModel
         {
             try
             {
+                __AddedRecord = 0;
                 IsBusy = true;
                 DataList<GetReturnMCommSetResult> UpdateData = EReturnMCommSetData.GetChange();
-                foreach (var item in UpdateData)
-                {
+                foreach (var item in UpdateData) {
                     item.wUpdBy = UpdateUserRid ?? 0;
                 }
+                UpdateData.OrderBy(a => a.RecordState);
+
                 SetEReturnMCommSetRp _u = _repository.SetEReturnMCommSet(new SetEReturnMCommSetRt() { bMainCompNo = LoginInfo.wCompMainNo, pData = UpdateData.ToArray() });
 
                 if (_u.msg == "OK")

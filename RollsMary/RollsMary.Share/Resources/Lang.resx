@@ -27349,4 +27349,7 @@
   <data name="typeRETURNMCOMMISSIONSETTING_Core" xml:space="preserve">
     <value>回M佣金設定</value>
   </data>
+  <data name="txtRole" xml:space="preserve">
+    <value>權限</value>
+  </data>
 </root>
