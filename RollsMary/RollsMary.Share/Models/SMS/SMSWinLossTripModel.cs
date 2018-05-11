@@ -635,9 +635,10 @@ namespace RollsMary.Share.Models.SMS {
         public string wLastGiftAmountStr {
             get {
                 var _link = wLastGiftRid != 0 ? string.Format("(crm://{0}?section=customer_contact&type=GIFT&id={1})", wAgentCodeIn, wLastGiftRid) : "";
+                var _format = wLastGiftRid != 0 ? "上次禮遇額：[{0}]{1}" : "上次禮遇額：{0}{1}";
 
                 if (wLastTripRid != 0)
-                    return "上次禮遇額：[" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastGiftAmount), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode + "]" + _link + "\r\n";
+                    return string.Format(_format, (Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastGiftAmount), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode), _link) + "\r\n";
                 else
                     return "";
             }
