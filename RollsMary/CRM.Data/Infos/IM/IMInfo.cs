@@ -69,7 +69,7 @@ namespace CRM.Data.Infos.IM {
                     var readMsgIDs = _dc.ofUserReadMessages.Where(x => x.userID == pRt.pUserRid && x.requestRID == pRt.pRequestRid).Select(x => x.messageID);
                     var totalMsgCount = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId
                                             && !readMsgIDs.Contains(x.messageID ?? 0)
-                                            && !x.fromJID.StartsWith(pRt.pUserId)).Count();
+                                            && x.fromJID != null && x.fromJID.Substring(0, x.fromJID.IndexOf('@')) != pRt.pUserId).Count();
                     _rtn = totalMsgCount;
                 }
                 pMsg = "OK";
@@ -140,7 +140,7 @@ namespace CRM.Data.Infos.IM {
         //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
         //            var query = (from p in _dc.ofConParticipants
         //                         join c in _dc.ofConversations on p.conversationID equals c.conversationID
-        //                         where c.room != null && p.bareJID.StartsWith(pRt.pUserID)
+        //                         where c.room != null && p.bareJID != null && p.bareJID.Substring(0, p.bareJID.IndexOf('@')) == pRt.pUserID
         //                         select c.room).Distinct();
 
         //            _rtn = query.ToList();
@@ -154,7 +154,7 @@ namespace CRM.Data.Infos.IM {
         //}
 
         //public void EditMessage(EditMessageRt pRt, ref string pMsg) {
-        //    //string _rtn;此消息已被删除
+        //    //string _rtn;
         //    try {
         //        using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
         //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
