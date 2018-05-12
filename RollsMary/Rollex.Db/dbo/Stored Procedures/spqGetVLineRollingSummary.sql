@@ -1,0 +1,87 @@
+﻿CREATE PROCEDURE  [dbo].[spqGetVLineRollingSummary]
+(
+
+	--exec spqGetVLineRollingSummary 'VE66', ''
+	--exec spqGetVLineRollingSummary 'VE66', '201405'
+	--exec spqGetVLineRollingSummary '', '201405'
+
+	@pAgentCode			AS nvarchar(20) = '',
+	@pYearMonth 		AS varchar(6),  --201406
+	@pPageSize			AS int = 0,
+	@pPageNo			AS int = 1
+	
+)
+AS
+BEGIN
+	SET NOCOUNT ON;
+	DECLARE @dFDate AS Datetime,
+			@dTDate AS Datetime,
+			@dData	AS Datetime;
+
+	DECLARE @dFirstRow	AS int,
+			@dLastRow	AS int;
+	IF @pPageSize <=0 BEGIN
+		SET @pPageSize = 0;
+	END
+
+	IF @pPageNo <=0 BEGIN
+		SET @pPageNo = 1;
+	END
+
+	SELECT @dFirstRow = (@pPageNo -1)*@pPageSize +1,
+			@dLastRow = @pPageNo * @pPageSize;
+
+	--IF ISNULL(@pYearMonth,'') = '' OR LEN(@pYearMonth) <> 6 BEGIN
+	--	SET @dFDate = NULL;
+	--	SET @dTDate = NULL;
+	--END ELSE BEGIN
+	--	SET @dData = CONVERT(DATETIME,@pYearMonth+'01');
+	--		--FirstDayOfMonth & LastDayOfMonth
+	--	SET @dFDate =  DATEADD(mm , DATEDIFF (mm, 0, @dData ), 0) ;
+	--	SET @dTDate =  DATEADD(mm , DATEDIFF (mm, 0, @dData )+1, -1 );
+	--END
+
+	DECLARE @dYear varchar(4),
+			@dMonth varchar(2);
+
+	SET @dYear = SUBSTRING(@pYearMonth,1,4);
+	SET @dMonth = SUBSTRING(@pYearMonth,5,2);
+
+	SET @pAgentCode = ISNULL(@pAgentCode,'');
+
+	/*Code For ready to write*/
+	--WITH tResult AS(
+	--	SELECT ROW_NUMBER() OVER(ORDER BY wDate,wCompNo) AS wRowNum,* 
+	--		FROM [dbo].[vwRollTran] 
+	--		WHERE wLineGrp = 'V' AND (wAgentCode = @pAgentCode OR @pAgentCode = '') AND (@dFDate IS NULL OR wDate BETWEEN @dFDate AND @dTDate)
+	--  ),tCount AS(
+	--	SELECT COUNT(*) AS wRecordCount FROM tResult
+	--)
+	--SELECT wCompNo, wRolling ,tCount.wRecordCount
+	--	FROM tResult AS a, tCount
+	--	WHERE wRowNum BETWEEN @dFirstRow AND (CASE WHEN @dLastRow = 0 THEN tCount.wRecordCount ELSE @dLastRow END)
+	--	ORDER BY wRowNum;
+
+
+	SELECT rt.wCompNo
+		,SUM(rt.wRolling) AS wRolling
+	FROM (
+		SELECT wAgentCodeIn
+			,wCompNo
+		FROM mAgent
+		WHERE (@pAgentCode = '' OR wAgentCode = @pAgentCode OR wAgentCode_Old = @pAgentCode)
+			--AND wType = 'AGENT'
+			--AND wStatus = 'A'
+			AND wLineGrp = 'V'
+		) AS ag
+	LEFT JOIN eRollTran AS rt
+		ON ag.wAgentCodeIn = rt.wAgentCodeIn
+	INNER JOIN mSettlePeriod AS sp
+		ON rt.wPeriodCodeIn = sp.wPeriodCodeIn
+		AND rt.wCompNo = sp.wCompNo
+	WHERE ((@dYear = '') OR (sp.wYear = @dYear AND sp.wMonth = @dMonth))
+	AND ISNULL(rt.wShowType,'') in ('','BX')
+	GROUP BY rt.wCompNo
+
+
+END
