@@ -103,6 +103,13 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="ExcelTemplate\RptGamblingIOU.xlsx" />
+    <Content Include="HTMLPage\css\bootstrap-grid.css" />
+    <Content Include="HTMLPage\css\bootstrap-grid.min.css" />
+    <Content Include="HTMLPage\css\bootstrap-reboot.css" />
+    <Content Include="HTMLPage\css\bootstrap-reboot.min.css" />
+    <Content Include="HTMLPage\css\bootstrap.css" />
+    <Content Include="HTMLPage\css\bootstrap.min.css" />
+    <Content Include="HTMLPage\SetCompanyCoverageMap.html" />
     <Content Include="Image\RptRove_CheckBox.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked_Grey.PNG" />
@@ -348,6 +355,12 @@
     <Content Include="ExcelTemplate\RptMaxRollingKey.xlsx" />
     <Content Include="ExcelTemplate\ExRptMDINFO_TEMPLATE.xlsx" />
     <Content Include="ExcelTemplate\ExAGENTTYPEIMPORTDTL_Template.xlsx" />
+    <Content Include="HTMLPage\css\bootstrap-grid.css.map" />
+    <Content Include="HTMLPage\css\bootstrap-grid.min.css.map" />
+    <Content Include="HTMLPage\css\bootstrap-reboot.css.map" />
+    <Content Include="HTMLPage\css\bootstrap-reboot.min.css.map" />
+    <Content Include="HTMLPage\css\bootstrap.css.map" />
+    <Content Include="HTMLPage\css\bootstrap.min.css.map" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

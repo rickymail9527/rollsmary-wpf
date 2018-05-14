@@ -3,6 +3,7 @@ using RollsMary.Base.Model;
 using RollsMary.Master.MasterService;
 using RollsMary.Master.Model;
 using RollsMary.Master.Service;
+using RollsMary.Master.View;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -15,6 +16,8 @@ using System.Windows.Input;
 
 namespace RollsMary.Master.ViewModel {
     public class CompanyDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+
+
 
         public override void Cleanup() {
             base.Cleanup();
@@ -168,6 +171,16 @@ namespace RollsMary.Master.ViewModel {
             }
         }
 
+        public ICommand _EditCompanyCoverage;
+        public ICommand EditCompanyCoverage {
+            get {
+                if (_EditCompanyCoverage == null) {
+                    _EditCompanyCoverage = new RelayCommand<GetCompanyCoverageResult>(
+                       (param) => this.OnEditCompanyCoverage(param));
+                }
+                return _EditCompanyCoverage;
+            }
+        }
 
         public ICommand _DelCompanyCoverage;
         public ICommand DelCompanyCoverage {
@@ -332,7 +345,64 @@ namespace RollsMary.Master.ViewModel {
             VIPMemClubMapping_Display.Add(new CompMemberClubMappingModel() { wCode = "PAVILION", wCompNo = CompanyResult.wCompNo });
         }
         private void OnAddCompanyCoverageCommand() {
-            CompanyCoverage.Add(new GetCompanyCoverageResult() { wCompNo = CompanyResult.wCompNo });
+
+            GetCompanyCoverageResult pInput = new GetCompanyCoverageResult() {
+               
+            };
+
+            CreatePopup(typeof(CompanyDtlCompanyCoverageView).Module.Name, typeof(CompanyDtlCompanyCoverageView).FullName, FunctionCd, new ModelBase() {
+
+                bData = pInput
+            }, true, ActionType.EDIT);
+
+
+          
+
+        }
+
+        private void OnEditCompanyCoverage(GetCompanyCoverageResult item) {
+            //CompanyCoverage.Remove(item);
+            //if (item.RowID != null)
+            //    DelCompanyCoverageLst.Add(item.RowID);
+            //CreateP opup(typeof(CompanyDtlCompanyCoverageView) , string.Empty, new ModelBase() { bData = item } );
+
+            GetCompanyCoverageResult pInput = new GetCompanyCoverageResult() {
+                RowID = item.RowID,
+                wLatitude = item.wLatitude,
+                wLongitude = item.wLongitude,
+                wName = item.wName,
+                wRadius = item.wRadius
+            };
+
+            CreatePopup(typeof(CompanyDtlCompanyCoverageView).Module.Name, typeof(CompanyDtlCompanyCoverageView).FullName, FunctionCd, new ModelBase() {
+                
+                bData = pInput
+            }, true, ActionType.EDIT );
+        }
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+            if (pRtnType == PopupResultType.Success) {
+                GetCompanyCoverageResult pOutput = (GetCompanyCoverageResult)(pRtn.bData);
+                if (pOutput.RowID == 0) {
+                    // ADD NEW
+                    CompanyCoverage.Add(new GetCompanyCoverageResult() { wCompNo = CompanyResult.wCompNo ,
+                        wLatitude = pOutput.wLatitude,
+                    wLongitude = pOutput.wLongitude,
+                    wRadius = pOutput.wRadius
+                });
+                } else {
+                    foreach (GetCompanyCoverageResult model in CompanyCoverage) {
+                        if (model.RowID == pOutput.RowID) {
+                            model.wLatitude = pOutput.wLatitude;
+                            model.wLongitude = pOutput.wLongitude;
+                            model.wRadius = pOutput.wRadius;
+                            break;
+                        }
+                    }
+                
+                }
+            }
         }
 
         private void OnDelCompanyCoverage(GetCompanyCoverageResult item) {
@@ -398,9 +468,13 @@ namespace RollsMary.Master.ViewModel {
                     ShowMessage(DialogType.Caution, Lang.MsgLongitudeError);
                     return false;
                 }
+                if (model.wRadius <= 0 ) {
+                    ShowMessage(DialogType.Caution,string.Format( Lang.global_msgErrMinLargerThanMax, Lang.wRadius , 0));
+                    return false;
+                }
                 //MsgLatitudeError
                 //MsgLongitudeError
-
+                //global_msgErrMinLargerThanMax
 
             }
 
@@ -725,6 +799,8 @@ namespace RollsMary.Master.ViewModel {
         }
 
         public bool IsPhoneNumber(string number) {
+            //Check the input phone number is all number 
+
             foreach (char c in number) {
                 if (c < '0' || c > '9')
                     return false;

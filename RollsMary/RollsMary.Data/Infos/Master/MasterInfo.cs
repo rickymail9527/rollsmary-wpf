@@ -1859,7 +1859,6 @@ namespace RollsMary.Data.Infos.Master {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
-                    XElement pXMLDtl = null;
                     string _pXMLStr = Transform.ToXML<GetCompanyCoverageResult>(pRt.pData).InnerXml;
                  
                     pXML = XElement.Parse(_pXMLStr);

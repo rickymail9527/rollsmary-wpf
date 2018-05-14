@@ -99,6 +99,7 @@
     <Compile Include="Service\IMasterRepository.cs" />
     <Compile Include="Service\MasterRepository.cs" />
     <Compile Include="ViewModel\AuthorSourceViewModel.cs" />
+    <Compile Include="ViewModel\CompanyDtlCompanyCoverageViewModel.cs" />
     <Compile Include="ViewModel\CompanyPublicIPViewModel.cs" />
     <Compile Include="ViewModel\GiftLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossCompLstViewModel.cs" />
@@ -143,6 +144,9 @@
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="View\AuthorSourceView.xaml.cs">
       <DependentUpon>AuthorSourceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompanyDtlCompanyCoverageView.xaml.cs">
+      <DependentUpon>CompanyDtlCompanyCoverageView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\CompanyPublicIPView.xaml.cs">
       <DependentUpon>CompanyPublicIPView.xaml</DependentUpon>
@@ -271,6 +275,10 @@
     <Page Include="View\AuthorSourceView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CompanyDtlCompanyCoverageView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\CompanyPublicIPView.xaml">
       <Generator>MSBuild:Compile</Generator>
