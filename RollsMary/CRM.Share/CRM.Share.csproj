@@ -347,7 +347,7 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSHistory_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSSendToSunPeopleForInventoryRp1.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSSendToSunPeopleForInventoryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSSendToSunPeopleRp.datasource">

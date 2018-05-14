@@ -39,7 +39,7 @@ namespace CRM.Booking.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<BookingShowTicketLstViewModel>(TypeKey);
             /**************************************************************/
         }
-        #endregion CLEANUP
+        #endregion
 
         #region PRIVATE VARIABLES
         private IBookingRepository __repository;
@@ -63,7 +63,7 @@ namespace CRM.Booking.ViewModel {
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
         private List<MultipleSelection<long>> __ticketCollectionCdXMLKeys;
         private List<MultipleSelection<string>> __bookingStatusXMLKeys;
-        #endregion PRIVATE VARIABLES
+        #endregion
 
         #region PROPERTY
         private SearchPanelViewModel __searchPanelVM;
@@ -164,7 +164,7 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => SortedCustomQueryColumnName, ref __sortedCustomQueryColumnName, value); }
         }
         #endregion
-        #endregion PROPERTY
+        #endregion
 
         #region ICOMMAND
         private ICommand __editBookingShowCommand;
@@ -187,7 +187,7 @@ namespace CRM.Booking.ViewModel {
         public BookingShowTicketLstViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
         }
-        #endregion CONSTRUCTOR
+        #endregion
 
         #region OVERRIDE FUNCTIONS
         public override void Set_ViewModel() {
@@ -264,7 +264,7 @@ namespace CRM.Booking.ViewModel {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             OnDeleteBookingShow(pParam.bData as GetBookingShowLstResult);
         }
-        #endregion OVERRIDE FUNCTIONS
+        #endregion
 
         #region PROPERTY CHANGED EVENTS
         private async void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -283,9 +283,9 @@ namespace CRM.Booking.ViewModel {
                     break;
             }
         }
-        #endregion EVENTS
+        #endregion
 
-        #region ASYNC CALLS
+        #region LOADDROPDOWN
         private async Task LoadSearchPanelData() {
             try {
                 ObservableCollection<Option> _bookingStatusLst = null;
@@ -320,7 +320,7 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadDepartment() {
             var _departmentLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _departmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key.ToString() }));
+            _departmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
 
             return _departmentLst;
         }
@@ -381,7 +381,9 @@ namespace CRM.Booking.ViewModel {
 
             return _ticketCollectionCdLst;
         }
+        #endregion
 
+        #region LOADBOOKING
         private async Task LoadData() {
             try {
                 var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
@@ -438,7 +440,7 @@ namespace CRM.Booking.ViewModel {
                 if (rp.wLst?.Length > 0) {
                     list = rp.wLst;
 
-                    string _sort = UcPagerVM.SortParam ?? "";
+                    string _sort = UcPagerVM.SortParam ?? string.Empty;
                     if (!string.IsNullOrEmpty(_sort)) {
                         if (_sort.IndexOf("|txtDebitDate_DESC|") == 0) {//txtDebitDate
                             list = list.OrderByDescending(s => s.wDebitDt).ToArray();
@@ -497,7 +499,7 @@ namespace CRM.Booking.ViewModel {
 
             return list;
         }
-        #endregion ASYNC CALLS
+        #endregion
 
         #region PRIVATE FUNCTIONS
         private async void EditBookingShowTicket(GetBookingShowLstResult result) {
@@ -516,63 +518,6 @@ namespace CRM.Booking.ViewModel {
         private void DeleteBookingShowTicket(object pRecord) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmCancelBooking, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK))
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
-        }
-
-        private void GetFilterResult(bool pIsInit) {
-            __debitAgentCodeInKey = null;
-            __debitCounterRidXMLKeys = new List<MultipleSelection<long>>();
-            __followUpDeptCodeKey = null;
-            __fromDebitDtKey = null;
-            __fromShowDtKey = null;
-            __haveTicketKey = null;
-            __isTicketCollectedKey = null;
-            __refNoKey = null;
-            __reqAgentCodeInKey = null;
-            __reqDeptCodeKey = null;
-            __showRidKey = null;
-            __bookingStatusXMLKeys = new List<MultipleSelection<string>>();
-            __ticketCollectionCdXMLKeys = new List<MultipleSelection<long>>();
-            __toDebitDtKey = null;
-            __toShowDtKey = null;
-
-            if (!pIsInit) {
-                __debitAgentCodeInKey = SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn;
-                __followUpDeptCodeKey = SearchPanelVM.UcList6VM.Key;
-                __haveTicketKey = char.Parse(SearchPanelVM.UcList1VM.Key == "" ? " " : SearchPanelVM.UcList1VM.Key);
-                __refNoKey = SearchPanelVM.wText1;
-                __reqAgentCodeInKey = SearchPanelVM.UcAgentCodeVM.wAgentCodeIn;
-                __reqDeptCodeKey = SearchPanelVM.UcList5VM.Key;
-                __showRidKey = long.Parse(SearchPanelVM.UcList3VM.Key);
-
-                if (SearchPanelVM.UcDateTimePeriodVM.wFmDate != null)
-                    __fromDebitDtKey = SearchPanelVM.UcDateTimePeriodVM.wFmDate.Value.Date;
-
-                if (SearchPanelVM.UcDateTimePeriodVM.wToDate != null)
-                    __toDebitDtKey = SearchPanelVM.UcDateTimePeriodVM.wToDate.Value.Date.AddDays(1).AddMilliseconds(-1);
-
-                if (SearchPanelVM.UcDateTimePeriod2VM.wFmDate != null)
-                    __fromShowDtKey = SearchPanelVM.UcDateTimePeriod2VM.wFmDate.Value.Date;
-
-                if (SearchPanelVM.UcDateTimePeriod2VM.wToDate != null)
-                    __toShowDtKey = SearchPanelVM.UcDateTimePeriod2VM.wToDate.Value.Date.AddDays(1).AddMilliseconds(-1);
-
-                SearchPanelVM.UcList4VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
-
-                foreach (Option _item in SearchPanelVM.UcList2VM.ItemList.Where(obj => obj.IsSelected == true)) {
-                    long _id = long.Parse(_item.Key);
-                    if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0 && SysInfo.mServiceCounter.Where(obj => obj.RowID == _id) != null) {
-                        long _selectionItem = long.Parse(SysInfo.mServiceCounter.Where(obj => obj.RowID == _id).Select(obj => obj.wCollectionPointCd).FirstOrDefault() ?? "0");
-                        __ticketCollectionCdXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = _selectionItem });
-                    }
-                }
-
-                SearchPanelVM.UcList8VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
-
-                if (SearchPanelVM.UcList7VM.Key == "Y")
-                    __isTicketCollectedKey = "true";
-                else if (SearchPanelVM.UcList7VM.Key == "N")
-                    __isTicketCollectedKey = "false";
-            }
         }
 
         private async void OnDeleteBookingShow(GetBookingShowLstResult result) {
@@ -639,7 +584,7 @@ namespace CRM.Booking.ViewModel {
 
         private void SendSMS(GetBookingShowLstResult result) {
             try {
-                CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
+                CreatePopup(typeof(PopupCRMSMSPreviewView), string.Empty, new ModelBase() {
                     bPageActionType = SMSTemplateType.SMS_CRM_SHOWBOOKING,
                     bRowID = result.wBookingRid,
                     bRefNo = "SMS_CRM_SHOWBOOKING"
@@ -836,6 +781,63 @@ namespace CRM.Booking.ViewModel {
             return _spvm;
         }
 
+        private void GetFilterResult(bool pIsInit) {
+            __debitAgentCodeInKey = null;
+            __debitCounterRidXMLKeys = new List<MultipleSelection<long>>();
+            __followUpDeptCodeKey = null;
+            __fromDebitDtKey = null;
+            __fromShowDtKey = null;
+            __haveTicketKey = null;
+            __isTicketCollectedKey = null;
+            __refNoKey = null;
+            __reqAgentCodeInKey = null;
+            __reqDeptCodeKey = null;
+            __showRidKey = null;
+            __bookingStatusXMLKeys = new List<MultipleSelection<string>>();
+            __ticketCollectionCdXMLKeys = new List<MultipleSelection<long>>();
+            __toDebitDtKey = null;
+            __toShowDtKey = null;
+
+            if (!pIsInit) {
+                __debitAgentCodeInKey = SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn;
+                __followUpDeptCodeKey = SearchPanelVM.UcList6VM.Key;
+                __haveTicketKey = char.Parse(SearchPanelVM.UcList1VM.Key == "" ? " " : SearchPanelVM.UcList1VM.Key);
+                __refNoKey = SearchPanelVM.wText1;
+                __reqAgentCodeInKey = SearchPanelVM.UcAgentCodeVM.wAgentCodeIn;
+                __reqDeptCodeKey = SearchPanelVM.UcList5VM.Key;
+                __showRidKey = long.Parse(SearchPanelVM.UcList3VM.Key);
+
+                if (SearchPanelVM.UcDateTimePeriodVM.wFmDate != null)
+                    __fromDebitDtKey = SearchPanelVM.UcDateTimePeriodVM.wFmDate.Value.Date;
+
+                if (SearchPanelVM.UcDateTimePeriodVM.wToDate != null)
+                    __toDebitDtKey = SearchPanelVM.UcDateTimePeriodVM.wToDate.Value.Date.AddDays(1).AddMilliseconds(-1);
+
+                if (SearchPanelVM.UcDateTimePeriod2VM.wFmDate != null)
+                    __fromShowDtKey = SearchPanelVM.UcDateTimePeriod2VM.wFmDate.Value.Date;
+
+                if (SearchPanelVM.UcDateTimePeriod2VM.wToDate != null)
+                    __toShowDtKey = SearchPanelVM.UcDateTimePeriod2VM.wToDate.Value.Date.AddDays(1).AddMilliseconds(-1);
+
+                SearchPanelVM.UcList4VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
+
+                foreach (Option _item in SearchPanelVM.UcList2VM.ItemList.Where(obj => obj.IsSelected == true)) {
+                    long _id = long.Parse(_item.Key);
+                    if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0 && SysInfo.mServiceCounter.Where(obj => obj.RowID == _id) != null) {
+                        long _selectionItem = long.Parse(SysInfo.mServiceCounter.Where(obj => obj.RowID == _id).Select(obj => obj.wCollectionPointCd).FirstOrDefault() ?? "0");
+                        __ticketCollectionCdXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = _selectionItem });
+                    }
+                }
+
+                SearchPanelVM.UcList8VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
+
+                if (SearchPanelVM.UcList7VM.Key == "Y")
+                    __isTicketCollectedKey = "true";
+                else if (SearchPanelVM.UcList7VM.Key == "N")
+                    __isTicketCollectedKey = "false";
+            }
+        }
+
         #region Custom Query
         private void SetCustomQuery() {
             CustomQueryData.VisibleColumn = new Option();
@@ -949,7 +951,7 @@ namespace CRM.Booking.ViewModel {
             _item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
         }
 
-        #endregion Custom Query
-        #endregion PRIVATE FUNCTIONS
+        #endregion
+        #endregion
     }
 }

@@ -821,7 +821,7 @@ namespace CRM.Booking.ViewModel {
             __oldDepositAmt = BookingResultData?.wDepositAmt;
 
             if (!string.IsNullOrEmpty(BookingTourResultData.wTravelAgencyRid.ToString())) {
-                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(isIncludeTerminate: true);
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgency.GetTourGuideTravelAgencyLst(true);
                 SelectedSupplier = _supplierLst.FirstOrDefault(item => item.Key == BookingTourResultData.wTravelAgencyRid.ToString());
             }
 
@@ -1216,7 +1216,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetTourGuideTravelAgencyLst(false);
         }
 
         private async Task<bool> LoadData(long pBookingRid) {

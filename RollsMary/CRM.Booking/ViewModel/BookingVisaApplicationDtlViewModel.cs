@@ -1113,7 +1113,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (BookingVisaResultData?.wTravelAgencyRid.ToString() != null) {
-                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(isIncludeTerminate: true);
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgency.GetVisaTravelAgencyLst(true);
                 SelectedSupplier = _supplierLst.Where(dl => dl.Key == BookingVisaResultData.wTravelAgencyRid.ToString()).FirstOrDefault();
             }
 
@@ -1202,7 +1202,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.bNonceToken = __nonceGuid;
                 _rt.bIp = LoginInfo.wCurrentIp;
 
-                ActionBookingVisaRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingVisaListResult(_rt, result.wBookingRid, ActionType.DELETE));
+                ActionBookingVisaRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingVisa(_rt, result.wBookingRid, ActionType.DELETE));
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Visa Application  Delete", ex.Message));
             } finally {
@@ -1896,7 +1896,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.pVisaCollectionResult.wUpdBy = pUpdBy;
                 _rt.pVisaCollectionResult.wUpdDt = RollsMary.Share.Utils.Now;
 
-                ActionBookingVisaRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingVisaListResult(_rt, ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingRid, ParamIn.bActionType));
+                ActionBookingVisaRp _rp = await Task.Factory.StartNew(() => __repository.ActionBookingVisa(_rt, ActionBookingVisaDtlResultData.pBookingVisaResult.wBookingRid, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
@@ -2584,7 +2584,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetVisaTravelAgencyLst(false);
         }
 
         private void LoadVisaBookingDetailData(GetBookingVisaResult pGeteBookingVisaResult) {
