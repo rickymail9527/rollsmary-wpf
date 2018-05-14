@@ -303,7 +303,7 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wWinLossStr {
             get {
-                if (wDataList.Where(m => !string.IsNullOrEmpty(m.wLeaveRemark)).Any() || wTotalWinLoss != 0) {
+                if (wDataList.Any(m => !string.IsNullOrEmpty(m.wLeaveRemark)) || wWinLoss != 0) {
                     string _upDown = "";
                     if (wWinLoss > 0)
                         _upDown = "<wtxtWin>";
@@ -653,9 +653,10 @@ namespace RollsMary.Share.Models.SMS {
         public string wLastGiftAmountStr {
             get {
                 var _link = wLastGiftRid != 0 ? string.Format("(crm://{0}?section=customer_contact&type=GIFT&id={1})", wAgentCodeIn, wLastGiftRid) : "";
+                var _format = wLastGiftRid != 0 ? "上次禮遇額：[{0}]{1}" : "上次禮遇額：{0}{1}";
 
                 if (wLastTripRid != 0)
-                    return "上次禮遇額：[" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastGiftAmount), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode + "]" + _link + "\r\n";
+                    return string.Format(_format, (Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastGiftAmount), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode), _link) + "\r\n";
                 else
                     return "";
             }
@@ -673,7 +674,7 @@ namespace RollsMary.Share.Models.SMS {
         }
         public string wCheckInCount {
             get {
-                var _link = string.Format("(crm://{0}?section=check_in_dynamics)", wAgentCodeIn);
+                var _link = string.Format("(crm://{0}?section=schedule&date={1}&type=GAMING)", wAgentCodeIn, DateTime.Now.ToString(ConstantString.STR_DATE));
                 return "[" + (wCheckInCount_O + wCheckInCount_C).ToString() + " (" + (wCheckInCount_O > 0 ? "<wtxtStay>" : "<wtxtCheckOut>") + ")]" + _link;
             }
             set { wCheckInCount = value; }
