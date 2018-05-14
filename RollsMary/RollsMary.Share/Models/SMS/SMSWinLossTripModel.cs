@@ -362,19 +362,34 @@ namespace RollsMary.Share.Models.SMS {
                 string _rtn = "";
                 string _cap = "";
                 string _leave = "";
+                int _idx = 1;
 
                 if (wDataList == null)
                     return _rtn;
 
-                foreach (var _winLoss in wDataList) {
+                List<ClientDetailModel> _currList = new List<ClientDetailModel>();
+                _currList = wDataList.Select(s => new ClientDetailModel { wCurrCode = s.wCurrCode, wCapitalRemark = string.Empty, wLeaveRemark = string.Empty }).Distinct().ToList();
 
-                    _cap = _cap + _winLoss.wCapitalRemark + (string.IsNullOrEmpty(_winLoss.wCapitalRemark) ? "" : " " + _winLoss.wCurrCode + " + ");
-                    _leave = _leave + _winLoss.wLeaveRemark + (string.IsNullOrEmpty(_winLoss.wLeaveRemark) ? "" : " " + _winLoss.wCurrCode + " + ");
-
+                foreach (var _curr in _currList) {
+                    _curr.wCapitalRemark = string.Join(" + ", wDataList.Where(m => m.wCurrCode == _curr.wCurrCode).Select(s => s.wCapitalRemark).Where(m => !string.IsNullOrEmpty(m)).ToList());
+                    _curr.wLeaveRemark = string.Join(" + ", wDataList.Where(m => m.wCurrCode == _curr.wCurrCode).Select(s => s.wLeaveRemark).Where(m => !string.IsNullOrEmpty(m)).ToList());
                 }
 
-                _rtn = (_cap.Length == 0 ? "" : ("<wtxtCapital>" + "：" + _cap.Substring(0, _cap.Length == 0 ? 0 : (_cap.Length - 2)))) +
-                    (_leave.Length == 0 ? "" : ("\r\n" + "<wtxtExitTable>" + "：" + _leave.Substring(0, _leave.Length == 0 ? 0 : (_leave.Length - 2))));
+                foreach (var _curr in _currList) {
+                    _cap = _cap + (string.IsNullOrEmpty(_curr.wCapitalRemark) ? "" : _curr.wCurrCode + " : " + _curr.wCapitalRemark + (_idx == _currList.Count ? "" : "\r\n"));
+                    _leave = _leave + (string.IsNullOrEmpty(_curr.wLeaveRemark) ? "" : _curr.wCurrCode + " : " + _curr.wLeaveRemark + (_idx == _currList.Count ? "" : "\r\n"));
+
+                    _idx++;
+                }
+
+                //foreach (var _winLoss in wDataList) {
+
+                //    _cap = _cap + _winLoss.wCapitalRemark + (string.IsNullOrEmpty(_winLoss.wCapitalRemark) ? "" : " " + _winLoss.wCurrCode + " + ");
+                //    _leave = _leave + _winLoss.wLeaveRemark + (string.IsNullOrEmpty(_winLoss.wLeaveRemark) ? "" : " " + _winLoss.wCurrCode + " + ");
+
+                //}
+
+                _rtn = (_cap.Length == 0 ? "" : ("<wtxtCapital>" + "：" + _cap)) + (_leave.Length == 0 ? "" : ("\r\n" + "<wtxtExitTable>" + "：" + _leave));
 
                 return _rtn;
             }
@@ -544,8 +559,11 @@ namespace RollsMary.Share.Models.SMS {
         public string wAdviceComplaintStr {
             get {
                 var _link = wAdviceComplaintRowID != 0 ? string.Format("(crm://{0}?section=schedule&type={1}&id={2})", wAgentCodeIn, wAdviceComplaintType, wAdviceComplaintRowID) : "";
+                var _format = wAdviceComplaintRowID != 0 ? "[{0} / {1} ({2})]" : "{0} / {1} ({2})";
 
-                return "[" + wFinishAdviceComplaint + " / " + wTotalAdviceComplaint + " (" + ((wTotalAdviceComplaint != 0 ? (wFinishAdviceComplaint * 1.0 / wTotalAdviceComplaint * 1.0) : 0) * 100.0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT) + ")]" + _link;
+                return string.Format(_format, wFinishAdviceComplaint, wTotalAdviceComplaint, ((wTotalAdviceComplaint != 0 ? (wFinishAdviceComplaint * 1.0 / wTotalAdviceComplaint * 1.0) : 0) * 100.0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT));
+
+                //return "[" + wFinishAdviceComplaint + " / " + wTotalAdviceComplaint + " (" + ((wTotalAdviceComplaint != 0 ? (wFinishAdviceComplaint * 1.0 / wTotalAdviceComplaint * 1.0) : 0) * 100.0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT) + ")]" + _link;
             }
             set { wAdviceComplaintStr = value; }
         }
@@ -686,4 +704,9 @@ namespace RollsMary.Share.Models.SMS {
         public string wOnSiteRemark { get; set; }
     }
 
+    public class ClientDetailModel {
+        public string wCurrCode { get; set; }
+        public string wCapitalRemark { get; set; }
+        public string wLeaveRemark { get; set; }
+    }
 }
