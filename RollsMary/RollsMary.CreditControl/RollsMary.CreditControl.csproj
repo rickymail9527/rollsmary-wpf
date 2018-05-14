@@ -189,8 +189,8 @@
     <Compile Include="ViewModel\Popup\PopupDocPreviewViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CreditControlDtlViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CreditTabItemViewModel.cs" />
-    <Compile Include="ViewModel\UserControls\LyncsonCreditRptDtlViewModel.cs" />
-    <Compile Include="ViewModel\UserControls\LyncsonCreditRptLstViewModel.cs" />
+    <Compile Include="ViewModel\LyncsonCreditRptDtlViewModel.cs" />
+    <Compile Include="ViewModel\LyncsonCreditRptLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\FilterCategoryViewModel.cs" />
     <Compile Include="ViewModel\UserControls\FilterAmountViewModel.cs" />
     <Compile Include="ViewModel\UserControls\FilterDayViewModel.cs" />
@@ -283,10 +283,10 @@
     <Compile Include="View\UserControls\CreditTabItemView.xaml.cs">
       <DependentUpon>CreditTabItemView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\UserControls\LyncsonCreditRptDtlView.xaml.cs">
+    <Compile Include="View\LyncsonCreditRptDtlView.xaml.cs">
       <DependentUpon>LyncsonCreditRptDtlView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\UserControls\LyncsonCreditRptLstView.xaml.cs">
+    <Compile Include="View\LyncsonCreditRptLstView.xaml.cs">
       <DependentUpon>LyncsonCreditRptLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\FilterCategoryView.xaml.cs">
@@ -757,11 +757,11 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\UserControls\LyncsonCreditRptDtlView.xaml">
+    <Page Include="View\LyncsonCreditRptDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\UserControls\LyncsonCreditRptLstView.xaml">
+    <Page Include="View\LyncsonCreditRptLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

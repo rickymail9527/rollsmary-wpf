@@ -2,32 +2,22 @@
 using Rollsmary.WebAPI.Lyncson.Models;
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using System.Net;
 using System.Net.Http;
-using System.Runtime.Serialization;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web;
 using System.Web.Http;
-using RollsMary.Data.RequestModels.Base;
-using RollsMary.Base.BaseService;
-using RollsMary.Data.DataContext.CreditControlContext;
-using System.Configuration;
-using RollsMary.Data.RequestModels.CreditControl;
-using RollsMary.Data;
-using System.Xml.Linq;
-using AcsFabric.Data.Helper;
+using Rollsmary.WebAPI.Lyncson.DataContext;
+using RollsMary.WebAPI.Lyncson.Service;
+using Rollsmary.WebAPI.Lyncson.Services;
+using RollsMary.WebAPI.Lyncson.RequestModels;
 
 namespace Rollsmary.WebAPI.Lyncson.Controllers.V1 {
     public class LyncsonReportController : ApiController {
         // GET api/values
+
+        WebApiInfo __WebApiInfo = new WebApiInfo();
+        //RollsMary.Data.Infos.Agent.AgentInfo __Agentinfo = new RollsMary.Data.Infos.Agent.AgentInfo();
         
-        RollsMary.Data.Infos.Base.BaseInfo __Baseinfo = new RollsMary.Data.Infos.Base.BaseInfo();
-        RollsMary.Data.Infos.Agent.AgentInfo __Agentinfo = new RollsMary.Data.Infos.Agent.AgentInfo();
-        
-        public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
+        //public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
 
         [HttpPost]
         public HttpResponseMessage TestFunction([FromBody] LyncsonReportUploadRt pRt) {
@@ -42,17 +32,14 @@ namespace Rollsmary.WebAPI.Lyncson.Controllers.V1 {
             LyncsonReportUploadRp pRp = new LyncsonReportUploadRp();
             pRp.wRowID = pRt.wRowID;
             pRp.wReportID = pRt.wReportID;
-
-            try {
-                
-               
+            try {                 
                 int? pErrCode = 0;
                 string pMsg = "";
                 // Validation. Check entry exists
                 GetLyncsonReportRt pRtLyncsonReportRt = new GetLyncsonReportRt();
                 pRtLyncsonReportRt.pRowID = pRt.wRowID;
 
-                List<GetLyncsonReportResult> _rtnLyncsonReport = GetLyncsonReport(pRtLyncsonReportRt, ref pMsg);
+                List<GetLyncsonReportResult> _rtnLyncsonReport = __WebApiInfo.GetLyncsonReport(pRtLyncsonReportRt, ref pMsg);
                 if (_rtnLyncsonReport.Count == 0) {
                     pRp.wMsg = "Report ID does not exist.";
                     pRp.wMsgCode = -1;
@@ -64,7 +51,7 @@ namespace Rollsmary.WebAPI.Lyncson.Controllers.V1 {
                 }
                 // Validation. Check entry exists
 
-                RollsMary.Data.DataContext.BaseContext.GetDocumentResult docResult = new RollsMary.Data.DataContext.BaseContext.GetDocumentResult() {
+                GetDocumentResult docResult = new GetDocumentResult() {
                     wStatus = 'A',
                     wUpdDt = DateTime.UtcNow.AddHours(8),
                     wUpdBy = 0,
@@ -79,24 +66,24 @@ namespace Rollsmary.WebAPI.Lyncson.Controllers.V1 {
                     wCageCodeIn = ""
                 };
 
-                RollsMary.Data.RequestModels.Base.SetDocumentRt pSetDocumentRt = new RollsMary.Data.RequestModels.Base.SetDocumentRt() {
+                SetDocumentRt pSetDocumentRt = new SetDocumentRt() {
                     pByteFile = Convert.FromBase64String(pRt.wfile),
                     bActionType = 'I'
                 };
 
-                pSetDocumentRt.pDocumentModel = new List<RollsMary.Data.DataContext.BaseContext.GetDocumentResult>();
+                pSetDocumentRt.pDocumentModel = new List<GetDocumentResult>();
                 pSetDocumentRt.pDocumentModel.Add(docResult);
 
-                var _rtn = __Baseinfo.SetDocument(pSetDocumentRt, ref pErrCode, ref pMsg);
+                var _rtn = __WebApiInfo.SetDocument(pSetDocumentRt, ref pErrCode, ref pMsg);
 
                 if (pMsg == "OK") {
-                    //Update  [eLyncsonReport] table entry status to C
+                    //Update [eLyncsonReport] table entry status to C
                     _rtnLyncsonReport[0].wStatus = 'C';
                     _rtnLyncsonReport[0].wDocumentRID = _rtn[0].RowID ?? 0;
                     SetLyncsonReportRt pRtSetLyncsonReportRt = new SetLyncsonReportRt();
                     pRtSetLyncsonReportRt.bActionType = 'U';
                     pRtSetLyncsonReportRt.pLst = _rtnLyncsonReport;
-                    List<SetLyncsonReportResult> _rtnSetLyncsonReport = SetLyncsonReport(pRtSetLyncsonReportRt, ref pErrCode, ref pMsg);
+                    List<SetLyncsonReportResult> _rtnSetLyncsonReport = __WebApiInfo.SetLyncsonReport(pRtSetLyncsonReportRt, ref pErrCode, ref pMsg);
                 }
 
                 if (pMsg == "OK") {
@@ -115,42 +102,5 @@ namespace Rollsmary.WebAPI.Lyncson.Controllers.V1 {
       
         }
 
-        public List<GetLyncsonReportResult> GetLyncsonReport(GetLyncsonReportRt pRt, ref string pMsg) {
-            List<GetLyncsonReportResult> _rtnList = null;
-            try {
-                using (CreditControlDataContext _dc = new CreditControlDataContext(__cs)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetLyncsonReport(pRt.pRowID).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetLyncsonReport", _ex);
-                throw;
-            }
-        }
-
-        public List<SetLyncsonReportResult> SetLyncsonReport(SetLyncsonReportRt pRt, ref int? pErrCode, ref string pMsg) {
-            List<SetLyncsonReportResult> _rtnLst = null;
-            try {
-                using (CreditControlDataContext _dc = new CreditControlDataContext(__cs)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    long? _returnRID = 0;
-                    string _pXMLStr = Transform.ToXML<GetLyncsonReportResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetLyncsonReport(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, 'N', ref _returnRID, ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetLyncsonReport", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
     }
 }

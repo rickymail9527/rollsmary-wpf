@@ -10,7 +10,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.Model;
 using System.Collections.Generic;
 using RollsMary.Share.Models;
-using RollsMary.CreditControl.View.UserControls;
+using RollsMary.CreditControl.View;
 using RollsMary.CreditControl.Service;
 using RollsMary.Share.Global;
 using System.Threading.Tasks;
@@ -21,7 +21,7 @@ using Microsoft.Win32;
 using System.CodeDom.Compiler;
 using System.Diagnostics;
 
-namespace RollsMary.CreditControl.ViewModel.UserControls {
+namespace RollsMary.CreditControl.ViewModel {
     public class LyncsonCreditRptLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
         public LyncsonCreditRptLstViewModel() {
             this.SearchPanelVM = this.GetSearchPanelVM();
@@ -79,7 +79,7 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
         public UcPagerViewModel UcPagerVM {
             get {
                 if (__ucPagerVM == null) {
-                    __ucPagerVM = new UcPagerViewModel { PageSize = 5, PageNum = 1 };
+                    __ucPagerVM = new UcPagerViewModel { PageSize = 100, PageNum = 1 };
                     __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
                 return __ucPagerVM;

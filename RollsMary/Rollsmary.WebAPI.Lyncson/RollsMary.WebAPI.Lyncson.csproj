@@ -48,18 +48,26 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Microsoft.AspNet.WebApi.Extensions.Compression.Server">
+    <Reference Include="Microsoft.AspNet.WebApi.Extensions.Compression.Server, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Extensions.Compression.Server.2.0.6\lib\net45\Microsoft.AspNet.WebApi.Extensions.Compression.Server.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.8.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.8\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="NLog, Version=3.1.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\NLog.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http.Extensions.Compression.Client">
+      <HintPath>..\packages\System.Net.Http.Extensions.Compression.Client.2.0.5\lib\portable-net45+wp8+wpa81+win8+monoandroid+monotouch+Xamarin.iOS+Xamarin.Mac\System.Net.Http.Extensions.Compression.Client.dll</HintPath>
+    </Reference>
     <Reference Include="System.Net.Http.Extensions.Compression.Core">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Extensions.Compression.Server.2.0.6\lib\net45\System.Net.Http.Extensions.Compression.Core.dll</HintPath>
     </Reference>
@@ -158,12 +166,23 @@
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\V1\LyncsonReportController.cs" />
+    <Compile Include="DataContext\ApiLyncson.cs">
+      <DependentUpon>ApiLyncson.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\ApiLyncson.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ApiLyncson.dbml</DependentUpon>
+    </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Models\LyncsonReportUploadRt.cs" />
-    <Compile Include="Models\LyncsonReportUploadRp.cs" />
+    <Compile Include="Models\ApiLyncsonModel.cs" />
+    <Compile Include="Models\RequestModel\GetLyncsonReportRt.cs" />
+    <Compile Include="Models\RequestModel\SetDocumentRt.cs" />
+    <Compile Include="Models\RequestModel\SetLyncsonReportRt.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\AcsUtils.cs" />
     <Compile Include="Services\WebApiInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -181,6 +200,11 @@
     <Folder Include="App_Data\" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="DataContext\ApiLyncson.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>ApiLyncson.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
@@ -188,21 +212,21 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AcsFabric.Data\AcsFabric.Data.csproj">
-      <Project>{6f647b59-df08-4cef-bee0-eb9dae39259d}</Project>
+      <Project>{6F647B59-DF08-4CEF-BEE0-EB9DAE39259D}</Project>
       <Name>AcsFabric.Data</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
-      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
-      <Name>RollsMary.Base</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
-      <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
-      <Name>RollsMary.Data</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
       <Name>RollsMary.Share</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\ApiLyncson.dbml.layout">
+      <DependentUpon>ApiLyncson.dbml</DependentUpon>
+    </None>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
@@ -218,16 +242,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>True</UseIIS>
-          <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>53627</DevelopmentServerPort>
-          <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/RollsMary.WebAPI.Lyncson</IISUrl>
-          <NTLMAuthentication>False</NTLMAuthentication>
-          <UseCustomServer>False</UseCustomServer>
-          <CustomServerUrl>
-          </CustomServerUrl>
-          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+          <SaveServerSettingsInUserFile>True</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
     </VisualStudio>

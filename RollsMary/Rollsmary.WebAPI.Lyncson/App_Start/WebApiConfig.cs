@@ -7,7 +7,8 @@ namespace Rollsmary.WebAPI.Lyncson {
 
         public static void Register(HttpConfiguration config) {
             // Web API configuration and services
-            GlobalConfiguration.Configuration.MessageHandlers.Insert(0, new ServerCompressionHandler(new GZipCompressor(), new DeflateCompressor()));
+            //System.Net.Http.DelegatingHandler delegatingHandler = new ServerCompressionHandler( new GZipCompressor(), new DeflateCompressor());
+            //GlobalConfiguration.Configuration.MessageHandlers.Insert(0, delegatingHandler);
             // Web API routes
             config.MapHttpAttributeRoutes();
 

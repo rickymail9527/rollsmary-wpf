@@ -1,6 +1,6 @@
 ﻿using RollsMary.Base.View;
 
-namespace RollsMary.CreditControl.View.UserControls {
+namespace RollsMary.CreditControl.View {
 
     /// <summary>
     /// Description for LyncsonCreditRptLstView.
