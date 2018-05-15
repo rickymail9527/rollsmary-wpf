@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.TelebetContext" ContextNamespace="RollsMary.Data.DataContext.TelebetContext" Class="TelebetDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=GZ-SQL08R2\\SQL2012;Initial Catalog=RollsMary;Persist Security Info=True;User ID=debug3" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetCustomerTelebetBuyChipLog" Method="GetCustomerTelebetBuyChipLog">
     <Parameter Name="pCustomerRid" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetCustomerTelebetBuyChipLogResult">
