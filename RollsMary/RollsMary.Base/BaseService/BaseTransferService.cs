@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.ObjectModel;
-
-using RollsMary.Base.BaseService;
+﻿using RollsMary.Base.BaseService;
 using RollsMary.Base.Service;
-using RollsMary.Share.Global;
-using RollsMary.Share.Resources;
-
-using System.Collections.Generic;
-using RollsMary.Share.Global.Constants;
-using System.Threading.Tasks;
-using RollsMary.Share.Models;
-using System.Linq;
-using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace RollsMary.Base.ViewModel {
 
@@ -37,6 +34,7 @@ namespace RollsMary.Base.ViewModel {
 
             SetTransferCentreRt _rt = new SetTransferCentreRt();
             _rt.pTransferModel = pTCM.pTM;
+            _rt.pTransferModelExtend = pTCM.pTME; // Special Handle for Easybet FundIn
             _rt.pTryRun = TryRun ? 'Y' : 'N'; // Try Run Need to PopUp and Confirm Again
             _rt.pGUID = pTCM.pGUID;
 
