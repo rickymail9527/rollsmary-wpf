@@ -27268,4 +27268,7 @@
   <data name="txtRelatedRemark" xml:space="preserve">
     <value>相關備註:</value>
   </data>
+  <data name="txtWinLossRatio_History" xml:space="preserve">
+    <value>歷史殺數率</value>
+  </data>
 </root>
