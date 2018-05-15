@@ -14,5 +14,10 @@ namespace CRM.Data.RequestModels.Marketing {
         public DateTime? pFromDateTime { get; set; } = null;
         [DataMember]
         public DateTime? pToDateTime { get; set; } = null;
+        [DataMember]
+        public string pUpdBy { get; set; } = "";
+        [DataMember]
+        public string pAgentCodeIn { get; set; } = "";
+
     }
 }
