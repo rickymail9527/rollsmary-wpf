@@ -2270,7 +2270,7 @@ namespace RollsMary.Data.Infos.Place {
                     string _pDtlXMLStr = Transform.ToXML<GetMDContactNotesDtlLstResult>(pRt.pDltLst).InnerXml;
                     pDtlXML = XElement.Parse(_pDtlXMLStr);
 
-                    _dc.SetProcessMDContactNotes(pXML, pDtlXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    _rtnRowID = _dc.SetProcessMDContactNotes(pXML, pDtlXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).Select(s => s.RowID).FirstOrDefault();
 
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -2901,8 +2901,8 @@ namespace RollsMary.Data.Infos.Place {
 
         }
         #endregion
-		
-		public List<GetSMSCustWinLossTripResult> GetSMSCustWinLossTrip(GetSMSCustWinLossTripRt pRt, ref long? pTripRid, ref string pMsg) {
+
+        public List<GetSMSCustWinLossTripResult> GetSMSCustWinLossTrip(GetSMSCustWinLossTripRt pRt, ref long? pTripRid, ref string pMsg) {
             List<GetSMSCustWinLossTripResult> _rtnList = null;
 
             try {

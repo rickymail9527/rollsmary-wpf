@@ -11,6 +11,8 @@ using RollsMary.Share.Models;
 using RollsMary.Wcf.ResponseModels.Base;
 using RollsMary.Wcf.ResponseModels.CRMBar;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.ServiceModel;
 
 
@@ -148,12 +150,49 @@ namespace RollsMary.Wcf.Services {
                 _rp.ErrCode = _ErrCode;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wGUID = _GUID;
+
+                // Special Handle for Easybet FundIn
+                EasyBetFundInProcess(_ErrCode, pRt.pTransferModelExtend, pRt.pTryRun, _GUID);
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
 
             return _rp;
+        }
+
+        private void EasyBetFundInProcess(int? pErrCode, TransferModelExtend pTransferModelExtend, char pTryRun, string pGUID) {
+            string _msg = "";
+            int? _ErrCode = 0;
+            try {
+                // Special Handle for Easybet FundIn
+                if (pErrCode == 0 && pTransferModelExtend != null && pTryRun == 'N' && pGUID != "") {
+                    BaseInfo _info = new BaseInfo();
+
+                    long _telebetTranRowID = 0;
+                    _info.SetTelebetTranDtl_Base(pTransferModelExtend.wEasybetData.wTelebetTranDtlRowID, pGUID, ref _telebetTranRowID, ref _ErrCode, ref _msg);
+
+                    if (_ErrCode == 0 && string.IsNullOrEmpty(_msg)) {
+                        List<GetTelebetTranLstResult> _lst = new List<GetTelebetTranLstResult>();
+                        _lst = _info.GetTelebetTranLst_Base(_telebetTranRowID, ref _msg);
+                        if (_lst.Any()) {
+                            _lst.FirstOrDefault().wSysStage = "202";
+
+                            SCMv2APIRespModel _v2RespModel = new SCMv2APIRespModel();
+                            _v2RespModel = _info.CallPreFundInComplete_EasyBet(pTransferModelExtend.wEasybetData.wTelebetTranDtlRowID, _lst.FirstOrDefault());
+                            if (_v2RespModel.errCd == 0) {
+                                _lst.FirstOrDefault().wSysStage = "203";
+                                _lst.FirstOrDefault().wSessionID = _v2RespModel.memberSessionId ?? 0;
+
+                                _info.SetTelebetTranAndDtl(pTransferModelExtend.wEasybetData.wTelebetTranDtlRowID, _telebetTranRowID, _v2RespModel, _lst.FirstOrDefault(), ref _ErrCode, ref _msg);
+
+                            }
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+
+            }
         }
 
         public GetCustomerUCRp GetCustomerUC(GetCustomerUCRt pRt) {

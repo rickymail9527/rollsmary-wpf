@@ -874,6 +874,7 @@
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
     <Compile Include="Models\SysTableTypeModel.cs" />
+    <Compile Include="Models\TransferModelExtend.cs" />
     <Compile Include="Models\TypeKeyTaskModel.cs" />
     <Compile Include="Models\RollComboModel.cs" />
     <Compile Include="Models\ManilaCompRollComboModel.cs" />

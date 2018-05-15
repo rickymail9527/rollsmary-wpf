@@ -713,6 +713,8 @@
     <Compile Include="ResponseModels\Core\GetSysTableTypeRp.cs" />
     <Compile Include="ResponseModels\Core\GetUserRp.cs" />
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetEReturnMCommSetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetEReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentQRCodeRp.cs" />
     <Compile Include="ResponseModels\Place\GetVersionRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeptNotificationRp.cs" />
@@ -1850,16 +1852,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>True</UseIIS>
-          <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>25999</DevelopmentServerPort>
-          <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/RollsMary.Wcf</IISUrl>
-          <NTLMAuthentication>False</NTLMAuthentication>
-          <UseCustomServer>False</UseCustomServer>
-          <CustomServerUrl>
-          </CustomServerUrl>
-          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+          <SaveServerSettingsInUserFile>True</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
     </VisualStudio>

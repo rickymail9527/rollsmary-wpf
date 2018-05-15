@@ -1425,5 +1425,71 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetReturnMCommSetResult> GetEReturnMCommSet(GetEReturnMCommSetRt rt, ref string pMsg)
+        {
+            List<GetReturnMCommSetResult> _rtnLst = null;
+            try
+            {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString))
+                {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetReturnMCommSet(rt.pYearMth,rt.pRole).ToList();
+                    foreach(GetReturnMCommSetResult data in _rtnLst) {
+                        string data_year = data.wYearMth.Substring(0, 4);
+                        string data_month = data.wYearMth.Substring(4, 2);
+                        if(int.Parse(data_year) <= DateTime.Now.Year)
+                            if(int.Parse(data_month) < DateTime.Now.Month)
+                                data.DeleteVisibility = System.Windows.Visibility.Collapsed;
+
+                        data.YearMth_Year = data_year;
+                        data.YearMth_Month = data_month;
+                    }
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            }
+            catch (Exception _ex)
+            {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetReturnMCommSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetEReturnMCommSetResult> SetEReturnMCommSet(SetEReturnMCommSetRt pRt, ref int? pErrCode, ref string pMsg)
+        {
+            List<SetEReturnMCommSetResult> _rtnLst = null;
+            try
+            {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString))
+                {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    foreach(GetReturnMCommSetResult data in pRt.pData) {
+                        data.wYearMth = data.YearMth_Year + data.YearMth_Month;
+                    }
+
+                    string _pXMLStr = Transform.ToXML<GetReturnMCommSetResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetEReturnMCommSet(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode))
+                {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            }
+            catch (System.Exception _ex)
+            {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+
     }
 }

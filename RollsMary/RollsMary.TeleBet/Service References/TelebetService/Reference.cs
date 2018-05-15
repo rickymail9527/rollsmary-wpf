@@ -16217,7 +16217,7 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wAgentENameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wAmountField;
+        private decimal wAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wAmount_CField;
@@ -16265,7 +16265,7 @@ namespace RollsMary.TeleBet.TelebetService {
         private int wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCurDateTimeField;
+        private System.Nullable<System.DateTime> wCurDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
@@ -16283,7 +16283,7 @@ namespace RollsMary.TeleBet.TelebetService {
         private long wCustomerRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wDateField;
+        private System.Nullable<System.DateTime> wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsBPlayField;
@@ -16301,16 +16301,16 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wRollSourceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wRollTranRidField;
+        private System.Nullable<long> wRollTranRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wSessionIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wShiftField;
+        private System.Nullable<char> wShiftField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wStatusField;
+        private System.Nullable<char> wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSysStageField;
@@ -16319,7 +16319,7 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wTelbCustomerIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wTelbTranVerField;
+        private System.Nullable<int> wTelbTranVerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTotCapitalField;
@@ -16337,16 +16337,16 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wUpdByField;
+        private System.Nullable<long> wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpdByCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wUpdDtField;
+        private System.Nullable<System.DateTime> wUpdDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wVisWithDrawField;
+        private System.Nullable<int> wVisWithDrawField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -16450,7 +16450,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wAmount {
+        public decimal wAmount {
             get {
                 return this.wAmountField;
             }
@@ -16658,7 +16658,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCurDateTime {
+        public System.Nullable<System.DateTime> wCurDateTime {
             get {
                 return this.wCurDateTimeField;
             }
@@ -16736,7 +16736,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wDate {
+        public System.Nullable<System.DateTime> wDate {
             get {
                 return this.wDateField;
             }
@@ -16814,7 +16814,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wRollTranRid {
+        public System.Nullable<long> wRollTranRid {
             get {
                 return this.wRollTranRidField;
             }
@@ -16840,7 +16840,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wShift {
+        public System.Nullable<char> wShift {
             get {
                 return this.wShiftField;
             }
@@ -16853,7 +16853,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wStatus {
+        public System.Nullable<char> wStatus {
             get {
                 return this.wStatusField;
             }
@@ -16892,7 +16892,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wTelbTranVer {
+        public System.Nullable<int> wTelbTranVer {
             get {
                 return this.wTelbTranVerField;
             }
@@ -16970,7 +16970,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wUpdBy {
+        public System.Nullable<long> wUpdBy {
             get {
                 return this.wUpdByField;
             }
@@ -16996,7 +16996,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wUpdDt {
+        public System.Nullable<System.DateTime> wUpdDt {
             get {
                 return this.wUpdDtField;
             }
@@ -17009,7 +17009,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wVisWithDraw {
+        public System.Nullable<int> wVisWithDraw {
             get {
                 return this.wVisWithDrawField;
             }

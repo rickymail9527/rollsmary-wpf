@@ -1944,7 +1944,7 @@ namespace RollsMary.Data.Infos.Telebet {
             try {
                 using (TelebetDataContext _dc = new TelebetDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetTelebetTranLst_Telebet(pRt.pCustCName, pRt.pTelbCustomerID, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn, pRt.pSessionID, pRt.pFmDate, pRt.pToDate, pRt.pAgentCodeIn, pRt.pSysStage, pRt.pStatus, pRt.pShowWithDraw, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetTelebetTranLst_Telebet(pRt.pCustCName, pRt.pTelbCustomerID, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn, pRt.pSessionID, pRt.pFmDate, pRt.pToDate, pRt.pAgentCodeIn, pRt.pSysStage, pRt.pStatus, pRt.pShowWithDraw, pRt.bPageNum, pRt.bPageSize, pRt.bSort).ToList();
                     pMsg = "OK";
                 }
                 return _rtnList;

@@ -695,7 +695,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                             List<GetSMSCustWinLossTripResult> _WLTripLst = _dc.GetSMSCustWinLossTrip(_rp.result.RowID, "eMDContactNotes", ref _pTripRid).ToList();
 
-                            if (_pTripRid != null && _pTripRid != 0 && _WLTripLst.Count > 0) {
+                            if (_WLTripLst.Count > 0) {
                                 SetTransferSMSRt _smsRt = new SetTransferSMSRt() {
                                     pSMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2,
                                     pRowID = _rp.result.RowID,

@@ -34,7 +34,7 @@ BEGIN
  EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
 
  INSERT INTO dbo.eUsrSMSGroupSet(RowID,wSMSGrp,wAgentCodeIn,wCustomerRid,wOutputType,wStatus)
- VALUES  ( @sRowID, 'SMS_GRP_WELCOME_LVL4TO9',NULL,NULL,'SUNPEOPLE','A')
+ VALUES  ( @sRowID, 'SMS_GRP_WELCOME_LVL4TO9',NULL,NULL,'SUNPPL_ID','A')
 END
 
 IF NOT EXISTS(SELECT 1 FROM dbo.eUsrSMSTel WHERE wSMSGrp = 'SMS_GRP_WELCOME_LVL4TO9')
@@ -42,9 +42,8 @@ BEGIN
  SET @sThisTableName = 'eUsrSMSTel'
  EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
 
- --注意UAT的wTel 為 '=bw53w', LIVE的wTel 為 '' ,  這裡UAT和LIVE的GroupID暫時沒給
  INSERT INTO dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
- VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw53w','SMS_GRP_WELCOME_LVL4TO9',NULL,0,NULL)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','vip.pt','SMS_GRP_WELCOME_LVL4TO9',NULL,0,NULL)
 END
 
 
