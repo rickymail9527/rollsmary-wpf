@@ -15271,6 +15271,51 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 分配點數.
+        /// </summary>
+        public static string TranType_ASSIGN_POINT {
+            get {
+                return ResourceManager.GetString("TranType_ASSIGN_POINT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 點數存入.
+        /// </summary>
+        public static string TranType_CASH_IN {
+            get {
+                return ResourceManager.GetString("TranType_CASH_IN", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 點數提取.
+        /// </summary>
+        public static string TranType_CASH_OUT {
+            get {
+                return ResourceManager.GetString("TranType_CASH_OUT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 部分提取.
+        /// </summary>
+        public static string TranType_FUND_OUT_SETTLE {
+            get {
+                return ResourceManager.GetString("TranType_FUND_OUT_SETTLE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 離場結算.
+        /// </summary>
+        public static string TranType_PLAY_EXIT_SETTLE {
+            get {
+                return ResourceManager.GetString("TranType_PLAY_EXIT_SETTLE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本人接聽.
         /// </summary>
         public static string tReceiveCall {
@@ -64666,6 +64711,24 @@ namespace RollsMary.Share.Resources {
         public static string typeTELEBETTRANLST_Core {
             get {
                 return ResourceManager.GetString("typeTELEBETTRANLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 錢包出入數(SCM)报表.
+        /// </summary>
+        public static string typeTELEBWALLETTRAN_SCMRPT_Core {
+            get {
+                return ResourceManager.GetString("typeTELEBWALLETTRAN_SCMRPT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 錢包出入數(SCM)报表.
+        /// </summary>
+        public static string typeTELEBWALLETTRAN_SCMRPT_Report {
+            get {
+                return ResourceManager.GetString("typeTELEBWALLETTRAN_SCMRPT_Report", resourceCulture);
             }
         }
         

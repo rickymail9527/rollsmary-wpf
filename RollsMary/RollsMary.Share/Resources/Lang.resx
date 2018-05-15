@@ -25743,7 +25743,7 @@
   </data>
   <data name="txtDatingType" xml:space="preserve">
     <value>約會類型</value>
-  </data>  
+  </data>
   <data name="txtDatingTypeOverview" xml:space="preserve">
     <value>約會類型概況</value>
   </data>
@@ -26243,7 +26243,7 @@
     <value>應酬原因</value>
   </data>
   <data name="txtPeriod" xml:space="preserve">
-    <value>時段</value>
+    <value>周期</value>
   </data>
   <data name="txtPurpose" xml:space="preserve">
     <value>效益</value>
@@ -26307,9 +26307,6 @@
   </data>
   <data name="typeACCOUNTINGSUPPORTCOMPLST_Report" xml:space="preserve">
     <value>支援各館分配表</value>
-  </data>
-  <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">
-    <value>股東分紅比例設定記錄</value>
   </data>
   <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">
     <value>轉碼倍數分紅記錄</value>
@@ -26424,9 +26421,6 @@
   </data>
   <data name="txtAccountingPeriod" xml:space="preserve">
     <value>會計周期</value>
-  </data>
-  <data name="txtPeriod" xml:space="preserve">
-    <value>周期</value>
   </data>
   <data name="txtGrpShareholder" xml:space="preserve">
     <value>集團股東線</value>
@@ -27298,19 +27292,19 @@
   <data name="wCreditAmtRatedTo" xml:space="preserve">
     <value>兌換信貸額總值(萬)</value>
   </data>
-<data name="global_txtPenaltyAmt10K_RatedTo" xml:space="preserve">
+  <data name="global_txtPenaltyAmt10K_RatedTo" xml:space="preserve">
     <value>兌換罰息金額(萬)</value>
   </data>
-<data name="txtIOUPenaltyAmt10K_RatedTo" xml:space="preserve">
+  <data name="txtIOUPenaltyAmt10K_RatedTo" xml:space="preserve">
     <value>兌換罰息扣結算金額（萬）</value>
   </data>
-<data name="txtOutstandAmt10K_RatedTo" xml:space="preserve">
+  <data name="txtOutstandAmt10K_RatedTo" xml:space="preserve">
     <value>兌換未歸還(萬)</value>
   </data>
-<data name="txtRtnAmt10K_RatedTo" xml:space="preserve">
+  <data name="txtRtnAmt10K_RatedTo" xml:space="preserve">
     <value>兌換歸還(萬)</value>
   </data>
-<data name="txtShowRemainPenalty_RatedTo" xml:space="preserve">
+  <data name="txtShowRemainPenalty_RatedTo" xml:space="preserve">
     <value>兌換罰息餘額</value>
   </data>
   <data name="txtExcelPerfContact" xml:space="preserve">
@@ -27345,5 +27339,26 @@
   </data>
   <data name="txtSMS_TRIP" xml:space="preserve">
     <value>新玩家TRIP訊息</value>
+  </data>
+  <data name="TranType_ASSIGN_POINT" xml:space="preserve">
+    <value>分配點數</value>
+  </data>
+  <data name="TranType_CASH_IN" xml:space="preserve">
+    <value>點數存入</value>
+  </data>
+  <data name="TranType_CASH_OUT" xml:space="preserve">
+    <value>點數提取</value>
+  </data>
+  <data name="TranType_FUND_OUT_SETTLE" xml:space="preserve">
+    <value>部分提取</value>
+  </data>
+  <data name="TranType_PLAY_EXIT_SETTLE" xml:space="preserve">
+    <value>離場結算</value>
+  </data>
+  <data name="typeTELEBWALLETTRAN_SCMRPT_Core" xml:space="preserve">
+    <value>錢包出入數(SCM)报表</value>
+  </data>
+  <data name="typeTELEBWALLETTRAN_SCMRPT_Report" xml:space="preserve">
+    <value>錢包出入數(SCM)报表</value>
   </data>
 </root>

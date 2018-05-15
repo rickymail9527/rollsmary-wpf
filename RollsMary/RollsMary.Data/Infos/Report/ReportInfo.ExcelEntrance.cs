@@ -769,6 +769,9 @@ namespace RollsMary.Data.Infos {
                 case "RETELEBTMTHRPT":
                     _rpt = new ExRptEasyBetMth(__valCollect);
                     break;
+                case "TELEBWALLETTRAN_SCMRPT":
+                    _rpt = new ExRptTelebWalletTran_SCM(__valCollect);
+                    break;
                 #endregion
 
                 case "RAGENTPOINTDTL":
@@ -1092,7 +1095,7 @@ namespace RollsMary.Data.Infos {
 
                 //股東盈虧報表
                 case "RSHAREHOLDERPROFITANDLOSSREPORT":
-                    _rpt = new ExRptShareholderProfitAndLossReport(__valCollect);                    
+                    _rpt = new ExRptShareholderProfitAndLossReport(__valCollect);
                     break;
 
                 //各線轉碼報表

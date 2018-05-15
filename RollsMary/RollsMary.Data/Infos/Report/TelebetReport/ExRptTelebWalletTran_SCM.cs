@@ -1,0 +1,116 @@
+﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+//using System.Windows;
+//using System.Runtime.InteropServices;
+//using Microsoft.Office.Interop.Excel;
+
+namespace RollsMary.Data.Infos.Report {
+    public class ExRptTelebWalletTran_SCM : BaseExcelReport, IExcelReport {
+
+        public ExRptTelebWalletTran_SCM(NameValueCollection valCollect) {
+            __valCollect = valCollect;
+            base.InitParam();
+        }
+
+        public byte[] ExportExcelReport() {
+
+            pAgentCodeIn = __valCollect["pAgentCodeIn"];
+            pAgentCode = __valCollect["pAgentCode"];
+            if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
+            if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
+            if (__valCollect["pCurrCode"] is string) pCurrCode = __valCollect["pCurrCode"].ToString();
+            if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
+
+            try {
+
+                string _templatePath = __currDirectory + "ExcelTemplate\\RptTelebWalletTran_SCMTemp.xlsx";
+
+                ReportInfo rptInfo = new ReportInfo();
+
+                List<GetRptTelebetAgentWalletTranResult> _lst = rptInfo.GetRptTelebetAgentWalletTran(pAgentCodeIn, pCurrCode, pFDate, pTDate, __compLineGrp);
+
+                __excel = ExcelFile.Load(_templatePath);
+                ExcelWorksheet _ws = __excel.Worksheets[0];
+
+                _ws.Cells["B2"].Value = pCurrCode;
+                _ws.Cells["B3"].Value = pAgentCodeIn == "" ? Lang.txtAll : pAgentCode;
+                //_ws.Cells["B4"].Value = ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATEMINUTE)) + " " + Lang.txtTo + " " + ((pTDate == null) ? Lang.txtLatest : pTDate.Value.ToString(ConstantString.STR_DATEMINUTE));
+                _ws.Cells["N2"].Value = __compMainName;
+                _ws.Cells["N3"].Value = Lang.global_txtTenk;
+                _ws.Cells["N4"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+
+                string _date = "";
+                if (pFDate != null) _date = Lang.txtFr + " " + pFDate.Value.ToString(ConstantString.STR_DATEMINUTE);
+                if (pTDate != null) _date = _date + " " + Lang.txtTo + " " + pTDate.Value.ToString(ConstantString.STR_DATEMINUTE);
+                _ws.Cells["B4"].Value = _date;
+
+                if (_lst.Count > 0) {
+                    int _StartRow = 6;
+                    foreach (GetRptTelebetAgentWalletTranResult item in _lst) {
+                        _ws.Cells["A" + _StartRow].Value = item.wCurDateTime.ToString(ConstantString.STR_DATEMINUTE);
+                        _ws.Cells["B" + _StartRow].Value = item.wAgentCode_Display;
+                        _ws.Cells["C" + _StartRow].Value = item.wAgentCName;
+                        _ws.Cells["D" + _StartRow].Value = GetTranTypeStr(item.wActionType);
+                        _ws.Cells["E" + _StartRow].Value = item.wTranType == "CS" ? Lang.typeChipTran_CS : Lang.type_CASHR;
+                        _ws.Cells["F" + _StartRow].Value = item.wCurrCode;
+                        _ws.Cells["G" + _StartRow].Value = item.wRatio.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+                        _ws.Cells["H" + _StartRow].Value = ((item.wAmount ?? 0) / (decimal)10000.0).ToString("0.######");
+                        _ws.Cells["I" + _StartRow].Value = item.wSessionID;
+                        _ws.Cells["J" + _StartRow].Value = item.wTelbCustomerID;
+                        _ws.Cells["K" + _StartRow].Value = ((item.wCapitalAmt ?? 0) / (decimal)10000.0).ToString("0.######");
+                        _ws.Cells["L" + _StartRow].Value = ((item.wWithdrawalAmt ?? 0) / (decimal)10000.0).ToString("0.######");
+                        _ws.Cells["M" + _StartRow].Value = ((item.wWinLoss ?? 0) / (decimal)10000.0).ToString("0.######");
+                        _ws.Cells["N" + _StartRow].Value = ((item.wPlayExitAmt ?? 0) / (decimal)10000.0).ToString("0.######");
+                        _ws.Cells["O" + _StartRow].Value = item.wRemark;
+                        _ws.Cells["P" + _StartRow].Value = item.wUpdByCName;
+
+                        _StartRow++;
+                    }
+                } else {
+                    _ws.Cells["A6"].Value = Lang.global_msgNoRecord;
+                }
+                return ExportExcelStream(__excel);
+            } catch (Exception ex) {
+                AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
+            }
+
+            return __streamArr;
+        }
+
+        private string GetTranTypeStr(string tranType) {
+            string rtnStr = string.Empty;
+            switch (tranType) {
+                case "CASH_IN":
+                    rtnStr = Lang.TranType_CASH_IN;
+                    break;
+                case "ASSIGN_POINT":
+                    rtnStr = Lang.TranType_ASSIGN_POINT;
+                    break;
+                case "PLAY_EXIT_SETTLE":
+                    rtnStr = Lang.TranType_PLAY_EXIT_SETTLE;
+                    break;
+                case "FUND_OUT_SETTLE":
+                    rtnStr = Lang.TranType_FUND_OUT_SETTLE;
+                    break;
+                case "CASH_OUT":
+                    rtnStr = Lang.TranType_CASH_OUT;
+                    break;
+            }
+            return rtnStr;
+
+        }
+
+
+
+
+    }
+
+
+
+}
