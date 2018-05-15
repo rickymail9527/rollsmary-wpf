@@ -842,6 +842,7 @@
     <Compile Include="Infos\Report\StoreReport\ExRptCustChipTranTBReport.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptStoreTypeTranLstReport.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptVIPUsage.cs" />
+    <Compile Include="Infos\Report\TelebetReport\ExRptTelebWalletTran_SCM.cs" />
     <Compile Include="Infos\Report\TelebetReport\ExRptEasyBet.cs" />
     <Compile Include="Infos\Report\TelebetReport\ExRptEasyBetMth.cs" />
     <Compile Include="Infos\Report\TelebetReport\ExRptTelbetConfirm.cs" />
