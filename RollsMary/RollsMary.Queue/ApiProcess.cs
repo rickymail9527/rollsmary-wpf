@@ -703,6 +703,17 @@ namespace RollsMary.Queue {
                     }
                     ProcessCustwinlossOpenSMSCRM(pAgentCodeIn, pCompNo, pGuid, pLangCd);
                     break;
+                case "ROLLEX_WELCOMESMS":
+                    pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                    spParamLst = pData.wSpParam.Split(',');
+
+                    foreach (string spParam in spParamLst) {
+                        if (spParam.StartsWith("@pAgentCodeIn")) {
+                            pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                        }
+                    }
+                    ProcessRollexWelcomeSMS(pAgentCodeIn);
+                    break;
             }
         }
 

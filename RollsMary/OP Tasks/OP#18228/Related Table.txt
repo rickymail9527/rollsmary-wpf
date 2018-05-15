@@ -1,0 +1,566 @@
+﻿1.更新表mCountryDtl 的 wCSuffix  由nvarchar(10) 改為 nvarchar(20)
+
+2.insert data into mCountry （可以用SQL Compare工具）
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mCountry WHERE wCountryCode = 'DMA')
+BEGIN
+	INSERT INTO dbo.mCountry (RowID,
+							 wCountryCode,
+						   wCName,
+						   wEName,
+						   wDialCode,
+						   wSeqNo )
+	VALUES (
+	'99000000010200',
+			'DMA',  -- wCountryCode - char(3)
+			 N'多米尼克國', -- wCName - nvarchar(100)
+			 'Commonwealth of Dominica',  -- wEName - varchar(100)
+			 767,   -- wDialCode - int
+			 10    -- wSeqNo - int
+		)
+END
+
+3.update data into mCountryDtl，記得Restart Sequence中mCountryDtl,或者可以用SQL Data Compare工具，這樣才能保證Data一樣
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'壯族自治區' WHERE wCountryDtlCode = '10000000010020' AND wCName = N'廣西' AND wRefRID = 99000000010032
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族自治區' WHERE wCountryDtlCode = '10000000010029' AND wCName = N'寧夏' AND wRefRID = 99000000010032
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'維吾爾自治區' WHERE wCountryDtlCode = '10000000010030' AND wCName = N'新疆' AND wRefRID = 99000000010032
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'土家族自治縣' WHERE wCountryDtlCode = '10000000010118' AND wCName = N'石柱' AND wRefRID = 10000000010003
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'土家族苗族自治縣' WHERE wCountryDtlCode = '10000000010119' AND wCName = N'秀山' AND wRefRID = 10000000010003
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'土家族苗族自治縣' WHERE wCountryDtlCode = '10000000010120' AND wCName = N'酉陽' AND wRefRID = 10000000010003
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'苗族土家族自治縣' WHERE wCountryDtlCode = '10000000010121' AND wCName = N'彭水' AND wRefRID = 10000000010003
+
+DELETE FROM dbo.mCountryDtl WHERE wCountryDtlCode = '10000000010036' AND wCName = N'崇文' AND wRefRID = 10000000010000
+
+DELETE FROM dbo.mCountryDtl WHERE wCountryDtlCode = '10000000010037' AND wCName = N'宣武' AND wRefRID = 10000000010000
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'區' WHERE wCountryDtlCode = '10000000010056' AND wCName = N'河北' AND wRefRID = 10000000010001
+
+DELETE FROM dbo.mCountryDtl WHERE wCountryDtlCode = '10000000014576' AND wCName = N'閘北' AND wRefRID = 10000000010002
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'市' WHERE wCountryDtlCode = '10000000010168' AND wCName = N'朝陽' AND wRefRID = 10000000010007
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'土家族苗族自治州' WHERE wCountryDtlCode = '10000000010299' AND wCName = N'恩施' AND wRefRID = 10000000010017
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'土家族苗族自治州' WHERE wCountryDtlCode = '10000000010317' AND wCName = N'湘西' AND wRefRID = 10000000010018
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'市' WHERE wCountryDtlCode = '10000000010171' AND wCName = N'吉林' AND wRefRID = 10000000010008
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'朝鮮族自治州' WHERE wCountryDtlCode = '10000000010178' AND wCName = N'延邊' AND wRefRID = 10000000010008
+
+----需要check 是否要Set wLevel = 3
+UPDATE dbo.mCountryDtl SET wRefRID = 10000000010171,wLevel = 3 WHERE wRefRID = 10000000010008 AND
+wCountryDtlCode IN ('10000000011999','10000000012000','10000000012001','10000000012002','10000000012003','10000000012004','10000000012005','10000000012006','10000000012007') AND wCName IN (N'昌邑',N'龍潭',N'船營',N'豐滿',N'永吉',N'樺甸',N'蛟河',N'舒蘭',N'磐石')
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'市' WHERE wCountryDtlCode = '10000000010422' AND wCName = N'那曲' AND wRefRID = 10000000010025
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'布依族苗族自治州' WHERE wCountryDtlCode = '10000000010399' AND wCName = N'黔西南' AND wRefRID = 10000000010023
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'苗族侗族自治州' WHERE wCountryDtlCode = '10000000010400' AND wCName = N'黔東南' AND wRefRID = 10000000010023
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'布依族苗族自治州' WHERE wCountryDtlCode = '10000000010401' AND wCName = N'黔南' AND wRefRID = 10000000010023
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'藏族自治州' WHERE wCountryDtlCode = '10000000010451' AND wCName = N'海北' AND wRefRID = 10000000010028
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'藏族自治州' WHERE wCountryDtlCode = '10000000010452' AND wCName = N'黃南' AND wRefRID = 10000000010028
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'藏族自治州' WHERE wCountryDtlCode = '10000000010453' AND wCName = N'海南' AND wRefRID = 10000000010028
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'藏族自治州' WHERE wCountryDtlCode = '10000000010454' AND wCName = N'果洛' AND wRefRID = 10000000010028
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'藏族自治州' WHERE wCountryDtlCode = '10000000010455' AND wCName = N'玉樹' AND wRefRID = 10000000010028
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'蒙古族藏族自治州' WHERE wCountryDtlCode = '10000000010456' AND wCName = N'海西' AND wRefRID = 10000000010028
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'市' WHERE wCountryDtlCode = '10000000010491' AND wCName = N'桃園' AND wRefRID = 10000000010031
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'縣' WHERE wCountryDtlCode = '10000000010487' AND wCName = N'新竹' AND wRefRID = 10000000010031
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'縣' WHERE wCountryDtlCode = '10000000010488' AND wCName = N'嘉義' AND wRefRID = 10000000010031
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族自治州' WHERE wCountryDtlCode = '10000000010447' AND wCName = N'臨夏' AND wRefRID = 10000000010027
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'藏族自治州' WHERE wCountryDtlCode = '10000000010448' AND wCName = N'甘南' AND wRefRID = 10000000010027
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'藏族羌族自治州' WHERE wCountryDtlCode = '10000000010390' AND wCName = N'阿壩' AND wRefRID = 10000000010022
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'藏族自治州' WHERE wCountryDtlCode = '10000000010391' AND wCName = N'甘孜' AND wRefRID = 10000000010022
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族自治州' WHERE wCountryDtlCode = '10000000010392' AND wCName = N'涼山' AND wRefRID = 10000000010022
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族自治州' WHERE wCountryDtlCode = '10000000010466' AND wCName = N'昌吉' AND wRefRID = 10000000010030
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'蒙古自治州' WHERE wCountryDtlCode = '10000000010467' AND wCName = N'博爾塔拉' AND wRefRID = 10000000010030
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'蒙古自治州' WHERE wCountryDtlCode = '10000000010468' AND wCName = N'巴音郭楞' AND wRefRID = 10000000010030
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'柯爾克孜自治州' WHERE wCountryDtlCode = '10000000010470' AND wCName = N'克孜勒蘇' AND wRefRID = 10000000010030
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'哈薩克自治州' WHERE wCountryDtlCode = '10000000010473' AND wCName = N'伊犁' AND wRefRID = 10000000010030
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族自治州' WHERE wCountryDtlCode = '10000000010409' AND wCName = N'楚雄' AND wRefRID = 10000000010024
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'哈尼族彝族自治州' WHERE wCountryDtlCode = '10000000010410' AND wCName = N'紅河' AND wRefRID = 10000000010024
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'壯族苗族自治州' WHERE wCountryDtlCode = '10000000010411' AND wCName = N'文山' AND wRefRID = 10000000010024
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'傣族自治州' WHERE wCountryDtlCode = '10000000010412' AND wCName = N'西雙版納' AND wRefRID = 10000000010024
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'白族自治州' WHERE wCountryDtlCode = '10000000010413' AND wCName = N'大理' AND wRefRID = 10000000010024
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'傣族景頗族自治州' WHERE wCountryDtlCode = '10000000010414' AND wCName = N'德宏' AND wRefRID = 10000000010024
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'傈僳族自治州' WHERE wCountryDtlCode = '10000000010415' AND wCName = N'怒江' AND wRefRID = 10000000010024
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'藏族自治州' WHERE wCountryDtlCode = '10000000010416' AND wCName = N'迪慶' AND wRefRID = 10000000010024
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'黎族自治縣' WHERE wCountryDtlCode = '10000000010366' AND wCName = N'白沙' AND wRefRID = 10000000010021
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'黎族自治縣' WHERE wCountryDtlCode = '10000000010367' AND wCName = N'昌江' AND wRefRID = 10000000010021
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'黎族自治縣' WHERE wCountryDtlCode = '10000000010368' AND wCName = N'樂東' AND wRefRID = 10000000010021
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'黎族自治縣' WHERE wCountryDtlCode = '10000000010369' AND wCName = N'陵水' AND wRefRID = 10000000010021
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'黎族苗族自治縣' WHERE wCountryDtlCode = '10000000010370' AND wCName = N'保亭' AND wRefRID = 10000000010021
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'黎族苗族自治縣' WHERE wCountryDtlCode = '10000000010371' AND wCName = N'瓊中' AND wRefRID = 10000000010021
+
+DELETE FROM dbo.mCountryDtl WHERE wRefRID = 10000000010021 AND wCountryDtlCode IN ('10000000013995','10000000013996','10000000013997','10000000013998','10000000013999') AND wCName IN (N'共和',N'同德',N'貴德',N'興海',N'貴南')
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'縣' WHERE wCountryDtlCode = '10000000010718' AND wCName = N'大同' AND wRefRID = 10000000010134
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'縣' WHERE wCountryDtlCode = '10000000010726' AND wCName = N'長治' AND wRefRID = 10000000010136
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族自治縣' WHERE wCountryDtlCode = '10000000010672' AND wCName = N'孟村' AND wRefRID = 10000000010130
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族自治縣' WHERE wCountryDtlCode = '10000000010684' AND wCName = N'大廠' AND wRefRID = 10000000010131
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'滿族自治縣' WHERE wCountryDtlCode = '10000000010569' AND wCName = N'青龍' AND wRefRID = 10000000010124
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'區',wCName = N'曹妃甸',wEName = 'caofeidian' WHERE wCountryDtlCode = '10000000010563' AND wCName = N'唐海' AND wRefRID = 10000000010123
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'縣' WHERE wCountryDtlCode = '10000000010653' AND wCName = N'承德' AND wRefRID = 10000000010129
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'滿族自治縣' WHERE wCountryDtlCode = '10000000010658' AND wCName = N'豐寧' AND wRefRID = 10000000010129
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'滿族自治縣' WHERE wCountryDtlCode = '10000000010659' AND wCName = N'寬城' AND wRefRID = 10000000010129
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'滿族蒙古族自治縣' WHERE wCountryDtlCode = '10000000010660' AND wCName = N'圍場' AND wRefRID = 10000000010129
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'縣' WHERE wCountryDtlCode = '10000000010991' AND wCName = N'遼陽' AND wRefRID = 10000000010165
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'滿族自治縣' WHERE wCountryDtlCode = '10000000010946' AND wCName = N'岫巖' AND wRefRID = 10000000010158
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'蒙古族自治縣' WHERE wCountryDtlCode = '10000000010985' AND wCName = N'阜新' AND wRefRID = 10000000010164
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'滿族自治縣' WHERE wCountryDtlCode = '10000000010959' AND wCName = N'本溪' AND wRefRID = 10000000010160
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'滿族自治縣' WHERE wCountryDtlCode = '10000000010960' AND wCName = N'桓仁' AND wRefRID = 10000000010160
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'滿族自治縣' WHERE wCountryDtlCode = '10000000010953' AND wCName = N'新賓' AND wRefRID = 10000000010159
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'滿族自治縣' WHERE wCountryDtlCode = '10000000010954' AND wCName = N'清原' AND wRefRID = 10000000010159
+
+DECLARE @sThisTableName VARCHAR(50) = 'mCountryDtl',
+  @sRowID BIGINT
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010168, -- wRefRID - bigint
+         N'雙塔', -- wCName - nvarchar(100)
+         'shuangta', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'區'  -- wCSuffix - nvarchar(20)
+         )
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010168, -- wRefRID - bigint
+         N'龍城', -- wCName - nvarchar(100)
+         'longcheng', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'區'  -- wCSuffix - nvarchar(20)
+         )
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010168, -- wRefRID - bigint
+         N'朝陽', -- wCName - nvarchar(100)
+         'chaoyang', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'縣'  -- wCSuffix - nvarchar(20)
+         )
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010168, -- wRefRID - bigint
+         N'建平', -- wCName - nvarchar(100)
+         'jianping', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'縣'  -- wCSuffix - nvarchar(20)
+         )
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010168, -- wRefRID - bigint
+         N'喀喇沁左翼', -- wCName - nvarchar(100)
+         'kalaqinzuoyi', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'蒙古族自治縣'  -- wCSuffix - nvarchar(20)
+         )
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010168, -- wRefRID - bigint
+         N'北票', -- wCName - nvarchar(100)
+         'beipiao', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'市'  -- wCSuffix - nvarchar(20)
+         )
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010168, -- wRefRID - bigint
+         N'凌源', -- wCName - nvarchar(100)
+         'lingyuan', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'市'  -- wCSuffix - nvarchar(20)
+         )
+
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'滿族自治縣' WHERE wCountryDtlCode = '10000000010964' AND wCName = N'寬甸' AND wRefRID = 10000000010161
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'朝鮮族自治縣' WHERE wCountryDtlCode = '10000000012058' AND wCName = N'長白' AND wRefRID = 10000000010175
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'達斡爾族區',wCName = N'梅裡斯' WHERE wCountryDtlCode = '10000000012102' AND wCName = N'梅裏斯' AND wRefRID = 10000000010180
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'滿族自治縣' WHERE wCountryDtlCode = '10000000012040' AND wCName = N'伊通' AND wRefRID = 10000000010172
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'蒙古族自治縣' WHERE wCountryDtlCode = '10000000012145' AND wCName = N'杜爾伯特' AND wRefRID = 10000000010184
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'傈僳族自治縣' WHERE wCountryDtlCode = '10000000013822' AND wCName = N'維西' AND wRefRID = 10000000010416
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族自治縣' WHERE wCountryDtlCode = '10000000013800' AND wCName = N'漾濞' AND wRefRID = 10000000010413
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族自治縣' WHERE wCountryDtlCode = '10000000013804' AND wCName = N'南澗' AND wRefRID = 10000000010413
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族回族自治縣' WHERE wCountryDtlCode = '10000000013805' AND wCName = N'巍山' AND wRefRID = 10000000010413
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'獨龍族怒族自治縣' WHERE wCountryDtlCode = '10000000013818' AND wCName = N'貢山' AND wRefRID = 10000000010415
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'白族普米族自治縣' WHERE wCountryDtlCode = '10000000013819' AND wCName = N'蘭坪' AND wRefRID = 10000000010415
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'市' WHERE wCountryDtlCode = '10000000013788' AND wCName = N'文山' AND wRefRID = 10000000010411
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'苗族瑤族傣族自治縣' WHERE wCountryDtlCode = '10000000013785' AND wCName = N'金平' AND wRefRID = 10000000010410
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'苗族自治縣' WHERE wCountryDtlCode = '10000000013787' AND wCName = N'河口' AND wRefRID = 10000000010410
+
+UPDATE dbo.mCountryDtl SET wCName = N'箇舊' WHERE wCountryDtlCode = '10000000013775' AND wCName = N'個舊' AND wRefRID = 10000000010410
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'苗族自治縣' WHERE wCountryDtlCode = '10000000013778' AND wCName = N'屏邊' AND wRefRID = 10000000010410
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'哈尼族彝族自治縣' WHERE wCountryDtlCode = '10000000013748' AND wCName = N'寧洱' AND wRefRID = 10000000010407
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'哈尼族自治縣' WHERE wCountryDtlCode = '10000000013749' AND wCName = N'墨江' AND wRefRID = 10000000010407
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族自治縣' WHERE wCountryDtlCode = '10000000013750' AND wCName = N'景東' AND wRefRID = 10000000010407
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'傣族彝族自治縣' WHERE wCountryDtlCode = '10000000013751' AND wCName = N'景谷' AND wRefRID = 10000000010407
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族哈尼族拉祜族自治縣' WHERE wCountryDtlCode = '10000000013752' AND wCName = N'鎮沅' AND wRefRID = 10000000010407
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'哈尼族彝族自治縣' WHERE wCountryDtlCode = '10000000013753' AND wCName = N'江城' AND wRefRID = 10000000010407
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'傣族拉祜族佤族自治縣' WHERE wCountryDtlCode = '10000000013754' AND wCName = N'孟連' AND wRefRID = 10000000010407
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'拉祜族自治縣' WHERE wCountryDtlCode = '10000000013755' AND wCName = N'瀾滄' AND wRefRID = 10000000010407
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'佤族自治縣' WHERE wCountryDtlCode = '10000000013756' AND wCName = N'西盟' AND wRefRID = 10000000010407
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'納西族自治縣' WHERE wCountryDtlCode = '10000000013743' AND wCName = N'玉龍' AND wRefRID = 10000000010406
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族自治縣' WHERE wCountryDtlCode = '10000000013746' AND wCName = N'寧蒗' AND wRefRID = 10000000010406
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族自治縣' WHERE wCountryDtlCode = '10000000013728' AND wCName = N'峨山' AND wRefRID = 10000000010404
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族傣族自治縣' WHERE wCountryDtlCode = '10000000013729' AND wCName = N'新平' AND wRefRID = 10000000010404
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'哈尼族彝族傣族自治縣' WHERE wCountryDtlCode = '10000000013730' AND wCName = N'元江' AND wRefRID = 10000000010404
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族自治縣' WHERE wCountryDtlCode = '10000000013708' AND wCName = N'石林' AND wRefRID = 10000000010402
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族苗族自治縣' WHERE wCountryDtlCode = '10000000013710' AND wCName = N'祿勸' AND wRefRID = 10000000010402
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族彝族自治縣' WHERE wCountryDtlCode = '10000000013711' AND wCName = N'尋甸' AND wRefRID = 10000000010402
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010394, -- wRefRID - bigint
+         N'盤州', -- wCName - nvarchar(100)
+         'panzhou', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'市'  -- wCSuffix - nvarchar(20)
+         )
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'仡佬族苗族自治縣' WHERE wCountryDtlCode = '10000000013631' AND wCName = N'道真' AND wRefRID = 10000000010395
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'仡佬族苗族自治縣' WHERE wCountryDtlCode = '10000000013632' AND wCName = N'務川' AND wRefRID = 10000000010395
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'布依族苗族自治縣' WHERE wCountryDtlCode = '10000000013642' AND wCName = N'鎮寧' AND wRefRID = 10000000010396
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'布依族苗族自治縣' WHERE wCountryDtlCode = '10000000013643' AND wCName = N'關嶺' AND wRefRID = 10000000010396
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'苗族布依族自治縣' WHERE wCountryDtlCode = '10000000013644' AND wCName = N'紫雲' AND wRefRID = 10000000010396
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'水族自治縣' WHERE wCountryDtlCode = '10000000013698' AND wCName = N'三都' AND wRefRID = 10000000010401
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族回族苗族自治縣' WHERE wCountryDtlCode = '10000000013651' AND wCName = N'威寧' AND wRefRID = 10000000010397
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'侗族自治縣' WHERE wCountryDtlCode = '10000000013656' AND wCName = N'玉屏' AND wRefRID = 10000000010398
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'土家族苗族自治縣' WHERE wCountryDtlCode = '10000000013659' AND wCName = N'印江' AND wRefRID = 10000000010398
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'土家族自治縣' WHERE wCountryDtlCode = '10000000013661' AND wCName = N'沿河' AND wRefRID = 10000000010398
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'苗族自治縣' WHERE wCountryDtlCode = '10000000013662' AND wCName = N'松桃' AND wRefRID = 10000000010398
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'區',wCName = N'色尼' WHERE wCountryDtlCode = '10000000013878' AND wCName = N'那曲' AND wRefRID = 10000000010422
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'市' WHERE wCountryDtlCode = '10000000013981' AND wCName = N'神木' AND wRefRID = 10000000010432
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族自治縣' WHERE wCountryDtlCode = '10000000014052' AND wCName = N'張家川' AND wRefRID = 10000000010439
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'藏族自治縣' WHERE wCountryDtlCode = '10000000014056' AND wCName = N'天祝' AND wRefRID = 10000000010440
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'固族自治縣' WHERE wCountryDtlCode = '10000000014058' AND wCName = N'肅南' AND wRefRID = 10000000010441
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'蒙古族自治縣' WHERE wCountryDtlCode = '10000000014073' AND wCName = N'肅北' AND wRefRID = 10000000010443
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'哈薩克族自治縣' WHERE wCountryDtlCode = '10000000014074' AND wCName = N'阿克塞' AND wRefRID = 10000000010443
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'保安族東鄉族撒拉族自治縣' WHERE wCountryDtlCode = '10000000014108' AND wCName = N'積石山' AND wRefRID = 10000000010447
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'佘族自治縣' WHERE wCountryDtlCode = '10000000012393' AND wCName = N'景寧' AND wRefRID = 10000000010215
+
+DELETE FROM dbo.mCountryDtl WHERE wCountryDtlCode = '10000000012604' AND wCName = N'九江' AND wRefRID = 10000000010244
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族區' WHERE wCountryDtlCode = '10000000012834' AND wCName = N'順河' AND wRefRID = 10000000010270
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族區' WHERE wCountryDtlCode = '10000000012823' AND wCName = N'管城' AND wRefRID = 10000000010269
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族區' WHERE wCountryDtlCode = '10000000012844' AND wCName = N'瀍河' AND wRefRID = 10000000010271
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'壯族瑤族自治縣' WHERE wCountryDtlCode = '10000000013299' AND wCName = N'連山' AND wRefRID = 10000000010333
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'瑤族自治縣' WHERE wCountryDtlCode = '10000000013300' AND wCName = N'連南' AND wRefRID = 10000000010333
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'瑤族自治縣' WHERE wCountryDtlCode = '10000000013215' AND wCName = N'乳源' AND wRefRID = 10000000010319
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'' WHERE wCountryDtlCode = '10000000013282' AND wCName = N'城區' AND wRefRID = 10000000010330
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'苗族自治縣' WHERE wCountryDtlCode = '10000000013179' AND wCName = N'麻陽' AND wRefRID = 10000000010315
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'侗族自治縣' WHERE wCountryDtlCode = '10000000013180' AND wCName = N'新晃' AND wRefRID = 10000000010315
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'侗族自治縣' WHERE wCountryDtlCode = '10000000013181' AND wCName = N'芷江' AND wRefRID = 10000000010315
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'苗族侗族自治縣' WHERE wCountryDtlCode = '10000000013182' AND wCName = N'靖州' AND wRefRID = 10000000010315
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'侗族自治縣' WHERE wCountryDtlCode = '10000000013183' AND wCName = N'通道' AND wRefRID = 10000000010315
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'土家族自治縣' WHERE wCountryDtlCode = '10000000013013' AND wCName = N'長陽' AND wRefRID = 10000000010290
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'土家族自治縣' WHERE wCountryDtlCode = '10000000013014' AND wCName = N'五峰' AND wRefRID = 10000000010290
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010294, -- wRefRID - bigint
+         N'孝昌', -- wCName - nvarchar(100)
+         'xiaochang', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'縣'  -- wCSuffix - nvarchar(20)
+         )
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'瑤族自治縣' WHERE wCountryDtlCode = '10000000013172' AND wCName = N'江華' AND wRefRID = 10000000010314
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族土族自治縣' WHERE wCountryDtlCode = '10000000014121' AND wCName = N'大通' AND wRefRID = 10000000010449
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'蒙古族自治縣' WHERE wCountryDtlCode = '10000000014137' AND wCName = N'河南' AND wRefRID = 10000000010452
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010455, -- wRefRID - bigint
+         N'稱多', -- wCName - nvarchar(100)
+         'chenduo', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'縣'  -- wCSuffix - nvarchar(20)
+         )
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族土族自治縣' WHERE wCountryDtlCode = '10000000014126' AND wCName = N'民和' AND wRefRID = 10000000010450
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'土族自治縣' WHERE wCountryDtlCode = '10000000014127' AND wCName = N'互助' AND wRefRID = 10000000010450
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族自治縣' WHERE wCountryDtlCode = '10000000014128' AND wCName = N'化隆' AND wRefRID = 10000000010450
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'撒拉族自治縣' WHERE wCountryDtlCode = '10000000014129' AND wCName = N'循化' AND wRefRID = 10000000010450
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族自治縣' WHERE wCountryDtlCode = '10000000014130' AND wCName = N'門源' AND wRefRID = 10000000010451
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'藏族自治州' WHERE wCountryDtlCode = '10000000010453' AND wCName = N'海南' AND wRefRID = 10000000010028
+
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010453, -- wRefRID - bigint
+         N'共和', -- wCName - nvarchar(100)
+         'gonghe', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'縣'  -- wCSuffix - nvarchar(20)
+         )
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010453, -- wRefRID - bigint
+         N'同德', -- wCName - nvarchar(100)
+         'tongde', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'縣'  -- wCSuffix - nvarchar(20)
+         )
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010453, -- wRefRID - bigint
+         N'貴德', -- wCName - nvarchar(100)
+         'guide', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'縣'  -- wCSuffix - nvarchar(20)
+         )
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010453, -- wRefRID - bigint
+         N'興海', -- wCName - nvarchar(100)
+         'xinghai', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'縣'  -- wCSuffix - nvarchar(20)
+         )
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010453, -- wRefRID - bigint
+         N'貴南', -- wCName - nvarchar(100)
+         'guinan', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'縣'  -- wCSuffix - nvarchar(20)
+         )
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'達斡爾族自治旗' WHERE wCountryDtlCode = '10000000010868' AND wCName = N'莫力達瓦' AND wRefRID = 10000000010150
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'哈薩克自治縣',wCName = N'巴里坤' WHERE wCountryDtlCode = '10000000014195' AND wCName = N'巴裏坤' AND wRefRID = 10000000010465
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'回族自治縣' WHERE wCountryDtlCode = '10000000014213' AND wCName = N'焉耆' AND wRefRID = 10000000010468
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'塔吉克自治縣' WHERE wCountryDtlCode = '10000000014241' AND wCName = N'塔什庫爾幹' AND wRefRID = 10000000010471
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'蒙古自治縣' WHERE wCountryDtlCode = '10000000014267' AND wCName = N'和布克賽爾' AND wRefRID = 10000000010474
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'苗族自治縣' WHERE wCountryDtlCode = '10000000013337' AND wCName = N'融水' AND wRefRID = 10000000010340
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'侗族自治縣' WHERE wCountryDtlCode = '10000000013338' AND wCName = N'三江' AND wRefRID = 10000000010340
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'各族自治縣' WHERE wCountryDtlCode = '10000000013351' AND wCName = N'龍勝' AND wRefRID = 10000000010341
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'瑤族自治縣' WHERE wCountryDtlCode = '10000000013355' AND wCName = N'恭城' AND wRefRID = 10000000010341
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'各族自治縣' WHERE wCountryDtlCode = '10000000013397' AND wCName = N'隆林' AND wRefRID = 10000000010348
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'瑤族自治縣' WHERE wCountryDtlCode = '10000000013401' AND wCName = N'富川' AND wRefRID = 10000000010349
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'仫佬族自治縣' WHERE wCountryDtlCode = '10000000013407' AND wCName = N'羅城' AND wRefRID = 10000000010350
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'毛南族自治縣' WHERE wCountryDtlCode = '10000000013408' AND wCName = N'環江' AND wRefRID = 10000000010350
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'瑤族自治縣' WHERE wCountryDtlCode = '10000000013409' AND wCName = N'巴馬' AND wRefRID = 10000000010350
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'瑤族自治縣' WHERE wCountryDtlCode = '10000000013410' AND wCName = N'都安' AND wRefRID = 10000000010350
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'瑤族自治縣' WHERE wCountryDtlCode = '10000000013411' AND wCName = N'大化' AND wRefRID = 10000000010350
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'瑤族自治縣' WHERE wCountryDtlCode = '10000000013417' AND wCName = N'金秀' AND wRefRID = 10000000010351
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'羌族自治縣' WHERE wCountryDtlCode = '10000000013480' AND wCName = N'北川' AND wRefRID = 10000000010377
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'市' WHERE wCountryDtlCode = '10000000013499' AND wCName = N'隆昌' AND wRefRID = 10000000010380
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族自治縣' WHERE wCountryDtlCode = '10000000013508' AND wCName = N'峨邊' AND wRefRID = 10000000010381
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'彝族自治縣' WHERE wCountryDtlCode = '10000000013509' AND wCName = N'馬邊' AND wRefRID = 10000000010381
+
+EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+INSERT INTO dbo.mCountryDtl (RowID, wCountryDtlCode, wRefRID, wCName, wEName, wLevel, wCSuffix)
+VALUES  (@sRowID, -- RowID - bigint
+         CAST(@sRowID AS VARCHAR(14)), -- wCountryDtlCode - varchar(14)
+         10000000010388, -- wRefRID - bigint
+         N'恩陽', -- wCName - nvarchar(100)
+         'enyang', -- wEName - varchar(100)
+         3, -- wLevel - int
+         N'區'  -- wCSuffix - nvarchar(20)
+         )
+
+UPDATE dbo.mCountryDtl SET wCSuffix = N'藏族自治縣',wCName = N'木裡' WHERE wCountryDtlCode = '10000000013595' AND wCName = N'木裏' AND wRefRID = 10000000010392
+
+ALTER TABLE dbo.mCountryDtl ALTER COLUMN wCSuffix NVARCHAR(20) NOT NULL

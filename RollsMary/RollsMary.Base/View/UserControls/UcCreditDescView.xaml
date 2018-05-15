@@ -1274,8 +1274,9 @@
                 <StackPanel Orientation="Horizontal" Visibility="{Binding VisFoodDrinkV2}">
                     <Grid Margin="5,5,5,0">
                         <Grid.RowDefinitions>
-                            <RowDefinition />
-                            <RowDefinition />
+                            <RowDefinition Height ="31.5"/>
+                            <RowDefinition Height ="32.5"/>
+                            <RowDefinition Height ="33"/>
                             <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
@@ -1468,7 +1469,7 @@
                             Grid.Row="12"
                             Grid.Column="1"
                             Style="{StaticResource Border_Top_Right}">
-                            <TextBlock VerticalAlignment="Center" Text="{x:Static lang:Lang.txtCardExp}" />
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static lang:Lang.txtBPointExp}" />
                         </Border>
 
                         <Border
@@ -1478,17 +1479,33 @@
                             <TextBlock
                                 VerticalAlignment="Center"
                                 Style="{StaticResource TextStyle_AgentSummary_Label}"
-                                Text="=" />
+                                Text="-" />
                         </Border>
                         <Border
                             Grid.Row="13"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <TextBlock VerticalAlignment="Center" Text="{x:Static lang:Lang.txtCardExp}" />
+                        </Border>
+
+                        <Border
+                            Grid.Row="14"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource TextStyle_AgentSummary_Label}"
+                                Text="=" />
+                        </Border>
+                        <Border
+                            Grid.Row="14"
                             Grid.Column="1"
                             Style="{StaticResource Border_Top_Right}">
                             <TextBlock VerticalAlignment="Center" Text="{x:Static lang:Lang.txtExceedExp}" />
                         </Border>
 
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="0"
                             Style="{StaticResource Boder_Top_Left}">
                             <TextBlock
@@ -1497,7 +1514,7 @@
                                 Text="=" />
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="1"
                             Style="{StaticResource Border_Top_Right}">
                             <TextBlock VerticalAlignment="Center" Text="{x:Static lang:Lang.txtTotalPointSettle}" />
@@ -1506,19 +1523,20 @@
 
                     <Grid Margin="5,5,5,0">
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="32*" />
-                            <RowDefinition Height="32*" />
-                            <RowDefinition Height="32*" />
-                            <RowDefinition Height="32*" />
-                            <RowDefinition Height="32*" />
-                            <RowDefinition Height="32*" />
-                            <RowDefinition Height="32*" />
-                            <RowDefinition Height="32*" />
-                            <RowDefinition Height="32*" />
-                            <RowDefinition Height="32*" />
-                            <RowDefinition Height="31*" />
-                            <RowDefinition Height="32*" />
-                            <RowDefinition Height="31*" />
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
                             <RowDefinition Height="0" />
                             <RowDefinition Height="0" />
                         </Grid.RowDefinitions>
@@ -2396,6 +2414,51 @@
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
                                 <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="1"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="2"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_HKD.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="3"
+                            Style="{StaticResource Border_Top_Right}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wMacau_CNY.wAmount_NonShare, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="0"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
                                     Text="{Binding FDBS_V2_CUR_EXP_CARD_wMacau_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
@@ -2414,7 +2477,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="1"
                             Style="{StaticResource Border_Top_Right}">
                             <DockPanel LastChildFill="False">
@@ -2437,7 +2500,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="2"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -2460,7 +2523,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="3"
                             Style="{StaticResource Border_Top_Right}">
                             <DockPanel LastChildFill="False">
@@ -2484,7 +2547,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="0"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -2492,7 +2555,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="1"
                             Style="{StaticResource Border_Top_Right}">
                             <DockPanel LastChildFill="False">
@@ -2500,7 +2563,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="2"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -2508,7 +2571,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="3"
                             Style="{StaticResource Border_Top_Right}">
                             <DockPanel LastChildFill="False">
@@ -2517,7 +2580,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="0"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -2525,7 +2588,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="1"
                             Style="{StaticResource Border_Top_Right}">
                             <DockPanel LastChildFill="False">
@@ -2533,7 +2596,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="2"
                             Style="{StaticResource Boder_Top_Left}">
                             <DockPanel LastChildFill="False">
@@ -2541,7 +2604,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="3"
                             Style="{StaticResource Border_Top_Right}">
                             <DockPanel LastChildFill="False">
@@ -2553,6 +2616,7 @@
 
                     <Grid Margin="5,5,5,0">
                         <Grid.RowDefinitions>
+                            <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
@@ -3488,6 +3552,58 @@
                             <DockPanel LastChildFill="False">
 
                                 <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_PHP.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="1"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="2"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="3"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wPhilips_TWD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="0"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
                                     Text="{Binding FDBS_V2_CUR_EXP_CARD_wPhilips_PHP.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
@@ -3506,7 +3622,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -3531,7 +3647,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -3556,7 +3672,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -3581,7 +3697,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="0"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -3591,7 +3707,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -3601,7 +3717,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -3611,7 +3727,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -3622,7 +3738,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="0"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -3632,7 +3748,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -3642,7 +3758,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -3652,7 +3768,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="3"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -3667,6 +3783,7 @@
 
                     <Grid Margin="5,5,5,0">
                         <Grid.RowDefinitions>
+                            <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
@@ -4426,6 +4543,46 @@
                             <DockPanel LastChildFill="False">
 
                                 <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wAust_AUD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="1"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wAust_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="2"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wAust_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="0"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
                                     Text="{Binding FDBS_V2_CUR_EXP_CARD_wAust_AUD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
@@ -4444,7 +4601,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -4469,7 +4626,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -4495,7 +4652,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="0"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -4505,7 +4662,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -4515,7 +4672,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -4526,7 +4683,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="0"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -4536,7 +4693,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -4546,7 +4703,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -4559,6 +4716,7 @@
 
                     <Grid Margin="5,5,5,0">
                         <Grid.RowDefinitions>
+                            <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
@@ -5052,6 +5210,33 @@
                             <DockPanel LastChildFill="False">
 
                                 <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wKorea_KRW.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="1"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wKorea_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="0"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
                                     Text="{Binding FDBS_V2_CUR_EXP_CARD_wKorea_KRW.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
@@ -5070,7 +5255,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -5096,7 +5281,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="0"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -5106,7 +5291,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -5117,7 +5302,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="0"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -5127,7 +5312,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -5142,6 +5327,7 @@
 
                     <Grid Margin="5,5,5,0">
                         <Grid.RowDefinitions>
+                            <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
@@ -5640,6 +5826,33 @@
                             <DockPanel LastChildFill="False">
 
                                 <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="1"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wVietnam_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="0"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
                                     Text="{Binding FDBS_V2_CUR_EXP_CARD_wVietnam_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
@@ -5658,7 +5871,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -5684,7 +5897,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="0"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -5694,7 +5907,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -5705,7 +5918,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="0"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -5715,7 +5928,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -5728,6 +5941,7 @@
 
                     <Grid Margin="5,5,5,0">
                         <Grid.RowDefinitions>
+                            <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
@@ -6487,6 +6701,46 @@
                             <DockPanel LastChildFill="False">
 
                                 <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="1"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_HKD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <Border
+                            Grid.Row="12"
+                            Grid.Column="2"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
+                                    Text="{Binding FDBS_V2_BPOINT_EXP_wCambo_CNY.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                    TextAlignment="Center">
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+
+                        <Border
+                            Grid.Row="13"
+                            Grid.Column="0"
+                            BorderThickness="1,0,1,1"
+                            Style="{StaticResource Boder_Top_Left}">
+                            <DockPanel LastChildFill="False">
+
+                                <TextBlock
                                     Style="{StaticResource TextStyle_Path}"
                                     Text="{Binding FDBS_V2_CUR_EXP_CARD_wCambo_USD.wAmount_Share, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     TextAlignment="Center">
@@ -6505,7 +6759,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -6530,7 +6784,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="12"
+                            Grid.Row="13"
                             Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -6556,7 +6810,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="0"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -6566,7 +6820,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -6576,7 +6830,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="13"
+                            Grid.Row="14"
                             Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -6587,7 +6841,7 @@
                         </Border>
 
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="0"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -6597,7 +6851,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="1"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
@@ -6607,7 +6861,7 @@
                             </DockPanel>
                         </Border>
                         <Border
-                            Grid.Row="14"
+                            Grid.Row="15"
                             Grid.Column="2"
                             BorderThickness="1,0,1,1"
                             Style="{StaticResource Boder_Top_Left}">
