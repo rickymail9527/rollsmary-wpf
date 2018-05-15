@@ -445,5 +445,16 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Manage_Contact")]
         GetMD_AgentDataAnalysis_V2_Manage_ContactRp GetMD_AgentDataAnalysis_V2_Manage_Contact(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEReturnMCommSet")]
+        GetEReturnMCommSetRp GetEReturnMCommSet(GetEReturnMCommSetRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetEReturnMCommSet")]
+        SetEReturnMCommSetRp SetEReturnMCommSet(SetEReturnMCommSetRt rt);
+
     }
 }
