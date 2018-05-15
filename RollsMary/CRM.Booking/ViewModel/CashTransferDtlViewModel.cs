@@ -1224,7 +1224,7 @@ namespace CRM.Booking.ViewModel {
                     wFxRate = 1,
                     wFxRateToHKD = UcAmountVM_To.wFxRate,
                     wRefNo = "",
-                    wRemark = "",
+                    wRemark = _Final_Remark,
                     wSysRemark = wSysRemark_Org,
                     ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" } //轉帳後一定係STORE_C
                 });
@@ -1250,7 +1250,7 @@ namespace CRM.Booking.ViewModel {
                 wFxRate = 1,
                 wFxRateToHKD = UcAmountVM_To.wFxRate,
                 wRefNo = "",
-                wRemark = "",
+                wRemark = _Final_Remark,
                 wSysRemark = wSysRemark_Org,
                 ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" } //轉帳後一定係STORE_C
             });
