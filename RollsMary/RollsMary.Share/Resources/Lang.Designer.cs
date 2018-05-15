@@ -43632,6 +43632,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 權限.
+        /// </summary>
+        public static string txtRole {
+            get {
+                return ResourceManager.GetString("txtRole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Director.
         /// </summary>
         public static string txtRole_Director_Team {

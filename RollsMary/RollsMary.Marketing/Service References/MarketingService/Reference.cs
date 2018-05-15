@@ -23,7 +23,7 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pStatusField;
+        private string pRoleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
@@ -39,14 +39,14 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pStatus {
+        public string pRole {
             get {
-                return this.pStatusField;
+                return this.pRoleField;
             }
             set {
-                if ((object.ReferenceEquals(this.pStatusField, value) != true)) {
-                    this.pStatusField = value;
-                    this.RaisePropertyChanged("pStatus");
+                if ((object.ReferenceEquals(this.pRoleField, value) != true)) {
+                    this.pRoleField = value;
+                    this.RaisePropertyChanged("pRole");
                 }
             }
         }
@@ -5417,7 +5417,16 @@ namespace RollsMary.Marketing.MarketingService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string YearMth_MonthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string YearMth_YearField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wCommRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRoleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStatusField;
@@ -5484,6 +5493,32 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string YearMth_Month {
+            get {
+                return this.YearMth_MonthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.YearMth_MonthField, value) != true)) {
+                    this.YearMth_MonthField = value;
+                    this.RaisePropertyChanged("YearMth_Month");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string YearMth_Year {
+            get {
+                return this.YearMth_YearField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.YearMth_YearField, value) != true)) {
+                    this.YearMth_YearField = value;
+                    this.RaisePropertyChanged("YearMth_Year");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wCommRate {
             get {
                 return this.wCommRateField;
@@ -5492,6 +5527,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wCommRateField.Equals(value) != true)) {
                     this.wCommRateField = value;
                     this.RaisePropertyChanged("wCommRate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRole {
+            get {
+                return this.wRoleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRoleField, value) != true)) {
+                    this.wRoleField = value;
+                    this.RaisePropertyChanged("wRole");
                 }
             }
         }

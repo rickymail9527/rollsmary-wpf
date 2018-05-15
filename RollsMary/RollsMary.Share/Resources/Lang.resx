@@ -27355,4 +27355,7 @@
   <data name="global_txtGatheringCertification" xml:space="preserve">
     <value>收款受領證書</value>
   </data>
+  <data name="txtRole" xml:space="preserve">
+    <value>權限</value>
+  </data>
 </root>
