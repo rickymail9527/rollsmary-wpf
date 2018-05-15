@@ -26243,7 +26243,7 @@
     <value>應酬原因</value>
   </data>
   <data name="txtPeriod" xml:space="preserve">
-    <value>時段</value>
+    <value>周期</value>
   </data>
   <data name="txtPurpose" xml:space="preserve">
     <value>效益</value>
@@ -26307,9 +26307,6 @@
   </data>
   <data name="typeACCOUNTINGSUPPORTCOMPLST_Report" xml:space="preserve">
     <value>支援各館分配表</value>
-  </data>
-  <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">
-    <value>股東分紅比例設定記錄</value>
   </data>
   <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">
     <value>轉碼倍數分紅記錄</value>
@@ -26424,9 +26421,6 @@
   </data>
   <data name="txtAccountingPeriod" xml:space="preserve">
     <value>會計周期</value>
-  </data>
-  <data name="txtPeriod" xml:space="preserve">
-    <value>周期</value>
   </data>
   <data name="txtGrpShareholder" xml:space="preserve">
     <value>集團股東線</value>
@@ -27279,5 +27273,8 @@
   </data>
   <data name="wTotalRealBFExpCard" xml:space="preserve">
     <value>總尚餘卡欠費(港幣)(萬)</value>
+  </data>
+  <data name="SMS_CRM_INV_CUSTWINLOSS_OPEN" xml:space="preserve">
+    <value>入場存貨提示</value>
   </data>
 </root>
