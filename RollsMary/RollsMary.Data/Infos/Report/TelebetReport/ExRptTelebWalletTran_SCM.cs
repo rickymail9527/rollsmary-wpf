@@ -38,8 +38,8 @@ namespace RollsMary.Data.Infos.Report {
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
-                _ws.Cells["B2"].Value = pCurrCode;
-                _ws.Cells["B3"].Value = pAgentCodeIn == "" ? Lang.txtAll : pAgentCode;
+                _ws.Cells["B2"].Value = string.IsNullOrEmpty(pCurrCode) ? Lang.txtAll : pCurrCode;
+                _ws.Cells["B3"].Value = string.IsNullOrEmpty(pAgentCodeIn) ? Lang.txtAll : pAgentCode;
                 //_ws.Cells["B4"].Value = ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATEMINUTE)) + " " + Lang.txtTo + " " + ((pTDate == null) ? Lang.txtLatest : pTDate.Value.ToString(ConstantString.STR_DATEMINUTE));
                 _ws.Cells["N2"].Value = __compMainName;
                 _ws.Cells["N3"].Value = Lang.global_txtTenk;
