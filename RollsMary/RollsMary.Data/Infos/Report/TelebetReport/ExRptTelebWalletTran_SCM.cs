@@ -66,12 +66,20 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["F" + _StartRow].Value = item.wCurrCode;
                             _ws.Cells["G" + _StartRow].Value = item.wRatio.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
                             _ws.Cells["H" + _StartRow].Value = ((item.wAmount ?? 0) / (decimal)10000.0).ToString("0.######");
+                            _ws.Cells["H" + _StartRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+
                             _ws.Cells["I" + _StartRow].Value = item.wSessionID;
                             _ws.Cells["J" + _StartRow].Value = item.wTelbCustomerID;
-                            _ws.Cells["K" + _StartRow].Value = ((item.wCapitalAmt ?? 0) / (decimal)10000.0).ToString("0.######");
-                            _ws.Cells["L" + _StartRow].Value = ((item.wWithdrawalAmt ?? 0) / (decimal)10000.0).ToString("0.######");
-                            _ws.Cells["M" + _StartRow].Value = ((item.wWinLoss ?? 0) / (decimal)10000.0).ToString("0.######");
-                            _ws.Cells["N" + _StartRow].Value = ((item.wPlayExitAmt ?? 0) / (decimal)10000.0).ToString("0.######");
+
+                            _ws.Cells["K" + _StartRow].Value = item.wCapitalAmt == null ? string.Empty : ((item.wCapitalAmt ?? 0) / (decimal)10000.0).ToString("0.######");
+                            _ws.Cells["K" + _StartRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                            _ws.Cells["L" + _StartRow].Value = item.wWithdrawalAmt == null ? string.Empty : ((item.wWithdrawalAmt ?? 0) / (decimal)10000.0).ToString("0.######");
+                            _ws.Cells["L" + _StartRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                            _ws.Cells["M" + _StartRow].Value = item.wWinLoss == null ? string.Empty : ((item.wWinLoss ?? 0) / (decimal)10000.0).ToString("0.######");
+                            _ws.Cells["M" + _StartRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+
+                            _ws.Cells["N" + _StartRow].Value = item.wPlayExitAmt == null ? string.Empty : ((item.wPlayExitAmt ?? 0) / (decimal)10000.0).ToString("0.######");
+                            _ws.Cells["N" + _StartRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                             _ws.Cells["O" + _StartRow].Value = item.wRemark;
                             _ws.Cells["P" + _StartRow].Value = item.wUpdByCName;
 
