@@ -830,7 +830,7 @@ namespace CRM.Booking.ViewModel {
             UcStrCounterAndAccountVM.IsInitState = false;
 
             if (!string.IsNullOrEmpty(BookingLeadingResultData.wTravelAgencyRid.ToString())) {
-                var _supplierlst = CRM.Share.Global.OptionLst.TravelAgencyList.GetLeadingTravelAgencyLst(isIncludeTerminate: false);
+                var _supplierlst = CRM.Share.Global.OptionLst.TravelAgency.GetLeadingTravelAgencyLst(false);
                 SelectedSupplier = _supplierlst.FirstOrDefault(dl => dl.Key == BookingLeadingResultData.wTravelAgencyRid.ToString());
             }
 
@@ -2253,7 +2253,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
         private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetLeadingTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetLeadingTravelAgencyLst(false);
         }
 
         private void LoadVocherLst(List<GeteVoucherResult> pResult) {

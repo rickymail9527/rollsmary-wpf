@@ -359,7 +359,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(isIncludeTerminate: true);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetTourGuideTravelAgencyLst(true);
         }
 
         private async Task LoadData() {

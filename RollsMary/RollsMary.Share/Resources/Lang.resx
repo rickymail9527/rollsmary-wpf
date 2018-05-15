@@ -13462,10 +13462,10 @@
     <value>公司</value>
   </data>
   <data name="typeCRM_CONTACTTRANDTL_Core" xml:space="preserve">
-    <value>約會記錄</value>
+    <value>約會/接觸</value>
   </data>
   <data name="typeCRM_CONTACTTRANLST_Core" xml:space="preserve">
-    <value>約會管理</value>
+    <value>約會/接觸</value>
   </data>
   <data name="typeCRM_CONTACTTRANUSRDTL_Core" xml:space="preserve">
     <value>參與員工</value>

@@ -34,7 +34,7 @@
             </StackPanel>
             <!--地區/館-->
             <StackPanel>
-                <uc:UcCompanyView DataContext="{Binding UcCompanyVM2}" />
+                <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" />
             </StackPanel>
             <!--設定-->
             <StackPanel Orientation="Horizontal">

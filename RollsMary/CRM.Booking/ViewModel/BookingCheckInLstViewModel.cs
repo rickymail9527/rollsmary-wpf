@@ -348,7 +348,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetCheckInTravelAgencyLst(isIncludeTerminate: true);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetCheckInTravelAgencyLst(true);
         }
 
         private ObservableCollection<Option> LoadVIPRoom() {

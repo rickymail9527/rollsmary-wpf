@@ -346,7 +346,7 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadSupplier() {
             var _supplierLst = new ObservableCollection<Option>();
-            _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst(isIncludeTerminate: false);
+            _supplierLst = CRM.Share.Global.OptionLst.TravelAgency.GetPrivatePlaneTicTravelAgencyLst(false);
 
             var _hRp = CRM.Booking.Helper.OptionLst.HotelLst.Get();
             _supplierLst.AddRange(_hRp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));

@@ -82,7 +82,6 @@
                 <DockPanel DockPanel.Dock="Top" LastChildFill="False">
                     <TextBlock DockPanel.Dock="Right" Style="{StaticResource TextStyle_Data}">
                         <Run Text="{x:Static lang:Lang.wStatus}" />
-                        <Run Text="  " />
                         <Run Text="{Binding ClientStatusName}" />
                     </TextBlock>
                     <TextBlock
