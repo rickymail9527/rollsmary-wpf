@@ -27271,4 +27271,7 @@
   <data name="txtWinLossRatio_History" xml:space="preserve">
     <value>歷史殺數率</value>
   </data>
+  <data name="global_txtGatheringCertification" xml:space="preserve">
+    <value>收款受領證書</value>
+  </data>
 </root>
