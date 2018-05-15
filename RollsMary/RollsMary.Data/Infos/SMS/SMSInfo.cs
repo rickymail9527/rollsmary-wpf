@@ -2347,12 +2347,14 @@ namespace RollsMary.Data.Infos.SMS {
                                     }
                                 }
                                 _CustWinLossTripLst = _dc.GetSMSCustWinLossTrip(pRt.pRowID, pRt.pTripTableName, ref _TripRid).ToList();
-                                _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(_TripRid, "MDBOSS", "TRIP").ToList();
-                                _ExpCategoryTripLst = _dc.GetSMSExpCategoryTrip(_TripRid).ToList();
-                                _MDContactNotesTripLst = _dc.GetSMSMDContactNotesTrip(_TripRid).ToList();
+                                _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(pRt.pRowID, "MDBOSS", pRt.pTripTableName == "eCustWinLossTran" ? "PLACE" : "MDCONTACT").ToList();
+
 
                                 //_CustWinLoss.wAgentLine = _dc.GetAgentShareGrp(pRt.pAgentCodeIn).FirstOrDefault().wAgentLine;
                                 _WLTripHeader = _CustWinLossTripLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>()).FirstOrDefault();
+
+                                _ExpCategoryTripLst = _dc.GetSMSExpCategoryTrip(_WLTripHeader.wAgentCodeIn, _WLTripHeader.wTripStartDateTime, _WLTripHeader.wTripEndDateTime).ToList();
+                                _MDContactNotesTripLst = _dc.GetSMSMDContactNotesTrip(_WLTripHeader.wAgentCodeIn, _WLTripHeader.wTripStartDateTime, _WLTripHeader.wTripEndDateTime, _TripRid).ToList();
 
                                 if (!string.IsNullOrEmpty(pRt.pAgentCodeIn))
                                     _WLTripHeader.wAgentCodeIn = pRt.pAgentCodeIn;
@@ -2366,12 +2368,18 @@ namespace RollsMary.Data.Infos.SMS {
                                 _WLTripHeader.wMDContactNotesRemarkLst = new List<string>();
 
                                 _WLTripHeader.wCustName = string.Join(",", _CustWinLossTripLst.Select(s => s.wCustName).Distinct().Where(m => !string.IsNullOrEmpty(m)).ToArray());
-                                _WLTripHeader.wCheckInCount = _CustWinLossTripLst.Count;
+                                _WLTripHeader.wCheckInCount_O = _CustWinLossTripLst.Count(m => m.wStatus == "O");
+                                _WLTripHeader.wCheckInCount_C = _CustWinLossTripLst.Count(m => m.wStatus == "C");
 
                                 foreach (var _item in _ExpCategoryTripLst) {
                                     if (_item.wDate != null && !_WLTripHeader.wTripExpTransLst.ContainsKey(_item.wDate))
                                         _WLTripHeader.wTripExpTransLst.Add(_item.wDate, _item.wExpCats);
                                 }
+
+                                if (!string.IsNullOrEmpty(_WLTripHeader.wContactRemark))
+                                    _WLTripHeader.wMDContactNotesRemarkLst.Add(_WLTripHeader.wContactRemark);
+                                if (!string.IsNullOrEmpty(_WLTripHeader.wOnSiteRemark))
+                                    _WLTripHeader.wMDContactNotesRemarkLst.Add(_WLTripHeader.wOnSiteRemark);
 
                                 foreach (var _item in _MDContactNotesTripLst) {
                                     if (!string.IsNullOrEmpty(_item.wContactRemark))
@@ -2395,7 +2403,20 @@ namespace RollsMary.Data.Infos.SMS {
                                 _WLTripHeader.wPotentialCapitalAmt = pRt.pRolling;
                                 _WLTripLatest = _CustWinLossTripLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>()).OrderByDescending(o => o.wUpdDt).FirstOrDefault();
                                 _WLTripLatest.wActionType = pRt.wActionType;
-                                _WLTripHeader.wDataList = _CustWinLossTripLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>()).ToList();
+
+                                var _recWithMaxDT = _CustWinLossTripLst.GroupBy(g => g.wRelateCustWLTranRID).Select(s => new { wRelateCustWLTranRID = s.Key, wEndTime = s.Max(g => g.wEndTime) }).ToList();
+
+                                _WLTripHeader.wDataList = new List<SMSWinLossTripModel>();
+
+                                foreach (var _rec in _recWithMaxDT) {
+                                    foreach (var _wltx in _CustWinLossTripLst) {
+                                        if (_wltx.wRelateCustWLTranRID == _rec.wRelateCustWLTranRID && _wltx.wEndTime == _rec.wEndTime) {
+                                            _WLTripHeader.wDataList.Add(_wltx.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>());
+                                        }
+                                    }
+                                }
+
+                                //_WLTripHeader.wDataList = _CustWinLossTripLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>()).ToList();
                                 foreach (SMSWinLossTripModel data in _WLTripHeader.wDataList) {
                                     _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(data.RowID).ToList();
                                     newCapitalStr = "";
