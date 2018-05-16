@@ -76,7 +76,7 @@ namespace CRM.Data.Infos.Other.ExcelReport {
                     //交易數量
                     itemsheet.Cells[iteLstmRow, 3].Value = decimal.ToInt32(item.wPoint).ToString();
                     //交易時間
-                    itemsheet.Cells[iteLstmRow, 4].Value = item.wCrtDt.ToString("yyyy-MM-dd hh:mm:ss");
+                    itemsheet.Cells[iteLstmRow, 4].Value = item.wCrtDt.ToString("yyyy-MM-dd HH:mm:ss");
                     //貨幣
                     itemsheet.Cells[iteLstmRow, 5].Value = item.wCurrCode;
                     //交易金額
@@ -86,7 +86,7 @@ namespace CRM.Data.Infos.Other.ExcelReport {
                     //收益
                     itemsheet.Cells[iteLstmRow, 8].Value = item.wProfit.ToString(ConstantString.STR_AMT_FORMAT_SHORT);
                     //付款時間
-                    itemsheet.Cells[iteLstmRow, 9].Value = item.wPaymentTime?.ToString("yyyy-MM-dd hh:mm:ss") ?? "";
+                    itemsheet.Cells[iteLstmRow, 9].Value = item.wPaymentTime?.ToString("yyyy-MM-dd HH:mm:ss") ?? "";
                     //狀態
                     itemsheet.Cells[iteLstmRow, 10].Value = item.wPaymentStatusName;
                     //備註
