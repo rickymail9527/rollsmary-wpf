@@ -57,7 +57,7 @@ namespace RollsMary.Share.IM.ViewModel {
 
 
         public async void LoadMessageHistory() {
-            var roomid = XMPPHelper.GetRoomJid("roomchat_" + Title.Substring(0, Title.IndexOf("-")).Trim());
+            var roomid = XMPPHelper.GetRoomJid(XMPPHelper.RoomId_Prefix + __requestNo);
             var list = await Task.Factory.StartNew(() =>
                  __xmpp.GetMessageHistoryInChatRoom(roomid.ToString())
             );

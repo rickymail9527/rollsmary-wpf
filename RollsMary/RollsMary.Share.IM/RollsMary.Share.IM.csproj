@@ -107,16 +107,9 @@
   <ItemGroup>
     <Resource Include="Resources\cs-people-icon.png" />
     <Resource Include="Resources\md-people-icon.png" />
-    <None Include="Service References\IMChatService\IMService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IMChatService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-    <None Include="Service References\IMChatService\configuration.svcinfo" />
-    <None Include="Service References\IMChatService\configuration91.svcinfo" />
-    <None Include="Service References\IMChatService\IMService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
     <None Include="Service References\IMChatService\IMService.wsdl" />
     <None Include="Service References\IMChatService\IMService.xsd">
       <SubType>Designer</SubType>
@@ -142,6 +135,15 @@
     <None Include="Service References\IMChatService\IMService7.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\IMChatService\IMService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IMChatService\IMService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.EditMessageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetLastMessageInChatRoomRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -157,12 +159,12 @@
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUserReadMessageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUserRoomRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetUserReadMessageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="app.config" />
   </ItemGroup>
   <ItemGroup>
     <Page Include="View\ShareSkin.xaml">
@@ -193,6 +195,21 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\IMChatService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IMChatService\IMService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IMChatService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IMChatService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IMChatService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
