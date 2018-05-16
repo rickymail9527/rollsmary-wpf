@@ -1583,7 +1583,7 @@ namespace CRM.Inventory.ViewModel {
                 RecordState = "I",
                 RowID = TempRid,
                 wStockSalesRid = 0,
-                wItemName = ItemLst.Where(s => s.Key == ItemId).Select(q => q.Title).FirstOrDefault(),
+                wItemName = ItemList.FirstOrDefault(s => s.RowID == Func.ConvertStringToInt64(ItemId))?.wCName,
                 wItemRid = Func.ConvertStringToInt64(ItemId),
                 wTotalCostHKD = 0,
                 wTotalPriceHKD = ItemList.Where(s => s.RowID == Func.ConvertStringToInt64(ItemId)).Select(q => q.wPrice).FirstOrDefault() * wQty,
@@ -2177,6 +2177,75 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wOtherReason)));
                 return false;
             }
+
+            if (SelectedSalesStatus == "COMPLETE" && StockSalesResult.wSalesStatus != "COMPLETE") {
+                ObservableCollection<GetStockSalesDtlLstResult> temDtl = new ObservableCollection<GetStockSalesDtlLstResult>();
+
+                bool isDeassign = false;
+                foreach (var item in StockSalesDtlLst) {
+                    if (SelectedSalesType == "NORMAL") {
+                        // Check Stock Balance by items
+                        var _rt = new GetStockSalesItemLstByItemRt() {
+                            pWarehouseRid = Func.ConvertStringToInt64(SelectedOutWarehouse),
+                            pItemRid = item.wItemRid,
+                            pAgentCodeIn = "",       // UcAgentVM_Booking.wAgentCodeIn,
+                            pQty = item.wQty,
+                            bIp = LoginInfo.wCurrentIp
+                        };
+                        GetStockSalesItemLstByItemRp _rp = __repository.GetStockSalesItemLstByItem(_rt);
+
+                        if (_rp?.wLst == null || _rp.wLst.Length == 0 || _rp.wLst.Max(s => s.wRunningTotalQty) < item.wQty) {
+                            ShowMessage(DialogType.Caution, Lang.txtNotEnoughInStock);
+                            return false;
+                        }
+
+                        if (!isDeassign)
+                            foreach (var result in StockSalesItemLstTmp?.Where(x => x.wStockSalesDtlRid == item.RowID)) {
+                                isDeassign = _rp.wLst.Any(x => x.wPurchaseRid == result.wPurchaseRid && x.wQty < item.wQty);//check 同一批次号 库存的数量是否足够
+                                if (isDeassign)//只有isDeassing 为true 就立即跳出，因为继续判断会有x.wPurchaseRid ！= result.wPurchaseRid 的情况 即不是同一批次号
+                                    break;
+                            }
+                    }
+
+                    if (SelectedSalesType == "PICKUP") {
+                        var _rp = this.GetStockSalesItemLstByAgent(SelectedOutWarehouse);
+                        if (_rp?.wLst == null || _rp.wLst.Length == 0 || _rp.wLst.Sum(s => s.wQty) < item.wQty) {
+                            ShowMessage(DialogType.Caution, Lang.txtNotEnoughInStock);
+                            return false;
+                        }
+
+                        if (!isDeassign)
+                            foreach (var result in StockSalesItemLstTmp?.Where(x => x.wStockSalesDtlRid == item.RowID)) {
+                                isDeassign = _rp.wLst.Any(x => x.wPurchaseRid == result.wPurchaseRid && x.wQty < item.wQty);//check 同一批次号 库存的数量是否足够
+                                if (isDeassign)//只有isDeassing 为true 就立即跳出，因为继续判断会有x.wPurchaseRid ！= result.wPurchaseRid 的情况 即不是同一批次号 
+                                    break;
+                            }
+                    }
+
+                    temDtl.Add(item);
+                    StockSalesItemLstTmp?.Foreach(x => x.wStatus = 'T');
+                }
+                if (isDeassign) {//需要重新分配
+                    if (SelectedSalesType == "NORMAL") {
+                        foreach (var item in temDtl) {
+                            DelData(item);
+                            ItemId = item.wItemRid.ToString();
+                            wQty = item.wQty;
+                            NewItemDtl();
+                        }
+                    }
+
+                    if (SelectedSalesType == "PICKUP") {
+                        foreach (var item in temDtl) {
+                            DelData(item);
+                            SelectedItem_PickupId = item.wItemRid.ToString();
+                            PickupSelected();
+                            StockSalesDtlLst.Where(result => result.wItemRid == item.wItemRid).Foreach(result => result.wConfirmQty = item.wConfirmQty);
+                        }
+                    }
+                }
+            }
+
             return base.Before_SaveCommand();
         }
         private bool ValidateAutoComplete() {

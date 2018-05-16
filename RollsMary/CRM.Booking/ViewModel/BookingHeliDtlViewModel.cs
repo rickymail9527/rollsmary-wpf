@@ -2092,7 +2092,7 @@ namespace CRM.Booking.ViewModel {
                             }
                         }
 
-                        if (ParamIn.bActionType != ActionType.INSERT && ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus != __originalbookingStatus && (ChangePassengerActionLst == null || ChangePassengerActionLst.Count == 0)) {
+                        if (ParamIn.bActionType != ActionType.INSERT && (ChangePassengerActionLst == null || ChangePassengerActionLst.Count == 0)) {
                             if (ParamIn.bActionType == ActionType.UPDATE &&
                                 (__originalbookingStatus != ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus || __isChangeOrderForSMS) &&
                                 ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus != "UQ") {
