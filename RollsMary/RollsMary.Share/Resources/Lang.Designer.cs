@@ -33648,6 +33648,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 未收回M佣金.
+        /// </summary>
+        public static string txtMDChartType_ReturnMCommission {
+            get {
+                return ResourceManager.GetString("txtMDChartType_ReturnMCommission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 市場部客戶.
         /// </summary>
         public static string txtMDClient {

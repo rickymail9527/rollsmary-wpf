@@ -1438,9 +1438,14 @@ namespace RollsMary.Data.Infos.Marketing {
                     foreach(GetReturnMCommSetResult data in _rtnLst) {
                         string data_year = data.wYearMth.Substring(0, 4);
                         string data_month = data.wYearMth.Substring(4, 2);
-                        if(int.Parse(data_year) <= DateTime.Now.Year)
-                            if(int.Parse(data_month) < DateTime.Now.Month)
-                                data.DeleteVisibility = System.Windows.Visibility.Collapsed;
+
+                        if(int.Parse(data_year) <= DateTime.Now.Year) {
+                            data.DeleteVisibility = System.Windows.Visibility.Collapsed;
+                        }
+                        if(int.Parse(data_year) == DateTime.Now.Year && int.Parse(data_month) < DateTime.Now.Month) {
+                            data.DeleteVisibility = System.Windows.Visibility.Collapsed;
+                        }
+                                
 
                         data.YearMth_Year = data_year;
                         data.YearMth_Month = data_month;
@@ -1490,6 +1495,23 @@ namespace RollsMary.Data.Infos.Marketing {
 
         }
 
+
+        public List<GetMD_AgentDataAnalysis_V2_MarkerCommResult> GetMD_AgentDataAnalysis_V2_MarkerComm(GetMD_AgentDataAnalysis_V2_MarkerCommRt rt, ref string pMsg) {
+            List<GetMD_AgentDataAnalysis_V2_MarkerCommResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetMD_AgentDataAnalysis_V2_MarkerComm(rt.pUsrRid, rt.pYearMth, rt.pLineGrp,rt.pRole,rt.pTeamRID).ToList();
+                    }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentDataAnalysis_V2_MarkerCommRt", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
 
     }
 }

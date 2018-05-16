@@ -1867,7 +1867,15 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 不達標約見 (概況)
         /// </summary>
-        NotStandardContactSummary
+        NotStandardContactSummary,
+        /// <summary>
+        /// 未收回M佣金 (年)
+        /// </summary>
+        ReturnMCommSet_Year,
+        /// <summary>
+        /// 未收回M佣金 (月)
+        /// </summary>
+        ReturnMCommSet_Month
     }
 
     /// <summary>

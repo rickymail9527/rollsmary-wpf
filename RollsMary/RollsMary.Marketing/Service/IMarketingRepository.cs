@@ -113,7 +113,7 @@ namespace RollsMary.Marketing.Service
         Task<GetEReturnMCommSetRp> GetEReturnMCommSetAsync(GetEReturnMCommSetRt rt);
 
         SetEReturnMCommSetRp SetEReturnMCommSet(SetEReturnMCommSetRt rt);
-
+        Task<GetMD_AgentDataAnalysis_V2_MarkerCommRp> GetMD_AgentDataAnalysis_V2_MarkerComm(GetMD_AgentDataAnalysis_V2_MarkerCommRt rt);
     }
 }
 
