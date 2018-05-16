@@ -27178,14 +27178,8 @@
   <data name="txtSettleCurrCodeNotMatch" xml:space="preserve">
     <value>借貸單結算貨幣與轉碼結算貨幣不符</value>
   </data>
-  <data name="SMS_BIRTHDAY_REMIND_BOSS" xml:space="preserve">
-    <value>生日訊息(系統發送給華哥)</value>
-  </data>
-  <data name="SMS_BIRTHDAY_REMIND_CLIENT" xml:space="preserve">
-    <value>生日訊息(公司發送給生日之客戶)</value>
-  </data>
-  <data name="SMS_BIRTHDAY_REMIND_MANAGE" xml:space="preserve">
-    <value>生日訊息(系統發送給華哥及太陽城集團高層)</value>
+  <data name="SMS_BIRTHDAY" xml:space="preserve">
+    <value>生日訊息</value>
   </data>
   <data name="global_msgMissingCapitalAmt" xml:space="preserve">
     <value>必須填上本金備註</value>
@@ -27348,5 +27342,20 @@
   </data>
   <data name="typeRETURNMCOMMISSIONSETTING_Core" xml:space="preserve">
     <value>回M佣金設定</value>
+  </data>
+  <data name="txtBPointExp" xml:space="preserve">
+    <value>支付積分(B)</value>
+  </data>
+  <data name="txtRelatedRemark" xml:space="preserve">
+    <value>相關備註:</value>
+  </data>
+  <data name="txtWinLossRatio_History" xml:space="preserve">
+    <value>歷史殺數率</value>
+  </data>
+  <data name="global_txtGatheringCertification" xml:space="preserve">
+    <value>收款受領證書</value>
+  </data>
+  <data name="txtRole" xml:space="preserve">
+    <value>權限</value>
   </data>
 </root>

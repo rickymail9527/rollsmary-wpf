@@ -1827,9 +1827,11 @@
   </Function>
   <Function Name="spq.GetReturnMCommSet" Method="GetReturnMCommSet">
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
     <ElementType Name="GetReturnMCommSetResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wRole" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="wCommRate" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
       <Column Name="wStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />

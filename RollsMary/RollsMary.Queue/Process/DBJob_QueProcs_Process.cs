@@ -928,28 +928,16 @@ namespace RollsMary.Queue {
         }
 
         public void ProcessAccountTypeUpV2SMS(long pAgentAccountTypeTranV2Rid, string pAccountTypeSMS) {
-            List<GetSMSAgentFollow_AccountTypeUpV2Result> _lst = new List<GetSMSAgentFollow_AccountTypeUpV2Result>();
-            SMSAgentFollowUpdModel _smsfollowUpd = new SMSAgentFollowUpdModel();
+            SMSInfo _smsInfo = new SMSInfo();
 
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pSMSType = SMSTemplateType.SMS_ACCOUNTTYPE;
+            pRt.pRowID = pAgentAccountTypeTranV2Rid;
+            pRt.pResult = pAccountTypeSMS;
+            pRt.bMainCompNo = 95;
             try {
-                SMSInfo _smsInfo = new SMSInfo();
-                string pMsg = "";
-
-                SetTransferSMSRt pRt = new SetTransferSMSRt();
-                pRt.pSMSType = SMSTemplateType.SMS_ACCOUNTTYPE;
-                pRt.pRowID = pAgentAccountTypeTranV2Rid;
-                pRt.pResult = pAccountTypeSMS;
-                pRt.bMainCompNo = 95;
-                pRt.pData = null;
-                __info.SetTransferSMS(pRt, ref pMsg);//發給Agent
-
-                _lst = __info.GetSMSAgentFollow_AccountTypeUpV2(pAgentAccountTypeTranV2Rid);//獲取需要發的跟進人
-                if(_lst!= null && _lst.Count > 0) {
-                    foreach (var s in _lst) {
-                        pRt.pData = s;
-                        __info.SetTransferSMS(pRt, ref pMsg);//發給跟進人
-                    }
-                }
+                __info.SetTransferSMS(pRt, ref pMsg);
                     
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
@@ -999,13 +987,7 @@ namespace RollsMary.Queue {
             pRt.pAgentCodeIn = pAgentCodeIn;
             pRt.pActionDt = pSendDateTime;
             pRt.pTranType = pProcsType;
-            if (pProcsType == "BIRTHDAY_REMIND_BOSSSMS") {
-                pRt.pSMSType = SMSTemplateType.SMS_BIRTHDAY_REMIND_BOSS;
-            } else if (pProcsType == "BIRTHDAY_REMIND_MANAGESMS") {
-                pRt.pSMSType = SMSTemplateType.SMS_BIRTHDAY_REMIND_MANAGE;
-            } else if (pProcsType == "BIRTHDAY_REMIND_CLIENTSMS") {
-                pRt.pSMSType = SMSTemplateType.SMS_BIRTHDAY_REMIND_CLIENT;
-            }
+            pRt.pSMSType = SMSTemplateType.SMS_BIRTHDAY;
             try {
                 __info.SetTransferSMS(pRt, ref pMsg);
 
@@ -1015,6 +997,34 @@ namespace RollsMary.Queue {
 
 
 
+        }
+
+        //OP#47843,Rollex Set到eQueProcs后要在RollsMary發開戶訊息，Logic用RollsMary的Logic
+        public void ProcessRollexWelcomeSMS(string pAgentCodeIn) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.bMainCompNo = 95;
+            try {
+                pRt.pSMSType = SMSTemplateType.SMS_WELCOME;
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+                pRt.pSMSType = SMSTemplateType.SMS_WELCOME_UPAGENT_NOTICE;
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+                if (__info.GetSysTableValue_ByItemCode("IS_ENABLE_SMS_WELCOME_LVL4TO9") == "Y") {
+                    GetAgent_ByKeyResult _agentResult = __info.GetAgent_ByKey(pAgentCodeIn);
+                    if (_agentResult != null && _agentResult.wAgentLevel >= 4 && _agentResult.wAgentLevel <= 9) {
+                        pRt.pSMSType = SMSTemplateType.SMS_WELCOME_LVL4TO9;
+                        __info.SetTransferSMS(pRt, ref pMsg);
+                    }
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
         }
     }
 }

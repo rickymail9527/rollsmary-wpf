@@ -22,14 +22,28 @@
         
         <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}"/>
 
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{x:Static lang:Lang.txtRepayMarkerCommissionRate}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom">
+            <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+        </StackPanel>
+
         <AdornerDecorator>
-            <b:ListViewEx ItemsSource="{Binding EReturnMCommSetData}" 
+            <b:ListViewEx x:Name="ReturnMCommSet" ItemsSource="{Binding EReturnMCommSetData}" 
                       ScrollViewer.VerticalScrollBarVisibility="Visible" 
                       ScrollViewer.HorizontalScrollBarVisibility="Auto"
                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                        VerticalAlignment="Stretch"
                       >
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=EReturnMCommSetData}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                
                 <b:ListViewEx.View>
                     <GridView>
                         <GridViewColumn Header="{x:Static lang:Lang.global_btnDelete}">
@@ -51,13 +65,33 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>-->
 
-                        <GridViewColumn Header="{x:Static lang:Lang.txtYearMonthOption}">
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentIdentity}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBox Text="{Binding wYearMth}" Style="{StaticResource TextBoxStyle_Text}"/>
+                                    <!--<TextBox Text="{Binding wRole}" Style="{StaticResource TextBoxStyle_Text}"/>-->
+                                    <ComboBox SelectedValue="{Binding wRole}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:TeamRoleLst.Options}" />
+                                    
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
+                        
+                        <GridViewColumn Header="{x:Static lang:Lang.txtYearOption}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ComboBox SelectedValue="{Binding YearMth_Year}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:YearLst.Options}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtMonth}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ComboBox SelectedValue="{Binding YearMth_Month}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:MonthLst.Options}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        
+                    
 
                         <GridViewColumn Header="{x:Static lang:Lang.txtRepayMarkerCommissionRate}">
                             <GridViewColumn.CellTemplate>
