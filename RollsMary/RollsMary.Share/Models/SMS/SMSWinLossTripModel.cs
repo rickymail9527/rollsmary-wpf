@@ -368,7 +368,7 @@ namespace RollsMary.Share.Models.SMS {
                     return _rtn;
 
                 List<ClientDetailModel> _currList = new List<ClientDetailModel>();
-                _currList = wDataList.Select(s => new ClientDetailModel { wCurrCode = s.wCurrCode, wCapitalRemark = string.Empty, wLeaveRemark = string.Empty }).Distinct().ToList();
+                _currList = wDataList.GroupBy(g => g.wCurrCode).Select(s => new ClientDetailModel { wCurrCode = s.Key, wCapitalRemark = string.Empty, wLeaveRemark = string.Empty }).ToList();
 
                 foreach (var _curr in _currList) {
                     _curr.wCapitalRemark = string.Join(" + ", wDataList.Where(m => m.wCurrCode == _curr.wCurrCode).Select(s => s.wCapitalRemark).Where(m => !string.IsNullOrEmpty(m)).ToList());
