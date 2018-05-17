@@ -714,6 +714,7 @@
     <Compile Include="ResponseModels\Core\GetUserRp.cs" />
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEReturnMCommSetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetEReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentQRCodeRp.cs" />
     <Compile Include="ResponseModels\Place\GetVersionRp.cs" />

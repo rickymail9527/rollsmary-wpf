@@ -30993,6 +30993,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 未回收.
+        /// </summary>
+        public static string txtIOUNotReturn {
+            get {
+                return ResourceManager.GetString("txtIOUNotReturn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 借貸過期次數.
         /// </summary>
         public static string txtIOUOfOverDue {
@@ -37299,6 +37308,24 @@ namespace RollsMary.Share.Resources {
         public static string txtNotPlaceIn {
             get {
                 return ResourceManager.GetString("txtNotPlaceIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未回M佣.
+        /// </summary>
+        public static string txtNotReturnIOUComm {
+            get {
+                return ResourceManager.GetString("txtNotReturnIOUComm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未回M佣(萬).
+        /// </summary>
+        public static string txtNotReturnIOUComm_10k {
+            get {
+                return ResourceManager.GetString("txtNotReturnIOUComm_10k", resourceCulture);
             }
         }
         

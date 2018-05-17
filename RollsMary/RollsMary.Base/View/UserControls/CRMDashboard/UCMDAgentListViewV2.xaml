@@ -109,15 +109,15 @@
                         <Button
                             Margin="10,0,10,0"
                             Command="{Binding ShowDetailsCommand}"
-                            Visibility="{Binding VisDetailButton}"
                             DockPanel.Dock="Right"
-                            Style="{StaticResource ButtonStyle_Detail_CRM}" />
+                            Style="{StaticResource ButtonStyle_Detail_CRM}"
+                            Visibility="{Binding VisDetailButton}" />
                         <Button
                             Margin="10,0,10,0"
                             Command="{Binding VisSearchPanelCommand}"
-                            Visibility="{Binding VisSearchButton}"                            
                             DockPanel.Dock="Right"
-                            Style="{StaticResource ButtonStyle_Filter_CRM}" />
+                            Style="{StaticResource ButtonStyle_Filter_CRM}"
+                            Visibility="{Binding VisSearchButton}" />
                     </DockPanel>
                 </Border>
                 <Border
@@ -155,8 +155,6 @@
                             <TextBlock Text="{Binding LoadDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                         </StackPanel>
                         <DataGrid
-                            
-                            
                             HorizontalAlignment="Stretch"
                             VerticalAlignment="Stretch"
                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
@@ -169,15 +167,15 @@
                             CanUserSortColumns="False"
                             CellStyle="{StaticResource DataGridCell_MD_Local}"
                             ColumnHeaderStyle="{StaticResource DataGridColumnHeader_MD_Local}"
-                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                            ScrollViewer.VerticalScrollBarVisibility="Disabled"
                             GridLinesVisibility="None"
                             IsReadOnly="True"
                             ItemContainerStyle="{StaticResource DataGridRow_MD_Local}"
                             ItemsSource="{Binding DataSet_AgentLst}"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                            SelectedItem="{Binding Path=DataContext.SelectedDataSetAgent, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Mode=TwoWay}"
                             SelectionMode="Single"
-                            SelectionUnit="FullRow"
-                            SelectedItem="{Binding Path=DataContext.SelectedDataSetAgent, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Mode=TwoWay}">
+                            SelectionUnit="FullRow">
 
                             <DataGrid.Columns>
                                 <DataGridTemplateColumn>
@@ -309,15 +307,27 @@
                                                                 HorizontalAlignment="Center"
                                                                 VerticalAlignment="Center"
                                                                 Source="{Binding wPhotoImageSizeM}" />
-                                                            <b:ListViewEx ItemsSource="{Binding GetFollowTeamMember_ByAgentCodeInLst, IsAsync=True}"  ItemContainerStyle="{StaticResource GridViewRowStyle_Gold}" Margin="5,0,0,0">
+                                                            <b:ListViewEx
+                                                                Margin="5,0,0,0"
+                                                                ItemContainerStyle="{StaticResource GridViewRowStyle_Gold}"
+                                                                ItemsSource="{Binding GetFollowTeamMember_ByAgentCodeInLst, IsAsync=True}">
 
                                                                 <b:ListViewEx.View>
                                                                     <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
-                                                                        <GridViewColumn Width="auto" Header="{x:Static lang:Lang.global_txtDept}" DisplayMemberBinding="{Binding wDeptCName}"/>
-                                                                        <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtCRMTeam}" DisplayMemberBinding="{Binding wTeamName}"/>
-                                                                        <GridViewColumn Width="auto" Header="{x:Static lang:Lang.txtCRMTeamMembers}" DisplayMemberBinding="{Binding wUsrCName}"/>
+                                                                        <GridViewColumn
+                                                                            Width="auto"
+                                                                            DisplayMemberBinding="{Binding wDeptCName}"
+                                                                            Header="{x:Static lang:Lang.global_txtDept}" />
+                                                                        <GridViewColumn
+                                                                            Width="auto"
+                                                                            DisplayMemberBinding="{Binding wTeamName}"
+                                                                            Header="{x:Static lang:Lang.txtCRMTeam}" />
+                                                                        <GridViewColumn
+                                                                            Width="auto"
+                                                                            DisplayMemberBinding="{Binding wUsrCName}"
+                                                                            Header="{x:Static lang:Lang.txtCRMTeamMembers}" />
 
-                                                                        <GridViewColumn Header="{x:Static lang:Lang.txtMainInCharge}" >
+                                                                        <GridViewColumn Header="{x:Static lang:Lang.txtMainInCharge}">
                                                                             <GridViewColumn.CellTemplate>
                                                                                 <DataTemplate>
                                                                                     <TextBlock>
@@ -410,7 +420,7 @@
 
                                                         <i:EventTrigger EventName="MouseEnter">
 
-                                                            <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowReasonCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"   CommandParameter="{Binding}"/>
+                                                            <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowReasonCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}" />
 
                                                         </i:EventTrigger>
                                                     </i:Interaction.Triggers>
@@ -432,7 +442,7 @@
 
                                                         <i:EventTrigger EventName="MouseEnter">
 
-                                                            <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowReasonCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"   CommandParameter="{Binding}"/>
+                                                            <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowReasonCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding}" />
 
                                                         </i:EventTrigger>
                                                     </i:Interaction.Triggers>
@@ -462,10 +472,10 @@
                                         <DataTemplate>
 
 
-                                            <TextBlock  Text="{Binding wAgentCode_Display}">
+                                            <TextBlock Text="{Binding wAgentCode_Display}">
                                                 <TextBlock.Style>
-                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource TextStyle_Path}">
-                                                        <Setter Property="FontSize" Value="13"/>
+                                                    <Style BasedOn="{StaticResource TextStyle_Path}" TargetType="TextBlock">
+                                                        <Setter Property="FontSize" Value="13" />
                                                     </Style>
                                                 </TextBlock.Style>
                                                 <TextBlock.InputBindings>
@@ -546,7 +556,7 @@
 
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
-                                
+
                                 <DataGridTextColumn Binding="{Binding wPlace}" Header="{x:Static lang:Lang.txtPlace}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
@@ -557,7 +567,7 @@
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
 
-                                <DataGridTemplateColumn  Header="{x:Static lang:Lang.wIsMDCount}">
+                                <DataGridTemplateColumn Header="{x:Static lang:Lang.wIsMDCount}">
                                     <DataGridTemplateColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -566,57 +576,57 @@
 
                                     </DataGridTemplateColumn.HeaderStyle>
 
-                                    
-                                        <DataGridTemplateColumn.CellTemplate>
-                                            <DataTemplate>
-                                            <StackPanel>
-                                            <Border >
-                                                    <Border.Style>
-                                                        <Style TargetType="Border">
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding wIsMDCount}" Value="N">
-                                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                                </DataTrigger>
-                                                                <DataTrigger Binding="{Binding wIsMDCount}" Value="Y">
-                                                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </Border.Style>
-                                                    <Border.Background>
-                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                            <GradientStop Color="#2798d0" Offset="0" />
-                                                        </LinearGradientBrush>
-                                                </Border.Background>
-                                                <TextBlock Text="{x:Static lang:Lang.global_IsMDCount_Y}" FontSize="12"/>
-                                            </Border>
 
-                                            <Border>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel>
+                                                <Border>
                                                     <Border.Style>
                                                         <Style TargetType="Border">
                                                             <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding wIsMDCount}" Value="Y">
-                                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                                </DataTrigger>
                                                                 <DataTrigger Binding="{Binding wIsMDCount}" Value="N">
-                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding wIsMDCount}" Value="Y">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
                                                     </Border.Style>
                                                     <Border.Background>
                                                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                            <GradientStop Color="#ce6161" Offset="0" />
+                                                            <GradientStop Offset="0" Color="#2798d0" />
                                                         </LinearGradientBrush>
-                                                </Border.Background>
-                                                <TextBlock Text="{x:Static lang:Lang.global_IsMDCount_N}" FontSize="12"/>
-                                            </Border>
+                                                    </Border.Background>
+                                                    <TextBlock FontSize="12" Text="{x:Static lang:Lang.global_IsMDCount_Y}" />
+                                                </Border>
+
+                                                <Border>
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding wIsMDCount}" Value="Y">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding wIsMDCount}" Value="N">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Offset="0" Color="#ce6161" />
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                    <TextBlock FontSize="12" Text="{x:Static lang:Lang.global_IsMDCount_N}" />
+                                                </Border>
                                             </StackPanel>
 
 
                                         </DataTemplate>
-                                        </DataGridTemplateColumn.CellTemplate>
-                                    
+                                    </DataGridTemplateColumn.CellTemplate>
+
 
                                 </DataGridTemplateColumn>
 
@@ -671,10 +681,10 @@
 
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
-                                
-                                
-                                
-                                
+
+
+
+
                                 <DataGridTextColumn
                                     Binding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}"
                                     Header="{x:Static lang:Lang.wSex}"
@@ -815,6 +825,16 @@
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
                                             <Setter Property="CommandParameter" Value="wIOUPenalty" />
+                                        </Style>
+
+                                    </DataGridTextColumn.HeaderStyle>
+                                </DataGridTextColumn>
+
+                                <DataGridTextColumn Binding="{Binding wOutstandingComm, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtNotReturnIOUComm_10k}">
+                                    <DataGridTextColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
+                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                            <Setter Property="CommandParameter" Value="wCreditAmt" />
                                         </Style>
 
                                     </DataGridTextColumn.HeaderStyle>
