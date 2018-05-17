@@ -333,11 +333,21 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             __isUpdating = false;
         }
 
-        public void LoadData() {
+        public void LoadData(DateTime[] dateLst) {
+            if (this.Dates?.Count > 0 && dateLst?.Length > 0) {
+                // 如果要更新的日期在當前Calendar中有顯示才Update
+                if (this.Dates.Any(item => dateLst.Any(date => date.Date == item.Date.Date))) {
+                    Application.Current.Dispatcher.BeginInvoke(new Action(() => this.LoadData(false)));
+                }
+            }
+
+        }
+
+        public void LoadData(bool IsBusy = true) {
             GetDeptRoomCalendarSummaryRp _calendarSummaryRp = null;
             GetEventCalendarSummaryRp _eventSummaryRp = null;
 
-            this.IsBusy = true;
+            this.IsBusy = IsBusy;
 
             this.__bgWorker?.CancelAsync();
             this.__bgWorker = BgWorker.DoWork(
