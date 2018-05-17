@@ -78,7 +78,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartXYStackedBarViewModel_ReturnMCommission_Year = new UcChartXYStackedVerticalViewModel() {
                         ChartTitle = __StartYear.ToString() + "-" + __EndYear.ToString() + "年 " + Lang.txtMDChartType_ReturnMCommission,
                         ChartHeight = 400,
-                        ChartWidth = 600,
+                        ChartWidth = 500,
                         AxisXTitle = "(年份)",
                         AxisYTitle = "(萬)",
                         ColorOptList = MDChartContactColorOptLst.OptionsReturnMCommSetColor,
@@ -97,7 +97,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartXYStackedBarViewModel_ReturnMCommission_Month = new UcChartXYStackedVerticalViewModel() {
                         ChartTitle = Lang.txtMDChartType_ReturnMCommission,
                         ChartHeight = 400,
-                        ChartWidth = 600,
+                        ChartWidth = 500,
                         AxisXTitle = "(月份)",
                         AxisYTitle = "(萬)",
                         ColorOptList = MDChartContactColorOptLst.OptionsReturnMCommSetColor,
@@ -108,6 +108,27 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 return _UcChartXYStackedBarViewModel_ReturnMCommission_Month;
             }
         }
+
+        //本月回M率
+        private UcChartXYStackedVerticalViewModel _UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth;
+        public UcChartXYStackedVerticalViewModel UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth {
+            get {
+                if (_UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth == null) {
+                    _UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth = new UcChartXYStackedVerticalViewModel() {
+                        ChartTitle = Lang.txtThisMonthReturnMComm,
+                        ChartHeight = 400,
+                        ChartWidth = 500,
+                        AxisXTitle = "",
+                        AxisYTitle = "",
+                        ColorOptList = MDChartContactColorOptLst.OptionsReturnMCommSetColor,
+                        HorizontalBar = true
+
+                    };
+                }
+                return _UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth;
+            }
+        }
+
 
 
         public override void Set_ViewModel() {
@@ -217,7 +238,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         public void LoadChart(string year = "") {
             if (string.IsNullOrEmpty(year)) {
                 _UcChartXYStackedBarViewModel_ReturnMCommission_Year.Cleanup();
-                LoadChartPieData();
+                LoadChartBarData();
             }
             if (!string.IsNullOrEmpty(year)) {
                 _UcChartXYStackedBarViewModel_ReturnMCommission_Month.Cleanup();
@@ -225,7 +246,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
         }
 
-        public void LoadChartPieData() {
+        public void LoadChartBarData() {
             List<ChartXYBarModel> year_list = ChartDbUtil.GetXYBarDataList(ResultList, MDChartGroupType.ReturnMCommSet_Year, wColorCnt: _UcChartXYStackedBarViewModel_ReturnMCommission_Year.ColorOptList.Count());
             UcChartXYStackedBarViewModel_ReturnMCommission_Year.BarDataList = null;
             UcChartXYStackedBarViewModel_ReturnMCommission_Year.BarDataList = year_list;
@@ -235,6 +256,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             int tenthousand = 10000;
             List<ChartXYBarModel> month_list = new List<ChartXYBarModel>();
 
+            //已還錢
             List<ChartXYBarModel> barData_Paid = ResultList.Where(a=>a.wFirstGroupCode == year).Select(g => new ChartXYBarModel {
                 // wBarValue = Convert.ToInt32(g.wGroupAmtHKD) == 0 ? replacezero : Convert.ToInt32(g.wGroupAmtHKD / 10000),
                 wBarValue = Convert.ToInt32(g.wGroupOtherAmtHKD / tenthousand),
@@ -248,6 +270,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
             ).ToList();
 
+            //未還錢
             List<ChartXYBarModel> barData_Debt = ResultList.Where(a => a.wFirstGroupCode == year).Select(g => new ChartXYBarModel {
                 //wBarValue = (Convert.ToInt32(g.wGroupAmtHKD / 10000) - Convert.ToInt32(g.wGroupOtherAmtHKD / 10000)) == 0 ? replacezero : (Convert.ToInt32(g.wGroupAmtHKD / 10000) - Convert.ToInt32(g.wGroupOtherAmtHKD / 10000)),
                 wBarValue = Convert.ToInt32((g.wGroupAmtHKD - (g.wGroupOtherAmtHKD)) / tenthousand),
@@ -262,9 +285,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
             for (int i = 0; i < barData_Paid.Count; i++) {
                 ChartXYBarModel data = barData_Paid[i];
-                month_list.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2));
+                month_list.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2,  data.wGroupAgentList));
                 data = barData_Debt[i];
-                month_list.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2));
+                month_list.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2, data.wGroupAgentList));
             }
             UcChartXYStackedBarViewModel_ReturnMCommission_Month.BarDataList = null;
             UcChartXYStackedBarViewModel_ReturnMCommission_Month.BarDataList = month_list;

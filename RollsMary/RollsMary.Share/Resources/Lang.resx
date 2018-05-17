@@ -27373,4 +27373,10 @@
   <data name="SMS_CRM_INV_CUSTWINLOSS_OPEN" xml:space="preserve">
     <value>入場存貨提示</value>
   </data>
+  <data name="typeRETURNMCOMMSETRPT_Report" xml:space="preserve">
+    <value>回M佣金報表</value>
+  </data>
+  <data name="txtThisMonthReturnMComm" xml:space="preserve">
+    <value>本月回M率</value>
+  </data>
 </root>

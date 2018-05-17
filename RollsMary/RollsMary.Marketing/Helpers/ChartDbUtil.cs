@@ -1025,10 +1025,8 @@ namespace RollsMary.Marketing.Helpers {
                         //wBarDesc = (Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD))/ tenthousand).ToString() + "/" + Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) / tenthousand).ToString(),
                         wBarDesc = (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬已還款" + Environment.NewLine + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD))/tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
                         wArgumentDesc = g.First().wFirstGroupName,
-                        //wArgumentDesc = "",
                         wGroupTypeCode = "MDChartReturnMCommSet_Year" + g.First().wFirstGroupCode,
                         wGroupTypeCode2 = "MDChartReturnMCommSet_Year" + g.First().wFirstGroupCode,
-                        //wGroupAgentList = g.First().wGroupAgentList,
                         wGroupAgentList = string.Join(",", g.Select(i => i.wGroupAgentList))
                     }).ToList();
 
@@ -1037,19 +1035,17 @@ namespace RollsMary.Marketing.Helpers {
                         wBarValue = Convert.ToInt32((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand) ,
                         wBarDesc = ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬未環款" + Environment.NewLine + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
                         wArgumentDesc = g.First().wFirstGroupName,
-                        //wArgumentDesc = "",
                         wGroupTypeCode = "MDChartReturnMCommSet_Year_1" + g.First().wFirstGroupCode,
                         wGroupTypeCode2 = "MDChartReturnMCommSet_Year_1" + g.First().wFirstGroupCode,
-                        //wGroupAgentList = g.First().wGroupAgentList
                         wGroupAgentList = string.Join(",", g.Select(i => i.wGroupOtherAgentList))
                     }).ToList();
 
 
                     for (int i = 0; i < barData_Paid.Count; i++) {
                         ChartXYBarModel data = barData_Paid[i];
-                        _barDataList.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2));
+                        _barDataList.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2, data.wGroupAgentList));
                         data = barData_Debt[i];
-                        _barDataList.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2));
+                        _barDataList.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2, data.wGroupAgentList));
                     }
                 }
                 //Handle Month
