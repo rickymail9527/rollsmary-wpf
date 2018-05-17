@@ -366,6 +366,15 @@
     <None Include="Service References\MarketingService\MarketingService10.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarketingService\MarketingService101.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService102.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService104.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarketingService\MarketingService11.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -565,6 +574,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Top_KPI_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Top_MarkerRp.datasource">

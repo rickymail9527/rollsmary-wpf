@@ -1089,8 +1089,8 @@ namespace RollsMary.Marketing.Service {
 
             return _rtn;
         }
-		
-		public async Task<GetMD_AgentDataAnalysis_V2_Manage_ContactRp> GetMD_AgentDataAnalysis_V2_Manage_ContactAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_ContactRp> GetMD_AgentDataAnalysis_V2_Manage_ContactAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
             GetMD_AgentDataAnalysis_V2_Manage_ContactRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_ContactRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1102,34 +1102,36 @@ namespace RollsMary.Marketing.Service {
             return _rtn;
         }
 
-        public async Task<GetEReturnMCommSetRp> GetEReturnMCommSetAsync(GetEReturnMCommSetRt rt)
-        {
+        public async Task<GetEReturnMCommSetRp> GetEReturnMCommSetAsync(GetEReturnMCommSetRt rt) {
             GetEReturnMCommSetRp _rtn = new GetEReturnMCommSetRp();
-            using (var _client = CreateClient())
-            {
-                try
-                {
+            using (var _client = CreateClient()) {
+                try {
                     _rtn = await _client.GetEReturnMCommSetAsync(rt);
-                }
-                catch (Exception ex)
-                {
+                } catch (Exception ex) {
                     throw ex;
                 }
             }
             return _rtn;
         }
 
-        public SetEReturnMCommSetRp SetEReturnMCommSet(SetEReturnMCommSetRt rt)
-        {
+        public SetEReturnMCommSetRp SetEReturnMCommSet(SetEReturnMCommSetRt rt) {
             SetEReturnMCommSetRp _rtn = new SetEReturnMCommSetRp();
-            using (var _client = CreateClient())
-            {
-                try
-                {
+            using (var _client = CreateClient()) {
+                try {
                     _rtn = _client.SetEReturnMCommSet(rt);
+                } catch (Exception ex) {
+                    throw ex;
                 }
-                catch (Exception ex)
-                {
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp> GetMD_AgentDataAnalysis_V2_Top_MarkerCommAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp _rtn = new GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Top_MarkerCommAsync(rt);
+                } catch (Exception ex) {
                     throw ex;
                 }
             }

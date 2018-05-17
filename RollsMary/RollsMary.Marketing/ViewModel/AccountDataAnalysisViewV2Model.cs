@@ -829,6 +829,33 @@ namespace RollsMary.Marketing.ViewModel {
             LoadinitDating();
             LoadInitDining();
             LoadinitManageContact();
+            LoadInitReturnMComm();
+        }
+
+        private async Task LoadInitReturnMComm() {
+
+            GetMD_AgentDataAnalysis_V2Rt __request = new GetMD_AgentDataAnalysis_V2Rt() {
+                pUsrRid = UsrRID,
+                pYearMonth = (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "",
+                pLineGrp = LoginInfo.wLineGrp,
+                pRole = Role,
+                pTeamRID = TeamRID
+            };
+
+            try {
+                UcMDChartTopInfoVM.ReturnMCommBusy = true;
+
+                GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Top_MarkerCommAsync(__request);
+
+                if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
+                    UcMDChartTopInfoVM.wCurYearMthReturnComm = _u.wLst.Select(s => s.wCurYearMthReturnComm).FirstOrDefault() ?? 0;
+                    UcMDChartTopInfoVM.wOutstandingComm = _u.wLst.Select(s => s.wOutstandingComm).FirstOrDefault() ?? 0;
+                }
+            } catch (System.Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            } finally {
+                UcMDChartTopInfoVM.ReturnMCommBusy = false;
+            }
         }
 
         private async Task LoadinitManageContact() {

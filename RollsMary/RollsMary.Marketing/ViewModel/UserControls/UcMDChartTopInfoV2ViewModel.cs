@@ -209,6 +209,18 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => wNotStandard_Incomplete, ref _wNotStandard_Incomplete, value); }
         }
 
+        private decimal? _wCurYearMthReturnComm = 0;
+        public decimal? wCurYearMthReturnComm {
+            get { return _wCurYearMthReturnComm; }
+            set { Set(() => wCurYearMthReturnComm, ref _wCurYearMthReturnComm, value); }
+        }
+
+        private decimal? _wOutstandingComm = 0;
+        public decimal? wOutstandingComm {
+            get { return _wOutstandingComm; }
+            set { Set(() => wOutstandingComm, ref _wOutstandingComm, value); }
+        }
+
 
         #endregion
 
@@ -934,6 +946,12 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         public bool ManageContactBusy {
             get { return _ManageContactBusy; }
             set { Set(() => ManageContactBusy, ref _ManageContactBusy, value); }
+        }
+
+        private bool _ReturnMCommBusy = false;
+        public bool ReturnMCommBusy {
+            get { return _ReturnMCommBusy; }
+            set { Set(() => ReturnMCommBusy, ref _ReturnMCommBusy, value); }
         }
         #endregion
 
