@@ -5,6 +5,7 @@ using RollsMary.Data.RequestModels.Base;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using StackExchange.Redis;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -26,6 +27,7 @@ namespace RollsMary.Data.Infos.Base {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
+        private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
 
         public List<GetCheckActionAuthorityResult> GetCheckActionAuthority(GetCheckActionAuthorityRt pRt, ref string pMsg) {
             List<GetCheckActionAuthorityResult> _rtnList = null;
@@ -906,10 +908,42 @@ namespace RollsMary.Data.Infos.Base {
 
         public List<GetAgentRemarkHisForAgentSummayResult> GetAgentRemarkHistoryList(string pAgentCodeIn, long? pUserRid, int? pCompNo, string pForFunc, string pLocation, ref string pMsg) {
             List<GetAgentRemarkHisForAgentSummayResult> _rtnList = new List<GetAgentRemarkHisForAgentSummayResult>();
+            string _redisKey = string.Format("GETREMARKLST_{0}_{1}_{2}_{3}_{4}", pAgentCodeIn, pUserRid, pCompNo, pForFunc, pLocation);
+
+            //Redis - check cache
+            try {
+                using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                    IDatabase _redisDB = _redis.GetDatabase(1);
+                    if (_redisDB.KeyExists(_redisKey)) {
+                        _rtnList = JsonConvert.DeserializeObject<List<GetAgentRemarkHisForAgentSummayResult>>(_redisDB.StringGet(_redisKey));
+                        return _rtnList;
+                    }
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("REDIS", _ex);
+            }
+
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _rtnList = _dc.GetAgentRemarkHisForAgentSummay(pUserRid, pAgentCodeIn, pCompNo, pForFunc, pLocation).ToList();
-                    pMsg = "OK";
+                }
+                pMsg = "OK";
+
+                //Redis - save the result set
+                try {
+                    using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                        IDatabase _redisDB = _redis.GetDatabase(1);
+
+                        DateTime? _minExpiryTime = _rtnList.Select(q => q.wExpireDatetime).Min();
+                        TimeSpan _redisExpiryTime = new TimeSpan(1, 0, 0, 0);
+
+                        if (_minExpiryTime != null) {
+                            _redisExpiryTime = (_minExpiryTime - Utils.Now).Value;
+                        }
+                        _redisDB.StringSet(_redisKey, JsonConvert.SerializeObject(_rtnList), _redisExpiryTime);
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("REDIS", _ex);
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -1920,11 +1954,38 @@ namespace RollsMary.Data.Infos.Base {
 
         public List<GetAddressListResult> GetAddressList(GetAddressListRt pRt, ref string pMsg) {
             List<GetAddressListResult> _rtnList = new List<GetAddressListResult>();
+            string _redisKey = string.Format("GETADDRLST_{0}_{1}_{2}", pRt.pLevel, pRt.pCountryCode, pRt.pRefCode);
+
+            //Redis - check cache
+            try {
+                using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                    IDatabase _redisDB = _redis.GetDatabase(1);
+                    if (_redisDB.KeyExists(_redisKey)) {
+                        _rtnList = JsonConvert.DeserializeObject<List<GetAddressListResult>>(_redisDB.StringGet(_redisKey));
+                        return _rtnList;
+                    }
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("REDIS", _ex);
+            }
+
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _rtnList = _dc.GetAddressList(pRt.pLevel, pRt.pCountryCode, pRt.pRefCode).ToList();
                 }
                 pMsg = "OK";
+
+                //Redis - save the result set
+                try {
+                    using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                        IDatabase _redisDB = _redis.GetDatabase(1);
+
+                        _redisDB.StringSet(_redisKey, JsonConvert.SerializeObject(_rtnList), new TimeSpan(4, 0, 0));
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("REDIS", _ex);
+                }
+
                 return _rtnList;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;

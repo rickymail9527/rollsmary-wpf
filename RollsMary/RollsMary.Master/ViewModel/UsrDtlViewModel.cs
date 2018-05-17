@@ -180,15 +180,6 @@ namespace RollsMary.Master.ViewModel {
             }
         }
         private async void SaveData(char? bActionType = null) {
-            //if (__writeStaffCardActionCodeSuccess) {
-            //SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-            //_symCrpt.Salt = Lang.wSaltStaffCard;
-            //string _cardCodeEncryptText = _symCrpt.Encrypt(__staffCardActionCode);
-
-            //UsrResult.wStaffCardActionCode = _cardCodeEncryptText;
-            //UsrResult.wCardActCodeCrtDt = DateTime.UtcNow.AddHours(8);
-            //}
-
             UsrResult.wUpdBy = base.UpdateUserRid ?? 0;
             if (!string.IsNullOrEmpty(UsrResult.wNewPwd)) {
                 UsrResult.wPass = UsrResult.wNewPwd;
