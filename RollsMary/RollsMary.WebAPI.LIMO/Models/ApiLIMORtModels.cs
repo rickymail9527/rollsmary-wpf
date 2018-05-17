@@ -212,7 +212,7 @@ namespace RollsMary.WebAPI.LIMO.Models
     }
 
     [DataContract]
-    public class LIMO_GetAgentIdentityRt {
+    public class LIMO_GetCustomerIdentityRt {
         [DataMember]
         public DateTime? LstUpdDt { get; set; }
 

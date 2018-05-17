@@ -563,18 +563,18 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
         }
 
 
-        //1.7 GetAgentIdentity
+        //1.7 GetCustomerIdentity
         [HttpPost]
-        public LIMO_GetAgentIdentityList GetAgentIdentity(LIMO_GetAgentIdentityRt _rp) {
-            LIMO_GetAgentIdentityList _rtn = new LIMO_GetAgentIdentityList();
-            _rtn.Data = new List<LIMO_GetAgentIdentityList.LIMO_GetAgentIdentity>();
+        public LIMO_GetCustomerIdentityList GetCustomerIdentity(LIMO_GetCustomerIdentityRt _rp) {
+            LIMO_GetCustomerIdentityList _rtn = new LIMO_GetCustomerIdentityList();
+            _rtn.Data = new List<LIMO_GetCustomerIdentityList.LIMO_GetCustomerIdentity>();
 
             try {
                 if (ModelState.IsValid) {
                     if (_rp == null) {
-                        _rp = new LIMO_GetAgentIdentityRt() { };
+                        _rp = new LIMO_GetCustomerIdentityRt() { };
                     }
-                    List<LIMO_GetAgentIdentityResult> _info = _webApiInfo.LIMO_GetAgentIdentity(_rp, ref __errMsg);
+                    List<LIMO_GetCustomerIdentityResult> _info = _webApiInfo.LIMO_GetCustomerIdentity(_rp, ref __errMsg);
 
                     if (_info == null) {
                         _rtn.wSuccess = false;
@@ -584,16 +584,16 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
 
                     foreach (var _item in _info) {
                         // Check if it should create an new object
-                        var _temp = new LIMO_GetAgentIdentityList.LIMO_GetAgentIdentity() {
+                        var _temp = new LIMO_GetCustomerIdentityList.LIMO_GetCustomerIdentity() {
                             RowID = _item.RowID,
-                            AgentCodeIn = _item.wAgentCodeIn,
+                            AgentId = _item.wAgentCodeIn,
                             DeptRid = _item.wDeptRid,
                             Type = _item.wType,
-                            CurDateTime = _item.wCurDateTime,
+                            Value = _item.wValue,
+                            CurDateTime = ((DateTime)_item.wCurDateTime).ToString(__dtFormat),
                             UpdBy = _item.wUpdBy,
-                            UpdDt = _item.wUpdDt,
-                            Remark = _item.wRemark,
-                            LstUpdDt = _item.wLstUpdDt
+                            UpdDt = ((DateTime)_item.wUpdDt).ToString(__dtFormat),
+                            Remark = _item.wRemark
                             
                         };
                         _rtn.Data.Add(_temp);
