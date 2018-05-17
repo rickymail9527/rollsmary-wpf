@@ -989,6 +989,7 @@
         public const string UCMDTEAMSTRUCTURE = "UCMDTEAMSTRUCTURE";
         public const string UCMDCHARTDATING = "UCMDCHARTDATING";
         public const string UCMDCHARTDINING = "UCMDCHARTDINING";
+        public const string UCMDCHARTRETURNMCOMM = "UCMDCHARTRETURNMCOMM";
 
         //客戶組別分析
         public const string TEAMANALYSIS = "TEAMANALYSIS";

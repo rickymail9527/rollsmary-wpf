@@ -103,6 +103,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
@@ -172,6 +176,7 @@
     <Compile Include="ViewModel\CRMContactTranLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartNotStandardViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartExcelPerformanceViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartReturnMCommSetViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartTeamMemberCompareViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcRoleTargetSettingViewModel.cs" />
     <Compile Include="View\MDAgentInfoDtlView.xaml.cs">
@@ -265,6 +270,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcMDChartExcelPerformanceView.xaml.cs">
       <DependentUpon>UcMDChartExcelPerformanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartReturnMCommSetView.xaml.cs">
+      <DependentUpon>UcMDChartReturnMCommSetView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcMDChartTeamMemberCompareView.xaml.cs">
       <DependentUpon>UcMDChartTeamMemberCompareView.xaml</DependentUpon>
@@ -535,6 +543,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_MarkerCommRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_MarkerRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -747,6 +758,10 @@
     <Page Include="View\UserControls\UcMDChartExcelPerformanceView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartReturnMCommSetView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\UserControls\UcMDChartTeamMemberCompareView.xaml">
       <SubType>Designer</SubType>

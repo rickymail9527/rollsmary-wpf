@@ -25,6 +25,12 @@
             </ResourceDictionary>
         </StackPanel.Resources>
         <StackPanel Orientation="Vertical">
+            <Label
+                Margin="-3,0,0,0"
+                HorizontalAlignment="Left"
+                Panel.ZIndex="1"
+                Content="{Binding AxisXTitle}" />
+            
             <dxc:ChartControl
                 Name="chart"
                 Width="{Binding ChartWidth}"
@@ -38,7 +44,7 @@
                 Palette="{Binding PiePalette}"
                 ToolTipEnabled="True">
                 <dxc:ChartControl.Diagram>
-                    <dxc:XYDiagram2D BarDistance="0.04" SeriesDataMember="wGroupTypeCode">
+                    <dxc:XYDiagram2D BarDistance="0.04" SeriesDataMember="wGroupTypeCode" Rotated="{Binding HorizontalBar}">
                         <dxc:XYDiagram2D.AxisX>
                             <dxc:AxisX2D TickmarksMinorVisible="False" TickmarksVisible="False">
                                 <dxc:AxisX2D.Label>
@@ -109,7 +115,6 @@
                                                         Margin="0,0,0,0"
                                                         Background="{Binding Path=PointColor, ConverterParameter=Gray, Converter={StaticResource brushOverlayConverter}}"
                                                         CornerRadius="0,0,0,0" />
-                                                    <!--<TextBlock Text="{Binding Path=wBarValue}" />-->
                                                     <Grid.InputBindings>
                                                         <MouseBinding
                                                             Command="{Binding Path=DataContext.ViewBarCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
@@ -121,7 +126,6 @@
                                         </dxc:CustomBar2DModel.PointTemplate>
                                     </dxc:CustomBar2DModel>
                                 </dxc:BarStackedSeries2D.Model>
-
                                 <dxc:BarStackedSeries2D.Label>
                                     <dxc:SeriesLabel
                                         ConnectorThickness="1"
@@ -145,6 +149,12 @@
                     </dxc:Title>
                 </dxc:ChartControl.Titles>
             </dxc:ChartControl>
+
+            <StackPanel Margin="0,-23,0,0" HorizontalAlignment="Right">
+                <Label Content="{Binding AxisYTitle}" />
+            </StackPanel>
+            
+
         </StackPanel>
     </StackPanel>
 </local:BaseCore>
