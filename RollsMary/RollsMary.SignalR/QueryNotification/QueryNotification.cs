@@ -1,18 +1,20 @@
-﻿using System;
+﻿using RollsMary.SignalR.DataContext;
+using RollsMary.SignalR.Model;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
 using System.Linq;
-using RollsMary.SignalR.Model;
-using RollsMary.SignalR.DataContext;
 
 namespace RollsMary.QueryNotification {
     public class Core {
         private const string RM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.RollsMaryConnectionString";
+        private const string CRM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.CRMConnectionString";
 
         private List<GetQueryNotificationResult> __observeQueryLst = new List<GetQueryNotificationResult>();
         private Dictionary<string, QueryListenerModel> __nameToQueryListener = new Dictionary<string, QueryListenerModel>();
         private string __connectionStr = ConfigurationManager.ConnectionStrings[RM_CONNECTION_STR].ConnectionString;
+        private string __crmConnectionStr = ConfigurationManager.ConnectionStrings[CRM_CONNECTION_STR].ConnectionString;
         private bool __disposed = false;
 
         ~Core() { // finalizer
@@ -30,6 +32,7 @@ namespace RollsMary.QueryNotification {
 
             __disposed = true;
             SqlDependency.Stop(__connectionStr);
+            SqlDependency.Stop(__crmConnectionStr);
 
             GC.SuppressFinalize(this);
         }
@@ -41,18 +44,12 @@ namespace RollsMary.QueryNotification {
             SqlDependency.Stop(__connectionStr);
             SqlDependency.Start(__connectionStr);
 
+            SqlDependency.Stop(__crmConnectionStr);
+            SqlDependency.Start(__crmConnectionStr);
+
             __observeQueryLst = GetQueryNotification();
 
             foreach (GetQueryNotificationResult _qn in __observeQueryLst) {
-                if (_qn.wLastestUpdateTime == null) {
-                    DateTime _latestUpdateTime = SignalR.Func.GetLatestUpdateTime<DateTime>(_qn.wTableName, __connectionStr);
-
-                    if (_latestUpdateTime != null) {
-                        _qn.wLastestUpdateTime = _latestUpdateTime;
-                        SignalR.Func.SetLatestUpdateTime(_qn.wQueryName, _qn.wLastestUpdateTime, __connectionStr);
-                    }
-                }
-
                 //if (_qn.wLastRowID < 0) {
                 //    long _maxRID = _qn.wLastRowID > 0 ? _qn.wLastRowID : SignalR.Func.GetMaxRowID<long>(_qn.wTableName, __connectionStr);
 
@@ -68,7 +65,17 @@ namespace RollsMary.QueryNotification {
                     string _dbConnStr = ConfigurationManager.ConnectionStrings[_dbStrName].ConnectionString;
 
                     if (!string.IsNullOrEmpty(_dbConnStr)) {
-                        __nameToQueryListener[_qn.wQueryName] = new QueryListenerModel(_dbConnStr, _qn.wQueryName, _qn.wType, _qn.wObserveCmd, _qn.wAnalyseCmd, _qn.wLastestUpdateTime ?? DateTime.Now, _qn.wTableName, _qn.wExtraCondition);
+                        // Update RollsMary.dbo.mQueryNotification's wLastestUpdateTime
+                        if (_qn.wLastestUpdateTime == null) {
+                            var _latestUpdateTime = SignalR.Func.GetLatestUpdateTime<DateTime>(_qn.wTableName, _dbConnStr);
+
+                            if (_latestUpdateTime != null) {
+                                _qn.wLastestUpdateTime = _latestUpdateTime;
+                                SignalR.Func.SetLatestUpdateTime(_qn.wQueryName, _qn.wLastestUpdateTime, __connectionStr);
+                            }
+                        }
+
+                        __nameToQueryListener[_qn.wQueryName] = new QueryListenerModel(_dbConnStr, _qn.wDBName, _qn.wQueryName, _qn.wType, _qn.wObserveCmd, _qn.wAnalyseCmd, _qn.wLastestUpdateTime ?? DateTime.Now, _qn.wTableName, _qn.wExtraCondition);
                     }
                 }
             }
@@ -88,8 +95,7 @@ namespace RollsMary.QueryNotification {
                     if (_errMsg != "")
                         throw new Exception(_errMsg);
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 Console.WriteLine(ex.ToString());
                 throw ex;
             }

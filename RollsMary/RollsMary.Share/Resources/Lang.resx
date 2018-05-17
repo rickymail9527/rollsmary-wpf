@@ -27358,4 +27358,7 @@
   <data name="txtRole" xml:space="preserve">
     <value>權限</value>
   </data>
+  <data name="SMS_CRM_INV_CUSTWINLOSS_OPEN" xml:space="preserve">
+    <value>入場存貨提示</value>
+  </data>
 </root>

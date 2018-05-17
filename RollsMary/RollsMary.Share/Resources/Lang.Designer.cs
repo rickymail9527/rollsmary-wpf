@@ -14398,6 +14398,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 入場存貨提示.
+        /// </summary>
+        public static string SMS_CRM_INV_CUSTWINLOSS_OPEN {
+            get {
+                return ResourceManager.GetString("SMS_CRM_INV_CUSTWINLOSS_OPEN", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 購物消費.
         /// </summary>
         public static string SMS_CRM_INVENTORY_PURCHASE {

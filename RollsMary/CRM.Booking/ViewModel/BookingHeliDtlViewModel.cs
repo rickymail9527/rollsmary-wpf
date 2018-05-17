@@ -2092,7 +2092,7 @@ namespace CRM.Booking.ViewModel {
                             }
                         }
 
-                        if (ParamIn.bActionType != ActionType.INSERT && ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus != __originalbookingStatus && (ChangePassengerActionLst == null || ChangePassengerActionLst.Count == 0)) {
+                        if (ParamIn.bActionType != ActionType.INSERT && (ChangePassengerActionLst == null || ChangePassengerActionLst.Count == 0)) {
                             if (ParamIn.bActionType == ActionType.UPDATE &&
                                 (__originalbookingStatus != ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus || __isChangeOrderForSMS) &&
                                 ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus != "UQ") {
@@ -2133,7 +2133,7 @@ namespace CRM.Booking.ViewModel {
                                 }
                             }
                         }
-
+                        EditedPassInfoLst.Clear();//save 后要清空  否則 會出現當bug：有2個或以上客戶，確認消費后，把其中一個客戶退款（已在大單保存過一次），剩下的兩個客戶其中一個進行改票操作完成后，會彈出"確定要產生退票的其他消費嗎"的提示
                         this.IsInitState = false;
                         this.IsDirty = false;
                     }

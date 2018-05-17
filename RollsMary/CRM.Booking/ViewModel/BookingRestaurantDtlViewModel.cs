@@ -1226,11 +1226,11 @@ namespace CRM.Booking.ViewModel {
                 //----------------------------------------------------------
                 if (ParamIn.bActionType != ActionType.INSERT) {
                     if (__originalBookingStatus != ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus &&
-                    (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == "C" || ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == "RF")) {
+                    (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == "C" || (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == "CL" && __originalBookingStatus == "C"))) {
                         string _smsTemplateType = "";
                         if (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == "C")
                             _smsTemplateType = SMSTemplateType.SMS_CRM_RESTAURANTBOOKING;
-                        else if (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == "RF")
+                        else if (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == "CL")
                             _smsTemplateType = SMSTemplateType.SMS_CRM_RESTAURANTBOOKING_CANCEL;
 
                         try {

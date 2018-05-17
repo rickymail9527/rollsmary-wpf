@@ -19,5 +19,8 @@
         public const string CustTelB_ROLLING = "CustTelB_ROLLING";
         public const string TelebetTranDtl = "TelebetTranDtl";
         public const string QuickTranRequest = "QuickTranRequest";
+
+        public const string CRM_AllotmentHotelDaily = "AllotmentHotelDaily";
+        public const string CRM_DeptRespRoom = "DeptRespRoom";
     }
 }

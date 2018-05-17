@@ -4738,8 +4738,9 @@ namespace RollsMary.Data.Infos.SMS {
                                         _smsTripInfo += "<wtxtTrip>" + _smsAirTicketDataSet.wDepartureCityName + "<wtxtTo>" + _smsAirTicketDataSet.wArrivalCityName;
 
                                         // 起飛時間
-                                        _smsTripInfo += "\r\n<wtxtDepartDt>" + _smsAirTicketDataSet.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm");
-
+                                        if (_smsAirTicketDataSet.wTakeOffDateTime == DateTime.MinValue) {
+                                            _smsTripInfo += "\r\n<wtxtDepartDt>" + "未有確定使用日期";
+                                        } else { _smsTripInfo += "\r\n<wtxtDepartDt>" + _smsAirTicketDataSet.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm"); }
 
                                         if (_lookup.Where(q => q.wType == "AIR_CLASS" && q.wCode == _smsAirTicketDataSet.wClassCd).Any())
                                             _smsAirClassName = _lookup.Where(q => q.wType == "AIR_CLASS" && q.wCode == _smsAirTicketDataSet.wClassCd).FirstOrDefault().wTitle;
@@ -4831,7 +4832,12 @@ namespace RollsMary.Data.Infos.SMS {
 
 
                                         // 去程起飛時間
-                                        _smsTripInfo += "\r\n<wtxtOutboundFlightDt>" + _OutboundFlight.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm");
+                                        if (_OutboundFlight.wTakeOffDateTime == DateTime.MinValue) {
+                                            _smsTripInfo += "\r\n<wtxtOutboundFlightDt>" + "未有確定使用日期";
+                                        } else {
+                                            _smsTripInfo += "\r\n<wtxtOutboundFlightDt>" + _OutboundFlight.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm");
+                                        }
+
 
                                         // 艙等
                                         _smsTripInfo += "\r\n<wtxtSeatClass>" + _smsOutboundAirClassName;
@@ -4856,7 +4862,12 @@ namespace RollsMary.Data.Infos.SMS {
                                         }
 
                                         // 回程起飛時間
-                                        _smsTripInfo += "\r\n<wtxtReturnFlightDt>" + _ReturnFlight.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm");
+                                        if (_ReturnFlight.wTakeOffDateTime == DateTime.MinValue) {
+                                            _smsTripInfo += "\r\n<wtxtReturnFlightDt>" + "未有確定使用日期";
+                                        } else {
+                                            _smsTripInfo += "\r\n<wtxtReturnFlightDt>" + _ReturnFlight.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm");
+                                        }
+
 
                                         // 艙等
                                         _smsTripInfo += "\r\n<wtxtSeatClass>" + _smsReturnAirClassName;
@@ -4925,7 +4936,11 @@ namespace RollsMary.Data.Infos.SMS {
                                             _smsTripInfo += resultDtl.wDepartureCityName + "<wtxtTo>" + resultDtl.wArrivalCityName;
 
                                             //_smsTripInfo += "<wtxtAirTicket>" + resultDtl.wQuantity.ToString() + "<wtxtQuantity>";
-                                            _smsTripInfo += "\r\n<wtxtDepartDt>" + resultDtl.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm");
+                                            if (resultDtl.wTakeOffDateTime == DateTime.MinValue) {
+                                                _smsTripInfo += "\r\n<wtxtDepartDt>" + "未有確定使用日期";
+                                            } else {
+                                                _smsTripInfo += "\r\n<wtxtDepartDt>" + resultDtl.wTakeOffDateTime.ToString("yyyy-MM-dd HH:mm");
+                                            }
 
                                             // 艙等 + x 張
                                             _smsTripInfo += "\r\n<wtxtSeatClass>" + _smsAirClassName + resultDtl.wQuantity.ToString() + "<wtxtQuantity>";
@@ -5028,7 +5043,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         _smsTripInfo += _smsAirTicketPassengerDataSet.wDepartureCityName + "<wtxtTo>" + _smsAirTicketPassengerDataSet.wArrivalCityName;
 
                                         // 起飛時間 , 等級 
-                                        _smsTripInfo += "\r\n<wtxtDepartDt>" + (_smsAirTicketPassengerDataSet.wTakeOffDateTime != null ? _smsAirTicketPassengerDataSet.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "") + "<wtxtComma>" + _smsAirClassName + "<wtxtComma>";
+                                        _smsTripInfo += "\r\n<wtxtDepartDt>" + ((_smsAirTicketPassengerDataSet.wTakeOffDateTime != null && _smsAirTicketPassengerDataSet.wTakeOffDateTime != DateTime.MinValue) ? _smsAirTicketPassengerDataSet.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期") + "<wtxtComma>" + _smsAirClassName + "<wtxtComma>";
 
                                         // 航班編號
                                         _smsTripInfo += "<wtxtFlightNo>" + _smsAirTicketPassengerDataSet.wDepartFlightNo + "<wtxtComma>";
@@ -5090,14 +5105,14 @@ namespace RollsMary.Data.Infos.SMS {
                                         _smsTripInfo += _OutboundFlight.wDepartureCityName + "<wtxtFromTo>" + _OutboundFlight.wArrivalCityName;
 
 
-                                        _smsTripInfo += "\r\n<wtxtOutboundFlightDt>" + (_OutboundFlight.wTakeOffDateTime != null ? _OutboundFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "") + "<wtxtComma>" + _smsOutboundAirClassName;
+                                        _smsTripInfo += "\r\n<wtxtOutboundFlightDt>" + ((_OutboundFlight.wTakeOffDateTime != null && _OutboundFlight.wTakeOffDateTime != DateTime.MinValue) ? _OutboundFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期") + "<wtxtComma>" + _smsOutboundAirClassName;
                                         _smsTripInfo += "<wtxtFlightNo>" + _OutboundFlight.wDepartFlightNo;
 
                                         if (!string.IsNullOrEmpty(_OutboundFlight.wDepartureTerminal)) {
                                             _smsTripInfo += "<wtxtTerminalName>" + _OutboundFlight.wDepartureTerminal;
                                         }
 
-                                        _smsTripInfo += "\r\n<wtxtReturnFlightDt>" + (_ReturnFlight.wTakeOffDateTime != null ? _ReturnFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "") + "<wtxtComma>" + _smsReturnAirClassName;
+                                        _smsTripInfo += "\r\n<wtxtReturnFlightDt>" + ((_ReturnFlight.wTakeOffDateTime != null && _ReturnFlight.wTakeOffDateTime != DateTime.MinValue) ? _ReturnFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期") + "<wtxtComma>" + _smsReturnAirClassName;
                                         _smsTripInfo += "<wtxtFlightNo>" + _ReturnFlight.wDepartFlightNo + "<wtxtComma>";
 
                                         if (!string.IsNullOrEmpty(_ReturnFlight.wDepartureTerminal)) {
@@ -5149,7 +5164,7 @@ namespace RollsMary.Data.Infos.SMS {
                                             _smsTripInfo += resultDtl.wDepartureCityName + "<wtxtTo>" + resultDtl.wArrivalCityName + "<wtxtComma>";
 
                                             //_smsTripInfo += "<wtxtAirTicket>" + resultDtl.wQuantity.ToString() + "<wtxtQuantity>";
-                                            _smsTripInfo += "\r\n<wtxtDepartDt>" + (resultDtl.wTakeOffDateTime != null ? resultDtl.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "");
+                                            _smsTripInfo += "\r\n<wtxtDepartDt>" + ((resultDtl.wTakeOffDateTime != null && resultDtl.wTakeOffDateTime != DateTime.MinValue) ? resultDtl.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期");
                                             _smsTripInfo += "\r\n" + _smsAirClassName + "<wtxtComma>";
                                             _smsTripInfo += "<wtxtFlightNo>" + resultDtl.wDepartFlightNo + "<wtxtComma>";
 
@@ -5514,7 +5529,7 @@ namespace RollsMary.Data.Infos.SMS {
                                             if (_rec.wIsWaiting == 'Y')
                                                 _smsTripInfo += "\r\n<wtxtDepartDt><wtxtNotConfirmDate>";
                                             else
-                                                _smsTripInfo += "\r\n<wtxtDepartDt>" + (_rec.wTakeOffDateTime == null ? "" : _rec.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm"));
+                                                _smsTripInfo += "\r\n<wtxtDepartDt>" + ((_rec.wTakeOffDateTime != null && _rec.wTakeOffDateTime != DateTime.MinValue) ? _rec.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期");
 
                                             // 艙等
                                             _smsTripInfo += "\r\n<wtxtSeatClass>" + _smsAirClassName + _smsAirTicketChangeDataList.Count().ToString() + "<wtxtQuantity>";
@@ -5601,7 +5616,7 @@ namespace RollsMary.Data.Infos.SMS {
                                             if (_OutboundFlight.wIsWaiting == 'Y')
                                                 _line += "\r\n<wtxtOutboundFlightDt><wtxtNotConfirmDate>";
                                             else
-                                                _line += "\r\n<wtxtOutboundFlightDt>" + _OutboundFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm");
+                                                _line += "\r\n<wtxtOutboundFlightDt>" + ((_OutboundFlight.wTakeOffDateTime != null && _OutboundFlight.wTakeOffDateTime != DateTime.MinValue) ? _OutboundFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期");
 
                                             // 艙等
                                             _line += "\r\n<wtxtSeatClass>" + _smsOutboundAirClassName + _passengerLst.Count().ToString() + "<wtxtQuantity>";
@@ -5625,7 +5640,7 @@ namespace RollsMary.Data.Infos.SMS {
                                             if (_ReturnFlight.wIsWaiting == 'Y')
                                                 _line += "\r\n<wtxtReturnFlightDt><wtxtNotConfirmDate>";
                                             else
-                                                _line += "\r\n<wtxtReturnFlightDt>" + _ReturnFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm");
+                                                _line += "\r\n<wtxtReturnFlightDt>" + ((_ReturnFlight.wTakeOffDateTime != null && _ReturnFlight.wTakeOffDateTime != DateTime.MinValue) ? _ReturnFlight.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期");
 
                                             // 艙等
                                             _line += "\r\n<wtxtSeatClass>" + _smsReturnAirClassName + _passengerLst.Count().ToString() + "<wtxtQuantity>";
@@ -5744,7 +5759,7 @@ namespace RollsMary.Data.Infos.SMS {
                                                 if (resultDtl.wIsWaiting == 'Y')
                                                     _line += "\r\n<wtxtDepartDt><wtxtNotConfirmDate>";
                                                 else
-                                                    _line += "\r\n<wtxtDepartDt>" + (resultDtl.wTakeOffDateTime == null ? "" : resultDtl.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm"));
+                                                    _line += "\r\n<wtxtDepartDt>" + ((resultDtl.wTakeOffDateTime != null && resultDtl.wTakeOffDateTime != DateTime.MinValue) ? resultDtl.wTakeOffDateTime.Value.ToString("yyyy-MM-dd HH:mm") : "未有確定使用日期");
 
 
 
