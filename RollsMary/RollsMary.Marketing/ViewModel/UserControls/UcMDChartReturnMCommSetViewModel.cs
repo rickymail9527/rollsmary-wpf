@@ -238,7 +238,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         public void LoadChart(string year = "") {
             if (string.IsNullOrEmpty(year)) {
                 _UcChartXYStackedBarViewModel_ReturnMCommission_Year.Cleanup();
-                LoadChartPieData();
+                LoadChartBarData();
             }
             if (!string.IsNullOrEmpty(year)) {
                 _UcChartXYStackedBarViewModel_ReturnMCommission_Month.Cleanup();
@@ -246,7 +246,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
         }
 
-        public void LoadChartPieData() {
+        public void LoadChartBarData() {
             List<ChartXYBarModel> year_list = ChartDbUtil.GetXYBarDataList(ResultList, MDChartGroupType.ReturnMCommSet_Year, wColorCnt: _UcChartXYStackedBarViewModel_ReturnMCommission_Year.ColorOptList.Count());
             UcChartXYStackedBarViewModel_ReturnMCommission_Year.BarDataList = null;
             UcChartXYStackedBarViewModel_ReturnMCommission_Year.BarDataList = year_list;
@@ -256,6 +256,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             int tenthousand = 10000;
             List<ChartXYBarModel> month_list = new List<ChartXYBarModel>();
 
+            //已還錢
             List<ChartXYBarModel> barData_Paid = ResultList.Where(a=>a.wFirstGroupCode == year).Select(g => new ChartXYBarModel {
                 // wBarValue = Convert.ToInt32(g.wGroupAmtHKD) == 0 ? replacezero : Convert.ToInt32(g.wGroupAmtHKD / 10000),
                 wBarValue = Convert.ToInt32(g.wGroupOtherAmtHKD / tenthousand),
@@ -269,6 +270,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
             ).ToList();
 
+            //未還錢
             List<ChartXYBarModel> barData_Debt = ResultList.Where(a => a.wFirstGroupCode == year).Select(g => new ChartXYBarModel {
                 //wBarValue = (Convert.ToInt32(g.wGroupAmtHKD / 10000) - Convert.ToInt32(g.wGroupOtherAmtHKD / 10000)) == 0 ? replacezero : (Convert.ToInt32(g.wGroupAmtHKD / 10000) - Convert.ToInt32(g.wGroupOtherAmtHKD / 10000)),
                 wBarValue = Convert.ToInt32((g.wGroupAmtHKD - (g.wGroupOtherAmtHKD)) / tenthousand),
@@ -283,9 +285,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
             for (int i = 0; i < barData_Paid.Count; i++) {
                 ChartXYBarModel data = barData_Paid[i];
-                month_list.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2));
+                month_list.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2,  data.wGroupAgentList));
                 data = barData_Debt[i];
-                month_list.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2));
+                month_list.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2, data.wGroupAgentList));
             }
             UcChartXYStackedBarViewModel_ReturnMCommission_Month.BarDataList = null;
             UcChartXYStackedBarViewModel_ReturnMCommission_Month.BarDataList = month_list;
