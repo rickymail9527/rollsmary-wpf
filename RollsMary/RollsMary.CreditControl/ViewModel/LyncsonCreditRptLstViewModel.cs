@@ -111,8 +111,7 @@ namespace RollsMary.CreditControl.ViewModel {
         public List<Option> CityList = null;
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            //FunctionCd = ViewModelCode.HOTELBOOKINGLST;
-            FunctionCd = "LYNCSONCREDITRPTLST";
+            FunctionCd = ViewModelCode.LYNCSONCREDITRPTLST;
             ModuleTitle = Lang.typeLYNCSONCREDITRPTLST_Core;
             base.TitleName = Lang.typeLYNCSONCREDITRPTLST_Core;
             base.Set_ViewModel();
@@ -154,6 +153,8 @@ namespace RollsMary.CreditControl.ViewModel {
 
             LyncsonReportLstResultData = new ObservableCollection<GetLyncsonReportLstResult>((await _repository.GetLyncsonReportLst(pRt)).wLst);
             UcPagerVM.RecordCount = LyncsonReportLstResultData.FirstOrDefault()?.wRecordCount ?? 0;
+            if (UcPagerVM.RecordCount ==0)
+                ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
             //LyncsonReportLstVM.LyncsonReportLstResultData = (await _repository.GetLyncsonReportLst(new GetLyncsonReportLstRt())).wLst;
         }
 

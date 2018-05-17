@@ -141,7 +141,7 @@ namespace RollsMary.CreditControl.ViewModel {
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = "LYNCSONCREDITRPTDTL";
+            FunctionCd = ViewModelCode.LYNCSONCREDITRPTDTL;
             ModuleTitle = Lang.typeLYNCSONCREDITRPTDTL_Core;
             base.TitleName = Lang.typeLYNCSONCREDITRPTDTL_Core;
             base.Set_ViewModel();
@@ -211,6 +211,7 @@ namespace RollsMary.CreditControl.ViewModel {
                 ParamIn.bRowID = _rp.wLst[0].RowID ??0;
                 ParamIn.bActionType = ActionType.UPDATE;
                 Preload();
+                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
             }  
             else
                 ShowMessage(DialogType.Error, _rp.msg);
