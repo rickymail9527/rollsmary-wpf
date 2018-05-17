@@ -165,6 +165,10 @@ namespace RollsMary.Marker.ViewModel {
         private async void LoadData() {
             IsBusy = true;
             try {
+                foreach (var item in CreditTranPresetURemarkOptList) {
+                    item.IsSelected = false;
+                }
+
                 if (__PageType == ActionType.EDIT) {
                     GetByRowIdRt _rt = new GetByRowIdRt() { RowID = __Rowid };
                     GetCreditTranPresetByRowIDRp _rp = await __repository.GetCreditTranPresetByRowID(_rt);
