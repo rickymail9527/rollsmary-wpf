@@ -122,36 +122,49 @@ BEGIN
             ELSE
                 IF @pActionType = 'U'
                     BEGIN
-                        UPDATE  met
-                        SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string
-								met.wHotelRid = tmp.wHotelRid ,
-								met.wCode = tmp.wCode ,
-								met.wName = tmp.wName ,	
-								met.wEname = tmp.wEname ,
-								met.wJname = tmp.wJname ,
-								met.wThname = tmp.wThname ,
-								met.wKname = tmp.wKname ,					
-								met.wRemarks = tmp.wRemarks ,								
-								met.wSeqNo = tmp.wSeqNo ,								
-								met.wStatus = tmp.wStatus ,
-                                met.wUpdBy = tmp.wUpdBy ,
-                                met.wUpdDt = dbo.fnUTC8Now()
-                        FROM    dbo.mHotelRoom AS met
-                                INNER JOIN #sDataSet_SetHotelRoom tmp ON met.RowID = tmp.RowID
-                        WHERE   met.RowID = tmp.RowID;
+                        IF EXISTS (SELECT 1 FROM #sDataSet_SetHotelRoom ds INNER JOIN CRM.dbo.eBookingRoom r ON r.wHotelRoomRid=ds.RowID WHERE ds.wStatus='T')
+                           BEGIN
+                               SET @pErrMsg =N'该房間類型已被使用,不能删除或终止';	
+                           END;
+                      ELSE
+                           BEGIN
+                               UPDATE  met
+                               SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string
+						       		met.wHotelRid = tmp.wHotelRid ,
+						       		met.wCode = tmp.wCode ,
+						       		met.wName = tmp.wName ,	
+						       		met.wEname = tmp.wEname ,
+						       		met.wJname = tmp.wJname ,
+						       		met.wThname = tmp.wThname ,
+						       		met.wKname = tmp.wKname ,					
+						       		met.wRemarks = tmp.wRemarks ,								
+						       		met.wSeqNo = tmp.wSeqNo ,								
+						       		met.wStatus = tmp.wStatus ,
+                                       met.wUpdBy = tmp.wUpdBy ,
+                                       met.wUpdDt = dbo.fnUTC8Now()
+                               FROM    dbo.mHotelRoom AS met
+                                       INNER JOIN #sDataSet_SetHotelRoom tmp ON met.RowID = tmp.RowID
+                               WHERE   met.RowID = tmp.RowID;
+                          END;
                     END;
                 ELSE
                     IF @pActionType = 'D'
                         BEGIN
-                          UPDATE  met
-                        SET    
-								met.wStatus = 'T',
-								met.wUpdBy = tmp.wUpdBy ,
-                                met.wUpdDt = dbo.fnUTC8Now()                           
-                        FROM    dbo.mHotelRoom AS met
-                                INNER JOIN #sDataSet_SetHotelRoom tmp ON met.RowID = tmp.RowID
-                        WHERE   met.RowID = tmp.RowID;
-									
+                        IF EXISTS (SELECT 1 FROM #sDataSet_SetHotelRoom ds INNER JOIN CRM.dbo.eBookingRoom r ON r.wHotelRoomRid=ds.RowID )
+                           BEGIN
+                               SET @pErrMsg =N'该房間類型已被使用,不能删除或终止';	
+                           END;
+                      ELSE
+                           BEGIN
+                              UPDATE  met
+                              SET    
+						       		met.wStatus = 'T',
+						       		met.wUpdBy = tmp.wUpdBy ,
+                                      met.wUpdDt = dbo.fnUTC8Now()                           
+                              FROM    dbo.mHotelRoom AS met
+                                      INNER JOIN #sDataSet_SetHotelRoom tmp ON met.RowID = tmp.RowID
+                              WHERE   met.RowID = tmp.RowID;
+						   END;		
                         END;
 
 	

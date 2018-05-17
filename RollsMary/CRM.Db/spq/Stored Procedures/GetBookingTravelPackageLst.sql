@@ -111,7 +111,7 @@ AS
 						   eb.RowID
 						 FROM dbo.ebooking eb
 						 INNER JOIN dbo.eAdditionalExpense ae ON ae.wBookingStatus = 'C'
-						 AND ae.wBookingRid = eb.RowID
+						 AND ae.wBookingRefRid = eb.RowID -- 此處要關聯 wBookingRefRid 才正確，wBookingRid是其他消費的相關訂務
 						 WHERE eb.wTravePkgRid > 0
 						 UNION -- Room
 					--SELECT eb.wTravePkgRid, eb.RowID
@@ -119,9 +119,10 @@ AS
 					--	 INNER JOIN dbo.eBookingRoom ebr ON ebr.wBookingStatus = 'C'
 					--	 AND ebr.wHotelBookingRid = eb.RowID
 					--	 WHERE ebr.wTravelPkgRid > 0
-					SELECT ebr.wTravelPkgRid, ebr.wBookingRid
+					SELECT eb.wTravePkgRid, eb.RowID
 						 FROM dbo.eBookingRoom ebr
-						 WHERE ebr.wBookingStatus = 'C' AND ebr.wTravelPkgRid > 0
+                         INNER JOIN dbo.ebooking eb ON eb.RowID=ebr.wBookingRid
+						 WHERE ebr.wBookingStatus IN ('C', 'CI', 'CO') AND eb.wTravePkgRid > 0
 						 UNION -- Ferry
 					SELECT eb.wTravePkgRid,
 						   eb.RowID

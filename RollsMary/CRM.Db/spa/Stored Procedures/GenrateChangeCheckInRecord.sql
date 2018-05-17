@@ -88,10 +88,10 @@ AS
                                         @pRoomBookingRid AS wRoomBookingRid ,
                                         EBK.wAllotmentGroupRid AS wAllotmentRid ,
                                         @pNewStatus AS wAction ,
-                                        EBK.wReqDepartment AS wRequestDeptCd ,
-                                        EBK.wReqUserRid AS wRequestStaffRid ,
-                                        EBK.wAsstBooker AS wAsstBooker ,
-                                        EBK.wAssBookerTel AS wAsstBookerPhone ,
+                                        EB.wReqDepartment AS wRequestDeptCd ,
+                                        EB.wReqUserRid AS wRequestStaffRid ,
+                                        EB.wAsstBooker AS wAsstBooker ,
+                                        EB.wAssBookerTel AS wAsstBookerPhone ,
                                         EBK.wStartDate AS wOriStartDate ,
                                         EBK.wEndtDate AS wOriEndDate ,
                                         EBK.wStartDate AS wNewStartDate ,
@@ -118,7 +118,7 @@ AS
                                         @pUpdByRid AS wCrtBy ,
                                         @sNow AS wUpdDt ,
                                         @pUpdByRid AS wUpdBy ,
-                                        EBK.wReqCounterRid AS wReqCounterRid ,
+                                        EB.wReqCounterRid AS wReqCounterRid ,
                                         EBK.wOrderNo AS wOrderNo ,
                                         ( CASE @pNewStatus WHEN 'RF' THEN -1 * ISNULL(@sTotalAmount, 0) WHEN 'C' THEN ISNULL(@sTotalAmount, 0) ELSE 0 END ) AS wAmountChange ,  --退款，变动总值变成负数; 完成，變動總值為預訂總值
                                         ( CASE @pNewStatus WHEN 'RF' THEN -1 * ISNULL(@sTotalCost, 0) WHEN 'C' THEN ISNULL(@sTotalCost, 0) ELSE 0 END ) AS wCostChange ,      --退款，总成本变成负数；完成，變動總成本為預訂的總成本
@@ -126,6 +126,7 @@ AS
                                         ( CASE @pNewStatus WHEN 'RF' THEN 0 ELSE ISNULL(@sTotalCost, 0) END ) AS wTotalCost ,			 --退款，總成本为0；完成，總成本為預訂總成本
                                         'I' AS RecordState
                                  FROM   dbo.eBookingRoom EBK
+                                 LEFT JOIN dbo.eBooking EB ON EB.RowID=EBK.wBookingRid
                                  WHERE  EBK.RowID = @pRoomBookingRid
                                  FOR XML RAW('Record') , ROOT('DataSet')
 							);
