@@ -1,0 +1,3 @@
+spq.GetCustWinLossIPadTableAmt
+
+spa.SetCustWinLOssDtl_Draft

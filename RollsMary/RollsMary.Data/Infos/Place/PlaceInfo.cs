@@ -1660,6 +1660,23 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+        public List<GetCustWinLossIPadTableAmtResult> GetCustWinLossIPadTableAmt(GetCustWinLossIPadTableAmtRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<GetCustWinLossIPadTableAmtResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _rtnList = _dc.GetCustWinLossIPadTableAmt(pRt.pFollowBy, pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                }
+
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCustWinLossIPadTableAmt", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public long SetQuickTranRequest(SetQuickTranRequestRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 long? _rtnRowID = 0;

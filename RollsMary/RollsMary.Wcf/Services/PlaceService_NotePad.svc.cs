@@ -827,6 +827,27 @@ namespace RollsMary.Wcf.Services {
         }
 
         /// <summary>
+        /// ipad圍數
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetCustWinLossIPadTableAmtRp GetCustWinLossIPadTableAmt(GetCustWinLossIPadTableAmtRt pRt) {
+            GetCustWinLossIPadTableAmtRp _rp = new GetCustWinLossIPadTableAmtRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetCustWinLossIPadTableAmt(pRt, ref _errCode, ref _msg);
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.ReturnRowID = -1;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        /// <summary>
         /// 版面: ipad場面平面圖->交接
         /// Remark:增加檯面數 wTableAmt_IPad 20171117
         /// </summary>
@@ -1101,7 +1122,7 @@ namespace RollsMary.Wcf.Services {
             GetAgentQRCodeRp _rtn = new GetAgentQRCodeRp();
             string msg = string.Empty;
             try {
-                if(wAgentCode == null) {
+                if (wAgentCode == null) {
                     wAgentCode = "";
                 }
                 if (wCName == null) {
@@ -1117,7 +1138,7 @@ namespace RollsMary.Wcf.Services {
                 var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
                 ImageConverter converter = new ImageConverter();
                 byte[] bytes = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
-                if(bytes != null && bytes.Length > 0) {
+                if (bytes != null && bytes.Length > 0) {
                     _rtn.msg = "OK";
                     _rtn.QRCode = bytes;
                 } else {
