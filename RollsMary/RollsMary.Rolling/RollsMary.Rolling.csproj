@@ -565,6 +565,9 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreChipIRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreChipI_WithdrawRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetTelebetRollingRequestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

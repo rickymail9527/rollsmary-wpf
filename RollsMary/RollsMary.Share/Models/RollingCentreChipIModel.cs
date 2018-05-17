@@ -4,6 +4,7 @@ namespace RollsMary.Share.Models {
     public class RollingCentreChipIModel {
 
         public string wBatchGuid { get; set; }
+        public string wGuid { get; set; }
         public int wCompNo { get; set; }
 
         public string wCageCodeIn { get; set; }
@@ -23,6 +24,8 @@ namespace RollsMary.Share.Models {
         public decimal wChip { get; set; }
 
         public decimal wCashChip { get; set; }
+
+        public string wRefNo { get; set; }
 
         public char wSuspend { get; set; }
 

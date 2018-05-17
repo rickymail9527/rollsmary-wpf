@@ -52,5 +52,17 @@ namespace RollsMary.Data.DataContext.RollingContext {
             }
             set { _wRefTranNo = value; }
         }
+
+        private string _wTranType = "";
+        [DataMember]
+        public string wTranType {
+            get {
+
+                return _wTranType;
+            }
+            set { _wTranType = value; }
+        }
+
+
     }
 }

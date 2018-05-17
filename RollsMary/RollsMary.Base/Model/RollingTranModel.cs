@@ -22,6 +22,8 @@ namespace RollsMary.Base.Model {
 
         public decimal wRollingKey { get; set; }
 
+        public decimal wRolling { get; set; }
+
         public string wShowType { get; set; }
 
         public string wCurrCode { get; set; }

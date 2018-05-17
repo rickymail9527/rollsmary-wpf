@@ -14,5 +14,15 @@ namespace RollsMary.Data.DataContext.RollingContext {
             }
             set { _wICRAmount = value; }
         }
+
+        private bool _wIsEditable = false;
+        [DataMember]
+        public bool wIsEditable {
+            get {
+
+                return _wIsEditable;
+            }
+            set { _wIsEditable = value; }
+        }
     }
 }

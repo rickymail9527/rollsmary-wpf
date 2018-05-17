@@ -742,6 +742,8 @@ namespace RollsMary.Data.Infos.Rolling {
                     pHeaderXML = XElement.Parse(_pHdrXMLStr);
                     pDetailXML = XElement.Parse(_pDtlXMLStr);
 
+     
+
                     // if (pRt.bActionType.ToString() == ConstantString.ACTIONTYPE_INSERT)
                     _rtnList = _dc.SetRollingV2(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pBatchGuid, pHeaderXML, pDetailXML, ref pErrCode, ref pMsg).ToList();
 
@@ -2158,7 +2160,7 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRollingCentreAgentInfo(pRt.pAgentCodeIn, pRt.pBatchGuid).ToList();
+                    _rtnList = _dc.GetRollingCentreAgentInfo(pRt.pAgentCodeIn, pRt.pBatchGuid, pRt.pRefNo, pRt.pType, pRt.pStatus).ToList();
                     pMsg = "OK";
                     return _rtnList;
                 }
@@ -2229,5 +2231,63 @@ namespace RollsMary.Data.Infos.Rolling {
 
         }
 
+        public List<SetRollingCentreChipI_WithdrawResult> SetRollingCentreChipI_Withdraw(SetRollingCentreChipI_WithdrawRt pRt, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreChipI_WithdrawResult> _rtnList = new List<SetRollingCentreChipI_WithdrawResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentreChipIModel>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    XElement pRollingDtlXML = null;
+                    string _pXMLDtlStr = Transform.ToXML<RollingCentreChipIDtlModel>(pRt.pRollingDtlXML).InnerXml;
+                    pRollingDtlXML = XElement.Parse(_pXMLDtlStr);
+
+                    _rtnList = _dc.SetRollingCentreChipI_Withdraw(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingDtlXML, pRt.bNonceToken, pRt.pTryRun, ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreChipI_Withdraw", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<SetRollingV2Result> SetRollingV2(SetRollingV2Rt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingV2Result> _rtnList = new List<SetRollingV2Result>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentreChipIModel>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    XElement pRollingDtlXML = null;
+                    string _pXMLDtlStr = Transform.ToXML<RollingCentreChipIDtlModel>(pRt.pRollingDtlXML).InnerXml;
+                    pRollingDtlXML = XElement.Parse(_pXMLDtlStr);
+
+                    _rtnList = _dc.SetRollingV2(pRt.bMainCompNo, pRt.pAgentCodeIn, pRt.pBatchGuid, pRollingXML, pRollingDtlXML, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

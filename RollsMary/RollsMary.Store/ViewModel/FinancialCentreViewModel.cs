@@ -134,12 +134,16 @@ namespace RollsMary.Store.ViewModel {
             if (ParamIn != null) {
                 if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).bAgentCodeIn)) {
                     UcAgentVM.wAgentCodeIn = ((FinancialCentreModel)ParamIn).bAgentCodeIn;
+
+
                     if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
                         UcAgentVM.wIsEnabled = true;
                     } else {
                         UcAgentVM.wIsEnabled = false;
                     }
                 }
+
+
 
                 wRollingBatchGuid = ((FinancialCentreModel)ParamIn).wRollingBatchGuid;
                 __DisplayType = ((FinancialCentreModel)ParamIn).pDisplayType;
@@ -158,6 +162,9 @@ namespace RollsMary.Store.ViewModel {
                 } else {
                     if (ParamIn is FinancialCentreModel) {
                         UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
+                        if (((FinancialCentreModel)ParamIn).bFunctionCd == ViewModelCode.ROLLCENTERDTL) {
+                            UcAmountVM.IsEnabledwCurrCode = false;
+                        }
                     }
                 }
 

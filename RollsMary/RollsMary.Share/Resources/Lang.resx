@@ -27356,7 +27356,7 @@
     <value>跨區跨貨幣</value>
   </data>
    <data name="txtSwitchToEdit" xml:space="preserve">
-    <value>轉回修改</value>
+    <value>轉回加彩</value>
   </data>
   <data name="txtReturnAmt" xml:space="preserve">
     <value>還原金額</value>
@@ -27469,4 +27469,26 @@
   <data name="txtAddAmount" xml:space="preserve">
     <value>加入金額(萬)</value>
   </data>
+  <data name="txtRefTranNo" xml:space="preserve">
+    <value>相關編號</value>
+  </data>
+   <data name="txtEditRolling" xml:space="preserve">
+    <value>轉碼修改</value>
+  </data>
+  <data name="txtBatchNo" xml:space="preserve">
+    <value>批號</value>
+  </data>
+  <data name="msgNotEnoughBalance" xml:space="preserve">
+    <value>餘額不足</value>
+  </data>
+  <data name="txtSourceAmount" xml:space="preserve">
+    <value>來源金額</value>
+  </data>
+  <data name="msgRollingNotEqualSource" xml:space="preserve">
+    <value>轉碼數與來源金額不相等</value>
+  </data>
+  <data name="msgRequireChipAndCurrCode" xml:space="preserve">
+    <value>請先選擇出碼類及貨幣</value>
+  </data>
+  
 </root>

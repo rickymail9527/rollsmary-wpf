@@ -713,6 +713,7 @@
     <Compile Include="ResponseModels\Core\GetSysTableTypeRp.cs" />
     <Compile Include="ResponseModels\Core\GetUserRp.cs" />
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetRollingCentreChipI_WithdrawRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentQRCodeRp.cs" />
     <Compile Include="ResponseModels\Place\GetVersionRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeptNotificationRp.cs" />
@@ -1255,6 +1256,7 @@
     <Compile Include="ResponseModels\Rolling\SetActionRemoteOperationRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingBatchRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetRollingCentreChipIRp.cs" />
+    <Compile Include="ResponseModels\Rolling\SetRollingV2Rp.cs" />
     <Compile Include="ResponseModels\Rolling\SetTelebetRollingRequestRp.cs" />
     <Compile Include="ResponseModels\Rolling\UpdateTelbStatusRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentByCodeInRp.cs" />

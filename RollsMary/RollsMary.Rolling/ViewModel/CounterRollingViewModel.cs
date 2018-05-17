@@ -107,6 +107,7 @@ namespace RollsMary.Rolling.ViewModel {
             VisSettleCurrCode = IsEnableSettleCurrCode ? Visibility.Visible : Visibility.Collapsed;
             HideColumns = IsEnableSettleCurrCode ? "" : "7";
 
+            if (IsEnableRollService == "Y") VisNewRollSer = Visibility.Visible;
             //int __curCompNo;
 
             if (!(ParamIn is Model.RollingModel)) {
@@ -343,6 +344,15 @@ namespace RollsMary.Rolling.ViewModel {
 
                 if (value != null && value != _selectedRollTran) {
                     GetRollTranDtlListData(value.wTranNo);
+                    if (!string.IsNullOrEmpty(value.wBatchGuid)) {
+                        VisRollingKey = Visibility.Collapsed;
+                        if (IsEnableRollService == "Y") VisEditRollSer = Visibility.Visible;
+                        value.wCanCheckout = false;
+                    } else {
+                        VisRollingKey = Visibility.Visible;
+                        VisEditRollSer = Visibility.Collapsed;
+                        value.wCanCheckout = true;
+                    }
                 }
 
                 //----------------------------Log------------------------------------------
@@ -1220,6 +1230,34 @@ namespace RollsMary.Rolling.ViewModel {
         private string __HideColumns = "";
 
         public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
+
+        private Visibility _VisRollingKey = Visibility.Visible;
+        public Visibility VisRollingKey {
+            get { return _VisRollingKey; }
+            set {
+                Set(() => VisRollingKey, ref _VisRollingKey, value);
+            }
+        }
+
+        private Visibility _VisNewRollSer = Visibility.Collapsed;
+        public Visibility VisNewRollSer {
+            get { return _VisNewRollSer; }
+            set {
+                Set(() => VisNewRollSer, ref _VisNewRollSer, value);
+            }
+        }
+
+        private Visibility _VisEditRollSer = Visibility.Visible;
+        public Visibility VisEditRollSer {
+            get { return _VisEditRollSer; }
+            set {
+                Set(() => VisEditRollSer, ref _VisEditRollSer, value);
+            }
+        }
+
+        public string IsEnableRollService { get { return SysInfo.mSysTable.Where(x => x.wItemCode == "IS_ENABLE_CISCO_TRANSLATE_PWD" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? ""; } }
+
+
         #endregion
 
         #region Set enable
@@ -1477,6 +1515,17 @@ namespace RollsMary.Rolling.ViewModel {
                 return __OpenRollingCentreCommand;
             }
         }
+
+        private ICommand __EditRollingCentreCommand;
+        public ICommand EditRollingCentreCommand {
+            get {
+                if (__EditRollingCentreCommand == null) {
+                    __EditRollingCentreCommand = new RelayCommand(() => OnEditRollingCentre());
+                }
+                return __EditRollingCentreCommand;
+            }
+        }
+
 
         #endregion
 
@@ -3518,5 +3567,13 @@ namespace RollsMary.Rolling.ViewModel {
             CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0 }, ActionType.INSERT);
             base.Run_AddCommand();
         }
+
+        private void OnEditRollingCentre() {
+            if (selectedRollTran != null && !string.IsNullOrEmpty(selectedRollTran.wBatchGuid))
+                CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.EDIT, bData = selectedRollTran }, ActionType.EDIT);
+
+        }
+
+
     }
 }

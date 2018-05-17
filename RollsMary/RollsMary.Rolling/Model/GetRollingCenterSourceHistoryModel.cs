@@ -109,12 +109,21 @@ namespace RollsMary.Rolling.Model {
             }
         }
 
-        private decimal _wCaptialAmount;
-        public decimal wCaptialAmount {
-            get { return _wCaptialAmount; }
+        private decimal _wRollingKey;
+        public decimal wRollingKey {
+            get { return _wRollingKey; }
             set {
-                _wCaptialAmount = value;
-                OnPropertyChanged("wCaptialAmount");
+                _wRollingKey = value;
+                OnPropertyChanged("wRollingKey");
+            }
+        }
+
+        private decimal _wRolling;
+        public decimal wRolling {
+            get { return _wRolling; }
+            set {
+                _wRolling = value;
+                OnPropertyChanged("wRolling");
             }
         }
 

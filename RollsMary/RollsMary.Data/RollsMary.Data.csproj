@@ -2134,6 +2134,8 @@
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingBatchRt.cs" />
     <Compile Include="RequestModels\Rolling\SetRollingCentreChipIRt.cs" />
+    <Compile Include="RequestModels\Rolling\SetRollingCentreChipI_WithdrawRt.cs" />
+    <Compile Include="RequestModels\Rolling\SetRollingV2Rt.cs" />
     <Compile Include="RequestModels\Settlement\GetChip_ByCompNoRt.cs" />
     <Compile Include="RequestModels\Settlement\GetOutLineSettleItemSetRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLst_ByAgentRt.cs" />

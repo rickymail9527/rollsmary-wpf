@@ -12706,6 +12706,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 餘額不足.
+        /// </summary>
+        public static string msgNotEnoughBalance {
+            get {
+                return ResourceManager.GetString("msgNotEnoughBalance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 輸入的不是正數字！.
         /// </summary>
         public static string msgNotPositiveNumber {
@@ -12931,6 +12940,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請先選擇出碼類及貨幣.
+        /// </summary>
+        public static string msgRequireChipAndCurrCode {
+            get {
+                return ResourceManager.GetString("msgRequireChipAndCurrCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 預訂資料.
         /// </summary>
         public static string msgRestaurantBookingDetails {
@@ -12954,6 +12972,15 @@ namespace RollsMary.Share.Resources {
         public static string msgRollexCompNoError {
             get {
                 return ResourceManager.GetString("msgRollexCompNoError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼數與來源金額不相等.
+        /// </summary>
+        public static string msgRollingNotEqualSource {
+            get {
+                return ResourceManager.GetString("msgRollingNotEqualSource", resourceCulture);
             }
         }
         
@@ -19002,6 +19029,15 @@ namespace RollsMary.Share.Resources {
         public static string txtBasicSalary {
             get {
                 return ResourceManager.GetString("txtBasicSalary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批號.
+        /// </summary>
+        public static string txtBatchNo {
+            get {
+                return ResourceManager.GetString("txtBatchNo", resourceCulture);
             }
         }
         
@@ -26758,6 +26794,15 @@ namespace RollsMary.Share.Resources {
         public static string txtEditLog {
             get {
                 return ResourceManager.GetString("txtEditLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼修改.
+        /// </summary>
+        public static string txtEditRolling {
+            get {
+                return ResourceManager.GetString("txtEditRolling", resourceCulture);
             }
         }
         
@@ -42984,6 +43029,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 相關編號.
+        /// </summary>
+        public static string txtRefTranNo {
+            get {
+                return ResourceManager.GetString("txtRefTranNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 單種類.
         /// </summary>
         public static string txtRefType {
@@ -47835,6 +47889,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 來源金額.
+        /// </summary>
+        public static string txtSourceAmount {
+            get {
+                return ResourceManager.GetString("txtSourceAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 來源種類.
         /// </summary>
         public static string txtSourceType {
@@ -48924,7 +48987,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 轉回修改.
+        ///   Looks up a localized string similar to 轉回加彩.
         /// </summary>
         public static string txtSwitchToEdit {
             get {

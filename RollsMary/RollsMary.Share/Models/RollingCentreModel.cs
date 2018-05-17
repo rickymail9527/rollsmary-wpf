@@ -22,6 +22,7 @@ namespace RollsMary.Share.Models {
         public char wStatus { get; set; }
         public char wCustType { get; set; }
         public string wPlayType { get; set; }
+        public string wRateType { get; set; }
         public string wSettleCurrCode { get; set; }
         public long wUpdBy { get; set; }
         public DateTime wUpdDt { get; set; }
@@ -35,7 +36,14 @@ namespace RollsMary.Share.Models {
         public decimal wFxRate { get; set; }
         public decimal wFxRateChip { get; set; }
         public string wIsRealCash { get; set; }
+        public decimal wRealCashAmt { get; set; }
         public decimal wCashAmt { get; set; }
+        public decimal wCapitalAmt { get; set; }
+        public decimal wIOUAmt { get; set; }
+        public decimal wCIOUAmt { get; set; }
+        public decimal wMIOUAmt { get; set; }
+        public string wSetType { get; set; }
+
     }
 
     public class RollingDetailModel {
@@ -68,5 +76,8 @@ namespace RollsMary.Share.Models {
         public string wRollSource { get; set; }
         public char wPassShowTypeCheck { get; set; }
         public string wChipType { get; set; }
+        public char wRecordStage { get; set; }
+
+
     }
 }

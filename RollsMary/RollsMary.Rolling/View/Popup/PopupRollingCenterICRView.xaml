@@ -53,7 +53,11 @@
                     PreviewTextInput="NumberValidationTextBox"
                     Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
-
+                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTelbCreditAvaliable}" />
+                <b:TextBoxEx
+                    MinWidth="100"
+                    IsEnabled="False"
+                    Text="{Binding wBalance, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
             </StackPanel>
 
@@ -103,7 +107,7 @@
 
                 </StackPanel>
 
-                <StackPanel Margin="5,5" Orientation="Horizontal">
+                <!--<StackPanel Margin="5,5" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" />
                     <b:TextBoxEx
                         MinWidth="100"
@@ -111,35 +115,32 @@
                         Text="{Binding wCardCode}" />
 
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRolling_10K}" />
-                    <b:TextBoxEx
-                        MinWidth="100"
-                        IsEnabled="False"
-                        Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    <b:TextBoxEx MinWidth="100" Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
-                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAddAmount}" />
-                    <b:TextBoxEx MinWidth="100" Text="{Binding wICRAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                </StackPanel>
+
+                </StackPanel>-->
 
 
 
-                <!--<b:ListViewEx                   Margin="0,0,0,10"
-                                                    VerticalAlignment="Stretch"
-                                                    b:GridViewSort.DataSort="True"
-                                                    ItemsSource="{Binding GetRollingCenterSourceHistory_RollingCardLst, Mode=TwoWay}"
-                                                    SelectedItem="{Binding selectedRollCard, Mode=TwoWay}"
-                                                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                                    SelectionMode="Single">
+
+                <b:ListViewEx
+                    Margin="0,0,0,10"
+                    VerticalAlignment="Stretch"
+                    b:GridViewSort.DataSort="True"
+                    ItemsSource="{Binding GetRollingCenterSourceHistory_RollingCardLst, Mode=TwoWay}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    SelectedItem="{Binding selectedRollCard, Mode=TwoWay}"
+                    SelectionMode="Single">
                     <ListView.Resources>
-                        <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                        <Style BasedOn="{StaticResource {x:Type ListViewItem}}" TargetType="ListViewItem">
                             <Style.Triggers>
                                 <EventTrigger RoutedEvent="PreviewGotKeyboardFocus">
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <BooleanAnimationUsingKeyFrames
-                                                                    Storyboard.TargetProperty="(ListViewItem.IsSelected)">
+                                            <BooleanAnimationUsingKeyFrames Storyboard.TargetProperty="(ListViewItem.IsSelected)">
 
-                                                <DiscreteBooleanKeyFrame KeyTime="0" Value="True"/>
+                                                <DiscreteBooleanKeyFrame KeyTime="0" Value="True" />
                                             </BooleanAnimationUsingKeyFrames>
                                         </Storyboard>
                                     </BeginStoryboard>
@@ -150,16 +151,59 @@
                     <b:ListViewEx.View>
                         <GridView>
 
+                            <GridViewColumn>
+                                <GridViewColumn.Header>
 
-                            <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" DisplayMemberBinding="{Binding wCardCode}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}" DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}">
+                                    <Button
+                                        MinWidth="24"
+                                        Margin="5,0"
+                                        HorizontalAlignment="Right"
+                                        Command="{Binding OnAddCardCommand}"
+                                        ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                        <Image
+                                            Width="20"
+                                            Height="20"
+                                            Margin="0"
+                                            Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
+                                    </Button>
+                                </GridViewColumn.Header>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Command="{Binding DataContext.DelCardCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}" CommandParameter="{Binding}">
+                                            <Button.Style>
+                                                <Style BasedOn="{StaticResource ButtonStyle_ListView_Del}" TargetType="Button">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding wIsEditable}" Value="false">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+
+                                        </Button>
+
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+
+                            <!--<GridViewColumn DisplayMemberBinding="{Binding wCardCode}" Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" />-->
+
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox
+                                            IsEnabled="{Binding wIsEditable}"
                                             Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding wICRAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                            />
+                                            Text="{Binding wCardCode}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRolling_10K}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wICRAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -168,7 +212,7 @@
 
                         </GridView>
                     </b:ListViewEx.View>
-                </b:ListViewEx>-->
+                </b:ListViewEx>
 
 
 
