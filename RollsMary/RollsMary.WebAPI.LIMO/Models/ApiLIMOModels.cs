@@ -224,4 +224,38 @@ namespace RollsMary.WebAPI.LIMO.Models {
             base.Reset();
         }
     }
+
+    // 1.7	GetAgentIdentity
+    public class LIMO_GetAgentIdentityList : WsMsg {
+
+        public List<LIMO_GetAgentIdentity> Data { get; set; }
+
+
+        public LIMO_GetAgentIdentityList() {
+            this.Reset();
+        }
+        public override void Reset() {
+            base.Reset();
+        }
+
+        public class LIMO_GetAgentIdentity {
+            public long RowID { get; set; }
+
+            public string AgentCodeIn { get; set; }
+
+            public long DeptRid { get; set; }
+
+            public string Type { get; set; }
+
+            public DateTime CurDateTime { get; set; }
+
+            public long UpdBy { get; set; }
+
+            public DateTime? UpdDt { get; set; }
+
+            public string Remark { get; set; }
+
+            public DateTime LstUpdDt { get; set; }
+        }
+    }
 }
