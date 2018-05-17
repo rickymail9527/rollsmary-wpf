@@ -802,7 +802,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
             set {
                 Set(() => SelectedGetRollingCenterLst_CR, ref _SelectedGetRollingCenterLst_CR, value);
-
+                LoadHistoryDtlByType("CASH");
             }
 
         }
@@ -858,7 +858,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
             set {
                 Set(() => SelectedGetRollingCenterLst_IOU, ref _SelectedGetRollingCenterLst_IOU, value);
-
+                LoadHistoryDtlByType("EIOU");
             }
 
         }
@@ -886,7 +886,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
             set {
                 Set(() => SelectedGetRollingCenterLst_FOU, ref _SelectedGetRollingCenterLst_FOU, value);
-
+                LoadHistoryDtlByType("FIOU");
             }
 
         }
@@ -1125,7 +1125,7 @@ namespace RollsMary.Rolling.ViewModel {
         public ICommand OnSelectCRCommand {
             get {
 
-                _OnSelectCRCommand = new RelayCommand<string>((param) => LoadHistoryDtlByType(param));
+                // _OnSelectCRCommand = new RelayCommand<string>((param) => LoadHistoryDtlByType(param));
 
                 return _OnSelectCRCommand;
             }
@@ -1501,6 +1501,7 @@ namespace RollsMary.Rolling.ViewModel {
                     var _Rst = GetRollingCenterSourceHistoryRst.Where(x => x.wStatus == 'C' && (x.wType == "CASH" || x.wType == "ECHIP_B"))
                             .GroupBy(l => l.wGuid)
                             .Select(cl => new {
+
                                 wGuid = cl.First().wGuid,
                                 wAgentCode_Display = cl.First().wAgentCode_Display,
                                 wCurrCode = cl.First().wCurrCode,
@@ -1513,7 +1514,8 @@ namespace RollsMary.Rolling.ViewModel {
                             wCurrCode = item.wCurrCode,
                             wGuid = item.wGuid,
                             wAmount = item.wAmount,
-                            wType = GetChipSourceTypeString(item.wGuid)
+                            wType = GetChipSourceTypeString(item.wGuid),
+
                         });
                     }
 
