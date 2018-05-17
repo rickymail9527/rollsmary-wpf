@@ -109,6 +109,26 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
         }
 
+        private UcChartXYStackedVerticalViewModel _UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth;
+        public UcChartXYStackedVerticalViewModel UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth {
+            get {
+                if (_UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth == null) {
+                    _UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth = new UcChartXYStackedVerticalViewModel() {
+                        ChartTitle = Lang.txtThisMonthReturnMComm,
+                        ChartHeight = 400,
+                        ChartWidth = 600,
+                        AxisXTitle = "(月份)",
+                        AxisYTitle = "(萬)",
+                        ColorOptList = MDChartContactColorOptLst.OptionsReturnMCommSetColor,
+                        HorizontalBar = true
+
+                    };
+                }
+                return _UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth;
+            }
+        }
+
+
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.UCMDCHARTRETURNMCOMM;

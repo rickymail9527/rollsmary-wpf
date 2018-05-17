@@ -1395,6 +1395,7 @@ namespace RollsMary.Marketing.ViewModel {
                 await LoadInitReturnMCommission(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
                 UcMDChartReturnMCommSetVM.LoadData(ReturnMCommissionList);
 
+
                // UCMDAgentListVM.AgentListStr = _agentList;
                 UCMDAgentListVM.Title = Lang.txtRepayMarkerCommissionRate;
 

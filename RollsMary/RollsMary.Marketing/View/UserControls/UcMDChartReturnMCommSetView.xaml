@@ -26,6 +26,10 @@
                     <StackPanel>
                         <ucChart:UcChartXYStackedVerticalView Margin="70,0,0,0" DataContext="{Binding UcChartXYStackedBarViewModel_ReturnMCommission_Month}" />
                     </StackPanel>
+                    <StackPanel>
+                        <ucChart:UcChartXYStackedVerticalView Margin="70,0,0,0" DataContext="{Binding UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth}" />
+                    </StackPanel>
+                    
                 </StackPanel>
             </StackPanel>
         </AdornerDecorator>

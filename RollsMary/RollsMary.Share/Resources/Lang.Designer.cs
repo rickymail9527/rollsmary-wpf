@@ -50095,6 +50095,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 本月回M率.
+        /// </summary>
+        public static string txtThisMonthReturnMComm {
+            get {
+                return ResourceManager.GetString("txtThisMonthReturnMComm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本月轉碼(萬)(連下線).
         /// </summary>
         public static string txtthisMonthRolling {
@@ -61975,6 +61984,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRETURNMCOMMISSIONSETTING_Core {
             get {
                 return ResourceManager.GetString("typeRETURNMCOMMISSIONSETTING_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 回M佣金報表.
+        /// </summary>
+        public static string typeRETURNMCOMMSETRPT_Report {
+            get {
+                return ResourceManager.GetString("typeRETURNMCOMMSETRPT_Report", resourceCulture);
             }
         }
         
