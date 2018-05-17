@@ -115,7 +115,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         private bool _IsMeetingOrDinner = true;
         public bool IsMeetingOrDinner {
-            get { return IsMember || VisAccountStructure || VisDating || VisDining || VisAchieve == Visibility.Visible || VisMarker == Visibility.Visible || VisPlaceIn || VisContact == Visibility.Visible || VisExcelPerfContact || VisNotStandardContact; }
+            get { return IsMember || VisAccountStructure || VisDating || VisDining || VisAchieve == Visibility.Visible || VisMarker == Visibility.Visible || VisPlaceIn || VisContact == Visibility.Visible || VisExcelPerfContact || VisNotStandardContact || VisReturnMCommSet; }
             set {
                 Set(() => IsMeetingOrDinner, ref _IsMeetingOrDinner, value);
             }
@@ -1401,7 +1401,7 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private async void LoadReturnMCommission() {
-            // string _agentList;
+             string _agentList;
             VisReturnMCommSet = true;
 
             VisFirstPage = true;
@@ -1411,7 +1411,6 @@ namespace RollsMary.Marketing.ViewModel {
            // VisSecondPage = true;
             //SecondPageName = Lang.typeStatus_A;
           //  SecondPageLocation = MDChartGroupType.ReturnMCommSet_Month;
-
            // UcMDChartReturnMCommSetVM = new UcMDChartReturnMCommSetViewModel();
             UcMDChartReturnMCommSetVM.VisActive = true;
 
@@ -1422,24 +1421,19 @@ namespace RollsMary.Marketing.ViewModel {
                 await LoadInitReturnMCommission(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
                 UcMDChartReturnMCommSetVM.LoadData(ReturnMCommissionList);
 
+                if (UcMDChartReturnMCommSetVM.ResultList != null && UcMDChartReturnMCommSetVM.ResultList.Count > 0) {
+                    _agentList = UcMDChartReturnMCommSetVM.ResultList.Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                    _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
 
-               // UCMDAgentListVM.AgentListStr = _agentList;
-                UCMDAgentListVM.Title = Lang.txtRepayMarkerCommissionRate;
+                    UCMDAgentListVM.AgentListStr = _agentList;
+                    UCMDAgentListVM.Title = Lang.txtRepayMarkerCommissionRate;
+                   
 
-
-                //if (UcMDChartReturnMCommSetVM.ResultList != null && UcMDChartReturnMCommSetVM.ResultList.Count > 0) {
-                //  //  _agentList = UcMDChartNotStandardVM.ResultList.Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
-                //  //  _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
-
-                //  //  UCMDAgentListVM.AgentListStr = _agentList;
-                //   // UCMDAgentListVM.Title = Lang.txtRepayMarkerCommissionRate;
-                //  //  IsMeetingOrDinner = true;
-                //}
-
+                }
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
-                UcMDChartNotStandardVM.IsBusy = false;
+                UcMDChartReturnMCommSetVM.IsBusy = false;
             }
         }
 
@@ -2701,6 +2695,9 @@ namespace RollsMary.Marketing.ViewModel {
                     break;
                 case "RETURNMCOMM":
                     LoadReturnMCommission();
+                    IsMeetingOrDinner = true;
+                    IsShowMemberDtl = false;
+                    LoadAgentList();
                     break;
             }
 

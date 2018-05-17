@@ -24,12 +24,11 @@
                         <ucChart:UcChartXYStackedVerticalView Margin="0,0,70,0" DataContext="{Binding UcChartXYStackedBarViewModel_ReturnMCommission_Year}" />
                     </StackPanel>
                     <StackPanel>
-                        <ucChart:UcChartXYStackedVerticalView Margin="70,0,0,0" DataContext="{Binding UcChartXYStackedBarViewModel_ReturnMCommission_Month}" />
+                        <ucChart:UcChartXYStackedVerticalView Margin="0,0,70,0" DataContext="{Binding UcChartXYStackedBarViewModel_ReturnMCommission_Month}" />
                     </StackPanel>
-                    <StackPanel>
-                        <ucChart:UcChartXYStackedVerticalView Margin="70,0,0,0" DataContext="{Binding UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth}" />
-                    </StackPanel>
-                    
+                    <!--<StackPanel>
+                        <ucChart:UcChartXYStackedVerticalView Margin="0,0,70,0" DataContext="{Binding UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth}" />
+                    </StackPanel>-->
                 </StackPanel>
             </StackPanel>
         </AdornerDecorator>

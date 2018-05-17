@@ -78,7 +78,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartXYStackedBarViewModel_ReturnMCommission_Year = new UcChartXYStackedVerticalViewModel() {
                         ChartTitle = __StartYear.ToString() + "-" + __EndYear.ToString() + "年 " + Lang.txtMDChartType_ReturnMCommission,
                         ChartHeight = 400,
-                        ChartWidth = 600,
+                        ChartWidth = 500,
                         AxisXTitle = "(年份)",
                         AxisYTitle = "(萬)",
                         ColorOptList = MDChartContactColorOptLst.OptionsReturnMCommSetColor,
@@ -97,7 +97,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartXYStackedBarViewModel_ReturnMCommission_Month = new UcChartXYStackedVerticalViewModel() {
                         ChartTitle = Lang.txtMDChartType_ReturnMCommission,
                         ChartHeight = 400,
-                        ChartWidth = 600,
+                        ChartWidth = 500,
                         AxisXTitle = "(月份)",
                         AxisYTitle = "(萬)",
                         ColorOptList = MDChartContactColorOptLst.OptionsReturnMCommSetColor,
@@ -109,6 +109,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
         }
 
+        //本月回M率
         private UcChartXYStackedVerticalViewModel _UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth;
         public UcChartXYStackedVerticalViewModel UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth {
             get {
@@ -116,9 +117,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                     _UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth = new UcChartXYStackedVerticalViewModel() {
                         ChartTitle = Lang.txtThisMonthReturnMComm,
                         ChartHeight = 400,
-                        ChartWidth = 600,
-                        AxisXTitle = "(月份)",
-                        AxisYTitle = "(萬)",
+                        ChartWidth = 500,
+                        AxisXTitle = "",
+                        AxisYTitle = "",
                         ColorOptList = MDChartContactColorOptLst.OptionsReturnMCommSetColor,
                         HorizontalBar = true
 
