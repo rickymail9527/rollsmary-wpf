@@ -342,6 +342,9 @@
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelbCustCreditRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetAgentWalletBalByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetAgentWalletTranByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

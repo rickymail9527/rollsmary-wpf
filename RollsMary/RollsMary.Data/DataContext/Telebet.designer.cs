@@ -629,6 +629,13 @@ namespace RollsMary.Data.DataContext.TelebetContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCustCName, pTelbCustomerID, pLocation, pCompNo, pCageCodeIn, pSessionID, pFmDate, pToDate, pAgentCodeIn, pSysStage, pStatus, pShowWithDraw, pPageNum, pPageSize, pSort);
 			return ((ISingleResult<GetTelebetTranLst_TelebetResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.GetTelebetAgentWalletBalByAgentCodeIn")]
+		public ISingleResult<GetTelebetAgentWalletBalByAgentCodeInResult> GetTelebetAgentWalletBalByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetTelebetAgentWalletBalByAgentCodeInResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetCustomerTelebetBuyChipLogResult
@@ -21942,6 +21949,176 @@ namespace RollsMary.Data.DataContext.TelebetContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetTelebetAgentWalletBalByAgentCodeInResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCName;
+		
+		private string _wAgentCode;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wCurrCode;
+		
+		private decimal _wRatio;
+		
+		private System.Nullable<decimal> _wInAmount;
+		
+		private System.Nullable<decimal> _wOutAmount;
+		
+		private System.Nullable<decimal> _wRemainAmount;
+		
+		public GetTelebetAgentWalletBalByAgentCodeInResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRatio", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRatio
+		{
+			get
+			{
+				return this._wRatio;
+			}
+			set
+			{
+				if ((this._wRatio != value))
+				{
+					this._wRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInAmount", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wInAmount
+		{
+			get
+			{
+				return this._wInAmount;
+			}
+			set
+			{
+				if ((this._wInAmount != value))
+				{
+					this._wInAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutAmount", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wOutAmount
+		{
+			get
+			{
+				return this._wOutAmount;
+			}
+			set
+			{
+				if ((this._wOutAmount != value))
+				{
+					this._wOutAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemainAmount", DbType="Decimal(38,4)")]
+		public System.Nullable<decimal> wRemainAmount
+		{
+			get
+			{
+				return this._wRemainAmount;
+			}
+			set
+			{
+				if ((this._wRemainAmount != value))
+				{
+					this._wRemainAmount = value;
 				}
 			}
 		}

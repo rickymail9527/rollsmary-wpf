@@ -10,6 +10,7 @@ using RollsMary.TeleBet.Service;
 using RollsMary.TeleBet.TelebetService;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -21,6 +22,7 @@ namespace RollsMary.TeleBet.ViewModel {
     public class TelbAgentWalletTranDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
         public override void Cleanup() {
             if (__ucAgentCdVM != null) {
+                __ucAgentCdVM.PropertyChanged -= __ucAgentCdVM_PropertyChanged;
                 __ucAgentCdVM.Cleanup();
             }
             base.Cleanup();
@@ -55,16 +57,27 @@ namespace RollsMary.TeleBet.ViewModel {
             }
         }
 
+        private ObservableCollection<GetTelebetAgentWalletBalByAgentCodeInResult> __TelebetAgentWalletBalByAgentCodeIn;
+        public ObservableCollection<GetTelebetAgentWalletBalByAgentCodeInResult> TelebetAgentWalletBalByAgentCodeIn {
+            get { return __TelebetAgentWalletBalByAgentCodeIn; }
+            set {
+                Set(() => TelebetAgentWalletBalByAgentCodeIn, ref __TelebetAgentWalletBalByAgentCodeIn, value);
+            }
+        }
+
         private UcAgentViewModel __ucAgentCdVM;
         public UcAgentViewModel UcAgentCdVM {
             get {
                 if (__ucAgentCdVM == null) {
                     __ucAgentCdVM = new UcAgentViewModel() { wIsEnabled = false };
+                    __ucAgentCdVM.PropertyChanged -= __ucAgentCdVM_PropertyChanged;
+                    __ucAgentCdVM.PropertyChanged += __ucAgentCdVM_PropertyChanged;
                 }
                 return __ucAgentCdVM;
             }
             set { Set(() => UcAgentCdVM, ref __ucAgentCdVM, value); }
         }
+
 
         public List<Option> TranTypeLst {
             get {
@@ -437,6 +450,43 @@ namespace RollsMary.TeleBet.ViewModel {
             }
         }
 
+        //OP#17393  好E投錢包記錄增加顯示戶口的貨幣,點數,佔成  20180517
+        private async void LoadTelebetAgentWalletBalData() {
+            if (string.IsNullOrEmpty(UcAgentCdVM.wAgentCodeIn)) {
+                return;
+            }
+            GetTelebetAgentWalletBalByAgentCodeInRt _rt = new GetTelebetAgentWalletBalByAgentCodeInRt() {
+                pAgentCodeIn = UcAgentCdVM.wAgentCodeIn,
+            };
+
+            try {
+                IsBusy2 = true;
+                GetTelebetAgentWalletBalByAgentCodeInRp _rp = await _repository.GetTelebetAgentWalletBalByAgentCodeInAsync(_rt);
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst.Count() > 0) {
+                        TelebetAgentWalletBalByAgentCodeIn = new ObservableCollection<GetTelebetAgentWalletBalByAgentCodeInResult>(_rp.wLst);
+                    } else {
+                        if (TelebetAgentWalletBalByAgentCodeIn != null) {
+                            TelebetAgentWalletBalByAgentCodeIn.Clear();
+                        }
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } finally {
+                IsBusy2 = false;
+            }
+        }
+
+        //OP#17393  好E投錢包記錄增加顯示戶口的貨幣,點數,佔成  20180517
+        private void __ucAgentCdVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "wAgentCodeIn":
+                    LoadTelebetAgentWalletBalData();
+                    break;
+            }
+        }
 
         #endregion
 

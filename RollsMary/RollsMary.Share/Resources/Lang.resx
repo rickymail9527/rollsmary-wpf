@@ -27379,4 +27379,10 @@
   <data name="txtRole" xml:space="preserve">
     <value>權限</value>
   </data>
+  <data name="wOutAmountPoint" xml:space="preserve">
+    <value>已用點數(萬)</value>
+  </data>
+  <data name="wRemainAmountPoint" xml:space="preserve">
+    <value>錢包餘點(萬)</value>
+  </data>
 </root>

@@ -125,36 +125,17 @@ namespace RollsMary.Data.Infos.Report {
         private Dictionary<string, List<GetRptTelebetAgentWalletTranResult>> GetRptDicitionaryByCurrCodeType(List<GetRptTelebetAgentWalletTranResult> dataLst) {
             Dictionary<string, List<GetRptTelebetAgentWalletTranResult>> _dict = new Dictionary<string, List<GetRptTelebetAgentWalletTranResult>>();
             List<string> _currCodeLis = dataLst.Where(r => !string.IsNullOrEmpty(r.wCurrCode)).GroupBy(g => g.wCurrCode).Select(s => s.Key).ToList();
-            foreach (GetRptTelebetAgentWalletTranResult _rec in dataLst) {
-                GetRptDictionaryByKey(_dict, _rec, _rec.wCurrCode, _currCodeLis);
+
+            foreach (var currCode in _currCodeLis) {
+                if (_dict.ContainsKey(currCode)) {
+                    _dict[currCode].AddRange(dataLst.Where(r => r.wCurrCode == currCode).ToList());
+                } else {
+                    _dict.Add(currCode, dataLst.Where(r => r.wCurrCode == currCode).ToList());
+                }
             }
             return _dict;
 
         }
-
-
-        private void GetRptDictionaryByKey(Dictionary<string, List<GetRptTelebetAgentWalletTranResult>> dict, GetRptTelebetAgentWalletTranResult rec, string key, List<string> currCodeLis = null) {
-
-            if (!string.IsNullOrEmpty(key)) {
-                if (dict.ContainsKey(key)) {
-                    dict[key].Add(rec);
-                } else {
-                    dict.Add(key, new List<GetRptTelebetAgentWalletTranResult>() { rec });
-                }
-            } else {
-                foreach (var item in currCodeLis) {
-                    if (dict.ContainsKey(item)) {
-                        dict[item].Add(rec);
-                    } else {
-                        dict.Add(item, new List<GetRptTelebetAgentWalletTranResult>() { rec });
-                    }
-                }
-
-            }
-
-
-        }
-
 
     }
 

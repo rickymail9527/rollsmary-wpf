@@ -19,11 +19,36 @@
     <DockPanel x:Name="LayoutRoot">
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <uc:UcBusyCtrl x:Key="BusyCtrl2" />
         </DockPanel.Resources>
         <TextBlock
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{Binding TitleName}" />
+        <AdornerDecorator DockPanel.Dock="Bottom">
+            <b:ListViewEx
+                VerticalAlignment="Stretch"
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}"
+                ItemsSource="{Binding TelebetAgentWalletBalByAgentCodeIn}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                Tag="GetTelebetAgentWalletBalByAgentCodeInResult">
+                <i:Interaction.Behaviors>
+                    <base:ScrollIntoViewForListBox />
+                </i:Interaction.Behaviors>
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wInAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmountPoint}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wOutAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wOutAmountPoint}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wRemainAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRemainAmountPoint}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wRatio, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" Header="{x:Static lang:Lang.txtProportion}" />
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
         <AdornerDecorator>
             <Grid
                 Margin="0,10,0,20"
@@ -313,5 +338,6 @@
                 </Border>
             </Grid>
         </AdornerDecorator>
+
     </DockPanel>
 </local:BaseCore>

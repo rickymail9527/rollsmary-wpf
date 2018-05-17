@@ -793,6 +793,17 @@ namespace RollsMary.TeleBet.Service {
             return _rtn;
         }
 
+        public async Task<GetTelebetAgentWalletBalByAgentCodeInRp> GetTelebetAgentWalletBalByAgentCodeInAsync(GetTelebetAgentWalletBalByAgentCodeInRt pRt) {
+            GetTelebetAgentWalletBalByAgentCodeInRp _rtn = new GetTelebetAgentWalletBalByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetAgentWalletBalByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
 
     }
