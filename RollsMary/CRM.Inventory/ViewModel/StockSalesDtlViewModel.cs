@@ -2199,11 +2199,14 @@ namespace CRM.Inventory.ViewModel {
                             return false;
                         }
 
-                        if (!isDeassign)
+                        if (!isDeassign)//只要isDeassing 为true 就不需要再去check
                             foreach (var result in StockSalesItemLstTmp?.Where(x => x.wStockSalesDtlRid == item.RowID)) {
-                                isDeassign = _rp.wLst.Any(x => x.wPurchaseRid == result.wPurchaseRid && x.wQty < item.wQty);//check 同一批次号 库存的数量是否足够
-                                if (isDeassign)//只有isDeassing 为true 就立即跳出，因为继续判断会有x.wPurchaseRid ！= result.wPurchaseRid 的情况 即不是同一批次号
-                                    break;
+                                foreach (var x in _rp.wLst) {
+                                    if (x.wPurchaseRid == result.wPurchaseRid && x.wQty < item.wQty) {//check 同一批次号 库存的数量是否足够
+                                        isDeassign = true;
+                                        break;
+                                    }
+                                }
                             }
                     }
 
@@ -2214,18 +2217,24 @@ namespace CRM.Inventory.ViewModel {
                             return false;
                         }
 
-                        if (!isDeassign)
+                        if (!isDeassign)//只要isDeassing 为true 就不需要再去check
                             foreach (var result in StockSalesItemLstTmp?.Where(x => x.wStockSalesDtlRid == item.RowID)) {
-                                isDeassign = _rp.wLst.Any(x => x.wPurchaseRid == result.wPurchaseRid && x.wQty < item.wQty);//check 同一批次号 库存的数量是否足够
-                                if (isDeassign)//只有isDeassing 为true 就立即跳出，因为继续判断会有x.wPurchaseRid ！= result.wPurchaseRid 的情况 即不是同一批次号 
-                                    break;
+                                foreach (var x in _rp.wLst) {
+                                    if (x.wPurchaseRid == result.wPurchaseRid && x.wQty < item.wQty) {//check 同一批次号 库存的数量是否足够
+                                        isDeassign = true;
+                                        break;
+                                    }
+                                }
                             }
                     }
 
                     temDtl.Add(item);
-                    StockSalesItemLstTmp?.Foreach(x => x.wStatus = 'T');
                 }
+
                 if (isDeassign) {//需要重新分配
+
+                    StockSalesItemLstTmp?.Foreach(x => x.wStatus = 'T');
+
                     if (SelectedSalesType == "NORMAL") {
                         foreach (var item in temDtl) {
                             DelData(item);
