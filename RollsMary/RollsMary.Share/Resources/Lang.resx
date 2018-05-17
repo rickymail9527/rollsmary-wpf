@@ -27358,4 +27358,16 @@
   <data name="txtRole" xml:space="preserve">
     <value>權限</value>
   </data>
+  <data name="txtMDChartType_ReturnMCommission" xml:space="preserve">
+    <value>未收回M佣金</value>
+  </data>
+  <data name="txtIOUNotReturn" xml:space="preserve">
+    <value>未回收</value>
+  </data>
+  <data name="txtNotReturnIOUComm" xml:space="preserve">
+    <value>未回M佣</value>
+  </data>
+  <data name="txtNotReturnIOUComm_10k" xml:space="preserve">
+    <value>未回M佣(萬)</value>
+  </data>
 </root>

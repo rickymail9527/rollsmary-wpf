@@ -114,17 +114,19 @@
                     Margin="10,0,40,0"
                     Style="{StaticResource TextStyle_CRMDashboardListHeader}"
                     Text="{Binding Title}" />
-                --><!--<Button
+        -->
+        <!--<Button
                             Margin="10,0,10,0"
                             Command="{Binding ShowDetailsCommand}"
                             Visibility="Collapsed"
                             DockPanel.Dock="Right"
                             Style="{StaticResource ButtonStyle_Filter_CRM}" />-->
-                <!--<Button
+        <!--<Button
                             Margin="10,0,10,0"
                             Command="{Binding VisSearchPanelCommand}"
                             DockPanel.Dock="Right"
-                            Style="{StaticResource ButtonStyle_NewCompare_CRM}" />--><!--
+                            Style="{StaticResource ButtonStyle_NewCompare_CRM}" />-->
+        <!--
             </DockPanel>
         </Border>-->
 
@@ -153,11 +155,11 @@
                     Style="{StaticResource TextStyle_CRMDashboardListHeader}"
                     Text="{Binding Title}" />
                 <Button
-                            Margin="10,0,10,0"
-                            Command="{Binding ShowDetailsCommand}"
-                            Visibility="Collapsed"
-                            DockPanel.Dock="Right"
-                            Style="{StaticResource ButtonStyle_Filter_CRM}" />
+                    Margin="10,0,10,0"
+                    Command="{Binding ShowDetailsCommand}"
+                    DockPanel.Dock="Right"
+                    Style="{StaticResource ButtonStyle_Filter_CRM}"
+                    Visibility="Collapsed" />
                 <Button
                     Margin="10,0,10,0"
                     Command="{Binding Compare_Command}"
@@ -225,8 +227,8 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        
-                        
+
+
                         <DataGridTemplateColumn>
                             <DataGridTemplateColumn.CellStyle>
                                 <Style BasedOn="{StaticResource DataGridCell_MD_Local}" TargetType="DataGridCell">
@@ -424,6 +426,16 @@
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
                                     <Setter Property="CommandParameter" Value="wActiveAgentInfoCompleteRatio" />
+                                </Style>
+
+                            </DataGridTextColumn.HeaderStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Binding="{Binding wOutstandingComm, Converter={StaticResource AmountConverter}, ConverterParameter=K, StringFormat={}{0:F2}}" Header="{x:Static lang:Lang.txtNotReturnIOUComm_10k}">
+                            <DataGridTextColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                    <Setter Property="CommandParameter" Value="wOutstandingComm" />
                                 </Style>
 
                             </DataGridTextColumn.HeaderStyle>
