@@ -1019,4 +1019,11 @@
       <Column Name="wSettleCurrCode" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetCRMBookingByBookingRefNo" Method="GetCRMBookingByBookingRefNo">
+    <Parameter Name="pBookingRefNO" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetCRMBookingByBookingRefNoResult">
+      <Column Name="wBookingType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wBookingRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

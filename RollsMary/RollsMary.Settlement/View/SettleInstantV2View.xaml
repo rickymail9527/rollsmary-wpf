@@ -164,16 +164,6 @@
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtExchangeCurrCode}" DisplayMemberBinding="{Binding wToCurrCode}" Width="100" >
                                     </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:DbLang.wCurrRateProduct}" Width="Auto" >
-                                        <GridViewColumn.CellTemplate >
-                                            <DataTemplate>
-                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                                    <TextBox HorizontalAlignment="Center"  Margin="2,5,2,0"
-                                                          VerticalContentAlignment="Center" Width="70" Text="{Binding wFxRateDaily, Mode=TwoWay}" />
-                                                </StackPanel>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:DbLang.wCurrRateDivide}" Width="Auto" >
                                         <GridViewColumn.CellTemplate >
                                             <DataTemplate>
@@ -241,9 +231,11 @@
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtTableCurrency}" DisplayMemberBinding="{Binding wChipCode}" Width="80" >
                                     </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:DbLang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="80" >
+                                    <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="80" >
                                     </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:DbLang.wRolling_10K}" DisplayMemberBinding="{Binding w_TotalRoll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtSettleCurrCode}" DisplayMemberBinding="{Binding wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="80" >
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}" DisplayMemberBinding="{Binding w_TotalRoll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                     </GridViewColumn>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtRolling_C_10K}" DisplayMemberBinding="{Binding wC_Roll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                     </GridViewColumn>

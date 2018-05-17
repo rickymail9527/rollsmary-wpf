@@ -59,6 +59,7 @@ namespace RollsMary.CreditControl.ViewModel.Popup {
                     pPageName = ((PopupCreditControlListModel)ParamIn).pPage;
                     wAgentCodeIn = ((PopupCreditControlListModel)ParamIn).pAgentCodeIn;
                     wCurrCode = ((PopupCreditControlListModel)ParamIn).pCurrCode;
+                    wToCurrCode = ((PopupCreditControlListModel)ParamIn).pCurrCode;
                     RecordCount = DataSet.Count;
                 } else if ((ParamIn.GetType()).Name == "PopupCreditControlListModel") {
                     PopupCreditControlListModel _result = Share.Utils.CastWithPropertyNames<PopupCreditControlListModel>(ParamIn);
@@ -70,6 +71,7 @@ namespace RollsMary.CreditControl.ViewModel.Popup {
                     pPageName = _result.pPage;
                     wAgentCodeIn = _result.pAgentCodeIn;
                     wCurrCode = ((PopupCreditControlListModel)ParamIn).pCurrCode;
+                    wToCurrCode = ((PopupCreditControlListModel)ParamIn).pCurrCode;
                     RecordCount = DataSet.Count;
                 }
             }
@@ -305,6 +307,7 @@ namespace RollsMary.CreditControl.ViewModel.Popup {
                         pCompNo = wCompNo,
                         pCageCodeIn = wCageCodeIn,
                         pCurrCode = wCurrCode,
+                        pToCurrCode = wToCurrCode,
                         bPageNum = __UcPagerVM.PageNum,
                         bPageSize = __UcPagerVM.PageSize
                     });
@@ -439,6 +442,13 @@ namespace RollsMary.CreditControl.ViewModel.Popup {
             get { return __wCurrCode; }
             set { Set(() => wCurrCode, ref __wCurrCode, value); }
         }
+
+        private string __wToCurrCode;
+        public string wToCurrCode {
+            get { return __wToCurrCode; }
+            set { Set(() => wToCurrCode, ref __wToCurrCode, value); }
+        }
+
 
         private string __wMType;
         public string wMType {

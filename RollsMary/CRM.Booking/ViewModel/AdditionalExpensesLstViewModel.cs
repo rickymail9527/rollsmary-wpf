@@ -9,7 +9,6 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -59,7 +58,7 @@ namespace CRM.Booking.ViewModel {
         private DateTime? __toDebitDtKey = DateTime.MaxValue;
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
         private List<MultipleSelection<string>> __bookingStatusXMLKeys;
-        #endregion PRIVATE VARIABLES
+        #endregion
 
         #region PROPERTY
         //Search Panel Binding
@@ -108,16 +107,10 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => ExpenseSubTypeLst, ref __expenseSubTypeLst, value); }
         }
 
-        private ObservableCollection<Option> __followUpDeptCodeLst;
-        public ObservableCollection<Option> FollowUpDeptCodeLst {
-            get { return __followUpDeptCodeLst; }
-            set { Set(() => FollowUpDeptCodeLst, ref __followUpDeptCodeLst, value); }
-        }
-
-        private ObservableCollection<Option> __reqDeptCodeLst;
-        public ObservableCollection<Option> ReqDeptCodeLst {
-            get { return __reqDeptCodeLst; }
-            set { Set(() => ReqDeptCodeLst, ref __reqDeptCodeLst, value); }
+        private ObservableCollection<Option> __departmentLst;
+        public ObservableCollection<Option> DepartmentLst {
+            get { return __departmentLst; }
+            set { Set(() => DepartmentLst, ref __departmentLst, value); }
         }
 
         private ObservableCollection<Option> __serviceCounterLst;
@@ -126,10 +119,10 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
         }
 
-        private ObservableCollection<Option> __statusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return __statusLst; }
-            set { Set(() => StatusLst, ref __statusLst, value); }
+        private ObservableCollection<Option> __bookingStatusLst;
+        public ObservableCollection<Option> BookingStatusLst {
+            get { return __bookingStatusLst; }
+            set { Set(() => BookingStatusLst, ref __bookingStatusLst, value); }
         }
 
         #region Custom Query
@@ -201,6 +194,8 @@ namespace CRM.Booking.ViewModel {
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
+            this.SearchStr = null;
+
             this.OnLoaded();
         }
 
@@ -209,6 +204,7 @@ namespace CRM.Booking.ViewModel {
 
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -220,20 +216,17 @@ namespace CRM.Booking.ViewModel {
             this.AddAdditionalExpenses();
         }
 
-        public async override void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM?.Reset();
 
             this.ResetCustomQuery();
-
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            this.SetDateCustomQuery();
         }
 
         public override void Run_SearchCommand() {
-            SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
-            SearchStr_Org = SearchPanelVM.GetSearchStr();
+            SearchStr = SearchPanelVM.GetSearchStr();
+
             UcPagerVM.PageNum = 1;
         }
 
@@ -263,7 +256,8 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+                    if (SearchStr != SearchPanelVM.GetSearchStr()) {
                         Run_Base_Command(CommandLst.SearchCommand);
                     } else {
                         this.IsBusy = true;
@@ -282,7 +276,7 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _expenseTypeLst = null;
                 ObservableCollection<Option> _expenseSubTypeLst = null;
                 ObservableCollection<Option> _departmentLst = null;
-                ObservableCollection<Option> _statusLst = null;
+                ObservableCollection<Option> _bookingStatusLst = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
@@ -290,15 +284,14 @@ namespace CRM.Booking.ViewModel {
                         () => _expenseTypeLst = this.LoadExpenseType(),
                         () => _expenseSubTypeLst = this.LoadExpenseSubType(),
                         () => _departmentLst = this.LoadDepartment(),
-                        () => _statusLst = Helper.Utils.GetLookupList("ADDITIONAL_EXPENSES_STATUS", false));
+                        () => _bookingStatusLst = Helper.Utils.GetLookupList("ADDITIONAL_EXPENSES_STATUS", false));
                 });
 
                 ServiceCounterLst = _serviceCounterLst;
                 ExpenseTypeLst = _expenseTypeLst;
                 ExpenseSubTypeLst = _expenseSubTypeLst;
-                ReqDeptCodeLst = _departmentLst;
-                FollowUpDeptCodeLst = _departmentLst;
-                StatusLst = _statusLst;
+                DepartmentLst = _departmentLst;
+                BookingStatusLst = _bookingStatusLst;
 
                 this.SearchPanelVM = this.GetSearchPanelVM();
             } catch (Exception e) {
@@ -308,7 +301,7 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadDepartment() {
             var _departmentLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _departmentLst.AddRange(DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
+            _departmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
 
             return _departmentLst;
         }
@@ -490,23 +483,29 @@ namespace CRM.Booking.ViewModel {
         private async void OnDeleteAdditionalExpense(GetAdditionalExpenseLstResult result) {
             if (result?.RowID > 0 && result.wBookingRefRid > 0) {
                 try {
-                    this.IsBusy = true;
-
-                    var _rt = new ActionBookingAdditionalExpensesRt() {
-                        bActionType = 'D',
-                        bNonceToken = __nonceGuid,
-                        bMainCompNo = LoginInfo.wCompMainNo,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    _rt.pBookingResult = SetBookingResult(result);
-                    _rt.pAdditionalExpenseResult = SetAdditionalExpensesResult(result);
-                    _rt.pVoucherLst = null;
-
-                    var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
-                    if (_rp.msg != "OK") {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking Delete", ParamIn.bActionType.ToString(), _rp.msg));
+                    // Check經手人，如果沒有，提示經手人錯誤
+                    long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                    if (_wUpdBy <= 0) {
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
                     } else {
-                        await this.LoadData();
+                        this.IsBusy = true;
+
+                        var _rt = new ActionBookingAdditionalExpensesRt() {
+                            bActionType = 'D',
+                            bNonceToken = __nonceGuid,
+                            bMainCompNo = LoginInfo.wCompMainNo,
+                            bIp = LoginInfo.wCurrentIp
+                        };
+                        _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
+                        _rt.pAdditionalExpenseResult = SetAdditionalExpensesResult(result, _wUpdBy);
+                        _rt.pVoucherLst = null;
+
+                        var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE));
+                        if (_rp.msg != "OK") {
+                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking Delete", ParamIn.bActionType.ToString(), _rp.msg));
+                        } else {
+                            await this.LoadData();
+                        }
                     }
                 } catch (Exception e) {
                     ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Additional Expenses Booking Delete", e.Message));
@@ -516,23 +515,24 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GetAdditionalExpenseResult SetAdditionalExpensesResult(GetAdditionalExpenseLstResult result) {
+        private SetBookingResult SetBookingResult(GetAdditionalExpenseLstResult result, long pUpdBy) {
+            return result == null ? null : new SetBookingResult {
+                RowID = result.wBookingRefRid,
+                wCancelBy = pUpdBy,
+                wUpdBy = pUpdBy,
+                wBookingStatus = "DL"
+            };
+        }
+
+        private GetAdditionalExpenseResult SetAdditionalExpensesResult(GetAdditionalExpenseLstResult result, long pUpdBy) {
             return result == null ? null : new GetAdditionalExpenseResult {
                 RowID = result.RowID,
                 wBookingRefRid = result.wBookingRefRid,
                 wBookingStatus = result.wBookingStatus == "C" ? "RF" : "CL",
                 wOldBookingStatus = result.wBookingStatus,
                 wStatus = 'T',
-                wUpdBy = base.UpdateUserRid ?? 0,
+                wUpdBy = pUpdBy,
                 wUpdDt = RollsMary.Share.Utils.Now
-            };
-        }
-
-        private SetBookingResult SetBookingResult(GetAdditionalExpenseLstResult result) {
-            return result == null ? null : new SetBookingResult {
-                RowID = result.wBookingRefRid,
-                wCancelBy = base.UpdateUserRid ?? 0,
-                wUpdBy = base.UpdateUserRid ?? 0
             };
         }
 
@@ -615,7 +615,7 @@ namespace CRM.Booking.ViewModel {
                     pSeq = 6,
                     pVisibility = true,
                     pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = ReqDeptCodeLst.ToList(),
+                    pUcList_ItemList = DepartmentLst.ToList(),
                     pUcList_ItemListName = Lang.txtQueryReqDepartment,
                     pUcList_SelectionMode = SelectionMode.Single,
                     pUcList_ShowType = UcListShowType.ComboBox
@@ -628,7 +628,7 @@ namespace CRM.Booking.ViewModel {
                     pSeq = 7,
                     pVisibility = true,
                     pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = FollowUpDeptCodeLst.ToList(),
+                    pUcList_ItemList = DepartmentLst.ToList(),
                     pUcList_ItemListName = Lang.txtQueryDeptFollwedCd,
                     pUcList_SelectionMode = SelectionMode.Single,
                     pUcList_ShowType = UcListShowType.ComboBox
@@ -677,7 +677,7 @@ namespace CRM.Booking.ViewModel {
                     pVisibility = true,
                     pSeq = 11,
                     pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = StatusLst.ToList(),
+                    pUcList_ItemList = BookingStatusLst.ToList(),
                     pUcList_ItemListName = Lang.wStatus,
                     pUcList_SelectionMode = SelectionMode.Multiple,
                     pUcList_ShowType = UcListShowType.ListBox
@@ -731,10 +731,6 @@ namespace CRM.Booking.ViewModel {
             __toDebitDtKey = null;
 
             if (!pIsInit) {
-                if (SearchPanelVM.SelectedItem?.Key == "ADDITIONALEXPENSESLST_TODAY") {
-                    SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
-                    SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
-                }
                 __debitAgentCodeInKey = SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn;
                 __expenseSubTypeKey = long.Parse(SearchPanelVM.UcList5VM.Key ?? "0");
                 __expenseTypeKey = long.Parse(SearchPanelVM.UcList4VM.Key ?? "0");
@@ -753,6 +749,12 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcList1VM.ItemList.Where(item => item.IsSelected).Foreach(item => { __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(item.Key) }); });
 
                 SearchPanelVM.UcList6VM.ItemList.Where(item => item.IsSelected).Foreach(item => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = item.Key }); });
+            }
+        }
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "ADDITIONALEXPENSESLST_TODAY") {
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
             }
         }
 
@@ -816,8 +818,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
+                this.SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }

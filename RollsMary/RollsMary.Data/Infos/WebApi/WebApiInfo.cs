@@ -1478,7 +1478,7 @@ namespace RollsMary.Data.Infos.WebApi {
 
                         if (_rtn_MthEndInfo.Count() > 0)
                             _isMthEndExist = "Y";
-                        using (WebApiDataContext _dc_rpt = new WebApiDataContext(connectionString_api)) {
+                        using (WebApiDataContext _dc_rpt = new WebApiDataContext(connectionString)) {
                             //Get Data from eSettleTran_TryRun
                             _rtn = _dc_rpt.GetAgentSummary_AmountByCage(_agent.wAgentCodeIn, pRt.pYearMth.Substring(0, 4), pRt.pYearMth.Substring(4, 2), "", _isMthEndExist, "", "", pRt.pShowPlaceInfo).ToList();
                         }

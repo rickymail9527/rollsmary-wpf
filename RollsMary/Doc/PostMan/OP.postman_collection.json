@@ -1,0 +1,48 @@
+{
+	"variables": [],
+	"info": {
+		"name": "OP",
+		"_postman_id": "0d75977a-820d-b46f-437a-2318165edc7e",
+		"description": "",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1.1 GetOpsCustPhotoDemo",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.OpAPI/ApiOpAPI/v1/GetOpsCustPhotoDemo",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.2 GetOpsCustBlackListInfo",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.OpAPI/ApiOpAPI/v1/GetOpsCustBlackListInfo",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"AgentCodeIn\":\"123456\",\r\n    \"AgentCode\":\"10\",\r\n    \"CustName\":\"HKD\"\r\n}"
+				},
+				"description": null
+			},
+			"response": []
+		}
+	]
+}

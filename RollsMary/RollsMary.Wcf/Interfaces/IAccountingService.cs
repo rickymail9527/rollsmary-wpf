@@ -201,7 +201,12 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingIncomeLst")]
-        GetAccountingIncomeLstRp GetAccountingIncomeLst(GetAccountingIncomeLstRt pRt);      
+        GetAccountingIncomeLstRp GetAccountingIncomeLst(GetAccountingIncomeLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingIncomeLstByGrp")]
+        GetAccountingIncomeLstByGrpRp GetAccountingIncomeLstByGrp(GetAccountingIncomeLstByGrpRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

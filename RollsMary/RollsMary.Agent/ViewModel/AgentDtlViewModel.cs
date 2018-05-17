@@ -476,6 +476,17 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
+            GetAgent_ByKeyResult _oldAgent = __orgAgent as GetAgent_ByKeyResult;
+            if (!string.IsNullOrEmpty(_oldAgent.wNationality) && string.IsNullOrEmpty(AgentDtlResult.wNationality)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Nationality_Error);
+                return false;
+            }
+
+            if (AgentDtlResult.wNationality == "CHN" && !string.IsNullOrEmpty(AgentExtResult_ORG.wProvinceCode) && string.IsNullOrEmpty(UcNationVM.EnteredProvince.wCountryCode)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Province_Error);
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 
@@ -2190,7 +2201,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private async void SendIntroduceFollowStaffSMS(string pAgentCodeIn) {
-            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_INTRODUCE_FOLLOWSTAFF","") == "Y") {
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_INTRODUCE_FOLLOWSTAFF", "") == "Y") {
                 GetSMSIntroduceFollowStaffTemplateTypeRp _rp = await _repository.GetSMSIntroduceFollowStaffTemplateType(new GetSMSIntroduceFollowStaffTemplateTypeRt() {
                     pAgentCodeIn = pAgentCodeIn
                 });
@@ -3370,10 +3381,13 @@ namespace RollsMary.Agent.ViewModel {
 
         private void LoadAgentCapital(string wAgentCodeIn) {
             if (wAgentCodeIn != string.Empty) {
-                GetAgentCapitalRp _rp = _repository.GetAgentCapital(new GetByAgentCodeIn {
-                    pAgentCodeIn = wAgentCodeIn
+                GetAgentCapitalRp _rp = _repository.GetAgentCapital(new GetAgentCapitalRt {
+                    pAgentCodeIn = wAgentCodeIn,
+                    pCurrCode = "HKD"
+
+
                 });
-                if (_rp.wLst != null && _rp.wLst.Count() > 0 && _rp.wLst.Sum(r => r.wCapitalAmtHKD) > 0) {
+                if (_rp.wLst != null && _rp.wLst.Count() > 0 && _rp.wLst.Sum(r => r.wCapitalAmtRatedTo) > 0) {
                     IsShareAgent = true;
                 } else {
                     IsShareAgent = false;
@@ -4072,7 +4086,7 @@ namespace RollsMary.Agent.ViewModel {
                                    },
                                    true, ActionType.EDIT, true, false);
                             }
-                        } else if (PageActionType == ActionType.EDIT && _rtn.wResult != null && __orgAgent != null && LoginInfo.wLineGrp == "" && AgentDtlResult.wAuthIdentity != "MDBOSS") {
+                        } else if ((PageActionType == ActionType.EDIT || PageActionType == ActionType.UPDATE) && _rtn.wResult != null && __orgAgent != null && LoginInfo.wLineGrp == "" && AgentDtlResult.wAuthIdentity != "MDBOSS") {
                             GetAgent_ByKeyResult _newAgent = _rtn.wResult;
                             GetAgent_ByKeyResult _oldAgent = __orgAgent as GetAgent_ByKeyResult;
                             string _contentChangeStr = "";
@@ -4275,14 +4289,17 @@ namespace RollsMary.Agent.ViewModel {
                                     pSmsType = "SMS_AGENT_FOLLOW_UPD",
                                     pReferRid = 0,
                                     pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                                    pDepartment = "",
+                                    pDepartment = "DEVELOP",
                                     pIsMainInCharge = "N"
                                 });
 
                                 if (rp.msg == "OK") {
                                     foreach (var s in rp.wLst) {
-                                        _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
-                                        _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
+                                        if (!_ADAccounts.ContainsKey(s.wUsrRid)) {
+                                            _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
+                                            _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
+                                        }
+
                                     }
 
                                     if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦
@@ -4301,9 +4318,9 @@ namespace RollsMary.Agent.ViewModel {
                                     };
 
                                     //_smsfollowUpdLst.Add(_smsfollowUpd);
-
-                                    SendAgentFollowUpdSMS(_smsfollowUpd);
-
+                                    if (_ADAccounts.Count > 0) {
+                                        SendAgentFollowUpdSMS(_smsfollowUpd);
+                                    }
                                 }
                             }
 

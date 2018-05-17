@@ -1,5 +1,8 @@
 ﻿using AcsFabric.Data.Helper;
+using RollsMary.Data.Infos.SMS;
+using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext;
 using RollsMary.WebAPI.SUN.Models;
@@ -13,6 +16,8 @@ using System.Xml.Linq;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNMDController : ApiController {
+
+        SMSInfo _smsInfo = new SMSInfo();
 
         //write db
         public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
@@ -461,7 +466,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     // Task List
                     List<SUNMD_GetAgentActivityByDateResult> _curAgentActivityByDateLst = new List<SUNMD_GetAgentActivityByDateResult>();
-                    _curAgentActivityByDateLst = _lstOrg.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn).ToList();
+                    _curAgentActivityByDateLst = _lstOrg.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn && w.wDataType == "ACTIVITY").ToList();
 
                     List<ActivityModel> _activityList = new List<ActivityModel>();
                     foreach (var _agentActivityByDate in _curAgentActivityByDateLst) {
@@ -683,6 +688,25 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rp.wCode = _errCode ?? 0;
                     _rp.wSuccess = _errCode == 0 ? true : false;
                     _rp.wMessage = _msg;
+
+                    if (_rp.wSuccess == true && _rp.result.RowID != 0) {
+                        using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                            long? _pTripRid = 0;
+
+                            List<GetSMSCustWinLossTripResult> _WLTripLst = _dc.GetSMSCustWinLossTrip(_rp.result.RowID, "eMDContactNotes", ref _pTripRid).ToList();
+
+                            if (_WLTripLst.Count > 0) {
+                                SetTransferSMSRt _smsRt = new SetTransferSMSRt() {
+                                    pSMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2,
+                                    pRowID = _rp.result.RowID,
+                                    pCompNo = 95,
+                                    pTripTableName = "eMDContactNotes"
+                                };
+                                string _smsResultMsg = "";
+                                _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+                            }
+                        }
+                    }
 
                 } catch (Exception _ex) {
                     _rp.wCode = 999;
@@ -1248,10 +1272,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             GetManagementMonitorListRp _rp = new GetManagementMonitorListRp();
 
             try {
-                List<GetManagementMonitorListV3Result> _result = new List<GetManagementMonitorListV3Result>();
+                List<GetManagementMonitorListV4Result> _result = new List<GetManagementMonitorListV4Result>();
 
                 using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
-                    _result = _dc.GetManagementMonitorListV3(DateTime.UtcNow.AddHours(8), pRt.pUsrId).ToList();
+                    _result = _dc.GetManagementMonitorListV4(DateTime.UtcNow.AddHours(8), pRt.pUsrId).ToList();
                 }
 
                 if (_result != null) {
@@ -1303,7 +1327,29 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #endregion
 
+        [HttpPost]
+        public JsonResult<GetTeamListRp> GetTeamList() {
+            var _rp = new GetTeamListRp();
 
+            try {
+                using (var _dc = new SUNMDDataContext(__cs_API)) {
+                    var _result = _dc.SUNMD_GetTeamList();
+                    if (_result != null) {
+                        _rp.wResult = new List<GetTeamListResultModel>();
+                        _rp.wResult.AddRange(_result.Select(item => item.CastWithPropertyNames<GetTeamListResultModel>()));
+                    }
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
     }
 
 

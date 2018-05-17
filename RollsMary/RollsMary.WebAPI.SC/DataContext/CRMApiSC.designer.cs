@@ -128,15 +128,6 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 			return ((ISingleResult<SC_GetTaskSheetByRelatedRidResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.SC_GetComplaint")]
-		public ISingleResult<SC_GetComplaintResult> SC_GetComplaint([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pCode, pMsg);
-			pCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
-			pMsg = ((string)(result.GetParameterValue(2)));
-			return ((ISingleResult<SC_GetComplaintResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.SC_GetComplaintFollowByComplaintRid")]
 		public ISingleResult<SC_GetComplaintFollowByComplaintRidResult> SC_GetComplaintFollowByComplaintRid([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pComplaintRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pMsg)
 		{
@@ -146,15 +137,6 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 			return ((ISingleResult<SC_GetComplaintFollowByComplaintRidResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SC_SetGrpAdviceAndReq")]
-		public ISingleResult<SC_SetGrpAdviceAndReqResult> SC_SetGrpAdviceAndReq([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAdviceAndReqXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pTaskSheetXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1000)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAdviceAndReqXML, pTaskSheetXML, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
-			pErrMsg = ((string)(result.GetParameterValue(3)));
-			return ((ISingleResult<SC_SetGrpAdviceAndReqResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SC_SetComplaintAndFollow")]
 		public ISingleResult<SC_SetComplaintAndFollowResult> SC_SetComplaintAndFollow([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pComplaintXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pFollowXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1000)")] ref string pErrMsg)
 		{
@@ -162,6 +144,24 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SC_SetComplaintAndFollowResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SC_SetGrpAdviceAndReq")]
+		public ISingleResult<SC_SetGrpAdviceAndReqResult> SC_SetGrpAdviceAndReq([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pAdviceAndReqXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pTaskSheetXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(1000)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUpdBy, pAdviceAndReqXML, pTaskSheetXML, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
+			pErrMsg = ((string)(result.GetParameterValue(4)));
+			return ((ISingleResult<SC_SetGrpAdviceAndReqResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.SC_GetComplaint")]
+		public ISingleResult<SC_GetComplaintResult> SC_GetComplaint([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pCode, pMsg);
+			pCode = ((System.Nullable<int>)(result.GetParameterValue(1)));
+			pMsg = ((string)(result.GetParameterValue(2)));
+			return ((ISingleResult<SC_GetComplaintResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1201,6 +1201,300 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 		}
 	}
 	
+	public partial class SC_GetComplaintFollowByComplaintRidResult
+	{
+		
+		private long _RowID;
+		
+		private System.DateTime _wTranDt;
+		
+		private long _wFollowBy;
+		
+		private string _wFollowDeptCd;
+		
+		private string _wContent;
+		
+		private string _wSolveContent;
+		
+		private string _wPreventContent;
+		
+		private char _wStatus;
+		
+		private long _wUpdBy;
+		
+		public SC_GetComplaintFollowByComplaintRidResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wTranDt
+		{
+			get
+			{
+				return this._wTranDt;
+			}
+			set
+			{
+				if ((this._wTranDt != value))
+				{
+					this._wTranDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowBy", DbType="BigInt NOT NULL")]
+		public long wFollowBy
+		{
+			get
+			{
+				return this._wFollowBy;
+			}
+			set
+			{
+				if ((this._wFollowBy != value))
+				{
+					this._wFollowBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowDeptCd", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wFollowDeptCd
+		{
+			get
+			{
+				return this._wFollowDeptCd;
+			}
+			set
+			{
+				if ((this._wFollowDeptCd != value))
+				{
+					this._wFollowDeptCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContent", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
+		public string wContent
+		{
+			get
+			{
+				return this._wContent;
+			}
+			set
+			{
+				if ((this._wContent != value))
+				{
+					this._wContent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSolveContent", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
+		public string wSolveContent
+		{
+			get
+			{
+				return this._wSolveContent;
+			}
+			set
+			{
+				if ((this._wSolveContent != value))
+				{
+					this._wSolveContent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPreventContent", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
+		public string wPreventContent
+		{
+			get
+			{
+				return this._wPreventContent;
+			}
+			set
+			{
+				if ((this._wPreventContent != value))
+				{
+					this._wPreventContent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SC_SetComplaintAndFollowResult
+	{
+		
+		private string _wDataSetName;
+		
+		private System.Nullable<long> _wRefRowID;
+		
+		private string _wResponseType;
+		
+		public SC_SetComplaintAndFollowResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDataSetName", DbType="VarChar(30)")]
+		public string wDataSetName
+		{
+			get
+			{
+				return this._wDataSetName;
+			}
+			set
+			{
+				if ((this._wDataSetName != value))
+				{
+					this._wDataSetName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefRowID", DbType="BigInt")]
+		public System.Nullable<long> wRefRowID
+		{
+			get
+			{
+				return this._wRefRowID;
+			}
+			set
+			{
+				if ((this._wRefRowID != value))
+				{
+					this._wRefRowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResponseType", DbType="VarChar(30)")]
+		public string wResponseType
+		{
+			get
+			{
+				return this._wResponseType;
+			}
+			set
+			{
+				if ((this._wResponseType != value))
+				{
+					this._wResponseType = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SC_SetGrpAdviceAndReqResult
+	{
+		
+		private string _wDataSetName;
+		
+		private System.Nullable<long> _wRefRowID;
+		
+		private string _wResponseType;
+		
+		public SC_SetGrpAdviceAndReqResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDataSetName", DbType="VarChar(30)")]
+		public string wDataSetName
+		{
+			get
+			{
+				return this._wDataSetName;
+			}
+			set
+			{
+				if ((this._wDataSetName != value))
+				{
+					this._wDataSetName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefRowID", DbType="BigInt")]
+		public System.Nullable<long> wRefRowID
+		{
+			get
+			{
+				return this._wRefRowID;
+			}
+			set
+			{
+				if ((this._wRefRowID != value))
+				{
+					this._wRefRowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResponseType", DbType="VarChar(30)")]
+		public string wResponseType
+		{
+			get
+			{
+				return this._wResponseType;
+			}
+			set
+			{
+				if ((this._wResponseType != value))
+				{
+					this._wResponseType = value;
+				}
+			}
+		}
+	}
+	
 	public partial class SC_GetComplaintResult
 	{
 		
@@ -1208,9 +1502,13 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 		
 		private System.DateTime _wTranDt;
 		
+		private string _wRefNo;
+		
 		private string _wAgentCodeIn;
 		
 		private string _wComplainantName;
+		
+		private long _wPersonRid;
 		
 		private string _wComplainantNickname;
 		
@@ -1240,11 +1538,19 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 		
 		private string _wComplaintStatus;
 		
-		private string _wCancelRemark;
+		private char _wStatus;
+		
+		private System.DateTime _wCrtDt;
+		
+		private long _wCrtBy;
+		
+		private System.DateTime _wUpdDt;
 		
 		private long _wUpdBy;
 		
-		private string _wRefNo;
+		private string _wCancelRemark;
+		
+		private string _wIntroduction;
 		
 		public SC_GetComplaintResult()
 		{
@@ -1282,6 +1588,22 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string wAgentCodeIn
 		{
@@ -1310,6 +1632,22 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 				if ((this._wComplainantName != value))
 				{
 					this._wComplainantName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPersonRid", DbType="BigInt NOT NULL")]
+		public long wPersonRid
+		{
+			get
+			{
+				return this._wPersonRid;
+			}
+			set
+			{
+				if ((this._wPersonRid != value))
+				{
+					this._wPersonRid = value;
 				}
 			}
 		}
@@ -1538,192 +1876,6 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCancelRemark", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
-		public string wCancelRemark
-		{
-			get
-			{
-				return this._wCancelRemark;
-			}
-			set
-			{
-				if ((this._wCancelRemark != value))
-				{
-					this._wCancelRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wRefNo
-		{
-			get
-			{
-				return this._wRefNo;
-			}
-			set
-			{
-				if ((this._wRefNo != value))
-				{
-					this._wRefNo = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SC_GetComplaintFollowByComplaintRidResult
-	{
-		
-		private long _RowID;
-		
-		private System.DateTime _wTranDt;
-		
-		private long _wFollowBy;
-		
-		private string _wFollowDeptCd;
-		
-		private string _wContent;
-		
-		private string _wSolveContent;
-		
-		private string _wPreventContent;
-		
-		private char _wStatus;
-		
-		private long _wUpdBy;
-		
-		public SC_GetComplaintFollowByComplaintRidResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wTranDt
-		{
-			get
-			{
-				return this._wTranDt;
-			}
-			set
-			{
-				if ((this._wTranDt != value))
-				{
-					this._wTranDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowBy", DbType="BigInt NOT NULL")]
-		public long wFollowBy
-		{
-			get
-			{
-				return this._wFollowBy;
-			}
-			set
-			{
-				if ((this._wFollowBy != value))
-				{
-					this._wFollowBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowDeptCd", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wFollowDeptCd
-		{
-			get
-			{
-				return this._wFollowDeptCd;
-			}
-			set
-			{
-				if ((this._wFollowDeptCd != value))
-				{
-					this._wFollowDeptCd = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContent", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
-		public string wContent
-		{
-			get
-			{
-				return this._wContent;
-			}
-			set
-			{
-				if ((this._wContent != value))
-				{
-					this._wContent = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSolveContent", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
-		public string wSolveContent
-		{
-			get
-			{
-				return this._wSolveContent;
-			}
-			set
-			{
-				if ((this._wSolveContent != value))
-				{
-					this._wSolveContent = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPreventContent", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
-		public string wPreventContent
-		{
-			get
-			{
-				return this._wPreventContent;
-			}
-			set
-			{
-				if ((this._wPreventContent != value))
-				{
-					this._wPreventContent = value;
-				}
-			}
-		}
-		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
 		public char wStatus
 		{
@@ -1740,6 +1892,54 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCrtDt
+		{
+			get
+			{
+				return this._wCrtDt;
+			}
+			set
+			{
+				if ((this._wCrtDt != value))
+				{
+					this._wCrtDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
+		public long wCrtBy
+		{
+			get
+			{
+				return this._wCrtBy;
+			}
+			set
+			{
+				if ((this._wCrtBy != value))
+				{
+					this._wCrtBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
 		public long wUpdBy
 		{
@@ -1755,127 +1955,35 @@ namespace RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext
 				}
 			}
 		}
-	}
-	
-	public partial class SC_SetGrpAdviceAndReqResult
-	{
 		
-		private string _wDataSetName;
-		
-		private System.Nullable<long> _wRefRowID;
-		
-		private string _wResponseType;
-		
-		public SC_SetGrpAdviceAndReqResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDataSetName", DbType="VarChar(30)")]
-		public string wDataSetName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCancelRemark", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string wCancelRemark
 		{
 			get
 			{
-				return this._wDataSetName;
+				return this._wCancelRemark;
 			}
 			set
 			{
-				if ((this._wDataSetName != value))
+				if ((this._wCancelRemark != value))
 				{
-					this._wDataSetName = value;
+					this._wCancelRemark = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefRowID", DbType="BigInt")]
-		public System.Nullable<long> wRefRowID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIntroduction", DbType="NVarChar(2000) NOT NULL", CanBeNull=false)]
+		public string wIntroduction
 		{
 			get
 			{
-				return this._wRefRowID;
+				return this._wIntroduction;
 			}
 			set
 			{
-				if ((this._wRefRowID != value))
+				if ((this._wIntroduction != value))
 				{
-					this._wRefRowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResponseType", DbType="VarChar(30)")]
-		public string wResponseType
-		{
-			get
-			{
-				return this._wResponseType;
-			}
-			set
-			{
-				if ((this._wResponseType != value))
-				{
-					this._wResponseType = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SC_SetComplaintAndFollowResult
-	{
-		
-		private string _wDataSetName;
-		
-		private System.Nullable<long> _wRefRowID;
-		
-		private string _wResponseType;
-		
-		public SC_SetComplaintAndFollowResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDataSetName", DbType="VarChar(30)")]
-		public string wDataSetName
-		{
-			get
-			{
-				return this._wDataSetName;
-			}
-			set
-			{
-				if ((this._wDataSetName != value))
-				{
-					this._wDataSetName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefRowID", DbType="BigInt")]
-		public System.Nullable<long> wRefRowID
-		{
-			get
-			{
-				return this._wRefRowID;
-			}
-			set
-			{
-				if ((this._wRefRowID != value))
-				{
-					this._wRefRowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResponseType", DbType="VarChar(30)")]
-		public string wResponseType
-		{
-			get
-			{
-				return this._wResponseType;
-			}
-			set
-			{
-				if ((this._wResponseType != value))
-				{
-					this._wResponseType = value;
+					this._wIntroduction = value;
 				}
 			}
 		}

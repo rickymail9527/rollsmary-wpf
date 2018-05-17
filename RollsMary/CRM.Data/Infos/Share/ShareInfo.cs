@@ -537,6 +537,22 @@ namespace CRM.Data.Infos.Share {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetSMSSendToSunPeopleForInventoryResult> GetSMSSendToSunPeopleForInventory(GetSMSSendToSunPeopleForInventoryRt pRt, ref string pMsg) {
+            var _rtnList = new List<GetSMSSendToSunPeopleForInventoryResult>();
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSSendToSunPeopleForInventory(pRt.pReqAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetSMSSendToSunPeopleForInventory", e);
+                throw new Exception(e.Message);
+            }
+        }
         #endregion
 
         #region Event Code      
@@ -1019,18 +1035,18 @@ namespace CRM.Data.Infos.Share {
 
         #region Booking
 
-        public List<GetRoomBookingRefNoByRidResult> GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt, ref string pMsg) {
-            List<GetRoomBookingRefNoByRidResult> list = null;
+        public List<GetRoomBookingRefNoForShareResult> GetRoomBookingRefNoForShare(GetRoomBookingRefNoForShareRt pRt, ref string pMsg) {
+            List<GetRoomBookingRefNoForShareResult> list = null;
 
             try {
                 using (var dc = new ShareDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetRoomBookingRefNoByRid(pRt.pBookingRid, pRt.pBookingRoomRid).ToList();
+                    list = dc.GetRoomBookingRefNoForShare(pRt.pBookingRid, pRt.pBookingRoomRid).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("ShareInfo.GetRoomBookingRefNoByRid", e);
+                AcsUtils.WriteEvtLog("ShareInfo.GetRoomBookingRefNoForShare", e);
             }
 
             return list;

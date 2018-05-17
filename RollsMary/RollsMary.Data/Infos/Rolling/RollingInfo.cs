@@ -732,68 +732,80 @@ namespace RollsMary.Data.Infos.Rolling {
                     XElement pXML = null;
                     string _str = string.Empty;
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    if (IsOperateNewDbFlow() && pRt.pData != null && pRt.pData.Count > 0) {
-                        string _refno = "";
-                        string _msg = "";
-                        string _wRefNoOperate = string.Empty;
-                        int? _pNewTran = 0;
-                        string _queryStr = string.Empty;
-                        var obj = pRt.pData[0];
-                        _dc.GetRefNoOperate_eRollTranRecordInsertXML(obj.wTranNo, obj.wCompNo, obj.wAgentCodeIn, obj.wCardCode, obj.wSettleInstantTranNo, obj.wCurrCode, obj.wChipCode, obj.wPlayType, obj.wRefNoBPlay, ref _refno);
-                        if (!String.IsNullOrWhiteSpace(_refno)) {
-                            if (String.IsNullOrWhiteSpace(obj.wRefNoOperate)) {
-                                obj.wRefNoOperate = _refno;
-                            } else {
-                                obj.wRefNoOperate = obj.wRefNoOperate + "," + _refno;
-                            }
-                        }
 
-                        if (!string.IsNullOrEmpty(obj.wRefNoOperate)) {
-                            //這裡加try..catch的原因是因為調用RollMary_Operate的時候出問題需要handle，然後繼續處理
-                            List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult> list = new List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult>();
-                            try {
-                                list = OPDB_GetValue_eRollTranRecordInsertXML(new WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLRt() {
-                                    pTranNo = obj.wTranNo,
-                                    pRefNoOperate = obj.wRefNoOperate
-                                }, ref _queryStr, ref _msg);
-                            } catch {
-
-                            }
-                            if (_msg != "OK") {
-                                _wRefNoOperate = obj.wRefNoOperate;
-                                obj.wRefNoOperate = string.Empty;//通過SysRetryProcess更新相關的部分.
-                            }
-                            _str = Transform.ToXML<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult>(list.ToList()).InnerXml;
-                            _xmlOP = XElement.Parse(_str);
-                        }
-                        string _pXMLStr = Transform.ToXML<GetRollTranDtlByTranNoResult>(pRt.pData).InnerXml;
-                        pXML = XElement.Parse(_pXMLStr);
-                        //eRollTranRecordInsertXML_OP  For demo
-                        _dc.eRollTranRecordInsertXML_OP("", ref pErrCode, ref pMsg, "Y", pRt.pCompNo, pXML, _xmlOP, ref pRollTranDtlRID, ref pRollTranRID, ref _pNewTran);
-
-                        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && !string.IsNullOrEmpty(_msg) && _msg != "OK") {
-                            //寫入SysRetryProcess
-                            obj.wRefNoOperate = _wRefNoOperate;
-                            if (_pNewTran == 1) {//如果是新增的話wTran默認為pRollTranRID
-                                obj.wTranNo = pRollTranRID.ToString();
-                            }
-                            CallApi_ERollTranRecordInsertXML(pRt, pRollTranDtlRID, _pNewTran, _queryStr);
-                        }
-
-
-
+                    GetRollTranDtlByTranNoResult TranNoResultData = pRt.pData.FirstOrDefault();
+                    NationModel NationData = pRt.pNationModel;
+                    if (NationData.wProvinceCode == "" && // 無入
+                        NationData.wNationality == "CHN" && // 要係中國先check
+                        TranNoResultData.wRefNoOperate == "" && // 唔係營運數
+                        TranNoResultData.wRefNoForeign == "" && // 唔係海外數
+                        TranNoResultData.wTelbSessionID == null && // 唔係電投數
+                        TranNoResultData.wIsSkipNation == 'N') {
+                        pMsg = Lang.txtMissingNationErrMsg;
                     } else {
-                        string _pXMLStr = Transform.ToXML<GetRollTranDtlByTranNoResult>(pRt.pData).InnerXml;
-                        pXML = XElement.Parse(_pXMLStr);
-                        _dc.eRollTranRecordInsertXML("", ref pErrCode, ref pMsg, "Y", pRt.pCompNo, pXML, ref pRollTranDtlRID, ref pRollTranRID);
-                    }
+                        if (IsOperateNewDbFlow() && pRt.pData != null && pRt.pData.Count > 0) {
+                            string _refno = "";
+                            string _msg = "";
+                            string _wRefNoOperate = string.Empty;
+                            int? _pNewTran = 0;
+                            string _queryStr = string.Empty;
+                            var obj = pRt.pData[0];
+                            _dc.GetRefNoOperate_eRollTranRecordInsertXML(obj.wTranNo, obj.wCompNo, obj.wAgentCodeIn, obj.wCardCode, obj.wSettleInstantTranNo, obj.wCurrCode, obj.wChipCode, obj.wPlayType, obj.wRefNoBPlay, ref _refno);
+                            if (!String.IsNullOrWhiteSpace(_refno)) {
+                                if (String.IsNullOrWhiteSpace(obj.wRefNoOperate)) {
+                                    obj.wRefNoOperate = _refno;
+                                } else {
+                                    obj.wRefNoOperate = obj.wRefNoOperate + "," + _refno;
+                                }
+                            }
 
-                    string _action = pRt.pNationModel.wActionType ?? "";
-                    if (_action != "") {
-                        pRt.pNationModel.wRollCompNo = pRt.pCompNo;
-                        pRt.pNationModel.wRollTranDtlRID = pRollTranDtlRID ?? 0;
+                            if (!string.IsNullOrEmpty(obj.wRefNoOperate)) {
+                                //這裡加try..catch的原因是因為調用RollMary_Operate的時候出問題需要handle，然後繼續處理
+                                List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult> list = new List<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult>();
+                                try {
+                                    list = OPDB_GetValue_eRollTranRecordInsertXML(new WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLRt() {
+                                        pTranNo = obj.wTranNo,
+                                        pRefNoOperate = obj.wRefNoOperate
+                                    }, ref _queryStr, ref _msg);
+                                } catch {
 
-                        UpdateAgentNation(pRt.pNationModel, pRt.bMainCompNo ?? 0, ref pAgentMsg);
+                                }
+                                if (_msg != "OK") {
+                                    _wRefNoOperate = obj.wRefNoOperate;
+                                    obj.wRefNoOperate = string.Empty;//通過SysRetryProcess更新相關的部分.
+                                }
+                                _str = Transform.ToXML<WS_OPDB.OPDB_GetValue_eRollTranRecordInsertXMLResult>(list.ToList()).InnerXml;
+                                _xmlOP = XElement.Parse(_str);
+                            }
+                            string _pXMLStr = Transform.ToXML<GetRollTranDtlByTranNoResult>(pRt.pData).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            //eRollTranRecordInsertXML_OP  For demo
+                            _dc.eRollTranRecordInsertXML_OP("", ref pErrCode, ref pMsg, "Y", pRt.pCompNo, pXML, _xmlOP, ref pRollTranDtlRID, ref pRollTranRID, ref _pNewTran);
+
+                            if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && !string.IsNullOrEmpty(_msg) && _msg != "OK") {
+                                //寫入SysRetryProcess
+                                obj.wRefNoOperate = _wRefNoOperate;
+                                if (_pNewTran == 1) {//如果是新增的話wTran默認為pRollTranRID
+                                    obj.wTranNo = pRollTranRID.ToString();
+                                }
+                                CallApi_ERollTranRecordInsertXML(pRt, pRollTranDtlRID, _pNewTran, _queryStr);
+                            }
+
+
+
+                        } else {
+                            string _pXMLStr = Transform.ToXML<GetRollTranDtlByTranNoResult>(pRt.pData).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _dc.eRollTranRecordInsertXML("", ref pErrCode, ref pMsg, "Y", pRt.pCompNo, pXML, ref pRollTranDtlRID, ref pRollTranRID);
+                        }
+
+                        string _action = pRt.pNationModel.wActionType ?? "";
+                        if (_action != "") {
+                            pRt.pNationModel.wRollCompNo = pRt.pCompNo;
+                            pRt.pNationModel.wRollTranDtlRID = pRollTranDtlRID ?? 0;
+
+                            UpdateAgentNation(pRt.pNationModel, pRt.bMainCompNo ?? 0, ref pAgentMsg);
+                        }
                     }
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -1323,7 +1335,7 @@ namespace RollsMary.Data.Infos.Rolling {
                 //pRtnStatus - S = Approve, F = Reject
                 string _apiName = pRt.pRolling >= 0 ? "FundInReadyFastSuccess" : "FundOutReady";
                 bool _ApiCallSuccess = false;
-                long _sessionID = -1;
+                //long _sessionID = -1;
                 char _callBackStatus = 'F';
                 char? _isSCGunner = null;
                 long? _pRtnRequestRid = 0;
@@ -1350,16 +1362,16 @@ namespace RollsMary.Data.Infos.Rolling {
 
                     if (pRt.pLogType == "BUYCHIP") {
                         _ApiCallSuccess = CallTelebet(_apiName, pRt.pSessionID ?? -1, pRt.pRollTranID ?? -1, pRt.pRolling, pRt.pTelSMS, pRt.pCreditType, pRt.pTelebetRid, pRt.pCurrCode, pRt.pTelbCustId, pRt.pExtNo, ref _isSCGunner);
-                        _sessionID = pRt.pSessionID ?? -1;
+                        //_sessionID = pRt.pSessionID ?? -1;
                         _callBackStatus = (_ApiCallSuccess == true) ? 'S' : 'F';
                     } else if (pRt.pLogType == "BUYCHIPONCE") {
                         _errCd = CallPreFundInFastSuccess(pRt.pCompNo, pRt.pCageCodeIn, pRt.pSessionID ?? -1, pRt.pRollTranID ?? -1, pRt.pRolling, pRt.pTelSMS, pRt.pCreditType, pRt.pTelebetRid, pRt.pCurrCode, pRt.pTelbCustId, pRt.pExtNo, ref _isSCGunner);
                         _callBackStatus = (_errCd == 0) ? 'S' : 'F';
-                        _sessionID = pRt.pSessionID ?? -1;
+                        //_sessionID = pRt.pSessionID ?? -1;
                     }
 
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.UpdateTelbStatus(pRt.pLogType, pRt.pTelebetRid, pRt.pOperateType, pRt.pTelbCustId, _sessionID, pRt.pRollTranID,
+                    _dc.UpdateTelbStatus(pRt.pLogType, pRt.pTelebetRid, pRt.pOperateType, pRt.pTelbCustId, pRt.pSessionID, pRt.pRollTranID,
                         pRt.pRolling, pRt.pRtnStatus, pRt.pRtnResponse, pRt.pUpdBy, pRt.pCurrCode, _callBackStatus, _isSCGunner, ref pCode, ref pMsg);
                 }
             } catch (System.Exception _ex) {

@@ -216,7 +216,7 @@ namespace CRM.Booking.ViewModel {
                          wPersonRID = PersonTravelResultData.wPersonRID,
                          wIDType = PersonTravelResultData.wIDType,
                          wIDNo = PersonTravelResultData.wIDNo,
-                         wRefRID = PersonTravelResultData.wRefRID,
+                         wRefRID = 0,
                          wIssueAt = PersonTravelResultData.wIssueAt,
                          wEnglishPinyin = string.IsNullOrEmpty(PersonTravelResultData.wEnglishPinyin) ? string.Empty : PersonTravelResultData.wEnglishPinyin,
                          wExpiryDate = wExpiryDate,
@@ -255,10 +255,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void SaveImageData(ref long? pRefId, GetPersonTravelDocListResult getPersonTravelDocResult) {
-            if (getPersonTravelDocResult.wRefRID > 0) {
-                pRefId = getPersonTravelDocResult.wRefRID;
-                return;
-            }
+
             PersonTravelResultData.wFileData = __fileData == null ? null : new System.Data.Linq.Binary(__fileData);
             PersonTravelResultData.wDocExt = FilePath == null ? null : FilePath.Substring(FilePath.IndexOf('.') + 1);
             try {
@@ -295,12 +292,7 @@ namespace CRM.Booking.ViewModel {
                             request.bIp = LoginInfo.wCurrentIp;
 
                             var response = __repository.SetDocument(request);
-                            pRefId = 0;
-                            //if (response.msg == "OK") {
-                            //    if (response.wRecordCount > 0 && response.wLst != null && response.wLst.Length > 0) {
-                            //        pRefId = response.wLst[0].RowID;
-                            //    }
-                            //}
+
                         }
                     }
 

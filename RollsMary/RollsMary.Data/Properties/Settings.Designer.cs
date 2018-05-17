@@ -142,5 +142,16 @@ namespace RollsMary.Data.Properties {
                 return ((string)(this["RollsMaryConnectionString2"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=gz-sql08r2\\SQL2012;Initial Catalog=RollsMary_Ipad;Persist Security In" +
+            "fo=True;User ID=csharp")]
+        public string RollsMary_IpadConnectionString2 {
+            get {
+                return ((string)(this["RollsMary_IpadConnectionString2"]));
+            }
+        }
     }
 }

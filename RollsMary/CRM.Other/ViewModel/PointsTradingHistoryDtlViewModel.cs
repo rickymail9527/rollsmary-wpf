@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 
 namespace CRM.Other.ViewModel {
@@ -18,9 +19,9 @@ namespace CRM.Other.ViewModel {
     /// </summary>
     public class PointsTradingHistoryDtlViewModel : ViewModelBase {
         public override void Cleanup() {
-            if (_UcAgentVM != null) {
-                _UcAgentVM.Reset();
-                _UcAgentVM = null;
+            if (__ucAgentVM != null) {
+                __ucAgentVM.Reset();
+                __ucAgentVM = null;
             }
             base.Cleanup();
             /***************** 一定要加 ************************************/
@@ -29,11 +30,11 @@ namespace CRM.Other.ViewModel {
         }
 
         #region private properties
-        private IOtherRepository _repository;
+        private IOtherRepository __repository;
 
         #endregion private properties
         public PointsTradingHistoryDtlViewModel(IOtherRepository pRepository) {
-            _repository = pRepository;
+            __repository = pRepository;
         }
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -43,112 +44,107 @@ namespace CRM.Other.ViewModel {
             base.Set_ViewModel();
         }
 
-        private ObservableCollection<Option> __PointsTypeLst;
+        private ObservableCollection<Option> __pointsTypeLst;
         public ObservableCollection<Option> PointsTypeLst {
-            get { return this.__PointsTypeLst; }
-            set {
-                Set(() => PointsTypeLst, ref __PointsTypeLst, value);
-                RaisePropertyChanged("PointsTypeLst");
-            }
+            get { return this.__pointsTypeLst; }
+            set { Set(() => PointsTypeLst, ref __pointsTypeLst, value); }
         }
-        private string _SelectedPointsType;
+
+        private string __selectedPointsType;
         public string SelectedPointsType {
-            get { return this._SelectedPointsType; }
-            set {
-                Set(() => SelectedPointsType, ref _SelectedPointsType, value);
-            }
+            get { return this.__selectedPointsType; }
+            set { Set(() => SelectedPointsType, ref __selectedPointsType, value); }
         }
 
-        private ObservableCollection<Option> __TradingTypeLst;
+        private ObservableCollection<Option> __tradingTypeLst;
         public ObservableCollection<Option> TradingTypeLst {
-            get { return this.__TradingTypeLst; }
-            set {
-                Set(() => TradingTypeLst, ref __TradingTypeLst, value);
-                RaisePropertyChanged("TradingTypeLst");
-            }
+            get { return this.__tradingTypeLst; }
+            set { Set(() => TradingTypeLst, ref __tradingTypeLst, value); }
         }
-        private string _SelectedTradingType;
+
+        private string __selectedTradingType;
         public string SelectedTradingType {
-            get { return this._SelectedTradingType; }
-            set {
-                Set(() => SelectedTradingType, ref _SelectedTradingType, value);
-            }
+            get { return this.__selectedTradingType; }
+            set { Set(() => SelectedTradingType, ref __selectedTradingType, value); }
         }
 
-        private ObservableCollection<Option> __PaymentStatusLst;
+        private ObservableCollection<Option> __paymentStatusLst;
         public ObservableCollection<Option> PaymentStatusLst {
-            get { return this.__PaymentStatusLst; }
-            set {
-                Set(() => PaymentStatusLst, ref __PaymentStatusLst, value);
-                RaisePropertyChanged("PaymentStatus");
-            }
+            get { return this.__paymentStatusLst; }
+            set { Set(() => PaymentStatusLst, ref __paymentStatusLst, value); }
         }
-        private string _SelectedPaymentStatus;
+
+        private string __selectedPaymentStatus;
         public string SelectedPaymentStatus {
-            get { return this._SelectedPaymentStatus; }
+            get { return this.__selectedPaymentStatus; }
+            set { Set(() => SelectedPaymentStatus, ref __selectedPaymentStatus, value); }
+        }
+
+        private ObservableCollection<Option> __statusLst;
+        public ObservableCollection<Option> StatusLst {
+            get { return this.__statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
+        }
+
+        private string __selectedStatus;
+        public string SelectedStatus {
+            get { return this.__selectedStatus; }
             set {
-                Set(() => SelectedPaymentStatus, ref _SelectedPaymentStatus, value);
+                Set(() => SelectedStatus, ref __selectedStatus, value);
+                if (value == "T") {
+                    IsVisible = Visibility.Visible;
+                } else {
+                    IsVisible = Visibility.Collapsed;
+                }
             }
         }
 
-
-        private long _PointsTradingRid;
+        private long _pointsTradingRid;
         public long PointsTradingRid {
-            get { return this._PointsTradingRid; }
-            set {
-                Set(() => PointsTradingRid, ref _PointsTradingRid, value);
-
-            }
+            get { return this._pointsTradingRid; }
+            set { Set(() => PointsTradingRid, ref _pointsTradingRid, value); }
         }
 
         private bool __isEnable;
         public bool IsEnable {
             get { return __isEnable; }
-            set {
-                Set(() => IsEnable, ref __isEnable, value);
-                RaisePropertyChanged("IsEnable");
-            }
+            set { Set(() => IsEnable, ref __isEnable, value); }
         }
-        private bool __IsEnable_Agent;
+
+        private bool __isEnable_Agent;
         public bool IsEnable_Agent {
-            get { return __IsEnable_Agent; }
-            set {
-                Set(() => IsEnable_Agent, ref __IsEnable_Agent, value);
-                RaisePropertyChanged("IsEnable_Agent");
-            }
+            get { return __isEnable_Agent; }
+            set { Set(() => IsEnable_Agent, ref __isEnable_Agent, value); }
         }
 
-        private GetPointsTradingHistoryResult __PointsTradingHistoryResultData;
-        public GetPointsTradingHistoryResult PointsTradingHistoryResultData {
-            get { return __PointsTradingHistoryResultData; }
-            set {
-                Set(() => PointsTradingHistoryResultData, ref __PointsTradingHistoryResultData, value);
-                RaisePropertyChanged("PointsTradingHistoryResultData");
-            }
+        private GetPointsTradingHistoryResult __pointsTradingHistoryResult;
+        public GetPointsTradingHistoryResult PointsTradingHistoryResult {
+            get { return __pointsTradingHistoryResult; }
+            set { Set(() => PointsTradingHistoryResult, ref __pointsTradingHistoryResult, value); }
         }
 
 
 
-        private RollsMary.Base.ViewModel.UserControls.UcAgentViewModel _UcAgentVM;
+        private RollsMary.Base.ViewModel.UserControls.UcAgentViewModel __ucAgentVM;
         public RollsMary.Base.ViewModel.UserControls.UcAgentViewModel UcAgentVM {
             get {
                 //Load when using control
-                if (_UcAgentVM == null) {
-                    _UcAgentVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
-                    _UcAgentVM.IncludeTerminate = "I";
+                if (__ucAgentVM == null) {
+                    __ucAgentVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    __ucAgentVM.IncludeTerminate = "I";
                 }
-                return _UcAgentVM;
+                return __ucAgentVM;
             }
         }
 
-        private decimal _wPoint = 0;
+        private decimal __wPoint = 0;
         public decimal wPoint {
-            get { return _wPoint; }
+            get { return __wPoint; }
             set {
                 if ((value < 0)) {
                     value = value * -1;
                 }
-                Set(() => wPoint, ref _wPoint, value);
+                Set(() => wPoint, ref __wPoint, value);
                 Recal();
 
             }
@@ -169,9 +165,7 @@ namespace CRM.Other.ViewModel {
         private string _wCurrCode = "HKD";
         public string wCurrCode {
             get { return _wCurrCode; }
-            set {
-                Set(() => wCurrCode, ref _wCurrCode, value);
-            }
+            set { Set(() => wCurrCode, ref _wCurrCode, value); }
         }
         public List<CurrencyModel> CurrCodeResult {
             get {
@@ -181,93 +175,164 @@ namespace CRM.Other.ViewModel {
             }
         }
 
-        // void __ucAmountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-        //  }
-
+        private Visibility _isVisible;
+        public Visibility IsVisible {
+            get { return _isVisible; }
+            set { Set(() => IsVisible, ref _isVisible, value); }
+        }
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
-            IsEnable = true;
+            Set_CommandEnable(CommandLst.DelCommand, false);
+
+            this.OnLoaded();
+        }
+
+        public async void OnLoaded() {
+            this.IsBusy = true;
             IsEnable_Agent = true;
             UcAgentVM.wIsEnabled = true;
+            IsVisible = Visibility.Collapsed;
 
-
-            PointsTradingHistoryResultData = new GetPointsTradingHistoryResult {
+            PointsTradingHistoryResult = new GetPointsTradingHistoryResult {
                 wPoint = 0,
                 wMoneyAmt = 0
             };
 
+            await this.LoadDropDownData();
+
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 if (ParamIn.bRowID > 0) {
-                    LoadPointsTradingHistory(ParamIn.bRowID);
+                    bool hasError = await this.LoadData(ParamIn.bRowID);
+                    if (hasError) {
+                        base.PopupClose();
+                        return;
+                    }
                 } else {
-                    PointsTradingHistoryResultData.wPaymentStatus = "UNPAID";
+                    PointsTradingHistoryResult.wPaymentStatus = "UNPAID";
+                }
+            } else if (ParamIn.bActionType.Equals(ActionType.DELETE)) {
+                if (ParamIn.bRowID > 0) {
+                    bool hasError = await this.LoadData(ParamIn.bRowID);
+                    if (hasError) {
+                        base.PopupClose();
+                        return;
+                    }
+
+                    PointsTradingHistoryResult.wStatus = 'T';
+                    SelectedStatus = "T";
+                    ParamIn.bActionType = ActionType.UPDATE;
+                } else {
+                    base.PopupClose();
                 }
             } else {
                 if ((ParamIn.bData as GetPointsTradingResult) != null) {
                     PointsTradingRid = (ParamIn.bData as GetPointsTradingResult).RowID;
                     wDiscountRatio = (ParamIn.bData as GetPointsTradingResult).wTargetDiscountRatio;
                 }
-                PointsTradingHistoryResultData.wStatus = 'A';
-                PointsTradingHistoryResultData.wCrtBy = (long)LoginInfo.wUserRid;
+                PointsTradingHistoryResult.wStatus = 'A';
+                PointsTradingHistoryResult.wCrtBy = (long)LoginInfo.wUserRid;
                 SelectedPointsType = "";
                 SelectedTradingType = "";
                 SelectedPaymentStatus = "UNPAID";
+                SelectedStatus = "A";
                 wCurrCode = LoginInfo.wCurrCode;
-
             }
+
+            IsEnable = PointsTradingHistoryResult?.wStatus == 'T' ? false : true;
 
             UcAgentVM.IsPopup = false;
             UcAgentVM.IsShowAgentRemark = false;
-            LoadPointsType();
-            LoadTradingType();
-            //LoadReceivedByData();                 
-            LoadPaymentStatus();
-
+            this.IsBusy = false;
 
             base.Preload();
         }
 
-        private async void LoadPointsTradingHistory(long pRowID) {
+        private async Task LoadDropDownData() {
             try {
+                ObservableCollection<Option> _paymentStatusLst = null;
+                ObservableCollection<Option> _statusLst = null;
+                ObservableCollection<Option> _pointsTypeLst = null;
+                ObservableCollection<Option> _tradingTypeLst = null;
 
-                GetPointsTradingHistoryRt _rt = new GetPointsTradingHistoryRt() {
-                    pRowID = pRowID,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                GetPointsTradingHistoryRp _u = await _repository.GetPointsTradingHistoryAsync(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetPointsTradingHistoryResult[] _lst = _u.wLst;
-                        PointsTradingHistoryResultData = _lst.FirstOrDefault();
+                await Task.Factory.StartNew(() => {
+                    Parallel.Invoke(
+                        () => _paymentStatusLst = this.LoadPaymentStatus(),
+                        () => _statusLst = this.LoadStatus(),
+                        () => _pointsTypeLst = this.LoadPointsType(),
+                        () => _tradingTypeLst = this.LoadTradingType());
+                });
+
+                PaymentStatusLst = _paymentStatusLst;
+                StatusLst = _statusLst;
+                PointsTypeLst = _pointsTypeLst;
+                TradingTypeLst = _tradingTypeLst;
+
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
+        }
+
+        private async Task<bool> LoadData(long pRowID) {
+            bool hasError = false;
+            if (pRowID > 0) {
+                GetPointsTradingHistoryRp _getPointsTradingHistoryRp = null;
+                await Task.Factory.StartNew(() => {
+                    Parallel.Invoke(
+                        () => _getPointsTradingHistoryRp = this.LoadPointsTradingHistory(pRowID));
+                });
+                hasError = this.LoadPointsTradingHistroyCallback(_getPointsTradingHistoryRp);
+            } else {
+                hasError = true;
+                ShowMessage(DialogType.Error, string.Format(Lang.txtMsgNoRecord, pRowID));
+            }
+            return hasError;
+        }
+
+        private GetPointsTradingHistoryRp LoadPointsTradingHistory(long pRowID) {
+            GetPointsTradingHistoryRt _rt = new GetPointsTradingHistoryRt() {
+                pRowID = pRowID,
+                bIp = LoginInfo.wCurrentIp
+            };
+            return __repository.GetPointsTradingHistory(_rt);
+        }
+
+        private bool LoadPointsTradingHistroyCallback(GetPointsTradingHistoryRp _rp) {
+            bool hasError = false;
+            try {
+                if (_rp?.msg == "OK") {
+                    if (_rp.wLst?.Length > 0) {
+                        GetPointsTradingHistoryResult[] _lst = _rp.wLst;
+                        PointsTradingHistoryResult = _lst.FirstOrDefault();
                         PointsTradingRid = _lst.FirstOrDefault().wPointsTradingRid;
                         UcAgentVM.IsShowAgentRemark = false;
                         UcAgentVM.isVisbrdShareInt = Visibility.Collapsed;
                         UcAgentVM.IncludeTerminate = "Y";
-                        UcAgentVM.wAgentCodeIn = PointsTradingHistoryResultData.wAgentCodeIn;
+                        UcAgentVM.wAgentCodeIn = PointsTradingHistoryResult.wAgentCodeIn;
                         UcAgentVM.IncludeTerminate = string.Empty;
-                        SelectedPointsType = PointsTradingHistoryResultData.wPointsType;
-                        SelectedTradingType = PointsTradingHistoryResultData.wTradingType;
-                        SelectedPaymentStatus = PointsTradingHistoryResultData.wPaymentStatus;
-                        wCurrCode = PointsTradingHistoryResultData.wCurrCode;
-                        wDiscountRatio = PointsTradingHistoryResultData.wDiscountRatio;
-                        wPoint = PointsTradingHistoryResultData.wPoint;
-                        //UcAmountVM.wCurrCode = PointsTradingHistoryResultData.wCurrCode;
-                        //UcAmountVM.wAmount = PointsTradingHistoryResultData.wMoneyAmt;
+                        SelectedPointsType = PointsTradingHistoryResult.wPointsType;
+                        SelectedTradingType = PointsTradingHistoryResult.wTradingType;
+                        SelectedPaymentStatus = PointsTradingHistoryResult.wPaymentStatus;
+                        SelectedStatus = PointsTradingHistoryResult.wStatus.ToString();
+                        wCurrCode = PointsTradingHistoryResult.wCurrCode;
+                        wDiscountRatio = PointsTradingHistoryResult.wDiscountRatio;
+                        wPoint = PointsTradingHistoryResult.wPoint;
                     }
 
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                    hasError = true;
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
+            return hasError;
         }
+
         #region Command
 
-        //#region SaveCommand
         public override bool Before_SaveCommand() {
             Recal();
             if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
@@ -291,26 +356,25 @@ namespace CRM.Other.ViewModel {
             } else if (string.IsNullOrEmpty(wCurrCode)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wCurrCode)));
                 return false;
-            } else if (PointsTradingHistoryResultData.wMoneyAmt <= 0) {
+            } else if (PointsTradingHistoryResult.wMoneyAmt <= 0) {
                 ShowMessage(DialogType.Caution, Lang.global_txtTransactionValue + ": " + Lang.global_txtAmountInvalid);
                 return false;
             } else if (string.IsNullOrEmpty(SelectedPaymentStatus)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wPaymentStatus)));
+                return false;
+            } else if (SelectedStatus == "T" && string.IsNullOrEmpty(PointsTradingHistoryResult.wDelReason)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wDelReason)));
                 return false;
             }
 
             return base.Before_SaveCommand();
         }
 
-        public override void Run_SaveCommand() {
+        public async override void Run_SaveCommand() {
             try {
-                bool isNoError = SaveResults();
+                bool isNoError = await SaveResults();
                 if (isNoError) {
-                    //if (ParamIn.bActionType == ActionType.INSERT) {
-                    //    ParamIn.bActionType = ActionType.UPDATE;  
-                    //} else {
                     Run_CloseCommand();
-                    //}
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Points Trading Detail", ParamIn.bActionType.ToString(), ex.Message));
@@ -320,41 +384,42 @@ namespace CRM.Other.ViewModel {
             base.Run_SaveCommand();
         }
 
-        private bool SaveResults() {
+        private async Task<bool> SaveResults() {
             try {
-                PointsTradingHistoryResultData.wPointsTradingRid = PointsTradingRid;
-                PointsTradingHistoryResultData.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
-                PointsTradingHistoryResultData.wPointsType = SelectedPointsType;
-                PointsTradingHistoryResultData.wTradingType = SelectedTradingType;
-                PointsTradingHistoryResultData.wPaymentStatus = SelectedPaymentStatus;
-                PointsTradingHistoryResultData.wTradingDate = DateTime.UtcNow.AddHours(8);
-                PointsTradingHistoryResultData.wDiscountRatio = wDiscountRatio;
-                PointsTradingHistoryResultData.wPoint = wPoint;
-                PointsTradingHistoryResultData.wCurrCode = wCurrCode;
-                PointsTradingHistoryResultData.wUpdBy = (long)LoginInfo.wUserRid;
-                PointsTradingHistoryResultData.wRemark = PointsTradingHistoryResultData.wRemark ?? "";
+                PointsTradingHistoryResult.wPointsTradingRid = PointsTradingRid;
+                PointsTradingHistoryResult.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                PointsTradingHistoryResult.wPointsType = SelectedPointsType;
+                PointsTradingHistoryResult.wTradingType = SelectedTradingType;
+                PointsTradingHistoryResult.wPaymentStatus = SelectedPaymentStatus;
+                PointsTradingHistoryResult.wTradingDate = DateTime.UtcNow.AddHours(8);
+                PointsTradingHistoryResult.wDiscountRatio = wDiscountRatio;
+                PointsTradingHistoryResult.wPoint = wPoint;
+                PointsTradingHistoryResult.wCurrCode = wCurrCode;
+                PointsTradingHistoryResult.wUpdBy = (long)LoginInfo.wUserRid;
+                PointsTradingHistoryResult.wRemark = PointsTradingHistoryResult.wRemark ?? "";
+                PointsTradingHistoryResult.wStatus = Convert.ToChar(SelectedStatus);
 
-                if (PointsTradingHistoryResultData.wPaymentTime?.ToString(ConstantString.STR_DATE) == "0001-01-01") {
-                    PointsTradingHistoryResultData.wPaymentTime = null;
+                if (PointsTradingHistoryResult.wPaymentTime?.ToString(ConstantString.STR_DATE) == "0001-01-01") {
+                    PointsTradingHistoryResult.wPaymentTime = null;
                 }
 
                 SetPointsTradingHistoryRt _rt = new SetPointsTradingHistoryRt();
                 GetPointsTradingHistoryResult[] _lst = new GetPointsTradingHistoryResult[1];
-                _lst[0] = PointsTradingHistoryResultData;
+                _lst[0] = PointsTradingHistoryResult;
                 _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = _lst;
-                SetPointsTradingHistoryRp _rp = _repository.SetPointsTradingHistory(_rt, ParamIn.bActionType);
+                SetPointsTradingHistoryRp _rp = await Task.Factory.StartNew(() => __repository.SetPointsTradingHistory(_rt, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Points Trading History Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
                 } else {
                     if (_rp != null && _rp.wLst.Count() > 0) {
-                        PointsTradingHistoryResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
+                        PointsTradingHistoryResult.RowID = _rp.wLst.FirstOrDefault().RowID;
 
-                        if (ParamIn.bActionType == ActionType.INSERT) {
-                            LoadPointsTradingHistory(_rp.wLst.FirstOrDefault().RowID);
-
-                        }
+                        //if (ParamIn.bActionType == ActionType.INSERT) {
+                        //    await this.LoadData(ParamIn.bRowID);
+                        //    IsEnable = PointsTradingHistoryResult?.wStatus == 'T' ? false : true;
+                        //}
                     }
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                 }
@@ -366,7 +431,7 @@ namespace CRM.Other.ViewModel {
         }
 
         public override bool Before_DelCommand() {
-            if (string.IsNullOrEmpty(PointsTradingHistoryResultData.wDelReason)) {
+            if (string.IsNullOrEmpty(PointsTradingHistoryResult.wDelReason)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wDelReason)));
                 return false;
             } else {
@@ -374,15 +439,15 @@ namespace CRM.Other.ViewModel {
             }
         }
 
-        public override void Run_DelCommand() {
+        public async override void Run_DelCommand() {
             try {
-                PointsTradingHistoryResultData.wStatus = 'T';
+                PointsTradingHistoryResult.wStatus = 'T';
                 SetPointsTradingHistoryRt _rt = new SetPointsTradingHistoryRt();
                 GetPointsTradingHistoryResult[] _lst = new GetPointsTradingHistoryResult[1];
-                _lst[0] = PointsTradingHistoryResultData;
+                _lst[0] = PointsTradingHistoryResult;
                 _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = _lst;
-                SetPointsTradingHistoryRp _rp = _repository.SetPointsTradingHistory(_rt, ActionType.DELETE);
+                SetPointsTradingHistoryRp _rp = await Task.Factory.StartNew(() => __repository.SetPointsTradingHistory(_rt, ActionType.DELETE));
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Points Trading History Details", ActionType.DELETE.ToString(), _rp.msg));
                 } else {
@@ -396,58 +461,43 @@ namespace CRM.Other.ViewModel {
 
         #endregion
 
-        private void LoadPaymentStatus() {
-            //IsBusy = true;
-            try {
-
-                ObservableCollection<Option> sList = new ObservableCollection<Option>();
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "POINTS_TRADING_HISTORY_STATUS").ToList())
-                        sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-                }
-                PaymentStatusLst = sList;
-
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                //IsBusy = false;
+        private ObservableCollection<Option> LoadPaymentStatus() {
+            ObservableCollection<Option> sList = new ObservableCollection<Option>();
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "POINTS_TRADING_HISTORY_STATUS"))
+                    sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
             }
-        }
-        private void LoadPointsType() {
-            //IsBusy = true;
-            try {
-
-                ObservableCollection<Option> sList = new ObservableCollection<Option>();
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "POINTS_TYPE").ToList())
-                        sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-                }
-                PointsTypeLst = sList;
-
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                //IsBusy = false;
-            }
+            return sList;
         }
 
-        private void LoadTradingType() {
-            //IsBusy = true;
-            try {
-                ObservableCollection<Option> sList = new ObservableCollection<Option>();
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "POINTS_TRADING_TYPE").ToList())
-                        sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-                }
-                TradingTypeLst = sList;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                //IsBusy = false;
+        private ObservableCollection<Option> LoadStatus() {
+            ObservableCollection<Option> sList = new ObservableCollection<Option>();
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS"))
+                    sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
             }
+            return sList;
+        }
+
+        private ObservableCollection<Option> LoadPointsType() {
+            ObservableCollection<Option> sList = new ObservableCollection<Option>();
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "POINTS_TYPE"))
+                    sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+            }
+            return sList;
+        }
+
+        private ObservableCollection<Option> LoadTradingType() {
+            ObservableCollection<Option> sList = new ObservableCollection<Option>();
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "POINTS_TRADING_TYPE"))
+                    sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+            }
+            return sList;
         }
         private void Recal() {
-            PointsTradingHistoryResultData.wMoneyAmt = Math.Ceiling(((wDiscountRatio / 100) * wPoint));
+            PointsTradingHistoryResult.wMoneyAmt = Math.Ceiling(((wDiscountRatio / 100) * wPoint));
         }
     }
 

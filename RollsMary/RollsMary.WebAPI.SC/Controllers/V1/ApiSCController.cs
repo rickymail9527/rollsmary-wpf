@@ -482,13 +482,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                         SC_GetTelRequestResult _tr = _webApiInfo.SC_GetTelRequest(_guid, ref _SC_GetTelErrCode, ref _SC_GetTelErrMsg);
 
-                        if (_SC_GetTelErrCode == 0) {
+                        if (_SC_GetTelErrCode == 0 && _tr != null) {
                             UpdateStatusModel _model = new UpdateStatusModel() {
-                                guid = _guid
-                                , type = "CISCO"
-                                , tel_ext = _tr.wTelExt_In
-                                , datetime = DateTime.Now
-                                , status = __errNo == 9999 ? "1000" : "1200"
+                                guid = _guid,
+                                type = "CISCO",
+                                tel_ext = _tr.wTelExt_In,
+                                datetime = DateTime.Now,
+                                status = __errNo == 9999 ? "1000" : "1200"
 
                             };
 
@@ -892,13 +892,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 } else {
                     SC_GetTelRequestResult _tr = _webApiInfo.SC_GetTelRequest(_guid, ref _SC_GetTelErrCode, ref _SC_GetTelErrMsg);
 
-                    if (_SC_GetTelErrCode == 0) {
+                    if (_SC_GetTelErrCode == 0 && _tr != null) {
                         UpdateStatusModel _model = new UpdateStatusModel() {
-                            guid = _guid
-                            , type = "CISCO"
-                            , tel_ext = _tr.wTelExt_In
-                            , datetime = DateTime.Now
-                            , status = "1000"  // Close Guid 
+                            guid = _guid,
+                            type = "CISCO",
+                            tel_ext = _tr.wTelExt_In,
+                            datetime = DateTime.Now,
+                            status = "1000"  // Close Guid 
 
                         };
 
@@ -1368,7 +1368,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     List<SC_GetAdviceAndReqResult> _hdrLst = Task1.Result;
                     List<SC_GetTaskSheetByRelatedRidResult> _dtlLst = Task2.Result;
 
-                    if (_hdrLst != null) {
+                    if (_hdrLst != null && _hdrLst.Count > 0) {
                         SC_GetAdviceAndReqResult hdr = _hdrLst.FirstOrDefault();
                         _rtn.Advice_Req_Data.Add(new AdviceReqList_Data() {
                             RowID = hdr.RowID,
@@ -1465,7 +1465,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wContent = hdr.wContent,
                             wComplaintStatus = hdr.wComplaintStatus,
                             wCancelRemark = hdr.wCancelRemark,
-                            wUpdBy = hdr.wUpdBy
+                            wUpdBy = hdr.wUpdBy,
+                            wIntroduction = hdr.wIntroduction
                         });
 
 
@@ -1878,7 +1879,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         //}
 
         /// <summary>
-        /// 3.3 Reset Agent Lock 解封轉賬IVR密碼錯三次功能
+        /// 4.1 Reset Agent Lock 解封轉賬IVR密碼錯三次功能
         /// </summary>
         /// <param name="pData"></param>
         /// <returns></returns>
@@ -1952,7 +1953,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             } else {
                 try {
                     using (ApiSCDataContext _dc = new ApiSCDataContext(__cs)) {
-                        _dc.SC_SetExpTran(pRt.acsRowId, pRt.referenceNo, pRt.compNo, pRt.agentCodeIn, pRt.customerName, pRt.expenseDatetime, pRt.type.ToString(), pRt.unit, pRt.unitPrice, pRt.debitAmount, pRt.expenseAmount, pRt.remark, pRt.expCategory.ToString(), pRt.dataSource, pRt.operation.ToString(), pRt.acsRefundRid, ref _rtnRowId, ref _rtnErrCd, ref _rtnMsg);
+                        _dc.SC_SetExpTran(pRt.acsRowId, pRt.referenceNo, pRt.voucherNo, pRt.compNo, pRt.agentCodeIn, pRt.customerName, pRt.debitDate, pRt.expenseDatetime, pRt.type.ToString(), pRt.unit, pRt.unitPrice, pRt.debitAmount, pRt.expenseAmount, pRt.remark, pRt.expCategory.ToString(), pRt.dataSource, pRt.operation.ToString(), pRt.acsRefundRid, ref _rtnRowId, ref _rtnErrCd, ref _rtnMsg);
                     }
 
                     if (_rtnErrCd == 0) {

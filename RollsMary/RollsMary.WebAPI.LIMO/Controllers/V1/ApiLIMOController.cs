@@ -561,5 +561,56 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
             }
             return _rtn;
         }
+
+
+        //1.7 GetAgentIdentity
+        [HttpPost]
+        public LIMO_GetAgentIdentityList GetAgentIdentity(LIMO_GetAgentIdentityRt _rp) {
+            LIMO_GetAgentIdentityList _rtn = new LIMO_GetAgentIdentityList();
+            _rtn.Data = new List<LIMO_GetAgentIdentityList.LIMO_GetAgentIdentity>();
+
+            try {
+                if (ModelState.IsValid) {
+                    if (_rp == null) {
+                        _rp = new LIMO_GetAgentIdentityRt() { };
+                    }
+                    List<LIMO_GetAgentIdentityResult> _info = _webApiInfo.LIMO_GetAgentIdentity(_rp, ref __errMsg);
+
+                    if (_info == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Information Not Found";
+                        return _rtn;
+                    }
+
+                    foreach (var _item in _info) {
+                        // Check if it should create an new object
+                        var _temp = new LIMO_GetAgentIdentityList.LIMO_GetAgentIdentity() {
+                            RowID = _item.RowID,
+                            AgentCodeIn = _item.wAgentCodeIn,
+                            DeptRid = _item.wDeptRid,
+                            Type = _item.wType,
+                            CurDateTime = _item.wCurDateTime,
+                            UpdBy = _item.wUpdBy,
+                            UpdDt = _item.wUpdDt,
+                            Remark = _item.wRemark,
+                            LstUpdDt = _item.wLstUpdDt
+                            
+                        };
+                        _rtn.Data.Add(_temp);
+                    }
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                } else {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
     }
 }

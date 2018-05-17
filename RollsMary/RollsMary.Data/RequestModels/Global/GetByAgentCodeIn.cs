@@ -7,5 +7,7 @@ namespace RollsMary.Data.RequestModels {
 
         [DataMember]
         public string pAgentCodeIn { get; set; }
+
+
     }
 }

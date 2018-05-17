@@ -10,6 +10,10 @@ using WpfControls.Editors;
 namespace CRM.Inventory.Provider {
     public class CompNoSuggestionProvider : ISuggestionProvider {
         public CompNoSuggestionProvider() {
+            this.LoadData();
+        }
+
+        public void LoadData() {
             ObservableCollection<Option> strList = new ObservableCollection<Option>();
             strList.Add(new Option { Title = string.Empty, Key = "" });
             if (SysInfo.UcCompany != null && SysInfo.UcCompany.Count > 0) {

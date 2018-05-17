@@ -156,16 +156,13 @@ namespace CRM.Inventory.ViewModel {
         public async override void Run_ResetCommand() {
             SearchPanelVM?.Reset();
             SearchPanelVM.UcList3VM.SelectedValue = "A";
-            GetFilterResult(true);
 
             this.IsBusy = true;
-
             var _rp = await Task.Factory.StartNew(() => this.LoadWarehouse());
             WarehouseLst = this.LoadWarehouseCallback(_rp);
-
-            await this.LoadData();
-
             this.IsBusy = false;
+
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 

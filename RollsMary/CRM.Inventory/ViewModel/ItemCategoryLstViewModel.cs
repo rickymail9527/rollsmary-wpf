@@ -95,7 +95,7 @@ namespace CRM.Inventory.ViewModel {
             }
             __spvm.UcList1VM.SelectedValue = "A";
             __statusKey = "A";
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 

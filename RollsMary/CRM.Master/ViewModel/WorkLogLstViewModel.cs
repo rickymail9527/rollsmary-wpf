@@ -165,12 +165,8 @@ namespace CRM.Master.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override async void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             this.ResetCustomQuery();
-
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
         }
 
         public override void Run_SearchCommand() {

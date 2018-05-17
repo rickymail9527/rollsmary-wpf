@@ -701,45 +701,67 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
+                    //List<SUN_GetAgentPointResult> _resultLst = _webApiInfo.SUN_GetAgentPoint(_rp, ref __errMsg);
+
+                    List<SUN_GetAgentPointResult> _resultLst = _dc_api.SUN_GetAgentPoint(_rp.agent_codein, _rp.yearmth).ToList();
+
+                    #region OP#11788 需要ROLLBACK 到之前的版本然後 把卡消費的數字*1.25 再扣  20180323
                     //API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224 
                     // List<SUN_GetAgentPointResult> _resultLst = _webApiInfo.SUN_GetAgentPoint(_rp, ref __errMsg);
-                    if (!string.IsNullOrEmpty(_rp.agent_codein)) {
-                        GetAgentByCodeInResult _agent = _dc_api.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
-                        _lineGrp = _agent.wLineGrp;
-                    }
-                    Data.RequestModels.WebApi.GetAgentPointExp_V2Rt _rt = new Data.RequestModels.WebApi.GetAgentPointExp_V2Rt() {
-                        pAgentCodeIn = _rp.agent_codein,
-                        pLineGrp = _lineGrp,
-                        pYearMth = _rp.yearmth
-                    };
-                    List<Data.DataContext.WebApiContext.GetAgentPointExp_V2Result> _resultLst = _webApiInfo.GetAgentPointExp_V2(_rt, ref __errMsg);
+                    //if (!string.IsNullOrEmpty(_rp.agent_codein)) {
+                    //    GetAgentByCodeInResult _agent = _webApiInfo.GetAgentByCodeIn(_rp.agent_codein).FirstOrDefault();
+                    //    _lineGrp = _agent.wLineGrp;
+                    //}
+                    //GetAgentPointExp_V2Rt _rt = new GetAgentPointExp_V2Rt() {
+                    //    pAgentCodeIn = _rp.agent_codein,
+                    //    pLineGrp = _lineGrp,
+                    //    pYearMth = _rp.yearmth
+                    //};
+                    //List<GetAgentPointExp_V2Result> _resultLst = _webApiInfo.GetAgentPointExp_V2(_rt, ref __errMsg);
 
-                    if (_resultLst != null && _resultLst.Count() > 0) {
-                        _list = (from o in _resultLst
-                                 where o.wCurrCode == "HKD" || o.wCurrCode == "CNY" || o.wCurrCode == "PHP" || o.wCurrCode == "AUD" || o.wCurrCode == "KRW"
-                                 group o by new { o.wAgentCodeIn, o.wAgentCode_Display, o.wCName, o.wCurrCode } into g
-                                 select new AgentPoint {
-                                     currency_code_TT = "TT_CURRENCY",
-                                     currency_code = g.Key.wCurrCode,
-                                     share_netpoint = CalculatePointsByType("NETPOINT", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     share_point = CalculatePointsByType("POINT", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     share_current_exp = CalculatePointsByType("CURRENTEXP", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     share_bfexp = CalculatePointsByType("BFEXP", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     nonshare_netpoint = CalculatePointsByType("NETPOINT", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     nonshare_point = CalculatePointsByType("POINT", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     nonshare_current_exp = CalculatePointsByType("CURRENTEXP", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
-                                     nonshare_bfexp = CalculatePointsByType("BFEXP", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList())
-                                 }).ToList();
-                    }
-                    if (__errMsg != "OK") {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += __errMsg;
-                        return _rtn;
-                    }
+                    //if (_resultLst != null && _resultLst.Count() > 0) {
+                    //    _list = (from o in _resultLst
+                    //                 //where o.wCurrCode == "HKD" || o.wCurrCode == "CNY" || o.wCurrCode == "PHP" || o.wCurrCode == "AUD" || o.wCurrCode == "KRW"
+                    //             group o by new { o.wAgentCodeIn, o.wAgentCode_Display, o.wCName, o.wCurrCode } into g
+                    //             select new AgentPoint {
+                    //                 currency_code_TT = "TT_CURRENCY",
+                    //                 currency_code = g.Key.wCurrCode,
+                    //                 share_netpoint = CalculatePointsByType("NETPOINT", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                    //                 share_point = CalculatePointsByType("POINT", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                    //                 share_current_exp = CalculatePointsByType("CURRENTEXP", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                    //                 share_bfexp = CalculatePointsByType("BFEXP", true, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                    //                 nonshare_netpoint = CalculatePointsByType("NETPOINT", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                    //                 nonshare_point = CalculatePointsByType("POINT", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                    //                 nonshare_current_exp = CalculatePointsByType("CURRENTEXP", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList()),
+                    //                 nonshare_bfexp = CalculatePointsByType("BFEXP", false, _resultLst.Where(r => r.wCurrCode == g.Key.wCurrCode).ToList())
+                    //             }).ToList();
+                    //} 
+                    #endregion
+
+                    //if (__errMsg != "OK") {
+                    //    _rtn.wSuccess = false;
+                    //    _rtn.wMsg += __errMsg;
+                    //    return _rtn;
+                    //}
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
                         return _rtn;
+                    }
+
+                    foreach (SUN_GetAgentPointResult _m in _resultLst) {
+                        _list.Add(new AgentPoint() {
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            share_netpoint = _m.wShareNetPoint ?? 0,
+                            share_point = _m.wSharePoint ?? 0,
+                            share_current_exp = _m.wShareCurrentExp ?? 0,
+                            share_bfexp = _m.wShareBFExp ?? 0,
+                            nonshare_netpoint = _m.wNonShareNetPoint ?? 0,
+                            nonshare_point = _m.wNonSharePoint ?? 0,
+                            nonshare_current_exp = _m.wNonShareCurrentExp ?? 0,
+                            nonshare_bfexp = _m.wNonShareBFExp ?? 0
+                        });
                     }
 
                     _rtn.data = _list;
@@ -762,7 +784,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             switch (type) {
                 case "NETPOINT":
                     _sharePoints = list.Where(r => r.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).Value;
-                    _nonSharePoints = list.Where(r => r.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_NonShare).Value;
+                    _nonSharePoints = list.Where(r => r.wType == "NON_SHARE_REMAIN").Sum(s => s.wAmount_NonShare).Value;
                     break;
                 case "POINT":
                     _sharePoints = list.Where(r => r.wType == "BONUS_POINT" || r.wType == "FREE_POINT" || r.wType == "MTHINT_POINT" || r.wType == "BF_TELB_POINT" || r.wType == "BF_POINT" || r.wType == "CURRENT_POINT" || r.wType == "CUR_TELB_POINT").Sum(s => s.wAmount_Share).Value;
@@ -1043,7 +1065,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (__errMsg == "OK" && _getMthEndCurrList != null && _getMthEndCurrList.Count() > 0) {
                         List<AgentNetPointInHKD> _result = (from o in _resultLst
                                                             group o by new { o.wType, o.wAgentCodeIn, o.wCurrCode } into g
-                                                            where g.Key.wType == "SHARE_POINT_REMAIN"
+                                                            where g.Key.wType == "SHARE_POINT_REMAIN" || g.Key.wType == "NON_SHARE_REMAIN"
                                                             select new AgentNetPointInHKD() {
                                                                 agent_codein = g.Key.wAgentCodeIn,
                                                                 currency_code = "HKD",
@@ -4184,6 +4206,78 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
         //10.2  MD Win Loss V2     MD  殺數報表 V2
+        public List<GetRptMDWinLossInfoV2Result> GetRptMDWinLossInfoV2(SUN_GetAgentMDWinLossRt _rt) {
+            List<GetRptMDWinLossInfoV2Result> result = null;
+            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
+                result = dc.GetRptMDWinLossInfoV2(_rt.agent_codein, _rt.showsublevel).ToList();
+            }
+            return result;
+        }
+
+        public List<GetAgentRelationResult> GetAgentRelation(SUN_GetAgentMDWinLossRt _rt) {
+            List<GetAgentRelationResult> result = null;
+            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
+                result = dc.GetAgentRelation(_rt.agent_codein, 'N').ToList();
+            }
+            return result;
+        }
+
+        public List<GetAgentCredit_AgentCodeIn_V2Result> GetAgentCredit_AgentCodeIn_V2(SUN_GetAgentMDWinLossRt _rt) {
+            List<GetAgentCredit_AgentCodeIn_V2Result> result = null;
+            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
+                result = dc.GetAgentCredit_AgentCodeIn_V2(_rt.agent_codein, "", "MD").ToList();
+            }
+            return result;
+        }
+
+        public List<SUN_GetAgentMDWinLossMthDtlResult> SUN_GetAgentMDWinLossMthDtl(SUN_GetAgentMDWinLossRt _rt) {
+            List<SUN_GetAgentMDWinLossMthDtlResult> result = null;
+            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
+                result = dc.SUN_GetAgentMDWinLossMthDtl(_rt.agent_codein, _rt.showsublevel).ToList();
+            }
+            return result;
+        }
+
+        public List<GetAgentContactDtlResult> GetAgentContactDtl(SUN_GetAgentMDWinLossRt _rt) {
+            List<GetAgentContactDtlResult> result = null;
+            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
+                result = dc.GetAgentContactDtl(_rt.agent_codein, 5, "zh-tw").ToList();
+            }
+            return result;
+        }
+
+        public List<GetRptMDLastCheckInResult> GetRptMDLastCheckIn(SUN_GetAgentMDWinLossRt _rt) {
+            List<GetRptMDLastCheckInResult> result = null;
+            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
+                result = dc.GetRptMDLastCheckIn(_rt.agent_codein).ToList();
+            }
+            return result;
+        }
+
+        public List<GetRptMDWinLossRateResult> GetRptMDWinLossRate(SUN_GetAgentMDWinLossRt _rt) {
+            List<GetRptMDWinLossRateResult> result = null;
+            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
+                result = dc.GetRptMDWinLossRate(_rt.agent_codein).ToList();
+            }
+            return result;
+        }
+
+        public List<GetRptMDLastCheckInRemarkResult> GetRptMDLastCheckInRemark(SUN_GetAgentMDWinLossRt _rt) {
+            List<GetRptMDLastCheckInRemarkResult> result = null;
+            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
+                result = dc.GetRptMDLastCheckInRemark(_rt.agent_codein).ToList();
+            }
+            return result;
+        }
+
+        public List<SUNCRM_GetAgentLastEntryGiftResult> SUNCRM_GetAgentLastEntryGift(SUN_GetAgentMDWinLossRt _rt) {
+            List<SUNCRM_GetAgentLastEntryGiftResult> result = null;
+            using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
+                result = dc.SUNCRM_GetAgentLastEntryGift(_rt.agent_codein).ToList();
+            }
+            return result;
+        }
+
         [HttpPost]
         public AgentWinLossLstV2 GetAgentMDWinLossV2(string pData) {
             AgentWinLossLstV2 _rtn = new AgentWinLossLstV2();
@@ -4226,15 +4320,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    var Task1 = new Task<List<GetRptMDWinLossInfoV2Result>>(() => _dc_api.GetRptMDWinLossInfoV2(_rt.agent_codein, _rt.showsublevel).ToList());
-                    var Task2 = new Task<List<GetAgentRelationResult>>(() => _dc_api.GetAgentRelation(_rt.agent_codein, 'N').ToList());
-                    var Task3 = new Task<List<GetAgentCredit_AgentCodeIn_V2Result>>(() => _dc_api.GetAgentCredit_AgentCodeIn_V2(_rt.agent_codein, "", "MD").ToList());
-                    var Task4 = new Task<List<SUN_GetAgentMDWinLossMthDtlResult>>(() => _dc_api.SUN_GetAgentMDWinLossMthDtl(_rt.agent_codein, _rt.showsublevel).ToList());
-                    var Task5 = new Task<List<GetAgentContactDtlResult>>(() => _dc_api.GetAgentContactDtl(_rt.agent_codein, 5, "zh-tw").ToList());
-                    var Task6 = new Task<List<GetRptMDLastCheckInResult>>(() => _dc_api.GetRptMDLastCheckIn(_rt.agent_codein).ToList());
-                    var Task7 = new Task<List<GetRptMDWinLossRateResult>>(() => _dc_api.GetRptMDWinLossRate(_rt.agent_codein).ToList());
-                    var Task8 = new Task<List<GetRptMDLastCheckInRemarkResult>>(() => _dc_api.GetRptMDLastCheckInRemark(_rt.agent_codein).ToList());
-                    var Task9 = new Task<List<SUNCRM_GetAgentLastEntryGiftResult>>(() => _dc_api.SUNCRM_GetAgentLastEntryGift(_rt.agent_codein).ToList());
+                    var Task1 = new Task<List<GetRptMDWinLossInfoV2Result>>(() => GetRptMDWinLossInfoV2(_rt).ToList());
+                    var Task2 = new Task<List<GetAgentRelationResult>>(() => GetAgentRelation(_rt).ToList());
+                    var Task3 = new Task<List<GetAgentCredit_AgentCodeIn_V2Result>>(() => GetAgentCredit_AgentCodeIn_V2(_rt).ToList());
+                    var Task4 = new Task<List<SUN_GetAgentMDWinLossMthDtlResult>>(() => SUN_GetAgentMDWinLossMthDtl(_rt).ToList());
+                    var Task5 = new Task<List<GetAgentContactDtlResult>>(() => GetAgentContactDtl(_rt).ToList());
+                    var Task6 = new Task<List<GetRptMDLastCheckInResult>>(() => GetRptMDLastCheckIn(_rt).ToList());
+                    var Task7 = new Task<List<GetRptMDWinLossRateResult>>(() => GetRptMDWinLossRate(_rt).ToList());
+                    var Task8 = new Task<List<GetRptMDLastCheckInRemarkResult>>(() => GetRptMDLastCheckInRemark(_rt).ToList());
+                    var Task9 = new Task<List<SUNCRM_GetAgentLastEntryGiftResult>>(() => SUNCRM_GetAgentLastEntryGift(_rt).ToList());
 
                     Task1.Start();
                     Task2.Start();

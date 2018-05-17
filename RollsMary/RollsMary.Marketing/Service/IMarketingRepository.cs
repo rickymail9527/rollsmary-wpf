@@ -1,8 +1,10 @@
 ﻿using RollsMary.Marketing.MarketingService;
 using System.Threading.Tasks;
 
-namespace RollsMary.Marketing.Service {
-    public interface IMarketingRepository {
+namespace RollsMary.Marketing.Service
+{
+    public interface IMarketingRepository
+    {
 
         Task<GetAgent_MDMonthlyReportRp> GetAgent_MDMonthlyReportAsync(GetAgent_MDMonthlyReportRt pRt);
         Task<GetTeam_MDMonthlyReportRp> GetTeam_MDMonthlyReportAsync(GetTeam_MDMonthlyReportRt pRt);
@@ -105,6 +107,13 @@ namespace RollsMary.Marketing.Service {
         Task<GetDocumentByRefRidRp> GetDocumentByRefRid(GetDocumentByRefRidRt pRt);
 
         Task<SetDocument_MarketingRp> SetDocumentAsync(SetDocument_MarketingRt pSetDocumentRt);
+
+        Task<GetMD_AgentDataAnalysis_V2_Manage_ContactRp> GetMD_AgentDataAnalysis_V2_Manage_ContactAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        Task<GetEReturnMCommSetRp> GetEReturnMCommSetAsync(GetEReturnMCommSetRt rt);
+
+        SetEReturnMCommSetRp SetEReturnMCommSet(SetEReturnMCommSetRt rt);
+
     }
 }
 

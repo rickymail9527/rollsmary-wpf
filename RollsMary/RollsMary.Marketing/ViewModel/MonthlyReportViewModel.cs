@@ -26,8 +26,8 @@ namespace RollsMary.Marketing.ViewModel {
         private IMarketingRepository _repository = new MarketingRepository();
         #endregion
 
-        private bool __IsBusy2;
-        public bool IsBusy2 { get { return __IsBusy2; } set { Set(() => IsBusy2, ref __IsBusy2, value); } }
+        //private bool __IsBusy2;
+        //public bool IsBusy2 { get { return __IsBusy2; } set { Set(() => IsBusy2, ref __IsBusy2, value); } }
         private bool __IsBusy3;
         public bool IsBusy3 { get { return __IsBusy3; } set { Set(() => IsBusy3, ref __IsBusy3, value); } }
         private bool __IsBusy4;

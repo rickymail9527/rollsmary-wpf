@@ -7,7 +7,6 @@
     xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
     xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
@@ -128,7 +127,7 @@
                 TargetType="ListBoxItem">
                 <Setter Property="Width" Value="80" />
             </Style>
-            
+
 
             <Style
                 x:Key="ListBoxItemStyle_CC"
@@ -1151,6 +1150,20 @@
                                 </Border>
                             </Border>
 
+                            <Border
+                                Grid.Row="5"
+                                Grid.Column="4"
+                                Style="{StaticResource BorderStyle_LeftTop}">
+                                <Border Style="{StaticResource BorderStyle_Label}">
+                                    <!--<TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtAddress}" />-->
+                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wtxtECommunication}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command="{Binding ShowECommunicationCommand}" MouseAction="LeftClick" />
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                </Border>
+                            </Border>
+
                             <!--  Column 4  -->
 
                             <Border
@@ -2032,7 +2045,7 @@
                                                             Orientation="Horizontal"
                                                             Visibility="{Binding wAuOther, Converter={StaticResource YesNoToVisibilityConverter}}">
                                                             <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtAuOther}" />
+                                                            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtAuOther}" ToolTip="{Binding wAuOtherRemarkStr}"/>
                                                         </StackPanel>
                                                     </StackPanel>
                                                 </DataTemplate>
@@ -4716,8 +4729,7 @@
                                     ItemsSource="{x:Static opt:AgentCreditControlTypeLst.Options}"
                                     SelectedValue="{Binding CreditStatusItemV2}"
                                     SelectedValuePath="Key"
-                                    Style="{StaticResource ListBoxStyle}"
-                                    />
+                                    Style="{StaticResource ListBoxStyle}" />
                                 <StackPanel Orientation="Horizontal">
                                     <Button
                                         Margin="10,0,0,0"
@@ -4737,28 +4749,31 @@
                             </StackPanel>
 
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtDisplayCurrency}"/>
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtDisplayCurrency}" />
                                 <b:ListBoxEx
                                     DisplayMemberPath="Title"
                                     ItemContainerStyle="{StaticResource ListBoxItemStyle_Currency}"
                                     ItemsSource="{x:Static opt:CurrCodeLst.OptionsCurrencyConvert}"
                                     SelectedValue="{Binding SelectedCurrency}"
                                     SelectedValuePath="Key"
-                                    Style="{StaticResource ListBoxStyle}"
-                                    
-                                    />
-                                <Border  Cursor="Hand">
-                                <TextBlock Style="{DynamicResource FontAwesome}" FontSize="20" Margin="2,0,0,0" Cursor="Hand" Foreground="#4286f4">
+                                    Style="{StaticResource ListBoxStyle}" />
+                                <Border Cursor="Hand">
+                                    <TextBlock
+                                        Margin="2,0,0,0"
+                                        Cursor="Hand"
+                                        FontSize="20"
+                                        Foreground="#4286f4"
+                                        Style="{StaticResource FontAwesome}">
                                         <Run Text="&#xf1ec;" />
-                                            <i:Interaction.Triggers>
+                                        <i:Interaction.Triggers>
 
                                             <i:EventTrigger EventName="MouseLeftButtonDown">
 
                                                 <i:InvokeCommandAction Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}">
                                                     <i:InvokeCommandAction.CommandParameter>
-                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                        <Binding Source="PopMarkerCalculator" />
-                                                    </MultiBinding>
+                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                            <Binding Source="PopMarkerCalculator" />
+                                                        </MultiBinding>
                                                     </i:InvokeCommandAction.CommandParameter>
                                                 </i:InvokeCommandAction>
 
@@ -4833,7 +4848,7 @@
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                   
+
                                     <!--  暫存未取  -->
                                     <!--<dxg:GridColumn Header="{x:Static lang:Lang.wCName}" FieldName="wCName" Binding="{Binding wCName}" ReadOnly="True" />-->
                                     <dxg:GridColumn
@@ -5608,9 +5623,8 @@
                                 Margin="5,0"
                                 HorizontalAlignment="Right"
                                 Command="{Binding AddNewAgentDocCommand}"
-                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
-                                <Image Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
-                            </Button>
+                                Style="{StaticResource ButtonStyle_ListView_AddNew}"
+                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}" />
 
                             <b:ListViewEx
                                 Grid.Row="1"
@@ -5644,12 +5658,7 @@
                                                         Command="{Binding DataContext.DownLoadAgentDocCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
                                                         CommandParameter="{Binding}"
                                                         IsEnabled="{Binding IsEnabledDownLoad}"
-                                                        ToolTip="{x:Static lang:Lang.global_btnDownload}">
-                                                        <Image
-                                                            Width="20"
-                                                            Height="20"
-                                                            Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/icoDownload.png" />
-                                                    </Button>
+                                                        Style="{StaticResource ButtonStyle_ListView_Download}" />
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>

@@ -432,17 +432,19 @@ namespace RollsMary.Accounting.ViewModel {
                             AccountingMiscList.Add(new MiscRowItemModel() { wCompNo = _row.wCompNo, wCurrCode = _row.wCurrCode, wCompName = _row.wCompName, ItemList = _titleColumns });
                         }
 
-                        // 客人數/員工數                             
+                        // 客人數/員工數     or 單一 Item                        
                         AccountingMiscListBySpecial = new ObservableCollection<MiscRowItemModel>();
-                        foreach (var item in MiscItemLst.Where(q => q.wType == "EXPENSEBAG").OrderBy(s => s.wSeqNo)) {
+                        foreach (var item in MiscItemLst.Where(q => q.wType == "EXPENSEBAG" || q.wType == "SINGLE_COLUMN").OrderBy(s => s.wSeqNo)) {
                             ObservableCollection<MiscColumnItemModel> _titleColumns = new ObservableCollection<MiscColumnItemModel>();
                             decimal _value = 0;
                             long _rid = 0;
+                            string _currCode = "";
                             if (_u.wLst.Where(q => q.wAccountingMiscItemRid == item.RowID).Any()) {
                                 _value = _u.wLst.Where(q => q.wAccountingMiscItemRid == item.RowID).Select(s => s.wAmt).FirstOrDefault();
                                 _rid = _u.wLst.Where(q => q.wAccountingMiscItemRid == item.RowID).Select(s => s.RowID).FirstOrDefault();
+                                _currCode = _u.wLst.Where(q => q.wAccountingMiscItemRid == item.RowID).Select(s => s.wCurrCode).FirstOrDefault();
                                 //  _strFormat = Share.Global.Constants.ConstantString.STR_AMT_FORMAT_PART_NOPOINT;
-                                _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = 0, wAccountingMiscItemRid = item.RowID, wItemCName = "", wCurrCode = "HKD", wRollType = "", wAmt = _value });
+                                _titleColumns.Add(new MiscColumnItemModel() { wRid = _rid, wCompNo = 0, wAccountingMiscItemRid = item.RowID, wItemCName = "", wCurrCode = _currCode, wRollType = "", wAmt = _value });
                             }
                             AccountingMiscListBySpecial.Add(new MiscRowItemModel() { wCompNo = 0, wCurrCode = "HKD", wCompName = item.wItemCName, ItemList = _titleColumns });
                         }

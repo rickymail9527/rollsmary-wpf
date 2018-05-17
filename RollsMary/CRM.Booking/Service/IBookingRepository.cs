@@ -15,13 +15,13 @@ namespace CRM.Booking.Service {
         #endregion Shop
 
         #region ShowTicket
-        GetBookingShowTicketRp GetShowTicketBooking(GetBookingShowTicketRt pRt);
+        GetBookingShowByBookingRidRp GetBookingShowByBookingRid(GetBookingShowByBookingRidRt pRt);
 
-        GetBookingShowTicketLstRp GetShowTicketBookingLst(GetBookingShowTicketLstRt pRt);
+        GetBookingShowByTravelPkgRidRp GetBookingShowByTravelPkgRid(GetBookingShowByTravelPkgRidRt pRt);
+
+        GetBookingShowLstRp GetBookingShowLst(GetBookingShowLstRt pRt);
 
         ActionBookingShowTicketRp ActionBookingShowTicket(ActionBookingShowTicketRt pRt, ActionType type);
-
-        Task<GetShowTicketPriceByBookingShowIdRp> GetShowTicketPriceByBookingShowIDAsync(GetShowTicketPriceByBookingShowIdRt pRt);
 
         GetShowTicketPriceByBookingShowIdRp GetShowTicketPriceByBookingShowID(GetShowTicketPriceByBookingShowIdRt pRt);
 
@@ -213,7 +213,9 @@ namespace CRM.Booking.Service {
 
         GetPassengerDetailsByAirTicketNoRp GetPassengerDetailsByAirTicketNo(GetPassengerDetailsByAirTicketNoRt pRt);
 
-        GetBookingAirTicketRp GetBookingAirTicket(GetBookingAirTicketRt getBookingAirTicketRt);
+        GetBookingAirTicketByBookingRidRp GetBookingAirTicketByBookingRid(GetBookingAirTicketByBookingRidRt pRt);
+
+        GetBookingAirTicketByTravelPkgRidRp GetBookingAirTicketByTravelPkgRid(GetBookingAirTicketByTravelPkgRidRt pRt);
 
         ActionBookingAirTicketRp ActionBookingAirTicket(ActionBookingAirTicketRt pRt, ActionType pType);
 
@@ -492,13 +494,9 @@ namespace CRM.Booking.Service {
         #region "ITravelPackageRepository"
 
         #region Travel Package
+        GetBookingTravelPackageByBookingRidRp GetBookingTravelPackageByBookingRid(GetBookingTravelPackageByBookingRidRt pRt);
 
-        Task<GetBookingTravelPackageRp> GetBookingTravelPackageAsync(GetBookingTravelPackageRt GetBookingTravelPackageRt);
-
-        Task<GetBookingTravelPackageLstRp> GetBookingTravelPackageLstAsync(GetBookingTravelPackageRt GetBookingTravelPackageRt);
-        GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageRt GetBookingTravelPackageRt);
-
-        GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt);
+        GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageLstRt pRt);
 
         Task<GetHeliDetailsByPackageIdRp> GetHeliDetailsByPackageIdAsync(GetHeliDetailsByPackageIdRt getHeliDetailsByPackageIdRt);
 
@@ -507,14 +505,6 @@ namespace CRM.Booking.Service {
         Task<GetBookingTourDetailsByPackageIdRp> GetBookingTourDetailsByPackageIdAsync(GetBookingTourDetailsByPackageIdRt getBookingTourDetailsByPackageIdRt);
 
         GetBookingTourDetailsByPackageIdRp GetBookingTourDetailsByPackageId(GetBookingTourDetailsByPackageIdRt pRt);
-
-        Task<GetAirTicketDetailsByPackageIdRp> GetAirTicketDetailsByPackageIdAsync(GetAirTicketDetailsByPackageIdRt getAirTicketDetailsByPackageIdRt);
-
-        GetAirTicketDetailsByPackageIdRp GetAirTicketDetailsByPackageId(GetAirTicketDetailsByPackageIdRt pRt);
-
-        Task<GetShowTicketBookingDetailsByPkgIdRp> GetShowTicketBookingDetailsByPkgIdAsync(GetShowTicketBookingDetailsByPkgIdRt getShowTicketBookingDetailsByPkgIdRt);
-
-        GetShowTicketBookingDetailsByPkgIdRp GetShowTicketBookingDetailsByPkgId(GetShowTicketBookingDetailsByPkgIdRt pRt);
 
         Task<GetHotelBookingRequestDetailsByPkgIdRp> GetHotelBookingRequestDetailsByPkgIdAsync(GetHotelBookingRequestDetailsByPkgIdRt getHotelBookingRequestDetailsByPkgIdRt);
 
@@ -531,7 +521,7 @@ namespace CRM.Booking.Service {
         #endregion "ITravelPackageRepository"
 
         #region "IVisaRepository"
-        ActionBookingVisaRp ActionBookingVisaListResult(ActionBookingVisaRt pActionBookingVisaRt, long bookingId, ActionType pActionType);
+        ActionBookingVisaRp ActionBookingVisa(ActionBookingVisaRt pActionBookingVisaRt, long bookingId, ActionType pActionType);
 
         GetBookingVisaRp GetBookingVisa(GetBookingVisaRt pGetEBookingVisaRt);
 

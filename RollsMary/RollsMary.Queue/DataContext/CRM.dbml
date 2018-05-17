@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="CRM" Class="CRMDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Queue.Properties.Settings" SettingsPropertyName="CRMConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=gz-pwa\SQL2016;Initial Catalog=CRM;Persist Security Info=True;User ID=crmSA" SettingsObjectName="RollsMary.Queue.Properties.Settings" SettingsPropertyName="CRMConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetCRMDBLookup" Method="GetCRMDBLookup">
     <Parameter Name="pwLangCd" Type="System.String" DbType="VarChar(10)" />
     <ElementType Name="GetCRMDBLookupResult">
@@ -930,6 +930,17 @@
       <Column Name="wCollDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wTicCollPointName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wTicCollPointAddress" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSCustwinlossOpen" Method="GetSMSCustwinlossOpen">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetSMSCustwinlossOpenResult">
+      <Column Name="wReqAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wReqAgentName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wServiceCounterName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wContent" Type="System.String" DbType="NVarChar(4) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

@@ -8,6 +8,7 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -15,14 +16,22 @@ namespace RollsMary.Agent.ViewModel {
     public class AgentSummaryMainViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
         public override void Cleanup() {
-            if (_AgentSummaryViewModel != null) {
-                _AgentSummaryViewModel.Cleanup();
-                _AgentSummaryViewModel = null;
+            if (__agentSummaryView != null) {
+                ((AgentSummaryViewModel)(__agentSummaryView.DataContext)).Cleanup();
+                AgentSummaryView = null;
             }
-            if (_CRMDashboardViewModel != null) {
-                _CRMDashboardViewModel.Cleanup();
-                _CRMDashboardViewModel = null;
+            if (__CRMDashboardView != null) {
+                ((CRMDashboardViewModel)(__CRMDashboardView.DataContext)).Cleanup();
+                CRMDashboardView = null;
             }
+            //if (_AgentSummaryViewModel != null) {
+            //    _AgentSummaryViewModel.Cleanup();
+            //    _AgentSummaryViewModel = null;
+            //}
+            //if (_CRMDashboardViewModel != null) {
+            //    _CRMDashboardViewModel.Cleanup();
+            //    _CRMDashboardViewModel = null;
+            //}
             base.Cleanup();
 
             /*****一定要加***********************************/
@@ -42,6 +51,10 @@ namespace RollsMary.Agent.ViewModel {
         private Service.IAgentRepository __repository;
 
         private bool __crmBarV2_OnOff = true;
+
+        private Base.View.BaseCore __currentView = null;
+        private View.AgentSummaryView __agentSummaryView = null;
+        private View.CRMDashboardView __CRMDashboardView = null;
 
         #endregion
         public override void Set_ViewModel() {
@@ -132,24 +145,62 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private AgentSummaryViewModel _AgentSummaryViewModel;
-
-        public AgentSummaryViewModel AgentSummaryViewModel {
-            get {
-                if (_AgentSummaryViewModel == null) {
-                    _AgentSummaryViewModel = new AgentSummaryViewModel(__repository) { TypeKey = TypeKey };
-                }
-                return _AgentSummaryViewModel;
+        public Base.View.BaseCore CurrentView {
+            get { return __currentView; }
+            private set {
+                Set(() => CurrentView, ref __currentView, value);
             }
         }
 
-        private CRMDashboardViewModel _CRMDashboardViewModel;
+        public View.AgentSummaryView AgentSummaryView {
+            get {
+                if (__agentSummaryView == null) {
+                    __agentSummaryView = new View.AgentSummaryView();
+
+                    if (__agentSummaryView.DataContext != null)
+                        ((AgentSummaryViewModel)__agentSummaryView.DataContext).TypeKey = TypeKey;
+                }
+
+                return __agentSummaryView;
+            }
+            private set {
+                Set(() => AgentSummaryView, ref __agentSummaryView, value);
+            }
+        }
+
+        public AgentSummaryViewModel AgentSummaryViewModel {
+            get {
+                return (AgentSummaryViewModel)AgentSummaryView.DataContext;
+                //if (_AgentSummaryViewModel == null) {
+                //    _AgentSummaryViewModel = new AgentSummaryViewModel(__repository) { TypeKey = TypeKey };
+                //}
+                //return _AgentSummaryViewModel;
+            }
+        }
+
+        public View.CRMDashboardView CRMDashboardView {
+            get {
+                if (__CRMDashboardView == null && VisSwitchPageBtn) {
+                    __CRMDashboardView = new View.CRMDashboardView();
+
+                    if (__CRMDashboardView.DataContext != null)
+                        ((CRMDashboardViewModel)__CRMDashboardView.DataContext).TypeKey = TypeKey;
+                }
+
+                return __CRMDashboardView;
+            }
+            private set {
+                Set(() => CRMDashboardView, ref __CRMDashboardView, value);
+            }
+        }
+
+        //private CRMDashboardViewModel _CRMDashboardViewModel;
         public CRMDashboardViewModel CRMDashboardViewModel {
             get {
-                if (_CRMDashboardViewModel == null && VisSwitchPageBtn) {
-                    _CRMDashboardViewModel = new CRMDashboardViewModel(__repository) { TypeKey = TypeKey };
-                }
-                return _CRMDashboardViewModel;
+                if (!VisSwitchPageBtn)
+                    return null;
+
+                return (CRMDashboardViewModel)CRMDashboardView.DataContext;
             }
         }
 
@@ -326,6 +377,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void LoadAgentSummary() {
+            CurrentView = AgentSummaryView;
             ShowCRMDashboard = false;
             ShowAgentSummary = true;
             txtSwitchPageBtn = Lang.global_txtAgentCRMDashboard;
@@ -343,7 +395,7 @@ namespace RollsMary.Agent.ViewModel {
 
         }
         private void LoadCRMDashboard() {
-
+            CurrentView = CRMDashboardView;
             ShowCRMDashboard = true;
             ShowAgentSummary = false;
             txtSwitchPageBtn = Lang.txtAgentSummaryView;
@@ -357,9 +409,8 @@ namespace RollsMary.Agent.ViewModel {
                 __PageAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn;
                 IsLoadedCRM = true;
             }
-
-
         }
+
         private void OnSwitchPageCommand() {
 
 

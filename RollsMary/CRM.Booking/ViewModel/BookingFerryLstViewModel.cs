@@ -25,7 +25,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
-    internal class BookingFerryLstViewModel : ViewModelBase {
+    public class BookingFerryLstViewModel : ViewModelBase {
         #region CLEANUP
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
@@ -34,7 +34,7 @@ namespace CRM.Booking.ViewModel {
                 __ucPagerVM.Cleanup();
             }
 
-            SearchPanelVM?.Cleanup();
+            SearchPanelVM.Cleanup();
 
             base.Cleanup();
             /***************** 一定要加 ************************************/
@@ -60,8 +60,8 @@ namespace CRM.Booking.ViewModel {
         private string __reqDeptCodeKey = string.Empty;
         private DateTime? __debitDtKey;
         private DateTime? __fromDebitDtKey = DateTime.MinValue;
-        private DateTime? __fromDepartureDtKey = DateTime.MinValue;
         private DateTime? __toDebitDtKey = DateTime.MaxValue;
+        private DateTime? __fromDepartureDtKey = DateTime.MinValue;
         private DateTime? __toDepartureDtKey = DateTime.MaxValue;
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
         private List<MultipleSelection<long>> __ticketCollectionCdXMLKeys;
@@ -109,22 +109,16 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => ClassCdLst, ref __classCdLst, value); }
         }
 
-        private ObservableCollection<Option> __followUpDeptCodeLst;
-        public ObservableCollection<Option> FollowUpDeptCodeLst {
-            get { return __followUpDeptCodeLst; }
-            set { Set(() => FollowUpDeptCodeLst, ref __followUpDeptCodeLst, value); }
-        }
-
         private ObservableCollection<Option> __isTicketCollectedLst;
         public ObservableCollection<Option> IsTicketCollectedLst {
             get { return __isTicketCollectedLst; }
             set { Set(() => IsTicketCollectedLst, ref __isTicketCollectedLst, value); }
         }
 
-        private ObservableCollection<Option> __reqDeptCodeLst;
-        public ObservableCollection<Option> ReqDeptCodeLst {
-            get { return __reqDeptCodeLst; }
-            set { Set(() => ReqDeptCodeLst, ref __reqDeptCodeLst, value); }
+        private ObservableCollection<Option> __departmentLst;
+        public ObservableCollection<Option> DepartmentLst {
+            get { return __departmentLst; }
+            set { Set(() => DepartmentLst, ref __departmentLst, value); }
         }
 
         private ObservableCollection<Option> __routeLst;
@@ -163,10 +157,10 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => WaivedLst, ref __waivedLst, value); }
         }
 
-        private ObservableCollection<Option> __statusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return __statusLst; }
-            set { Set(() => StatusLst, ref __statusLst, value); }
+        private ObservableCollection<Option> __bookingStatusLst;
+        public ObservableCollection<Option> BookingStatusLst {
+            get { return __bookingStatusLst; }
+            set { Set(() => BookingStatusLst, ref __bookingStatusLst, value); }
         }
 
         #region Custom Query
@@ -237,6 +231,8 @@ namespace CRM.Booking.ViewModel {
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
+            this.SearchStr = null;
+
             this.OnLoaded();
         }
 
@@ -245,6 +241,7 @@ namespace CRM.Booking.ViewModel {
 
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -253,23 +250,23 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            this.AddBookingFerry();
+            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.BOOKINGFERRYDTL };
+            CreatePopup(typeof(BookingFerryDtlView), string.Empty, _param, true, ActionType.INSERT);
+
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM.Reset();
 
             this.ResetCustomQuery();
-
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            this.SetDateCustomQuery();
         }
 
         public override void Run_SearchCommand() {
-            SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
-            SearchStr_Org = SearchPanelVM.GetSearchStr();
+            SearchStr = SearchPanelVM.GetSearchStr();
+
             UcPagerVM.PageNum = 1;
         }
 
@@ -299,7 +296,8 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+                    if (SearchStr != SearchPanelVM.GetSearchStr()) {
                         Run_Base_Command(CommandLst.SearchCommand);
                     } else {
                         this.IsBusy = true;
@@ -323,7 +321,7 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _ticketCollectionCdLst = null;
                 ObservableCollection<Option> _ticketTypeLst = null;
                 ObservableCollection<Option> _travelAgencyLst = null;
-                ObservableCollection<Option> _statusLst = null;
+                ObservableCollection<Option> _bookingStatusLst = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
@@ -336,17 +334,16 @@ namespace CRM.Booking.ViewModel {
                         () => _travelAgencyLst = this.LoadTravelAgency(),
                         () => _ticketTypeLst = Helper.Utils.GetLookupList(CRMConstant.FerryTicketType, false),
                         () => _classCdLst = Helper.Utils.GetLookupList(CRMConstant.FerryClass, true),
-                        () => _statusLst = Helper.Utils.GetLookupList("FERRY_STATUS", false));
+                        () => _bookingStatusLst = Helper.Utils.GetLookupList("FERRY_STATUS", false));
                 });
 
                 WaivedLst = _waivedLst;
                 IsTicketCollectedLst = _isTicketCollectedLst;
                 ClassCdLst = _classCdLst;
-                ReqDeptCodeLst = _departmentLst;
-                FollowUpDeptCodeLst = _departmentLst;
+                DepartmentLst = _departmentLst;
                 RouteLst = _routeLst;
                 ServiceCounterLst = _serviceCounterLst;
-                StatusLst = _statusLst;
+                BookingStatusLst = _bookingStatusLst;
                 TicketCollectionCdLst = _ticketCollectionCdLst;
                 TicketTypeLst = _ticketTypeLst;
                 TravelAgencyLst = _travelAgencyLst;
@@ -375,7 +372,7 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadDepartment() {
             var _list = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
-            _list.AddRange(DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
+            _list.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
 
             return _list;
         }
@@ -431,7 +428,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetFerryTicketTravelAgencyLst(isIncludeTerminate: true);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetFerryTicketTravelAgencyLst(true);
         }
 
         private async Task LoadData() {
@@ -557,16 +554,13 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region PRIVATE FUNCTIONS
-        private void AddBookingFerry() {
-            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.BOOKINGFERRYDTL };
-            CreatePopup(typeof(BookingFerryDtlView), "", _param, true, ActionType.INSERT);
-
-            Run_Base_Command(CommandLst.SearchCommand);
-        }
-
         private async void EditBookingFerry(GetBookingFerryLstResult result) {
-            ModelBase _param = new ModelBase() { bRowID = result.wBookingRid, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.BOOKINGFERRYLST };
-            CreatePopup(typeof(BookingFerryDtlView), "", _param, true, ActionType.UPDATE);
+            ModelBase _param = new ModelBase() {
+                bRowID = result.wBookingRid,
+                bActionType = ActionType.UPDATE,
+                bFunctionCd = ViewModelCode.BOOKINGFERRYLST
+            };
+            CreatePopup(typeof(BookingFerryDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
             this.IsBusy = true;
             await this.LoadData();
@@ -582,34 +576,31 @@ namespace CRM.Booking.ViewModel {
         private async void OnDeleteBookingFerry(GetBookingFerryLstResult result) {
             if (result?.RowID > 0 && result?.wBookingRid > 0) {
                 try {
-                    this.IsBusy = true;
-
-                    GetAllotmentTicketRp _allotmentRp = null;
-                    GeteVoucherRp _voucherRp = null;
-                    await Task.Factory.StartNew(() => {
-                        Parallel.Invoke(
-                            () => _allotmentRp = this.LoadAllotment(result),
-                            () => _voucherRp = this.LoadVoucher(result.wBookingRid));
-                    });
-
-                    var _allotmentLst = LoadAllotmentCallback(_allotmentRp);
-                    var _voucherLst = LoadVoucherCallback(_voucherRp);
-
-                    var _rt = new ActionBookingFerryRt();
-                    _rt.pBookingResult = SetBookingResult(result);
-                    _rt.pBookingFerryResult = SetBookingFerryResult(result);
-                    _rt.pVoucherResult = _voucherLst;
-                    _rt.pAllotmentTicketResult = _allotmentLst;
-                    _rt.bActionType = 'D';
-                    _rt.bNonceToken = __nonceGuid;
-                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                    _rt.bIp = LoginInfo.wCurrentIp;
-
-                    var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingFerry(_rt, ActionType.DELETE));
-                    if (_rp.msg != "OK") {
-                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Ferry Delete", ParamIn.bActionType.ToString(), _rp.msg));
+                    // Check經手人，如果沒有，提示經手人錯誤
+                    long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                    if (_wUpdBy <= 0) {
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
                     } else {
-                        await this.LoadData();
+                        this.IsBusy = true;
+
+                        var _rt = new ActionBookingFerryRt() {
+                            bActionType = 'D',
+                            bNonceToken = __nonceGuid,
+                            bMainCompNo = LoginInfo.wCompMainNo,
+                            bIp = LoginInfo.wCurrentIp
+                        };
+                        _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
+                        _rt.pBookingFerryResult = SetBookingFerryResult(result, _wUpdBy);
+                        _rt.pAllotmentTicketResult = await this.LoadAllotmentTicket(result, _wUpdBy);
+                        _rt.pVoucherResult = null; // 傳空值，刪除所有使用的消費券
+                        _rt.pAdditionalExpenses = null; // 大單不影響小單，【其他消費】不需要傳值
+
+                        var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingFerry(_rt, ActionType.DELETE));
+                        if (_rp.msg != "OK") {
+                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Ferry Delete", ParamIn.bActionType.ToString(), _rp.msg));
+                        } else {
+                            await this.LoadData();
+                        }
                     }
                 } catch (Exception e) {
                     ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Booking Ferry Delete", e.Message));
@@ -619,46 +610,16 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private GeteVoucherRp LoadVoucher(long pBookingRid) {
-            var _rt = new GeteVoucherRt() {
-                pwBookingRid = pBookingRid,
-                bIp = LoginInfo.wCurrentIp
+        private SetBookingResult SetBookingResult(GetBookingFerryLstResult result, long pUpdBy) {
+            return result == null ? null : new SetBookingResult {
+                RowID = result.wBookingRid,
+                wCancelBy = pUpdBy,
+                wUpdBy = pUpdBy,
+                wBookingStatus = "DL"
             };
-
-            return __repository.GeteVoucher(_rt);
         }
 
-        private SeteVoucherResult[] LoadVoucherCallback(GeteVoucherRp _rp) {
-            return _rp?.wLst?.Select(item => new SeteVoucherResult {
-                RowID = item.RowID,
-                wBookingRid = item.wBookingRid,
-                wVoucherRid = item.wVoucherRid,
-                wStatus = "T",
-                wUpdBy = item.wUpdBy
-            }).ToArray();
-        }
-
-        private GetAllotmentTicketRp LoadAllotment(GetBookingFerryLstResult pResult) {
-            var _rt = new GetAllotmentTicketRt() {
-                pwBookingRid = pResult.wBookingRid,
-                pwLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-
-            return __repository.GetAllotmentTicket(_rt);
-        }
-
-        private SetAllotmentTicketResult[] LoadAllotmentCallback(GetAllotmentTicketRp _rp) {
-            return _rp?.wLst?.Select(item => new SetAllotmentTicketResult {
-                RowID = item.RowID,
-                wBookingRid = item.wBookingRid,
-                wTicketStatus = "N",
-                wUpdDt = item.wUpdDt,
-                wUpdBy = base.UpdateUserRid ?? 0
-            }).ToArray();
-        }
-
-        private GetBookingFerryResult SetBookingFerryResult(GetBookingFerryLstResult result) {
+        private GetBookingFerryResult SetBookingFerryResult(GetBookingFerryLstResult result, long pUpdBy) {
             return result == null ? null : new GetBookingFerryResult {
                 RowID = result.RowID,
                 wBookingRid = result.wBookingRid,
@@ -667,16 +628,26 @@ namespace CRM.Booking.ViewModel {
                 wStatus = 'T',
                 wWaived = 'N',
                 wUseBlackCard = 'N',
-                wUpdBy = base.UpdateUserRid ?? 0
+                wUpdBy = pUpdBy
             };
         }
 
-        private SetBookingResult SetBookingResult(GetBookingFerryLstResult result) {
-            return result == null ? null : new SetBookingResult {
-                RowID = result.wBookingRid,
-                wCancelBy = base.UpdateUserRid ?? 0,
-                wUpdBy = base.UpdateUserRid ?? 0
+        private async Task<SetAllotmentTicketResult[]> LoadAllotmentTicket(GetBookingFerryLstResult pResult, long pUpdBy) {
+            var _rt = new GetAllotmentTicketRt() {
+                pwBookingRid = pResult.wBookingRid,
+                pwLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
+
+            var _rp = await Task.Factory.StartNew(() => __repository.GetAllotmentTicket(_rt));
+
+            return _rp?.wLst?.Select(item => new SetAllotmentTicketResult {
+                RowID = item.RowID,
+                wBookingRid = item.wBookingRid,
+                wTicketStatus = "N",
+                wUpdDt = item.wUpdDt,
+                wUpdBy = pUpdBy
+            }).ToArray();
         }
 
         private void SendSMS(GetBookingFerryLstResult result) {
@@ -795,7 +766,7 @@ namespace CRM.Booking.ViewModel {
                     pSeq = 9,
                     pVisibility = true,
                     pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = ReqDeptCodeLst.ToList(),
+                    pUcList_ItemList = DepartmentLst.ToList(),
                     pUcList_ItemListName = Lang.txtQueryReqDepartment,
                     pUcList_SelectionMode = SelectionMode.Single,
                     pUcList_ShowType = UcListShowType.ComboBox
@@ -808,7 +779,7 @@ namespace CRM.Booking.ViewModel {
                     pSeq = 10,
                     pVisibility = true,
                     pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = FollowUpDeptCodeLst.ToList(),
+                    pUcList_ItemList = DepartmentLst.ToList(),
                     pUcList_ItemListName = Lang.txtQueryDeptFollwedCd,
                     pUcList_SelectionMode = SelectionMode.Single,
                     pUcList_ShowType = UcListShowType.ComboBox
@@ -910,7 +881,7 @@ namespace CRM.Booking.ViewModel {
                     pVisibility = true,
                     pSeq = 18,
                     pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = StatusLst.ToList(),
+                    pUcList_ItemList = BookingStatusLst.ToList(),
                     pUcList_SelectionMode = SelectionMode.Multiple,
                     pUcList_ShowType = UcListShowType.ListBox
                 });
@@ -962,10 +933,6 @@ namespace CRM.Booking.ViewModel {
             __waivedKey = null;
 
             if (!pIsInit) {
-                if (SearchPanelVM.SelectedItem?.Key == "BOOKINGFERRYLST_TODAYBOOKING") {
-                    SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
-                    SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
-                }
                 __classCdKey = SearchPanelVM.UcList7VM.Key;
                 __debitAgentCodeInKey = SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn;
                 __followUpDeptCodeKey = SearchPanelVM.UcList4VM.Key;
@@ -1013,6 +980,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+
         #region Custom Query
         private void SetCustomQuery() {
             CustomQueryData.VisibleColumn = new Option();
@@ -1042,6 +1010,13 @@ namespace CRM.Booking.ViewModel {
             SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
+        }
+
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "BOOKINGFERRYLST_TODAYBOOKING") {
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
+            }
         }
 
         /// <summary>
@@ -1074,8 +1049,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
+                this.SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
