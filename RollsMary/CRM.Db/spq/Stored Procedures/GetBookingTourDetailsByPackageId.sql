@@ -63,7 +63,7 @@ AS
                                 bt.wIsUseBlackCard
                        FROM     dbo.eBookingTourGuide bt
                                 INNER JOIN dbo.eBooking eb ON eb.RowID = bt.wBookingRid
-                                                              AND bt.wStatus = 'A'
+                                                              --AND bt.wStatus = 'A'
                                 INNER JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
                                 INNER JOIN eBookingTravelPackage ebtp ON ebtp.RowID = eb.wTravePkgRid
                                 INNER JOIN dbo.mServiceCounter sc ON sc.RowID = eb.wDebitCounterRid

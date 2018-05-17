@@ -29,18 +29,10 @@ AS
                 ma.wUpdDt ,
                 ma.wUpdBy
         FROM    dbo.mAirport ma
-                INNER JOIN mLookUp lup ON lup.wCode = ma.wCity
-                                          AND lup.wType = 'CITY'
-        WHERE   ( ISNULL(@pName, '') = ''
-                  OR @pName = ma.wCName
-                  OR @pName = ma.wEName
-                )
-                AND ( ISNULL(@pCode, '') = ''
-                      OR @pCode = ma.wCode
-                    )
-                AND ( ISNULL(@pCity, '') = ''
-                      OR @pCity = ma.wCity
-                    )
-                AND ma.wStatus = 'A'
+                INNER JOIN mLookUp lup ON lup.wCode = ma.wCity AND lup.wType = 'CITY'
+        WHERE   ( ISNULL(@pName, '') = '' OR @pName = ma.wCName OR @pName = ma.wEName )
+                AND ( ISNULL(@pCode, '') = ''  OR @pCode = ma.wCode )
+                AND ( ISNULL(@pCity, '') = '' OR @pCity = ma.wCity )
+                --AND ma.wStatus = 'A'
         ORDER BY wUpdDt DESC;
     END;

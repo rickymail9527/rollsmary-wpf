@@ -1,7 +1,8 @@
 ﻿
 CREATE PROCEDURE [spq].[GetGiftLst]
     @pAgentCodeIn VARCHAR(14) ,
-    @pDate DATE ,
+    @pDateFrom DATETIME2,
+    @pDateTo DATETIME2,
     @pReqCounterRid BIGINT ,
     @pType VARCHAR(30) ,
     @pDeptCd VARCHAR(30) ,
@@ -19,7 +20,8 @@ AS
     BEGIN
         SET NOCOUNT ON;
 
-        SET @pDate = ISNULL(@pDate, '0001-01-01');
+        SET @pDateFrom = ISNULL(@pDateFrom, '0001-01-01');
+        SET @pDateTo = ISNULL(@pDateTo, '9999-12-31');
 				
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
@@ -94,11 +96,9 @@ AS
                                 AND ( @pAgentCodeIn = ''
                                       OR g_t.wReqAgentCodeIn = @pAgentCodeIn
                                     )
-                                AND ( @pDate = '0001-01-01'
-                                      OR g_t.wDate = @pDate
-                                    )
+                                AND (  g_t.wDate BETWEEN @pDateFrom AND @pDateTo)
                                 AND ( @pReqCounterRid = 0
-                                      OR g_t.wReqCounterRid = @pReqCounterRid
+                                      OR g_t.wDebitCounterRid = @pReqCounterRid
                                     )
                                 AND ( ISNULL(@pType, '') = ''
                                       OR g_t.wType = @pType

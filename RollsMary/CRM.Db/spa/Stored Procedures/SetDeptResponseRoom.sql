@@ -1,30 +1,35 @@
 ﻿
 CREATE PROCEDURE [spa].[SetDeptResponseRoom]
-    (
-      @pXML XML ,
-      @pActionType CHAR(1) , -- I/U/D
-      @pMainCompNo INT ,
-      @pReturnResultSet CHAR(1) = 'N' ,
-      @pErrCode INT = 0 OUTPUT ,
-      @pErrMsg NVARCHAR(200) = '' OUTPUT 
-	)
+(
+    @pXML XML ,
+    @pActionType CHAR(1) , -- I/U/D
+    @pMainCompNo INT ,
+    @pReturnResultSet CHAR(1) = 'N' ,
+    @pErrCode INT = 0 OUTPUT ,
+    @pErrMsg NVARCHAR(200) = '' OUTPUT 
+)
 AS
     BEGIN
         SET NOCOUNT ON;
-		--SELECT * from dbo.eDeptRespRoom;
+
+        -- dbml
+        -- SELECT * FROM dbo.eDeptRespRoom
+
         DECLARE @sThisTableName VARCHAR(50) = 'eDeptRespRoom' ,-- For RowID
-            @sBeginTranCount INT = 0 ,
-            @sRecCount INT = 0 ,
-            @sRuningIndex INT = 1 ,
-            @sRowID BIGINT = 0 ,
-            @sDocHandle INT,
-            @vNow DATETIME2;
-		     
+                @sBeginTranCount INT = 0 ,
+                @sRecCount INT = 0 ,
+                @sRuningIndex INT = 1 ,
+                @sRowID BIGINT = 0 ,
+                @sDocHandle INT,
+                @sNow DATETIME2;
+
+        DECLARE @sErrorMsg NVARCHAR(MAX);
+                  
         SET @sBeginTranCount = @@trancount;
-        SELECT  @pErrCode = 0 ,
-                @pErrMsg = '',
-                @vNow = dbo.fnUTC8Now();
-		        
+        SET @pErrCode = 0;
+        SET @pErrMsg = '';
+        SET @sNow = dbo.fnUTC8Now();
+		
         DECLARE @sReturnRowID TABLE ( RowID BIGINT );
 	   
         EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
@@ -33,180 +38,173 @@ AS
                 *
         INTO    #sDataSet_SetDeptRespRoomDetails
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-		WITH (
-			    RowID BIGINT,
-				--wRequestNo VARCHAR(30),
-				wDeptReqRoomRid bigint,
-				wHotelRid bigint,
-				wRoomRid bigint,
+        WITH (
+                RowID BIGINT,
+                wDeptReqRoomRid BIGINT,
+                wHotelRid BIGINT,
+                wRoomRid BIGINT,
+                wBigBedCount INT,
+                wTwinBedCount INT,
+                wSetRoomCount INT,
+                wDayOfStay INT,
+                wStartDate DATE ,
+                wEndDate DATE,
+                wStatus VARCHAR(20),
+                wRepStatus VARCHAR(20),
+                wRemark NVARCHAR(4000),
+                wCrtDt DATETIME2(7),
+                wCrtBy BIGINT,
+                wUpdDt DATETIME2(7),
+                wUpdBy BIGINT,
+                wIsApproved CHAR(1),
+                wTotalAmount NUMERIC(18, 4)
+        );
 
-				wBigBedCount int,
-				wTwinBedCount int,
-				wSetRoomCount int,
+        IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType NOT IN ('I', 'U', 'D')
+            SET @sErrorMsg = N'非法操作！';	
 
-				wDayOfStay int,
-				wStartDate date ,
-				wEndDate date,
+        IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType IN ( 'I', 'U' )
+        BEGIN
+            IF EXISTS (SELECT 1 FROM #sDataSet_SetDeptRespRoomDetails WHERE NULLIF(wRepStatus, '') IS NULL)
+                SET @sErrorMsg = N'回覆狀態不能為空。';
+        END;
 
-				wStatus varchar(20),
-				wRepStatus varchar(20),
-				wRemark nvarchar(4000),
+        IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType IN ( 'U', 'D' )
+        BEGIN
+            IF EXISTS (SELECT 1 FROM #sDataSet_SetDeptRespRoomDetails AS resp LEFT JOIN dbo.eDeptReqRoom AS req ON req.RowID = resp.wDeptReqRoomRid WHERE req.RowID IS NULL)
+                SET @sErrorMsg = N'未找到相關的部門酒店訂房請求記錄。';
+        END;
 
-				wCrtDt datetime2(7),
-				wCrtBy bigint,
-				wUpdDt datetime2(7),
-				wUpdBy bigint
-		  	);
-
-        DECLARE @errorMsg VARCHAR(MAX);	
-
-        IF @pActionType IN ( 'I', 'U' )
-            BEGIN
-                SELECT  @errorMsg = CASE 
-                                         WHEN RTRIM(ISNULL(sec.wRepStatus, '')) = ''
-                                         THEN 'Response Status is Missing'
-                                    END
-                FROM    #sDataSet_SetDeptRespRoomDetails sec;
-            END;
-        IF @errorMsg <> ''
-            THROW 50001, @errorMsg, 1;	
+        IF NULLIF(@sErrorMsg, '') IS NOT NULL
+            THROW 50001, @sErrorMsg, 1;	
 
         BEGIN TRY
             IF @sBeginTranCount = 0
-                BEGIN
-                    BEGIN TRAN;
-                END;
+            BEGIN
+                BEGIN TRAN;
+            END;
 
             IF @pActionType = 'I'
+            BEGIN
+                SELECT  @sRecCount = COUNT(*) FROM #sDataSet_SetDeptRespRoomDetails;
+
+                WHILE @sRuningIndex <= @sRecCount
                 BEGIN
-
-                    --IF EXISTS ( SELECT  1
-                    --            FROM    dbo.eDeptReRoom tpy
-                    --                    INNER JOIN #sDataSet_SetDeptRespRoomDetails temptpy ON tpy.wRepStatus = temptpy.wRepStatus )
-                    --    THROW 50001, 'Request No already exist.', 1;
-
-			-- Set RowID by Sequence
-                    UPDATE  #sDataSet_SetDeptRespRoomDetails
-                    SET     RowID = 0;
-                    SELECT  @sRecCount = COUNT(*)
-                    FROM    #sDataSet_SetDeptRespRoomDetails;
-                    WHILE @sRuningIndex <= @sRecCount
-                        BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                                @sRowID OUTPUT;
+                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 					
-                            UPDATE  #sDataSet_SetDeptRespRoomDetails
-                            SET     RowID = @sRowID
-                            WHERE   wRowNum = @sRuningIndex;
-                            SET @sRuningIndex = @sRuningIndex + 1;
-                        END;    		        
+                    UPDATE  #sDataSet_SetDeptRespRoomDetails
+                    SET     RowID = @sRowID
+                    WHERE   wRowNum = @sRuningIndex;
+                    
+                    SET @sRuningIndex = @sRuningIndex + 1;
+                END;    		        
 								
-                    INSERT INTO  dbo.eDeptRespRoom
-					(
-						RowID,
-						--wRequestNo,
-						wDeptReqRoomRid,
-						wHotelRid,
-						wRoomRid,
-						wBigBedCount,
-						wTwinBedCount,
-						wSetRoomCount,
-						wDayOfStay,
-						wStartDate ,
-						wEndDate,
-						wStatus,
-						wRepStatus,
-						wRemark,
-						wCrtDt,
-						wCrtBy,
-						wUpdDt,
-						wUpdBy
-					)
-					SELECT  
-						RowID,
-						--wRequestNo,
-						wDeptReqRoomRid,
-						wHotelRid,
-						wRoomRid,
-						wBigBedCount,
-						wTwinBedCount,
-						wSetRoomCount,
-						wDayOfStay,
-						wStartDate ,
-						wEndDate,
-						'A',
-						wRepStatus,
-						wRemark,
-						@vNow,
-						wCrtBy,
-						@vNow,
-						wUpdBy
-                     FROM  #sDataSet_SetDeptRespRoomDetails;
+                INSERT INTO  dbo.eDeptRespRoom
+                (
+                    RowID,
+                    wDeptReqRoomRid,
+                    wHotelRid,
+                    wRoomRid,
+                    wBigBedCount,
+                    wTwinBedCount,
+                    wSetRoomCount,
+                    wDayOfStay,
+                    wStartDate ,
+                    wEndDate,
+                    wStatus,
+                    wRepStatus,
+                    wRemark,
+                    wCrtDt,
+                    wCrtBy,
+                    wUpdDt,
+                    wUpdBy,
+                    wIsApproved,
+                    wTotalAmount
+                )
+                SELECT  
+                    RowID,
+                    wDeptReqRoomRid,
+                    wHotelRid,
+                    wRoomRid,
+                    wBigBedCount,
+                    wTwinBedCount,
+                    wSetRoomCount,
+                    wDayOfStay,
+                    wStartDate ,
+                    wEndDate,
+                    'A',
+                    wRepStatus,
+                    wRemark,
+                    @sNow,
+                    wCrtBy,
+                    @sNow,
+                    wUpdBy,
+                    wIsApproved,
+                    wTotalAmount
+                FROM  #sDataSet_SetDeptRespRoomDetails;
+            END;
+            ELSE IF @pActionType = 'U'
+            BEGIN
+                UPDATE  m
+                SET
+                    m.wHotelRid=tmp.wHotelRid,
+                    m.wRoomRid=tmp.wRoomRid,
+                    m.wBigBedCount=tmp.wBigBedCount,	
+                    m.wTwinBedCount=tmp.wTwinBedCount,  
+                    m.wSetRoomCount=tmp.wSetRoomCount,	
+                    m.wDayOfStay=tmp.wDayOfStay,
+                    m.wStartDate=tmp.wStartDate,
+                    m.wEndDate=tmp.wEndDate,
+                    m.wStatus=tmp.wStatus,
+                    m.wRepStatus=tmp.wRepStatus,
+                    m.wRemark=tmp.wRemark,
+                    m.wUpdDt=@sNow,
+                    m.wUpdBy=tmp.wUpdBy,
+                    m.wIsApproved = tmp.wIsApproved,
+                    m.wTotalAmount = tmp.wTotalAmount
+                FROM    dbo.eDeptRespRoom AS m
+                INNER JOIN #sDataSet_SetDeptRespRoomDetails tmp ON m.RowID = tmp.RowID
+                WHERE   m.RowID = tmp.RowID;
 
-                END;
-            ELSE
-                IF @pActionType = 'U'
+                --例如市場部起了一條record，要求星際酒店1間雙床房，save 了以後，系統自動生成服務部可提供數量記錄，要求數量這時要拿服務部的數據，所以是計算星際酒店
+                --之後服務部如果只能提供mgm酒店，職員就要在可提供房數記錄內更改酒店為mgm，這時mgm的要求數量會變為1，而星際酒店則減1，等服務部完成記錄後，mgm完成數量會為1
+                IF (SELECT COUNT(1) FROM dbo.eDeptRespRoom AS m
+                    INNER JOIN #sDataSet_SetDeptRespRoomDetails tmp ON m.RowID = tmp.RowID
+                    WHERE m.RowID = tmp.RowID AND m.wRepStatus = 'COMPLETED' )	> 0
+                BEGIN
+                    DECLARE @dHotelRid BIGINT,
+                            @dRoomRid BIGINT,
+                            @dRequestNo VARCHAR(30);
+
+                    SELECT TOP(1)
+                        @dHotelRid=m.wHotelRid,
+                        @dRoomRid=m.wRoomRid,
+                        @dRequestNo=m.wRequestNo
+                    FROM dbo.eDeptRespRoom AS m
+                    INNER JOIN #sDataSet_SetDeptRespRoomDetails tmp ON m.RowID = tmp.RowID
+                    WHERE m.RowID = tmp.RowID AND m.wRepStatus = 'COMPLETED'
+
+                    IF EXISTS(SELECT 1 FROM dbo.eDeptReqRoom WHERE wRequestNo=@dRequestNo) 
+                        AND NOT EXISTS(SELECT 1 FROM dbo.eDeptReqRoom WHERE wRequestNo=@dRequestNo AND wHotelRid=@dHotelRid AND wRoomRid=@dRoomRid)
                     BEGIN
-						--IF EXISTS ( SELECT  1
-      --                              FROM    dbo.mEvent tpy
-      --                                      INNER JOIN #sDataSet_SetDeptRespRoomDetails temptpy ON tpy.wRequestNo = temptpy.wRequestNo
-      --                                                        AND tpy.RowID <> tpy.RowID )
-      --                      THROW 50001, 'Request No already exist.', 1;
-                       
-					   UPDATE  m
-                        SET     
+                        UPDATE dbo.eDeptReqRoom SET wRespFlag = 'N' WHERE wRequestNo=@dRequestNo
+                    END
+                    ELSE IF EXISTS(SELECT 1 FROM dbo.eDeptReqRoom WHERE wRequestNo=@dRequestNo AND wHotelRid=@dHotelRid AND wRoomRid=@dRoomRid)
+                    BEGIN
+                        UPDATE dbo.eDeptReqRoom SET wRespFlag = 'Y' WHERE wRequestNo=@dRequestNo
+                    END
+                END
 
-                                --m.wRequestNo=tmp.wRequestNo,
-								m.wHotelRid=tmp.wHotelRid,
-								m.wRoomRid=tmp.wRoomRid,
-								m.wBigBedCount=tmp.wBigBedCount,	
-								m.wTwinBedCount=tmp.wTwinBedCount,  
-								m.wSetRoomCount=tmp.wSetRoomCount,	
-								m.wDayOfStay=tmp.wDayOfStay,
-								m.wStartDate=tmp.wStartDate,
-								m.wEndDate=tmp.wEndDate,
-								m.wStatus=tmp.wStatus,
-								m.wRepStatus=tmp.wRepStatus,
-								m.wRemark=tmp.wRemark,
-								m.wUpdDt=@vNow,
-								m.wUpdBy=tmp.wUpdBy
-                        FROM    dbo.eDeptRespRoom AS m
-                                INNER JOIN #sDataSet_SetDeptRespRoomDetails tmp ON m.RowID = tmp.RowID
-                        WHERE   m.RowID = tmp.RowID;
-
-						--例如市場部起了一條record，要求星際酒店1間雙床房，save 了以後，系統自動生成服務部可提供數量記錄，要求數量這時要拿服務部的數據，所以是計算星際酒店
-						--之後服務部如果只能提供mgm酒店，職員就要在可提供房數記錄內更改酒店為mgm，這時mgm的要求數量會變為1，而星際酒店則減1，等服務部完成記錄後，mgm完成數量會為1
-						IF (SELECT COUNT(1) FROM dbo.eDeptRespRoom AS m
-                                INNER JOIN #sDataSet_SetDeptRespRoomDetails tmp ON m.RowID = tmp.RowID
-							 WHERE m.RowID = tmp.RowID AND m.wRepStatus = 'COMPLETED' )	> 0
-						BEGIN
-							DECLARE @dHotelRid BIGINT,@dRoomRid BIGINT,@dRequestNo VARCHAR(30)
-							SELECT TOP 1 @dHotelRid=m.wHotelRid,@dRoomRid=m.wRoomRid,@dRequestNo=m.wRequestNo FROM dbo.eDeptRespRoom AS m
-                                INNER JOIN #sDataSet_SetDeptRespRoomDetails tmp ON m.RowID = tmp.RowID
-							 WHERE m.RowID = tmp.RowID AND m.wRepStatus = 'COMPLETED'
-
-							IF EXISTS(SELECT 1 FROM dbo.eDeptReqRoom WHERE wRequestNo=@dRequestNo) 
-								AND NOT EXISTS(SELECT 1 FROM dbo.eDeptReqRoom WHERE wRequestNo=@dRequestNo AND wHotelRid=@dHotelRid AND wRoomRid=@dRoomRid)
-							BEGIN
-								UPDATE dbo.eDeptReqRoom SET wRespFlag = 'N' WHERE wRequestNo=@dRequestNo
-							END
-							ELSE IF EXISTS(SELECT 1 FROM dbo.eDeptReqRoom WHERE wRequestNo=@dRequestNo AND wHotelRid=@dHotelRid AND wRoomRid=@dRoomRid)
-							BEGIN
-								UPDATE dbo.eDeptReqRoom SET wRespFlag = 'Y' WHERE wRequestNo=@dRequestNo
-							END
-						END
-
-                    END;
-                ELSE
-                    IF @pActionType = 'D'
-                        BEGIN
-                            UPDATE  tpy
-                            SET     tpy.wStatus = 'T' ,
-                                    wUpdDt = @vNow
-                            FROM    dbo.eDeptRespRoom AS tpy
-                                    INNER JOIN #sDataSet_SetDeptRespRoomDetails tmp ON tpy.RowID = tmp.RowID
-                            WHERE   tpy.RowID = tmp.RowID;
-                        END;
+            END;
+            ELSE IF @pActionType = 'D'
+            BEGIN
+                UPDATE  m
+                SET     m.wStatus = 'T' ,
+                        wUpdDt = @sNow
+                FROM    dbo.eDeptRespRoom AS m
+                INNER JOIN #sDataSet_SetDeptRespRoomDetails tmp ON m.RowID = tmp.RowID
+                WHERE m.RowID = tmp.RowID;
+            END;
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0
@@ -214,20 +212,18 @@ AS
                     COMMIT;
                 END;
 
-		-- Return RowID affected
+		    -- Return RowID affected
             IF @pReturnResultSet = 'Y'
-                SELECT  RowID
-                FROM    #sDataSet_SetDeptRespRoomDetails;
+                SELECT RowID FROM #sDataSet_SetDeptRespRoomDetails;
 
-            --RETURN;
         END TRY
         BEGIN CATCH
             DECLARE @sErrorNum INT ,
-                @sCatchErrorMessage NVARCHAR(4000) ,
-                @xstate INT ,
-                @sProcedureName VARCHAR(100) ,
-                @sRtnCodeLog INT ,
-                @sErrMessageLog NVARCHAR(4000);
+                    @sCatchErrorMessage NVARCHAR(4000) ,
+                    @xstate INT ,
+                    @sProcedureName VARCHAR(100) ,
+                    @sRtnCodeLog INT ,
+                    @sErrMessageLog NVARCHAR(4000);
 	        
             SELECT  @sErrorNum = ERROR_NUMBER() ,
                     @sCatchErrorMessage = ERROR_MESSAGE() ,
@@ -235,30 +231,24 @@ AS
                     @sProcedureName = OBJECT_NAME(@@PROCID);
 			
             IF ISNULL(@pErrCode, 0) = 0
-                BEGIN
-                    SET @pErrCode = 999;
-                END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-                                  @sCatchErrorMessage);
+            BEGIN
+                SET @pErrCode = 999;
+            END;
+            
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 			
-            IF @sBeginTranCount = 0
-                AND ( @xstate = 1
-                      OR @xstate = -1
-                    )
-                BEGIN
-				-- transaction created within this sp
-                    ROLLBACK;
-                END;
+            IF @sBeginTranCount = 0 AND ( @xstate = 1 OR @xstate = -1 )
+            BEGIN
+                -- transaction created within this sp
+                ROLLBACK;
+            END;
 	        
-	        -- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
-                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
-
+            -- Write Log
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
 	
         EXEC sp_xml_removedocument @sDocHandle;
 
         IF OBJECT_ID('tempdb..#sDataSet_SetDeptRespRoomDetails') IS NOT NULL
             DROP TABLE #sDataSet_SetDeptRespRoomDetails;
-
     END;

@@ -162,42 +162,43 @@ AS
 			   SELECT @sBookingRoomRid =wBookingRid FROM dbo.eBookingRoom WHERE RowID = @oldRoomBookingRid
 			   DECLARE @sXMLBookingRoom XML;			                   
 			   SET @sXMLBookingRoom=(
-					SELECT  eRoom.RowID,
-							eRoom.wBookingType,
-							eRoom.GUID,
-							eHotelChange.wReqCounterRid ,
-							eHotelChange.wDebitCounterRid,
-							eRoom.wReqAgentCodeIn ,
-							eRoom.wDebitAgentCodeIn ,
-							eHotelChange.wReqCustomerRid ,
-							eHotelChange.wDebitCustomerRid ,
-							eHotelChange.wReqDepartment,
-							eHotelChange.wReqUserRid ,
-							eHotelChange.wAsstBooker ,
-							eHotelChange.wAssBookerTel,
-							eHotelChange.wApprovalAgentCodeIn,
-							eRoom.wDebitDt,   
-							eRoom.wExpDt,
-							eRoom.wCancelDebitDt,
-							eRoom.wCancelReasonCd,
-							eRoom.wOtherReason,
-							eRoom.wCancelBy ,
-							eRoom.wCancelDt,
-							eHotelChange.wUpdBy ,
-							eHotelChange.wUpdDt ,
-							eRoom.wTravePkgRid ,
-							eRoom.wUseTravelPkg,
-							eRoom.wEventCodeRid ,
-							eRoom.wGiftReasonCd ,                        
-							eHotelChange.wAsstBookerEmail ,
-							eHotelChange.wDeptFollwedCd ,
-							eHotelChange.wStaffFollwedRid ,
-							eHotelChange.wStaffTelephone ,
-							eHotelChange.wOwnerAuthTelephone ,
-							eHotelChange.wDepositAmt													
-					FROM dbo.eBooking eRoom,dbo.eBooking eHotelChange 
-					WHERE eRoom.RowID=@sBookingRoomRid AND eHotelChange.RowID=@pBookingRid AND eRoom.wBookingType='ROOM' AND eHotelChange.wBookingType='CHANGEHOTEL' 
-					FOR XML RAW('SetBookingResult'), ROOT('DataSet')
+                    SELECT  eRoom.RowID,
+                            eRoom.wBookingType,
+                            eRoom.GUID,
+                            eHotelChange.wReqCounterRid ,
+                            eHotelChange.wDebitCounterRid,
+                            eRoom.wReqAgentCodeIn ,
+                            eRoom.wDebitAgentCodeIn ,
+                            eHotelChange.wReqCustomerRid ,
+                            eHotelChange.wDebitCustomerRid ,
+                            eHotelChange.wReqDepartment,
+                            eHotelChange.wReqUserRid ,
+                            eHotelChange.wAsstBooker ,
+                            eHotelChange.wAssBookerTel,
+                            eHotelChange.wApprovalAgentCodeIn,
+                            eRoom.wDebitDt,   
+                            eRoom.wExpDt,
+                            eRoom.wCancelDebitDt,
+                            eRoom.wCancelReasonCd,
+                            eRoom.wOtherReason,
+                            eRoom.wCancelBy ,
+                            eRoom.wCancelDt,
+                            eHotelChange.wUpdBy ,
+                            eHotelChange.wUpdDt ,
+                            eRoom.wTravePkgRid ,
+                            eRoom.wUseTravelPkg,
+                            eRoom.wEventCodeRid ,
+                            eRoom.wGiftReasonCd ,                        
+                            eHotelChange.wAsstBookerEmail ,
+                            eHotelChange.wDeptFollwedCd ,
+                            eHotelChange.wStaffFollwedRid ,
+                            eHotelChange.wStaffTelephone ,
+                            eHotelChange.wOwnerAuthTelephone ,
+                            eHotelChange.wDepositAmt,
+                            eRoom.wDepositDebitDt -- 用回原来的按金日期，否则Save不了（按金日期不能为空）
+                    FROM dbo.eBooking eRoom,dbo.eBooking eHotelChange 
+                    WHERE eRoom.RowID=@sBookingRoomRid AND eHotelChange.RowID=@pBookingRid AND eRoom.wBookingType='ROOM' AND eHotelChange.wBookingType='CHANGEHOTEL' 
+                    FOR XML RAW('SetBookingResult'), ROOT('DataSet')
 			   );
 			   IF @sXMLBookingRoom IS NOT NULL			   
 				  EXEC [spa].[SetBooking] @sXMLBookingRoom, 'U', @pMainCompNo, @pNonceToken, 'N', @sBookingRoomRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
@@ -258,27 +259,7 @@ AS
 						eRoomDetails.wUseAgencyAllotment,		
 						eRoomDetails.wAllotmentGroupRid ,		
 						eRoomDetails.wBookingStatus ,
-						eRoomDetails.wUnqualifiedRid ,
-						eRoomDetails.wCancelDebitDt ,
-						eRoomDetails.wCancelReasonCd ,
-						eRoomDetails.wCancelBy ,
-						eRoomDetails.wCancelDt ,
-						eRoomDetails.wReqCounterRid	,
-						eRoomDetails.wAsstBooker,	
-						eRoomDetails.wAssBookerTel,	
-						eRoomDetails.wReqDepartment	,	
-						eRoomDetails.wReqUserRid,
-						eRoomDetails.wApprovalAgentCodeIn,
-						eRoomDetails.wOtherReason ,
-						eRoomDetails.wUseTravelPkg ,
-						eRoomDetails.wTravelPkgRid ,
-						eRoomDetails.wEventCodeRid ,
-						eRoomDetails.wAsstBookerEmail ,
-						eRoomDetails.wDeptFollwedCd ,
-						eRoomDetails.wStaffFollwedRid ,
-						eRoomDetails.wStaffTelephone ,
-						eRoomDetails.wOwnerAuthTelephone,
-						eRoomDetails.wDebitCounterRid  
+						eRoomDetails.wUnqualifiedRid
 					FROM dbo.eBookingRoom eRoomDetails, #DataSet_HotelChange eHotelChange  
 					WHERE eRoomDetails.RowID=@oldRoomBookingRid AND eHotelChange.wRoomBookingRid=eRoomDetails.RowID  
 					FOR XML RAW('Record'), ROOT('DataSet')
