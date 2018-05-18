@@ -1225,6 +1225,7 @@
     <Compile Include="ResponseModels\BPlay\GetBPlayTranAgentRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetAgentBPlayRollInfoRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetAgentExtByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetBPlayTranDtlRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCompSummaryTotal_AppsPayRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCompSummaryTotalRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCustomerTelebetLog_RollingRp.cs" />

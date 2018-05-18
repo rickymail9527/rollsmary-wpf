@@ -395,5 +395,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterSourceHistoryICR_RollingCard")]
         GetRollingCenterSourceHistoryICR_RollingCardRp GetRollingCenterSourceHistoryICR_RollingCard(GetRollingCenterSourceHistoryICR_RollingCardRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBPlayTranDtl")]
+        GetBPlayTranDtlRp GetBPlayTranDtl(GetBPlayTranDtlRt pRt);
+
     }
 }
