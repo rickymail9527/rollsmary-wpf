@@ -726,6 +726,7 @@
     <Compile Include="ResponseModels\Core\SetQNDataRp.cs" />
     <Compile Include="ResponseModels\Core\SetUsrRp.cs" />
     <Compile Include="ResponseModels\Core\WriteApiLog_CoreRp.cs" />
+    <Compile Include="ResponseModels\CreditControl\ActionLyncsonReportRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetAgentCapitalRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetAgentCredit_AgentCodeInRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetAgentCredit_AgentSummaryRp.cs" />
@@ -780,6 +781,9 @@
     <Compile Include="ResponseModels\CreditControl\GetCreditControl_RelateAgentRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetCurrListByDateRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetDocumentByRefRidRp.cs" />
+    <Compile Include="ResponseModels\CreditControl\CreditReportEnquiryRp.cs" />
+    <Compile Include="ResponseModels\CreditControl\GetLyncsonReportLstRp.cs" />
+    <Compile Include="ResponseModels\CreditControl\GetLyncsonReportRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetMonthlyInterestRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetCreditControlAgent_UpLvlRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetCreditControlAgent_UpLvl_AgentLevelRp.cs" />
@@ -801,6 +805,7 @@
     <Compile Include="ResponseModels\CreditControl\SetCreditControlNoticeRp.cs" />
     <Compile Include="ResponseModels\CreditControl\SetCreditControlPenaltyProblemRp.cs" />
     <Compile Include="ResponseModels\CreditControl\SetCreditControlTmpCreditRp.cs" />
+    <Compile Include="ResponseModels\CreditControl\SetLyncsonReportRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentCheckinActivitiesDtlRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentCheckinActivitiesRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentCheckInRp.cs" />

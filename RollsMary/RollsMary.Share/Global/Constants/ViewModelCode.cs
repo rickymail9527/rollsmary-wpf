@@ -328,6 +328,8 @@
         public const string CREDITCONTROL_TMPCREDIT = "CREDITCONTROL_TMPCREDIT";
         public const string CREDITCONTROL_NOTICE = "CREDITCONTROL_NOTICE";
         public const string CREDITCONTROL_APPOINTMENT = "CREDITCONTROL_APPOINTMENT";
+        public const string LYNCSONCREDITRPTLST = "LYNCSONCREDITRPTLST";
+        public const string LYNCSONCREDITRPTDTL = "LYNCSONCREDITRPTDTL";
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";

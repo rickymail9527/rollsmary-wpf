@@ -27388,4 +27388,22 @@
   <data name="txtTotalMeetCnt" xml:space="preserve">
     <value>總數約見</value>
   </data>
+  <data name="txtCity" xml:space="preserve">
+    <value>縣</value>
+  </data>
+  <data name="txtEstReadyDate" xml:space="preserve">
+    <value>預計完成日期</value>
+  </data>
+  <data name="txtIdentifyIDNo" xml:space="preserve">
+    <value>身份証號碼</value>
+  </data>
+  <data name="txtProvince" xml:space="preserve">
+    <value>省</value>
+  </data>
+  <data name="typeLYNCSONCREDITRPTDTL_Core" xml:space="preserve">
+    <value>征信報告紀錄</value>
+  </data>
+  <data name="typeLYNCSONCREDITRPTLST_Core" xml:space="preserve">
+    <value>征信報告管理</value>
+  </data>
 </root>
