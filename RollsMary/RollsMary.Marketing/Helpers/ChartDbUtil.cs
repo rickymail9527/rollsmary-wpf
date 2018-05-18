@@ -1032,11 +1032,11 @@ namespace RollsMary.Marketing.Helpers {
                         wGroupAgentList = string.Join(",", (g.Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty).Split(',').Distinct()).Trim(',')
                     }).ToList();
 
-                    //未環款
+                    //未還款
                     List<ChartXYBarModel> barData_Debt = displayList.GroupBy(a => a.wFirstGroupCode).Select(g => new ChartXYBarModel {
                         //wBarValue = Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) == 0 ? replacezero : (Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / 10000),
                         wBarValue = Convert.ToInt32((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand) ,
-                        wBarDesc = ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬未環款" + Environment.NewLine + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
+                        wBarDesc = ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬未還款" + Environment.NewLine + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
                         wArgumentDesc = g.First().wFirstGroupName,
                         wGroupTypeCode = "MDChartReturnMCommSet_Year_1" + g.First().wFirstGroupCode,
                         wGroupTypeCode2 = "MDChartReturnMCommSet_Year_1" + g.First().wFirstGroupCode,
