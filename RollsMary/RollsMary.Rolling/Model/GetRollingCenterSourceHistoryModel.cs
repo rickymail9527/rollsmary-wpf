@@ -100,6 +100,15 @@ namespace RollsMary.Rolling.Model {
             }
         }
 
+        private string _wSourceType;
+        public string wSourceType {
+            get { return _wSourceType; }
+            set {
+                _wSourceType = value;
+                OnPropertyChanged("wSourceType");
+            }
+        }
+
         private decimal _wAmount;
         public decimal wAmount {
             get { return _wAmount; }
