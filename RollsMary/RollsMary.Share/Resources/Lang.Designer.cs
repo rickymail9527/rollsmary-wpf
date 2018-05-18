@@ -50554,6 +50554,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 總數飯局.
+        /// </summary>
+        public static string txtTotalDiningCnt {
+            get {
+                return ResourceManager.GetString("txtTotalDiningCnt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 應酬次數.
+        /// </summary>
+        public static string txtTotalEntertainCnt {
+            get {
+                return ResourceManager.GetString("txtTotalEntertainCnt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 總支出.
         /// </summary>
         public static string txtTotalExpense {
@@ -50658,6 +50676,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTotalMarkerAmt {
             get {
                 return ResourceManager.GetString("txtTotalMarkerAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總數約見.
+        /// </summary>
+        public static string txtTotalMeetCnt {
+            get {
+                return ResourceManager.GetString("txtTotalMeetCnt", resourceCulture);
             }
         }
         

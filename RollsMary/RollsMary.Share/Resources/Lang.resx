@@ -27379,4 +27379,13 @@
   <data name="txtThisMonthReturnMComm" xml:space="preserve">
     <value>本月回M率</value>
   </data>
+  <data name="txtTotalDiningCnt" xml:space="preserve">
+    <value>總數飯局</value>
+  </data>
+  <data name="txtTotalEntertainCnt" xml:space="preserve">
+    <value>應酬次數</value>
+  </data>
+  <data name="txtTotalMeetCnt" xml:space="preserve">
+    <value>總數約見</value>
+  </data>
 </root>
