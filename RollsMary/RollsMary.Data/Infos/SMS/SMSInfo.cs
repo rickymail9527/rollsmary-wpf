@@ -1786,7 +1786,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID, "", "", "N").ToList();
                                 _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(pRt.pRowID, "MDBOSS", "PLACE").ToList();
                                 //_CustWinLoss.wAgentLine = _dc.GetAgentShareGrp(pRt.pAgentCodeIn).FirstOrDefault().wAgentLine;
-                                _dataHeader = _CustWinLossLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossModel>()).FirstOrDefault();
+                                _dataHeader = _CustWinLossLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossModel>()).OrderByDescending(o => o.wDate).FirstOrDefault();
                                 _dataHeader.wAgentCodeIn = pRt.pAgentCodeIn;
                                 _dataHeader.wIsAddCapital = pRt.pIsAddCapital;
                                 _dataHeader.wIsPreStatusAddCap = pRt.pIsPreStatusAddCap;
@@ -1804,22 +1804,24 @@ namespace RollsMary.Data.Infos.SMS {
                                 _dataHeader.wCapitalRemark = newCapitalStr;
                                 _dataHeader.wLeaveRemark = newLeaveStr;
                                 _dataHeader.wPotentialCapitalAmt = pRt.pRolling;
-                                _dataLatest = _CustWinLossLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossModel>()).OrderByDescending(o => o.wUpdDt).FirstOrDefault();
+                                _dataLatest = _CustWinLossLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossModel>()).OrderByDescending(o => o.wDate).FirstOrDefault();
                                 _dataLatest.wActionType = pRt.wActionType;
                                 _dataHeader.wDataList = _CustWinLossLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossModel>()).ToList();
                                 foreach (SMSWinLossModel data in _dataHeader.wDataList) {
-                                    _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(data.RowID).ToList();
-                                    newCapitalStr = "";
-                                    newLeaveStr = "";
-                                    foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
-                                        if (custWinLossRemark.wIsAddCapital == 'Y') {
-                                            newCapitalStr += (string.IsNullOrEmpty(newCapitalStr) ? "" : " + ") + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
-                                        } else if (custWinLossRemark.wRemarkType == "LEAVE") {
-                                            newLeaveStr += (string.IsNullOrEmpty(newLeaveStr) ? "" : " + ") + ConventRemarkAction(custWinLossRemark.wAction) + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                                    if (data.wDate == _dataHeader.wDate) {
+                                        _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(data.RowID).ToList();
+                                        newCapitalStr = "";
+                                        newLeaveStr = "";
+                                        foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
+                                            if (custWinLossRemark.wIsAddCapital == 'Y') {
+                                                newCapitalStr += (string.IsNullOrEmpty(newCapitalStr) ? "" : " + ") + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                                            } else if (custWinLossRemark.wRemarkType == "LEAVE") {
+                                                newLeaveStr += (string.IsNullOrEmpty(newLeaveStr) ? "" : " + ") + ConventRemarkAction(custWinLossRemark.wAction) + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                                            }
                                         }
+                                        data.wCapitalRemark = newCapitalStr;
+                                        data.wLeaveRemark = newLeaveStr;
                                     }
-                                    data.wCapitalRemark = newCapitalStr;
-                                    data.wLeaveRemark = newLeaveStr;
                                 }
 
                                 _dataHeader.wLatestStatus = _dataLatest.wStatus;

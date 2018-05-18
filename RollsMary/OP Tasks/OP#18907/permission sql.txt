@@ -1,5 +1,5 @@
 insert into mParam values('RETURNMCOMMSETRPT','pYearMth={0}','wYearMth','UC_DATE','',NULL,'',NULL,'N',N'¶g´Á','N',1)
 insert into mParam values('RETURNMCOMMSETRPT','pTeamRole={0}','global_txtAgentIdentity','COMBOBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.TeamRoleLst',NULL,'N',N'¨­¥÷','N',1)
 
-INSERT INTO mFunction VALUES ('RETURNMCOMMSETRPT', 'CRMAGENTRPT', 'RollsMary.Report.View.ReportSummaryView', 'EXPORT', 'A', 'RollsMary.Report.dll', 5, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', NULL )
-INSERT INTO mFunction VALUES ('RETURNMCOMMSETRPT', 'CRMAGENTRPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 5, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', NULL )
+INSERT INTO mFunction VALUES ('RETURNMCOMMSETRPT', 'MDWINLOSSRPT', 'RollsMary.Report.View.ReportSummaryView', 'EXPORT', 'A', 'RollsMary.Report.dll', 5, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', NULL )
+INSERT INTO mFunction VALUES ('RETURNMCOMMSETRPT', 'MDWINLOSSRPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 5, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', NULL )

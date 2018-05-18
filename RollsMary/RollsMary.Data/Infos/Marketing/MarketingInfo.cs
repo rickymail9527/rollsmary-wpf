@@ -1436,13 +1436,14 @@ namespace RollsMary.Data.Infos.Marketing {
                         string data_year = data.wYearMth.Substring(0, 4);
                         string data_month = data.wYearMth.Substring(4, 2);
 
-                        if (int.Parse(data_year) <= DateTime.Now.Year) {
+                        if (int.Parse(data_year) < DateTime.Now.Year) {
                             data.DeleteVisibility = System.Windows.Visibility.Collapsed;
                         }
-                        if (int.Parse(data_year) == DateTime.Now.Year && int.Parse(data_month) < DateTime.Now.Month) {
+                        else if (int.Parse(data_year) == DateTime.Now.Year && int.Parse(data_month) < DateTime.Now.Month) {
                             data.DeleteVisibility = System.Windows.Visibility.Collapsed;
                         }
-
+                        else
+                            data.DeleteVisibility = System.Windows.Visibility.Visible;
 
                         data.YearMth_Year = data_year;
                         data.YearMth_Month = data_month;
