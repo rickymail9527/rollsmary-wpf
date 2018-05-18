@@ -40,7 +40,6 @@ namespace RollsMary.Data.Infos.Report {
 
 
                 int _excelSheet = 0;
-
                 ExcelWorksheet _ws = __excel.Worksheets[_excelSheet];
                 _excelSheet++;
 
@@ -65,9 +64,9 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["J" + _rowNumStr].Value = item.wYearMth; //貸款週期
                     _ws.Cells["K" + _rowNumStr].Value = item.wIOUType; //類型
                     _ws.Cells["L" + _rowNumStr].Value = item.wRollSource; //借貸來源
-                    _ws.Cells["M" + _rowNumStr].Value = item.wIOUAmt; //貸款金額(萬)
-                    _ws.Cells["N" + _rowNumStr].Value = item.wOutstandingAmt; //貸款餘額(萬)
-                    _ws.Cells["O" + _rowNumStr].Value = item.wRtnAmt; //本月還款金額(萬)
+                    _ws.Cells["M" + _rowNumStr].Value = FormatAmount(item.wIOUAmt); //貸款金額(萬)
+                    _ws.Cells["N" + _rowNumStr].Value = FormatAmount(item.wOutstandingAmt); //貸款餘額(萬)
+                    _ws.Cells["O" + _rowNumStr].Value = FormatAmount(item.wRtnAmt); //本月還款金額(萬)
                     _ws.Cells["P" + _rowNumStr].Value = item.wRtnComm; //回M佣金
                     //set border
                     _ws.Cells["A" + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
@@ -90,12 +89,6 @@ namespace RollsMary.Data.Infos.Report {
                     _rowNum++;
                     _rowNumStr = _rowNum.ToString();
                 }
-
-                _ws.Cells.GetSubrangeAbsolute((_rowNum + 2), 0, (_rowNum + 2), 8).Merged = true;
-                _ws.Cells["A" + (_rowNum + 3).ToString()].Value = "*假設2018-03 每1萬有2蚊佣金; 2018-04每1萬有1蚊佣金";
-                _ws.Cells["A" + (_rowNum + 3)].Style.Font.Color = System.Drawing.Color.Red;
-                
-
                 return ExportExcelStream(__excel);
 
             } catch (Exception ex) {

@@ -14,7 +14,7 @@ namespace RollsMary.Data.DataContext.MarketingContext {
             set { _RecordState = value; }
         }
 
-        private Visibility __DeleteVisibility = Visibility.Hidden;
+        private Visibility __DeleteVisibility = Visibility.Visible;
         public Visibility DeleteVisibility {
             get { return __DeleteVisibility; }
             set {

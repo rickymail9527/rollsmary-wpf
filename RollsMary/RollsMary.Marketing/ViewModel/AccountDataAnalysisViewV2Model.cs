@@ -1416,7 +1416,6 @@ namespace RollsMary.Marketing.ViewModel {
 
             try {
                 UcMDChartReturnMCommSetVM.IsBusy = true;
-                // await LoadinitReturnMCommission();
                 //UcMDChartReturnMCommSetVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
                 await LoadInitReturnMCommission(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
                 UcMDChartReturnMCommSetVM.LoadData(ReturnMCommissionList);
