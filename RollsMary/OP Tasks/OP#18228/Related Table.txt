@@ -1,7 +1,7 @@
 ﻿1.更新表mCountryDtl 的 wCSuffix  由nvarchar(10) 改為 nvarchar(20)
 
 ALTER TABLE dbo.mCountryDtl ALTER COLUMN wCSuffix NVARCHAR(20) NOT NULL
-
+注意：用sql script run的話wCSuffix的column在表中的順序變了，所以要拖動回原來的位置
 2.insert data into mCountry （可以用SQL Compare工具）
 
 IF NOT EXISTS(SELECT 1 FROM dbo.mCountry WHERE wCountryCode = 'DMA')
@@ -60,7 +60,7 @@ UPDATE dbo.mCountryDtl SET wCSuffix = N'朝鮮族自治州' WHERE wCountryDtlCod
 UPDATE dbo.mCountryDtl SET wRefRID = 10000000010171,wLevel = 3 WHERE wRefRID = 10000000010008 AND
 wCountryDtlCode IN ('10000000011999','10000000012000','10000000012001','10000000012002','10000000012003','10000000012004','10000000012005','10000000012006','10000000012007') AND wCName IN (N'昌邑',N'龍潭',N'船營',N'豐滿',N'永吉',N'樺甸',N'蛟河',N'舒蘭',N'磐石')
 
-UPDATE dbo.mCountryDtl SET wCSuffix = N'市' WHERE wCountryDtlCode = '10000000010422' AND wCName = N'那曲' AND wRefRID = 10000000010025
+UPDATE dbo.mCountryDtl SET wCSuffix = N'地區' WHERE wCountryDtlCode = '10000000010422' AND wCName = N'那曲' AND wRefRID = 10000000010025
 
 UPDATE dbo.mCountryDtl SET wCSuffix = N'布依族苗族自治州' WHERE wCountryDtlCode = '10000000010399' AND wCName = N'黔西南' AND wRefRID = 10000000010023
 
@@ -284,7 +284,7 @@ UPDATE dbo.mCountryDtl SET wCSuffix = N'市' WHERE wCountryDtlCode = '1000000001
 
 UPDATE dbo.mCountryDtl SET wCSuffix = N'苗族瑤族傣族自治縣' WHERE wCountryDtlCode = '10000000013785' AND wCName = N'金平' AND wRefRID = 10000000010410
 
-UPDATE dbo.mCountryDtl SET wCSuffix = N'苗族自治縣' WHERE wCountryDtlCode = '10000000013787' AND wCName = N'河口' AND wRefRID = 10000000010410
+UPDATE dbo.mCountryDtl SET wCSuffix = N'瑤族自治縣' WHERE wCountryDtlCode = '10000000013787' AND wCName = N'河口' AND wRefRID = 10000000010410
 
 UPDATE dbo.mCountryDtl SET wCName = N'箇舊' WHERE wCountryDtlCode = '10000000013775' AND wCName = N'個舊' AND wRefRID = 10000000010410
 
@@ -366,7 +366,7 @@ UPDATE dbo.mCountryDtl SET wCSuffix = N'回族自治縣' WHERE wCountryDtlCode =
 
 UPDATE dbo.mCountryDtl SET wCSuffix = N'藏族自治縣' WHERE wCountryDtlCode = '10000000014056' AND wCName = N'天祝' AND wRefRID = 10000000010440
 
-UPDATE dbo.mCountryDtl SET wCSuffix = N'固族自治縣' WHERE wCountryDtlCode = '10000000014058' AND wCName = N'肅南' AND wRefRID = 10000000010441
+UPDATE dbo.mCountryDtl SET wCSuffix = N'裕固族自治縣' WHERE wCountryDtlCode = '10000000014058' AND wCName = N'肅南' AND wRefRID = 10000000010441
 
 UPDATE dbo.mCountryDtl SET wCSuffix = N'蒙古族自治縣' WHERE wCountryDtlCode = '10000000014073' AND wCName = N'肅北' AND wRefRID = 10000000010443
 
