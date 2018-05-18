@@ -972,30 +972,29 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 15;
+                    _dc.CommandTimeout = 90;
 
-                    List<SetTelebetPremiumAccAssignPointResult> _lst = new List<SetTelebetPremiumAccAssignPointResult>();
-                    _lst = _dc.SetTelebetPremiumAccAssignPoint(pRt.pFmSessionID, pRt.pFmAgentCodeIn, pRt.pFmCustomerRid, pRt.pCurrCode, pRt.pRatio, pRt.pAmount, pRt.pToSessionID, pRt.pToCustomerRid,
-                        pRt.pAmount_C, pRt.pAmount_S, pRt.pAmount_I, pRt.pAmount_CI, pRt.pAmount_MI, pRt.pAgentTotCustCurTableBal_HKD, pRt.pAgentTotCustCurTableBal_CNY, pRt.pAgentTotCustCurTableBal_PHP,
-                        pRt.pCustCurTableBal, pRt.pWithdrawal_Win, pRt.pWithdrawal_Capital, pRt.pFundOutRid, ref __errCode, ref __errMsg).ToList();
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<TelebetPremiumAssignPointDataModel>(pRt.pDataList).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    SetTelebetPremiumAccAssignPointResult _lst = new SetTelebetPremiumAccAssignPointResult();
+                    _lst = _dc.SetTelebetPremiumAccAssignPoint(pRt.wFmSessionID, pRt.wFmAgentCodeIn, pRt.wFmCustomerRid, pRt.wCurrCode, pRt.wRatio, pRt.wAmount, pRt.wToSessionID, pRt.wToCustomerRid,
+                        pRt.wAmount_C, pRt.wAmount_S, pRt.wAmount_I, pRt.wAmount_CI, pRt.wAmount_MI, pRt.wAgentTotCustCurTableBal_HKD, pRt.wAgentTotCustCurTableBal_CNY, pRt.wAgentTotCustCurTableBal_PHP,
+                        pRt.wFundInRid, pXML, ref __errCode, ref __errMsg).FirstOrDefault();
 
 
                     if (_lst != null) {
-                        foreach (var item in _lst) {
-                            _data = new TelebetPremiumAssignPointRequestDataModel();
-
-                            _data.wZoneCD = item.wZoneCD;
-                            _data.wChipCode = item.wChipCode;
-                            _data.wTelebetTranDtlRowID = item.wTelebetTranDtlRowID.GetValueOrDefault();
-                            _data.wAmount_C = item.wAmount_C.GetValueOrDefault();
-                            _data.wAmount_S = item.wAmount_S.GetValueOrDefault();
-                            _data.wAmount_I = item.wAmount_I.GetValueOrDefault();
-                            _data.wAmount_CI = item.wAmount_CI.GetValueOrDefault();
-                            _data.wAmount_MI = item.wAmount_MI.GetValueOrDefault();
-
-                            _rp.wLst.Add(_data);
-                        }
+                        _rp.wData.wZoneCD = _lst.wZoneCD;
+                        _rp.wData.wChipCode = _lst.wChipCode;
+                        _rp.wData.wTelebetTranDtlRowID = _lst.wTelebetTranDtlRowID.GetValueOrDefault();
+                        _rp.wData.wAmount_C = _lst.wAmount_C.GetValueOrDefault();
+                        _rp.wData.wAmount_S = _lst.wAmount_S.GetValueOrDefault();
+                        _rp.wData.wAmount_I = _lst.wAmount_I.GetValueOrDefault();
+                        _rp.wData.wAmount_CI = _lst.wAmount_CI.GetValueOrDefault();
+                        _rp.wData.wAmount_MI = _lst.wAmount_MI.GetValueOrDefault();
                     }
+
                     if (__errCode == 0) {
                         _rp.code = "0001";
                         _rp.msg = "Success";
@@ -1006,29 +1005,28 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
                     // API Log
                     Dictionary<string, string> _dictInt = new Dictionary<string, string>();
-                    _dictInt.Add("pFmSessionID", pRt.pFmSessionID.ToString());
-                    _dictInt.Add("pFmAgentCodeIn", pRt.pFmAgentCodeIn);
-                    _dictInt.Add("pFmCustomerRid", pRt.pFmCustomerRid.ToString());
-                    _dictInt.Add("pCurrCode", pRt.pCurrCode);
-                    _dictInt.Add("pRatio", pRt.pRatio.ToString());
-                    _dictInt.Add("pAmount", pRt.pAmount.ToString());
-                    _dictInt.Add("pToSessionID", pRt.pToSessionID.ToString());
-                    _dictInt.Add("pToCustomerRid", pRt.pToCustomerRid.ToString());
-                    _dictInt.Add("pAmount_C", pRt.pAmount_C.ToString());
-                    _dictInt.Add("pAmount_S", pRt.pAmount_S.ToString());
-                    _dictInt.Add("pAmount_I", pRt.pAmount_I.ToString());
-                    _dictInt.Add("pAmount_CI", pRt.pAmount_CI.ToString());
-                    _dictInt.Add("pAmount_MI", pRt.pAmount_MI.ToString());
-                    _dictInt.Add("pAgentTotCustCurTableBal_HKD", pRt.pAgentTotCustCurTableBal_HKD.ToString());
-                    _dictInt.Add("pAgentTotCustCurTableBal_CNY", pRt.pAgentTotCustCurTableBal_CNY.ToString());
-                    _dictInt.Add("pAgentTotCustCurTableBal_PHP", pRt.pAgentTotCustCurTableBal_PHP.ToString());
-                    _dictInt.Add("pCustCurTableBal", pRt.pCustCurTableBal.ToString());
-                    _dictInt.Add("pWithdrawal_Win", pRt.pWithdrawal_Win.ToString());
-                    _dictInt.Add("pWithdrawal_Capital", pRt.pWithdrawal_Capital.ToString());
-                    _dictInt.Add("pFundOutRid", pRt.pFundOutRid.ToString());
+                    _dictInt.Add("pFmSessionID", pRt.wFmSessionID.ToString());
+                    _dictInt.Add("pFmAgentCodeIn", pRt.wFmAgentCodeIn);
+                    _dictInt.Add("pFmCustomerRid", pRt.wFmCustomerRid.ToString());
+                    _dictInt.Add("pCurrCode", pRt.wCurrCode);
+                    _dictInt.Add("pRatio", pRt.wRatio.ToString());
+                    _dictInt.Add("pAmount", pRt.wAmount.ToString());
+                    _dictInt.Add("pToSessionID", pRt.wToSessionID.ToString());
+                    _dictInt.Add("pToCustomerRid", pRt.wToCustomerRid.ToString());
+                    _dictInt.Add("pAmount_C", pRt.wAmount_C.ToString());
+                    _dictInt.Add("pAmount_S", pRt.wAmount_S.ToString());
+                    _dictInt.Add("pAmount_I", pRt.wAmount_I.ToString());
+                    _dictInt.Add("pAmount_CI", pRt.wAmount_CI.ToString());
+                    _dictInt.Add("pAmount_MI", pRt.wAmount_MI.ToString());
+                    _dictInt.Add("pAgentTotCustCurTableBal_HKD", pRt.wAgentTotCustCurTableBal_HKD.ToString());
+                    _dictInt.Add("pAgentTotCustCurTableBal_CNY", pRt.wAgentTotCustCurTableBal_CNY.ToString());
+                    _dictInt.Add("pAgentTotCustCurTableBal_PHP", pRt.wAgentTotCustCurTableBal_PHP.ToString());
+                    _dictInt.Add("pFundInRid", pRt.wFundInRid.ToString());
+                    _dictInt.Add("pXML", pXML.ToString());
+
 
                     string _paramIn = Utils.CreateFormattedPostRequest(_dictInt);
-                    WriteApiLog(33, "telebet_premium_assign_point", "", _paramIn, "O", "Rollex", String.Empty, pRt.pFundOutRid, "C", DateTime.UtcNow.AddHours(8), "");
+                    WriteApiLog(33, "telebet_premium_assign_point", "", _paramIn, "O", "Rollex", String.Empty, pRt.wFundInRid, "C", DateTime.UtcNow.AddHours(8), "");
                 }
 
                 return Json(_rp);

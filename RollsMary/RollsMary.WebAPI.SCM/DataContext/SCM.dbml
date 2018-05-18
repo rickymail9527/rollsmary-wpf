@@ -692,10 +692,8 @@
     <Parameter Name="pAgentTotCustCurTableBal_HKD" Type="System.Decimal" DbType="Decimal(18,4)" />
     <Parameter Name="pAgentTotCustCurTableBal_CNY" Type="System.Decimal" DbType="Decimal(18,4)" />
     <Parameter Name="pAgentTotCustCurTableBal_PHP" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pCustCurTableBal" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pWithdrawal_Win" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pWithdrawal_Capital" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pFundOutRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pFundInRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <ElementType Name="SetTelebetPremiumAccAssignPointResult">

@@ -4,13 +4,9 @@ using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.SCM.Models.ResponseModels {
     public class TelebetPremiumAssignPointRequestRp : WebApiRpMsg {
-        private List<TelebetPremiumAssignPointRequestDataModel> _wLst = new List<TelebetPremiumAssignPointRequestDataModel>();
-        [JsonProperty(PropertyName = "dataList")]
-        public List<TelebetPremiumAssignPointRequestDataModel> wLst { get { return _wLst; } set { _wLst = value; } }
-
-        //private List<SetTelebetAgentAssignPointResult> _wData = new List<SetTelebetAgentAssignPointResult>();
-        //[JsonProperty(PropertyName = "data")]
-        //public List<SetTelebetAgentAssignPointResult> wData { get { return _wData; } set { _wData = value; } }
+        private TelebetPremiumAssignPointRequestDataModel _wData = new TelebetPremiumAssignPointRequestDataModel();
+        [JsonProperty(PropertyName = "data")]
+        public TelebetPremiumAssignPointRequestDataModel wData { get { return _wData; } set { _wData = value; } }
 
         public TelebetPremiumAssignPointRequestRp() {
             this.Reset();

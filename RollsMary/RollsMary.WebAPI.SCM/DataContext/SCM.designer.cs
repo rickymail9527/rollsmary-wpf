@@ -311,16 +311,14 @@ namespace RollsMary.WebAPI.SCM.DataContext
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAgentTotCustCurTableBal_HKD, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAgentTotCustCurTableBal_CNY, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAgentTotCustCurTableBal_PHP, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pCustCurTableBal, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pWithdrawal_Win, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pWithdrawal_Capital, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pFundOutRid, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pFundInRid, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFmSessionID, pFmAgentCodeIn, pFmCustomerRid, pCurrCode, pRatio, pAmount, pToSessionID, pToCustomerRid, pAmount_C, pAmount_S, pAmount_I, pAmount_CI, pAmount_MI, pAgentTotCustCurTableBal_HKD, pAgentTotCustCurTableBal_CNY, pAgentTotCustCurTableBal_PHP, pCustCurTableBal, pWithdrawal_Win, pWithdrawal_Capital, pFundOutRid, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(20)));
-			pErrMsg = ((string)(result.GetParameterValue(21)));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFmSessionID, pFmAgentCodeIn, pFmCustomerRid, pCurrCode, pRatio, pAmount, pToSessionID, pToCustomerRid, pAmount_C, pAmount_S, pAmount_I, pAmount_CI, pAmount_MI, pAgentTotCustCurTableBal_HKD, pAgentTotCustCurTableBal_CNY, pAgentTotCustCurTableBal_PHP, pFundInRid, pXML, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(18)));
+			pErrMsg = ((string)(result.GetParameterValue(19)));
 			return ((ISingleResult<SetTelebetPremiumAccAssignPointResult>)(result.ReturnValue));
 		}
 	}
