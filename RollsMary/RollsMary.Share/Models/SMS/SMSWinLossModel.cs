@@ -9,6 +9,8 @@ namespace RollsMary.Share.Models.SMS {
     public class SMSWinLossModel {
         public System.Nullable<long> RowID { get; set; }
 
+        public DateTime wDate { get; set; }
+
         public string wAgentCodeIn { get; set; }
 
         public string wAgentCode { get; set; }
@@ -363,12 +365,31 @@ namespace RollsMary.Share.Models.SMS {
 
                 int _i = 1;
                 if (wLatestStatus == "O") {
-                    foreach (var _CustWinLossDetail in wDataList) {
-                        _rtn = _rtn + "\r\n(" + _i + "<wtxtSeqE>" + ") " + "<wtxtCapital>" + "：" + _CustWinLossDetail.wCapitalRemark + (string.IsNullOrEmpty(_CustWinLossDetail.wCapitalRemark) ? "" : " " + _CustWinLossDetail.wCurrCode);
-                        _i++;
+                    //foreach (var _CustWinLossDetail in wDataList) {
+                    //    _rtn = _rtn + "\r\n(" + _i + "<wtxtSeqE>" + ") " + "<wtxtCapital>" + "：" + _CustWinLossDetail.wCapitalRemark + (string.IsNullOrEmpty(_CustWinLossDetail.wCapitalRemark) ? "" : " " + _CustWinLossDetail.wCurrCode);
+                    //    _i++;
+                    //}
+                    for (int r = wDataList.Count - 1; r == wDataList.Count - 1; r--) {
+                        var _CustWinLossDetail = wDataList[r];
+                        _rtn = _rtn + "\r\n場次：" + wDataList.Count + "\r\n<wtxtCapital>" + "：" + _CustWinLossDetail.wCapitalRemark + (string.IsNullOrEmpty(_CustWinLossDetail.wCapitalRemark) ? "" : " " + _CustWinLossDetail.wCurrCode);
                     }
                 } else {
-                    foreach (var _winLoss in wDataList) {
+                    //foreach (var _winLoss in wDataList) {
+                    //    string _upDownDetail = "";
+                    //    if (_winLoss.wCustWinLoss > 0)
+                    //        _upDownDetail = "<wtxtWin>";
+                    //    else if (_winLoss.wCustWinLoss == 0)
+                    //        _upDownDetail = "<wtxtDraw>";
+                    //    else
+                    //        _upDownDetail = "<wtxtLoss>";
+
+                    //    _rtn = _rtn + "\r\n(" + _i + "<wtxtSeqE>" + ") " + "<wtxtCapital>" + "：" + _winLoss.wCapitalRemark + (string.IsNullOrEmpty(_winLoss.wCapitalRemark) ? "" : " " + _winLoss.wCurrCode);
+                    //    _rtn = _rtn + "\r\n         " + "<wtxtExitTable>" + "：" + _winLoss.wLeaveRemark + (string.IsNullOrEmpty(_winLoss.wLeaveRemark) ? "" : " " + _winLoss.wCurrCode);
+                    //    _rtn = _rtn + "\r\n      " + "<wtxtWinLoss>" + "：" + _upDownDetail + Func.FormatAmtWithBillionString(Func.GetValueByBase(_winLoss.wCustWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT_SMSBillion, 'Y').Replace("-", "") + " " + _winLoss.wCurrCode;
+                    //    _i++;
+                    //}
+                    for (int r = wDataList.Count - 1; r == wDataList.Count - 1; r--) {
+                        var _winLoss = wDataList[r];
                         string _upDownDetail = "";
                         if (_winLoss.wCustWinLoss > 0)
                             _upDownDetail = "<wtxtWin>";
@@ -376,11 +397,9 @@ namespace RollsMary.Share.Models.SMS {
                             _upDownDetail = "<wtxtDraw>";
                         else
                             _upDownDetail = "<wtxtLoss>";
-
-                        _rtn = _rtn + "\r\n(" + _i + "<wtxtSeqE>" + ") " + "<wtxtCapital>" + "：" + _winLoss.wCapitalRemark + (string.IsNullOrEmpty(_winLoss.wCapitalRemark) ? "" : " " + _winLoss.wCurrCode);
-                        _rtn = _rtn + "\r\n         " + "<wtxtExitTable>" + "：" + _winLoss.wLeaveRemark + (string.IsNullOrEmpty(_winLoss.wLeaveRemark) ? "" : " " + _winLoss.wCurrCode);
-                        _rtn = _rtn + "\r\n      " + "<wtxtWinLoss>" + "：" + _upDownDetail + Func.FormatAmtWithBillionString(Func.GetValueByBase(_winLoss.wCustWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT_SMSBillion, 'Y').Replace("-", "") + " " + _winLoss.wCurrCode;
-                        _i++;
+                        _rtn = _rtn + "\r\n場次：" + wDataList.Count + "\r\n<wtxtCapital>" + "：" + _winLoss.wCapitalRemark + (string.IsNullOrEmpty(_winLoss.wCapitalRemark) ? "" : " " + _winLoss.wCurrCode);
+                        _rtn = _rtn + "\r\n" + "<wtxtExitTable>" + "：" + _winLoss.wLeaveRemark + (string.IsNullOrEmpty(_winLoss.wLeaveRemark) ? "" : " " + _winLoss.wCurrCode);
+                        _rtn = _rtn + "\r\n" + "<wtxtWinLoss>" + "：" + _upDownDetail + Func.FormatAmtWithBillionString(Func.GetValueByBase(_winLoss.wCustWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT_SMSBillion, 'Y').Replace("-", "") + " " + _winLoss.wCurrCode;
                     }
                 }
 
