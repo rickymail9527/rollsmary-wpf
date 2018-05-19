@@ -1650,7 +1650,7 @@ namespace RollsMary.Place.ViewModel {
                         bool _isUpdateCapital = IsUpdateCapital();
                         if (_isUpdateCapital && CapitalAmt > PreCapitalAmt) {
                             _isAddCapital = true;
-                        } else if ((_isUpdateCapital || IsUpdateOpen()) && (CustWinLossData.wLastStatus != 'C' || PrevStatus != 'O')) {
+                        } else if ((_isUpdateCapital || IsUpdateOpen()) && ((CustWinLossData.RowID == CustWinLossData.wLastRowID ? CustWinLossData.wStatus : CustWinLossData.wLastStatus) != 'C' || PrevStatus != 'O')) {
                             _isUpdateSMS = true;
                             if (CustWinLossData.wLastPotentialSMS == 'C' || CustWinLossData.wLastPotentialSMS == 'G' || CustWinLossData.wLastPotentialSMS == 'P')
                                 _isPreStatusAddCap = true;
@@ -1679,7 +1679,7 @@ namespace RollsMary.Place.ViewModel {
                     }
 
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    if ((pSPActionType == 'I' || CustWinLossData.wLastStatus == 'C' ||
+                    if ((pSPActionType == 'I' || (CustWinLossData.RowID == CustWinLossData.wLastRowID ? CustWinLossData.wStatus : CustWinLossData.wLastStatus) == 'C' ||
                         (pSPActionType == 'U' && (_isPotentialSMS || _isGamblersFollow)) ||
                         (pSPActionType == 'U' && _isAddCapital) ||
                         (pSPActionType == 'U' && _isUpdateSMS))
@@ -1927,7 +1927,6 @@ namespace RollsMary.Place.ViewModel {
         }
 
         private bool IsUpdateCapital() {
-            if (__custWinLossDiff.Where(m => m.IsDiff == true && m.Prop == "wCapitalRemark").Count() > 0) return true;
             //if (__custWinLossDiff.Where(m => m.IsDiff == true && m.Prop == "wCapitalRemark").Count() > 0) return true;
 
             string wPreCapitalRemark = "";
