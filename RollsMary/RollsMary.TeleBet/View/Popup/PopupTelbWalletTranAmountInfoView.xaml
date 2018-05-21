@@ -39,7 +39,7 @@
                 DataContext="{Binding UcPagerVM}"
                 DockPanel.Dock="Bottom" />
             <b:ListViewEx
-                ItemsSource="{Binding EasyBetGameHistLst}"
+                ItemsSource="{Binding TelebetCustomerIDAmountInfoLst}"
                 ScrollViewer.HorizontalScrollBarVisibility="Visible"
                 ScrollViewer.VerticalScrollBarVisibility="Auto">
                 <b:ListViewEx.View>

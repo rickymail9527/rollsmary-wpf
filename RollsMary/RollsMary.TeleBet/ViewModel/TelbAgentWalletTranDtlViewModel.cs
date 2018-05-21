@@ -567,16 +567,46 @@ namespace RollsMary.TeleBet.ViewModel {
 
         private void OnOutAmountRatio0_PopPageCommand(object o) {
 
-
+            if (o != null && o is GetTelebetAgentWalletBalByAgentCodeInResult) {
+                GetTelebetAgentWalletBalByAgentCodeInResult _m = (GetTelebetAgentWalletBalByAgentCodeInResult)o;
+                GetTelebetCustomerIDAmountInfoRt _rt = new GetTelebetCustomerIDAmountInfoRt() {
+                    pAgentCodeIn = _m.wAgentCodeIn,
+                    pCurrCode = _m.wCurrCode,
+                    pRatio = _m.wInAmount_Ratio0
+                };
+                CreatePopupTelbWalletTranAmountInfo(_rt);
+            }
         }
 
         private void OnOutAmountRatio50_PopPageCommand(object o) {
-
-
+            if (o != null && o is GetTelebetAgentWalletBalByAgentCodeInResult) {
+                GetTelebetAgentWalletBalByAgentCodeInResult _m = (GetTelebetAgentWalletBalByAgentCodeInResult)o;
+                GetTelebetCustomerIDAmountInfoRt _rt = new GetTelebetCustomerIDAmountInfoRt() {
+                    pAgentCodeIn = _m.wAgentCodeIn,
+                    pCurrCode = _m.wCurrCode,
+                    pRatio = _m.wInAmount_Ratio50
+                };
+                CreatePopupTelbWalletTranAmountInfo(_rt);
+            }
         }
         private void OnOutAmountRatioX_PopPageCommand(object o) {
+            if (o != null && o is GetTelebetAgentWalletBalByAgentCodeInResult) {
+                GetTelebetAgentWalletBalByAgentCodeInResult _m = (GetTelebetAgentWalletBalByAgentCodeInResult)o;
+                GetTelebetCustomerIDAmountInfoRt _rt = new GetTelebetCustomerIDAmountInfoRt() {
+                    pAgentCodeIn = _m.wAgentCodeIn,
+                    pCurrCode = _m.wCurrCode,
+                    pRatio = _m.wInAmount_RatioX
+                };
+                CreatePopupTelbWalletTranAmountInfo(_rt);
+            }
+        }
 
-
+        private void CreatePopupTelbWalletTranAmountInfo(GetTelebetCustomerIDAmountInfoRt _m) {
+            CreatePopup(typeof(View.Popup.PopupTelbWalletTranAmountInfoView), typeof(View.Popup.PopupTelbWalletTranAmountInfoView).Name, new ModelBase() {
+                bData = _m,
+                bFunctionCd = ViewModelCode.TELBAGENTWALLETTRANDTL,
+                bActionType = ActionType.SEARCH
+            }, true, ActionType.SEARCH);
         }
 
 

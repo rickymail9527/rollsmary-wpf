@@ -59,35 +59,37 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
             }
         }
 
-        private ObservableCollection<GetEasyBetGameHistBySessionIDResult> __easyBetGameHistLst;
-        public ObservableCollection<GetEasyBetGameHistBySessionIDResult> EasyBetGameHistLst { get { return __easyBetGameHistLst; } set { Set(() => EasyBetGameHistLst, ref __easyBetGameHistLst, value); } }
+        private ObservableCollection<GetTelebetCustomerIDAmountInfoResult> __TelebetCustomerIDAmountInfoLst;
+        public ObservableCollection<GetTelebetCustomerIDAmountInfoResult> TelebetCustomerIDAmountInfoLst { get { return __TelebetCustomerIDAmountInfoLst; } set { Set(() => TelebetCustomerIDAmountInfoLst, ref __TelebetCustomerIDAmountInfoLst, value); } }
 
         void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadEasybetGameHistLst();
+                    LoadData();
                     break;
             }
         }
 
-        private async void LoadEasybetGameHistLst() {
+        private async void LoadData() {
             IsBusy = true;
             try {
 
-                GetEasyBetGameHistBySessionIDRt _rt = new GetEasyBetGameHistBySessionIDRt() {
-                    pSessionID = (long)ParamIn.bData,
+                GetTelebetCustomerIDAmountInfoRt _rt = new GetTelebetCustomerIDAmountInfoRt() {
+                    pAgentCodeIn = ((GetTelebetCustomerIDAmountInfoRt)ParamIn.bData).pAgentCodeIn,
+                    pCurrCode = ((GetTelebetCustomerIDAmountInfoRt)ParamIn.bData).pCurrCode,
+                    pRatio = ((GetTelebetCustomerIDAmountInfoRt)ParamIn.bData).pRatio,
                     bPageNum = UcPagerVM.PageNum,
                     bPageSize = UcPagerVM.PageSize
                 };
 
-                GetEasyBetGameHistBySessionIDRp _rp = await __repository.GetEasyBetGameHistBySessionIDAsync(_rt);
+                GetTelebetCustomerIDAmountInfoRp _rp = await __repository.GetTelebetCustomerIDAmountInfoAsync(_rt);
                 if (_rp.msg == "OK" && _rp.wLst.Count() > 0) {
-                    EasyBetGameHistLst = new ObservableCollection<GetEasyBetGameHistBySessionIDResult>(_rp.wLst);
-                    _UcPagerVM.RecordCount = RecordCount = (int)EasyBetGameHistLst.FirstOrDefault().wRecordCount;
+                    TelebetCustomerIDAmountInfoLst = new ObservableCollection<GetTelebetCustomerIDAmountInfoResult>(_rp.wLst);
+                    _UcPagerVM.RecordCount = RecordCount = (int)TelebetCustomerIDAmountInfoLst.FirstOrDefault().wRecordCount;
                 } else {
-                    if (EasyBetGameHistLst != null) {
-                        EasyBetGameHistLst.Clear();
+                    if (TelebetCustomerIDAmountInfoLst != null) {
+                        TelebetCustomerIDAmountInfoLst.Clear();
                     }
                     _UcPagerVM.RecordCount = RecordCount = 0;
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
@@ -96,5 +98,6 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                 IsBusy = false;
             }
         }
+
     }
 }
