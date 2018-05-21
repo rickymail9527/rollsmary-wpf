@@ -20,15 +20,15 @@
             <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                     <StackPanel>
-                        <!-- Visibility="{Binding VisActive, Converter={StaticResource BoolToVisibilityConverter}}" -->
+                        <!--  Visibility="{Binding VisActive, Converter={StaticResource BoolToVisibilityConverter}}"  -->
                         <ucChart:UcChartXYStackedVerticalView Margin="0,0,70,0" DataContext="{Binding UcChartXYStackedBarViewModel_ReturnMCommission_Year}" />
                     </StackPanel>
                     <StackPanel>
                         <ucChart:UcChartXYStackedVerticalView Margin="0,0,70,0" DataContext="{Binding UcChartXYStackedBarViewModel_ReturnMCommission_Month}" />
                     </StackPanel>
-                    <!--<StackPanel>
+                    <StackPanel>
                         <ucChart:UcChartXYStackedVerticalView Margin="0,0,70,0" DataContext="{Binding UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth}" />
-                    </StackPanel>-->
+                    </StackPanel>
                 </StackPanel>
             </StackPanel>
         </AdornerDecorator>
