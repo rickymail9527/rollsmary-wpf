@@ -11,6 +11,7 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Windows.Input;
 
@@ -35,12 +36,15 @@ namespace RollsMary.Master.ViewModel {
             FunctionCd = ViewModelCode.COMPANYDTL;
             SetDtlTitleName(Lang.txtCompanyDtl);
             //@@ ModuleTitle = this.TitleName;
-
-
             base.Set_ViewModel();
+        }
+        void NotifyCollectionChanged(object sender, NotifyCollectionChangedEventArgs e) {
+
+            IsDirty = true;
         }
 
         public override void Preload() {
+
             UsrTel = new DataList<GetUsrSMSTel_ByCompNo_ManageResult>();
             UsrTel_Display = new ObservableCollection<SMSTelModel>();
 
@@ -59,8 +63,12 @@ namespace RollsMary.Master.ViewModel {
             CompanyCoverage = new ObservableCollection<GetCompanyCoverageResult>();
 
             //VIPMemClubLst = VIPMembershipClubOptLst.Options;
+
             LoadData();
+
             base.Preload();
+            IsDirty = false;
+
         }
 
         public ICommand _AddTel;
@@ -221,6 +229,7 @@ namespace RollsMary.Master.ViewModel {
         }
 
         private List<long> DelUsrTel = new List<long>();
+        private ObservableCollection<SMSTelModel> oldUsrTel_Display;
         private ObservableCollection<SMSTelModel> __UsrTel_Display;
         public ObservableCollection<SMSTelModel> UsrTel_Display {
             get { return __UsrTel_Display; }
@@ -230,6 +239,7 @@ namespace RollsMary.Master.ViewModel {
         }
 
         private DataList<GetUsrSMSTel_ByCompNo_ManageResult> __UsrSMSStaff;
+        private DataList<GetUsrSMSTel_ByCompNo_ManageResult> oldUsrSMSStaff;
         public DataList<GetUsrSMSTel_ByCompNo_ManageResult> UsrSMSStaff {
             get { return __UsrSMSStaff; }
             set {
@@ -238,6 +248,7 @@ namespace RollsMary.Master.ViewModel {
         }
         private List<long> DelUsrSMSStaff = new List<long>();
         private ObservableCollection<SMSTelModel> __UsrSMSStaff_Display;
+        private ObservableCollection<SMSTelModel> oldUsrSMSStaff_Display;
         public ObservableCollection<SMSTelModel> UsrSMSStaff_Display {
             get { return __UsrSMSStaff_Display; }
             set {
@@ -246,6 +257,7 @@ namespace RollsMary.Master.ViewModel {
         }
 
         private DataList<GetUsrSMSTel_ByCompNo_ManageResult> __UsrSMSStaffCage;
+        private DataList<GetUsrSMSTel_ByCompNo_ManageResult> oldUsrSMSStaffCage;
         public DataList<GetUsrSMSTel_ByCompNo_ManageResult> UsrSMSStaffCage {
             get { return __UsrSMSStaffCage; }
             set {
@@ -254,6 +266,7 @@ namespace RollsMary.Master.ViewModel {
         }
         private List<long> DelUsrSMSStaffCage = new List<long>();
         private ObservableCollection<SMSTelModel> __UsrSMSStaffCage_Display;
+        private ObservableCollection<SMSTelModel> oldUsrSMSStaffCage_Display;
         public ObservableCollection<SMSTelModel> UsrSMSStaffCage_Display {
             get { return __UsrSMSStaffCage_Display; }
             set {
@@ -262,6 +275,7 @@ namespace RollsMary.Master.ViewModel {
         }
 
         private DataList<GetUsrSMSTel_ByCompNo_ManageResult> __UsrEnquiryTel;
+        private DataList<GetUsrSMSTel_ByCompNo_ManageResult> oldUsrEnquiryTel;
         public DataList<GetUsrSMSTel_ByCompNo_ManageResult> UsrEnquiryTel {
             get { return __UsrEnquiryTel; }
             set {
@@ -270,6 +284,7 @@ namespace RollsMary.Master.ViewModel {
         }
         private List<long> DelUsrEnquiryTel = new List<long>();
         private ObservableCollection<SMSTelModel> __UsrEnquiryTel_Display;
+        private ObservableCollection<SMSTelModel> oldUsrEnquiryTel_Display;
         public ObservableCollection<SMSTelModel> UsrEnquiryTel_Display {
             get { return __UsrEnquiryTel_Display; }
             set {
@@ -278,6 +293,7 @@ namespace RollsMary.Master.ViewModel {
         }
 
         private DataList<GetCompVIPMembershipClubResult> __VIPMemClubMapping;
+        private DataList<GetCompVIPMembershipClubResult> oldVIPMemClubMapping;
         public DataList<GetCompVIPMembershipClubResult> VIPMemClubMapping {
             get { return __VIPMemClubMapping; }
             set {
@@ -286,6 +302,7 @@ namespace RollsMary.Master.ViewModel {
         }
         private List<long> DelVIPMemClubMappingLst = new List<long>();
         private ObservableCollection<CompMemberClubMappingModel> __VIPMemClubMapping_Display;
+        private ObservableCollection<CompMemberClubMappingModel> oldVIPMemClubMapping_Display;
         public ObservableCollection<CompMemberClubMappingModel> VIPMemClubMapping_Display {
             get { return __VIPMemClubMapping_Display; }
             set {
@@ -295,6 +312,7 @@ namespace RollsMary.Master.ViewModel {
 
         private List<long> DelCompanyCoverageLst = new List<long>();
         private ObservableCollection<GetCompanyCoverageResult> __CompanyCoverage;
+        private ObservableCollection<GetCompanyCoverageResult> oldCompanyCoverage;
         public ObservableCollection<GetCompanyCoverageResult> CompanyCoverage {
             get { return __CompanyCoverage; }
             set {
@@ -313,41 +331,34 @@ namespace RollsMary.Master.ViewModel {
             UsrTel_Display.Remove(item);
             if (item.RowID != null)
                 DelUsrTel.Add(item.RowID);
-            IsDirty = true;
         }
 
         private void OnAddSMSStaffCommand() {
             UsrSMSStaff_Display.Add(new SMSTelModel() { wDialCode = "86" });
-            IsDirty = true;
         }
 
         private void OnDelSMSStaffCommand(SMSTelModel item) {
             UsrSMSStaff_Display.Remove(item);
             if (item.RowID != null)
                 DelUsrSMSStaff.Add(item.RowID);
-            IsDirty = true;
         }
 
         private void OnAddSMSStaffCageCommand() {
             UsrSMSStaffCage_Display.Add(new SMSTelModel() { wDialCode = "86" });
-            IsDirty = true;
         }
 
         private void OnDelSMSStaffCageCommand(SMSTelModel item) {
             UsrSMSStaffCage_Display.Remove(item);
             if (item.RowID != null)
                 DelUsrSMSStaffCage.Add(item.RowID);
-            IsDirty = true;
         }
 
         private void OnAddEnquiryTelCommand() {
             UsrEnquiryTel_Display.Add(new SMSTelModel() { wDialCode = "86" });
-            IsDirty = true;
         }
 
         private void OnAddVIPMemClubMappingCommand() {
             VIPMemClubMapping_Display.Add(new CompMemberClubMappingModel() { wCode = "PAVILION", wCompNo = CompanyResult.wCompNo });
-            IsDirty = true;
         }
         private void OnAddCompanyCoverageCommand() {
 
@@ -358,7 +369,6 @@ namespace RollsMary.Master.ViewModel {
                 bActionType = ActionType.INSERT,
                 bData = pInput
             }, true, ActionType.INSERT);
-            IsDirty = true;
         }
 
         private void OnEditCompanyCoverage(GetCompanyCoverageResult item) {
@@ -369,7 +379,6 @@ namespace RollsMary.Master.ViewModel {
                 bActionType = ActionType.EDIT,
                 bData = pInput
             }, true, ActionType.EDIT);
-            IsDirty = true;
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
@@ -402,20 +411,17 @@ namespace RollsMary.Master.ViewModel {
             CompanyCoverage.Remove(item);
             if (item.RowID != null)
                 DelCompanyCoverageLst.Add(item.RowID);
-            IsDirty = true;
         }
 
         private void OnDelEnquiryTelCommand(SMSTelModel item) {
             UsrEnquiryTel_Display.Remove(item);
             if (item.RowID != null)
                 DelUsrEnquiryTel.Add(item.RowID);
-            IsDirty = true;
         }
         private void OnDelVIPMemClubMappingCommand(CompMemberClubMappingModel item) {
             VIPMemClubMapping_Display.Remove(item);
             if (item.RowID != null)
                 DelVIPMemClubMappingLst.Add(item.RowID);
-            IsDirty = true;
         }
 
         private GetCompany_ByRowIDResult oldCompanyResult;
@@ -528,6 +534,7 @@ namespace RollsMary.Master.ViewModel {
                 LoadUsrSMSTel_EnquiryTel(CompanyResult.wCompNo);
                 LoadVIPMemClubMapping(CompanyResult.wCompNo);
                 LoadCompanyCoverage(CompanyResult.wCompNo);
+                IsDirty = false;
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
             }
@@ -541,16 +548,20 @@ namespace RollsMary.Master.ViewModel {
                 UsrTel = new DataList<GetUsrSMSTel_ByCompNo_ManageResult>(_rp.wLst);
 
                 UsrTel_Display = new ObservableCollection<SMSTelModel>();
+                oldUsrTel_Display = new ObservableCollection<SMSTelModel>();
+
                 foreach (var item in UsrTel) {
                     var _DisplayData = UsrTel_Display.Where(q => q.wTel == item.wTel);
                     if (!_DisplayData.Any()) {
                         UsrTel_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode, RowID = item.RowID });
+                        oldUsrTel_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode, RowID = item.RowID });
                     }
 
                     //PropertyInfo _propInfo = typeof(SMSTelModel).GetProperty(item.wSMSGrp);
 
                     //_propInfo.SetValue(_DisplayData.FirstOrDefault(), 'A');
                 }
+                UsrTel_Display.CollectionChanged += new NotifyCollectionChangedEventHandler(NotifyCollectionChanged);
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
             }
@@ -563,19 +574,22 @@ namespace RollsMary.Master.ViewModel {
             });
             if (_rp.msg == "OK") {
                 UsrSMSStaff = new DataList<GetUsrSMSTel_ByCompNo_ManageResult>(_rp.wLst);
-
+                oldUsrSMSStaff_Display = new ObservableCollection<SMSTelModel>();
                 UsrSMSStaff_Display = new ObservableCollection<SMSTelModel>();
+
                 foreach (var item in UsrSMSStaff) {
                     var _DisplayData = UsrSMSStaff_Display.Where(q => q.wTel == item.wTel);
                     if (!_DisplayData.Any()) {
+
                         UsrSMSStaff_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode, RowID = item.RowID });
+                        oldUsrSMSStaff_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode, RowID = item.RowID });
                     }
 
                     //PropertyInfo _propInfo = typeof(SMSTelModel).GetProperty(item.wSMSGrp);
 
                     //_propInfo.SetValue(_DisplayData.FirstOrDefault(), 'A');
                 }
-
+                UsrSMSStaff_Display.CollectionChanged += new NotifyCollectionChangedEventHandler(NotifyCollectionChanged);
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
             }
@@ -589,17 +603,20 @@ namespace RollsMary.Master.ViewModel {
                 UsrSMSStaffCage = new DataList<GetUsrSMSTel_ByCompNo_ManageResult>(_rpStaffCage.wLst);
 
                 UsrSMSStaffCage_Display = new ObservableCollection<SMSTelModel>();
+                oldUsrSMSStaffCage_Display = new ObservableCollection<SMSTelModel>();
+                
                 foreach (var item in UsrSMSStaffCage) {
                     var _DisplayData = UsrSMSStaffCage_Display.Where(q => q.wTel == item.wTel);
                     if (!_DisplayData.Any()) {
                         UsrSMSStaffCage_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode, RowID = item.RowID });
+                        oldUsrSMSStaffCage_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode, RowID = item.RowID });
                     }
 
                     //PropertyInfo _propInfo = typeof(SMSTelModel).GetProperty(item.wSMSGrp);
 
                     //_propInfo.SetValue(_DisplayData.FirstOrDefault(), 'A');
                 }
-
+                UsrSMSStaffCage_Display.CollectionChanged += new NotifyCollectionChangedEventHandler(NotifyCollectionChanged);
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rpStaffCage.msg);
             }
@@ -613,17 +630,21 @@ namespace RollsMary.Master.ViewModel {
                 UsrEnquiryTel = new DataList<GetUsrSMSTel_ByCompNo_ManageResult>(_rpStaffCage.wLst);
 
                 UsrEnquiryTel_Display = new ObservableCollection<SMSTelModel>();
+                oldUsrEnquiryTel_Display = new ObservableCollection<SMSTelModel>();
+
                 foreach (var item in UsrEnquiryTel) {
                     var _DisplayData = UsrEnquiryTel_Display.Where(q => q.wTel == item.wTel);
                     if (!_DisplayData.Any()) {
                         UsrEnquiryTel_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode, RowID = item.RowID });
+                        oldUsrEnquiryTel_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode, RowID = item.RowID });
+
                     }
 
                     //PropertyInfo _propInfo = typeof(SMSTelModel).GetProperty(item.wSMSGrp);
 
                     //_propInfo.SetValue(_DisplayData.FirstOrDefault(), 'A');
                 }
-
+                UsrEnquiryTel_Display.CollectionChanged += new NotifyCollectionChangedEventHandler(NotifyCollectionChanged);
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rpStaffCage.msg);
             }
@@ -635,11 +656,15 @@ namespace RollsMary.Master.ViewModel {
             });
             if (_rp.msg == "OK") {
                 VIPMemClubMapping = new DataList<GetCompVIPMembershipClubResult>(_rp.wLst);
-
                 VIPMemClubMapping_Display = new ObservableCollection<CompMemberClubMappingModel>();
+                oldVIPMemClubMapping_Display = new ObservableCollection<CompMemberClubMappingModel>();
+
                 foreach (var item in VIPMemClubMapping) {
                     VIPMemClubMapping_Display.Add(new CompMemberClubMappingModel() { wCode = item.wCode, wCompNo = item.wCompNo, RowID = item.RowID });
+                    oldVIPMemClubMapping_Display.Add(new CompMemberClubMappingModel() { wCode = item.wCode, wCompNo = item.wCompNo, RowID = item.RowID });
+
                 }
+                VIPMemClubMapping_Display.CollectionChanged += new NotifyCollectionChangedEventHandler(NotifyCollectionChanged);
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
             }
@@ -654,6 +679,8 @@ namespace RollsMary.Master.ViewModel {
                 // VIPMemClubMapping = new DataList<GetCompVIPMembershipClubResult>(_rp.wLst);
 
                 CompanyCoverage = new ObservableCollection<GetCompanyCoverageResult>();
+                oldCompanyCoverage = new ObservableCollection<GetCompanyCoverageResult>();
+
                 foreach (var item in _rp.wLst) {
                     CompanyCoverage.Add(new GetCompanyCoverageResult() {
                         RowID = item.RowID,
@@ -664,7 +691,19 @@ namespace RollsMary.Master.ViewModel {
                         wRadius = item.wRadius,
                         wStatus = item.wStatus
                     });
+
+                    oldCompanyCoverage.Add(new GetCompanyCoverageResult() {
+                        RowID = item.RowID,
+                        wCompNo = item.wCompNo,
+                        wLatitude = item.wLatitude,
+                        wLongitude = item.wLongitude,
+                        wName = item.wName,
+                        wRadius = item.wRadius,
+                        wStatus = item.wStatus
+                    });
+
                 }
+                CompanyCoverage.CollectionChanged += new NotifyCollectionChangedEventHandler(NotifyCollectionChanged);
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
             }
@@ -818,7 +857,68 @@ namespace RollsMary.Master.ViewModel {
                     IsDirty = true;
                 }
             }
+            if (!IsDirty) {
+                for (int i = 0; i < UsrTel_Display.Count; i++) {
+                    if (UsrTel_Display[i].wTel != oldUsrTel_Display[i].wTel || UsrTel_Display[i].wDialCode != oldUsrTel_Display[i].wDialCode) {
+                        IsDirty = true;
+                        break;
+                    }
 
+                }
+            }
+
+            if (!IsDirty) {
+                for (int i = 0; i < UsrSMSStaff_Display.Count; i++) {
+                    if (UsrSMSStaff_Display[i].wTel != oldUsrSMSStaff_Display[i].wTel || UsrSMSStaff_Display[i].wDialCode != oldUsrSMSStaff_Display[i].wDialCode) {
+                        IsDirty = true;
+                        break;
+                    }
+
+                }
+            }
+
+            if (!IsDirty) {
+                for (int i = 0; i < UsrSMSStaffCage_Display.Count; i++) {
+                    if (UsrSMSStaffCage_Display[i].wTel != oldUsrSMSStaffCage_Display[i].wTel || UsrSMSStaffCage_Display[i].wDialCode != oldUsrSMSStaffCage_Display[i].wDialCode) {
+                        IsDirty = true;
+                        break;
+                    }
+
+                }
+            }
+
+            if (!IsDirty) {
+                for (int i = 0; i < UsrEnquiryTel_Display.Count; i++) {
+                    if (UsrEnquiryTel_Display[i].wTel != oldUsrEnquiryTel_Display[i].wTel || UsrEnquiryTel_Display[i].wDialCode != oldUsrEnquiryTel_Display[i].wDialCode) {
+                        IsDirty = true;
+                        break;
+                    }
+
+                }
+            }
+
+            if (!IsDirty) {
+                for (int i = 0; i < VIPMemClubMapping_Display.Count; i++) {
+                    if (VIPMemClubMapping_Display[i].wCode != oldVIPMemClubMapping_Display[i].wCode) {
+                        IsDirty = true;
+                        break;
+                    }
+
+                }
+            }
+
+            if (!IsDirty) {
+                for (int i = 0; i < CompanyCoverage.Count; i++) {
+                    if (CompanyCoverage[i].wName != oldCompanyCoverage[i].wName || CompanyCoverage[i].wRadius != oldCompanyCoverage[i].wRadius ||
+                        CompanyCoverage[i].wLatitude != oldCompanyCoverage[i].wLatitude || CompanyCoverage[i].wLongitude != oldCompanyCoverage[i].wLongitude) {
+                        IsDirty = true;
+                        break;
+                    }
+
+                }
+            }
+
+            
             if (!base.Before_CloseCommand()) {
                 Run_Base_Command(CommandLst.SaveCommand);
                 return false;
