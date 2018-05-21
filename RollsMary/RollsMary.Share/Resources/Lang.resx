@@ -27380,9 +27380,24 @@
     <value>權限</value>
   </data>
   <data name="wOutAmountPoint" xml:space="preserve">
-    <value>已用點數(萬)</value>
+    <value>客人錢包點數(萬)</value>
   </data>
   <data name="wRemainAmountPoint" xml:space="preserve">
     <value>錢包餘點(萬)</value>
+  </data>
+  <data name="txtWalletBalAmount" xml:space="preserve">
+    <value>錢包金額</value>
+  </data>
+  <data name="txtTelbBPlayRatio_0_10k" xml:space="preserve">
+    <value>零佔(萬)</value>
+  </data>
+  <data name="txtTelbBPlayRatio_50_10k" xml:space="preserve">
+    <value>半佔(萬)</value>
+  </data>
+  <data name="txtTelbBPlayRatio_X_10k" xml:space="preserve">
+    <value>全佔(萬)</value>
+  </data>
+  <data name="txtUnReturnM" xml:space="preserve">
+    <value>(未回M)</value>
   </data>
 </root>

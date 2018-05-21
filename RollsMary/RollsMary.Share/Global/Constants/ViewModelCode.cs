@@ -478,6 +478,7 @@
         public const string TELEBETTRANLST = "TELEBETTRANLST";
         public const string POPUPEASYBETGAMEHIST = "POPUPEASYBETGAMEHIST";
         public const string POPUPEASYBETGAMEROLLINGHIST = "POPUPEASYBETGAMEROLLINGHIST";
+        public const string POPUPTELBWALLETTRANAMOUNTINFO = "POPUPTELBWALLETTRANAMOUNTINFO";
 
         public const string OTHERJUNKETLST = "OTHERJUNKETLST";
         public const string OTHERJUNKETDTL = "OTHERJUNKETDTL";
@@ -1124,8 +1125,8 @@
         public const string TELBAGENTWALLETTRANLST = "TELBAGENTWALLETTRANLST";
 
         public const string TELBAGENTWALLETTRANDTL = "TELBAGENTWALLETTRANDTL";
-		
-		//業績優異接觸
+
+        //業績優異接觸
         public const string UCMDCHARTEXCELPERFORMANCE = "UCMDCHARTEXCELPERFORMANCE";
 
         //不達標約見

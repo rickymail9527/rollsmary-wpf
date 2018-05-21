@@ -1,4 +1,5 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
@@ -99,10 +100,12 @@ namespace RollsMary.TeleBet.ViewModel {
 
         public List<Option> CurrCodeLst {
             get {
-                List<Option> _lst = new List<Option>();
-                int _wCompNo = LoginInfo.wCompNo;
-                SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lst.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
-                return _lst;
+                //改用 Share.Global.OptionLst.TelbAgentWalletCurrCodeLst.Options 顯示 20180518
+                //List<Option> _lst = new List<Option>();
+                //int _wCompNo = LoginInfo.wCompNo;
+                //SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lst.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
+                //return _lst;
+                return Share.Global.OptionLst.TelbAgentWalletCurrCodeLst.Options;
             }
         }
 
@@ -151,6 +154,42 @@ namespace RollsMary.TeleBet.ViewModel {
 
                 }
                 return _TranTypeChangedCommand;
+            }
+        }
+
+        private ICommand _OutAmountRatio0_PopPageCommand;
+        public ICommand OutAmountRatio0_PopPageCommand {
+            get {
+                if (_OutAmountRatio0_PopPageCommand == null) {
+
+                    _OutAmountRatio0_PopPageCommand = new RelayCommand<object>(OnOutAmountRatio0_PopPageCommand);
+
+                }
+                return _OutAmountRatio0_PopPageCommand;
+            }
+        }
+
+        private ICommand _OutAmountRatio50_PopPageCommand;
+        public ICommand OutAmountRatio50_PopPageCommand {
+            get {
+                if (_OutAmountRatio50_PopPageCommand == null) {
+
+                    _OutAmountRatio50_PopPageCommand = new RelayCommand<object>(OnOutAmountRatio50_PopPageCommand);
+
+                }
+                return _OutAmountRatio50_PopPageCommand;
+            }
+        }
+
+        private ICommand _OutAmountRatioX_PopPageCommand;
+        public ICommand OutAmountRatioX_PopPageCommand {
+            get {
+                if (_OutAmountRatioX_PopPageCommand == null) {
+
+                    _OutAmountRatioX_PopPageCommand = new RelayCommand<object>(OnOutAmountRatioX_PopPageCommand);
+
+                }
+                return _OutAmountRatioX_PopPageCommand;
             }
         }
         #endregion
@@ -346,6 +385,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     bFunctionCd = FunctionCd,
                     bFlowCd = FlowCd,
                     bActionType = ActionType.EDIT,
+                    pAgentCodeIn = __ucAgentCdVM.wAgentCodeIn,
                     pTelebetWalletRowID = TelebetAgentWalletTranByRowID.RowID
                 }, false//!(PageActionType == ActionType.INSERT)
                 , _SpNextSeq);
@@ -464,7 +504,27 @@ namespace RollsMary.TeleBet.ViewModel {
                 GetTelebetAgentWalletBalByAgentCodeInRp _rp = await _repository.GetTelebetAgentWalletBalByAgentCodeInAsync(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wLst.Count() > 0) {
-                        TelebetAgentWalletBalByAgentCodeIn = new ObservableCollection<GetTelebetAgentWalletBalByAgentCodeInResult>(_rp.wLst);
+                        List<GetTelebetAgentWalletBalByAgentCodeInResult> _lst = new List<GetTelebetAgentWalletBalByAgentCodeInResult>();
+                        foreach (var currCode in _rp.wLst.GroupBy(g => g.wCurrCode).Select(s => s.Key).ToList()) {
+                            _lst.Add(new GetTelebetAgentWalletBalByAgentCodeInResult() {
+                                wCurrCode = currCode,
+                                wInAmount_Ratio0 = _rp.wLst.Where(r => r.wCurrCode == currCode && r.wRatio == 0).Select(s => s.wInAmount).FirstOrDefault() ?? 0,
+                                wOutAmount_Ratio0 = _rp.wLst.Where(r => r.wCurrCode == currCode && r.wRatio == 0).Select(s => s.wOutAmount).FirstOrDefault() ?? 0,
+                                wRemainAmount_Ratio0 = _rp.wLst.Where(r => r.wCurrCode == currCode && r.wRatio == 0).Select(s => s.wRemainAmount).FirstOrDefault() ?? 0,
+
+                                wInAmount_Ratio50 = _rp.wLst.Where(r => r.wCurrCode == currCode && r.wRatio == 50).Select(s => s.wInAmount).FirstOrDefault() ?? 0,
+                                wOutAmount_Ratio50 = _rp.wLst.Where(r => r.wCurrCode == currCode && r.wRatio == 50).Select(s => s.wOutAmount).FirstOrDefault() ?? 0,
+                                wRemainAmount_Ratio50 = _rp.wLst.Where(r => r.wCurrCode == currCode && r.wRatio == 50).Select(s => s.wRemainAmount).FirstOrDefault() ?? 0,
+
+                                wInAmount_RatioX = _rp.wLst.Where(r => r.wCurrCode == currCode && ((r.wCurrCode == "CNY" && r.wRatio == 88) || (r.wCurrCode == "HKD" && r.wRatio == 86))).Select(s => s.wInAmount).FirstOrDefault() ?? 0,
+                                wOutAmount_RatioX = _rp.wLst.Where(r => r.wCurrCode == currCode && ((r.wCurrCode == "CNY" && r.wRatio == 88) || (r.wCurrCode == "HKD" && r.wRatio == 86))).Select(s => s.wOutAmount).FirstOrDefault() ?? 0,
+                                wRemainAmount_RatioX = _rp.wLst.Where(r => r.wCurrCode == currCode && ((r.wCurrCode == "CNY" && r.wRatio == 88) || (r.wCurrCode == "HKD" && r.wRatio == 86))).Select(s => s.wRemainAmount).FirstOrDefault() ?? 0
+
+                            });
+
+                        }
+
+                        TelebetAgentWalletBalByAgentCodeIn = new ObservableCollection<GetTelebetAgentWalletBalByAgentCodeInResult>(_lst);
                     } else {
                         if (TelebetAgentWalletBalByAgentCodeIn != null) {
                             TelebetAgentWalletBalByAgentCodeIn.Clear();
@@ -484,9 +544,41 @@ namespace RollsMary.TeleBet.ViewModel {
             switch (e.PropertyName) {
                 case "wAgentCodeIn":
                     LoadTelebetAgentWalletBalData();
+
+                    if (!string.IsNullOrEmpty(__ucAgentCdVM.wAgentCodeIn) && __ucAgentCdVM.wIsEnabled) {
+                        Messenger.Default.Send(new TelbWalletTranToFlowModelMessage {
+                            pFlowModel = new FlowModel() {
+                                bFlowCd = "EasyBetWallet",
+                                pTelebetWalletRowID = RowID,
+                                pAgentCodeIn = __ucAgentCdVM.wAgentCodeIn,
+                                bCompNo = LoginInfo.wCompNo,
+                                bCageCodeIn = LoginInfo.wCageCodeIn,
+                                bActionType = ParamIn.bActionType
+                            }
+
+                        });
+                    }
+
+
                     break;
             }
         }
+
+
+        private void OnOutAmountRatio0_PopPageCommand(object o) {
+
+
+        }
+
+        private void OnOutAmountRatio50_PopPageCommand(object o) {
+
+
+        }
+        private void OnOutAmountRatioX_PopPageCommand(object o) {
+
+
+        }
+
 
         #endregion
 
