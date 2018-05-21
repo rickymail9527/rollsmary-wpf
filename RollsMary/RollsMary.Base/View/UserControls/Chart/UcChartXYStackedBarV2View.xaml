@@ -47,7 +47,7 @@
                         BarDistance="0"
                         BarDistanceFixed="0"
                         EqualBarWidth="True"
-                        Rotated="False"
+                        Rotated="{Binding HorizontalBar}"
                         >
                         <dxc:XYDiagram2D.AxisX>
                             <dxc:AxisX2D TickmarksMinorVisible="False" TickmarksVisible="False">

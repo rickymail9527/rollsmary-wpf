@@ -4512,7 +4512,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     List<GetAgentContactCountResult> _agentContactCountLst = _dc_api.GetAgentContactCount(_rt.agent_codein, "zh-tw").ToList();
                     if (_agentContactCountLst != null) {
                         int _rowNum = 1;
-                        int _totalContactCount = _agentContactCountLst.Sum(c => (int)c.wConactCount);
+                        int _totalContactCount = _agentContactCountLst.Sum(c => c.wConactCount ?? 0);
 
                         foreach (GetAgentContactCountResult _m in _agentContactCountLst) {
                             _DataSet_ContactCount.Add(new DataSet_ContactCount() {
@@ -4524,6 +4524,36 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         }
 
+                        //總數約見包括 01(部門約見), 03（華哥約見）, 06(總監約見), 07(高經理約見), 08(經理約見)
+                        string[] _meetCodeLst = { "01", "03", "06", "07", "08" };
+
+                        //總數飯局包括 04(華哥飯局), 05（總監飯局）
+                        string[] _diningCodeLst = { "04", "05" };
+
+                        //應酬次數包括 02(部門應酬), 09（Cold Call 應酬）, 10(應酬幕老應酬), 11(高經理約見生日應酬), 12(經理約見戶口需求應酬)
+                        string[] _entertainCodeLst = { "02", "09", "10", "11", "12" };
+
+                        //接觸次數包括所有
+
+                        _DataSet_ContactCount.Add(new DataSet_ContactCount() {
+                            wTitle = Lang.txtTotalMeetCnt,//總數約見
+                            wConactCount = _agentContactCountLst.Where(s => _meetCodeLst.Contains(s.wCode)).Sum(c => c.wConactCount ?? 0).ToString()
+                        });
+
+                        _DataSet_ContactCount.Add(new DataSet_ContactCount() {
+                            wTitle = Lang.txtTotalDiningCnt,//總數飯局
+                            wConactCount = _agentContactCountLst.Where(s => _diningCodeLst.Contains(s.wCode)).Sum(c => c.wConactCount ?? 0).ToString()
+                        });
+
+                        _DataSet_ContactCount.Add(new DataSet_ContactCount() {
+                            wTitle = Lang.txtTotalEntertainCnt,//應酬次數
+                            wConactCount = _agentContactCountLst.Where(s => _entertainCodeLst.Contains(s.wCode)).Sum(c => c.wConactCount ?? 0).ToString()
+                        });
+
+                        _DataSet_ContactCount.Add(new DataSet_ContactCount() {
+                            wTitle = Lang.txtCRMContactCnt,//接觸次數
+                            wConactCount = _totalContactCount.ToString()
+                        });
                     }
 
 

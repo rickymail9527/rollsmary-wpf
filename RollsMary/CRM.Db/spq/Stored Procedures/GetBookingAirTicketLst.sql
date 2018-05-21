@@ -80,7 +80,7 @@ AS
         SET @pFromDebitDt = CAST(@pFromDebitDt AS DATE);
         SET @pToDebitDt = CAST(@pToDebitDt AS DATE);
         SET @sTakeOffDt = CAST(@pTakeOffDt AS DATE);
-        SET @sTakeOffDt = CAST(@pArrivalDt AS DATE);
+        SET @sArrivalDt = CAST(@pArrivalDt AS DATE);
         SET @pSort = IIF(NULLIF(@pSort, '') IS NULL, '||', @pSort);
         SET @pLangCd = LOWER(ISNULL(@pLangCd, 'en-gb'));
         SET @pPageSize = ISNULL(IIF(@pPageSize <= 0, NULL, @pPageSize), 100);
@@ -213,10 +213,10 @@ AS
                 AND ( @pPaymentMethod IS NULL OR @pPaymentMethod = bat.wPaymentMethod )
                 AND ( @pIsTicketCollected IS NULL OR @pIsTicketCollected = tc.wIsCollected OR ( @pIsTicketCollected = 'false' AND tc.wIsCollected IS NULL))
                 AND ( @pDepartureAirportRid IS NULL OR @pDepartureAirportRid = dptAP.wDepartureAirportRid )
-                AND ( dptAP.wTakeOffDt IS NULL OR @sTakeOffDt IS NULL OR @sTakeOffDt = dptAP.wTakeOffDt)
-                AND ( dptAP.wArrivalDt IS NULL OR @sArrivalDt IS NULL OR @sArrivalDt = dptAP.wArrivalDt )
-                AND ( secAP.wArrivalDt IS NULL OR @sArrivalDt IS NULL OR @sArrivalDt = secAP.wArrivalDt )
-                AND ( rtnAP.wArrivalDt IS NULL OR @sArrivalDt IS NULL OR @sArrivalDt = rtnAP.wArrivalDt)
+                AND ( dptAP.wTakeOffDt IS NULL OR @sTakeOffDt IS NULL OR @sTakeOffDt = CAST(dptAP.wTakeOffDt AS DATE))
+                AND ( dptAP.wArrivalDt IS NULL OR @sArrivalDt IS NULL OR @sArrivalDt = CAST(dptAP.wArrivalDt AS DATE) )
+                AND ( secAP.wArrivalDt IS NULL OR @sArrivalDt IS NULL OR @sArrivalDt = CAST(secAP.wArrivalDt AS DATE) )
+                AND ( rtnAP.wArrivalDt IS NULL OR @sArrivalDt IS NULL OR @sArrivalDt = CAST(rtnAP.wArrivalDt AS DATE))
                 AND ( @pArrivalAirportRid IS NULL OR dptAP.wArrivalAirportRid IS NULL OR @pArrivalAirportRid = dptAP.wArrivalAirportRid )
                 AND ( @pArrivalAirportRid IS NULL OR secAP.wArrivalAirportRid IS NULL OR @pArrivalAirportRid = secAP.wArrivalAirportRid )
                 AND ( @pArrivalAirportRid IS NULL OR rtnAP.wArrivalAirportRid IS NULL OR @pArrivalAirportRid = rtnAP.wArrivalAirportRid)

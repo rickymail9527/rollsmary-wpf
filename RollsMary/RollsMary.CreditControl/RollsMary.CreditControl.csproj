@@ -92,6 +92,10 @@
     <Reference Include="Microsoft.Practices.ServiceLocation">
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Runtime.Serialization" />
@@ -135,6 +139,7 @@
     <Compile Include="Model\FilterDayModel.cs" />
     <Compile Include="Model\AgentListModel.cs" />
     <Compile Include="Model\CreditControlCreditSummarytInfoModel.cs" />
+    <Compile Include="Model\LyncsonCreditRptLstModel.cs" />
     <Compile Include="Model\FilterLabelModel.cs" />
     <Compile Include="Model\PopupCreditControlListModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
@@ -184,6 +189,8 @@
     <Compile Include="ViewModel\Popup\PopupDocPreviewViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CreditControlDtlViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CreditTabItemViewModel.cs" />
+    <Compile Include="ViewModel\LyncsonCreditRptDtlViewModel.cs" />
+    <Compile Include="ViewModel\LyncsonCreditRptLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\FilterCategoryViewModel.cs" />
     <Compile Include="ViewModel\UserControls\FilterAmountViewModel.cs" />
     <Compile Include="ViewModel\UserControls\FilterDayViewModel.cs" />
@@ -276,6 +283,12 @@
     <Compile Include="View\UserControls\CreditTabItemView.xaml.cs">
       <DependentUpon>CreditTabItemView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\LyncsonCreditRptDtlView.xaml.cs">
+      <DependentUpon>LyncsonCreditRptDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\LyncsonCreditRptLstView.xaml.cs">
+      <DependentUpon>LyncsonCreditRptLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\FilterCategoryView.xaml.cs">
       <DependentUpon>FilterCategoryView.xaml</DependentUpon>
     </Compile>
@@ -298,7 +311,9 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <None Include="app.config" />
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -337,6 +352,9 @@
     </None>
     <None Include="Service References\CreditControlService\CreditControlService9.xsd">
       <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.ActionLyncsonReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentCapitalRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -572,6 +590,12 @@
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetDocumentByRefRidRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetLyncsonReportLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetLyncsonReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetMonthlyInterestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -597,6 +621,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.SetCreditControlTmpCreditRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.SetLyncsonReportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
   </ItemGroup>
@@ -727,6 +754,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\CreditTabItemView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\LyncsonCreditRptDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\LyncsonCreditRptLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -133,64 +133,64 @@ namespace CRM.Data.Infos.IM {
             }
         }
 
-        //public List<string> GetUserRoom(GetUserRoomRt pRt, ref string pMsg) {
-        //    List<string> _rtn;
-        //    try {
-        //        using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
-        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-        //            var query = (from p in _dc.ofConParticipants
-        //                         join c in _dc.ofConversations on p.conversationID equals c.conversationID
-        //                         where c.room != null && p.bareJID != null && p.bareJID.Substring(0, p.bareJID.IndexOf('@')) == pRt.pUserID
-        //                         select c.room).Distinct();
+        public List<string> GetUserRoom(GetUserRoomRt pRt, ref string pMsg) {
+            List<string> _rtn;
+            try {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    var query = (from p in _dc.ofConParticipants
+                                 join c in _dc.ofConversations on p.conversationID equals c.conversationID
+                                 where c.room != null && p.bareJID != null && p.bareJID.Substring(0, p.bareJID.IndexOf('@')) == pRt.pUserID
+                                 select c.room).Distinct();
 
-        //            _rtn = query.ToList();
-        //        }
-        //        return _rtn;
-        //    } catch (System.Exception _ex) {
-        //        pMsg = _ex.Message;
-        //        AcsUtils.WriteEvtLog("GetUserRoom", _ex);
-        //        throw new Exception(_ex.Message);
-        //    }
-        //}
+                    _rtn = query.ToList();
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetUserRoom", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
-        //public void EditMessage(EditMessageRt pRt, ref string pMsg) {
-        //    //string _rtn;
-        //    try {
-        //        using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
-        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        public void EditMessage(EditMessageRt pRt, ref string pMsg) {
+            //string _rtn;
+            try {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-        //            var msg = _dc.ofMessageArchives.Where(x => x.fromJID.StartsWith(pRt.pUserID) && x.body == pRt.pOldMessage)
-        //                .OrderByDescending(x => x.messageID).FirstOrDefault();
-        //            msg.stanza.Replace(pRt.pOldMessage, pRt.pNewMessage);
-        //            msg.body = pRt.pNewMessage;
+                    var msg = _dc.ofMessageArchives.Where(x => x.fromJID.StartsWith(pRt.pUserID) && x.body == pRt.pOldMessage)
+                        .OrderByDescending(x => x.messageID).FirstOrDefault();
+                    msg.stanza.Replace(pRt.pOldMessage, pRt.pNewMessage);
+                    msg.body = pRt.pNewMessage;
 
-        //            _dc.SubmitChanges();
-        //        }
-        //        //return pRt.pNewMessage;
-        //    } catch (System.Exception _ex) {
-        //        pMsg = _ex.Message;
-        //        AcsUtils.WriteEvtLog("EditMessage", _ex);
-        //        throw new Exception(_ex.Message);
-        //    }
-        //}
+                    _dc.SubmitChanges();
+                }
+                //return pRt.pNewMessage;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("EditMessage", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
-        //public void DeleteMessage(EditMessageRt pRt, ref string pMsg) {
-        //    try {
-        //        using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
-        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        public void DeleteMessage(EditMessageRt pRt, ref string pMsg) {
+            try {
+                using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-        //            var msg = _dc.ofMessageArchives.Where(x => x.fromJID.StartsWith(pRt.pUserID) && x.body == pRt.pOldMessage)
-        //                .OrderByDescending(x => x.messageID).FirstOrDefault();
+                    var msg = _dc.ofMessageArchives.Where(x => x.fromJID.StartsWith(pRt.pUserID) && x.body == pRt.pOldMessage)
+                        .OrderByDescending(x => x.messageID).FirstOrDefault();
 
-        //            _dc.ofMessageArchives.DeleteOnSubmit(msg);
+                    _dc.ofMessageArchives.DeleteOnSubmit(msg);
 
-        //            _dc.SubmitChanges();
-        //        }
-        //    } catch (System.Exception _ex) {
-        //        pMsg = _ex.Message;
-        //        AcsUtils.WriteEvtLog("EditMessage", _ex);
-        //        throw new Exception(_ex.Message);
-        //    }
-        //}
+                    _dc.SubmitChanges();
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("EditMessage", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

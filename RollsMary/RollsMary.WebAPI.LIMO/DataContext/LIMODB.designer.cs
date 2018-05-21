@@ -177,11 +177,11 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.LIMO_GetAgentIdentity")]
-		public ISingleResult<LIMO_GetAgentIdentityResult> LIMO_GetAgentIdentity([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pLstUpdDt)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.LIMO_GetCustomerIdentity")]
+		public ISingleResult<LIMO_GetCustomerIdentityResult> LIMO_GetCustomerIdentity([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pLstUpdDt)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLstUpdDt);
-			return ((ISingleResult<LIMO_GetAgentIdentityResult>)(result.ReturnValue));
+			return ((ISingleResult<LIMO_GetCustomerIdentityResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -3443,7 +3443,7 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 		}
 	}
 	
-	public partial class LIMO_GetAgentIdentityResult
+	public partial class LIMO_GetCustomerIdentityResult
 	{
 		
 		private long _RowID;
@@ -3454,6 +3454,8 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 		
 		private string _wType;
 		
+		private string _wValue;
+		
 		private System.DateTime _wCurDateTime;
 		
 		private long _wUpdBy;
@@ -3462,9 +3464,7 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 		
 		private string _wRemark;
 		
-		private System.DateTime _wLstUpdDt;
-		
-		public LIMO_GetAgentIdentityResult()
+		public LIMO_GetCustomerIdentityResult()
 		{
 		}
 		
@@ -3532,6 +3532,22 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wCurDateTime
 		{
@@ -3592,22 +3608,6 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 				if ((this._wRemark != value))
 				{
 					this._wRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLstUpdDt", DbType="DateTime NOT NULL")]
-		public System.DateTime wLstUpdDt
-		{
-			get
-			{
-				return this._wLstUpdDt;
-			}
-			set
-			{
-				if ((this._wLstUpdDt != value))
-				{
-					this._wLstUpdDt = value;
 				}
 			}
 		}

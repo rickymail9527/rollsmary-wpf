@@ -126,8 +126,11 @@
     <Compile Include="Helper\Enum.cs" />
     <Compile Include="Helper\LogUtil.cs" />
     <Compile Include="Helper\Utils.cs" />
+    <Compile Include="Hubs\CRMHub.cs" />
     <Compile Include="Infos\SignalRInfo.cs" />
     <Compile Include="Model\CompleteDeptNotificationModel.cs" />
+    <Compile Include="Model\CRM\AllotmentHotelDailyChangeModel.cs" />
+    <Compile Include="Model\CRM\DeptRespRoomChangeModel.cs" />
     <Compile Include="Model\QuickTranRequestChangeModel.cs" />
     <Compile Include="Model\CustExtRollRequestChangeModel.cs" />
     <Compile Include="Model\CustomerTelebetLogChangeModel.cs" />

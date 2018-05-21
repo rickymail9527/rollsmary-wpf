@@ -106,13 +106,14 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         /// <summary>
         ///  接觸-> 累計約見/需求/投訴
         /// </summary>
-        private UcChartXYStackedBarViewModel _UcChartXYBarContactTypeCntVM;
-        public UcChartXYStackedBarViewModel UcChartXYBarContactTypeCntVM {
+        private UcChartXYStackedBarV2ViewModel _UcChartXYBarContactTypeCntVM;
+        public UcChartXYStackedBarV2ViewModel UcChartXYBarContactTypeCntVM {
             get {
                 if (_UcChartXYBarContactTypeCntVM == null) {
-                    _UcChartXYBarContactTypeCntVM = new UcChartXYStackedBarViewModel() {
+                    _UcChartXYBarContactTypeCntVM = new UcChartXYStackedBarV2ViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_ContactTypeCnt,
                         ColorOptList = MDChartContactColorOptLst.OptionsContactTypeColor,
+                        HorizontalBar = true,
                         AxisXTitle = null,
                         ChartHeight = 400,
                         ChartWidth = 600,
@@ -129,12 +130,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         /// <summary>
         ///  接觸-> 需求及投訴個案
         /// </summary>
-        private UcChartXYStackedBarViewModel _UcChartXYBarAgentComplaintCntVM;
-        public UcChartXYStackedBarViewModel UcChartXYBarAgentComplaintCntVM {
+        private UcChartXYStackedBarV2ViewModel _UcChartXYBarAgentComplaintCntVM;
+        public UcChartXYStackedBarV2ViewModel UcChartXYBarAgentComplaintCntVM {
             get {
                 if (_UcChartXYBarAgentComplaintCntVM == null) {
-                    _UcChartXYBarAgentComplaintCntVM = new UcChartXYStackedBarViewModel() {
+                    _UcChartXYBarAgentComplaintCntVM = new UcChartXYStackedBarV2ViewModel() {
                         ChartTitle = Lang.txtMDChartGroupType_AgentComplaintCnt,
+                        HorizontalBar = true,
                         ChartHeight = 400,
                         ChartWidth = 600,
                         ColorOptList = MDChartContactColorOptLst.OptionsComplaintColor

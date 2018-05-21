@@ -322,6 +322,39 @@ AS
                                                                                     AND tmp.[RowID] > 0 
 
                         END
+
+            ----------------------------------------------------------------------------------------------------
+            -- UPDATE stg.eBookingMisc
+            ----------------------------------------------------------------------------------------------------
+            SELECT
+            	er.wBookingRid, l.wLangCd, 
+            	wItemCd = 'CUST_NAME', wValue = ISNULL(STUFF(
+            			(
+            				SELECT  ',' + CASE WHEN l.wLangCd = 'zh-TW' THEN p.wCName ELSE p.wEName END
+            				FROM    ePassengerDetails pd
+            				        INNER JOIN mPerson p ON pd.wPersonRid = p.RowID AND pd.wStatus = 'A'
+                                    INNER JOIN eBookingRoom r ON pd.wRoomBookingRid >0 AND pd.wRoomBookingRid = r.RowID
+            				WHERE   r.wBookingRid = er.wBookingRid
+            				ORDER BY pd.wUpdDt
+            				FOR XML PATH ('')
+            			), 1,1,''), '')
+            INTO #tmpStaging
+            FROM ePassengerDetails pdOut
+            CROSS JOIN (SELECT wLangCd = 'en-GB' UNION SELECT 'zh-TW') AS l
+            INNER JOIN #sDataSet_SetPassengerDetails tmp ON pdOut.RowID = tmp.RowID
+            INNER JOIN eBookingRoom er ON pdOut.wRoomBookingRid >0 AND pdOut.wRoomBookingRid = er.RowID
+            GROUP BY er.wBookingRid, l.wLangCd;
+            
+            DELETE bm
+            FROM [stg].[eBookingMisc] bm
+            INNER JOIN #tmpStaging tmp ON bm.wBookingRid = tmp.wBookingRid AND bm.wLangCd = tmp.wLangCd AND bm.wItemCd = tmp.wItemCd;
+            
+            INSERT INTO  [stg].[eBookingMisc] (wBookingRid, wLangCd, wItemCd, wValue)
+            SELECT wBookingRid, wLangCd, wItemCd, wValue
+            FROM #tmpStaging;
+            ----------------------------------------------------------------------------------------------------
+            -- END stg.eBookingMisc
+            ----------------------------------------------------------------------------------------------------
 	
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

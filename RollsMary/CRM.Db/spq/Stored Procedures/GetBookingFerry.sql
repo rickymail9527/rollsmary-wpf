@@ -1,76 +1,41 @@
 ﻿CREATE PROCEDURE [spq].[GetBookingFerry]
-    (
-      @pBookingRefRid BIGINT ,
-      @pLangCd VARCHAR(10)
-    )
+(
+    @pRowID BIGINT
+)
 AS
     BEGIN
-	-- SET NOCOUNT ON added to prevent extra result sets from
-	-- interfering with SELECT statements.
         SET NOCOUNT ON;
 
-        IF @@trancount = 0
-            SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
-
-        SET @pLangCd = LOWER(ISNULL(@pLangCd, ''));
-        SET @pBookingRefRid = ISNULL(@pBookingRefRid, 0);
-
-    -- Insert statements for procedure here
-        SELECT  ebf.RowID ,
-                eb.wDebitDt ,
-                ebf.wBookingRid ,
-                eb.wRefNo ,
-                eb.wDebitCounterRid wDebitServiceCounter ,
-                sc.wName AS wDebitServiceCounterName ,
-                eb.wDebitAgentCodeIn wDebitAccount ,
-                eb.wDepositAmt ,
-                daAgent.wAgentCode_Display ,
-                eb.wDebitCustomerRid wDebitClient ,
-                '' AS wDebitClientName ,
-                ebf.wPaymentMethod ,
-                ebf.wTotalAmt ,
-                ebf.wRouteRid ,
-                ebf.wDepartDt ,
-                ebf.wQuantity ,
-                ebf.wClassCd ,
-                ebf.wTicketType ,
-                ebf.wCurrCode ,
-                ebf.wOrderNo ,
-                ebf.wReceiptNo ,
-                ebf.wUnitAmt ,
-                ebf.wSeqNo ,
-                ebf.wExpAmt ,
-                ebf.wCost ,
-                ebf.wRemark ,
-                ebf.wStatus ,
-                ebf.wBookingStatus ,
-                ebf.wUnqualifiedRid ,
-                ebf.wUseBlackCard ,
-                ebf.wWaived ,
-                ebf.wCrtDt ,
-                ebf.wCrtBy ,
-                ebf.wUpdDt ,
-                ebf.wUpdBy ,
-                ebf.wTravelAgencyRid ,
-                CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
-                     ELSE usr.wCName
-                END AS wUpdByCName ,
-                CASE WHEN @pLangCd = 'en-gb' THEN crusr.wName
-                     ELSE crusr.wCName
-                END AS wCreatedByCName ,
-                CASE WHEN r.wIsTwoWay = 'Y'
-                     THEN r.wRouteFrom + '<->' + r.wRouteTo
-                     ELSE r.wRouteFrom + '->' + r.wRouteTo
-                END AS wRoute ,
-                wTicketId
-        FROM    [CRM].[dbo].eBookingFerry ebf
-                INNER JOIN dbo.eBooking eb ON eb.RowID = ebf.wBookingRid
-                INNER JOIN RollsMary.dbo.mAgent daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
-                INNER JOIN dbo.mServiceCounter sc ON sc.RowID = eb.wDebitCounterRid
-                LEFT JOIN dbo.mRoute r ON r.RowID = ebf.wRouteRid
-                LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ebf.wUpdBy
-                LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = ebf.wCrtBy
-        WHERE   ( @pBookingRefRid <= 0
-                  OR @pBookingRefRid = ebf.wBookingRid
-                );
+        SELECT 
+            RowID, 
+            wBookingRid,
+            wClassCd,
+            wTicketType,
+            wPaymentMethod,
+            wRouteRid,
+            wDepartDt,
+            wCurrCode,
+            wExpAmt,
+            wQuantity,
+            wTotalAmt,
+            wCost,
+            wRemark,
+            wCrtDt,
+            wCrtBy,
+            wUpdDt,
+            wUpdBy,
+            wOrderNo,
+            wUnitAmt,
+            wSeqNo,
+            wTicketId,
+            wStatus,
+            wUseBlackCard,
+            wReceiptNo,
+            wBookingStatus,
+            wWaived,
+            wUnqualifiedRid,
+            wTravelAgencyRid,
+            wOldBookingStatus = wBookingStatus -- Update时，Record获取与保存，DB的前后两次状态是否发生变化，如果发生变化，不能Save（可能预订已经被另外一个用户确认过，同时只能有一个用户可以做状态转换保存）
+        FROM dbo.eBookingFerry 
+        WHERE @pRowID = RowID 
     END;

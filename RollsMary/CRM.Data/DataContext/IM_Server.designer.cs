@@ -30,9 +30,15 @@ namespace CRM.Data.DataContext.IMChatDataContext
 		
     #region Extensibility Method Definitions
     partial void OnCreated();
+    partial void InsertofMessageArchive(ofMessageArchive instance);
+    partial void UpdateofMessageArchive(ofMessageArchive instance);
+    partial void DeleteofMessageArchive(ofMessageArchive instance);
     partial void InsertofUserReadMessage(ofUserReadMessage instance);
     partial void UpdateofUserReadMessage(ofUserReadMessage instance);
     partial void DeleteofUserReadMessage(ofUserReadMessage instance);
+    partial void InsertofConversation(ofConversation instance);
+    partial void UpdateofConversation(ofConversation instance);
+    partial void DeleteofConversation(ofConversation instance);
     #endregion
 		
 		public IM_ServerDataContext() : 
@@ -80,11 +86,29 @@ namespace CRM.Data.DataContext.IMChatDataContext
 				return this.GetTable<ofUserReadMessage>();
 			}
 		}
+		
+		public System.Data.Linq.Table<ofConParticipant> ofConParticipants
+		{
+			get
+			{
+				return this.GetTable<ofConParticipant>();
+			}
+		}
+		
+		public System.Data.Linq.Table<ofConversation> ofConversations
+		{
+			get
+			{
+				return this.GetTable<ofConversation>();
+			}
+		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.ofMessageArchive")]
-	public partial class ofMessageArchive
+	public partial class ofMessageArchive : INotifyPropertyChanging, INotifyPropertyChanged
 	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
 		
 		private System.Nullable<long> _messageID;
 		
@@ -104,11 +128,36 @@ namespace CRM.Data.DataContext.IMChatDataContext
 		
 		private string _body;
 		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnmessageIDChanging(System.Nullable<long> value);
+    partial void OnmessageIDChanged();
+    partial void OnconversationIDChanging(long value);
+    partial void OnconversationIDChanged();
+    partial void OnfromJIDChanging(string value);
+    partial void OnfromJIDChanged();
+    partial void OnfromJIDResourceChanging(string value);
+    partial void OnfromJIDResourceChanged();
+    partial void OntoJIDChanging(string value);
+    partial void OntoJIDChanged();
+    partial void OntoJIDResourceChanging(string value);
+    partial void OntoJIDResourceChanged();
+    partial void OnsentDateChanging(long value);
+    partial void OnsentDateChanged();
+    partial void OnstanzaChanging(string value);
+    partial void OnstanzaChanged();
+    partial void OnbodyChanging(string value);
+    partial void OnbodyChanged();
+    #endregion
+		
 		public ofMessageArchive()
 		{
+			OnCreated();
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_messageID", DbType="BigInt")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_messageID", DbType="BigInt", IsPrimaryKey=true)]
 		public System.Nullable<long> messageID
 		{
 			get
@@ -119,7 +168,11 @@ namespace CRM.Data.DataContext.IMChatDataContext
 			{
 				if ((this._messageID != value))
 				{
+					this.OnmessageIDChanging(value);
+					this.SendPropertyChanging();
 					this._messageID = value;
+					this.SendPropertyChanged("messageID");
+					this.OnmessageIDChanged();
 				}
 			}
 		}
@@ -135,7 +188,11 @@ namespace CRM.Data.DataContext.IMChatDataContext
 			{
 				if ((this._conversationID != value))
 				{
+					this.OnconversationIDChanging(value);
+					this.SendPropertyChanging();
 					this._conversationID = value;
+					this.SendPropertyChanged("conversationID");
+					this.OnconversationIDChanged();
 				}
 			}
 		}
@@ -151,7 +208,11 @@ namespace CRM.Data.DataContext.IMChatDataContext
 			{
 				if ((this._fromJID != value))
 				{
+					this.OnfromJIDChanging(value);
+					this.SendPropertyChanging();
 					this._fromJID = value;
+					this.SendPropertyChanged("fromJID");
+					this.OnfromJIDChanged();
 				}
 			}
 		}
@@ -167,7 +228,11 @@ namespace CRM.Data.DataContext.IMChatDataContext
 			{
 				if ((this._fromJIDResource != value))
 				{
+					this.OnfromJIDResourceChanging(value);
+					this.SendPropertyChanging();
 					this._fromJIDResource = value;
+					this.SendPropertyChanged("fromJIDResource");
+					this.OnfromJIDResourceChanged();
 				}
 			}
 		}
@@ -183,7 +248,11 @@ namespace CRM.Data.DataContext.IMChatDataContext
 			{
 				if ((this._toJID != value))
 				{
+					this.OntoJIDChanging(value);
+					this.SendPropertyChanging();
 					this._toJID = value;
+					this.SendPropertyChanged("toJID");
+					this.OntoJIDChanged();
 				}
 			}
 		}
@@ -199,7 +268,11 @@ namespace CRM.Data.DataContext.IMChatDataContext
 			{
 				if ((this._toJIDResource != value))
 				{
+					this.OntoJIDResourceChanging(value);
+					this.SendPropertyChanging();
 					this._toJIDResource = value;
+					this.SendPropertyChanged("toJIDResource");
+					this.OntoJIDResourceChanged();
 				}
 			}
 		}
@@ -215,7 +288,11 @@ namespace CRM.Data.DataContext.IMChatDataContext
 			{
 				if ((this._sentDate != value))
 				{
+					this.OnsentDateChanging(value);
+					this.SendPropertyChanging();
 					this._sentDate = value;
+					this.SendPropertyChanged("sentDate");
+					this.OnsentDateChanged();
 				}
 			}
 		}
@@ -231,7 +308,11 @@ namespace CRM.Data.DataContext.IMChatDataContext
 			{
 				if ((this._stanza != value))
 				{
+					this.OnstanzaChanging(value);
+					this.SendPropertyChanging();
 					this._stanza = value;
+					this.SendPropertyChanged("stanza");
+					this.OnstanzaChanged();
 				}
 			}
 		}
@@ -247,8 +328,32 @@ namespace CRM.Data.DataContext.IMChatDataContext
 			{
 				if ((this._body != value))
 				{
+					this.OnbodyChanging(value);
+					this.SendPropertyChanging();
 					this._body = value;
+					this.SendPropertyChanged("body");
+					this.OnbodyChanged();
 				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
 		}
 	}
@@ -362,6 +467,305 @@ namespace CRM.Data.DataContext.IMChatDataContext
 					this._messageID = value;
 					this.SendPropertyChanged("messageID");
 					this.OnmessageIDChanged();
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.ofConParticipant")]
+	public partial class ofConParticipant
+	{
+		
+		private long _conversationID;
+		
+		private long _joinedDate;
+		
+		private System.Nullable<long> _leftDate;
+		
+		private string _bareJID;
+		
+		private string _jidResource;
+		
+		private string _nickname;
+		
+		public ofConParticipant()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_conversationID", DbType="BigInt NOT NULL")]
+		public long conversationID
+		{
+			get
+			{
+				return this._conversationID;
+			}
+			set
+			{
+				if ((this._conversationID != value))
+				{
+					this._conversationID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_joinedDate", DbType="BigInt NOT NULL")]
+		public long joinedDate
+		{
+			get
+			{
+				return this._joinedDate;
+			}
+			set
+			{
+				if ((this._joinedDate != value))
+				{
+					this._joinedDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_leftDate", DbType="BigInt")]
+		public System.Nullable<long> leftDate
+		{
+			get
+			{
+				return this._leftDate;
+			}
+			set
+			{
+				if ((this._leftDate != value))
+				{
+					this._leftDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_bareJID", DbType="NVarChar(255) NOT NULL", CanBeNull=false)]
+		public string bareJID
+		{
+			get
+			{
+				return this._bareJID;
+			}
+			set
+			{
+				if ((this._bareJID != value))
+				{
+					this._bareJID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_jidResource", DbType="NVarChar(255) NOT NULL", CanBeNull=false)]
+		public string jidResource
+		{
+			get
+			{
+				return this._jidResource;
+			}
+			set
+			{
+				if ((this._jidResource != value))
+				{
+					this._jidResource = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_nickname", DbType="NVarChar(255)")]
+		public string nickname
+		{
+			get
+			{
+				return this._nickname;
+			}
+			set
+			{
+				if ((this._nickname != value))
+				{
+					this._nickname = value;
+				}
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.ofConversation")]
+	public partial class ofConversation : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private long _conversationID;
+		
+		private string _room;
+		
+		private byte _isExternal;
+		
+		private long _startDate;
+		
+		private long _lastActivity;
+		
+		private int _messageCount;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnconversationIDChanging(long value);
+    partial void OnconversationIDChanged();
+    partial void OnroomChanging(string value);
+    partial void OnroomChanged();
+    partial void OnisExternalChanging(byte value);
+    partial void OnisExternalChanged();
+    partial void OnstartDateChanging(long value);
+    partial void OnstartDateChanged();
+    partial void OnlastActivityChanging(long value);
+    partial void OnlastActivityChanged();
+    partial void OnmessageCountChanging(int value);
+    partial void OnmessageCountChanged();
+    #endregion
+		
+		public ofConversation()
+		{
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_conversationID", DbType="BigInt NOT NULL", IsPrimaryKey=true)]
+		public long conversationID
+		{
+			get
+			{
+				return this._conversationID;
+			}
+			set
+			{
+				if ((this._conversationID != value))
+				{
+					this.OnconversationIDChanging(value);
+					this.SendPropertyChanging();
+					this._conversationID = value;
+					this.SendPropertyChanged("conversationID");
+					this.OnconversationIDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_room", DbType="NVarChar(1024)")]
+		public string room
+		{
+			get
+			{
+				return this._room;
+			}
+			set
+			{
+				if ((this._room != value))
+				{
+					this.OnroomChanging(value);
+					this.SendPropertyChanging();
+					this._room = value;
+					this.SendPropertyChanged("room");
+					this.OnroomChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_isExternal", DbType="TinyInt NOT NULL")]
+		public byte isExternal
+		{
+			get
+			{
+				return this._isExternal;
+			}
+			set
+			{
+				if ((this._isExternal != value))
+				{
+					this.OnisExternalChanging(value);
+					this.SendPropertyChanging();
+					this._isExternal = value;
+					this.SendPropertyChanged("isExternal");
+					this.OnisExternalChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_startDate", DbType="BigInt NOT NULL")]
+		public long startDate
+		{
+			get
+			{
+				return this._startDate;
+			}
+			set
+			{
+				if ((this._startDate != value))
+				{
+					this.OnstartDateChanging(value);
+					this.SendPropertyChanging();
+					this._startDate = value;
+					this.SendPropertyChanged("startDate");
+					this.OnstartDateChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_lastActivity", DbType="BigInt NOT NULL")]
+		public long lastActivity
+		{
+			get
+			{
+				return this._lastActivity;
+			}
+			set
+			{
+				if ((this._lastActivity != value))
+				{
+					this.OnlastActivityChanging(value);
+					this.SendPropertyChanging();
+					this._lastActivity = value;
+					this.SendPropertyChanged("lastActivity");
+					this.OnlastActivityChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_messageCount", DbType="Int NOT NULL")]
+		public int messageCount
+		{
+			get
+			{
+				return this._messageCount;
+			}
+			set
+			{
+				if ((this._messageCount != value))
+				{
+					this.OnmessageCountChanging(value);
+					this.SendPropertyChanging();
+					this._messageCount = value;
+					this.SendPropertyChanged("messageCount");
+					this.OnmessageCountChanged();
 				}
 			}
 		}

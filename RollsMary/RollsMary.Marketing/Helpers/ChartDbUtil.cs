@@ -995,9 +995,73 @@ namespace RollsMary.Marketing.Helpers {
                         Lang.txtMDChartTeamAgentRatio, _allRatio);
                     _barDataList.Add(GetNewChartXYBar(_item.wBlacklist_Cnt ?? 0, _barDesc, _item.wLabelTitle, Lang.txtBadDebt));
                 };
-            }
+            } else if (pDataList is List<GetMD_AgentDataAnalysis_V2_MarkerCommResult>) {
+                List<GetMD_AgentDataAnalysis_V2_MarkerCommResult> _tmpDataList = pDataList as List<GetMD_AgentDataAnalysis_V2_MarkerCommResult>;
+                string _barDesc = string.Empty;
+                int? _totalAgent = _tmpDataList.Sum(x => x.wGroupAgentCnt);
+                int? _sumOfAgent = 0;
+                decimal _ratio = 0;
+                List<GetMD_AgentDataAnalysis_V2_MarkerCommResult> displayList = _tmpDataList;
 
-            return _barDataList;
+                //因為介面要每行唔同色..所以先加所有TYPE..
+
+                foreach (var ColorGrp in _tmpDataList.GroupBy(g => g.wFirstGroupCode)) {
+                    _barDataList.Add(GetNewChartXYBar(0, "", "", ColorGrp.FirstOrDefault().wFirstGroupCode + ColorGrp.FirstOrDefault().wSecondGroupCode, ""));
+                }
+                if (wColorCnt > 0 && _barDataList.Count < wColorCnt - 1) {//補充空缺
+                    for (int i = _barDataList.Count; i < wColorCnt - 1; i++)
+                        _barDataList.Add(new ChartXYBarModel() { wGroupTypeCode = "DUMMY_" + i });
+                }
+                _barDataList.Add(GetNewChartXYBar(0, "", "", _tmpDataList.Where(q => q.wSecondGroupCode == "N").Select(s => s.wSecondGroupCode).FirstOrDefault(), ""));
+
+
+                int tenthousand = 10000;
+
+                //Handle Year
+                if (pGroupType == MDChartGroupType.ReturnMCommSet_Year) {
+
+                    //已還錢
+                    List<ChartXYBarModel> barData_Paid = displayList.GroupBy(a => a.wFirstGroupCode).Select(g => new ChartXYBarModel {
+                        //wBarValue = Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD )) == 0 ? replacezero : (Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD / 10000))),
+                        wBarValue = Convert.ToInt32(g.Sum(x => x.wGroupOtherAmtHKD / tenthousand)),
+                        //wBarDesc = (Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD))/ tenthousand).ToString() + "/" + Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) / tenthousand).ToString(),
+                        wBarDesc = (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬已還款" + Environment.NewLine + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD))/tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
+                        wArgumentDesc = g.First().wFirstGroupName,
+                        wGroupTypeCode = "MDChartReturnMCommSet_Year" + g.First().wFirstGroupCode,
+                        wGroupTypeCode2 = "MDChartReturnMCommSet_Year" + g.First().wFirstGroupCode,
+                        wGroupAgentList = string.Join(",", (g.Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty).Split(',').Distinct()).Trim(',')
+                    }).ToList();
+
+                    //未還款
+                    List<ChartXYBarModel> barData_Debt = displayList.GroupBy(a => a.wFirstGroupCode).Select(g => new ChartXYBarModel {
+                        //wBarValue = Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) == 0 ? replacezero : (Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / 10000),
+                        wBarValue = Convert.ToInt32((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand) ,
+                        wBarDesc = ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬未還款" + Environment.NewLine + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
+                        wArgumentDesc = g.First().wFirstGroupName,
+                        wGroupTypeCode = "MDChartReturnMCommSet_Year_1" + g.First().wFirstGroupCode,
+                        wGroupTypeCode2 = "MDChartReturnMCommSet_Year_1" + g.First().wFirstGroupCode,
+
+                        wGroupAgentList = string.Join(",", (g.Select(s => s.wGroupOtherAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty).Split(',').Distinct()).Trim(',')
+
+                    //wGroupAgentList = string.Join(",", g.Select(i => i.wGroupOtherAgentList))
+                }).ToList();
+
+
+                    for (int i = 0; i < barData_Paid.Count; i++) {
+                        ChartXYBarModel data = barData_Paid[i];
+                        _barDataList.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2, data.wGroupAgentList));
+                        data = barData_Debt[i];
+                        _barDataList.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2, data.wGroupAgentList));
+                    }
+                }
+                //Handle Month
+                //if (pGroupType == MDChartGroupType.ReturnMCommSet_Month) {
+
+                //}
+            }
+                
+
+                return _barDataList;
 
         }
 

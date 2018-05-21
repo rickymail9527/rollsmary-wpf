@@ -19940,6 +19940,15 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<char> wIsShareGameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wLastPotentialSMSField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wLastRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wLastStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLeaveRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -20726,6 +20735,45 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wIsShareGameField.Equals(value) != true)) {
                     this.wIsShareGameField = value;
                     this.RaisePropertyChanged("wIsShareGame");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wLastPotentialSMS {
+            get {
+                return this.wLastPotentialSMSField;
+            }
+            set {
+                if ((this.wLastPotentialSMSField.Equals(value) != true)) {
+                    this.wLastPotentialSMSField = value;
+                    this.RaisePropertyChanged("wLastPotentialSMS");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wLastRowID {
+            get {
+                return this.wLastRowIDField;
+            }
+            set {
+                if ((this.wLastRowIDField.Equals(value) != true)) {
+                    this.wLastRowIDField = value;
+                    this.RaisePropertyChanged("wLastRowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wLastStatus {
+            get {
+                return this.wLastStatusField;
+            }
+            set {
+                if ((this.wLastStatusField.Equals(value) != true)) {
+                    this.wLastStatusField = value;
+                    this.RaisePropertyChanged("wLastStatus");
                 }
             }
         }

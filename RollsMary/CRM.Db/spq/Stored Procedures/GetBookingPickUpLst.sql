@@ -148,7 +148,7 @@ AS
                                 END AS wDestinationByName ,
                                 dtAirport.wCity AS wDestinationByCityCode ,
                                 eb.wDepositAmt ,
-                                dbo.fnGetPersonNamesByBookingRid(eb.RowID, @pLangCd) AS wClient ,
+                                wClient = bm.wValue,
                                 CASE WHEN @pLangCd = 'en-gb' THEN daAgent.wEName
                                      ELSE daAgent.wCName
                                 END AS wAgentCodeByName ,
@@ -174,6 +174,7 @@ AS
                                 LEFT JOIN dbo.mTravelAgency ta ON ta.RowID = ps.wTravelAgencyRid
                                 LEFT JOIN dbo.mAirport dpAirport ON dpAirport.RowID = ps.wDepartAirport
                                 LEFT JOIN dbo.mAirport dtAirport ON dtAirport.RowID = ps.wDestination
+                                LEFT JOIN stg.eBookingMisc bm ON bm.wBookingRid = ps.wBookingRid AND bm.wLangCd = @pLangCd AND bm.wItemCd = 'CUST_NAME'
                                 LEFT JOIN @vData_DebitCounterRid v ON v.SelectionItem = eb.wDebitCounterRid
                                 LEFT JOIN @vData_BookingStatus vs ON vs.SelectionItem = ps.wBookingStatus
 						  LEFT JOIN dbo.mEventCode mec ON mec.RowID = eb.wEventCodeRid
@@ -230,5 +231,6 @@ AS
                     CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wRefNo
                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS    
-	FETCH NEXT @pPageSize ROWS ONLY;    
+	FETCH NEXT @pPageSize ROWS ONLY
+    OPTION(RECOMPILE);    
     END;

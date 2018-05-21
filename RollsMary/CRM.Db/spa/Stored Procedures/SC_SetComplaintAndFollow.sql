@@ -14,7 +14,7 @@ AS
 			@pErrCode INT,
 			@pErrMsg NVARCHAR(1000)
 
-	set @pComplaintXML=N'<DataSet><Record RowID="99000000010007" wTranDt="2017-08-21 11:00:04.387064" wAgentCodeIn="1000010180" wComplainantName="華哥"
+	set @pComplaintXML=N'<DataSet><Record RowID="0" wTranDt="2017-08-21 11:00:04.387064" wAgentCodeIn="1000010180" wComplainantName="華哥"
 							wComplainantNickname="" wComplainantTitle="戶主" wComplainantTel="23423" wType="CASINO" wChannel="COMMENT" 
 							wReceivedBy="0" wReceivedLocation="Table 10" wComplainBy="0" wComplainLocation="Table 10" wComplainCompNo="0" 
 							wContent="" wComplaintStatus="UNTREATED" wCancelRemark=""/>
@@ -80,7 +80,8 @@ AS
 			wPersonRid BIGINT, wComplainantNickname NVARCHAR(50), wComplainantTitle NVARCHAR(30), wComplainantTel VARCHAR(100), 
 			wType VARCHAR(30), wChannel VARCHAR(30), wReceivedBy BIGINT, wReceivedDeptCd VARCHAR(30), wReceivedLocation NVARCHAR(30), 
 			wComplainBy BIGINT, wComplainDeptCd VARCHAR(30), wComplainLocation NVARCHAR(30), wComplainCompNo INT, wContent NVARCHAR(2000), 
-			wComplaintStatus VARCHAR(30), wCancelRemark NVARCHAR(500), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT
+			wComplaintStatus VARCHAR(30), wCancelRemark NVARCHAR(500), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT,
+            wIntroduction NVARCHAR(2000)
 	);	
 
         SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
@@ -139,7 +140,7 @@ AS
                 IF NOT EXISTS ( SELECT  *
                                 FROM    RollsMary.dbo.mAgent
                                 WHERE   wAgentCodeIn = @sAgentCodeIn
-                                        AND wStatus = 'A'
+                                        AND wStatus <> 'T'
                                         AND wType = 'AGENT' )
                     BEGIN
                         SET @pErrCode = '3';
@@ -315,10 +316,12 @@ AS
                                     wType ,
                                     wChannel ,
                                     wReceivedBy ,
-                                    wReceivedDeptCd ,
+                                   wReceivedDeptCd = ISNULL(wReceivedDeptCd,'') ,
+
                                     wReceivedLocation ,
                                     wComplainBy ,
-                                    wComplainDeptCd ,
+                                    wComplainDeptCd = ISNULL(wComplainDeptCd,'') ,
+
                                     wComplainLocation ,
                                     wComplainCompNo ,
                                     wContent ,
@@ -329,14 +332,18 @@ AS
                                     wCrtDt = ( CASE WHEN @sActionType = 'I' THEN dbo.fnUTC8Now()
                                                     ELSE wCrtDt
                                                END ) ,
-                                    wCrtBy = ( CASE WHEN @sActionType = 'I' THEN wUpdBy
-                                                    ELSE wCrtBy
+                                    wCrtBy = ( CASE WHEN @sActionType = 'I' THEN ISNULL(wUpdBy,0)
+                                                    ELSE ISNULL(wCrtBy,0)
+
                                                END ) ,
                                     wUpdDt = dbo.fnUTC8Now() ,
-                                    wUpdBy ,
+                                    wUpdBy = ISNULL(wUpdBy,0) ,
+
                                     wStatus = ( CASE WHEN @sActionType = 'I' THEN 'A'
                                                      ELSE wStatus
-                                                END )
+                                                END ),
+						     wIntroduction = ISNULL(wIntroduction, '')
+
                              FROM   #sDataSet_Complaint
                            FOR
                              XML RAW('Record') ,
@@ -375,16 +382,20 @@ AS
                                             wComplaintRid = @sHdrRowID ,
                                             wTranDt = dbo.fnUTC8Now() ,
                                             wFollowBy ,
-                                            wFollowDeptCd ,
+                                            wFollowDeptCd = ISNULL(wFollowDeptCd,'') ,
+
                                             wContent ,
                                             wSolveDt ,
                                             wSolveContent ,
                                             wPreventContent ,
                                             wStatus = 'A' ,
                                             wCrtDt = dbo.fnUTC8Now() ,
-                                            wCrtBy = wUpdBy ,
+                                            wCrtBy = ISNULL(wUpdBy,0) ,
+
                                             wUpdDt = dbo.fnUTC8Now() ,
-                                            wUpdBy 
+                                            wUpdBy = ISNULL(wUpdBy,0)			    
+								  
+
                                      FROM   #sDataSet_Follow
                                      WHERE  ISNULL(RowID, 0) = 0
                                    FOR

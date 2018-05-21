@@ -3550,15 +3550,16 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public async void AgentAuth_SelectionChanged(GetAgentSummary_AgentAuthResult obj) {
-
-            IsBusy = true;
-            UcAgentPhotoVM.wRefRID = obj.RowID;
-            UcAgentIDVM.wRefRID = obj.RowID;
-            UcAgentPassportVM.wRefRID = obj.RowID;
-            UcAgentApplicationVM.wRefRID = obj.RowID;
-            UcAgentSignatureVM.wRefRID = obj.RowID;
-            UcPhotoVM = UcAgentIDVM;
-            IsBusy = false;
+            if (obj != null) {
+                IsBusy = true;
+                UcAgentPhotoVM.wRefRID = obj.RowID;
+                UcAgentIDVM.wRefRID = obj.RowID;
+                UcAgentPassportVM.wRefRID = obj.RowID;
+                UcAgentApplicationVM.wRefRID = obj.RowID;
+                UcAgentSignatureVM.wRefRID = obj.RowID;
+                UcPhotoVM = UcAgentIDVM;
+                IsBusy = false;
+            }
         }
 
         public async void OnAgent_SelectionChanged() {

@@ -328,6 +328,8 @@
         public const string CREDITCONTROL_TMPCREDIT = "CREDITCONTROL_TMPCREDIT";
         public const string CREDITCONTROL_NOTICE = "CREDITCONTROL_NOTICE";
         public const string CREDITCONTROL_APPOINTMENT = "CREDITCONTROL_APPOINTMENT";
+        public const string LYNCSONCREDITRPTLST = "LYNCSONCREDITRPTLST";
+        public const string LYNCSONCREDITRPTDTL = "LYNCSONCREDITRPTDTL";
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
@@ -989,6 +991,7 @@
         public const string UCMDTEAMSTRUCTURE = "UCMDTEAMSTRUCTURE";
         public const string UCMDCHARTDATING = "UCMDCHARTDATING";
         public const string UCMDCHARTDINING = "UCMDCHARTDINING";
+        public const string UCMDCHARTRETURNMCOMM = "UCMDCHARTRETURNMCOMM";
 
         //客戶組別分析
         public const string TEAMANALYSIS = "TEAMANALYSIS";

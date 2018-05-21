@@ -115,7 +115,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         private bool _IsMeetingOrDinner = true;
         public bool IsMeetingOrDinner {
-            get { return IsMember || VisAccountStructure || VisDating || VisDining || VisAchieve == Visibility.Visible || VisMarker == Visibility.Visible || VisPlaceIn || VisContact == Visibility.Visible || VisExcelPerfContact || VisNotStandardContact; }
+            get { return IsMember || VisAccountStructure || VisDating || VisDining || VisAchieve == Visibility.Visible || VisMarker == Visibility.Visible || VisPlaceIn || VisContact == Visibility.Visible || VisExcelPerfContact || VisNotStandardContact || VisReturnMCommSet; }
             set {
                 Set(() => IsMeetingOrDinner, ref _IsMeetingOrDinner, value);
             }
@@ -236,6 +236,12 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => VisNotStandardContact, ref __visNotStandardContact, value); }
         }
 
+        private bool __visReturnMCommSet = false;
+        public bool VisReturnMCommSet {
+            get { return __visReturnMCommSet; }
+            set { Set(() => VisReturnMCommSet, ref __visReturnMCommSet, value); }
+        }
+
         private bool __visChart = true;
         public bool VisChart {
             get { return __visChart; }
@@ -345,6 +351,20 @@ namespace RollsMary.Marketing.ViewModel {
                 return _UcMDChartTeamGroupStructureVM;
             }
         }
+
+        private UcMDChartReturnMCommSetViewModel _UcMDChartReturnMCommSet;
+        public UcMDChartReturnMCommSetViewModel UcMDChartReturnMCommSet {
+            get {
+                if (_UcMDChartReturnMCommSet == null) {
+                    _UcMDChartReturnMCommSet = new UcMDChartReturnMCommSetViewModel() { };
+                    //_UcMDChartTopInfoVM.UcDateVM.wYearMth = LoginInfo.wYearMth;
+                    //_UcMDChartReturnMCommSet.PropertyChanged += _UcMDChartTeamGroupStructureVM_PropertyChanged;
+                }
+                return _UcMDChartReturnMCommSet;
+            }
+        }
+
+
 
         private void _UcMDChartTeamGroupStructureVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "SelectedTeamID" && (VisTeamStructure || VisMemberSpread))
@@ -640,6 +660,17 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => UcCRMRightBarVM, ref _UcCRMRightBarVM, value); }
         }
 
+        private UcMDChartReturnMCommSetViewModel _UcMDChartReturnMCommSetVM;
+        public UcMDChartReturnMCommSetViewModel UcMDChartReturnMCommSetVM {
+            get {
+                if (_UcMDChartReturnMCommSetVM == null && __crmBarV2_OnOff) {
+                    _UcMDChartReturnMCommSetVM = new UcMDChartReturnMCommSetViewModel();
+                }
+                return _UcMDChartReturnMCommSetVM;
+            }
+            set { Set(() => UcMDChartReturnMCommSetVM, ref _UcMDChartReturnMCommSetVM, value); }
+        }
+
         private List<GetTeamListByUsrIdResult> __teamListByUsrIdResultList;
         public List<GetTeamListByUsrIdResult> TeamList {
             get { return __teamListByUsrIdResultList; }
@@ -669,6 +700,13 @@ namespace RollsMary.Marketing.ViewModel {
             }
             set { Set(() => DinnerList, ref __DinnerList, value); }
         }
+
+        private List<GetMD_AgentDataAnalysis_V2_MarkerCommResult> __ReturnMCommissionList;
+        public List<GetMD_AgentDataAnalysis_V2_MarkerCommResult> ReturnMCommissionList {
+            get { return __ReturnMCommissionList; }
+            set { Set(() => ReturnMCommissionList, ref __ReturnMCommissionList, value); }
+        }
+
 
         private List<GetMD_AgentDataAnalysis_V2_Manage_ContactResult> __ContactList;
         public List<GetMD_AgentDataAnalysis_V2_Manage_ContactResult> ContactList {
@@ -791,6 +829,33 @@ namespace RollsMary.Marketing.ViewModel {
             LoadinitDating();
             LoadInitDining();
             LoadinitManageContact();
+            LoadInitReturnMComm();
+        }
+
+        private async Task LoadInitReturnMComm() {
+
+            GetMD_AgentDataAnalysis_V2Rt __request = new GetMD_AgentDataAnalysis_V2Rt() {
+                pUsrRid = UsrRID,
+                pYearMonth = (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "",
+                pLineGrp = LoginInfo.wLineGrp,
+                pRole = Role,
+                pTeamRID = TeamRID
+            };
+
+            try {
+                UcMDChartTopInfoVM.ReturnMCommBusy = true;
+
+                GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp _u = await __repository.GetMD_AgentDataAnalysis_V2_Top_MarkerCommAsync(__request);
+
+                if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
+                    UcMDChartTopInfoVM.wCurYearMthReturnComm = _u.wLst.Select(s => s.wCurYearMthReturnComm).FirstOrDefault() ?? 0;
+                    UcMDChartTopInfoVM.wOutstandingComm = _u.wLst.Select(s => s.wOutstandingComm).FirstOrDefault() ?? 0;
+                }
+            } catch (System.Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            } finally {
+                UcMDChartTopInfoVM.ReturnMCommBusy = false;
+            }
         }
 
         private async Task LoadinitManageContact() {
@@ -838,6 +903,8 @@ namespace RollsMary.Marketing.ViewModel {
                 UcMDChartTopInfoVM.ManageContactBusy = false;
             }
         }
+
+       
 
         private async Task LoadinitDating() {
 
@@ -899,6 +966,35 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+
+        private async Task LoadInitReturnMCommission(long pUsrRid, string pYearMth, string pLineGrp, string pRole, long pTeamRID) {
+            //testing data
+            //GetMD_AgentDataAnalysis_V2_MarkerCommRt __request = new GetMD_AgentDataAnalysis_V2_MarkerCommRt() {
+            //    pUsrRid = 0,
+            //    pYearMth = "201802",
+            //    pLineGrp = "",
+            //    pRole = "LEADER",
+            //    pTeamRID = 0
+            //};
+            GetMD_AgentDataAnalysis_V2_MarkerCommRt __request = new GetMD_AgentDataAnalysis_V2_MarkerCommRt() {
+                pUsrRid = pUsrRid,
+                pYearMth = pYearMth,
+                pLineGrp = pLineGrp,
+                pRole = pRole,
+                pTeamRID = pTeamRID
+            };
+            try {
+                UcMDChartTopInfoVM.DinningBusy = true;
+                GetMD_AgentDataAnalysis_V2_MarkerCommRp _u = await __repository.GetMD_AgentDataAnalysis_V2_MarkerComm(__request);
+                if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
+                    ReturnMCommissionList = _u.wLst.ToList();
+                }
+            } catch (System.Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            } finally {
+                UcMDChartReturnMCommSetVM.IsBusy = false;
+            }
+        }
         private async Task LoadInitDining() {
             GetMD_AgentDataAnalysis_V2Rt __request = new GetMD_AgentDataAnalysis_V2Rt() {
                 pUsrRid = UsrRID,
@@ -956,6 +1052,10 @@ namespace RollsMary.Marketing.ViewModel {
                 UcMDChartTopInfoVM.DinningBusy = false;
             }
         }
+
+
+
+
 
         private void LoadTopInfoData() {
 
@@ -1300,6 +1400,42 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private async void LoadReturnMCommission() {
+             string _agentList;
+            VisReturnMCommSet = true;
+
+            VisFirstPage = true;
+            FirstPageName = FirstPageTitle + Lang.txtRepayMarkerCommissionRate;
+            FirstPageLocation = MDChartGroupType.ReturnMCommSet_Year;
+
+           // VisSecondPage = true;
+            //SecondPageName = Lang.typeStatus_A;
+          //  SecondPageLocation = MDChartGroupType.ReturnMCommSet_Month;
+           // UcMDChartReturnMCommSetVM = new UcMDChartReturnMCommSetViewModel();
+            UcMDChartReturnMCommSetVM.VisActive = true;
+
+            try {
+                UcMDChartReturnMCommSetVM.IsBusy = true;
+                //UcMDChartReturnMCommSetVM.SetRequest(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+                await LoadInitReturnMCommission(UsrRID, (UcMDChartTopInfoVM != null && UcMDChartTopInfoVM.UcDateVM != null) ? UcMDChartTopInfoVM.UcDateVM.wYearMth : "", LoginInfo.wLineGrp, Role, TeamRID);
+                UcMDChartReturnMCommSetVM.LoadData(ReturnMCommissionList);
+
+                if (UcMDChartReturnMCommSetVM.ResultList != null && UcMDChartReturnMCommSetVM.ResultList.Count > 0) {
+                    _agentList = UcMDChartReturnMCommSetVM.ResultList.Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                    _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
+                    UCMDAgentListVM.AgentListStr = _agentList;
+                    UCMDAgentListVM.Title = Lang.txtRepayMarkerCommissionRate;
+                   
+
+                }
+            } catch (System.Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            } finally {
+                UcMDChartReturnMCommSetVM.IsBusy = false;
+            }
+        }
+
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
 
             if (pFunctionCd == "CRMBAR_SCHEDULE" && pActionType == "VIEW") {
@@ -1435,6 +1571,29 @@ namespace RollsMary.Marketing.ViewModel {
 
         private string GetAgentListTitle(string wGroupTypeCode) {
             string _rtn = Lang.txtMDAgentList;
+
+            if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Month")) {
+                if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Month_1")) {
+                    _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Month_1", "");
+                    return Lang.txtRepayMarkerCommissionRate + _rtn.Substring(0,4) + "年" + _rtn.Substring(4, 2) + "月";
+                }
+                if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Month")) {
+                    _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Month", "");
+                    return Lang.txtRepayMarkerCommissionRate + _rtn.Substring(0, 4) + "年" + _rtn.Substring(4, 2) + "月";
+                }
+            }
+
+            if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Year")) {
+                if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Year_1")) {
+                    _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Year_1", "");
+                    return Lang.txtRepayMarkerCommissionRate + _rtn + "年";
+                }
+                if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Year")) {
+                    _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Year", "");
+                    return Lang.txtRepayMarkerCommissionRate + _rtn + "年";
+                }
+            }
+
 
             switch (wGroupTypeCode) {
                 case "ACCOUNTSTRUCTURE":
@@ -2116,6 +2275,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _rtn = Lang.txtEntertainType;
                     break;
 
+                    break;
                 default:
                     _rtn = Lang.txtAgentLst;
                     //_rtn = wGroupTypeCode;
@@ -2270,6 +2430,8 @@ namespace RollsMary.Marketing.ViewModel {
             VisTeamMemberCompare = false;
             VisExcelPerfContact = false;
             VisNotStandardContact = false;
+            VisReturnMCommSet = false;
+
             //Visibility of chart ending
 
             //Visibility of chart/trip tracking beginning
@@ -2530,6 +2692,12 @@ namespace RollsMary.Marketing.ViewModel {
                     LoadNotStandardContact();
                     LoadAgentList();
                     break;
+                case "RETURNMCOMM":
+                    LoadReturnMCommission();
+                    IsMeetingOrDinner = true;
+                    IsShowMemberDtl = false;
+                    LoadAgentList();
+                    break;
             }
 
             if (pParam.ToString() != "MAINCHART" && pParam.ToString() != "FIRSTPAGE" && pParam.ToString() != "SECONDPAGE" && !pParam.ToString().ToUpper().StartsWith("LOCATION")
@@ -2620,6 +2788,10 @@ namespace RollsMary.Marketing.ViewModel {
 
             if (_UcMDChartTeamCompareVM != null) {
                 _UcMDChartTeamCompareVM.Cleanup();
+            }
+
+            if(_UcMDChartReturnMCommSetVM != null) {
+                _UcMDChartReturnMCommSetVM.Cleanup();
             }
         }
 

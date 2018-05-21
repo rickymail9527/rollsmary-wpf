@@ -39,7 +39,7 @@ namespace RollsMary.Core {
                         try {
                             StartListener(LoginInfo.wCompNo.ToString());
                             break;
-                        } catch (Exception _ex) {
+                        } catch (Exception) {
                         } finally {
                             StartConnectionObserver();
 
@@ -88,7 +88,7 @@ namespace RollsMary.Core {
                                 if (!__reconnecting)
                                     RegisterListener();
                             }
-                        } catch (Exception _ex) {
+                        } catch (Exception) {
                         } finally {
                             await Task.Delay(60 * 1000);
                         }
@@ -98,6 +98,8 @@ namespace RollsMary.Core {
                 });
             }
         }
+
+        private IHubProxy _crmHubProxy;
 
         private void StartListener(string pCompNo) {
             if (__connection != null && __connection.State == ConnectionState.Connected)
@@ -144,6 +146,9 @@ namespace RollsMary.Core {
                 __proxy.On<string, List<long>>("pushUpdateRowIDLst", OnPushUpdateRowIDLst);
                 __proxy.On<string, string>("pushUpdateStringKey", OnPushUpdateStringKey);
                 __proxy.On<int>("updateUsersOnlineCount", OnSubcribeChannel);
+
+                _crmHubProxy = __connection.CreateHubProxy("CRMHub");
+                _crmHubProxy.On<string, string>("PushCRMDataChanged", OnCRMDataChanged);
 
                 LogConn("###Connect SignalR " + (SysInfo.mSysTable.Where(w => w.wItemCode == "SIGNAL_R_URL").Select(s => s.wValue).FirstOrDefault() ?? "") + ", group=" + pCompNo + _channelStr);
                 __connection.Start();
@@ -461,6 +466,12 @@ namespace RollsMary.Core {
 
             //__logger.Info(_str);
         }
+
+        #region CRM SignalR
+        private void OnCRMDataChanged(string pQueryName, string pChangedData) {
+            Messenger.Default.Send(new Tuple<string, string>(pQueryName, pChangedData), "CRM");
+        }
+        #endregion
 
         protected virtual void Dispose(bool disposing) {
             if (!__disposed) {

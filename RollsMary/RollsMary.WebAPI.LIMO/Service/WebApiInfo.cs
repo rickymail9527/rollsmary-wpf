@@ -348,11 +348,11 @@ namespace RollsMary.WebAPI.LIMO.Service
         }
 
 
-        public List<LIMO_GetAgentIdentityResult> LIMO_GetAgentIdentity(LIMO_GetAgentIdentityRt pRt, ref string pMsg) {
-            List<LIMO_GetAgentIdentityResult> _rtn = new List<LIMO_GetAgentIdentityResult>();
+        public List<LIMO_GetCustomerIdentityResult> LIMO_GetCustomerIdentity(LIMO_GetCustomerIdentityRt pRt, ref string pMsg) {
+            List<LIMO_GetCustomerIdentityResult> _rtn = new List<LIMO_GetCustomerIdentityResult>();
             try {
                 using (LIMODBDataContext _dc = new LIMODBDataContext(connectionString_api)) {
-                    _rtn = _dc.LIMO_GetAgentIdentity(pRt.LstUpdDt).ToList();
+                    _rtn = _dc.LIMO_GetCustomerIdentity(pRt.LstUpdDt).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
