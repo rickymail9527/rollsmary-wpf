@@ -11,14 +11,10 @@ using RollsMary.Share.Resources;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text.RegularExpressions;
 using System.Windows.Input;
 
 namespace RollsMary.Master.ViewModel {
     public class CompanyDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
-
-
-
         public override void Cleanup() {
             base.Cleanup();
 
@@ -39,7 +35,7 @@ namespace RollsMary.Master.ViewModel {
             SetDtlTitleName(Lang.txtCompanyDtl);
             //@@ ModuleTitle = this.TitleName;
 
-          
+
             base.Set_ViewModel();
         }
 
@@ -347,7 +343,7 @@ namespace RollsMary.Master.ViewModel {
         private void OnAddCompanyCoverageCommand() {
 
             GetCompanyCoverageResult pInput = new GetCompanyCoverageResult() {
-               
+
             };
 
             CreatePopup(typeof(CompanyDtlCompanyCoverageView).Module.Name, typeof(CompanyDtlCompanyCoverageView).FullName, FunctionCd, new ModelBase() {
@@ -356,7 +352,7 @@ namespace RollsMary.Master.ViewModel {
             }, true, ActionType.EDIT);
 
 
-          
+
 
         }
 
@@ -375,9 +371,9 @@ namespace RollsMary.Master.ViewModel {
             };
 
             CreatePopup(typeof(CompanyDtlCompanyCoverageView).Module.Name, typeof(CompanyDtlCompanyCoverageView).FullName, FunctionCd, new ModelBase() {
-                
+
                 bData = pInput
-            }, true, ActionType.EDIT );
+            }, true, ActionType.EDIT);
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
@@ -386,11 +382,12 @@ namespace RollsMary.Master.ViewModel {
                 GetCompanyCoverageResult pOutput = (GetCompanyCoverageResult)(pRtn.bData);
                 if (pOutput.RowID == 0) {
                     // ADD NEW
-                    CompanyCoverage.Add(new GetCompanyCoverageResult() { wCompNo = CompanyResult.wCompNo ,
+                    CompanyCoverage.Add(new GetCompanyCoverageResult() {
+                        wCompNo = CompanyResult.wCompNo,
                         wLatitude = pOutput.wLatitude,
-                    wLongitude = pOutput.wLongitude,
-                    wRadius = pOutput.wRadius
-                });
+                        wLongitude = pOutput.wLongitude,
+                        wRadius = pOutput.wRadius
+                    });
                 } else {
                     foreach (GetCompanyCoverageResult model in CompanyCoverage) {
                         if (model.RowID == pOutput.RowID) {
@@ -400,7 +397,7 @@ namespace RollsMary.Master.ViewModel {
                             break;
                         }
                     }
-                
+
                 }
             }
         }
@@ -452,15 +449,14 @@ namespace RollsMary.Master.ViewModel {
                 }
 
                 if (hashName.Contains(model.wName)) {
-                    ShowMessage(DialogType.Caution, string.Format( Lang.msgNameDuplicate , Lang.wEffectiveRange)) ;
+                    ShowMessage(DialogType.Caution, string.Format(Lang.msgNameDuplicate, Lang.wEffectiveRange));
                     return false;
-                }
-                else {
+                } else {
                     hashName.Add(model.wName);
                 }
 
 
-                if (model.wLatitude> 90 || model.wLatitude <-90 ) {
+                if (model.wLatitude > 90 || model.wLatitude < -90) {
                     ShowMessage(DialogType.Caution, Lang.MsgLatitudeError);
                     return false;
                 }
@@ -468,8 +464,8 @@ namespace RollsMary.Master.ViewModel {
                     ShowMessage(DialogType.Caution, Lang.MsgLongitudeError);
                     return false;
                 }
-                if (model.wRadius <= 0 ) {
-                    ShowMessage(DialogType.Caution,string.Format( Lang.global_msgErrMinLargerThanMax, Lang.wRadius , 0));
+                if (model.wRadius <= 0) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgErrMinLargerThanMax, Lang.wRadius, 0));
                     return false;
                 }
                 //MsgLatitudeError
@@ -479,7 +475,7 @@ namespace RollsMary.Master.ViewModel {
             }
 
             foreach (SMSTelModel model in UsrTel_Display) {
-               if(!IsPhoneNumber(model.wTel)) {
+                if (!IsPhoneNumber(model.wTel)) {
                     //msgTelFormatError
                     ShowMessage(DialogType.Caution, string.Format(Lang.msgTelFormatError, Lang.wTel));
                     return false;
@@ -649,11 +645,11 @@ namespace RollsMary.Master.ViewModel {
 
         private async void LoadCompanyCoverage(int pCode) {
             GetCompanyCoverageLstRp _rp = await _repository.GetCompanyCoverageLst(new GetCompanyCoverageLstRt() {
-                pCompNo = pCode , 
+                pCompNo = pCode,
                 pStatus = 'A'
             });
             if (_rp.msg == "OK") {
-               // VIPMemClubMapping = new DataList<GetCompVIPMembershipClubResult>(_rp.wLst);
+                // VIPMemClubMapping = new DataList<GetCompVIPMembershipClubResult>(_rp.wLst);
 
                 CompanyCoverage = new ObservableCollection<GetCompanyCoverageResult>();
                 foreach (var item in _rp.wLst) {
@@ -755,13 +751,13 @@ namespace RollsMary.Master.ViewModel {
 
             foreach (GetCompanyCoverageResult model in CompanyCoverage) {
                 if (model.RowID == null || model.RowID == 0) {
-                    tmpCompanyCoverageData.Add(new GetCompanyCoverageResult() { RowID = 0, wCompNo = model.wCompNo, wName = model.wName , wLatitude=model.wLatitude , wLongitude = model.wLongitude, wRadius = model.wRadius, wStatus = 'A', wUpdBy = CompanyResult.wUpdBy ?? 0 , RecordState = "I" });
+                    tmpCompanyCoverageData.Add(new GetCompanyCoverageResult() { RowID = 0, wCompNo = model.wCompNo, wName = model.wName, wLatitude = model.wLatitude, wLongitude = model.wLongitude, wRadius = model.wRadius, wStatus = 'A', wUpdBy = CompanyResult.wUpdBy ?? 0, RecordState = "I" });
                 } else {
-                    tmpCompanyCoverageData.Add(new GetCompanyCoverageResult() { RowID = model.RowID, wCompNo = model.wCompNo, wName = model.wName , wLatitude=model.wLatitude , wLongitude = model.wLongitude, wRadius = model.wRadius, wStatus = 'A',wUpdBy = CompanyResult.wUpdBy ?? 0, RecordState = "U" });
+                    tmpCompanyCoverageData.Add(new GetCompanyCoverageResult() { RowID = model.RowID, wCompNo = model.wCompNo, wName = model.wName, wLatitude = model.wLatitude, wLongitude = model.wLongitude, wRadius = model.wRadius, wStatus = 'A', wUpdBy = CompanyResult.wUpdBy ?? 0, RecordState = "U" });
                 }
             }
             foreach (long id in DelCompanyCoverageLst) {
-                tmpCompanyCoverageData.Add(new GetCompanyCoverageResult() { RowID = id , wStatus = 'T', RecordState = "D" });
+                tmpCompanyCoverageData.Add(new GetCompanyCoverageResult() { RowID = id, wStatus = 'T', RecordState = "D" });
             }
 
             CompanyResult.wTel = _wTel;
