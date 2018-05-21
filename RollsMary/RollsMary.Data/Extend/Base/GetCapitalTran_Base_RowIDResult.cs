@@ -38,7 +38,9 @@ namespace RollsMary.Data.DataContext.BaseContext {
             get {
                 switch (wType) {
                     case 'M':
-                        return wAgentCode + Lang.global_txtCapitalTranM;
+                        // OP#18918[綜合理財] 月息單字眼更改 GZ-LitterTask 20180515
+                        //return wAgentCode + Lang.global_txtCapitalTranM;
+                        return wAgentCode + Lang.global_txtGatheringCertification;
                     case 'F':
                         return wAgentCode + Lang.txtCapitalTranF;
                     case 'Y':
@@ -52,7 +54,9 @@ namespace RollsMary.Data.DataContext.BaseContext {
                     case 'O':
                         return wAgentCode + Lang.txtCapitalTranO;
                     default:
-                        return wAgentCode + Lang.global_txtCapitalTranM;
+                        // OP#18918[綜合理財] 月息單字眼更改 GZ-LitterTask 20180515
+                        //return wAgentCode + Lang.global_txtCapitalTranM;
+                        return wAgentCode + Lang.global_txtGatheringCertification;
                 }
             }
             set { }

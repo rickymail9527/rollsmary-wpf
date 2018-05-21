@@ -1,20 +1,18 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
-using RollsMary.Data.DataContext.CRMWebApiContext;
-using RollsMary.Data.DataContext.WebApiContext;
-using RollsMary.Data.Helpers;
 using RollsMary.Data.Infos.IVR;
 using RollsMary.Data.Infos.SMS;
-using RollsMary.Data.Infos.WebApi;
 using RollsMary.Data.RequestModels.SMS;
-using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Models.SMS;
-using RollsMary.WebAPI.SC.DataContext;
+using RollsMary.WebAPI.SC.DataContext.ApiSCDataContext;
+using RollsMary.WebAPI.SC.DataContext.CRMApiSCDataContext;
+using RollsMary.WebAPI.SC.DataContext.RequestModel;
 using RollsMary.WebAPI.SC.Models;
+using RollsMary.WebAPI.SC.Models.RequestModel;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -22,14 +20,14 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Web.Http;
 using System.Xml.Linq;
-
 
 namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
     public class ApiSCController : ApiController {
-        WebApiInfo _webApiInfo = new WebApiInfo();
+        Service.WebApiInfo _webApiInfo = new Service.WebApiInfo();
         SMSInfo _smsInfo = new SMSInfo();
         IVRInfo _IVRInfo = new IVRInfo();
 
@@ -484,13 +482,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                         SC_GetTelRequestResult _tr = _webApiInfo.SC_GetTelRequest(_guid, ref _SC_GetTelErrCode, ref _SC_GetTelErrMsg);
 
-                        if (_SC_GetTelErrCode == 0) {
+                        if (_SC_GetTelErrCode == 0 && _tr != null) {
                             UpdateStatusModel _model = new UpdateStatusModel() {
-                                guid = _guid
-                                , type = "CISCO"
-                                , tel_ext = _tr.wTelExt_In
-                                , datetime = DateTime.Now
-                                , status = __errNo == 9999 ? "1000" : "1200"
+                                guid = _guid,
+                                type = "CISCO",
+                                tel_ext = _tr.wTelExt_In,
+                                datetime = DateTime.Now,
+                                status = __errNo == 9999 ? "1000" : "1200"
 
                             };
 
@@ -787,6 +785,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                                       type = (EXP_TYPE)Enum.Parse(typeof(EXP_TYPE), q.type, true),
                                                       unit = q.unit,
                                                       unitPrice = q.unitPrice,
+                                                      voucherNo = q.voucherNo,
                                                       referenceNo = q.referenceNo,
                                                       debitAmount = q.debitAmount,
                                                       expenseAmount = q.expenseAmount,
@@ -841,7 +840,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                     _IPAD3BOpostrt.wAccountType = _agent.FirstOrDefault().wAccountType;
                                     _IPAD3BOpostrt.wLanguage = _agent.FirstOrDefault().wLang1;
 
-                                    Ipad3BoUtils _postIpad3BO = new Ipad3BoUtils();
+                                    Data.Helpers.Ipad3BoUtils _postIpad3BO = new Data.Helpers.Ipad3BoUtils();
                                     _postIpad3BO.SC_Ipad3Bo_PostAgentPasswordAction(_IPAD3BOpostrt, ref __errNo, ref __errMsg);
 
                                     _rtn.wMsgNo = __errNo ?? 0;
@@ -893,13 +892,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 } else {
                     SC_GetTelRequestResult _tr = _webApiInfo.SC_GetTelRequest(_guid, ref _SC_GetTelErrCode, ref _SC_GetTelErrMsg);
 
-                    if (_SC_GetTelErrCode == 0) {
+                    if (_SC_GetTelErrCode == 0 && _tr != null) {
                         UpdateStatusModel _model = new UpdateStatusModel() {
-                            guid = _guid
-                            , type = "CISCO"
-                            , tel_ext = _tr.wTelExt_In
-                            , datetime = DateTime.Now
-                            , status = "1000"  // Close Guid 
+                            guid = _guid,
+                            type = "CISCO",
+                            tel_ext = _tr.wTelExt_In,
+                            datetime = DateTime.Now,
+                            status = "1000"  // Close Guid 
 
                         };
 
@@ -968,7 +967,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         } else {
                             if (_resultLst.Count > 0) {
                                 SC_SetResetOTPResult _rec = _resultLst.FirstOrDefault();
-                                SetTransferSMSRt _smsRt = new SetTransferSMSRt() {
+                                Data.RequestModels.SMS.SetTransferSMSRt _smsRt = new Data.RequestModels.SMS.SetTransferSMSRt() {
                                     pTelNo = "+" + _rec.wDial_Code + "-" + _rec.wTel,
                                     pAgentCodeIn = _rec.wAgentCodeIn,
                                     pResult = _resultLst.FirstOrDefault().wOneTimePassword,
@@ -1361,8 +1360,15 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     _isValid = false;
                 }
                 if (_isValid) {
-                    List<SC_GetAdviceAndReqResult> _hdrLst = _webApiInfo.SC_GetAdviceAndReq(_rp, ref __errNo, ref __errMsg);
-                    if (_hdrLst != null) {
+                    var Task1 = new Task<List<SC_GetAdviceAndReqResult>>(() => _webApiInfo.SC_GetAdviceAndReq(_rp, ref __errNo, ref __errMsg));
+                    var Task2 = new Task<List<SC_GetTaskSheetByRelatedRidResult>>(() => _webApiInfo.SC_GetTaskSheetByRelatedRid((new SC_GetTaskSheetByRelatedRidRt() { pRelatedRid = _rp.RowID, pRelatedType = "eAdvice" }), ref __errNo, ref __errMsg));
+                    Task1.Start();
+                    Task2.Start();
+                    Task.WaitAll(Task1, Task2);
+                    List<SC_GetAdviceAndReqResult> _hdrLst = Task1.Result;
+                    List<SC_GetTaskSheetByRelatedRidResult> _dtlLst = Task2.Result;
+
+                    if (_hdrLst != null && _hdrLst.Count > 0) {
                         SC_GetAdviceAndReqResult hdr = _hdrLst.FirstOrDefault();
                         _rtn.Advice_Req_Data.Add(new AdviceReqList_Data() {
                             RowID = hdr.RowID,
@@ -1378,7 +1384,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wAdviceStatus = hdr.wAdviceStatus
                         });
 
-                        List<SC_GetTaskSheetByRelatedRidResult> _dtlLst = _webApiInfo.SC_GetTaskSheetByRelatedRid((new SC_GetTaskSheetByRelatedRidRt() { pRelatedRid = _rp.RowID, pRelatedType = "eAdvice" }), ref __errNo, ref __errMsg);
+
                         if (_dtlLst != null && _dtlLst.Count > 0) {
                             foreach (SC_GetTaskSheetByRelatedRidResult _rc in _dtlLst) {
                                 _rtn.TaskSheet_Data.Add(new TaskSheetList_Data() {
@@ -1428,7 +1434,14 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     _isValid = false;
                 }
                 if (_isValid) {
-                    List<SC_GetComplaintResult> _hdrLst = _webApiInfo.SC_GetComplaint(_rp, ref __errNo, ref __errMsg);
+                    var Task1 = new Task<List<SC_GetComplaintResult>>(() => _webApiInfo.SC_GetComplaint(_rp, ref __errNo, ref __errMsg));
+                    var Task2 = new Task<List<SC_GetComplaintFollowByComplaintRidResult>>(() => _webApiInfo.SC_GetComplaintFollowByComplaintRid((new SC_GetComplaintFollowByComplaintRidRt() { pComplaintRid = _rp.RowID }), ref __errNo, ref __errMsg));
+                    Task1.Start();
+                    Task2.Start();
+                    Task.WaitAll(Task1, Task2);
+                    List<SC_GetComplaintResult> _hdrLst = Task1.Result;
+                    List<SC_GetComplaintFollowByComplaintRidResult> _dtlLst = Task2.Result;
+
                     if (_hdrLst != null) {
                         SC_GetComplaintResult hdr = _hdrLst.FirstOrDefault();
                         _rtn.Complaint_Data.Add(new ComplaintList_Data() {
@@ -1452,10 +1465,11 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wContent = hdr.wContent,
                             wComplaintStatus = hdr.wComplaintStatus,
                             wCancelRemark = hdr.wCancelRemark,
-                            wUpdBy = hdr.wUpdBy
+                            wUpdBy = hdr.wUpdBy,
+                            wIntroduction = hdr.wIntroduction
                         });
 
-                        List<SC_GetComplaintFollowByComplaintRidResult> _dtlLst = _webApiInfo.SC_GetComplaintFollowByComplaintRid((new SC_GetComplaintFollowByComplaintRidRt() { pComplaintRid = _rp.RowID }), ref __errNo, ref __errMsg);
+
                         if (_dtlLst != null && _dtlLst.Count > 0) {
                             foreach (SC_GetComplaintFollowByComplaintRidResult _rc in _dtlLst) {
                                 _rtn.Follow_Data.Add(new FollowList_Data() {
@@ -1486,6 +1500,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             }
             return _rtn;
         }
+
+
         /// <summary>
         /// 3.1 Set Group Advice And Requirement (CRM) 集團意見及需求
         /// </summary>
@@ -1863,7 +1879,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         //}
 
         /// <summary>
-        /// 1.5 Reset Agent Lock 解封轉賬IVR密碼錯三次功能
+        /// 4.1 Reset Agent Lock 解封轉賬IVR密碼錯三次功能
         /// </summary>
         /// <param name="pData"></param>
         /// <returns></returns>
@@ -1936,8 +1952,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 _rp.wMsg = "UNAUTHORIZED_INSERT";
             } else {
                 try {
-                    using (SCDataContext _dc = new SCDataContext(__cs)) {
-                        _dc.SC_SetExpTran(pRt.acsRowId, pRt.referenceNo, pRt.compNo, pRt.agentCodeIn, pRt.customerName, pRt.expenseDatetime, pRt.type.ToString(), pRt.unit, pRt.unitPrice, pRt.debitAmount, pRt.expenseAmount, pRt.remark, pRt.expCategory.ToString(), pRt.dataSource, pRt.operation.ToString(), pRt.acsRefundRid, ref _rtnRowId, ref _rtnErrCd, ref _rtnMsg);
+                    using (ApiSCDataContext _dc = new ApiSCDataContext(__cs)) {
+                        _dc.SC_SetExpTran(pRt.acsRowId, pRt.referenceNo, pRt.voucherNo, pRt.compNo, pRt.agentCodeIn, pRt.customerName, pRt.debitDate, pRt.expenseDatetime, pRt.type.ToString(), pRt.unit, pRt.unitPrice, pRt.debitAmount, pRt.expenseAmount, pRt.remark, pRt.expCategory.ToString(), pRt.dataSource, pRt.operation.ToString(), pRt.acsRefundRid, ref _rtnRowId, ref _rtnErrCd, ref _rtnMsg);
                     }
 
                     if (_rtnErrCd == 0) {
@@ -1957,6 +1973,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             }
             return _rp;
         }
+
 
         private string Convert_10K(decimal? pvalue) {
             return ((decimal)new Amount10kConvertor().Convert(pvalue ?? 0, null, null, null)).ToString(ConstantString.STR_AMT_FORMAT);

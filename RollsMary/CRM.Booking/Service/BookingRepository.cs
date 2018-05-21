@@ -51,61 +51,35 @@ namespace CRM.Booking.Service {
         #endregion Shop
 
         #region ShowTicket
-
-        /// <summary>
-        /// Get Show ticket detail.
-        /// </summary>
-        /// <param name="pRt"></param>
-        /// <returns></returns>
-        public GetBookingShowTicketRp GetShowTicketBooking(GetBookingShowTicketRt pRt) {
+        public GetBookingShowByBookingRidRp GetBookingShowByBookingRid(GetBookingShowByBookingRidRt pRt) {
             using (var _client = CreateClient()) {
-                return _client.GetShowTicketBooking(pRt);
+                return _client.GetBookingShowByBookingRid(pRt);
             }
         }
 
-        public GetBookingShowTicketLstRp GetShowTicketBookingLst(GetBookingShowTicketLstRt pRt) {
+        public GetBookingShowByTravelPkgRidRp GetBookingShowByTravelPkgRid(GetBookingShowByTravelPkgRidRt pRt) {
             using (var _client = CreateClient()) {
-                return _client.GetShowTicketBookingLst(pRt);
+                return _client.GetBookingShowByTravelPkgRid(pRt);
             }
         }
 
+        public GetBookingShowLstRp GetBookingShowLst(GetBookingShowLstRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetBookingShowLst(pRt);
+            }
+        }
 
         public ActionBookingShowTicketRp ActionBookingShowTicket(ActionBookingShowTicketRt pRt, ActionType pType) {
-            ActionBookingShowTicketRp _rtn = new ActionBookingShowTicketRp();
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.ActionBookingShowTicket(pRt, pType);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.ActionBookingShowTicket(pRt, pType);
             }
-            return _rtn;
         }
 
         public GetShowTicketPriceByBookingShowIdRp GetShowTicketPriceByBookingShowID(GetShowTicketPriceByBookingShowIdRt pRt) {
-            GetShowTicketPriceByBookingShowIdRp _rtn = new GetShowTicketPriceByBookingShowIdRp();
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetShowTicketPriceByBookingShowID(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetShowTicketPriceByBookingShowID(pRt);
             }
-            return _rtn;
         }
-
-        public async Task<GetShowTicketPriceByBookingShowIdRp> GetShowTicketPriceByBookingShowIDAsync(GetShowTicketPriceByBookingShowIdRt pRt) {
-            GetShowTicketPriceByBookingShowIdRp _rtn = new GetShowTicketPriceByBookingShowIdRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetShowTicketPriceByBookingShowIDAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
         #endregion ShowTicket
 
         #region LeadingBooking
@@ -881,21 +855,21 @@ namespace CRM.Booking.Service {
         /// </summary>
         /// <param name="getBookingAirTicketRt"></param>
         /// <returns></returns>
-        public GetBookingAirTicketRp GetBookingAirTicket(GetBookingAirTicketRt getBookingAirTicketRt) {
-            GetBookingAirTicketRp _rtn = new GetBookingAirTicketRp();
+        public GetBookingAirTicketByBookingRidRp GetBookingAirTicketByBookingRid(GetBookingAirTicketByBookingRidRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetBookingAirTicket(getBookingAirTicketRt);
-                } catch {
-                    throw;
-                }
+                return _client.GetBookingAirTicketByBookingRid(pRt);
             }
-            return _rtn;
         }
 
-        public GetBookingAirTicketLstRp GetBookingAirTicketLst(GetBookingAirTicketLstRt getBookingAirTicketRt) {
+        public GetBookingAirTicketByTravelPkgRidRp GetBookingAirTicketByTravelPkgRid(GetBookingAirTicketByTravelPkgRidRt pRt) {
             using (var _client = CreateClient()) {
-                return _client.GetBookingAirTicketLst(getBookingAirTicketRt);
+                return _client.GetBookingAirTicketByTravelPkgRid(pRt);
+            }
+        }
+
+        public GetBookingAirTicketLstRp GetBookingAirTicketLst(GetBookingAirTicketLstRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetBookingAirTicketLst(pRt);
             }
         }
 
@@ -949,7 +923,7 @@ namespace CRM.Booking.Service {
 
         #region "Visa Repository"
 
-        public ActionBookingVisaRp ActionBookingVisaListResult(ActionBookingVisaRt pActionBookingVisaRt, long bookingId, ActionType pActionType) {
+        public ActionBookingVisaRp ActionBookingVisa(ActionBookingVisaRt pActionBookingVisaRt, long bookingId, ActionType pActionType) {
             ActionBookingVisaRp _rtn = new ActionBookingVisaRp();
             using (var _client = CreateClient()) {
                 try {
@@ -2072,51 +2046,16 @@ namespace CRM.Booking.Service {
 
         #region Booking Travel Package
 
-        public async Task<GetBookingTravelPackageRp> GetBookingTravelPackageAsync(GetBookingTravelPackageRt getBookingTravelPackageRt) {
-            GetBookingTravelPackageRp _rtn = new GetBookingTravelPackageRp();
+        public GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageLstRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBookingTravelPackageAsync(getBookingTravelPackageRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetBookingTravelPackageLst(pRt);
             }
-            return _rtn;
         }
 
-        public async Task<GetBookingTravelPackageLstRp> GetBookingTravelPackageLstAsync(GetBookingTravelPackageRt getBookingTravelPackageRt) {
-            GetBookingTravelPackageLstRp _rtn = new GetBookingTravelPackageLstRp();
+        public GetBookingTravelPackageByBookingRidRp GetBookingTravelPackageByBookingRid(GetBookingTravelPackageByBookingRidRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetBookingTravelPackageLstAsync(getBookingTravelPackageRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetBookingTravelPackageByBookingRid(pRt);
             }
-            return _rtn;
-        }
-        public GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageRt getBookingTravelPackageRt) {
-            GetBookingTravelPackageLstRp _rtn = new GetBookingTravelPackageLstRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetBookingTravelPackageLst(getBookingTravelPackageRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt) {
-            GetBookingTravelPackageRp _rtn = new GetBookingTravelPackageRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetBookingTravelPackage(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
         }
 
         public async Task<GetHeliDetailsByPackageIdRp> GetHeliDetailsByPackageIdAsync(GetHeliDetailsByPackageIdRt getHeliDetailsByPackageIdRt) {
@@ -2160,54 +2099,6 @@ namespace CRM.Booking.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetBookingTourDetailsByPackageId(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetAirTicketDetailsByPackageIdRp> GetAirTicketDetailsByPackageIdAsync(GetAirTicketDetailsByPackageIdRt getAirTicketDetailsByPackageIdRt) {
-            GetAirTicketDetailsByPackageIdRp _rtn = new GetAirTicketDetailsByPackageIdRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetAirTicketDetailsByPackageIdAsync(getAirTicketDetailsByPackageIdRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetAirTicketDetailsByPackageIdRp GetAirTicketDetailsByPackageId(GetAirTicketDetailsByPackageIdRt pRt) {
-            GetAirTicketDetailsByPackageIdRp _rtn = new GetAirTicketDetailsByPackageIdRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetAirTicketDetailsByPackageId(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetShowTicketBookingDetailsByPkgIdRp> GetShowTicketBookingDetailsByPkgIdAsync(GetShowTicketBookingDetailsByPkgIdRt getShowTicketBookingDetailsByPkgIdRt) {
-            GetShowTicketBookingDetailsByPkgIdRp _rtn = new GetShowTicketBookingDetailsByPkgIdRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetShowTicketBookingDetailsByPkgIdAsync(getShowTicketBookingDetailsByPkgIdRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetShowTicketBookingDetailsByPkgIdRp GetShowTicketBookingDetailsByPkgId(GetShowTicketBookingDetailsByPkgIdRt pRt) {
-            GetShowTicketBookingDetailsByPkgIdRp _rtn = new GetShowTicketBookingDetailsByPkgIdRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetShowTicketBookingDetailsByPkgId(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

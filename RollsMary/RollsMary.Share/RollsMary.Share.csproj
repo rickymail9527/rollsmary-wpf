@@ -99,13 +99,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class\CustomHttpBinding.cs" />
-    <Compile Include="Behavior\GroupBehavior.cs" />
-    <Compile Include="Behavior\SortAdorner.cs" />
-    <Compile Include="Behavior\SortBehavior.cs" />
-    <Compile Include="Behavior\SortButton.xaml.cs">
+    <Compile Include="Behavior\SortBehavior\SortAdorner.cs" />
+    <Compile Include="Behavior\SortBehavior\SortBehavior.cs" />
+    <Compile Include="Behavior\SortBehavior\SortButton.xaml.cs">
       <!--<DependentUpon>SortButton.xaml</DependentUpon>-->
     </Compile>
-    <Compile Include="Behavior\SortMethod.cs" />
     <Compile Include="Class\DataList.cs" />
     <Compile Include="Global\Constants\SMSTemplateType.cs" />
     <Compile Include="Global\Constants\Enum.cs" />
@@ -132,6 +130,8 @@
     <Compile Include="Global\OptionLst\HasNotOptLst.cs" />
     <Compile Include="Global\OptionLst\IntermediaryGamingYearsOptLst.cs" />
     <Compile Include="Global\OptionLst\IsApprovedOptLst.cs" />
+    <Compile Include="Global\OptionLst\LyncsonCreditRpStatusLst.cs" />
+    <Compile Include="Global\OptionLst\LyncsonCreditRpTypeLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDCharIOURtnRatioColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartCreditColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartNoOfDaysColorOptLst.cs" />
@@ -149,7 +149,12 @@
     <Compile Include="Global\OptionLst\ScaleOptLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
     <Compile Include="Global\OptionLst\RoleTargetTypeLst.cs" />
+    <Compile Include="Global\OptionLst\SpecialAgentCagegoryOptLst.cs" />
     <Compile Include="Global\OptionLst\SettleInstantCardTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelbAgentWalletActionTypeLst.cs" />
+    <Compile Include="Global\OptionLst\TelbAgentWalletCapitalTypeLst.cs" />
+    <Compile Include="Global\OptionLst\TelbAgentWalletStatusLst.cs" />
+    <Compile Include="Global\OptionLst\TelbAgentWalletTranTypeLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
     <Compile Include="Global\OptionLst\MDTeamLst.cs" />
     <Compile Include="Global\OptionLst\AgentMDTypeLst.cs" />
@@ -727,6 +732,7 @@
     <Compile Include="Helper\XmlUtil.cs" />
     <Compile Include="Models\AgentAccountTypeOption.cs" />
     <Compile Include="Models\AgentFollowImportModel.cs" />
+    <Compile Include="Models\AgentIdentifyUpdateModel.cs" />
     <Compile Include="Models\BPlayModel.cs" />
     <Compile Include="Models\Chart\ChartPieDisplayModel.cs" />
     <Compile Include="Models\Chart\ChartPieModel.cs" />
@@ -832,11 +838,14 @@
     <Compile Include="Models\SMS\GetOperateTranDtl_PLACEModel.cs" />
     <Compile Include="Models\SMS\SetSMSCentreModel.cs" />
     <Compile Include="Models\SMS\SetSMSPreviewModel.cs" />
+    <Compile Include="Models\SMS\SMSAccountTypeUpDownV2Model.cs" />
     <Compile Include="Models\SMS\SMSAgentAuthModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowUpdModel.cs" />
     <Compile Include="Models\SMS\SMSAgentTranLogModel.cs" />
+    <Compile Include="Models\SMS\SMSAgentWelcomeLvl4To9Model.cs" />
     <Compile Include="Models\SMS\SMSAgentWelcomeUpNoticeModel.cs" />
+    <Compile Include="Models\SMS\SMSBirthDayRemindModel.cs" />
     <Compile Include="Models\SMS\SMSCentreIOUAmountModel.cs" />
     <Compile Include="Models\SMS\SMSCentreModel.cs" />
     <Compile Include="Models\SMS\SMSCreditPresetModel.cs" />
@@ -844,17 +853,21 @@
     <Compile Include="Models\SMS\SMSEasyBetAgentDaily_CustModel.cs" />
     <Compile Include="Models\SMS\SMSForeignTranDtlModel.cs" />
     <Compile Include="Models\SMS\SMSFirstRollFollowModel.cs" />
+    <Compile Include="Models\SMS\SMSIntroduceFollowStaffModel.cs" />
     <Compile Include="Models\SMS\SMSIOUWarnOneDayToOverdueModel.cs" />
     <Compile Include="Models\SMS\SMSOneTimePWModel.cs" />
     <Compile Include="Models\SMS\SMSOutStoreLimitModel.cs" />
     <Compile Include="Models\SMS\SMSOperateCustStatusModel.cs" />
     <Compile Include="Models\SMS\SMSOperateShareTelModel.cs" />
+    <Compile Include="Models\SMS\SMSSpecialAgentCategoryModel.cs" />
     <Compile Include="Models\SMS\SMSTelBetStartModel.cs" />
     <Compile Include="Models\SMS\SMSSettleTranComplexModel.cs" />
     <Compile Include="Models\SMS\SMSTelbAgentDailySumModel.cs" />
     <Compile Include="Models\SMS\SMSEasyBetAgentDailyModel.cs" />
+    <Compile Include="Models\SMS\SMSTelebetAgentWalletModel.cs" />
     <Compile Include="Models\SMS\SMSTelebetFundInModel.cs" />
     <Compile Include="Models\SMS\SMSTransferCentreModel.cs" />
+    <Compile Include="Models\SMS\SMSWinLossTripModel.cs" />
     <Compile Include="Models\SqlParamModel.cs" />
     <Compile Include="Models\LocationCodeToTitleModel.cs" />
     <Compile Include="Models\ModelBase.cs" />
@@ -862,6 +875,7 @@
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
     <Compile Include="Models\SysTableTypeModel.cs" />
+    <Compile Include="Models\TransferModelExtend.cs" />
     <Compile Include="Models\TypeKeyTaskModel.cs" />
     <Compile Include="Models\RollComboModel.cs" />
     <Compile Include="Models\ManilaCompRollComboModel.cs" />
@@ -1477,7 +1491,9 @@
     <Resource Include="Resources\Images\Card_G.png" />
     <Resource Include="Resources\Images\Card_S.png" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="Resources\Images\CRMBarImage\datepicker-icon.png" />
+  </ItemGroup>
   <ItemGroup>
     <Page Include="Themes\Generic.xaml">
       <Generator>MSBuild:Compile</Generator>

@@ -86,6 +86,7 @@ namespace CRM.Booking.ViewModel {
         private IBookingRepository __repository;
         private string __nonceGuid = Guid.NewGuid().ToString();
         private string __original_Status = string.Empty;
+        private bool __isClickChangeOrder = false;
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
@@ -1166,7 +1167,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (ActionBookingPrivatePlaneResultData?.pBookingPrivatePlaneResult?.wTravelAgencyRid > 0) {
-                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst(isIncludeTerminate: true);
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgency.GetPrivatePlaneTicTravelAgencyLst(true);
                 SelectedTravelSupplier = _supplierLst.FirstOrDefault(item => item.Key == ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wTravelAgencyRid.ToString());
             }
 
@@ -1356,7 +1357,7 @@ namespace CRM.Booking.ViewModel {
                     OnDeleteAdditionalExpenseData(pParam.bData as AdditionalExpensesDetails);
                     break;
 
-                case "BOOKINGCHECKINPASSENGERLST":
+                case "PRIVATEPLANETICKETBOOKINGDTL":
                     OnDeletePassengerInfoData(pParam.bData as GetPassengerDetailsByBookingId_BookingResult);
                     break;
 
@@ -1385,6 +1386,7 @@ namespace CRM.Booking.ViewModel {
                 //ActionBookingPrivatePlaneResultData.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
                 ActionBookingPrivatePlaneResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionBookingPrivatePlaneResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionBookingPrivatePlaneResultData.pBookingResult.wBookingStatus = "DL";
 
                 _rt = ActionBookingPrivatePlaneResultData;
                 _rt.bActionType = 'D';
@@ -1460,6 +1462,7 @@ namespace CRM.Booking.ViewModel {
 
                 case "CHANGEORDER":
                     IsEnableFlightDetail = true;
+                    __isClickChangeOrder = true;
                     if (PrivatePlaneBookingStatus != PRIVATE_PLANE_STATUS.CHANGE_ORDER) {
                         ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus = PrivatePlaneBookingStatus = PRIVATE_PLANE_STATUS.CHANGE_ORDER;
                         StatusText = GetStatusText(PrivatePlaneBookingStatus);
@@ -1546,10 +1549,10 @@ namespace CRM.Booking.ViewModel {
                 case "CONFIRMPAYMENT":
                     if (PrivatePlaneBookingStatus == PRIVATE_PLANE_STATUS.CHANGE_ORDER) {
                         if (MessageBox.Show(Lang.msg_ConfirmChange, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
+                            Set_CommandEnable(CommandLst.SaveCommand, true);
                             if (MessageBox.Show(Lang.Msg_ChangeOrderAddAdditionExpConf, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                                 AdditionalDetailsCmd(true);
                             }
-                            Set_CommandEnable(CommandLst.SaveCommand, true);
                             ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus = PrivatePlaneBookingStatus = PRIVATE_PLANE_STATUS.COMPLETED;
                             StatusText = GetStatusText(PrivatePlaneBookingStatus);
                             UcStrCounterAndAccountVM.wDepositAmt = 0;
@@ -1740,7 +1743,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetPrivatePlaneTicTravelAgencyLst(false);
         }
 
         private ObservableCollection<Option> LoadAirportList() {
@@ -2273,13 +2276,16 @@ namespace CRM.Booking.ViewModel {
                          // 2017-08-07 唔需要Check 有冇乘客 照出Empty String
                          //ActionBookingPrivatePlaneResultData.pSetPassengerDetailsResult.Count() > 0
                          ) &&
-                         ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus != __original_Status &&
+                         ((ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus != __original_Status &&
                          (ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus == "C" ||
                          ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus == "RF" ||
-                         ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus == "CO")
+                         ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus == "CO")) ||
+                        __isClickChangeOrder)
                          ) {
                         string _smsTemplateType = "";
-                        if (ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus == "C")
+                        if (__isClickChangeOrder && ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus == "C") {
+                            _smsTemplateType = SMSTemplateType.SMS_CRM_PRIVATEPLANEBOOKING_UPDATE;//改票
+                        } else if (ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus == "C")
                             _smsTemplateType = SMSTemplateType.SMS_CRM_PRIVATEPLANEBOOKING;
                         else if (ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus == "RF") {
                             _smsTemplateType = SMSTemplateType.SMS_CRM_PRIVATEPLANEBOOKING_CANCEL;
@@ -2299,6 +2305,7 @@ namespace CRM.Booking.ViewModel {
                         }
                         //Run_CloseCommand();   //关闭SMS窗口的时候不需要关闭大单
                     }
+                    __isClickChangeOrder = false;
                     this.IsInitState = false;
                     this.IsDirty = false;
                 }
@@ -2699,7 +2706,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void DeletePassengerInfo(object pRecord) {
-            Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "BOOKINGCHECKINPASSENGERLST");
+            Check_ActionCodeProcess("DELPASSENGER", new ModelBase() { bData = pRecord }, "PRIVATEPLANETICKETBOOKINGDTL");
         }
 
         private async void EditAdditonalExpenseDetails(object pRecord) {
@@ -3076,6 +3083,7 @@ namespace CRM.Booking.ViewModel {
             var _rt = new ActionBookingAdditionalExpensesRt();
 
             Utils.SetAdditionalExpensesDetailsForDelete(result, ref _rt);
+            _rt.pBookingResult.wBookingStatus = "DL";
             _rt.bActionType = 'D';
             _rt.bMainCompNo = LoginInfo.wCompMainNo;
             _rt.bNonceToken = __nonceGuid;
@@ -3314,7 +3322,7 @@ namespace CRM.Booking.ViewModel {
             ActionBookingPrivatePlaneResultData.pBookingResult.wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone;
             ActionBookingPrivatePlaneResultData.pBookingResult.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
             ActionBookingPrivatePlaneResultData.pBookingResult.wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today;
-            ActionBookingPrivatePlaneResultData.pBookingResult.wBookingStatus = ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus;
+            ActionBookingPrivatePlaneResultData.pBookingResult.wBookingStatus = ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wBookingStatus ?? "P";
 
             return ActionBookingPrivatePlaneResultData.pBookingResult;
         }

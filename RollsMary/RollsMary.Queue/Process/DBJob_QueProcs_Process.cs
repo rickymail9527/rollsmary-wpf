@@ -186,6 +186,36 @@ namespace RollsMary.Queue {
 
         }
 
+        public void ProcessCustwinlossOpenSMSCRM(string pAgentCodeIn, string pCompNo, string pGuid, string pLangCd) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = 0;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+
+            try {
+                List<GetSMSCustwinlossOpenResult> _rtnList = __info.GetSMSCustwinlossOpen(pAgentCodeIn, pCompNo, pLangCd);
+                SMSInfo _smsInfo = new SMSInfo();
+                if (_rtnList != null) {
+                    string _lang = pLangCd;  //SMSEngine.LanguageUtils.CountryCodeToLangCode(pLangCd);
+                    GetSMSCustwinlossOpenResult _smsDataSet = _rtnList.FirstOrDefault();
+
+                    pRt.pCompNo = Convert.ToInt16(pCompNo);
+                    pRt.pAgentCodeIn = pAgentCodeIn;
+                    pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(pLangCd);
+                    pRt.pData = _smsDataSet;
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                //throw;
+            }
+
+        }
+
         public void ProcessRoomBooking_ReminderSMSCRM(string pAgentCodeIn, string pBookingRoomRidXML, string pGuid, string pLangCd) {
             string pMsg = "";
             SetTransferSMSRt pRt = new SetTransferSMSRt();
@@ -846,10 +876,12 @@ namespace RollsMary.Queue {
             string _agentFollow = "";
             Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
             List<GetSMSAgentFollowResult> _lst = new List<GetSMSAgentFollowResult>();
+            GetSMSAccountStructureResult _rtn = new GetSMSAccountStructureResult();
             SMSAgentFollowUpdModel _smsfollowUpd = new SMSAgentFollowUpdModel();
 
             try {
                 _lst = __info.GetSMSAgentFollow("SMS_AGENT_FOLLOW_UPD", 0, pAgentCodeIn, "", "N");
+                _rtn = __info.GetSMSAccountStructure(pAgentCodeIn);
 
                 foreach (var s in _lst) {
                     _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
@@ -859,7 +891,7 @@ namespace RollsMary.Queue {
                 _smsfollowUpd = new SMSAgentFollowUpdModel() {
                     wAgentCodeIn = pAgentCodeIn,
                     wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
-                    wContent = "戶口超180日不活躍",
+                    wContent = _rtn != null ? _rtn.wGroupName : "",
                     wAgentFollow = _agentFollow,
                     wADAccounts = _ADAccounts
                 };
@@ -889,6 +921,106 @@ namespace RollsMary.Queue {
             pRt.bMainCompNo = 95;
             try {
                 __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessAccountTypeUpV2SMS(long pAgentAccountTypeTranV2Rid, string pAccountTypeSMS) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pSMSType = SMSTemplateType.SMS_ACCOUNTTYPE;
+            pRt.pRowID = pAgentAccountTypeTranV2Rid;
+            pRt.pResult = pAccountTypeSMS;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+                    
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessAccountTypeNearlyDownV2SMS(long pAgentAccountTypeTranV2Rid, string pAccountTypeSMS) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pSMSType = SMSTemplateType.SMS_ACCOUNTTYPE;
+            pRt.pRowID = pAgentAccountTypeTranV2Rid;
+            pRt.pResult = pAccountTypeSMS;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessIntroduceFollowStaffSMS(string pAgentCodeIn, string pTemplateType) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pSMSType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF;
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.pResult = pTemplateType;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        //OP#16177 生日訊息
+        public void ProcessBirthDayRemindSMS(string pAgentCodeIn, DateTime pSendDateTime, string pProcsType) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.pActionDt = pSendDateTime;
+            pRt.pTranType = pProcsType;
+            pRt.pSMSType = SMSTemplateType.SMS_BIRTHDAY;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+
+
+
+        }
+
+        //OP#47843,Rollex Set到eQueProcs后要在RollsMary發開戶訊息，Logic用RollsMary的Logic
+        public void ProcessRollexWelcomeSMS(string pAgentCodeIn) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.bMainCompNo = 95;
+            try {
+                pRt.pSMSType = SMSTemplateType.SMS_WELCOME;
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+                pRt.pSMSType = SMSTemplateType.SMS_WELCOME_UPAGENT_NOTICE;
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+                if (__info.GetSysTableValue_ByItemCode("IS_ENABLE_SMS_WELCOME_LVL4TO9") == "Y") {
+                    GetAgent_ByKeyResult _agentResult = __info.GetAgent_ByKey(pAgentCodeIn);
+                    if (_agentResult != null && _agentResult.wAgentLevel >= 4 && _agentResult.wAgentLevel <= 9) {
+                        pRt.pSMSType = SMSTemplateType.SMS_WELCOME_LVL4TO9;
+                        __info.SetTransferSMS(pRt, ref pMsg);
+                    }
+                }
 
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);

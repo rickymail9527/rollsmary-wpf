@@ -10,7 +10,7 @@ AS
     BEGIN 
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
-        SET @pLangCd = LOWER(ISNULL(@pLangCd, 'en-gb'));      
+        SET @pLangCd = LOWER(ISNULL(@pLangCd, 'zh-TW'));      
         SET @pTravelPackageRid = ISNULL(@pTravelPackageRid, 0);
         SET @pTravelPackageStatus = ISNULL(@pTravelPackageStatus, '');
         SET @pBookingRid = ISNULL(@pBookingRid, 0);                       

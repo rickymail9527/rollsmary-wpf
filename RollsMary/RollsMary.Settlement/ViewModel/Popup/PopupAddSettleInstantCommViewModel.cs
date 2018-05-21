@@ -28,9 +28,9 @@ namespace RollsMary.Settlement.ViewModel.Popup {
                 _UcAgentCodeVM2.PropertyChanged -= UcAgentCodeVM2_PropertyChanged;
                 _UcAgentCodeVM2.Cleanup();
             }
-            if (_UcCompanyVM2 != null) {
-                _UcCompanyVM2.PropertyChanged -= UcCompanyVM2_PropertyChanged;
-                _UcCompanyVM2.Cleanup();
+            if (_UcCompanyVM != null) {
+                _UcCompanyVM.PropertyChanged -= UcCompanyVM_PropertyChanged;
+                _UcCompanyVM.Cleanup();
             }
             if (_UcSettleTypeListVM != null) {
                 _UcSettleTypeListVM.PropertyChanged -= UcSettleTypeListVM_PropertyChanged;
@@ -61,7 +61,7 @@ namespace RollsMary.Settlement.ViewModel.Popup {
 
         #region Public Function
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.SETTLEINSTANTMANAGEMENT;
+            FunctionCd = ViewModelCode.POPUPADDSETTLEINSTANTCOMM;
             ModuleTitle = "";
             TitleName = "";
 
@@ -72,24 +72,20 @@ namespace RollsMary.Settlement.ViewModel.Popup {
 
             UcAgentCodeVM.PropertyChanged += UcAgentCodeVM_PropertyChanged;
             UcAgentCodeVM2.PropertyChanged += UcAgentCodeVM2_PropertyChanged;
-            UcCompanyVM2.PropertyChanged += UcCompanyVM2_PropertyChanged;
+            UcCompanyVM.PropertyChanged += UcCompanyVM_PropertyChanged;
             UcSettleTypeListVM.PropertyChanged += UcSettleTypeListVM_PropertyChanged;
             SettleInstantCommSet.wType = "I";
             UcSettleTypeListVM.SelectedValue = "I";
             UcSettleTypeListVM.wIsEnabled = false;
             LoadMCurrency();
             base.Preload();
-
-            Set_CommandEnable(Share.Global.Constants.CommandLst.ResetCommand, false);
-            Set_CommandEnable(Share.Global.Constants.CommandLst.AddCommand, false);
-            Set_CommandEnable(Share.Global.Constants.CommandLst.SearchCommand, false);
         }
 
         private void SettleInstantCommSet_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "wType") {
-                IsShowAgentUc = __SettleInstantCommSet.wType == "I";
+                IsShowAgentUc = __SettleInstantCommSet.wType == "I" || __SettleInstantCommSet.wType == "D1";
                 RaisePropertyChanged("IsRefSettingEnable");
-                IsShowHavePoint = __SettleInstantCommSet.wType == "I" && __SettleInstantCommSet.wSettleType == "MI";
+                IsShowHavePoint = (__SettleInstantCommSet.wType == "I" || __SettleInstantCommSet.wType == "D1") && __SettleInstantCommSet.wSettleType == "MI";
                 if (__SettleInstantCommSet.wType == "D")
                     LoadData("");
             }
@@ -106,14 +102,17 @@ namespace RollsMary.Settlement.ViewModel.Popup {
                 LoadData(_UcAgentCodeVM2.wAgentCodeIn);
         }
 
-        private void UcCompanyVM2_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void UcCompanyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "wLocation" ||
                    e.PropertyName == "wCageCodeIn") {
                 LoadMCurrency();
 
-                VisSpPlayType = SysInfo.IsAllSelectRollModeComp(_UcCompanyVM2.wCompNo) ? Visibility.Visible : Visibility.Collapsed;
+                VisSpPlayType = SysInfo.IsAllSelectRollModeComp(_UcCompanyVM.wCompNo) ? Visibility.Visible : Visibility.Collapsed;
 
-                LoadData(_UcAgentCodeVM.wAgentCodeIn);
+                //LoadData(_UcAgentCodeVM.wAgentCodeIn);
+                PageActionType = ActionType.INSERT;
+                IsRefSettingEnable = true;
+                ResetSettleCommSet();
             }
         }
 
@@ -127,6 +126,25 @@ namespace RollsMary.Settlement.ViewModel.Popup {
             LoadData(_UcAgentCodeVM.wAgentCodeIn);
         }
 
+        public override bool Before_SaveCommand() {
+            if (SettleInstantCommSet == null) {
+                return false;
+            }
+            if ((SettleInstantCommSet.wType == "D1" || SettleInstantCommSet.wType == "I") && string.IsNullOrEmpty(SettleInstantCommSet.wAgentCodeIn) && string.IsNullOrEmpty(UcAgentCodeVM.wAgentCodeIn)) {
+                ShowMessage(DialogType.Warning, Lang.msgInfoPlsInput + Lang.wAgentCode);
+                return false;
+            }
+            if (string.IsNullOrEmpty(SettleInstantCommSet.wChipCode)) {
+                ShowMessage(DialogType.Warning, Lang.msgInfoPlsInput + Lang.wChipCode);
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(SettleInstantCommSet.wCurrCode)) {
+                ShowMessage(DialogType.Warning, Lang.msgInfoPlsInput + Lang.wCurrCode);
+                return false;
+            }
+            return base.Before_SaveCommand();
+        }
         public override void Run_SaveCommand() {
             base.Run_SaveCommand();
 
@@ -141,6 +159,7 @@ namespace RollsMary.Settlement.ViewModel.Popup {
             get {
                 if (_UcAgentCodeVM == null) {
                     _UcAgentCodeVM = new UcAgentViewModel();
+                    _UcAgentCodeVM.IsShowAgentRemark = false;
                 }
                 return _UcAgentCodeVM;
             }
@@ -152,30 +171,31 @@ namespace RollsMary.Settlement.ViewModel.Popup {
                 if (_UcAgentCodeVM2 == null) {
                     _UcAgentCodeVM2 = new UcAgentViewModel();
                     _UcAgentCodeVM2.VisAgentCodeText = System.Windows.Visibility.Collapsed;
+                    _UcAgentCodeVM2.IsShowAgentRemark = false;
                 }
                 return _UcAgentCodeVM2;
             }
         }
 
-        private UcCompanyViewModel _UcCompanyVM2;
-        public UcCompanyViewModel UcCompanyVM2 {
+        private UcCompanyViewModel _UcCompanyVM;
+        public UcCompanyViewModel UcCompanyVM {
             get {
                 //Load when using control
-                if (_UcCompanyVM2 == null) {
-                    _UcCompanyVM2 = new UcCompanyViewModel();
-                    _UcCompanyVM2.IsShowLocation = true;
-                    _UcCompanyVM2.IsShowComp = false;
-                    _UcCompanyVM2.IsShowCurrCode = false;
-                    _UcCompanyVM2.IsShowDropDownComp = true;
-                    _UcCompanyVM2.IsShowAllCompany = false;
-                    _UcCompanyVM2.IsShowAllLocation = false;
-                    _UcCompanyVM2.IsCompanyAll = false;
-                    _UcCompanyVM2.IsShowChipCode = false;
-                    _UcCompanyVM2.IsShowChipType = false;
-                    _UcCompanyVM2.IsShowPlayType = false;
-                    _UcCompanyVM2.IsShowDoubleIdentity = false;
+                if (_UcCompanyVM == null) {
+                    _UcCompanyVM = new UcCompanyViewModel();
+                    _UcCompanyVM.IsShowLocation = true;
+                    _UcCompanyVM.IsShowComp = false;
+                    _UcCompanyVM.IsShowCurrCode = false;
+                    _UcCompanyVM.IsShowDropDownComp = true;
+                    _UcCompanyVM.IsShowAllCompany = false;
+                    _UcCompanyVM.IsShowAllLocation = false;
+                    _UcCompanyVM.IsCompanyAll = false;
+                    _UcCompanyVM.IsShowChipCode = false;
+                    _UcCompanyVM.IsShowChipType = false;
+                    _UcCompanyVM.IsShowPlayType = false;
+                    _UcCompanyVM.IsShowDoubleIdentity = false;
                 }
-                return _UcCompanyVM2;
+                return _UcCompanyVM;
             }
         }
 
@@ -232,7 +252,7 @@ namespace RollsMary.Settlement.ViewModel.Popup {
         public bool IsShowHavePoint { get { return _IsShowHavePoint; } set { Set(() => IsShowHavePoint, ref _IsShowHavePoint, value); } }
 
         private bool _IsRefSettingEnable = true;
-        public bool IsRefSettingEnable { get { return _IsRefSettingEnable && IsShowAgentUc; } set { Set(() => IsRefSettingEnable, ref _IsRefSettingEnable, value); } }
+        public bool IsRefSettingEnable { get { return _IsRefSettingEnable && IsShowAgentUc && (SettleInstantCommSet != null && SettleInstantCommSet.wType == "I"); } set { Set(() => IsRefSettingEnable, ref _IsRefSettingEnable, value); } }
 
         #endregion
 
@@ -251,24 +271,32 @@ namespace RollsMary.Settlement.ViewModel.Popup {
                 SettleInstantCommSet.wUpdBy = LoginInfo.wUserRid;
                 SettleInstantCommSet.wUpdDt = DateTime.UtcNow.AddHours(8);
 
+                GetSettleInstantCommSetLstResult _SaveData = (GetSettleInstantCommSetLstResult)SettleInstantCommSet.Clone();
+
+                if (_SaveData.wType == "D1") {
+                    _SaveData.wType = "D";
+                }
+
                 if (PageActionType == ActionType.INSERT) {
                     List<GetSettleInstantCommSetLstResult> _Lst = new List<GetSettleInstantCommSetLstResult>();
-                    _Lst.Add(SettleInstantCommSet);
+                    _Lst.Add(_SaveData);
                     _u = await __repository.SetSettleInstantCommSetProcess(new SetSettleInstantCommSetProcessRt() {
-                        pData = _Lst.ToArray()
+                        pData = _Lst.ToArray(),
+                        bMainCompNo = LoginInfo.wCompMainNo
                     });
                 } else if (PageActionType == ActionType.UPDATE) {
                     List<GetSettleInstantCommSetLstResult> _Lst = new List<GetSettleInstantCommSetLstResult>();
-                    SettleInstantCommSet.RecordState = "U";
-                    _Lst.Add(SettleInstantCommSet);
+                    _SaveData.RecordState = "U";
+                    _Lst.Add(_SaveData);
                     _u = await __repository.SetSettleInstantCommSetProcess(new SetSettleInstantCommSetProcessRt() {
-                        pData = _Lst.ToArray()
+                        pData = _Lst.ToArray(),
+                        bMainCompNo = LoginInfo.wCompMainNo
                     });
                 }
 
                 if (_u.ErrCode == 0) {
-                    Run_CloseCommand(PopupResultType.Success);
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    Run_CloseCommand(PopupResultType.Success);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
                 }
@@ -282,7 +310,7 @@ namespace RollsMary.Settlement.ViewModel.Popup {
         private async void LoadMCurrency() {
 
             GetChip_ByCompNoRp _u = await __repository.GetChip_ByCompNo(new GetChip_ByCompNoRt() {
-                pCompNo = UcCompanyVM2.wCompNo
+                pCompNo = UcCompanyVM.wCompNo
             });
             if (_u.wRecordCount > 0 && _u.msg == "OK") {
                 ChipCodeLst = new ObservableCollection<GetChip_ByCompNoResult>(_u.wLst.OrderBy(e => e.wChipCode));
@@ -316,7 +344,7 @@ namespace RollsMary.Settlement.ViewModel.Popup {
                 }
                 CurrCodeLst = new ObservableCollection<CurrencyModel>(_currList);
                 SettleInstantCommSet.wCurrCode = "";
-            } else if (_UcCompanyVM2.SelectedLocation.wLocation == "macau") {
+            } else if (_UcCompanyVM.SelectedLocation.wLocation == "macau") {
                 foreach (var c in ChipCodeLst) {
                     string[] _includeCurrCode = c.wCurrCodeRelate.Split(",".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
                     foreach (string i in _includeCurrCode) {
@@ -347,10 +375,10 @@ namespace RollsMary.Settlement.ViewModel.Popup {
             SettleInstantCommSet.wHaveMthInstant = "N";
             SettleInstantCommSet.wHavePoint = "N";
 
-            __SettleInstantCommSet.wCompNo = _UcCompanyVM2.wCompNo;
-            __SettleInstantCommSet.wCageCodeIn = _UcCompanyVM2.wCageCodeIn;
+            __SettleInstantCommSet.wCompNo = _UcCompanyVM.wCompNo;
+            __SettleInstantCommSet.wCageCodeIn = _UcCompanyVM.wCageCodeIn;
 
-            if (__SettleInstantCommSet.wType == "I") {
+            if ((__SettleInstantCommSet.wType == "I" || __SettleInstantCommSet.wType == "D1") && UcAgentCodeVM.AgentData != null) {
                 SettleInstantCommSet.wAgentCodeIn = UcAgentCodeVM.wAgentCodeIn;
                 SettleInstantCommSet.wAgentCName = UcAgentCodeVM.wAgentCName;
                 SettleInstantCommSet.wLineGrp = UcAgentCodeVM.AgentData.wLineGrp;
@@ -360,26 +388,27 @@ namespace RollsMary.Settlement.ViewModel.Popup {
         private async void LoadData(string pAgentCodeIn) {
             if (string.IsNullOrEmpty(UcAgentCodeVM.wAgentCodeIn) && string.IsNullOrEmpty(UcAgentCodeVM2.wAgentCodeIn) && SettleInstantCommSet.wType != "D")
                 return;
-            if (!string.IsNullOrEmpty(_UcCompanyVM2.wLocation) &&
-                !string.IsNullOrEmpty(_UcCompanyVM2.wCageCodeIn) &&
+            if (!string.IsNullOrEmpty(_UcCompanyVM.wLocation) &&
+                !string.IsNullOrEmpty(_UcCompanyVM.wCageCodeIn) &&
                 !string.IsNullOrEmpty(__SettleInstantCommSet.wType) &&
                 !string.IsNullOrEmpty(__SettleInstantCommSet.wCurrCode) &&
                 !string.IsNullOrEmpty(__SettleInstantCommSet.wChipCode) &&
                 ((VisSpPlayType == Visibility.Visible && __SettleInstantCommSet.wPlayType != null) || VisSpPlayType == Visibility.Collapsed)) {
+                string _type = __SettleInstantCommSet.wType == "D1" ? "D" : __SettleInstantCommSet.wType;
 
                 try {
                     IsBusy = true;
                     GetSettleInstantCommSetLstRp _rp = await __repository.GetSettleInstantCommSetLst(new GetSettleInstantCommSetLstRt() {
-                        pLocation = _UcCompanyVM2.wLocation,
-                        pCompNo = _UcCompanyVM2.wCompNo,
-                        pCageCodeIn = _UcCompanyVM2.wCageCodeIn,
+                        pLocation = _UcCompanyVM.wLocation,
+                        pCompNo = _UcCompanyVM.wCompNo,
+                        pCageCodeIn = _UcCompanyVM.wCageCodeIn,
                         pAgentCodeIn = pAgentCodeIn,
                         pIncludeDownLine = "N",
                         pChipCode = __SettleInstantCommSet.wChipCode,
                         pCurrCode = __SettleInstantCommSet.wCurrCode,
                         pPlayType = __SettleInstantCommSet.wPlayType ?? "",
                         pSettleType = _UcSettleTypeListVM.SelectedValue,
-                        pType = __SettleInstantCommSet.wType
+                        pType = _type// __SettleInstantCommSet.wType
                     });
                     if (_rp.wLst == null || _rp.wLst.Count() == 0) {
                         PageActionType = ActionType.INSERT;
@@ -387,13 +416,15 @@ namespace RollsMary.Settlement.ViewModel.Popup {
                         ResetSettleCommSet();
                         ShowMessage(DialogType.Caution, Lang.global_msgErrRecordNotFound);
                     } else {
+                        _rp.wLst.Where(r => r.wType == "D" && !string.IsNullOrEmpty(r.wAgentCodeIn)).ToList().ForEach(r => r.wType = "D1");
+
                         if (string.IsNullOrEmpty(UcAgentCodeVM2.wAgentCodeIn)) {//Load Agent Setting
                             PageActionType = ActionType.UPDATE;
                             IsRefSettingEnable = false;
                             var _Lst = new DataList<GetSettleInstantCommSetLstResult>(_rp.wLst);
                             SettleInstantCommSet = _Lst.Where(x => x.wChipCode == __SettleInstantCommSet.wChipCode &&
                                     x.wCurrCode == __SettleInstantCommSet.wCurrCode && x.wPlayType == (__SettleInstantCommSet.wPlayType ?? "") &&
-                                    x.wCageCodeIn == _UcCompanyVM2.wCageCodeIn && x.wCompNo == _UcCompanyVM2.wCompNo).FirstOrDefault();
+                                    x.wCageCodeIn == _UcCompanyVM.wCageCodeIn && x.wCompNo == _UcCompanyVM.wCompNo).FirstOrDefault();
                             UcSettleTypeListVM.wIsEnabled = SettleInstantCommSet.wHaveMthInstant == "Y";
                             UcSettleTypeListVM.SelectedValue = SettleInstantCommSet.wSettleType;
                         } else {//Load Reference Agent Setting

@@ -4,16 +4,9 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
     xmlns:basebehav="clr-namespace:RollsMary.Base"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:design="clr-namespace:RollsMary.Base.Design"
     xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
-    xmlns:ignore="http://www.ignore.com"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-    xmlns:local="clr-namespace:RollsMary.Base.View"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    d:DesignHeight="100"
-    d:DesignWidth="300"
-    mc:Ignorable="d ignore">
+    xmlns:local="clr-namespace:RollsMary.Base.View">
     <local:BaseCore.Resources>
         <Style
             x:Key="ListBoxItemStyle"

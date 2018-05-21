@@ -1708,5 +1708,17 @@ namespace RollsMary.Settlement.Service {
             }
             return _rtnList;
         }
+
+        public async Task<GetOutLineSettleItemSetRp> GetOutLineSettleItemSet(GetOutLineSettleItemSetRt pRt) {
+            GetOutLineSettleItemSetRp _rtnList = new GetOutLineSettleItemSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetOutLineSettleItemSetAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
     }
 }

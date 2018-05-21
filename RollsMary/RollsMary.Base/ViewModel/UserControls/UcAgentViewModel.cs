@@ -363,7 +363,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private void LoadAgentFurtherInfo(string pAgentCodeIn) {
             try {
                 var rt = new GetAgentFurtherInfoByAgentCodeUCRt() {
-                    pAgentCodeIn = AgentData.wAgentCodeIn,
+                    pAgentCodeIn = pAgentCodeIn,
                     pCompNo = LoginInfo.wCompNo,
                     pUserRid = LoginInfo.wUserRid,
                     pIncludeTerminate = IncludeTerminate

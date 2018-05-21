@@ -15,9 +15,11 @@
     [wUpdDt]          DATETIME2 (7)   NOT NULL,
     [wUpdBy]          BIGINT          NOT NULL,
     [wIsHighPriority] CHAR (1)        CONSTRAINT [DF_eAdvice_wIsHighPirority] DEFAULT ('N') NOT NULL,
-    [wRefNo]          VARCHAR (30)    NULL,
+    [wRefNo]          VARCHAR (30)    CONSTRAINT [DF_eAdvice_wRefNo] DEFAULT ('') NOT NULL,
     CONSTRAINT [PK_eAdvice] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

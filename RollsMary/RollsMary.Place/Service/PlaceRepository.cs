@@ -1582,6 +1582,17 @@ namespace RollsMary.Place.Service {
 
         }
 
-
+        public async Task<GetSMSCustWinLossTripRp> GetSMSCustWinLossTripAsync(GetSMSCustWinLossTripRt pRt) {
+            GetSMSCustWinLossTripRp _rtn = new GetSMSCustWinLossTripRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetSMSCustWinLossTripAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

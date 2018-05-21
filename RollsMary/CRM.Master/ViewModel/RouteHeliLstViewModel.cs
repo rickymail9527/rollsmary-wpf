@@ -133,7 +133,6 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadRouteData();
             base.Run_ResetCommand();
         }
         #endregion

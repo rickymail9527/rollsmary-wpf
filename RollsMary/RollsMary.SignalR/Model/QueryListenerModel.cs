@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNet.SignalR;
-using RollsMary.Share.Global;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 using RollsMary.SignalR.Constants;
+using RollsMary.SignalR.Helper;
 using RollsMary.SignalR.Hubs;
 using System;
 using System.Collections.Generic;
@@ -9,6 +11,7 @@ using System.Data.SqlClient;
 using System.Diagnostics;
 using System.Linq;
 using System.Security.Permissions;
+using System.Threading;
 
 namespace RollsMary.SignalR.Model {
 
@@ -31,10 +34,11 @@ namespace RollsMary.SignalR.Model {
         #endregion private properties
 
         //Constructor
-        public QueryListenerModel(string pConnectionStr, string pQueryName, string pQueryType, string pObserveCmd, string pAnalyseCmd, DateTime pLastestUpdatetime, string pTableName, string pExtraCondition) {
+        public QueryListenerModel(string pConnectionStr, string pDBName, string pQueryName, string pQueryType, string pObserveCmd, string pAnalyseCmd, DateTime pLastestUpdatetime, string pTableName, string pExtraCondition) {
             __connectionStr = pConnectionStr;
             __observeCmd = pObserveCmd;
             __analyseCmd = pAnalyseCmd;
+            __dbName = pDBName;
             __queryName = pQueryName;
             __queryType = pQueryType;
             __lastValue = pLastestUpdatetime;
@@ -150,53 +154,94 @@ namespace RollsMary.SignalR.Model {
             private set { __tableName = value; }
         }
 
+        private string __dbName = string.Empty;
+        public string DBName {
+            get { return __dbName; }
+            private set { __dbName = value; }
+        }
         #endregion getters and setters
 
         #region public functions
 
         public void RebindDependency() {
             //the connection string to your database
-
             if (!CheckUserPermissions()) {
                 EventLog.WriteEntry("RollsMarySignalRService", "SignalR Check User Permissions Failed", EventLogEntryType.Error);
                 //return;  //first we need to check that the current user has the proper permissions, otherwise display the error
             }
+
             bool _sqlDependencyResult = false;
             while (!_sqlDependencyResult) {
                 try {
-                    using (SqlConnection _sqlConn = new SqlConnection(__connectionStr)) {
-                        using (SqlCommand _sqlObserveCmd = new SqlCommand()) {
-                            _sqlObserveCmd.Connection = _sqlConn;
-                            _sqlObserveCmd.Connection.Open();
-
-                            //tell our command object what to execute
-                            _sqlObserveCmd.CommandType = System.Data.CommandType.Text;
-
-                            _sqlObserveCmd.CommandText = ObserveCmd + ConditionUpdateTimeObserveStr + " @pLatestUpdateTime" + " " + ExtraCondition;
-                            _sqlObserveCmd.Parameters.Add(new SqlParameter("pLatestUpdateTime", SqlDbType.DateTime2) {
-                                Value = LatestUpdateTime
-                            });
-
-                            //_sqlObserveCmd.CommandText = ObserveCmd + ConditionRowIDStr + (LastValue ?? "").ToString() + " " + ExtraCondition;
-                            _sqlObserveCmd.Notification = null;
-
-                            SqlDependency dependency = new SqlDependency(_sqlObserveCmd);
-                            dependency.OnChange += new OnChangeEventHandler(dependency_OnDataChangedDelegate);
-                            _sqlDependencyResult = true;
-
-                            if (_sqlConn.State != ConnectionState.Open) _sqlConn.Open();
-                            //Execute once
-                            using (SqlDataReader _reader = _sqlObserveCmd.ExecuteReader()) {
-                            }
-                        }
+                    switch (__dbName?.ToUpper()) {
+                        case "CRM":
+                            this.RebindCRMDependency();
+                            break;
+                        default:
+                            this.RebindRMDependency();
+                            break;
                     }
+
+                    _sqlDependencyResult = true;
                 } catch (Exception) {
-                    System.Threading.Thread.Sleep(5000);
+                    Thread.Sleep(5000);
                 }
             }
         }
 
-        private void dependency_OnDataChangedDelegate(object sender, SqlNotificationEventArgs e) {
+        private void RebindRMDependency() {
+            using (SqlConnection _sqlConn = new SqlConnection(__connectionStr)) {
+                using (SqlCommand _sqlObserveCmd = new SqlCommand()) {
+                    _sqlObserveCmd.Connection = _sqlConn;
+                    _sqlObserveCmd.Connection.Open();
+
+                    //tell our command object what to execute
+                    _sqlObserveCmd.CommandType = CommandType.Text;
+
+                    _sqlObserveCmd.CommandText = ObserveCmd + ConditionUpdateTimeObserveStr + " @pLatestUpdateTime" + " " + ExtraCondition;
+                    _sqlObserveCmd.Parameters.Add(new SqlParameter("pLatestUpdateTime", SqlDbType.DateTime2) {
+                        Value = LatestUpdateTime
+                    });
+
+                    //_sqlObserveCmd.CommandText = ObserveCmd + ConditionRowIDStr + (LastValue ?? "").ToString() + " " + ExtraCondition;
+                    _sqlObserveCmd.Notification = null;
+
+                    SqlDependency dependency = new SqlDependency(_sqlObserveCmd);
+                    dependency.OnChange += new OnChangeEventHandler(OnRMDataChanged);
+
+                    if (_sqlConn.State != ConnectionState.Open) _sqlConn.Open();
+                    //Execute once
+                    using (SqlDataReader _reader = _sqlObserveCmd.ExecuteReader()) {
+                    }
+                }
+            }
+        }
+
+        private void RebindCRMDependency() {
+            using (var _conn = new SqlConnection(__connectionStr)) {
+                using (var _cmd = new SqlCommand() { Connection = _conn }) {
+                    _cmd.Connection.Open();
+
+                    //tell our command object what to execute
+                    _cmd.CommandType = CommandType.Text;
+                    _cmd.Notification = null;
+                    _cmd.CommandText = ObserveCmd + ConditionUpdateTimeObserveStr + " @pLatestUpdateTime" + " " + ExtraCondition;
+                    _cmd.Parameters.Add(new SqlParameter("pLatestUpdateTime", SqlDbType.DateTime2) {
+                        Value = LatestUpdateTime
+                    });
+
+                    var dependency = new SqlDependency(_cmd);
+                    dependency.OnChange += new OnChangeEventHandler(OnCRMDataChanged);
+
+                    //Execute once
+                    _cmd.ExecuteReader().Dispose();
+                }
+            }
+
+            LastValue = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
+        }
+
+        private void OnRMDataChanged(object sender, SqlNotificationEventArgs e) {
             if (e.Type != SqlNotificationType.Change) {
                 EventLog.WriteEntry("RollsMarySignalRService", "SignalR Broker Service Special Type: " + SqlNotificationType.Change.ToString(), EventLogEntryType.Information);
                 return;
@@ -204,7 +249,7 @@ namespace RollsMary.SignalR.Model {
 
             //sql notification will have been used up at this stage - will be rebined later in code
             SqlDependency dependency = sender as SqlDependency;
-            dependency.OnChange -= new OnChangeEventHandler(dependency_OnDataChangedDelegate);
+            dependency.OnChange -= new OnChangeEventHandler(OnRMDataChanged);
 
             //Get analyst data
             try {
@@ -269,6 +314,9 @@ namespace RollsMary.SignalR.Model {
                                         foreach (int _compNo in _compNoList) {
                                             if (_model.wType.ToUpper() == "ROLLSMARY") {
                                                 _context.Clients.Group(_compNo.ToString()).pushRollsMaryVersion(_model.wVersion, _model.wForceUpdate);
+                                            }
+                                            if (_model.wType.ToUpper() == "PITPAD") {
+                                                _context.Clients.Group(_compNo.ToString()).pushPitPadVersion(_model.wVersion, _model.wForceUpdate);
                                             }
                                         }
                                     }
@@ -368,85 +416,36 @@ namespace RollsMary.SignalR.Model {
                                     List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
                                     if (_dataList.Count() > 0) {
                                         List<QuickTranRequestChangeModel> _modelList = _tbl.DataTableToList<QuickTranRequestChangeModel>().ToList();
-                                        List<QuickTranRequestChangeModel> _refresh = _modelList.Where(x => x.wCustWinLossTranRID < 0 && x.wAction == "REQUEST").ToList();
-                                        List<QuickTranRequestChangeModel> _quickTran_Request = _modelList.Where(x => x.wCustWinLossTranRID >= 0 && x.wAction == "REQUEST").ToList();
-                                        List<QuickTranRequestChangeModel> _quickTran_Confirm = _modelList.Where(x => x.wCustWinLossTranRID >= 0 && x.wAction == "CONFIRM").ToList();
-                                        List<QuickTranRequestChangeModel> _quickTran_Cancel = _modelList.Where(x => x.wCustWinLossTranRID >= 0 && x.wAction == "CANCEL").ToList();
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-                                        if (_refresh.Count > 0) {
-                                            Dictionary<int, List<QuickTranRequestChangeModel>> _modelDict = new Dictionary<int, List<QuickTranRequestChangeModel>>();
-                                            foreach (QuickTranRequestChangeModel item in _refresh) {
-                                                if (_modelDict.ContainsKey(item.wCompNo)) {
-                                                    _modelDict[item.wCompNo].Add(item);
+                                        var connectedDeviceID = RollsMaryHub.ConnectedDeviceID;
+                                        List<string> lsNoLogin = new List<string>();
+                                        List<string> lsLogin = new List<string>();
+                                        foreach (var item in _modelList) {
+                                            if (item.wAction == "REQUEST") {
+                                                if (connectedDeviceID.Contains(item.wToDeviceUID)) {
+                                                    _context.Clients.Group("IPAD_" + item.wToDeviceUID).pushQuickTranRequest(item, "request");
+                                                    if (!lsLogin.Contains(item.wFromDeviceUID)) {
+                                                        lsLogin.Add(item.wFromDeviceUID);
+                                                    }
                                                 } else {
-                                                    _modelDict.Add(item.wCompNo, new List<QuickTranRequestChangeModel>() { item });
+                                                    if (!lsNoLogin.Contains(item.wFromDeviceUID)) {
+                                                        lsNoLogin.Add(item.wFromDeviceUID);
+                                                    }
                                                 }
-                                            }
-                                            foreach (var item in _modelDict) {
-                                                List<QuickTranRequestChangeModel> _modelLst = item.Value;
-                                                List<long> _rowIDLst = new List<long>();
-                                                _rowIDLst.AddRange(_modelLst.Select(s => s.wToFollowBy).ToList());
-                                                _context.Clients.Group(item.Key.ToString()).pushUpdateRowIDLst(__queryName, _rowIDLst);
+                                            } else if (item.wAction == "CONFIRM") {
+                                                _context.Clients.Group("IPAD_" + item.wFromDeviceUID).pushQuickTranRequest(item, "confirm");
+                                                _context.Clients.Group("IPAD_" + item.wToDeviceUID).pushQuickTranRequest(item, "confirm");
+                                            } else if (item.wAction == "CANCEL") {
+                                                _context.Clients.Group("IPAD_" + item.wFromDeviceUID).pushQuickTranRequest(item, "canceled");
+                                                _context.Clients.Group("IPAD_" + item.wToDeviceUID).pushQuickTranRequest(item, "beingCancel");
+                                            } else if (item.wAction == "UPDATE") {
+                                                _context.Clients.Group(item.wCompNo.ToString()).pushUpdateRowIDLst(__queryName, null);
                                             }
                                         }
 
-                                        if(_quickTran_Request.Count > 0) {
-                                            Dictionary<long, List<QuickTranRequestChangeModel>> _modelDict = new Dictionary<long, List<QuickTranRequestChangeModel>>();
-                                            foreach (QuickTranRequestChangeModel item in _quickTran_Request) {
-                                                if (_modelDict.ContainsKey(item.wToFollowBy)) {
-                                                    _modelDict[item.wToFollowBy].Add(item);
-                                                } else {
-                                                    _modelDict.Add(item.wToFollowBy, new List<QuickTranRequestChangeModel>() { item });
-                                                }
-                                            }
-                                            foreach (var item in _modelDict) {
-                                                QuickTranRequestChangeModel _model = item.Value[0];
-                                                string fromFollowBy = "IPAD_" + _model.wFromFollowBy.ToString();
-                                                string toFollowBy = "IPAD_" + _model.wToFollowBy.ToString();
-                                                var connectedUser = RollsMaryHub.ConnectedUserRids;
-                                                if (connectedUser.ContainsValue(toFollowBy)) {
-                                                    _context.Clients.Group(toFollowBy).pushQuickTranRequest(_model, "request");
-                                                } else {
-                                                    _context.Clients.Group(fromFollowBy).pushQuickTranRequest(_model, "noLogin");
-                                                }
-                                            }
+                                        foreach (var item in lsNoLogin.Except(lsLogin)) {
+                                            _context.Clients.Group("IPAD_" + item).pushQuickTranRequest(_modelList.Where(x => x.wFromDeviceUID == item).FirstOrDefault(), "noLogin");
                                         }
-
-                                        if (_quickTran_Confirm.Count > 0) {
-                                            Dictionary<int, List<QuickTranRequestChangeModel>> _modelDict = new Dictionary<int, List<QuickTranRequestChangeModel>>();
-                                            foreach (QuickTranRequestChangeModel item in _quickTran_Confirm) {
-                                                if (_modelDict.ContainsKey(item.wCompNo)) {
-                                                    _modelDict[item.wCompNo].Add(item);
-                                                } else {
-                                                    _modelDict.Add(item.wCompNo, new List<QuickTranRequestChangeModel>() { item });
-                                                }
-                                            }
-                                            foreach (var item in _modelDict) {
-                                                List<QuickTranRequestChangeModel> _modelLst = item.Value;
-                                                List<long> _rowIDLst = new List<long>();
-                                                _rowIDLst.AddRange(_modelLst.Select(s => s.wToFollowBy).ToList());
-                                                _context.Clients.Group(item.Key.ToString()).pushUpdateRowIDLst(__queryName, _rowIDLst);
-                                            }
-
-                                            string fromFollowBy = "IPAD_" + _quickTran_Confirm.Select(x => x.wFromFollowBy).Distinct().FirstOrDefault().ToString();
-                                            string toFollowBy = "IPAD_" + _quickTran_Confirm.Select(x => x.wToFollowBy).Distinct().FirstOrDefault().ToString();
-                                            _context.Clients.Group(fromFollowBy).pushQuickTranRequest(_quickTran_Confirm[0], "confirm");
-                                            _context.Clients.Group(toFollowBy).pushQuickTranRequest(_quickTran_Confirm[0], "confirm");
-                                        }
-
-                                        if (_quickTran_Cancel.Count > 0) {
-                                            string fromFollowBy = "IPAD_" + _quickTran_Cancel.Select(x => x.wFromFollowBy).Distinct().FirstOrDefault().ToString();
-                                            string toFollowBy = "IPAD_" + _quickTran_Cancel.Select(x => x.wToFollowBy).Distinct().FirstOrDefault().ToString();
-                                            string cancelFollowBy = "IPAD_" + _quickTran_Cancel.Select(x => x.wUpdBy).Distinct().FirstOrDefault().ToString();
-                                            //if (fromFollowBy.Equals(cancelFollowBy)) {
-                                                _context.Clients.Group(fromFollowBy).pushQuickTranRequest(_quickTran_Cancel[0], "canceled");
-                                                _context.Clients.Group(toFollowBy).pushQuickTranRequest(_quickTran_Cancel[0], "beingCancel");
-                                            //} else {
-                                            //    _context.Clients.Group(fromFollowBy).pushQuickTranRequest(_quickTran_Cancel[0], "beingCancel");
-                                            //    _context.Clients.Group(toFollowBy).pushQuickTranRequest(_quickTran_Cancel[0], "canceled");
-                                            //}
-                                        }
-
                                     }
                                 }
                                 DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
@@ -459,6 +458,72 @@ namespace RollsMary.SignalR.Model {
             } catch (Exception _ex) {
                 Console.WriteLine(_ex.Message);
                 EventLog.WriteEntry("RollsMarySignalRService", "SignalR Push Data Error:" + _ex.Message, EventLogEntryType.Error);
+            } finally {
+                RebindDependency();
+            }
+        }
+
+        private void OnCRMDataChanged(object sender, SqlNotificationEventArgs e) {
+            if (e.Type != SqlNotificationType.Change) {
+                EventLog.WriteEntry("RollsMarySignalRService", "SignalR Broker Service Special Type: " + SqlNotificationType.Change.ToString(), EventLogEntryType.Information);
+                return;
+            }
+
+            //sql notification will have been used up at this stage - will be rebined later in code
+            var dependency = sender as SqlDependency;
+            dependency.OnChange -= new OnChangeEventHandler(OnCRMDataChanged);
+
+            //Get analyst data
+            try {
+                using (var _conn = new SqlConnection(__connectionStr)) {
+                    using (var _cmd = new SqlCommand() { Connection = _conn }) {
+                        _cmd.Connection.Open();
+
+                        //tell our command object what to execute
+                        _cmd.CommandType = CommandType.Text;
+                        _cmd.CommandText = AnalyseCmd + ConditionUpdateTimeAnalyseStr + " " + LatestUpdateTimeStr;
+                        _cmd.Notification = null;
+
+                        var _table = new DataTable();
+                        var _message = string.Empty;
+                        var _dateFormater = new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd" };
+                        var _dateTimeFormater = new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd HH:mm:ss" };
+                        using (var _reader = _cmd.ExecuteReader()) {
+                            _table.Load(_reader);
+                            switch (__queryName) {
+                                case QueryName.CRM_AllotmentHotelDaily: {
+                                        // 房間配額可能會出現大批量更新，此處延時5秒，減少重複推送
+                                        Thread.Sleep(5000);
+
+                                        var _lst = _table.DataTableToList<CRM.AllotmentHotelDailyChangeModel>();
+
+                                        if (_lst?.Count > 0)
+                                            _message = JsonConvert.SerializeObject(_lst.Select(item => item.wDate).Distinct(), Formatting.None, _dateFormater);
+                                    }
+                                    break;
+                                case QueryName.CRM_DeptRespRoom: {
+                                        var _lst = _table.DataTableToList<CRM.DeptRespRoomChangeModel>();
+
+                                        if (_lst?.Count(item => item != null) > 0)
+                                            _message = JsonConvert.SerializeObject(_lst.Where(item => item != null).Distinct(), Formatting.None, _dateFormater);
+                                    }
+                                    break;
+                                default:
+                                    break;
+                            }
+
+                            if (!string.IsNullOrWhiteSpace(_message)) {
+                                var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
+                                _context.Clients.All.PushCRMDataChanged(__queryName, _message);
+                            }
+
+                            LastValue = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
+                        }
+                    }
+                }
+            } catch (Exception ex) {
+                Console.WriteLine(ex.Message);
+                EventLog.WriteEntry("RollsMarySignalRService", "SignalR Push Data Error:" + ex.Message, EventLogEntryType.Error);
             } finally {
                 RebindDependency();
             }

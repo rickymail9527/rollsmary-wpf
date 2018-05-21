@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -30,6 +31,14 @@ namespace CRM {
             }
 
             return source;
+        }
+
+        public static T To<TSource, T>(this TSource source, Func<TSource, T> predicate) {
+            return predicate.Invoke(source);
+        }
+
+        public static bool IsGenericList(this object obj) {
+            return obj is IList && obj.GetType().IsGenericType && obj.GetType().GetGenericTypeDefinition().IsAssignableFrom(typeof(List<>));
         }
     }
 }

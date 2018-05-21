@@ -22,5 +22,7 @@
         public string wRollComboEName { get; set; }
 
         public string wIOUCurrCode { get; set; }
+
+        public string wSettleCurrCode { get; set; }
     }
 }

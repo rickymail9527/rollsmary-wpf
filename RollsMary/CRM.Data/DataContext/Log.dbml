@@ -11,6 +11,9 @@
     <Parameter Name="pDuration" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pDataLength" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pTimeSpent" Type="System.TimeSpan" DbType="Time" />
+    <Parameter Name="pTraceID" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pIp" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pClientRtDt" Type="System.DateTime" DbType="DateTime2" />
     <Return Type="System.Int32" />
   </Function>
 </Database>

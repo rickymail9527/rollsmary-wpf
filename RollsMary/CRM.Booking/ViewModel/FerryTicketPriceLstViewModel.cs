@@ -130,10 +130,10 @@ namespace CRM.Booking.ViewModel {
 
             // Hide the filters of HELICOPTERTICKETPRICELST
             if (IsFerry) {
-                __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 8 || q.pSeq == 5).Foreach(q => q.pVisibility = false);
+                __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 5 || q.pSeq == 8).Foreach(q => q.pVisibility = false);
                 __spvm.RefreshLayout();
             } else { // Hide the filters of FERRYTICKETPRICE
-                __spvm.SearchPanelModel.Where(q => q.pSeq == 6 || q.pSeq == 7 || q.pSeq == 4).Foreach(q => q.pVisibility = false);
+                __spvm.SearchPanelModel.Where(q => q.pSeq == 4 || q.pSeq == 6 || q.pSeq == 7).Foreach(q => q.pVisibility = false);
                 __spvm.RefreshLayout();
             }
 
@@ -157,9 +157,7 @@ namespace CRM.Booking.ViewModel {
 
         #region Command
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
+            __spvm?.Reset();
 
             #region Custom Query
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetTicketPricingResult));
@@ -171,7 +169,17 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadData();
+            // Hide the filters of HELICOPTERTICKETPRICELST
+            if (IsFerry) {
+                __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 5 || q.pSeq == 8).Foreach(q => q.pVisibility = false);
+                __spvm.RefreshLayout();
+            } else { // Hide the filters of FERRYTICKETPRICE
+                __spvm.SearchPanelModel.Where(q => q.pSeq == 4 || q.pSeq == 6 || q.pSeq == 7).Foreach(q => q.pVisibility = false);
+                __spvm.RefreshLayout();
+            }
+
+            if (IsFerry)
+                Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -681,10 +689,10 @@ namespace CRM.Booking.ViewModel {
 
                 // Hide the filters of HELICOPTERTICKETPRICELST
                 if (IsFerry) {
-                    __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 8 || q.pSeq == 5).Foreach(q => q.pVisibility = false);
+                    __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 5 || q.pSeq == 8).Foreach(q => q.pVisibility = false);
                     __spvm.RefreshLayout();
                 } else { // Hide the filters of FERRYTICKETPRICE
-                    __spvm.SearchPanelModel.Where(q => q.pSeq == 6 || q.pSeq == 7 || q.pSeq == 4).Foreach(q => q.pVisibility = false);
+                    __spvm.SearchPanelModel.Where(q => q.pSeq == 4 || q.pSeq == 6 || q.pSeq == 7).Foreach(q => q.pVisibility = false);
                     __spvm.RefreshLayout();
                 }
 

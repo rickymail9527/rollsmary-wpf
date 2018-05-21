@@ -134,7 +134,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 });
             } else {
                 List<IVRDirectCallingModel> _directCallLst = new List<IVRDirectCallingModel>();
-                string _sysType = _CallingItem.wDeptCode == "DEVELOP" ? "MAKER_IVR_IS_MD_TEL" : "MAKER_IVR_NOT_MD_TEL";
+                string _sysType = _CallingItem.wDeptCode == "DEVELOP" ? "MAKER_IVR_MD_TEL" : "MAKER_IVR_CREDIT_TEL";
 
                 var _TelList = SysInfo.mSysTable.Where(x => x.wItemCode == _sysType && x.wType == "SYS").Select(s => s.wValue);
 

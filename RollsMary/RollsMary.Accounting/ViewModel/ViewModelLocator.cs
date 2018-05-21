@@ -60,6 +60,8 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<BonusRateSetDtlViewModel>();
                 SimpleIoc.Default.Register<ExpLstViewModel>();
                 SimpleIoc.Default.Register<ExpDtlViewModel>();
+                SimpleIoc.Default.Register<BonusAchievementRateSetLstViewModel>();
+                SimpleIoc.Default.Register<BonusAchievementRateSetDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<Accounting.Service.IAccountingRepository, Accounting.Service.AccountingRepository>();
                 SimpleIoc.Default.Register<ChartOfAccViewModel>();
@@ -93,6 +95,8 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<BonusRateSetDtlViewModel>();
                 SimpleIoc.Default.Register<ExpLstViewModel>();
                 SimpleIoc.Default.Register<ExpDtlViewModel>();
+                SimpleIoc.Default.Register<BonusAchievementRateSetLstViewModel>();
+                SimpleIoc.Default.Register<BonusAchievementRateSetDtlViewModel>();
             }
         }
 
@@ -289,6 +293,19 @@ namespace RollsMary.Accounting.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static BonusAchievementRateSetLstViewModel BonusAchievementRateSetLst(string pKey) {
+            string _key = Func.Get_RealKey<BonusAchievementRateSetLstViewModel>(pKey);
+            BonusAchievementRateSetLstViewModel _vm = ServiceLocator.Current.GetInstance<BonusAchievementRateSetLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static BonusAchievementRateSetDtlViewModel BonusAchievementRateSetDtl(string pKey) {
+            string _key = Func.Get_RealKey<BonusAchievementRateSetDtlViewModel>(pKey);
+            BonusAchievementRateSetDtlViewModel _vm = ServiceLocator.Current.GetInstance<BonusAchievementRateSetDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         public static ExpLstViewModel ExpLst(string pKey) {
             string _key = Func.Get_RealKey<ExpLstViewModel>(pKey);
             ExpLstViewModel _vm = ServiceLocator.Current.GetInstance<ExpLstViewModel>(_key);
@@ -338,6 +355,8 @@ namespace RollsMary.Accounting.ViewModel {
             SimpleIoc.Default.Unregister<BonusRateSetDtlViewModel>();
             SimpleIoc.Default.Unregister<ExpLstViewModel>();
             SimpleIoc.Default.Unregister<ExpDtlViewModel>();
+            SimpleIoc.Default.Unregister<BonusAchievementRateSetLstViewModel>();
+            SimpleIoc.Default.Unregister<BonusAchievementRateSetDtlViewModel>();
         }
     }
 }

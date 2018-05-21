@@ -279,5 +279,24 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetEasyBetGameRollingHistBySessionID")]
         GetEasyBetGameRollingHistBySessionIDRp GetEasyBetGameRollingHistBySessionID(GetEasyBetGameRollingHistBySessionIDRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetAgentWalletTranList")]
+        GetTelebetAgentWalletTranListRp GetTelebetAgentWalletTranList(GetTelebetAgentWalletTranListRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetAgentWalletTranByRowID")]
+        GetTelebetAgentWalletTranByRowIDRp GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessTelebetAgentWalletTran")]
+        SetProcessTelebetAgentWalletTranRp SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTelebetAgentWalletCashout")]
+        SetTelebetAgentWalletCashoutRp SetTelebetAgentWalletCashout(SetTelebetAgentWalletCashoutRt pRt);
     }
 }

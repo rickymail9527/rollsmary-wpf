@@ -260,6 +260,7 @@ namespace RollsMary.WebAPI.SC.Models {
         public string wCancelRemark { get; set; }
         public long wUpdBy { get; set; }
         public string wRefNo { get; set; }
+        public string wIntroduction { get; set; }
     }
     public class FollowList_Data {
         public long RowID { get; set; }
@@ -692,6 +693,7 @@ public class SyncExpenseRt {
 
     public Decimal unitPrice { get; set; }
 
+    public string voucherNo { get; set; }
     public string referenceNo { get; set; }
 
     public Decimal debitAmount { get; set; }

@@ -52,7 +52,7 @@ AS
 						wEndDate DATE,  
 						wDayOfStay INT,  
 						wBedType VARCHAR(3),  
-						wPaymentMethod VARCHAR(4),  
+						wPaymentMethod VARCHAR(30),  
 						wReceiptNo NVARCHAR(50),  
 						wRemark NVARCHAR(500),  
 						wSeqNo INT,    

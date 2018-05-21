@@ -2622,6 +2622,26 @@ namespace RollsMary.Data.Infos.Settlement {
 
             return _rtnList;
         }
+
+        public List<GetOutLineSettleItemSetResult> GetOutLineSettleItemSet(GetOutLineSettleItemSetRt pRt, ref string pMsg) {
+            List<GetOutLineSettleItemSetResult> _rtnList = new List<GetOutLineSettleItemSetResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetOutLineSettleItemSet(pRt.pCompNo, pRt.pCageCodeIn, pRt.pYearMth, pRt.pRollTypeCode, pRt.pPlayTypeCode, pRt.pChipCode,
+                        pRt.pCurrCode, pRt.pType, pRt.pStatus, pRt.pAgentCodeIn, pRt.pAgentSrcMode, pRt.pAgentCName, pRt.pAgentEName, pRt.pTel,
+                        pRt.pLang, pRt.pOpenFrDate, pRt.pOpenToDate, pRt.pCommRate, pRt.pDrinkRate, pRt.pRollingOnly, pRt.pLineGrp).ToList();
+
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetOutLineSettleItemSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
         #endregion
     }
 }

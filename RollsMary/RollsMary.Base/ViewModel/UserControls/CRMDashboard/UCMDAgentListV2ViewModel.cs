@@ -26,7 +26,7 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
         private Service.BaseRepository __repository = new Service.BaseRepository();
         private bool isShowDetails = false;
-        private static string DetailCol = "11,12,13,14,15,19,20,21,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45";
+        private static string DetailCol = "11,12,13,14,15,19,20,21,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46";
 
         public UCMDAgentListV2ViewModel() {
 
@@ -691,10 +691,11 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                     pAgentCodeIn = ((GetMDAgentList_MDD_V2Result)pData).wAgentCodeIn,
                     pDeptCode = "DEVELOP"
                 });
+
                 if (_u.wRecordCount > 0) {
-                    ((GetMDAgentList_MDD_V2Result)pData).GetFollowTeamMember_ByAgentCodeInLst = _u.wLst.ToList();
+                    ((GetMDAgentList_MDD_V2Result)pData).GetFollowTeamMember_ByAgentCodeInLst = new ObservableCollection<GetFollowTeamMember_ByAgentCodeInResult>(_u.wLst.ToList());
                 } else {
-                    ((GetMDAgentList_MDD_V2Result)pData).GetFollowTeamMember_ByAgentCodeInLst = new List<GetFollowTeamMember_ByAgentCodeInResult>();
+                    ((GetMDAgentList_MDD_V2Result)pData).GetFollowTeamMember_ByAgentCodeInLst = new ObservableCollection<GetFollowTeamMember_ByAgentCodeInResult>();
                 }
 
             }

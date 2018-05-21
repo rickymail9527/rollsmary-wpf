@@ -23,6 +23,13 @@ namespace RollsMary.Share.Global {
         }
         #endregion Variable
 
+
+        #region LogID
+        public static bool bIsTracing = false;
+        public static string TraceID;
+
+        #endregion
+
         #region Task
         public enum TaskType {
             NORMAL,

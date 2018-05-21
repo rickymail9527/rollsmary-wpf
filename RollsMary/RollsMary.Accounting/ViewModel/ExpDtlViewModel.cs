@@ -53,7 +53,7 @@ namespace RollsMary.Accounting.ViewModel {
 
                 if (__curLocationGrp != "philip02") {
                     IsVisExpense = Visibility.Visible;
-                    IsVisRolling = Visibility.Visible;
+                    //IsVisRolling = Visibility.Visible;
                     IsVisCommission = Visibility.Visible;
                     IsVisSingleCol = Visibility.Visible;
                     IsVisCurrency = Visibility.Collapsed;
@@ -262,8 +262,8 @@ namespace RollsMary.Accounting.ViewModel {
             if (__curLocationGrp != "philip02") {
                 LoadMiscTitle_Expense();
                 LoadMiscData_Expense();
-                LoadMiscTitle_Rolling();
-                LoadMiscData_Rolling();
+                //LoadMiscTitle_Rolling();
+                //LoadMiscData_Rolling();
                 LoadMiscTitle_Commission();
                 LoadMiscData_Commission();
                 LoadMiscTitle_SingleColumn();
@@ -508,7 +508,7 @@ namespace RollsMary.Accounting.ViewModel {
                             _lst.Add(_rc);
                         }
                     }
-
+                    /*
                     foreach (ExpRowItemModel _rec in AccountingMiscList_Rolling.ToList()) {
                         foreach (ExpColumnItemModel _dtlLst in _rec.CompList.ToList()) {
                             _rc = new GetAccountingMiscResult();
@@ -528,6 +528,7 @@ namespace RollsMary.Accounting.ViewModel {
                             _lst.Add(_rc);
                         }
                     }
+                    */
                     foreach (ExpRowItemModel _rec in AccountingMiscList_Commission.ToList()) {
                         foreach (ExpColumnItemModel _dtlLst in _rec.CompList.ToList()) {
                             _rc = new GetAccountingMiscResult();

@@ -5,5 +5,6 @@
         public string wAgentCName { get { return wCName; } }
         public string wCName { get; set; }
         public string wSex { get; set; }
+        public string wAgentCode_Old { get; set; }
     }
 }

@@ -1335,6 +1335,82 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetMD_AgentDataAnalysis_V2_Manage_ContactRp GetMD_AgentDataAnalysis_V2_Manage_Contact(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_ContactRp _rp = new GetMD_AgentDataAnalysis_V2_Manage_ContactRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetMD_AgentDataAnalysis_V2_Manage_Contact(rt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetEReturnMCommSetRp GetEReturnMCommSet(GetEReturnMCommSetRt rt) {
+            GetEReturnMCommSetRp _rp = new GetEReturnMCommSetRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetEReturnMCommSet(rt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public SetEReturnMCommSetRp SetEReturnMCommSet(SetEReturnMCommSetRt rt) {
+            SetEReturnMCommSetRp _rp = new SetEReturnMCommSetRp();
+            string _msg = string.Empty;
+            int? _pErrCode = 0;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.SetEReturnMCommSet(rt, ref _pErrCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp GetMD_AgentDataAnalysis_V2_Top_MarkerComm(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp _rp = new GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetMD_AgentDataAnalysis_V2_Top_MarkerComm(rt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetMD_AgentDataAnalysis_V2_MarkerCommRp GetMD_AgentDataAnalysis_V2_MarkerComm(GetMD_AgentDataAnalysis_V2_MarkerCommRt rt) {
+            GetMD_AgentDataAnalysis_V2_MarkerCommRp _rp = new GetMD_AgentDataAnalysis_V2_MarkerCommRp();
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetMD_AgentDataAnalysis_V2_MarkerComm(rt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         public SetLinkEAgentMDRp SetLinkEAgentMD(SetLinkEAgentMDRt pRt) {
             SetLinkEAgentMDRp _rtn = new SetLinkEAgentMDRp();
             int? _ErrCode = 0;
@@ -1352,5 +1428,9 @@ namespace RollsMary.Wcf.Services {
             }
             return _rtn;
         }
+
+
+
+
     }
 }

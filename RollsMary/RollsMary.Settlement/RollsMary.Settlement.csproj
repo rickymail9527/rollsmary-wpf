@@ -117,6 +117,7 @@
     <Compile Include="ViewModel\BFTranTransferLstViewModel.cs" />
     <Compile Include="ViewModel\SettleInstantV2ViewModel.cs" />
     <Compile Include="ViewModel\SettleItemSetDtlViewModel.cs" />
+    <Compile Include="ViewModel\SettleOutlineItemSetLstViewModel.cs" />
     <Compile Include="ViewModel\SettleTranAdminModeViewModel.cs" />
     <Compile Include="ViewModel\SettleTranComplexPreviewViewModel.cs" />
     <Compile Include="ViewModel\DrinkBFLstViewModel.cs" />
@@ -199,6 +200,9 @@
     </Compile>
     <Compile Include="View\SettleItemSetDtlView.xaml.cs">
       <DependentUpon>SettleItemSetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleOutlineItemSetLstView.xaml.cs">
+      <DependentUpon>SettleOutlineItemSetLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SettleTranAdminModeView.xaml.cs">
       <DependentUpon>SettleTranAdminModeView.xaml</DependentUpon>
@@ -352,6 +356,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\SettleItemSetDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleOutlineItemSetLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -630,6 +638,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetMthEndServiceLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetOutLineSettleItemSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetOutstandingBFPointListByAgent_SettlementRp.datasource">

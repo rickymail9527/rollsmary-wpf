@@ -214,6 +214,7 @@ namespace RollsMary.Agent.ViewModel {
             AgentIdentityLstData.Remove(pItem);
 
             if (pItem.RowID > 0) {
+                pItem.RecordState = "D";
                 DelAgentIdentityLstData.Add(pItem);
             }
         }
@@ -243,7 +244,10 @@ namespace RollsMary.Agent.ViewModel {
         private async void Save_Data() {
             try {
                 IsBusy = true;
+
+
                 DataList<GetAgentIdentityLstResult> UpdateData = AgentIdentityLstData.GetChange();
+
                 foreach (var item in UpdateData) {
                     item.wUpdBy = UpdateUserRid ?? 0;
                 }

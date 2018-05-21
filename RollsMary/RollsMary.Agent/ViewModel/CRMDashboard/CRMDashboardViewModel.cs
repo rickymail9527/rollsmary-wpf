@@ -97,6 +97,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             ShowAdvButtonCommand = new RelayCommand(() => ShowAgentSummaryAuthButton_ADV = !ShowAgentSummaryAuthButton_ADV);
             EditAgentCommand = new RelayCommand(OnEditAgentCommand);
             EditAgentExtCommand = new RelayCommand(OnEditAgentExtCommand);
+            EditAgentExtMembershipCommand = new RelayCommand(OnEditAgentExtMembershipCommand);
             EditAgentIDCommand = new RelayCommand(OnEditAgentIDCommand);
             NewUnderAgentCommand = new RelayCommand(OnNewUnderAgentCommand);
             NewAuthorizeCommand = new RelayCommand(OnNewAuthorizeCommand);
@@ -128,6 +129,8 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         public RelayCommand ShowAdvButtonCommand { get; private set; }
         public RelayCommand EditAgentCommand { get; private set; }
         public RelayCommand EditAgentExtCommand { get; private set; }
+        public RelayCommand EditAgentExtMembershipCommand { get; private set; }
+
         public RelayCommand EditAgentIDCommand { get; private set; }
         public RelayCommand NewUnderAgentCommand { get; private set; }
         public RelayCommand NewAuthorizeCommand { get; private set; }
@@ -1022,10 +1025,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     IsShowBookingDtl = !IsShowBookingDtl;
                     if (IsShowBookingDtl) {
                         if (__CRMDashboardBookingViewModel == null) {
-                            __CRMDashboardBookingViewModel = new CRMDashboardBookingViewModel(__repository) { TypeKey = TypeKey };
+                            __CRMDashboardBookingViewModel = new CRMDashboardBookingViewModel(__repository, AgentSummaryData.wAgentCodeIn) { TypeKey = TypeKey };
+                            RaisePropertyChanged("CRMDashboardBookingViewModel");
                         }
-                        CRMDashboardBookingViewModel.OnLoaded(AgentSummaryData.wAgentCodeIn);
-                        RaisePropertyChanged("CRMDashboardBookingViewModel");
+
+                        CRMDashboardBookingViewModel.OnSearchCommand();
                     }
 
                     break;
@@ -1064,6 +1068,15 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                 bRowID = AgentSummaryData.RowID,
                 bData = AgentSummaryData,
                 bFunctionCd = ViewModelCode.AGENTEXT,
+            }, true, ActionType.EDIT);
+        }
+
+        //OP#17327 修改戶口記錄里的會籍部搬到查數易 20180320
+        private void OnEditAgentExtMembershipCommand() {
+            CreatePopup(typeof(AgentExtMembershipView), "", new ModelBase() {
+                bRowID = AgentSummaryData.RowID,
+                bData = AgentSummaryData,
+                bFunctionCd = ViewModelCode.AGENTEXTMEMBERSHIPDTL,
             }, true, ActionType.EDIT);
         }
 

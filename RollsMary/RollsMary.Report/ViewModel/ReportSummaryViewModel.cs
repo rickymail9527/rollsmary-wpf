@@ -1951,7 +1951,7 @@ namespace RollsMary.Report.ViewModel {
         public override void Run_PrintCommand() {
 
             //Special right For Load report with Agent is null 
-            if (ReportItems.Where(q => q.wFunctionCd == __crtFunCd).Select(s => s.wCheckAgent).FirstOrDefault() == "Y" && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {
+            if (ReportItems.Where(q => q.wFunctionCd == __crtFunCd).Select(s => s.wCheckAgent).FirstOrDefault() == "Y" && UcAgentCdVM != null && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {
                 Check_ActionCodeProcess("RPT_CHECK_AGENT", new ModelBase() { bFunctionCd = "PRINT" }, __crtFunCd, Authorized);
             } else {
                 try {
@@ -1972,7 +1972,7 @@ namespace RollsMary.Report.ViewModel {
         public override void Run_ExportCommand() {
             CheckParam();
             //Special right For Load report with Agent is null 
-            if (ReportItems.Where(q => q.wFunctionCd == __crtFunCd).Select(s => s.wCheckAgent).FirstOrDefault() == "Y" && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {
+            if (ReportItems.Where(q => q.wFunctionCd == __crtFunCd).Select(s => s.wCheckAgent).FirstOrDefault() == "Y" && UcAgentCdVM != null && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {
                 Check_ActionCodeProcess("RPT_CHECK_AGENT", new ModelBase() { bFunctionCd = "EXPORT" }, __crtFunCd, Authorized);
             } else {
                 try {

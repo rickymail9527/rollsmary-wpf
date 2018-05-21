@@ -546,6 +546,26 @@ namespace CRM.Data.Infos.Other {
             }
         }
 
+        public byte[] GetRptPointsTrading(GetRptPointsTradingRt pRt, out string pMsg) {
+            try {
+                using (var dc = new OtherDataContext(_CRMconnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    //積分買賣記錄
+                    var _rtnLst = dc.GetRptPointsTrading(pRt.pAgentCodeIn, pRt.pTradingStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.pLangCd, pRt.pStatus, pRt.pPageSize, pRt.pPageNum).ToList().ToArray();
+                    //成交記錄
+                    var _rtnItemLst = dc.GetRptPointsTradingHistory(pRt.pAgentCodeIn, pRt.pTradingStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.pLangCd, pRt.pStatus, pRt.pPageSize, pRt.pPageNum).ToList().ToArray();
+                    string msg = null;
+                    var buffer = new ExcelReport.PointsTrandingReport().Export(_rtnLst, _rtnItemLst, ref msg);
+                    pMsg = msg ?? "OK";
+                    return buffer;
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetRptPointsTrading", e);
+                return null;
+            }
+        }
+
         #endregion
 
         #region Process List

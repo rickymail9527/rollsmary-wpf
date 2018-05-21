@@ -954,12 +954,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
             try {
                 IsBusy = true;
-                //if (pActionType == "SAVETRAVEL") {
-                //    if (string.IsNullOrEmpty(MeetUpAgentTypeKey)) {
-                //        ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtMeetUpAgentType);
-                //        return;
-                //    }
-                //}
+                if (pActionType == "SAVETRAVEL") {
+                    if (string.IsNullOrEmpty(MeetUpAgentTypeKey)) {
+                        ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtMeetUpAgentType);
+                        return;
+                    }
+                }
 
                 List<MDTravelMeetUpModel> _tripLst = new List<MDTravelMeetUpModel>() {
                    new MDTravelMeetUpModel() {
@@ -971,8 +971,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                        wEndDateTime=CurAgentTripDtlByTranData.wEndDateTime,
                        wUpdBy=LoginInfo.wUserRid??0,
                        RowID =curGetCustWinLossTranByCompV2.RowID,
-                       //wMDAgentType = pActionType == "SAVETRAVEL" ? MeetUpAgentTypeKey : OrgMeetUpAgentTypeKey
-                       wMDAgentType = MeetUpAgentTypeKey
+                       wMDAgentType = pActionType == "SAVETRAVEL" ? MeetUpAgentTypeKey : OrgMeetUpAgentTypeKey
+                       //wMDAgentType = MeetUpAgentTypeKey
                    }
 
                 };
@@ -1077,6 +1077,9 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 IsBusy = true;
                 SetBaseRp _rtn = await __repository.SetProcessMDContactNotes(_rt);
                 if (_rtn.msg == "OK") {
+
+                    SendSMS(_rtn.ReturnRowID == 0 ? (_model.wMDContactRID ?? 0) : _rtn.ReturnRowID, _model);
+
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     //PopupClose(true);
                     Run_CloseCommand(PopupResultType.Success);
@@ -1089,6 +1092,31 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 IsBusy = false;
             }
 
+
+        }
+
+        private async void SendSMS(long pMDContactNotesRid, GetMDContactNotesLstResult _model) {
+            GetSMSCustWinLossTripRp _rp = await __repository.GetSMSCustWinLossTripAsync(new GetSMSCustWinLossTripRt {
+                pTableName = "eMDContactNotes",
+                pTableRid = pMDContactNotesRid
+            });
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+            if ((_rp.msg == "" || _rp.msg == "OK") && _rp.wLst.Count() > 0) {
+
+                Share.Models.SMS.SetSMSModel _sms_GamblersV2Model = new Share.Models.SMS.SetSMSModel();
+                _sms_GamblersV2Model.wAgentCodeIn = _model.wAgentCodeIn;
+                _sms_GamblersV2Model.SMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2;
+                _sms_GamblersV2Model.MainCompNo = LoginInfo.wCompMainNo;
+                _sms_GamblersV2Model.ActionType = _model.wMDContactRID == 0 ? 'I' : 'U';
+                _sms_GamblersV2Model.RowID = pMDContactNotesRid;
+                _sms_GamblersV2Model.pUpdBy = base.UpdateUserRid ?? 0;
+                _sms_GamblersV2Model.pTripTableName = "eMDContactNotes";
+
+                smsModelList.Add(_sms_GamblersV2Model);
+
+                BaseSetSMS(smsModelList);
+            }
 
         }
 
@@ -1217,23 +1245,23 @@ namespace RollsMary.Place.ViewModel.PopUp {
         private void OnSaveTravelCommand() {
 
 
-            //if (MeetUpAgentTypeKey != OrgMeetUpAgentTypeKey)
-            //    Check_ActionCodeProcess("SAVETRAVEL", new ModelBase() {
-            //        //bActionType = ActionType.SAVE
-            //    }, ViewModelCode.PLACEV2TRAVEL);
-            //else
-            //    Check_ActionCodeProcess("EDIT", new ModelBase() {
-            //        bActionType = ActionType.EDIT
-            //    }, ViewModelCode.PLACEV2TRAVEL);
+            if (MeetUpAgentTypeKey != OrgMeetUpAgentTypeKey)
+                Check_ActionCodeProcess("SAVETRAVEL", new ModelBase() {
+                    //bActionType = ActionType.SAVE
+                }, ViewModelCode.PLACEV2TRAVEL);
+            else
+                Check_ActionCodeProcess("EDIT", new ModelBase() {
+                    bActionType = ActionType.EDIT
+                }, ViewModelCode.PLACEV2TRAVEL);
 
-            if (string.IsNullOrEmpty(MeetUpAgentTypeKey)) {
-                ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtMeetUpAgentType);
-                return;
-            }
-            Check_ActionCodeProcess("EDIT", new ModelBase() {
+            //if (string.IsNullOrEmpty(MeetUpAgentTypeKey)) {
+            //    ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtMeetUpAgentType);
+            //    return;
+            //}
+            //Check_ActionCodeProcess("EDIT", new ModelBase() {
 
-                bActionType = ActionType.EDIT
-            }, ViewModelCode.PLACEV2TRAVEL);
+            //    bActionType = ActionType.EDIT
+            //}, ViewModelCode.PLACEV2TRAVEL);
 
 
         }

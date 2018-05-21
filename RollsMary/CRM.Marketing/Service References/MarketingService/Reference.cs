@@ -311,10 +311,10 @@ namespace CRM.Marketing.MarketingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ChNameField;
+        private string CNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string EnameField;
+        private string ENameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
@@ -329,13 +329,13 @@ namespace CRM.Marketing.MarketingService {
         private string wApproverDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wApproverDtField;
+        private System.Nullable<System.DateTime> wApproverDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAssistantDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wAssistantDtField;
+        private System.Nullable<System.DateTime> wAssistantDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCategoryCdField;
@@ -401,6 +401,9 @@ namespace CRM.Marketing.MarketingService {
         private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSubCategoryCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wToDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -420,27 +423,27 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ChName {
+        public string CName {
             get {
-                return this.ChNameField;
+                return this.CNameField;
             }
             set {
-                if ((object.ReferenceEquals(this.ChNameField, value) != true)) {
-                    this.ChNameField = value;
-                    this.RaisePropertyChanged("ChName");
+                if ((object.ReferenceEquals(this.CNameField, value) != true)) {
+                    this.CNameField = value;
+                    this.RaisePropertyChanged("CName");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Ename {
+        public string EName {
             get {
-                return this.EnameField;
+                return this.ENameField;
             }
             set {
-                if ((object.ReferenceEquals(this.EnameField, value) != true)) {
-                    this.EnameField = value;
-                    this.RaisePropertyChanged("Ename");
+                if ((object.ReferenceEquals(this.ENameField, value) != true)) {
+                    this.ENameField = value;
+                    this.RaisePropertyChanged("EName");
                 }
             }
         }
@@ -498,7 +501,7 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wApproverDt {
+        public System.Nullable<System.DateTime> wApproverDt {
             get {
                 return this.wApproverDtField;
             }
@@ -524,7 +527,7 @@ namespace CRM.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wAssistantDt {
+        public System.Nullable<System.DateTime> wAssistantDt {
             get {
                 return this.wAssistantDtField;
             }
@@ -805,6 +808,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((this.wStatusField.Equals(value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSubCategoryCd {
+            get {
+                return this.wSubCategoryCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSubCategoryCdField, value) != true)) {
+                    this.wSubCategoryCdField = value;
+                    this.RaisePropertyChanged("wSubCategoryCd");
                 }
             }
         }
@@ -4499,6 +4515,9 @@ namespace CRM.Marketing.MarketingService {
     public partial class GetContactTranLstRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pCategoryCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4512,6 +4531,19 @@ namespace CRM.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> pToDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pUpdByField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pCategoryCd {
@@ -4560,6 +4592,16 @@ namespace CRM.Marketing.MarketingService {
             }
             set {
                 this.pToDateTimeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                this.pUpdByField = value;
             }
         }
     }
@@ -10691,6 +10733,9 @@ namespace CRM.Marketing.MarketingService {
         private string wRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSubCategoryCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -10822,6 +10867,19 @@ namespace CRM.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
                     this.wRefNoField = value;
                     this.RaisePropertyChanged("wRefNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSubCategoryCd {
+            get {
+                return this.wSubCategoryCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSubCategoryCdField, value) != true)) {
+                    this.wSubCategoryCdField = value;
+                    this.RaisePropertyChanged("wSubCategoryCd");
                 }
             }
         }

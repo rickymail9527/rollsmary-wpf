@@ -75,18 +75,8 @@ namespace CRM.Marketing.ViewModel {
 
         #region Command
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __GiftTypeKey = "";
-            __statusKey = "";
-            __reasonCd = "";
-            __receivedKey = ' ';
-            __fromDateKey = null;
-            __toDateKey = null;
-            __serivceCouterKey = "";
-            __deptCd = "";
-            LoadData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 

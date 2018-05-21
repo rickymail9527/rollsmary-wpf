@@ -10,6 +10,8 @@ namespace RollsMary.Base.Model {
 
         public Share.Models.TransferModel pTM { get; set; }
 
+        public Share.Models.TransferModelExtend pTME { get; set; }
+
         public string pGUID { get; set; }
     }
 }

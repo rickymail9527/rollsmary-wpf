@@ -166,7 +166,6 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadExpenseSubtypeData();
             base.Run_ResetCommand();
         }
         #endregion

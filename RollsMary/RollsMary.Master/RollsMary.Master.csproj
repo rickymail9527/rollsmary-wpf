@@ -77,6 +77,7 @@
     <Compile Include="Model\ActionItemParamModel.cs" />
     <Compile Include="Model\EventArgs\BindableDataGridArgs.cs" />
     <Compile Include="Model\EventArgs\ResultsArgs.cs" />
+    <Compile Include="Model\Extend\GetCompanyPublicIPResult.cs" />
     <Compile Include="Model\Extend\GetDeviceListResult.cs" />
     <Compile Include="Model\Extend\GetRoleFunctionList_ByFunctionCdResult.cs" />
     <Compile Include="Model\Extend\GetSpecialSMSWorkLstResult.cs" />
@@ -98,6 +99,8 @@
     <Compile Include="Service\IMasterRepository.cs" />
     <Compile Include="Service\MasterRepository.cs" />
     <Compile Include="ViewModel\AuthorSourceViewModel.cs" />
+    <Compile Include="ViewModel\CompanyDtlCompanyCoverageViewModel.cs" />
+    <Compile Include="ViewModel\CompanyPublicIPViewModel.cs" />
     <Compile Include="ViewModel\GiftLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossCompLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossCompDtlViewModel.cs" />
@@ -107,6 +110,8 @@
     <Compile Include="ViewModel\AgentCategoryDtlViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserDtlViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
+    <Compile Include="ViewModel\SpecialAgentCategoryDtlViewModel.cs" />
+    <Compile Include="ViewModel\SpecialAgentCategoryLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialSMSEditViewModel.cs" />
     <Compile Include="ViewModel\SpecialSMSWorkLstViewModel.cs" />
     <Compile Include="ViewModel\SysSMSEditViewModel.cs" />
@@ -140,6 +145,12 @@
     <Compile Include="View\AuthorSourceView.xaml.cs">
       <DependentUpon>AuthorSourceView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\CompanyDtlCompanyCoverageView.xaml.cs">
+      <DependentUpon>CompanyDtlCompanyCoverageView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompanyPublicIPView.xaml.cs">
+      <DependentUpon>CompanyPublicIPView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\GiftLstView.xaml.cs">
       <DependentUpon>GiftLstView.xaml</DependentUpon>
     </Compile>
@@ -166,6 +177,12 @@
     </Compile>
     <Compile Include="View\ShiftUserLstView.xaml.cs">
       <DependentUpon>ShiftUserLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpecialAgentCategoryDtlView.xaml.cs">
+      <DependentUpon>SpecialAgentCategoryDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpecialAgentCategoryLstView.xaml.cs">
+      <DependentUpon>SpecialAgentCategoryLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SpecialSMSEditView.xaml.cs">
       <DependentUpon>SpecialSMSEditView.xaml</DependentUpon>
@@ -259,6 +276,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\CompanyDtlCompanyCoverageView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CompanyPublicIPView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\GiftLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -292,6 +317,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\ShiftUserLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SpecialAgentCategoryDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SpecialAgentCategoryLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -468,7 +501,19 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategoryLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategoryLst_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategory_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyCoverageLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyCoverageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyPublicIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyRp.datasource">
@@ -619,6 +664,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyCoverageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyPublicIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCurrencyRateRp.datasource">

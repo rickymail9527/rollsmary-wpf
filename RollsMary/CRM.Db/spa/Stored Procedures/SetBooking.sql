@@ -1,14 +1,14 @@
 ﻿CREATE PROCEDURE [spa].[SetBooking]
-    (
-      @pXML XML ,
-      @pActionType CHAR(1) , -- I/U/D    
-      @pMainCompNo INT ,
-      @pNonceToken VARCHAR(64) ,
-      @pReturnResultSet CHAR(1) = 'N' ,
-      @pBookingRid BIGINT OUTPUT ,
-      @pErrCode INT = 0 OUTPUT ,
-      @pErrMsg NVARCHAR(200) = '' OUTPUT
-    )
+(
+    @pXML XML ,
+    @pActionType CHAR(1) , -- I/U/D    
+    @pMainCompNo INT ,
+    @pNonceToken VARCHAR(64) ,
+    @pReturnResultSet CHAR(1) = 'N' ,
+    @pBookingRid BIGINT OUTPUT ,
+    @pErrCode INT = 0 OUTPUT ,
+    @pErrMsg NVARCHAR(200) = '' OUTPUT
+)
 AS
     BEGIN    
         SET NOCOUNT ON;
@@ -59,28 +59,28 @@ AS
         --RETURN
        
         DECLARE @sThisTableName VARCHAR(50) = 'eBooking' ,-- For RowID    
-            @sBeginTranCount INT = 0 ,
-            @sRecCount INT = 0 ,
-            @sRuningIndex INT = 1 ,
-            @sRowID BIGINT = 0 ,
-            @sBookingHotelRid BIGINT, --由於按金插入數據的時候拿不到 hotel 的資料，所以此處需要用此參數傳值到 setBooking
-            @vNow DATETIME2 = dbo.fnUTC8Now() ,
-            @sAnyDepositChange INT = 0 ,
-            @vMthEndYearMth VARCHAR(6) ,
-            @vDateUsingCRM DATETIME2 ,
-            @sDocHandle INT;
+                @sBeginTranCount INT = 0 ,
+                @sRecCount INT = 0 ,
+                @sRuningIndex INT = 1 ,
+                @sRowID BIGINT = 0 ,
+                @sBookingHotelRid BIGINT, --由於按金插入數據的時候拿不到 hotel 的資料，所以此處需要用此參數傳值到 setBooking
+                @vNow DATETIME2 = dbo.fnUTC8Now() ,
+                @sAnyDepositChange INT = 0 ,
+                @vMthEndYearMth VARCHAR(6) ,
+                @vDateUsingCRM DATETIME2 ,
+                @sDocHandle INT;
         
-        DECLARE @bookingType VARCHAR(30), @refNo VARCHAR(30), @changHotelRefNo VARCHAR(30);
-             
-        SET @sBeginTranCount = @@trancount;    
+        DECLARE @bookingType VARCHAR(30),
+                @refNo VARCHAR(30),
+                @changHotelRefNo VARCHAR(30);
 
+        SET @sBeginTranCount = @@trancount;
         SET @sBookingHotelRid = @pBookingRid;
-           
-        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;    
-         
+
+        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
 
         SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
-                *
+            *
         INTO    #sDataSet_SetBooking
         FROM    OPENXML (@sDocHandle, 'DataSet/SetBookingResult', 1)    
         WITH (    
@@ -121,32 +121,135 @@ AS
             wGiftReasonCd VARCHAR(30),
             wUseTravelPkg CHAR(1),
             wDepositDebitDt DATETIME2(7),
-            wBookingStatus VARCHAR(10),
-            wSource VARCHAR(30),
-            wSouceId VARCHAR(64)
+            wBookingStatus VARCHAR(10)
         );  
-    
-        --- Booking Required Field Validation Start
-        DECLARE @errorMsg VARCHAR(MAX);
-        IF @pActionType IN ( 'I', 'U' )
-            BEGIN				 
-                SELECT  @errorMsg = CASE WHEN eb.wReqCounterRid <= 0 THEN 'Requested Counter is Missing'
-                                         WHEN eb.wDebitCounterRid <= 0 THEN 'Debit Counter is Missing'
-                                         WHEN RTRIM(ISNULL(eb.wReqAgentCodeIn, '')) = '' THEN 'Account Requested  is Missing'
-                                         WHEN RTRIM(ISNULL(eb.wDebitAgentCodeIn, '')) = '' THEN 'Debit Account is Missing'
-                                         WHEN RTRIM(ISNULL(eb.wReqDepartment, '')) = '' THEN 'Department Requested is Missing'
-                                    END
-                FROM    #sDataSet_SetBooking eb
-            END
-        IF @errorMsg <> ''
-            THROW 50001, @errorMsg, 1;		
+        
+        --------------------------------------------------------------------------Checking-----------------------------------------------------------------------------
+        DECLARE @sErrorMsg NVARCHAR(MAX);
+        IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType NOT IN ('I', 'U', 'D')
+            SET @sErrorMsg = N'非法操作！';
+
+        IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType IN ( 'I', 'U' )
+        BEGIN
+            SELECT @sErrorMsg = CASE WHEN ISNULL(eb.wReqCounterRid, 0) <= 0   THEN N'要求櫃台不能為空。'
+                                     WHEN ISNULL(eb.wDebitCounterRid, 0) <= 0 THEN N'扣數櫃台不能為空。'
+                                     WHEN NULLIF(eb.wReqAgentCodeIn, '') IS NULL   THEN N'使用戶口不能為空。'
+                                     WHEN NULLIF(eb.wDebitAgentCodeIn, '') IS NULL THEN N'扣數戶口不能為空。'
+                                     WHEN NULLIF(eb.wReqDepartment, '') IS NULL    THEN N'要不部門不能為空。'
+                                END
+            FROM #sDataSet_SetBooking eb
+        END
+        
+        -- 酒店（非房间）预订、更改入住日期、餐厅，没有按金，此时按金日期可以为空，其他预订，不可以为空
+        IF NULLIF(@sErrorMsg, '') IS NULL
+        BEGIN
+            SELECT @sErrorMsg = N'「按金日期」不能為空或者「0001-01-01」！'
+            FROM #sDataSet_SetBooking
+            WHERE wBookingType NOT IN ('CHANGEHOTEL', 'HOTEL', 'RESTAURANT') AND (wDepositDebitDt IS NULL OR CAST(wDepositDebitDt AS DATE) = '0001-01-01')
+        END;
+        
+        IF NULLIF(@sErrorMsg, '') IS NOT NULL
+            THROW 50001, @sErrorMsg, 1;
+
+        -- 非P狀態下，部份字段不能Update，此處修正XML偉過來的參數
+        IF @pActionType IN ('U', 'D')
+        BEGIN
+            DECLARE @sCount INT,
+                    @sBookingRid BIGINT,
+                    @sBookingType VARCHAR(30),
+                    @sBookingStatus VARCHAR(10);
+            SELECT @sCount = COUNT(1) FROM #sDataSet_SetBooking;
+
+            WHILE @sCount > 0
+            BEGIN
+                SELECT @sBookingRid = RowID, @sBookingType = wBookingType FROM #sDataSet_SetBooking WHERE wRowNum = @sCount;
+                IF ISNULL(@sBookingRid, 0) > 0 AND NULLIF(@sBookingType, '') IS NOT NULL
+                BEGIN
+                    IF @sBookingType = 'ADDITIONALEXPENSES'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eAdditionalExpense WHERE wBookingRefRid = @sBookingRid;
+
+                    IF @sBookingType = 'AIRTICKET'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingAirTicket WHERE wBookingRid = @sBookingRid;
+
+                    -- 更改入住日期永遠都是C狀態 
+                    IF @sBookingType = 'CHANGEHOTEL'
+                        SET @sBookingStatus = 'C';
+
+                    IF @sBookingType = 'CHK_IN_SVC'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingCheckInService WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'FERRY'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingFerry WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'HELI'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingHeli WHERE wBookingRid = @sBookingRid;
+
+                    -- 酒店沒有射數，先不理會
+                    --IF @sBookingType = 'HOTEL'
+                        --SELECT @sBookingStatus = wBookingStatus FROM dbo.eAdditionalExpense WHERE wBookingRefRid = @sBookingRid;
+
+                    IF @sBookingType = 'LEADING_SERVICE'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingLeading WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'PickUp_SERVICE'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingPickUpService WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'PP'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingPrivatePlane WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'RESTAURANT'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingRestaurant WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'ROOM'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingRoom WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'SHOWTICKET'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingShow WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'TOUR'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingTourGuide WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'TRAVEL_PACKAGE'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingTravelPackage WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'Visa'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingVisa WHERE wBookingRid = @sBookingRid;
+
+                    IF NULLIF(@sBookingStatus, '') IS NOT NULL AND @sBookingStatus NOT IN ('P')
+                    BEGIN
+                        UPDATE sb
+                        SET sb.wReqAgentCodeIn = eb.wReqAgentCodeIn,
+                            sb.wDebitAgentCodeIn = eb.wDebitAgentCodeIn
+                        FROM #sDataSet_SetBooking AS sb
+                        INNER JOIN dbo.eBooking AS eb ON eb.RowID = sb.RowID
+                        WHERE @sBookingRid = eb.RowID
+                    END;
+                END;
+
+                SET @sCount = @sCount - 1;
+            END;
+        END;
+        
+        -- 刪除操作，扣數日期、按金日期、取消扣數日期用加db的
+        IF @pActionType IN ('D')
+        BEGIN
+            UPDATE sb
+            SET sb.wDebitDt = eb.wDebitDt,
+                sb.wDepositDebitDt = eb.wDepositDebitDt,
+                sb.wCancelDebitDt = eb.wCancelDebitDt
+            FROM #sDataSet_SetBooking AS sb
+            INNER JOIN dbo.eBooking AS eb ON eb.RowID = sb.RowID
+            WHERE @sBookingRid = eb.RowID
+        END;
+        --------------------------------------------------------------------------Checking-----------------------------------------------------------------------------		
+        
         --- Booking Required Field Validation end
         SELECT TOP 1 @bookingType = wBookingType, @changHotelRefNo = wRefNo FROM #sDataSet_SetBooking ;
 
         -- Validations for Private Plane Booking
         --IF @bookingType = 'PP'  
         --BEGIN
-        --	SELECT @errorMsg =
+        --	SELECT @sErrorMsg =
         --	CASE WHEN eb.wReqCounterRid <> tmp.wReqCounterRid THEN 'Can not be updated requested sevice counter when booking status code is ' + EBPP.wBookingStatus
         --	 WHEN eb.wDebitCounterRid <> tmp.wDebitCounterRid THEN 'Can not be updated debit sevice counter  when booking status code is ' + EBPP.wBookingStatus    
         --	 --WHEN eb.wReqAgentCodeIn <> tmp.wReqAgentCodeIn THEN 'Can not be updated account requested when booking status code is ' + EBPP.wBookingStatus
@@ -175,7 +278,7 @@ AS
         --	) EBPP ON EBPP.wBookingRid=eb.RowID
         --	WHERE eb.RowID = tmp.RowID;
 
-        --	IF @errorMsg <> '' THROW 50001, @errorMsg, 1;	
+        --	IF @sErrorMsg <> '' THROW 50001, @sErrorMsg, 1;	
 
         --END
 
@@ -228,7 +331,7 @@ AS
             LEFT JOIN 
                 dbo.mServiceCounter sc ON tmp.wDebitCounterRid = sc.RowID
             INNER JOIN 
-                Rollsmary.dbo.mSettlePeriod sp ON sc.wRollexCompNo = sp.wCompNo AND tmp.wDepositDebitDt BETWEEN sp.wStartDateTime AND sp.wEndDateTime
+                Rollsmary.dbo.mSettlePeriod sp ON sc.wRollexCompNo = sp.wCompNo AND CAST(FORMAT(tmp.wDepositDebitDt, 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime
             WHERE
                 CONCAT(sp.wYear, sp.wMonth) <= @vMthEndYearMth
         ) BEGIN
@@ -531,8 +634,7 @@ AS
                               [wGiftReasonCd],
                               [wHasDeposit],
                               [wDepositDebitDt],
-                              [wSource],
-                              [wSouceId]
+                              [wBookingStatus]
                             )
                             SELECT  s.RowID ,
                                     s.wBookingType ,
@@ -571,9 +673,8 @@ AS
                                     ISNULL(s.wDepositAmt, 0) ,
                                     ISNULL(s.wGiftReasonCd, ''),
                                     wHasDeposit = CASE WHEN ISNULL(s.wDepositAmt, 0) != 0 THEN 'Y' ELSE 'N' END, -- INSERT，按金不等於0， wHasDeposit = 'Y' ELSE 'N'
-                                    wDepositDebitDt = CAST(FORMAT(ISNULL(s.wDepositDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2),
-                                    ISNULL(s.wSource, 'ROLLSMARY'),
-                                    ISNULL(s.wSouceId, '')
+                                    wDepositDebitDt = CAST(FORMAT(ISNULL(s.wDepositDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) ,
+                                    ISNULL(s.wBookingStatus,'')
                             FROM    #sDataSet_SetBooking s;  
                 END;
             ELSE
@@ -614,7 +715,8 @@ AS
                                 eb.wDepositAmt = ISNULL(tmp.wDepositAmt, 0) ,
                                 eb.wGiftReasonCd = ISNULL(tmp.wGiftReasonCd, ''),
                                 eb.wHasDeposit = CASE WHEN eb.wHasDeposit = 'Y' OR ISNULL(tmp.wDepositAmt, 0) != 0 THEN 'Y' ELSE 'N' END, -- UPDATE，按金不等於0 OR wHasDeposit = 'Y'， wHasDeposit = 'Y' ELSE 'N'（如果已經Set過按金的，就不能再Set回N）
-                                eb.wDepositDebitDt = CAST(FORMAT(ISNULL(tmp.wDepositDebitDt, eb.wDepositDebitDt), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) -- 按金日期如果沒空，不能改變舊值
+                                eb.wDepositDebitDt = CAST(FORMAT(ISNULL(tmp.wDepositDebitDt, eb.wDepositDebitDt), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2), -- 按金日期如果沒空，不能改變舊值
+                                eb.wBookingStatus=ISNULL(tmp.wBookingStatus,'')
                         FROM    dbo.eBooking AS eb
                                 INNER JOIN #sDataSet_SetBooking tmp ON eb.RowID = tmp.RowID
                         WHERE   eb.RowID = tmp.RowID;
@@ -655,10 +757,12 @@ AS
                         BEGIN
                --- Logic for Updating booking data
                             UPDATE  eb
-                            SET     wCancelDt = dbo.fnUTC8Now() ,
+                            SET     wDepositAmt = 0, -- 刪除，強行把按金設置為0，退按金
+                                    wCancelDt = dbo.fnUTC8Now() ,
                                     wUpdDt = dbo.fnUTC8Now() ,
                                     wUpdBy = tmp.wUpdBy ,
-                                    wCancelBy = tmp.wUpdBy
+                                    wCancelBy = tmp.wUpdBy,
+                                    wBookingStatus=tmp.wBookingStatus
                             FROM    dbo.eBooking AS eb
                                     INNER JOIN #sDataSet_SetBooking tmp ON eb.RowID = tmp.RowID
                             WHERE   eb.RowID = tmp.RowID;  

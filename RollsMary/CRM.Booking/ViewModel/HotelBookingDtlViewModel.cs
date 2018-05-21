@@ -728,7 +728,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetHotelTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetHotelTravelAgencyLst(false);
         }
 
         private async Task<bool> LoadData(long pBookingRid) {
@@ -975,6 +975,7 @@ namespace CRM.Booking.ViewModel {
             _rt.pBookingHotelResult.wStartDt = _rt.pBookingHotelResult.wStartDate.ToString(ConstantString.STR_DATE);
             _rt.pBookingHotelResult.wEndDt = _rt.pBookingHotelResult.wEndDate.ToString(ConstantString.STR_DATE);
             _rt.pBookingResult.wExpDateTime = _rt.pBookingResult.wExpDt.ToString(ConstantString.STR_DATETIME);
+            _rt.pBookingResult.wBookingStatus = BookingHotelResult?.wBookingStatus ?? "P";
 
             //SetDefualtValue(_rt);
             var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingHotel(_rt, ParamIn.bActionType));

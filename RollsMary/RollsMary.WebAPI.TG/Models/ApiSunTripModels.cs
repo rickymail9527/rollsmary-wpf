@@ -24,6 +24,10 @@ namespace RollsMary.WebAPI.TG.Models {
         public string pAgentCodeIn { get; set; }
         [JsonProperty(PropertyName = "AgentCodeInAuth")]
         public string pAgentCodeInAuth { get; set; }
+        [JsonProperty(PropertyName = "Tel_Code")]
+        public string pDialCode { get; set; }
+        [JsonProperty(PropertyName = "Tel")]
+        public string pTel { get; set; }
     }
     #endregion
 
@@ -31,7 +35,7 @@ namespace RollsMary.WebAPI.TG.Models {
 
     public class GetPointBalanceRp : SunTripApiResponseBase {
         [JsonProperty(PropertyName = "Points")]
-        public decimal wPoint { get; set; }
+        public string wPoint { get; set; }
     }
 
     public class GetAuthPermissionRp : SunTripApiResponseBase {

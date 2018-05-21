@@ -18,7 +18,7 @@
     [wUpdBy]                BIGINT          CONSTRAINT [DF_eCheckInService_wUpdBy] DEFAULT ((0)) NOT NULL,
     [wUpdDt]                DATETIME2 (7)   CONSTRAINT [DF_eCheckInService_wUpdDt] DEFAULT (getdate()) NOT NULL,
     [wSupplier]             BIGINT          CONSTRAINT [DF_eCheckInService_wSupplier_1] DEFAULT ((-1)) NOT NULL,
-    [wRelatedOrderNo]       VARCHAR (50)    CONSTRAINT [DF_eCheckInService_wRelatedOrderNo_1] DEFAULT ('') NOT NULL,
+    [wRelatedOrderNo]       NVARCHAR (50)   CONSTRAINT [DF_eCheckInService_wRelatedOrderNo_1] DEFAULT ('') NOT NULL,
     [wArrivalTimeToG15nG16] DATETIME2 (7)   CONSTRAINT [DF_eCheckInService_wArrivalTimeToG15nG16_1] DEFAULT (getdate()) NOT NULL,
     [wNoOfBaggage]          NUMERIC (18, 4) CONSTRAINT [DF_eCheckInService_wNoOfBaggage_1] DEFAULT ((-1)) NOT NULL,
     [wPassengerName]        NVARCHAR (50)   CONSTRAINT [DF_eCheckInService_wPassengerName_1] DEFAULT ('') NOT NULL,
@@ -41,6 +41,8 @@
     [wStatus]               CHAR (1)        CONSTRAINT [DF_eBookingCheckInService_wStatus] DEFAULT ('A') NOT NULL,
     CONSTRAINT [PK_eCheckInService] PRIMARY KEY CLUSTERED ([RowId] ASC)
 );
+
+
 
 
 
