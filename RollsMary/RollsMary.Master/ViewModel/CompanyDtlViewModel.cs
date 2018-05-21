@@ -1,4 +1,5 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using Newtonsoft.Json;
 using RollsMary.Base.Model;
 using RollsMary.Master.MasterService;
 using RollsMary.Master.Model;
@@ -305,82 +306,78 @@ namespace RollsMary.Master.ViewModel {
         public List<Option> VIPMemClubLst { get; set; }
         private void OnAddTelCommand() {
             UsrTel_Display.Add(new SMSTelModel() { wDialCode = "86" });
+
         }
 
         private void OnDelTelCommand(SMSTelModel item) {
             UsrTel_Display.Remove(item);
             if (item.RowID != null)
                 DelUsrTel.Add(item.RowID);
+            IsDirty = true;
         }
 
         private void OnAddSMSStaffCommand() {
             UsrSMSStaff_Display.Add(new SMSTelModel() { wDialCode = "86" });
+            IsDirty = true;
         }
 
         private void OnDelSMSStaffCommand(SMSTelModel item) {
             UsrSMSStaff_Display.Remove(item);
             if (item.RowID != null)
                 DelUsrSMSStaff.Add(item.RowID);
+            IsDirty = true;
         }
 
         private void OnAddSMSStaffCageCommand() {
             UsrSMSStaffCage_Display.Add(new SMSTelModel() { wDialCode = "86" });
+            IsDirty = true;
         }
 
         private void OnDelSMSStaffCageCommand(SMSTelModel item) {
             UsrSMSStaffCage_Display.Remove(item);
             if (item.RowID != null)
                 DelUsrSMSStaffCage.Add(item.RowID);
+            IsDirty = true;
         }
 
         private void OnAddEnquiryTelCommand() {
             UsrEnquiryTel_Display.Add(new SMSTelModel() { wDialCode = "86" });
+            IsDirty = true;
         }
 
         private void OnAddVIPMemClubMappingCommand() {
             VIPMemClubMapping_Display.Add(new CompMemberClubMappingModel() { wCode = "PAVILION", wCompNo = CompanyResult.wCompNo });
+            IsDirty = true;
         }
         private void OnAddCompanyCoverageCommand() {
 
-            GetCompanyCoverageResult pInput = new GetCompanyCoverageResult() {
+            GetCompanyCoverageResult pInput = new GetCompanyCoverageResult();
 
-            };
 
             CreatePopup(typeof(CompanyDtlCompanyCoverageView).Module.Name, typeof(CompanyDtlCompanyCoverageView).FullName, FunctionCd, new ModelBase() {
-
+                bActionType = ActionType.INSERT,
                 bData = pInput
-            }, true, ActionType.EDIT);
-
-
-
-
+            }, true, ActionType.INSERT);
+            IsDirty = true;
+          
         }
 
         private void OnEditCompanyCoverage(GetCompanyCoverageResult item) {
-            //CompanyCoverage.Remove(item);
-            //if (item.RowID != null)
-            //    DelCompanyCoverageLst.Add(item.RowID);
-            //CreateP opup(typeof(CompanyDtlCompanyCoverageView) , string.Empty, new ModelBase() { bData = item } );
 
-            GetCompanyCoverageResult pInput = new GetCompanyCoverageResult() {
-                RowID = item.RowID,
-                wLatitude = item.wLatitude,
-                wLongitude = item.wLongitude,
-                wName = item.wName,
-                wRadius = item.wRadius
-            };
+            GetCompanyCoverageResult pInput = item;
 
             CreatePopup(typeof(CompanyDtlCompanyCoverageView).Module.Name, typeof(CompanyDtlCompanyCoverageView).FullName, FunctionCd, new ModelBase() {
-
+                bActionType = ActionType.EDIT,
                 bData = pInput
             }, true, ActionType.EDIT);
+            IsDirty = true;
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
             if (pRtnType == PopupResultType.Success) {
                 GetCompanyCoverageResult pOutput = (GetCompanyCoverageResult)(pRtn.bData);
-                if (pOutput.RowID == 0) {
+                if (pRtn.bActionType == ActionType.INSERT) {
                     // ADD NEW
                     CompanyCoverage.Add(new GetCompanyCoverageResult() {
                         wCompNo = CompanyResult.wCompNo,
@@ -391,9 +388,9 @@ namespace RollsMary.Master.ViewModel {
                 } else {
                     foreach (GetCompanyCoverageResult model in CompanyCoverage) {
                         if (model.RowID == pOutput.RowID) {
-                            model.wLatitude = pOutput.wLatitude;
-                            model.wLongitude = pOutput.wLongitude;
-                            model.wRadius = pOutput.wRadius;
+                            //      model.wLatitude = pOutput.wLatitude;
+                            // model.wLongitude = pOutput.wLongitude;
+                            // model.wRadius = pOutput.wRadius;
                             break;
                         }
                     }
@@ -406,18 +403,23 @@ namespace RollsMary.Master.ViewModel {
             CompanyCoverage.Remove(item);
             if (item.RowID != null)
                 DelCompanyCoverageLst.Add(item.RowID);
+            IsDirty = true;
         }
 
         private void OnDelEnquiryTelCommand(SMSTelModel item) {
             UsrEnquiryTel_Display.Remove(item);
             if (item.RowID != null)
                 DelUsrEnquiryTel.Add(item.RowID);
+            IsDirty = true;
         }
         private void OnDelVIPMemClubMappingCommand(CompMemberClubMappingModel item) {
             VIPMemClubMapping_Display.Remove(item);
             if (item.RowID != null)
                 DelVIPMemClubMappingLst.Add(item.RowID);
+            IsDirty = true;
         }
+
+        private GetCompany_ByRowIDResult oldCompanyResult;
 
         private GetCompany_ByRowIDResult _CompanyResult;
         public GetCompany_ByRowIDResult CompanyResult { get { return _CompanyResult; } set { Set(() => CompanyResult, ref _CompanyResult, value); } }
@@ -520,6 +522,7 @@ namespace RollsMary.Master.ViewModel {
             GetCompany_ByRowIDRp _u = await _repository.GetCompany_ByRowId((ParamIn == null) ? -1 : ParamIn.bRowID);
             if (_u.msg == "OK") {
                 CompanyResult = _u.wLst;
+                oldCompanyResult = JsonConvert.DeserializeObject<GetCompany_ByRowIDResult>(JsonConvert.SerializeObject(_u.wLst));
                 LoadUsrSMSTel_Tel(CompanyResult.wCompNo);
                 LoadUsrSMSTel_SMSStaff(CompanyResult.wCompNo);
                 LoadUsrSMSTel_SMSStaffCage(CompanyResult.wCompNo);
@@ -804,6 +807,24 @@ namespace RollsMary.Master.ViewModel {
 
             return true;
 
+        }
+
+
+        public override bool Before_CloseCommand() {
+            if (!IsDirty || oldCompanyResult != null) {
+                if (oldCompanyResult.wCompNo != CompanyResult.wCompNo || oldCompanyResult.wShortName != CompanyResult.wShortName ||
+                    oldCompanyResult.wCName != CompanyResult.wCName || oldCompanyResult.wEName != CompanyResult.wEName ||
+                    oldCompanyResult.wRoomId != CompanyResult.wRoomId || oldCompanyResult.wEmail != CompanyResult.wEmail ||
+                    oldCompanyResult.wCurrCode != CompanyResult.wCurrCode || oldCompanyResult.wStatus != CompanyResult.wStatus) {
+                    IsDirty = true;
+                }
+            }
+
+            if (!base.Before_CloseCommand()) {
+                Run_Base_Command(CommandLst.SaveCommand);
+                return false;
+            } else
+                return true;
         }
 
         #endregion
