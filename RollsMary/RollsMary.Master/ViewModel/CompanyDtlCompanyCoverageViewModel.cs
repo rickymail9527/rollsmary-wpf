@@ -1,21 +1,12 @@
-﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Base.Model;
-using RollsMary.Master.MasterService;
-using RollsMary.Master.Model;
-using RollsMary.Master.Service;
+﻿using RollsMary.Master.MasterService;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
 using System.Runtime.InteropServices;
-using System.Text.RegularExpressions;
-using System.Windows.Input;
 
 namespace RollsMary.Master.ViewModel {
-    
+
     public class CompanyDtlCompanyCoverageViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
         [ComVisibleAttribute(true)]
@@ -25,13 +16,13 @@ namespace RollsMary.Master.ViewModel {
             private decimal lat;
             private decimal radius;
 
-           
-            public void UpdateCompanyCoverage(decimal plng , decimal plat , decimal pradius) {
+
+            public void UpdateCompanyCoverage(decimal plng, decimal plat, decimal pradius) {
                 //System.Windows.MessageBox.Show(input);
                 lng = plng;
                 lat = plat;
                 radius = pradius;
-              }
+            }
             public decimal GetLng() {
                 return lng;
             }
@@ -51,7 +42,7 @@ namespace RollsMary.Master.ViewModel {
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<CompanyDtlCompanyCoverageViewModel>(TypeKey);
         }
-     
+
 
         private string __WebAddress;
         public string WebAddress {
@@ -69,19 +60,19 @@ namespace RollsMary.Master.ViewModel {
             }
         }
 
-        
+
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.COMPANYDTL;
             SetDtlTitleName(Lang.txtCompanyDtl);
             //@@ ModuleTitle = this.TitleName;
-           
+
             base.Set_ViewModel();
         }
 
         public override void Preload() {
-            
+
             LoadData();
             base.Preload();
         }
@@ -94,10 +85,10 @@ namespace RollsMary.Master.ViewModel {
             if (sEndPoint.EndsWith(@"Services/")) {
                 sEndPoint = sEndPoint.Substring(0, sEndPoint.Length - 9);
             }
-           
+
             GetCompanyCoverageResult pIn = (GetCompanyCoverageResult)(ParamIn.bData);
             if (pIn.wRadius != 0)
-                WebAddress = sEndPoint + @"HTMLPage/SetCompanyCoverageMap.html?" + "lng=" + pIn.wLongitude.ToString() + "&lat=" + pIn.wLatitude.ToString() + "&radius=" + pIn.wRadius.ToString() ;
+                WebAddress = sEndPoint + @"HTMLPage/SetCompanyCoverageMap.html?" + "lng=" + pIn.wLongitude.ToString() + "&lat=" + pIn.wLatitude.ToString() + "&radius=" + pIn.wRadius.ToString();
             else
                 WebAddress = sEndPoint + @"HTMLPage/SetCompanyCoverageMap.html";
         }
@@ -105,7 +96,7 @@ namespace RollsMary.Master.ViewModel {
         public override void Run_SaveCommand() {
 
             GetCompanyCoverageResult pOut = (GetCompanyCoverageResult)(ParamIn.bData);
-           
+
             pOut.wLongitude = decimal.Parse(objCallFromWebBroswer.GetLng().ToString());
             pOut.wLatitude = decimal.Parse(objCallFromWebBroswer.GetLat().ToString());
             pOut.wRadius = decimal.Parse(objCallFromWebBroswer.GetRadius().ToString());
