@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -1560,6 +1560,15 @@ namespace RollsMary.Share.Resources {
         public static string btnGenBonusPoints {
             get {
                 return ResourceManager.GetString("btnGenBonusPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 獲取戶口背景資料.
+        /// </summary>
+        public static string btnGetAgentMDInfo {
+            get {
+                return ResourceManager.GetString("btnGetAgentMDInfo", resourceCulture);
             }
         }
         
@@ -11559,6 +11568,15 @@ namespace RollsMary.Share.Resources {
         public static string msgAgent_Province_Error {
             get {
                 return ResourceManager.GetString("msgAgent_Province_Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已有報告使用同一個証件號碼.
+        /// </summary>
+        public static string msgAgentMDHasReportWithSameIDNo {
+            get {
+                return ResourceManager.GetString("msgAgentMDHasReportWithSameIDNo", resourceCulture);
             }
         }
         
