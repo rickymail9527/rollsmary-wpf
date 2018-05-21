@@ -27406,4 +27406,10 @@
   <data name="typeLYNCSONCREDITRPTLST_Core" xml:space="preserve">
     <value>征信報告管理</value>
   </data>
+  <data name="btnGetAgentMDInfo" xml:space="preserve">
+      <value>獲取戶口背景資料</value>
+  </data>
+  <data name="msgAgentMDHasReportWithSameIDNo" xml:space="preserve">
+      <value>已有報告使用同一個証件號碼</value>
+  </data>
 </root>

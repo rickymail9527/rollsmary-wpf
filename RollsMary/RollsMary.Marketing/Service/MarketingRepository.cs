@@ -1150,6 +1150,20 @@ namespace RollsMary.Marketing.Service {
             return _rtn;
         }
 
+        public async Task<SetLinkEAgentMDRp> SetLinkEAgentMDAsync(SetLinkEAgentMDRt pRt) {
+            SetLinkEAgentMDRp _rtn = new SetLinkEAgentMDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetLinkEAgentMDAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
       
 
     }
