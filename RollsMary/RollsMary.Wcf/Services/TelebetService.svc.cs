@@ -1193,22 +1193,22 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        //public GetTelebetCustomerIDAmountInfoRp GetTelebetCustomerIDAmountInfo(GetTelebetCustomerIDAmountInfoRt pRt) {
-        //    GetTelebetCustomerIDAmountInfoRp _rp = new GetTelebetCustomerIDAmountInfoRp();
+        public GetTelebetCustomerIDAmountInfoRp GetTelebetCustomerIDAmountInfo(GetTelebetCustomerIDAmountInfoRt pRt) {
+            GetTelebetCustomerIDAmountInfoRp _rp = new GetTelebetCustomerIDAmountInfoRp();
 
-        //    string _msg = String.Empty;
+            string _msg = String.Empty;
 
-        //    try {
-        //        TelebetInfo _info = new TelebetInfo();
-        //        _rp.wLst = _info.GetTelebetCustomerIDAmountInfo(pRt, ref _msg).ToList();
-        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            try {
+                TelebetInfo _info = new TelebetInfo();
+                _rp.wLst = _info.GetTelebetCustomerIDAmountInfo(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
-        //    } catch (Exception _ex) {
-        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-        //        _rp.wLst = null;
-        //    }
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
 
-        //    return _rp;
-        //}
+            return _rp;
+        }
     }
 }

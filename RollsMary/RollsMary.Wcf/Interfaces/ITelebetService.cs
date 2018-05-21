@@ -302,5 +302,9 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetAgentWalletBalByAgentCodeIn")]
         GetTelebetAgentWalletBalByAgentCodeInRp GetTelebetAgentWalletBalByAgentCodeIn(GetTelebetAgentWalletBalByAgentCodeInRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetCustomerIDAmountInfo")]
+        GetTelebetCustomerIDAmountInfoRp GetTelebetCustomerIDAmountInfo(GetTelebetCustomerIDAmountInfoRt pRt);
     }
 }

@@ -804,7 +804,17 @@ namespace RollsMary.TeleBet.Service {
             }
             return _rtn;
         }
-
+        public async Task<GetTelebetCustomerIDAmountInfoRp> GetTelebetCustomerIDAmountInfoAsync(GetTelebetCustomerIDAmountInfoRt pRt) {
+            GetTelebetCustomerIDAmountInfoRp _rtn = new GetTelebetCustomerIDAmountInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetCustomerIDAmountInfoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
     }
 }

@@ -108,5 +108,6 @@ namespace RollsMary.TeleBet.Service {
 
         Task<SetTelebetAgentWalletCashoutRp> SetTelebetAgentWalletCashoutAsync(SetTelebetAgentWalletCashoutRt pRt);
         Task<GetTelebetAgentWalletBalByAgentCodeInRp> GetTelebetAgentWalletBalByAgentCodeInAsync(GetTelebetAgentWalletBalByAgentCodeInRt pRt);
+        Task<GetTelebetCustomerIDAmountInfoRp> GetTelebetCustomerIDAmountInfoAsync(GetTelebetCustomerIDAmountInfoRt pRt);
     }
 }

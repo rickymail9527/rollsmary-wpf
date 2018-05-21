@@ -9318,6 +9318,52 @@ namespace RollsMary.TeleBet.TelebetService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetCustomerIDAmountInfoRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetCustomerIDAmountInfoRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> pRatioField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurrCode {
+            get {
+                return this.pCurrCodeField;
+            }
+            set {
+                this.pCurrCodeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> pRatio {
+            get {
+                return this.pRatioField;
+            }
+            set {
+                this.pRatioField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCustomerTelbRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
     [System.SerializableAttribute()]
     public partial class GetCustomerTelbRp : RollsMary.Base.BaseService.BaseListRp {
@@ -21212,6 +21258,104 @@ namespace RollsMary.TeleBet.TelebetService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetCustomerIDAmountInfoRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Telebet")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetCustomerIDAmountInfoRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.TeleBet.TelebetService.GetTelebetCustomerIDAmountInfoResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.TeleBet.TelebetService.GetTelebetCustomerIDAmountInfoResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetCustomerIDAmountInfoResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.TelebetContext" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class GetTelebetCustomerIDAmountInfoResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCustCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTelbCustomerIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmount {
+            get {
+                return this.wAmountField;
+            }
+            set {
+                if ((this.wAmountField.Equals(value) != true)) {
+                    this.wAmountField = value;
+                    this.RaisePropertyChanged("wAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCustCName {
+            get {
+                return this.wCustCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCustCNameField, value) != true)) {
+                    this.wCustCNameField = value;
+                    this.RaisePropertyChanged("wCustCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTelbCustomerID {
+            get {
+                return this.wTelbCustomerIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTelbCustomerIDField, value) != true)) {
+                    this.wTelbCustomerIDField = value;
+                    this.RaisePropertyChanged("wTelbCustomerID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="TelebetService.ITelebetService")]
     public interface ITelebetService {
@@ -21571,6 +21715,12 @@ namespace RollsMary.TeleBet.TelebetService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetAgentWalletBalByAgentCodeIn", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetAgentWalletBalByAgentCodeInResponse")]
         System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetAgentWalletBalByAgentCodeInRp> GetTelebetAgentWalletBalByAgentCodeInAsync(RollsMary.TeleBet.TelebetService.GetTelebetAgentWalletBalByAgentCodeInRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetCustomerIDAmountInfo", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetCustomerIDAmountInfoResponse")]
+        RollsMary.TeleBet.TelebetService.GetTelebetCustomerIDAmountInfoRp GetTelebetCustomerIDAmountInfo(RollsMary.TeleBet.TelebetService.GetTelebetCustomerIDAmountInfoRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ITelebetService/GetTelebetCustomerIDAmountInfo", ReplyAction="http://tempuri.org/ITelebetService/GetTelebetCustomerIDAmountInfoResponse")]
+        System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetCustomerIDAmountInfoRp> GetTelebetCustomerIDAmountInfoAsync(RollsMary.TeleBet.TelebetService.GetTelebetCustomerIDAmountInfoRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -22070,6 +22220,14 @@ namespace RollsMary.TeleBet.TelebetService {
         
         public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetAgentWalletBalByAgentCodeInRp> GetTelebetAgentWalletBalByAgentCodeInAsync(RollsMary.TeleBet.TelebetService.GetTelebetAgentWalletBalByAgentCodeInRt pRt) {
             return base.Channel.GetTelebetAgentWalletBalByAgentCodeInAsync(pRt);
+        }
+        
+        public RollsMary.TeleBet.TelebetService.GetTelebetCustomerIDAmountInfoRp GetTelebetCustomerIDAmountInfo(RollsMary.TeleBet.TelebetService.GetTelebetCustomerIDAmountInfoRt pRt) {
+            return base.Channel.GetTelebetCustomerIDAmountInfo(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.TeleBet.TelebetService.GetTelebetCustomerIDAmountInfoRp> GetTelebetCustomerIDAmountInfoAsync(RollsMary.TeleBet.TelebetService.GetTelebetCustomerIDAmountInfoRt pRt) {
+            return base.Channel.GetTelebetCustomerIDAmountInfoAsync(pRt);
         }
     }
 }

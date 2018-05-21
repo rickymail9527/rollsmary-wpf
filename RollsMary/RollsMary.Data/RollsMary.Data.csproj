@@ -2143,6 +2143,7 @@
     <Compile Include="RequestModels\Settlement\SetSettleInstantCardSetRt.cs" />
     <Compile Include="RequestModels\Settlement\SetSettleInstantCommSetProcessRt.cs" />
     <Compile Include="RequestModels\Settlement\SetSettleInstantCommSetRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetTelebetCustomerIDAmountInfoRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletBalByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletTranByRowIDRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletTranListRt.cs" />

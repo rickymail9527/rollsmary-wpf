@@ -1389,6 +1389,7 @@
     <Compile Include="ResponseModels\Telebet\GetEasyBetGameRollingHistBySessionIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetPropsChipTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelbCustCreditRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetCustomerIDAmountInfoRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetAgentWalletBalByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetAgentWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetAgentWalletTranListRp.cs" />
