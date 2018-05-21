@@ -1,14 +1,9 @@
-﻿using GalaSoft.MvvmLight.Command;
-using Newtonsoft.Json;
-using RollsMary.Base.Model.Messages;
-using RollsMary.Base.View.UserControls.Chart;
+﻿using RollsMary.Base.Model.Messages;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls.Chart;
 using RollsMary.Marketing.Helpers;
 using RollsMary.Marketing.MarketingService;
-using RollsMary.Marketing.Model;
 using RollsMary.Marketing.Service;
-using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst.Marketing;
 using RollsMary.Share.Models.Chart;
@@ -16,7 +11,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Input;
 
 namespace RollsMary.Marketing.ViewModel.UserControls {
     public class UcMDChartReturnMCommSetViewModel : ViewModelBase {
@@ -57,6 +51,12 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         public List<GetMD_AgentDataAnalysis_V2_MarkerCommResult> ResultList {
             get { return __resultList; }
             set { Set(() => ResultList, ref __resultList, value); }
+        }
+
+        private List<GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioResult> __IOURTNRatioList;
+        public List<GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioResult> IOURTNRatioList {
+            get { return __IOURTNRatioList; }
+            set { Set(() => IOURTNRatioList, ref __IOURTNRatioList, value); }
         }
 
         private int __EndYear = DateTime.Now.Year;
@@ -119,7 +119,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartHeight = 400,
                         ChartWidth = 500,
                         AxisXTitle = "",
-                        AxisYTitle = "",
+                        AxisYTitle = "(%)",
                         ColorOptList = MDChartContactColorOptLst.OptionsReturnMCommSetColor,
                         HorizontalBar = true
 
@@ -143,8 +143,8 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         }
 
 
-       
-      
+
+
 
         private void OnCreatePageFromChart(ChartDisplayModelMessage _message) {
             //switch (_message.wGroupTypeCode) {
@@ -219,15 +219,34 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 } else {
 
                 }
-                    //GetMD_AgentDataAnalysis_V2_MarkerCommRp _u = await __repository.GetMD_AgentDataAnalysis_V2_MarkerComm(__request);
-                    //ResultList = new List<GetMD_AgentDataAnalysis_V2_MarkerCommResult>();
-                    //if (_u.msg == "OK" && _u.wLst != null) {
-                    //    _u.wLst.ToList().ForEach(q => ResultList.Add(q.CastWithPropertyNames<GetMD_AgentDataAnalysis_V2_MarkerCommResult>()));
-                    //} else {
-                    //    ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
-                    //}
-                    //LoadChartPieData();
-                    //if (!string.IsNullOrEmpty(year)) LoadBarCharMonth(year);
+                //GetMD_AgentDataAnalysis_V2_MarkerCommRp _u = await __repository.GetMD_AgentDataAnalysis_V2_MarkerComm(__request);
+                //ResultList = new List<GetMD_AgentDataAnalysis_V2_MarkerCommResult>();
+                //if (_u.msg == "OK" && _u.wLst != null) {
+                //    _u.wLst.ToList().ForEach(q => ResultList.Add(q.CastWithPropertyNames<GetMD_AgentDataAnalysis_V2_MarkerCommResult>()));
+                //} else {
+                //    ShowMessage(DialogType.Error, Lang.global_msgError + _u.msg);
+                //}
+                //LoadChartPieData();
+                //if (!string.IsNullOrEmpty(year)) LoadBarCharMonth(year);
+            } catch (System.Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        public void LoadData_IOURTNRatio(List<GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioResult> pList) {
+            try {
+                LoadRegisterData();
+                IsBusy = true;
+                IOURTNRatioList = new List<GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioResult>();
+                if (pList.Count() > 0) {
+                    IOURTNRatioList = pList;
+                    LoadChart_IOURTNRatio();
+                } else {
+
+                }
+
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             } finally {
@@ -246,10 +265,21 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
         }
 
+        public void LoadChart_IOURTNRatio() {
+            _UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth.Cleanup();
+            LoadBarChartData_IOURTNRatio();
+        }
+
         public void LoadBarChartData_Year() {
             List<ChartXYBarModel> year_list = ChartDbUtil.GetXYBarDataList(ResultList, MDChartGroupType.ReturnMCommSet_Year, wColorCnt: _UcChartXYStackedBarViewModel_ReturnMCommission_Year.ColorOptList.Count());
             UcChartXYStackedBarViewModel_ReturnMCommission_Year.BarDataList = null;
             UcChartXYStackedBarViewModel_ReturnMCommission_Year.BarDataList = year_list;
+        }
+
+        public void LoadBarChartData_IOURTNRatio() {
+            List<ChartXYBarModel> list = ChartDbUtil.GetXYBarDataList(IOURTNRatioList, MDChartGroupType.ReturnMCommSet_IOURTNRatio, wColorCnt: _UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth.ColorOptList.Count());
+            UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth.BarDataList = null;
+            UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth.BarDataList = list;
         }
 
         public void LoadBarCharData_Month(string year) {
@@ -257,11 +287,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             List<ChartXYBarModel> month_list = new List<ChartXYBarModel>();
 
             //已還款
-            List<ChartXYBarModel> barData_Paid = ResultList.Where(a=>a.wFirstGroupCode == year).Select(g => new ChartXYBarModel {
+            List<ChartXYBarModel> barData_Paid = ResultList.Where(a => a.wFirstGroupCode == year).Select(g => new ChartXYBarModel {
                 // wBarValue = Convert.ToInt32(g.wGroupAmtHKD) == 0 ? replacezero : Convert.ToInt32(g.wGroupAmtHKD / 10000),
                 wBarValue = Convert.ToInt32(g.wGroupOtherAmtHKD / tenthousand),
                 //wBarDesc = (Convert.ToInt32(g.wGroupAmtHKD / tenthousand) - Convert.ToInt32(g.wGroupOtherAmtHKD / tenthousand)) + "/" + Convert.ToInt32(g.wGroupAmtHKD / tenthousand).ToString(),
-                wBarDesc = (g.wGroupOtherAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##") + "萬已還款" + Environment.NewLine + (((g.wGroupAmtHKD) - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.wGroupAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"),
+                //wBarDesc = (g.wGroupOtherAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##") + "萬已還款" + Environment.NewLine + (((g.wGroupAmtHKD) - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.wGroupAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"),
+                wBarDesc = "已收佣金: " + (g.wGroupOtherAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##") + "萬" + Environment.NewLine +
+                                "未收佣金: " + ((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬",
                 wArgumentDesc = g.wSecondGroupName,
                 // wArgumentDesc = "",
                 wGroupTypeCode = "MDChartReturnMCommSet_Month" + g.wFirstGroupCode + g.wSecondGroupCode,
@@ -274,9 +306,11 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             List<ChartXYBarModel> barData_Debt = ResultList.Where(a => a.wFirstGroupCode == year).Select(g => new ChartXYBarModel {
                 //wBarValue = (Convert.ToInt32(g.wGroupAmtHKD / 10000) - Convert.ToInt32(g.wGroupOtherAmtHKD / 10000)) == 0 ? replacezero : (Convert.ToInt32(g.wGroupAmtHKD / 10000) - Convert.ToInt32(g.wGroupOtherAmtHKD / 10000)),
                 wBarValue = Convert.ToInt32((g.wGroupAmtHKD - (g.wGroupOtherAmtHKD)) / tenthousand),
-                wBarDesc = ((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬未還款" + Environment.NewLine + (((g.wGroupAmtHKD) - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.wGroupAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"),
+                //wBarDesc = ((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬未還款" + Environment.NewLine + (((g.wGroupAmtHKD) - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.wGroupAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"),
+                wBarDesc = "已收佣金: " + (g.wGroupOtherAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##") + "萬" + Environment.NewLine +
+                                "未收佣金: " + ((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬",
                 wArgumentDesc = g.wSecondGroupName,
-              //  wArgumentDesc = "",
+                //  wArgumentDesc = "",
                 wGroupTypeCode = "MDChartReturnMCommSet_Month_1" + g.wFirstGroupCode + g.wSecondGroupCode,
                 wGroupTypeCode2 = "MDChartReturnMCommSet_Month_1" + g.wFirstGroupCode + g.wSecondGroupCode,
                 wGroupAgentList = g.wGroupOtherAgentList
@@ -285,7 +319,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
             for (int i = 0; i < barData_Paid.Count; i++) {
                 ChartXYBarModel data = barData_Paid[i];
-                month_list.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2,  data.wGroupAgentList));
+                month_list.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2, data.wGroupAgentList));
                 data = barData_Debt[i];
                 month_list.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2, data.wGroupAgentList));
             }

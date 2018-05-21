@@ -1025,7 +1025,9 @@ namespace RollsMary.Marketing.Helpers {
                         //wBarValue = Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD )) == 0 ? replacezero : (Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD / 10000))),
                         wBarValue = Convert.ToInt32(g.Sum(x => x.wGroupOtherAmtHKD / tenthousand)),
                         //wBarDesc = (Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD))/ tenthousand).ToString() + "/" + Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) / tenthousand).ToString(),
-                        wBarDesc = (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬已還款" + Environment.NewLine + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD))/tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
+                        //wBarDesc = (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬已還款" + Environment.NewLine + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
+                        wBarDesc = "已收佣金: " + (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬" + Environment.NewLine +
+                                    "未收佣金: " + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬",
                         wArgumentDesc = g.First().wFirstGroupName,
                         wGroupTypeCode = "MDChartReturnMCommSet_Year" + g.First().wFirstGroupCode,
                         wGroupTypeCode2 = "MDChartReturnMCommSet_Year" + g.First().wFirstGroupCode,
@@ -1035,16 +1037,18 @@ namespace RollsMary.Marketing.Helpers {
                     //未還款
                     List<ChartXYBarModel> barData_Debt = displayList.GroupBy(a => a.wFirstGroupCode).Select(g => new ChartXYBarModel {
                         //wBarValue = Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) == 0 ? replacezero : (Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / 10000),
-                        wBarValue = Convert.ToInt32((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand) ,
-                        wBarDesc = ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬未還款" + Environment.NewLine + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
+                        wBarValue = Convert.ToInt32((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand),
+                        //wBarDesc = ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬未還款" + Environment.NewLine + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
+                        wBarDesc = "已收佣金: " + (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬" + Environment.NewLine +
+                                    "未收佣金: " + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬",
                         wArgumentDesc = g.First().wFirstGroupName,
                         wGroupTypeCode = "MDChartReturnMCommSet_Year_1" + g.First().wFirstGroupCode,
                         wGroupTypeCode2 = "MDChartReturnMCommSet_Year_1" + g.First().wFirstGroupCode,
 
                         wGroupAgentList = string.Join(",", (g.Select(s => s.wGroupOtherAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty).Split(',').Distinct()).Trim(',')
 
-                    //wGroupAgentList = string.Join(",", g.Select(i => i.wGroupOtherAgentList))
-                }).ToList();
+                        //wGroupAgentList = string.Join(",", g.Select(i => i.wGroupOtherAgentList))
+                    }).ToList();
 
 
                     for (int i = 0; i < barData_Paid.Count; i++) {
@@ -1058,10 +1062,28 @@ namespace RollsMary.Marketing.Helpers {
                 //if (pGroupType == MDChartGroupType.ReturnMCommSet_Month) {
 
                 //}
-            }
-                
+            } else if (pDataList is List<GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioResult>) {
+                List<GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioResult> _tmpDataList = pDataList as List<GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioResult>;
+                string _barDesc = string.Empty;
+                decimal _ratio = 0;
+                List<GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioResult> displayList = _tmpDataList;
 
-                return _barDataList;
+                int tenthousand = 10000;
+
+                foreach (GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioResult _item in _tmpDataList) {
+                    _ratio = _item.wGroupAmtHKD == 0 ? 0 : (_item.wGroupOtherAmtHKD.Value / _item.wGroupAmtHKD.Value) * 100;
+
+                    _barDesc = string.Format("{0}/{1}\n({2})",
+                        (_item.wGroupOtherAmtHKD.Value / tenthousand).ToString(ConstantString.STR_AMT_FORMAT_TWO),
+                        (_item.wGroupAmtHKD.Value / tenthousand).ToString(ConstantString.STR_AMT_FORMAT_TWO),
+                        _ratio.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT)
+                    );
+                    _barDataList.Add(GetNewChartXYBar((int)_ratio, _barDesc, _item.wFirstGroupName + _item.wSecondGroupName, _item.wGroupType, _item.wGroupType + "_" + _item.wFirstGroupCode + _item.wSecondGroupCode, _item.wGroupAgentList));
+                };
+            }
+
+
+            return _barDataList;
 
         }
 

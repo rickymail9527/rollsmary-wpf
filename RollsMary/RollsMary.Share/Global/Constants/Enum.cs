@@ -1875,7 +1875,11 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 未收回M佣金 (月)
         /// </summary>
-        ReturnMCommSet_Month
+        ReturnMCommSet_Month,
+        /// <summary>
+        /// 本月回M率
+        /// </summary>
+        ReturnMCommSet_IOURTNRatio
     }
 
     /// <summary>
