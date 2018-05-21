@@ -291,7 +291,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 // wBarValue = Convert.ToInt32(g.wGroupAmtHKD) == 0 ? replacezero : Convert.ToInt32(g.wGroupAmtHKD / 10000),
                 wBarValue = Convert.ToInt32(g.wGroupOtherAmtHKD / tenthousand),
                 //wBarDesc = (Convert.ToInt32(g.wGroupAmtHKD / tenthousand) - Convert.ToInt32(g.wGroupOtherAmtHKD / tenthousand)) + "/" + Convert.ToInt32(g.wGroupAmtHKD / tenthousand).ToString(),
-                wBarDesc = (g.wGroupOtherAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##") + "萬已還款" + Environment.NewLine + (((g.wGroupAmtHKD) - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.wGroupAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"),
+                //wBarDesc = (g.wGroupOtherAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##") + "萬已還款" + Environment.NewLine + (((g.wGroupAmtHKD) - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.wGroupAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"),
+                wBarDesc = "已收佣金: " + (g.wGroupOtherAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##") + "萬" + Environment.NewLine +
+                                "未收佣金: " + ((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬",
                 wArgumentDesc = g.wSecondGroupName,
                 // wArgumentDesc = "",
                 wGroupTypeCode = "MDChartReturnMCommSet_Month" + g.wFirstGroupCode + g.wSecondGroupCode,
@@ -304,7 +306,9 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             List<ChartXYBarModel> barData_Debt = ResultList.Where(a => a.wFirstGroupCode == year).Select(g => new ChartXYBarModel {
                 //wBarValue = (Convert.ToInt32(g.wGroupAmtHKD / 10000) - Convert.ToInt32(g.wGroupOtherAmtHKD / 10000)) == 0 ? replacezero : (Convert.ToInt32(g.wGroupAmtHKD / 10000) - Convert.ToInt32(g.wGroupOtherAmtHKD / 10000)),
                 wBarValue = Convert.ToInt32((g.wGroupAmtHKD - (g.wGroupOtherAmtHKD)) / tenthousand),
-                wBarDesc = ((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬未還款" + Environment.NewLine + (((g.wGroupAmtHKD) - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.wGroupAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"),
+                //wBarDesc = ((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬未還款" + Environment.NewLine + (((g.wGroupAmtHKD) - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.wGroupAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"),
+                wBarDesc = "已收佣金: " + (g.wGroupOtherAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##") + "萬" + Environment.NewLine +
+                                "未收佣金: " + ((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬",
                 wArgumentDesc = g.wSecondGroupName,
                 //  wArgumentDesc = "",
                 wGroupTypeCode = "MDChartReturnMCommSet_Month_1" + g.wFirstGroupCode + g.wSecondGroupCode,

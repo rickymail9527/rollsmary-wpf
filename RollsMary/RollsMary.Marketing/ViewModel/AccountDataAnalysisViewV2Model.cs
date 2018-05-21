@@ -1640,6 +1640,10 @@ namespace RollsMary.Marketing.ViewModel {
                 }
             }
 
+            if (wGroupTypeCode.Contains("RETURNMCOMM_IOURTNRATIO")) {
+                return Lang.txtThisMonthReturnMComm;
+            }
+
 
             switch (wGroupTypeCode) {
                 case "ACCOUNTSTRUCTURE":
