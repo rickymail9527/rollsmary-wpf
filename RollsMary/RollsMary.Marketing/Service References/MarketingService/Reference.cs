@@ -21618,10 +21618,16 @@ namespace RollsMary.Marketing.MarketingService {
         private string wFromYearField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsEnableOtherCasinoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOperateAvgAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wOperateTopAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wOtherCasinoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wOtherCompField;
@@ -21879,6 +21885,19 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsEnableOtherCasino {
+            get {
+                return this.wIsEnableOtherCasinoField;
+            }
+            set {
+                if ((this.wIsEnableOtherCasinoField.Equals(value) != true)) {
+                    this.wIsEnableOtherCasinoField = value;
+                    this.RaisePropertyChanged("wIsEnableOtherCasino");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal wOperateAvgAmt {
             get {
                 return this.wOperateAvgAmtField;
@@ -21900,6 +21919,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wOperateTopAmtField.Equals(value) != true)) {
                     this.wOperateTopAmtField = value;
                     this.RaisePropertyChanged("wOperateTopAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wOtherCasino {
+            get {
+                return this.wOtherCasinoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wOtherCasinoField, value) != true)) {
+                    this.wOtherCasinoField = value;
+                    this.RaisePropertyChanged("wOtherCasino");
                 }
             }
         }

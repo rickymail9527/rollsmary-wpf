@@ -18358,6 +18358,60 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 申請加大批額額度.
+        /// </summary>
+        public static string txtApplyExtendCredit {
+            get {
+                return ResourceManager.GetString("txtApplyExtendCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 申請減少批額額度.
+        /// </summary>
+        public static string txtApplyReduceCredit {
+            get {
+                return ResourceManager.GetString("txtApplyReduceCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 申請恢復批額.
+        /// </summary>
+        public static string txtApplyRestoreCredit {
+            get {
+                return ResourceManager.GetString("txtApplyRestoreCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 申請入股.
+        /// </summary>
+        public static string txtApplyShares {
+            get {
+                return ResourceManager.GetString("txtApplyShares", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 申請臨時額度.
+        /// </summary>
+        public static string txtApplyTempCredit {
+            get {
+                return ResourceManager.GetString("txtApplyTempCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 申請臨時額度(延期).
+        /// </summary>
+        public static string txtApplyTempCreditDelay {
+            get {
+                return ResourceManager.GetString("txtApplyTempCreditDelay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 申請工作碼.
         /// </summary>
         public static string txtApplyWorkingRolling {
@@ -26221,11 +26275,137 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 優惠條件-帳期特批45天.
+        /// </summary>
+        public static string txtDiscount45Day {
+            get {
+                return ResourceManager.GetString("txtDiscount45Day", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 優惠條件-帳期特批90天.
+        /// </summary>
+        public static string txtDiscount90Day {
+            get {
+                return ResourceManager.GetString("txtDiscount90Day", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 優惠條件-(地區)簽M做B數免保證金.
+        /// </summary>
+        public static string txtDiscountAreaMB {
+            get {
+                return ResourceManager.GetString("txtDiscountAreaMB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 優惠條件-簽碼現金糧.
+        /// </summary>
+        public static string txtDiscountCash {
+            get {
+                return ResourceManager.GetString("txtDiscountCash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 優惠條件-簽碼傭金每份多100.
+        /// </summary>
+        public static string txtDiscountCom100 {
+            get {
+                return ResourceManager.GetString("txtDiscountCom100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 優惠條件-簽碼傭金每份多50.
+        /// </summary>
+        public static string txtDiscountCom50 {
+            get {
+                return ResourceManager.GetString("txtDiscountCom50", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 優惠條件.
         /// </summary>
         public static string txtDiscountCondition {
             get {
                 return ResourceManager.GetString("txtDiscountCondition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 優惠條件-全球簽M做B數享最高現金佔成.
+        /// </summary>
+        public static string txtDiscountMB {
+            get {
+                return ResourceManager.GetString("txtDiscountMB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 優惠條件-全球簽M做B現金糧.
+        /// </summary>
+        public static string txtDiscountMBCash {
+            get {
+                return ResourceManager.GetString("txtDiscountMBCash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 優惠條件-月息綁定批額.
+        /// </summary>
+        public static string txtDiscountMonthRate {
+            get {
+                return ResourceManager.GetString("txtDiscountMonthRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 優惠條件-全球股東積分7折折現待遇.
+        /// </summary>
+        public static string txtDiscountPoint70 {
+            get {
+                return ResourceManager.GetString("txtDiscountPoint70", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 優惠條件-全球碼糧股東條件.
+        /// </summary>
+        public static string txtDiscountShareholder {
+            get {
+                return ResourceManager.GetString("txtDiscountShareholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 優惠條件-全球簽碼(2億達標)現金糧.
+        /// </summary>
+        public static string txtDiscountSignCash {
+            get {
+                return ResourceManager.GetString("txtDiscountSignCash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 優惠條件-全球簽碼數期股東條件.
+        /// </summary>
+        public static string txtDiscountSignPeriod {
+            get {
+                return ResourceManager.GetString("txtDiscountSignPeriod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 優惠條件-全球簽碼(2億達標)股東糧.
+        /// </summary>
+        public static string txtDiscountSignShare {
+            get {
+                return ResourceManager.GetString("txtDiscountSignShare", resourceCulture);
             }
         }
         
@@ -29180,6 +29360,15 @@ namespace RollsMary.Share.Resources {
         public static string txtGenerous {
             get {
                 return ResourceManager.GetString("txtGenerous", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 獲取戶口背景資料.
+        /// </summary>
+        public static string txtGetAgentBackgroundInfo {
+            get {
+                return ResourceManager.GetString("txtGetAgentBackgroundInfo", resourceCulture);
             }
         }
         
@@ -38285,6 +38474,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 其它賭廳.
+        /// </summary>
+        public static string txtOtherCasino {
+            get {
+                return ResourceManager.GetString("txtOtherCasino", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 其他戶口.
         /// </summary>
         public static string txtOtherCodeIn {
@@ -38903,6 +39101,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPast {
             get {
                 return ResourceManager.GetString("txtPast", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 賭廳合作顆伴.
+        /// </summary>
+        public static string txtPatherCasino {
+            get {
+                return ResourceManager.GetString("txtPatherCasino", resourceCulture);
             }
         }
         

@@ -27436,4 +27436,74 @@
   <data name="MsgLongitudeError" xml:space="preserve">
     <value>經度應是-180至180之間</value>
   </data>
+  <data name="txtGetAgentBackgroundInfo" xml:space="preserve">
+    <value>獲取戶口背景資料</value>
+  </data>
+  <data name="txtApplyShares" xml:space="preserve">
+    <value>申請入股</value>
+  </data>
+  <data name="txtApplyTempCredit" xml:space="preserve">
+    <value>申請臨時額度</value>
+  </data>
+  <data name="txtApplyTempCreditDelay" xml:space="preserve">
+    <value>申請臨時額度(延期)</value>
+  </data>
+  <data name="txtApplyExtendCredit" xml:space="preserve">
+    <value>申請加大批額額度</value>
+  </data>
+  <data name="txtApplyReduceCredit" xml:space="preserve">
+    <value>申請減少批額額度</value>
+  </data>
+  <data name="txtApplyRestoreCredit" xml:space="preserve">
+    <value>申請恢復批額</value>
+  </data>
+  <data name="txtDiscountShareholder" xml:space="preserve">
+    <value>優惠條件-全球碼糧股東條件</value>
+  </data>
+  <data name="txtDiscountSignPeriod" xml:space="preserve">
+    <value>優惠條件-全球簽碼數期股東條件</value>
+  </data>
+  <data name="txtDiscountPoint70" xml:space="preserve">
+    <value>優惠條件-全球股東積分7折折現待遇</value>
+  </data>
+  <data name="txtDiscountMB" xml:space="preserve">
+    <value>優惠條件-全球簽M做B數享最高現金佔成</value>
+  </data>
+  <data name="txtDiscountAreaMB" xml:space="preserve">
+    <value>優惠條件-(地區)簽M做B數免保證金</value>
+  </data>
+  <data name="txtDiscount45Day" xml:space="preserve">
+    <value>優惠條件-帳期特批45天</value>
+  </data>
+  <data name="txtDiscount90Day" xml:space="preserve">
+    <value>優惠條件-帳期特批90天</value>
+  </data>
+  <data name="txtDiscountCom50" xml:space="preserve">
+    <value>優惠條件-簽碼傭金每份多50</value>
+  </data>
+  <data name="txtDiscountCom100" xml:space="preserve">
+    <value>優惠條件-簽碼傭金每份多100</value>
+  </data>
+  <data name="txtDiscountMonthRate" xml:space="preserve">
+    <value>優惠條件-月息綁定批額</value>
+  </data>
+  <data name="txtDiscountCash" xml:space="preserve">
+    <value>優惠條件-簽碼現金糧</value>
+  </data>
+  <data name="txtDiscountMBCash" xml:space="preserve">
+    <value>優惠條件-全球簽M做B現金糧</value>
+  </data>
+  <data name="txtDiscountSignCash" xml:space="preserve">
+    <value>優惠條件-全球簽碼(2億達標)現金糧</value>
+  </data>
+  <data name="txtDiscountSignShare" xml:space="preserve">
+    <value>優惠條件-全球簽碼(2億達標)股東糧</value>
+  </data>
+  <data name="txtOtherCasino" xml:space="preserve">
+    <value>其它賭廳</value>
+  </data>
+  <data name="txtPatherCasino" xml:space="preserve">
+    <value>賭廳合作顆伴</value>
+  </data>
+
 </root>
