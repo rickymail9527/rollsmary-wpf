@@ -391,15 +391,15 @@ namespace RollsMary.Share.Models.SMS {
                     for (int r = wDataList.Count - 1; r == wDataList.Count - 1; r--) {
                         var _winLoss = wDataList[r];
                         string _upDownDetail = "";
-                        if (_winLoss.wCustWinLoss > 0)
+                        if (wWinLoss > 0)
                             _upDownDetail = "<wtxtWin>";
-                        else if (_winLoss.wCustWinLoss == 0)
+                        else if (wWinLoss == 0)
                             _upDownDetail = "<wtxtDraw>";
                         else
                             _upDownDetail = "<wtxtLoss>";
                         _rtn = _rtn + "\r\n場次：" + wDataList.Count + "\r\n<wtxtCapital>" + "：" + _winLoss.wCapitalRemark + (string.IsNullOrEmpty(_winLoss.wCapitalRemark) ? "" : " " + _winLoss.wCurrCode);
                         _rtn = _rtn + "\r\n" + "<wtxtExitTable>" + "：" + _winLoss.wLeaveRemark + (string.IsNullOrEmpty(_winLoss.wLeaveRemark) ? "" : " " + _winLoss.wCurrCode);
-                        _rtn = _rtn + "\r\n" + "<wtxtWinLoss>" + "：" + _upDownDetail + Func.FormatAmtWithBillionString(Func.GetValueByBase(_winLoss.wCustWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT_SMSBillion, 'Y').Replace("-", "") + " " + _winLoss.wCurrCode;
+                        _rtn = _rtn + "\r\n" + "<wtxtWinLoss>" + "：" + _upDownDetail + Func.FormatAmtWithBillionString(Func.GetValueByBase(wWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT_SMSBillion, 'Y').Replace("-", "") + " " + _winLoss.wCurrCode;
                     }
                 }
 
