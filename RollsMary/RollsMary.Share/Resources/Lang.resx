@@ -27406,4 +27406,28 @@
   <data name="typeLYNCSONCREDITRPTLST_Core" xml:space="preserve">
     <value>征信報告管理</value>
   </data>
+  <data name="msgNameDuplicate" xml:space="preserve">
+    <value>{0} 內的名字有重複, 請檢查及重新填寫</value>
+  </data>
+  <data name="msgTelFormatError" xml:space="preserve">
+    <value>儲存失敗，{0} 內的電話號碼格式不對</value>
+  </data>
+  <data name="wEffectiveRange" xml:space="preserve">
+    <value>使用範圍</value>
+  </data>
+  <data name="wLatitude" xml:space="preserve">
+    <value>緯度</value>
+  </data>
+  <data name="wLongitude" xml:space="preserve">
+    <value>經度</value>
+  </data>
+  <data name="wRadius" xml:space="preserve">
+    <value>覆蓋半徑</value>
+  </data>
+  <data name="MsgLatitudeError" xml:space="preserve">
+    <value>緯度應是-90至90之間</value>
+  </data>
+  <data name="MsgLongitudeError" xml:space="preserve">
+    <value>經度應是-180至180之間</value>
+  </data>
 </root>

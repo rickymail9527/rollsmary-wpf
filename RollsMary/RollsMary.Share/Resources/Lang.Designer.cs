@@ -12526,6 +12526,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 緯度應是-90至90之間.
+        /// </summary>
+        public static string MsgLatitudeError {
+            get {
+                return ResourceManager.GetString("MsgLatitudeError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 廳團輸入不正確，請重新填寫.
         /// </summary>
         public static string msgLineGrpError {
@@ -12540,6 +12549,15 @@ namespace RollsMary.Share.Resources {
         public static string msgLocationError {
             get {
                 return ResourceManager.GetString("msgLocationError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 經度應是-180至180之間.
+        /// </summary>
+        public static string MsgLongitudeError {
+            get {
+                return ResourceManager.GetString("MsgLongitudeError", resourceCulture);
             }
         }
         
@@ -12576,6 +12594,15 @@ namespace RollsMary.Share.Resources {
         public static string msgMustMatchUpLevelGroupNo {
             get {
                 return ResourceManager.GetString("msgMustMatchUpLevelGroupNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} 內的名字有重複, 請檢查及重新填寫.
+        /// </summary>
+        public static string msgNameDuplicate {
+            get {
+                return ResourceManager.GetString("msgNameDuplicate", resourceCulture);
             }
         }
         
@@ -13188,6 +13215,15 @@ namespace RollsMary.Share.Resources {
         public static string msgSystemBusy {
             get {
                 return ResourceManager.GetString("msgSystemBusy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 儲存失敗，{0} 內的電話號碼格式不對.
+        /// </summary>
+        public static string msgTelFormatError {
+            get {
+                return ResourceManager.GetString("msgTelFormatError", resourceCulture);
             }
         }
         
@@ -70720,6 +70756,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 使用範圍.
+        /// </summary>
+        public static string wEffectiveRange {
+            get {
+                return ResourceManager.GetString("wEffectiveRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 有效日期.
         /// </summary>
         public static string wEffectYearMth {
@@ -74239,6 +74284,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 緯度.
+        /// </summary>
+        public static string wLatitude {
+            get {
+                return ResourceManager.GetString("wLatitude", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 級別.
         /// </summary>
         public static string wLevel {
@@ -74352,6 +74406,15 @@ namespace RollsMary.Share.Resources {
         public static string wLogDesc {
             get {
                 return ResourceManager.GetString("wLogDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 經度.
+        /// </summary>
+        public static string wLongitude {
+            get {
+                return ResourceManager.GetString("wLongitude", resourceCulture);
             }
         }
         
@@ -76386,6 +76449,15 @@ namespace RollsMary.Share.Resources {
         public static string wQuickKey {
             get {
                 return ResourceManager.GetString("wQuickKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 覆蓋半徑.
+        /// </summary>
+        public static string wRadius {
+            get {
+                return ResourceManager.GetString("wRadius", resourceCulture);
             }
         }
         

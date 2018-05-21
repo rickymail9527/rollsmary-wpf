@@ -484,5 +484,19 @@ namespace RollsMary.Wcf.Interfaces {
         SetCompanyPublicIPRp SetCompanyPublicIP(SetCompanyPublicIPRt pRt);
 
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCompanyCoverage")]
+        GetCompanyCoverageRp GetCompanyCoverage(GetCompanyCoverageRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCompanyCoverageLst")]
+        GetCompanyCoverageLstRp GetCompanyCoverageLst(GetCompanyCoverageLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCompanyCoverage")]
+        SetCompanyCoverageRp SetCompanyCoverage(SetCompanyCoverageRt pRt);
     }
 }
