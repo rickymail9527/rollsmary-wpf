@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -109,6 +109,7 @@
     <Content Include="HTMLPage\css\bootstrap-reboot.min.css" />
     <Content Include="HTMLPage\css\bootstrap.css" />
     <Content Include="HTMLPage\css\bootstrap.min.css" />
+    <Content Include="HTMLPage\css\style.css" />
     <Content Include="HTMLPage\SetCompanyCoverageMap.html" />
     <Content Include="Image\RptRove_CheckBox.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked.PNG" />

@@ -102,9 +102,14 @@ namespace RollsMary.Master.ViewModel {
             pOut.wRadius = decimal.Parse(objCallFromWebBroswer.GetRadius().ToString());
 
             ParamOut = new ModelBase() {
-                bData = pOut
+                bData = pOut,
+                bActionType = ParamIn.bActionType
+
             };
             Run_CloseCommand(PopupResultType.Success);
         }
+
+
+
     }
 }

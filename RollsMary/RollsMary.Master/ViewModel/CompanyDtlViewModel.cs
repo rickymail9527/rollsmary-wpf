@@ -15,9 +15,6 @@ using System.Windows.Input;
 
 namespace RollsMary.Master.ViewModel {
     public class CompanyDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
-
-
-
         public override void Cleanup() {
             base.Cleanup();
 
@@ -345,36 +342,29 @@ namespace RollsMary.Master.ViewModel {
         }
         private void OnAddCompanyCoverageCommand() {
 
-            GetCompanyCoverageResult pInput = new GetCompanyCoverageResult() {
+            GetCompanyCoverageResult pInput = new GetCompanyCoverageResult();
 
-            };
 
             CreatePopup(typeof(CompanyDtlCompanyCoverageView).Module.Name, typeof(CompanyDtlCompanyCoverageView).FullName, FunctionCd, new ModelBase() {
-
+                bActionType = ActionType.INSERT,
                 bData = pInput
-            }, true, ActionType.EDIT);
-
-
-
+            }, true, ActionType.INSERT);
 
         }
 
         private void OnEditCompanyCoverage(GetCompanyCoverageResult item) {
-            //CompanyCoverage.Remove(item);
-            //if (item.RowID != null)
-            //    DelCompanyCoverageLst.Add(item.RowID);
-            //CreateP opup(typeof(CompanyDtlCompanyCoverageView) , string.Empty, new ModelBase() { bData = item } );
 
-            GetCompanyCoverageResult pInput = new GetCompanyCoverageResult() {
-                RowID = item.RowID,
-                wLatitude = item.wLatitude,
-                wLongitude = item.wLongitude,
-                wName = item.wName,
-                wRadius = item.wRadius
-            };
+            GetCompanyCoverageResult pInput = item;
+            // new GetCompanyCoverageResult() {
+            //    RowID = item.RowID,
+            //    wLatitude = item.wLatitude,
+            //    wLongitude = item.wLongitude,
+            //    wName = item.wName,
+            //    wRadius = item.wRadius
+            //};
 
             CreatePopup(typeof(CompanyDtlCompanyCoverageView).Module.Name, typeof(CompanyDtlCompanyCoverageView).FullName, FunctionCd, new ModelBase() {
-
+                bActionType = ActionType.EDIT,
                 bData = pInput
             }, true, ActionType.EDIT);
         }
@@ -383,7 +373,7 @@ namespace RollsMary.Master.ViewModel {
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
             if (pRtnType == PopupResultType.Success) {
                 GetCompanyCoverageResult pOutput = (GetCompanyCoverageResult)(pRtn.bData);
-                if (pOutput.RowID == 0) {
+                if (pRtn.bActionType == ActionType.INSERT) {
                     // ADD NEW
                     CompanyCoverage.Add(new GetCompanyCoverageResult() {
                         wCompNo = CompanyResult.wCompNo,
@@ -394,9 +384,9 @@ namespace RollsMary.Master.ViewModel {
                 } else {
                     foreach (GetCompanyCoverageResult model in CompanyCoverage) {
                         if (model.RowID == pOutput.RowID) {
-                            model.wLatitude = pOutput.wLatitude;
-                            model.wLongitude = pOutput.wLongitude;
-                            model.wRadius = pOutput.wRadius;
+                            //      model.wLatitude = pOutput.wLatitude;
+                            // model.wLongitude = pOutput.wLongitude;
+                            // model.wRadius = pOutput.wRadius;
                             break;
                         }
                     }
@@ -807,6 +797,16 @@ namespace RollsMary.Master.ViewModel {
 
             return true;
 
+        }
+
+
+        public override bool Before_CloseCommand() {
+            IsDirty = true;
+            if (!base.Before_CloseCommand()) {
+                Run_Base_Command(CommandLst.SaveCommand);
+                return false;
+            } else
+                return true;
         }
 
         #endregion
