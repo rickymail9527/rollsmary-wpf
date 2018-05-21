@@ -60,7 +60,7 @@ UPDATE dbo.mCountryDtl SET wCSuffix = N'朝鮮族自治州' WHERE wCountryDtlCod
 UPDATE dbo.mCountryDtl SET wRefRID = 10000000010171,wLevel = 3 WHERE wRefRID = 10000000010008 AND
 wCountryDtlCode IN ('10000000011999','10000000012000','10000000012001','10000000012002','10000000012003','10000000012004','10000000012005','10000000012006','10000000012007') AND wCName IN (N'昌邑',N'龍潭',N'船營',N'豐滿',N'永吉',N'樺甸',N'蛟河',N'舒蘭',N'磐石')
 
-UPDATE dbo.mCountryDtl SET wCSuffix = N'地區' WHERE wCountryDtlCode = '10000000010422' AND wCName = N'那曲' AND wRefRID = 10000000010025
+UPDATE dbo.mCountryDtl SET wCSuffix = N'市' WHERE wCountryDtlCode = '10000000010422' AND wCName = N'那曲' AND wRefRID = 10000000010025
 
 UPDATE dbo.mCountryDtl SET wCSuffix = N'布依族苗族自治州' WHERE wCountryDtlCode = '10000000010399' AND wCName = N'黔西南' AND wRefRID = 10000000010023
 
