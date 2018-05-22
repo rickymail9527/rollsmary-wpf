@@ -1,4 +1,6 @@
 ﻿[telb].[GetTelebetAgentWalletBalByAgentCodeIn]
+[telb].[GetTelebetAgentWalletTranList]
+[telb].[GetTelebetCustomerIDAmountInfo] 
 
 INSERT INTO dbo.mFlowSet ( wFlowCd,
                        wSeq,
