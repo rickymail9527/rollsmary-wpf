@@ -1,0 +1,22 @@
+1.[spq].[GetRptCreditControlV2]
+
+2.insert data into mUnitTest
+
+IF EXISTS(SELECT 1 FROM util,util.mUnitTest WHERE wFunctionName = 'GetCreditControlReport')
+BEGIN
+	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
+	VALUES  ('', -- wNamespace - varchar(50)
+	         'Report', -- wModule - varchar(200)
+	         '', -- wVersion - varchar(50)
+	         N'GetCreditControlReport', -- wFunctionName - nvarchar(100)
+	         N'{"pAgentCodeIn":"1000010180","pShowSubLevel":"N","pLabel":"","pOnlyOverdue":"N","pIsBookmark":"N","pNotShowHoldComm":"N","pFailFm":-1,"pFailTo":-1,"pDisConnectFm":-1,"pDisConnectTo":-1,"pAppomentFm":-1,"pAppomentTo":-1,"pDayPassedFm":0,"pDayPassedTo":0,"pNoReturnFm":0,"pNoReturnTo":0,"pOutStandingPenaltyFm":0,"pOutStandingPenaltyTo":0,"pOverdueFm":0,"pOverdueTo":0,"pOverdueOrderPc":0,"pOverdueAmtPc":0,"pCreditExpDay":0,"pAppointmentDateFm":null,"pAppointmentDateTo":null,"pFollowDateFm":null,"pFollowDateTo":null,"pSolutionExpDateFm":null,"pSolutionExpDateTo":null,"pBadDebt":"N","pFreeze":"N","pShowALL":"N","pHasPlan":"N","pNoPlan":"N","pAppomentStatus":"","pDate":"1900-01-01","pContactMethod":"","pResponseStatus":"","pStoreNo":"N","pNonNotice":"N","pSmallAmount":"N","pIsAttention":"N","pCreditFull":"N","pFirstCreditMarkerExpire":"N","pOnlyerest":"N","pIsGroup":"N","pHoldComm":"N","pWithoutFreezeAmt":"N","pDayMissingContactFm":0,"pDayMissingContactTo":0,"pSuccessFm":-1,"pSuccessTo":-1,"pLineGrp":""}', -- wInputJson - nvarchar(max)
+	         N'', -- wResultJson - nvarchar(max)
+	         2, -- wMaxSec - int
+	         'N', -- wIsCoreCase - char(1)
+	         '0', -- wResultCode - varchar(10)
+	         'A', -- wStatus - char(1)
+	         '', -- wType - varchar(50)
+	         0, -- wSeq - int
+	         N''  -- wDesc - nvarchar(200)
+	         )
+END
