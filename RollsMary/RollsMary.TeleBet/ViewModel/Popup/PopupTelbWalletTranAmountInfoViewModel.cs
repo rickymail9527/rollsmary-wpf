@@ -86,7 +86,7 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                 GetTelebetCustomerIDAmountInfoRp _rp = await __repository.GetTelebetCustomerIDAmountInfoAsync(_rt);
                 if (_rp.msg == "OK" && _rp.wLst.Count() > 0) {
                     TelebetCustomerIDAmountInfoLst = new ObservableCollection<GetTelebetCustomerIDAmountInfoResult>(_rp.wLst);
-                    _UcPagerVM.RecordCount = RecordCount = (int)TelebetCustomerIDAmountInfoLst.FirstOrDefault().wRecordCount;
+                    _UcPagerVM.RecordCount = RecordCount = TelebetCustomerIDAmountInfoLst.Count();
                 } else {
                     if (TelebetCustomerIDAmountInfoLst != null) {
                         TelebetCustomerIDAmountInfoLst.Clear();
