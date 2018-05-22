@@ -27406,4 +27406,10 @@
   <data name="typeLYNCSONCREDITRPTLST_Core" xml:space="preserve">
     <value>征信報告管理</value>
   </data>
+  <data name="txtLineMarker" xml:space="preserve">
+    <value>全線已簽</value>
+  </data>
+  <data name="txtTotalOverdueMarker" xml:space="preserve">
+    <value>總過期M</value>
+  </data>
 </root>
