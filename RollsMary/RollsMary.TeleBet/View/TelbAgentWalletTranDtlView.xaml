@@ -27,6 +27,7 @@
             Text="{Binding TitleName}" />
         <AdornerDecorator DockPanel.Dock="Bottom">
             <b:ListViewEx
+                Margin="0,0,0,20"
                 VerticalAlignment="Stretch"
                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}"
                 b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}"
