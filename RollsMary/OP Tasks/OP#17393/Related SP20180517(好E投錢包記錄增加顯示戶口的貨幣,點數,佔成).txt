@@ -1,1 +1,41 @@
 ﻿[telb].[GetTelebetAgentWalletBalByAgentCodeIn]
+
+INSERT INTO dbo.mFlowSet ( wFlowCd,
+                       wSeq,
+                       wFunctionCd,
+                       wCheckField,
+                       wCheckValue,
+                       wQuery,
+                       wDisplayModel,
+                       wParamField,
+                       wValueField,
+                       wCanNew,
+                       wParamInModel,
+                       wParamInField,
+                       wParamInDllName,
+                       wQueryForNew,
+                       wQueryForAlert,
+                       wNextStep )
+VALUES
+( 'EasyBetWallet', 4, 'MARKERDTLV2', NULL, NULL, N'SELECT bFunctionCd = ''MARKERDTLV2'', bRowID = eit.RowID,
+ eit.wRefNo,
+ eit.wCurrCode,
+ eit.wAmount,
+ bAgentCodeIn = eit.wAgentCodeIn  
+FROM dbo.eIOUTran(NOLOCK) eit
+LEFT OUTER JOIN dbo.eIOUTran(NOLOCK) AS iouCS
+  ON eit.wTranType IN (''SR'', ''IR'', ''CIR'')
+   AND iouCS.wTranType IN (''SO'',''IO'', ''CIO'')
+   AND eit.wRefNo = iouCS.wRefNo
+INNER JOIN dbo.mAgent AS a WITH (NOLOCK)
+ ON eit.wAgentCodeIn = a.wAgentCodeIn
+INNER JOIN telb.eTelebetAgentWalletTran AS taw 
+  ON taw.wIOUGuid = eit.wGuid
+WHERE eit.wAgentCodeIn = @pAgentCodeIn 
+ AND eit.wStatus = ''O'' 
+ AND (CASE WHEN eit.wTranType IN (''SO'', ''IO'', ''CIO'') THEN (eit.wAmountHKD - eit.wTotSetAmtHKD
+       ) ELSE (iouCS.wAmountHKD - iouCS.wTotSetAmtHKD) END) > 0
+ AND eit.wTranType IN (''CIO'', ''IO'', ''SO'')
+ AND eit.wIOUType = ''IOU''
+ ORDER BY eit.wRefNo', 'RollsMary.Base.Model.Flow.FlowMarkerModel', 'pAgentCodeIn', 'pAgentCodeIn', 'N', 'RollsMary.Marker.Model.MarkerModel', 'bRowID=bRowID,bFunctionCd=bFunctionCd,wAmount=wAmount,wCurrCode=wCurrCode,bAgentCodeIn=bAgentCodeIn,wTelebetWalletRowID=wTelebetWalletRowID,wSessionID=wSessionID,wSessionIDStr=wSessionIDStr,wHoldAmt=wHoldAmt,wRollSource=wRollSource,wMaxIOUHoldAmt=wMaxIOUHoldAmt', 'RollsMary.Marker.dll', NULL, NULL, 999 )
+
