@@ -507,6 +507,7 @@ namespace RollsMary.TeleBet.ViewModel {
                         List<GetTelebetAgentWalletBalByAgentCodeInResult> _lst = new List<GetTelebetAgentWalletBalByAgentCodeInResult>();
                         foreach (var currCode in _rp.wLst.GroupBy(g => g.wCurrCode).Select(s => s.Key).ToList()) {
                             _lst.Add(new GetTelebetAgentWalletBalByAgentCodeInResult() {
+                                wAgentCodeIn = _rp.wLst.Select(s => s.wAgentCodeIn).FirstOrDefault(),
                                 wCurrCode = currCode,
                                 wInAmount_Ratio0 = _rp.wLst.Where(r => r.wCurrCode == currCode && r.wRatio == 0).Select(s => s.wInAmount).FirstOrDefault() ?? 0,
                                 wOutAmount_Ratio0 = _rp.wLst.Where(r => r.wCurrCode == currCode && r.wRatio == 0).Select(s => s.wOutAmount).FirstOrDefault() ?? 0,
@@ -572,7 +573,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 GetTelebetCustomerIDAmountInfoRt _rt = new GetTelebetCustomerIDAmountInfoRt() {
                     pAgentCodeIn = _m.wAgentCodeIn,
                     pCurrCode = _m.wCurrCode,
-                    pRatio = _m.wInAmount_Ratio0
+                    pRatio = 0
                 };
                 CreatePopupTelbWalletTranAmountInfo(_rt);
             }
@@ -584,7 +585,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 GetTelebetCustomerIDAmountInfoRt _rt = new GetTelebetCustomerIDAmountInfoRt() {
                     pAgentCodeIn = _m.wAgentCodeIn,
                     pCurrCode = _m.wCurrCode,
-                    pRatio = _m.wInAmount_Ratio50
+                    pRatio = 50
                 };
                 CreatePopupTelbWalletTranAmountInfo(_rt);
             }
@@ -595,7 +596,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 GetTelebetCustomerIDAmountInfoRt _rt = new GetTelebetCustomerIDAmountInfoRt() {
                     pAgentCodeIn = _m.wAgentCodeIn,
                     pCurrCode = _m.wCurrCode,
-                    pRatio = _m.wInAmount_RatioX
+                    pRatio = _m.wCurrCode == "CNY" ? 88 : 86
                 };
                 CreatePopupTelbWalletTranAmountInfo(_rt);
             }
