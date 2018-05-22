@@ -796,7 +796,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                         //Set Title
                         //OP#17393  好E投錢包記錄 Dtl界面左邊部分增加一個綜合借貸(未回M)
-                        if (item.Item2.wFunctionCd == "MARKERDTLV2" && item.Item2.wParamField == "pAgentCodeIn") {
+                        if (item.Item2.wFlowCd == "EasyBetWallet" && item.Item2.wFunctionCd == "MARKERDTLV2" && item.Item2.wParamField == "pAgentCodeIn") {
                             item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core") + Lang.txtUnReturnM;
                         } else {
                             item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core");

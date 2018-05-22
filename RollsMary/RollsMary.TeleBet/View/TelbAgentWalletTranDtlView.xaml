@@ -315,7 +315,7 @@
                     </Border>
                 </Grid>
                 <b:ListViewEx
-                    Margin="0,55,0,0"
+                    Margin="0,55,0,20"
                     VerticalAlignment="Stretch"
                     b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}"
                     b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}"
