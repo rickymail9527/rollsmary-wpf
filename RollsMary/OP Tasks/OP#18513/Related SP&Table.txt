@@ -2,7 +2,7 @@
 
 2.insert data into mUnitTest
 
-IF EXISTS(SELECT 1 FROM util,util.mUnitTest WHERE wFunctionName = 'GetCreditControlReport')
+IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetCreditControlReport')
 BEGIN
 	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
 	VALUES  ('', -- wNamespace - varchar(50)
