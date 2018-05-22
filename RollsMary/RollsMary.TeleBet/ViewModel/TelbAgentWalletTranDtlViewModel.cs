@@ -567,47 +567,40 @@ namespace RollsMary.TeleBet.ViewModel {
 
 
         private void OnOutAmountRatio0_PopPageCommand(object o) {
-
             if (o != null && o is GetTelebetAgentWalletBalByAgentCodeInResult) {
                 GetTelebetAgentWalletBalByAgentCodeInResult _m = (GetTelebetAgentWalletBalByAgentCodeInResult)o;
-                GetTelebetCustomerIDAmountInfoRt _rt = new GetTelebetCustomerIDAmountInfoRt() {
-                    pAgentCodeIn = _m.wAgentCodeIn,
-                    pCurrCode = _m.wCurrCode,
-                    pRatio = 0
-                };
-                CreatePopupTelbWalletTranAmountInfo(_rt);
+                CreatePopupTelbWalletTranAmountInfo(_m, 0);
             }
         }
 
         private void OnOutAmountRatio50_PopPageCommand(object o) {
             if (o != null && o is GetTelebetAgentWalletBalByAgentCodeInResult) {
                 GetTelebetAgentWalletBalByAgentCodeInResult _m = (GetTelebetAgentWalletBalByAgentCodeInResult)o;
-                GetTelebetCustomerIDAmountInfoRt _rt = new GetTelebetCustomerIDAmountInfoRt() {
-                    pAgentCodeIn = _m.wAgentCodeIn,
-                    pCurrCode = _m.wCurrCode,
-                    pRatio = 50
-                };
-                CreatePopupTelbWalletTranAmountInfo(_rt);
+                CreatePopupTelbWalletTranAmountInfo(_m, 50);
             }
         }
         private void OnOutAmountRatioX_PopPageCommand(object o) {
             if (o != null && o is GetTelebetAgentWalletBalByAgentCodeInResult) {
                 GetTelebetAgentWalletBalByAgentCodeInResult _m = (GetTelebetAgentWalletBalByAgentCodeInResult)o;
-                GetTelebetCustomerIDAmountInfoRt _rt = new GetTelebetCustomerIDAmountInfoRt() {
-                    pAgentCodeIn = _m.wAgentCodeIn,
-                    pCurrCode = _m.wCurrCode,
-                    pRatio = _m.wCurrCode == "CNY" ? 88 : 86
-                };
-                CreatePopupTelbWalletTranAmountInfo(_rt);
+                CreatePopupTelbWalletTranAmountInfo(_m, _m.wCurrCode == "CNY" ? 88 : 86);
             }
         }
 
-        private void CreatePopupTelbWalletTranAmountInfo(GetTelebetCustomerIDAmountInfoRt _m) {
+        private void CreatePopupTelbWalletTranAmountInfo(GetTelebetAgentWalletBalByAgentCodeInResult m, decimal ratio) {
+            GetTelebetCustomerIDAmountInfoRt _rt = new GetTelebetCustomerIDAmountInfoRt() {
+                pAgentCodeIn = m.wAgentCodeIn,
+                pCurrCode = m.wCurrCode,
+                pRatio = ratio
+            };
+
             CreatePopup(typeof(View.Popup.PopupTelbWalletTranAmountInfoView), typeof(View.Popup.PopupTelbWalletTranAmountInfoView).Name, new ModelBase() {
-                bData = _m,
+                bData = _rt,
                 bFunctionCd = ViewModelCode.TELBAGENTWALLETTRANDTL,
                 bActionType = ActionType.SEARCH
             }, true, ActionType.SEARCH);
+
+
+
         }
 
 
