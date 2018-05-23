@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -112,6 +112,7 @@
     <Content Include="HTMLPage\css\bootstrap-reboot.css" />
     <Content Include="HTMLPage\css\bootstrap-reboot.min.css" />
     <Content Include="HTMLPage\css\bootstrap.min.css" />
+    <Content Include="HTMLPage\css\style.css" />
     <Content Include="HTMLPage\SetCompanyCoverageMap.html" />
     <Content Include="Image\RptRove_CheckBox.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked.PNG" />
@@ -728,6 +729,7 @@
     <Compile Include="ResponseModels\Core\GetUserRp.cs" />
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEReturnMCommSetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_MarkerCommRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetEReturnMCommSetRp.cs" />
@@ -1011,6 +1013,7 @@
     <Compile Include="ResponseModels\Marketing\GetTripDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetUsr_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetDocument_MarketingRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetLinkEAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetProcessEAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetRoleTargetSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetAgentMDRp.cs" />

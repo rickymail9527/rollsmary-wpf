@@ -466,5 +466,15 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_Top_MarkerComm")]
         GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp GetMD_AgentDataAnalysis_V2_Top_MarkerComm(GetMD_AgentDataAnalysis_V2Rt rt);
+		
+		[OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetLinkEAgentMD")]
+        SetLinkEAgentMDRp SetLinkEAgentMD(SetLinkEAgentMDRt pRt);
+		
+		[OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatio")]
+        GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatio(GetMD_AgentDataAnalysis_V2Rt rt);
     }
 }

@@ -2012,6 +2012,7 @@
     <Compile Include="RequestModels\Marketing\GetEReturnMCommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetDocumentByRefRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentLastRecordRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetLinkEAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDInfoRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetCRMContactTranLstRt.cs" />
