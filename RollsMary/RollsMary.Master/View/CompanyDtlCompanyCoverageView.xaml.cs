@@ -26,6 +26,19 @@ namespace RollsMary.Master.View {
             base.ResetViewModel();
             this.DataContext = ViewModel.ViewModelLocator.CompanyDtlCompanyCoverage(null);
         }
+
+
+        private void WebBrowser_LoadCompleted(object sender, System.Windows.Navigation.NavigationEventArgs e) {
+            WebBrowser browser = sender as WebBrowser;
+            ((ViewModel.CompanyDtlCompanyCoverageViewModel)browser.DataContext).WebBrowserLoadCompleted();
+
+            //There are 2 limitation to show loading on WebBrowser
+            // 1. The AdornerDecorator cannot be shown on the WebBrowser ( Can search 'adornerdecorator webbrowser' in google)
+            // 2. Baidu map will show strangely after the WebBrowser size change.
+            // I use a panel to show above the WebBrowser before WebBrowser complete. So that the loading will not be covered by the WebBrowser
+            // After WebBrowser load complete, adjust the height of the panel to 0. Then, the WebBrowser will be shown.
+            PanelForLoading.Height = 0;
+        }
     }
 
     public static class WebBrowserUtility {
@@ -45,13 +58,13 @@ namespace RollsMary.Master.View {
             if (browser != null) {
                 string uri = e.NewValue as string;
                 browser.Source = !String.IsNullOrEmpty(uri) ? new Uri(uri) : null;
-                
-                browser.ObjectForScripting = ((ViewModel.CompanyDtlCompanyCoverageViewModel) browser.DataContext).objCallFromWebBroswer;
+
+                browser.ObjectForScripting = ((ViewModel.CompanyDtlCompanyCoverageViewModel)browser.DataContext).objCallFromWebBroswer;
             }
         }
 
     }
 
-    
+
 
 }

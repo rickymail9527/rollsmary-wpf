@@ -1,4 +1,5 @@
 ﻿using RollsMary.Master.MasterService;
+using RollsMary.Master.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -16,7 +17,6 @@ namespace RollsMary.Master.ViewModel {
             private decimal lat;
             private decimal radius;
 
-
             public void UpdateCompanyCoverage(decimal plng, decimal plat, decimal pradius) {
                 //System.Windows.MessageBox.Show(input);
                 lng = plng;
@@ -32,10 +32,14 @@ namespace RollsMary.Master.ViewModel {
             public decimal GetRadius() {
                 return radius;
             }
-
         }
 
         public CallFromWebBroswer objCallFromWebBroswer = new CallFromWebBroswer();
+
+        System.Windows.Threading.DispatcherTimer dispatcherTimer = new System.Windows.Threading.DispatcherTimer();
+        public CompanyDtlCompanyCoverageViewModel() {
+            IsBusy = true;
+        }
 
         public override void Cleanup() {
             base.Cleanup();
@@ -72,21 +76,26 @@ namespace RollsMary.Master.ViewModel {
         }
 
         public override void Preload() {
-
             LoadData();
             base.Preload();
         }
 
+        public void WebBrowserLoadCompleted() {
+            IsBusy = false;
+        }
 
-        private void LoadData() {
 
-            //lng=116.419702&lat=39.9092&radius=400
+        private async void LoadData() {
+            IsBusy = true;
+            MasterRepository _repository = new MasterRepository();
+            GetCompanyRt _rt = new GetCompanyRt() { pLocation = "", bPageNum = 1, bPageSize = 999, pCName = "" };
+            GetCompanyRp _u = await _repository.GetCompany(_rt);
             string sEndPoint = SysInfo.STR_ENDPOINT;
             if (sEndPoint.EndsWith(@"Services/")) {
                 sEndPoint = sEndPoint.Substring(0, sEndPoint.Length - 9);
             }
-
             GetCompanyCoverageResult pIn = (GetCompanyCoverageResult)(ParamIn.bData);
+
             if (pIn.wRadius != 0)
                 WebAddress = sEndPoint + @"HTMLPage/SetCompanyCoverageMap.html?" + "lng=" + pIn.wLongitude.ToString() + "&lat=" + pIn.wLatitude.ToString() + "&radius=" + pIn.wRadius.ToString();
             else
