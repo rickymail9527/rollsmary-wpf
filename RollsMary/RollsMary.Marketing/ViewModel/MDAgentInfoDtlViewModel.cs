@@ -2502,7 +2502,7 @@ namespace RollsMary.Marketing.ViewModel {
                             UcMDPhotoVM.NewPhoto = true;
                         }
 
-                        UcFollowDateVM.wDate = DateTime.Now();
+                        UcFollowDateVM.wDate = DateTime.Now;
                     }
                 }
             } catch (Exception _ex) {
