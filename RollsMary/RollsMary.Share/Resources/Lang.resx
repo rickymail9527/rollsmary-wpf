@@ -27407,10 +27407,10 @@
     <value>征信報告管理</value>
   </data>
   <data name="btnGetAgentMDInfo" xml:space="preserve">
-      <value>獲取戶口背景資料</value>
+    <value>獲取戶口背景資料</value>
   </data>
   <data name="msgAgentMDHasReportWithSameIDNo" xml:space="preserve">
-      <value>已有報告使用同一個証件號碼</value>
+    <value>已有報告使用同一個証件號碼</value>
   </data>
   <data name="msgNameDuplicate" xml:space="preserve">
     <value>{0} 內的名字有重複, 請檢查及重新填寫</value>
@@ -27435,5 +27435,11 @@
   </data>
   <data name="MsgLongitudeError" xml:space="preserve">
     <value>經度應是-180至180之間</value>
+  </data>
+  <data name="wLatestContactDT" xml:space="preserve">
+    <value>最後聯絡日期</value>
+  </data>
+  <data name="wNextFollowDateTime" xml:space="preserve">
+    <value>下次需跟進日期</value>
   </data>
 </root>

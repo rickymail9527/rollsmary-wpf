@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -74284,6 +74284,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 最後聯絡日期.
+        /// </summary>
+        public static string wLatestContactDT {
+            get {
+                return ResourceManager.GetString("wLatestContactDT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 最近跟進員工.
         /// </summary>
         public static string wLatestFollowUpBy {
@@ -74928,6 +74937,15 @@ namespace RollsMary.Share.Resources {
         public static string wNewStartDate {
             get {
                 return ResourceManager.GetString("wNewStartDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 下次需跟進日期.
+        /// </summary>
+        public static string wNextFollowDateTime {
+            get {
+                return ResourceManager.GetString("wNextFollowDateTime", resourceCulture);
             }
         }
         
