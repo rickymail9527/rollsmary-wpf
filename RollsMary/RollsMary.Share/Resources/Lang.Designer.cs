@@ -56768,7 +56768,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 約會記錄.
+        ///   Looks up a localized string similar to 約會/接觸.
         /// </summary>
         public static string typeCRM_CONTACTTRANDTL_Core {
             get {
@@ -56777,7 +56777,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 約會管理.
+        ///   Looks up a localized string similar to 約會/接觸.
         /// </summary>
         public static string typeCRM_CONTACTTRANLST_Core {
             get {

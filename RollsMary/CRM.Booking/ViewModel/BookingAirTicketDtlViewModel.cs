@@ -778,7 +778,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (BookingAirTicketResult.wTravelAgencyRid > 0) {
-                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetAirTicketTravelAgencyLst(true);
+                var _supplierLst = Share.Global.OptionLst.TravelAgency.GetAirTicketTravelAgencyLst(true);
                 SelectedSupplier = _supplierLst.FirstOrDefault(item => item.Key == BookingAirTicketResult.wTravelAgencyRid.ToString());
             }
 
@@ -1144,7 +1144,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return Share.Global.OptionLst.TravelAgencyList.GetAirTicketTravelAgencyLst(false);
+            return Share.Global.OptionLst.TravelAgency.GetAirTicketTravelAgencyLst(false);
         }
 
         private List<GetAirportListForBookingResult> LoadAirport() {
@@ -1685,8 +1685,9 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Information, string.Format(Lang.Msg_AdditionalExpensesInInProgress, _unCompletedCount));
                 else
                     AddionalExpInProgressMsg = string.Format(Lang.Msg_AdditionalExpensesInInProgress, _unCompletedCount);
-            } else
+            } else {
                 AddionalExpInProgressMsg = string.Empty;
+            }
         }
 
         private async Task AddPassengerActionAdditionalExpenses(long pExpenseSubType = 0) {
@@ -1978,13 +1979,15 @@ namespace CRM.Booking.ViewModel {
             pBookingStatus = pBookingStatus.IsNull("P").ToUpper();
 
             var passengerBookingStatus = pBookingStatus == "UQ" ? "CL" : pBookingStatus;
-            this.PassengerLst?.Where(item => item.wStatus == "A" && item.wPassengerBookingStatus != "DL")?.Foreach(item => item.wPassengerBookingStatus = passengerBookingStatus);
+            PassengerLst.Where(item => item.wStatus == "A" && item.wPassengerBookingStatus != "DL")?.Foreach(item => item.wPassengerBookingStatus = passengerBookingStatus);
         }
 
         private void UpdateBookingStatusByPassengerBookingStatus() {
             // 所有小單都退款，大單退款
-            if (PassengerLst.Count(x => x.wStatus == "A") == PassengerLst.Count(x => x.wStatus == "A" && x.wPassengerBookingStatus == "RF")) {
-                RefundBooking(true);
+            if (PassengerLst.Count(x => x.wStatus == "A") > 0) {
+                if (PassengerLst.Count(x => x.wStatus == "A") == PassengerLst.Count(x => x.wStatus == "A" && x.wPassengerBookingStatus == "RF")) {
+                    RefundBooking(true);
+                }
             }
         }
 
@@ -2534,7 +2537,7 @@ namespace CRM.Booking.ViewModel {
                 _bookingResult.wCancelDt = UcDebitDateVM.wCancelDate;
                 _bookingResult.wCancelDebitDt = UcDebitDateVM.wCancelDebitDate;
 
-                _bookingResult.wOtherReason = UcDebitDateVM.wOtherReason ?? string.Empty;
+                _bookingResult.wOtherReason = UcDebitDateVM.wOtherReason.IsNull(string.Empty);
                 _bookingResult.wCancelReasonCd = new[] { "CL", "RF" }.Contains(pBookingStatus) ? UcDebitDateVM.wCancelReason : string.Empty;
             }
 
@@ -2617,7 +2620,7 @@ namespace CRM.Booking.ViewModel {
             if (new[] { "CL", "UQ", "RF" }.Contains(pBookingStatus))
                 VoucherLst.Foreach(item => item.wStatus = "T");
 
-            return VoucherLst?.Foreach(item => {
+            return VoucherLst.Foreach(item => {
                 item.wCrtBy = item.wCrtBy > 0 ? item.wCrtBy : pUpdBy;
                 item.wUpdBy = pUpdBy;
                 item.wUpdDt = RollsMary.Share.Utils.Now;
@@ -3300,9 +3303,9 @@ namespace CRM.Booking.ViewModel {
             this.UpdatePassengerStatus(BookingAirTicketResult.wBookingStatus);
         }
 
-        private void LockUnLockFields(string pStatus) {
+        private void LockUnLockFields(string pBookingStatus) {
             /* ----- Grid Visibility Common Code Started ----- */
-            UpdateGridVisibilityHandler(pStatus);
+            UpdateGridVisibilityHandler(pBookingStatus);
             UcAdditionalExpensesLstVM.IsVisibleAddAdditionalExpBtn = AdditionalExpGridStatusHandler.AddVisibility;
             UcAdditionalExpensesLstVM.IsVisibleDeleteAdditionalExpBtn = AdditionalExpGridStatusHandler.DeleteVisibility;
             UcAdditionalExpensesLstVM.IsVisibleEditAdditionalExpBtn = AdditionalExpGridStatusHandler.EditVisibility;
@@ -3314,13 +3317,13 @@ namespace CRM.Booking.ViewModel {
             if (ParamIn.bActionType == ActionType.UPDATE)
                 this.SetCopyButtonVisible();
 
-            if (string.IsNullOrEmpty(pStatus)) {
+            if (string.IsNullOrEmpty(pBookingStatus)) {
                 IsPaymentInProgress = true;
                 IsReceiptShow = true;
                 IsAdditionalEnable = true;
                 return;
             }
-            if (pStatus.ToLower().Equals("p")) { // In progress
+            if (pBookingStatus.ToLower().Equals("p")) { // In progress
                 IsReceiptShow = true;
                 //Service Counter Fields
                 UcStrCounterAndAccountVM.IsDebitServiceCounterEnable = true;
@@ -3341,7 +3344,7 @@ namespace CRM.Booking.ViewModel {
                 UcDebitDateVM.IsDebitDateEnable = true;
                 IsPaymentInProgress = true;
                 IsAdditionalEnable = true;
-            } else if (pStatus.ToLower().Equals("c")) { // Completed
+            } else if (pBookingStatus.ToLower().Equals("c")) { // Completed
                 UcDateVM.IsEnable = false;
                 IsPaymentInProgress = false;
                 IsPaymentMethod_DC = false;
@@ -3367,7 +3370,7 @@ namespace CRM.Booking.ViewModel {
                 //Debit Date Control
                 UcDebitDateVM.IsCancelVisible = false;
                 IsAdditionalEnable = true;
-            } else if (pStatus.ToLower().Equals("cl") || pStatus.ToLower().Equals("rf")) { // Cancelled
+            } else if (pBookingStatus.ToLower().Equals("cl") || pBookingStatus.ToLower().Equals("rf")) { // Cancelled
                 IsPaymentInProgress = false;
                 IsPaymentMethod_DC = false;
                 UcDateVM.IsEnable = false;
@@ -3391,11 +3394,11 @@ namespace CRM.Booking.ViewModel {
                 UcDebitDateVM.IsDebitDateEnable = false;
                 //Debit Date Control
                 UcDebitDateVM.IsCancelVisible = true;
-                if (pStatus.ToLower().Equals("rf")) {
+                if (pBookingStatus.ToLower().Equals("rf")) {
                     UcDebitDateVM.IsCancelDebitVisible = true;
                 }
                 IsAdditionalEnable = true;
-            } else if (pStatus.ToLower().Equals("uq")) { // unqualified
+            } else if (pBookingStatus.ToLower().Equals("uq")) { // unqualified
                 IsPaymentInProgress = false;
                 IsPaymentMethod_DC = false;
                 UcDateVM.IsEnable = false;
@@ -3420,7 +3423,7 @@ namespace CRM.Booking.ViewModel {
                 //Debit Date Control
                 UcDebitDateVM.IsCancelVisible = false;
                 IsAdditionalEnable = true;
-            } else if (pStatus.ToLower().Equals("dl")) { //delete
+            } else if (pBookingStatus.ToLower().Equals("dl")) { //delete
                 IsCounterViewEnable = false;
                 IsBookingEnable = false;
 
@@ -3479,7 +3482,7 @@ namespace CRM.Booking.ViewModel {
 
             if (!IsBookingValid())
                 return false;
-            if (!new[] { "P", "CL", "UQ", "RF" }.Contains(BookingAirTicketResult?.wBookingStatus ?? "P")) {
+            if (!new[] { "P", "CL", "UQ", "RF", "DL" }.Contains(BookingAirTicketResult?.wBookingStatus ?? "P")) {
                 if (!IsAirBookingValid())
                     return false;
                 else if (!IsAirRoutesValid())

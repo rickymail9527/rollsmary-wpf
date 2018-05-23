@@ -35977,6 +35977,8 @@ namespace RollsMary.Data.DataContext.SMSContext
 		
 		private string _wOnSiteRemark;
 		
+		private System.Nullable<long> _wRelateCustWLTranRID;
+		
 		public GetSMSCustWinLossTripResult()
 		{
 		}
@@ -36905,6 +36907,22 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wOnSiteRemark != value))
 				{
 					this._wOnSiteRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelateCustWLTranRID", DbType="BigInt")]
+		public System.Nullable<long> wRelateCustWLTranRID
+		{
+			get
+			{
+				return this._wRelateCustWLTranRID;
+			}
+			set
+			{
+				if ((this._wRelateCustWLTranRID != value))
+				{
+					this._wRelateCustWLTranRID = value;
 				}
 			}
 		}

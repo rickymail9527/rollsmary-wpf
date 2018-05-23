@@ -538,7 +538,7 @@ namespace CRM.Booking.ViewModel {
             return Helper.Utils.GetLookupList("LEADING_SERVICE_STATUS", false);
         }
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetLeadingTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetLeadingTravelAgencyLst(false);
         }
 
         private void LoadVocherLst(List<GeteVoucherResult> pResult) {

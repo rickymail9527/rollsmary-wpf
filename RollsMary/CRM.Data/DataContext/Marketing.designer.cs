@@ -493,15 +493,6 @@ namespace CRM.Data.DataContext.MarketingDataContext
 			return ((ISingleResult<GetRptGiftResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetContactTran")]
-		public ISingleResult<SetContactTranResult> SetContactTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pActionType, pMainCompNo, pNonceToken, pReturnResultSet, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
-			pErrMsg = ((string)(result.GetParameterValue(6)));
-			return ((ISingleResult<SetContactTranResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetContactTran")]
 		public ISingleResult<GetContactTranResult> GetContactTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
@@ -510,10 +501,19 @@ namespace CRM.Data.DataContext.MarketingDataContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetContactTranLst")]
-		public ISingleResult<GetContactTranLstResult> GetContactTranLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pDeptCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pCategoryCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pContactStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
+		public ISingleResult<GetContactTranLstResult> GetContactTranLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pDeptCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pCategoryCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pContactStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pFromDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pToDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCd, pCategoryCd, pContactStatus, pFromDateTime, pToDateTime, pLangCd, pPageSize, pPageNum);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCd, pCategoryCd, pContactStatus, pFromDt, pToDt, pLangCd, pPageSize, pPageNum);
 			return ((ISingleResult<GetContactTranLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetContactTran")]
+		public ISingleResult<SetContactTranResult> SetContactTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pActionType, pMainCompNo, pNonceToken, pReturnResultSet, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((ISingleResult<SetContactTranResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -5094,7 +5094,7 @@ namespace CRM.Data.DataContext.MarketingDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -5434,7 +5434,7 @@ namespace CRM.Data.DataContext.MarketingDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -14407,32 +14407,6 @@ namespace CRM.Data.DataContext.MarketingDataContext
 		}
 	}
 	
-	public partial class SetContactTranResult
-	{
-		
-		private long _RowID;
-		
-		public SetContactTranResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetContactTranResult
 	{
 		
@@ -14447,6 +14421,8 @@ namespace CRM.Data.DataContext.MarketingDataContext
 		private string _wLocation;
 		
 		private string _wCategoryCd;
+		
+		private string _wSubCategoryCd;
 		
 		private string _wDeptCd;
 		
@@ -14490,9 +14466,9 @@ namespace CRM.Data.DataContext.MarketingDataContext
 		
 		private System.Nullable<System.DateTime> _wApproverDt;
 		
-		private string _Ename;
+		private string _EName;
 		
-		private string _ChName;
+		private string _CName;
 		
 		public GetContactTranResult()
 		{
@@ -14590,6 +14566,22 @@ namespace CRM.Data.DataContext.MarketingDataContext
 				if ((this._wCategoryCd != value))
 				{
 					this._wCategoryCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSubCategoryCd", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
+		public string wSubCategoryCd
+		{
+			get
+			{
+				return this._wSubCategoryCd;
+			}
+			set
+			{
+				if ((this._wSubCategoryCd != value))
+				{
+					this._wSubCategoryCd = value;
 				}
 			}
 		}
@@ -14930,34 +14922,34 @@ namespace CRM.Data.DataContext.MarketingDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Ename", DbType="NVarChar(40)")]
-		public string Ename
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EName", DbType="NVarChar(40)")]
+		public string EName
 		{
 			get
 			{
-				return this._Ename;
+				return this._EName;
 			}
 			set
 			{
-				if ((this._Ename != value))
+				if ((this._EName != value))
 				{
-					this._Ename = value;
+					this._EName = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChName", DbType="NVarChar(30)")]
-		public string ChName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CName", DbType="NVarChar(30)")]
+		public string CName
 		{
 			get
 			{
-				return this._ChName;
+				return this._CName;
 			}
 			set
 			{
-				if ((this._ChName != value))
+				if ((this._CName != value))
 				{
-					this._ChName = value;
+					this._CName = value;
 				}
 			}
 		}
@@ -14979,6 +14971,8 @@ namespace CRM.Data.DataContext.MarketingDataContext
 		private string _wLocation;
 		
 		private string _wCategoryCd;
+		
+		private string _wSubCategoryCd;
 		
 		private string _wContactStatus;
 		
@@ -15106,6 +15100,22 @@ namespace CRM.Data.DataContext.MarketingDataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSubCategoryCd", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
+		public string wSubCategoryCd
+		{
+			get
+			{
+				return this._wSubCategoryCd;
+			}
+			set
+			{
+				if ((this._wSubCategoryCd != value))
+				{
+					this._wSubCategoryCd = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContactStatus", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
 		public string wContactStatus
 		{
@@ -15182,6 +15192,32 @@ namespace CRM.Data.DataContext.MarketingDataContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetContactTranResult
+	{
+		
+		private long _RowID;
+		
+		public SetContactTranResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

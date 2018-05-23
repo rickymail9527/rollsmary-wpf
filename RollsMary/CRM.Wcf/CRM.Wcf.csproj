@@ -173,7 +173,7 @@
     <Compile Include="ResponseModels\Booking\GetBookingRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingTourDetailsByPackageIdRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingTourGuideLstRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetBookingTravelPackageRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingTravelPackageByBookingRidRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingVisaRp.cs" />
     <Compile Include="ResponseModels\Booking\GetChangeCheckInListByRoomBookingRIdRp.cs" />
     <Compile Include="ResponseModels\Booking\GeteVoucherRp.cs" />

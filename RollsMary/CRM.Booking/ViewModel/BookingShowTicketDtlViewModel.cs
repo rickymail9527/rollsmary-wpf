@@ -661,7 +661,7 @@ namespace CRM.Booking.ViewModel {
                 BookingShowResult.wGetTicketTime = DateTime.Now;
 
                 KeepOldValues();
-                KeepOldBookingvalues();
+                KeepOldBookingValues();
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                 UcStrCounterAndAccountVM.IsEnable = true;
                 UcDebitDateVM.IsEnable = true;
@@ -677,7 +677,7 @@ namespace CRM.Booking.ViewModel {
                 UcDebitDateVM.wExpenseDateTime = DateTime.Now;
 
                 KeepOldValues();
-                KeepOldBookingvalues();
+                KeepOldBookingValues();
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 UcStrCounterAndAccountVM.IsEnable = true;
 
@@ -709,7 +709,7 @@ namespace CRM.Booking.ViewModel {
                 }
 
                 KeepOldValues();
-                KeepOldBookingvalues();
+                KeepOldBookingValues();
             } else if (ParamIn.bActionType.Equals(ActionType.COPY)) {
                 UcStrCounterAndAccountVM.IsEnable = true;
                 UcDebitDateVM.IsEnable = true;
@@ -757,7 +757,7 @@ namespace CRM.Booking.ViewModel {
                 ParamIn.bActionType = ActionType.INSERT;
 
                 KeepOldValues();
-                KeepOldBookingvalues();
+                KeepOldBookingValues();
             }
 
             // SMS keep status for checking
@@ -775,7 +775,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (BookingShowResult?.wTravelAgencyRid > 0) {
-                var _supplierLst = Share.Global.OptionLst.TravelAgencyList.GetShowTicketTravelAgencyLst(isIncludeTerminate: true);
+                var _supplierLst = Share.Global.OptionLst.TravelAgency.GetShowTicketTravelAgencyLst(true);
                 SelectedSupplier = _supplierLst.FirstOrDefault(x => x.Key == BookingShowResult.wTravelAgencyRid.ToString());
             }
 
@@ -1158,7 +1158,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetShowTicketTravelAgencyLst(false);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetShowTicketTravelAgencyLst(false);
         }
 
         private ObservableCollection<Option> LoadTicketCollectionPoint() {
@@ -1583,29 +1583,29 @@ namespace CRM.Booking.ViewModel {
 
             if (_voucherLst?.Count > 0) {
                 foreach (var item in _voucherLst) {
-                    var rt = new SeteVoucherResult() {
-                        wBookingRid = BookingShowResult.wBookingRid,
-                        wVoucherRid = item.RowID,
-                        wVoucherNo = item.wVoucherRefNo.ToString(),
-                        wVoucherType = item.wVoucherType,
-                        wAmount = item.wVoucherValue,
-                        wServiceCounterName = item.wCounterCName,
-                        wServiceCounterRid = item.wCounterRID,
-                        wLineGrp = item.wCorporateCName.IsNull(string.Empty),
-                        wCurrCode = item.wVoucherCurrCode,
-                        wRemark = item.wRemark,
-                        wTicketType = "SHOWTICKET",
-                        wSeqNo = 1,
-                        wStatus = "I",
-                        wCrtDt = RollsMary.Share.Utils.Now,
-                        wCrtBy = base.UpdateUserRid ?? 0,
-                        wUpdBy = base.UpdateUserRid ?? 0,
-                        wUpdDt = RollsMary.Share.Utils.Now,
-                    };
+                    if (VoucherLst.Count(x => x.wVoucherRid == item.RowID) == 0) {
+                        var rt = new SeteVoucherResult() {
+                            wBookingRid = BookingShowResult.wBookingRid,
+                            wVoucherRid = item.RowID,
+                            wVoucherNo = item.wVoucherRefNo.ToString(),
+                            wVoucherType = item.wVoucherType,
+                            wAmount = item.wVoucherValue,
+                            wServiceCounterName = item.wCounterCName,
+                            wServiceCounterRid = item.wCounterRID,
+                            wLineGrp = item.wCorporateCName.IsNull(string.Empty),
+                            wCurrCode = item.wVoucherCurrCode,
+                            wRemark = item.wRemark,
+                            wTicketType = "SHOWTICKET",
+                            wSeqNo = 1,
+                            wStatus = "I",
+                            wCrtDt = RollsMary.Share.Utils.Now,
+                            wCrtBy = base.UpdateUserRid ?? 0,
+                            wUpdBy = base.UpdateUserRid ?? 0,
+                            wUpdDt = RollsMary.Share.Utils.Now,
+                        };
 
-
-                    if (VoucherLst.Count(x => x.wVoucherRid == item.RowID) == 0)
                         VoucherLst.Add(rt);
+                    }
                 }
             }
         }
@@ -1693,7 +1693,7 @@ namespace CRM.Booking.ViewModel {
                     ParamIn.bActionType = ActionType.UPDATE;
 
                     KeepOldValues();
-                    KeepOldBookingvalues();
+                    KeepOldBookingValues();
                     IsInitState = false;
 
                     hasError = false;
@@ -2512,7 +2512,7 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region VALIDATE OR COMPARE
-        private void KeepOldBookingvalues() {
+        private void KeepOldBookingValues() {
             UcStrCounterAndAccountVM.SetOldObject();
             __oldBookingResult = (GetBookingResult)RollsMary.Share.Utils.CloneObject(BookingResult);
             __oldBookingResult.wTravePkgRid = !UcTravelPackageVM.IsUseTravelPackage ? -1 : UcTravelPackageVM.wTravePkgRid.TryParse<long>(-1);

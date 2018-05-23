@@ -1378,10 +1378,6 @@
       <Project>{6F647B59-DF08-4CEF-BEE0-EB9DAE39259D}</Project>
       <Name>AcsFabric.Data</Name>
     </ProjectReference>
-    <ProjectReference Include="..\CRM.Data\CRM.Data.csproj">
-      <Project>{3556EFA7-8CF2-47CF-A5C1-4A62E91B1F90}</Project>
-      <Name>CRM.Data</Name>
-    </ProjectReference>
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
       <Name>RollsMary.Base</Name>

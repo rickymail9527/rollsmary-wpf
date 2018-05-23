@@ -34,7 +34,7 @@ namespace CRM.Booking.ViewModel {
                 __ucPagerVM.Cleanup();
             }
 
-            SearchPanelVM?.Cleanup();
+            SearchPanelVM.Cleanup();
 
             base.Cleanup();
             /***************** 一定要加 ************************************/
@@ -60,8 +60,8 @@ namespace CRM.Booking.ViewModel {
         private string __reqDeptCodeKey = string.Empty;
         private DateTime? __debitDtKey;
         private DateTime? __fromDebitDtKey = DateTime.MinValue;
-        private DateTime? __fromDepartureDtKey = DateTime.MinValue;
         private DateTime? __toDebitDtKey = DateTime.MaxValue;
+        private DateTime? __fromDepartureDtKey = DateTime.MinValue;
         private DateTime? __toDepartureDtKey = DateTime.MaxValue;
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
         private List<MultipleSelection<long>> __ticketCollectionCdXMLKeys;
@@ -428,7 +428,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetFerryTicketTravelAgencyLst(isIncludeTerminate: true);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetFerryTicketTravelAgencyLst(true);
         }
 
         private async Task LoadData() {
@@ -979,12 +979,7 @@ namespace CRM.Booking.ViewModel {
                     __isTicketCollectedKey = "false";
             }
         }
-        private void SetDateCustomQuery() {
-            if (SearchPanelVM.SelectedItem?.Key == "BOOKINGFERRYLST_TODAYBOOKING") {
-                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
-                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
-            }
-        }
+
 
         #region Custom Query
         private void SetCustomQuery() {
@@ -1015,6 +1010,13 @@ namespace CRM.Booking.ViewModel {
             SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
+        }
+
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "BOOKINGFERRYLST_TODAYBOOKING") {
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
+            }
         }
 
         /// <summary>
