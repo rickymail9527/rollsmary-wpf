@@ -29,7 +29,7 @@ namespace RollsMary.Master.Service {
         }
 
         public async Task<GetCurrencyRateRp> GetCurrencyRate(string pCurrCode, string pToCurrCode, DateTime? pDate, string pYearMth, string pType, string pIsDefault,
-            int pPageSize, int pPageNum, string pSort) {
+            int pPageSize, int pPageNum, string pSort, char pIsBatch = 'N') {
             GetCurrencyRateRp _rtn = new GetCurrencyRateRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1066,6 +1066,20 @@ namespace RollsMary.Master.Service {
             }
             return _rtn;
         }
+
+        public SetCurrencyRateBatchRp SetCurrencyRateBatch(SetCurrencyRateBatchRt pRt) {
+            SetCurrencyRateBatchRp _rtn = new SetCurrencyRateBatchRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetCurrencyRateBatch(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+      
 
     }
 }

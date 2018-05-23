@@ -57560,6 +57560,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 批量貨幣匯率管理.
+        /// </summary>
+        public static string typeCURRENCY_RATE_LST_Batch_Core {
+            get {
+                return ResourceManager.GetString("typeCURRENCY_RATE_LST_Batch_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 貨幣匯率管理.
         /// </summary>
         public static string typeCURRENCY_RATE_LST_Core {

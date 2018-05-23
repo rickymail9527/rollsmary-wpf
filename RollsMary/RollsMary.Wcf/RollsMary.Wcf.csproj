@@ -715,6 +715,7 @@
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetEReturnMCommSetRp.cs" />
+    <Compile Include="ResponseModels\Master\SetCurrencyRateBatchRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentQRCodeRp.cs" />
     <Compile Include="ResponseModels\Place\GetVersionRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeptNotificationRp.cs" />

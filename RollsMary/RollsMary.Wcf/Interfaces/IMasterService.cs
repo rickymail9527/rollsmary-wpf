@@ -484,5 +484,12 @@ namespace RollsMary.Wcf.Interfaces {
         SetCompanyPublicIPRp SetCompanyPublicIP(SetCompanyPublicIPRt pRt);
 
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCurrencyRateBatch")]
+        SetCurrencyRateBatchRp SetCurrencyRateBatch(SetCurrencyRateBatchRt pRt);
+
+      
+
     }
 }

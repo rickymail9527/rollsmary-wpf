@@ -78,6 +78,7 @@
     <Compile Include="Model\EventArgs\BindableDataGridArgs.cs" />
     <Compile Include="Model\EventArgs\ResultsArgs.cs" />
     <Compile Include="Model\Extend\GetCompanyPublicIPResult.cs" />
+    <Compile Include="Model\Extend\GetCurrencyRateResult.cs" />
     <Compile Include="Model\Extend\GetDeviceListResult.cs" />
     <Compile Include="Model\Extend\GetRoleFunctionList_ByFunctionCdResult.cs" />
     <Compile Include="Model\Extend\GetSpecialSMSWorkLstResult.cs" />
@@ -100,6 +101,7 @@
     <Compile Include="Service\MasterRepository.cs" />
     <Compile Include="ViewModel\AuthorSourceViewModel.cs" />
     <Compile Include="ViewModel\CompanyPublicIPViewModel.cs" />
+    <Compile Include="ViewModel\CurrencyRateLstBatchViewModel.cs" />
     <Compile Include="ViewModel\GiftLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossCompLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossCompDtlViewModel.cs" />
@@ -146,6 +148,9 @@
     </Compile>
     <Compile Include="View\CompanyPublicIPView.xaml.cs">
       <DependentUpon>CompanyPublicIPView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CurrencyRateBatchLstView.xaml.cs">
+      <DependentUpon>CurrencyRateBatchLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\GiftLstView.xaml.cs">
       <DependentUpon>GiftLstView.xaml</DependentUpon>
@@ -273,6 +278,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\CompanyPublicIPView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CurrencyRateBatchLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -466,9 +475,6 @@
     <None Include="Service References\MasterService\MasterService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService1111.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -488,18 +494,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService81.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService82.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService83.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService84.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService9.xsd">
@@ -668,6 +662,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyPublicIPRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCurrencyRateBatchRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCurrencyRateRp.datasource">
