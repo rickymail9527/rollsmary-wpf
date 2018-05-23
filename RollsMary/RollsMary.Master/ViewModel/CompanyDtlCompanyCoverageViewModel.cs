@@ -1,5 +1,4 @@
 ﻿using RollsMary.Master.MasterService;
-using RollsMary.Master.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -87,9 +86,7 @@ namespace RollsMary.Master.ViewModel {
 
         private async void LoadData() {
             IsBusy = true;
-            MasterRepository _repository = new MasterRepository();
-            GetCompanyRt _rt = new GetCompanyRt() { pLocation = "", bPageNum = 1, bPageSize = 999, pCName = "" };
-            GetCompanyRp _u = await _repository.GetCompany(_rt);
+
             string sEndPoint = SysInfo.STR_ENDPOINT;
             if (sEndPoint.EndsWith(@"Services/")) {
                 sEndPoint = sEndPoint.Substring(0, sEndPoint.Length - 9);
