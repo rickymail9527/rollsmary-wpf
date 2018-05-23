@@ -5,7 +5,7 @@
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:localview="clr-namespace:RollsMary.Master.View">
 
-    <DockPanel Margin="10">
+    <DockPanel Margin="10" MinHeight="850">
 
         <WebBrowser
             localview:WebBrowserUtility.BindableSource="{Binding WebAddress}"

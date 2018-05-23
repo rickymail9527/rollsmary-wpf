@@ -15,34 +15,34 @@
 
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
             <StackPanel Orientation="Horizontal">
-                <StackPanel Orientation="Vertical">
-                    <StackPanel DataContext="{Binding CompanyResult}" Orientation="Vertical">
+                <StackPanel>
+                    <StackPanel DataContext="{Binding CompanyResult}">
 
-                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                        <StackPanel Margin="5" Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCompNo}" />
                             <TextBox Width="100" Text="{Binding wCompNo}" />
                         </StackPanel>
-                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                        <StackPanel Margin="5" Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wShortName}" />
                             <TextBox Width="100" Text="{Binding wShortName}" />
                         </StackPanel>
-                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                        <StackPanel Margin="5" Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCName}" />
                             <TextBox Width="100" Text="{Binding wCName}" />
                         </StackPanel>
-                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                        <StackPanel Margin="5" Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEName}" />
                             <TextBox Width="100" Text="{Binding wEName}" />
                         </StackPanel>
-                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                        <StackPanel Margin="5" Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomId}" />
                             <TextBox Width="100" Text="{Binding wRoomId}" />
                         </StackPanel>
-                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                        <StackPanel Margin="5" Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEmail}" />
                             <TextBox Width="300" Text="{Binding wEmail}" />
                         </StackPanel>
-                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                        <StackPanel Margin="5" Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCurrCode}" />
                             <!--<TextBox Width="100" Text="{Binding wCurrCode}"></TextBox>-->
                             <ComboBox
@@ -53,7 +53,7 @@
                                 SelectedValue="{Binding wCurrCode}"
                                 SelectedValuePath="Key" />
                         </StackPanel>
-                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                        <StackPanel Margin="5" Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStatus}" />
                             <ComboBox
                                 Width="100"
@@ -62,7 +62,7 @@
                                 SelectedValue="{Binding wStatus}"
                                 SelectedValuePath="Key" />
                         </StackPanel>
-                        <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                        <StackPanel Margin="5" Orientation="Horizontal">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTeminateDate}" />
                             <DatePicker MinWidth="100" Text="{Binding wTerminateDate, Mode=TwoWay}" />
                         </StackPanel>
@@ -73,6 +73,7 @@
                         <StackPanel>
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEffectiveRange}" />
                             <Button
+                                Margin="0,0,10,0"
                                 HorizontalAlignment="Right"
                                 Command="{Binding AddCompanyCoverage}"
                                 Style="{StaticResource ButtonStyle_ListView_Add}" />
@@ -165,22 +166,16 @@
 
 
 
-                <StackPanel Orientation="Vertical">
-                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                <StackPanel>
+                    <StackPanel Margin="5" Orientation="Horizontal">
                         <StackPanel>
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTel}" />
                             <Button
                                 MinWidth="24"
-                                Margin="5,0"
+                                Margin="0,0,10,0"
                                 HorizontalAlignment="Right"
                                 Command="{Binding AddTel}"
-                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
-                                <Image
-                                    Width="20"
-                                    Height="20"
-                                    Margin="0"
-                                    Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
-                            </Button>
+                                Style="{StaticResource ButtonStyle_ListView_Add}" />
                             <!--<TextBox Width="300" Text="{Binding wTel}"></TextBox>-->
                         </StackPanel>
                         <Grid>
@@ -218,22 +213,16 @@
                             </StackPanel>
                         </Grid>
                     </StackPanel>
-                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <StackPanel Margin="5" Orientation="Horizontal">
                         <StackPanel>
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSmsStaff}" />
                             <!--<TextBox Width="300" Text="{Binding wSmsStaff}"></TextBox>-->
                             <Button
                                 MinWidth="24"
-                                Margin="5,0"
+                                Margin="0,0,10,0"
                                 HorizontalAlignment="Right"
                                 Command="{Binding AddSMSStaff}"
-                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
-                                <Image
-                                    Width="20"
-                                    Height="20"
-                                    Margin="0"
-                                    Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
-                            </Button>
+                                Style="{StaticResource ButtonStyle_ListView_Add}" />
                         </StackPanel>
                         <Grid>
                             <StackPanel>
@@ -270,22 +259,16 @@
                             </StackPanel>
                         </Grid>
                     </StackPanel>
-                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <StackPanel Margin="5" Orientation="Horizontal">
                         <StackPanel>
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSmsStaffCage}" />
                             <!--<TextBox Width="300" Text="{Binding wSmsStaffCage}"></TextBox>-->
                             <Button
                                 MinWidth="24"
-                                Margin="5,0"
+                                Margin="0,0,10,0"
                                 HorizontalAlignment="Right"
                                 Command="{Binding AddSMSStaffCage}"
-                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
-                                <Image
-                                    Width="20"
-                                    Height="20"
-                                    Margin="0"
-                                    Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
-                            </Button>
+                                Style="{StaticResource ButtonStyle_ListView_Add}" />
                         </StackPanel>
                         <Grid>
                             <StackPanel>
@@ -322,22 +305,16 @@
                             </StackPanel>
                         </Grid>
                     </StackPanel>
-                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <StackPanel Margin="5" Orientation="Horizontal">
                         <StackPanel>
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wFollowStaffTel}" />
                             <!--<TextBox Width="300" Text="{Binding wSmsStaffCage}"></TextBox>-->
                             <Button
                                 MinWidth="24"
-                                Margin="5,0"
+                                Margin="0,0,10,0"
                                 HorizontalAlignment="Right"
                                 Command="{Binding AddEnquiryTel}"
-                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
-                                <Image
-                                    Width="20"
-                                    Height="20"
-                                    Margin="0"
-                                    Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
-                            </Button>
+                                Style="{StaticResource ButtonStyle_ListView_Add}" />
                         </StackPanel>
                         <Grid>
                             <StackPanel>
@@ -374,21 +351,15 @@
                             </StackPanel>
                         </Grid>
                     </StackPanel>
-                    <StackPanel Margin="5,5,5,5" Orientation="Horizontal">
+                    <StackPanel Margin="5" Orientation="Horizontal">
                         <StackPanel>
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wVIPMembershipClub}" />
                             <Button
                                 MinWidth="24"
-                                Margin="5,0"
+                                Margin="0,0,10,0"
                                 HorizontalAlignment="Right"
                                 Command="{Binding AddVIPMemClubMapping}"
-                                ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
-                                <Image
-                                    Width="20"
-                                    Height="20"
-                                    Margin="0"
-                                    Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
-                            </Button>
+                                Style="{StaticResource ButtonStyle_ListView_Add}" />
                         </StackPanel>
                         <Grid>
                             <StackPanel>
