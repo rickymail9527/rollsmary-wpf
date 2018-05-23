@@ -1350,6 +1350,75 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return Json(_rp);
         }
+
+        #region 指定飯局名單
+
+        [HttpPost]
+        public JsonResult<SetAppointDinnerRp> SetAppointDinner([FromBody] SetAppointDinnerRt pRt) {
+            string _msg = "";
+            int? _errCode = 0;
+
+            SetAppointDinnerRp _rp = new SetAppointDinnerRp();
+            _rp.wResult = new SetAppointDinnerResultModel();
+
+            List<SetAppointDinnerRt> _wLst = new List<SetAppointDinnerRt>();
+            _wLst.Add(pRt);
+
+            SUNMD_SetAppointDinnerResult _rtn = new SUNMD_SetAppointDinnerResult();
+
+            if (!ModelState.IsValid) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetAppointDinnerRt>(_wLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                        _rtn = _dc.SUNMD_SetAppointDinner(pXML, 'I', 95, "", ref _errCode, ref _msg).FirstOrDefault();
+                    }
+
+                    _rp.wResult.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
+                    _rp.wCode = _errCode ?? 0;
+                    _rp.wSuccess = _errCode == 0 ? true : false;
+                    _rp.wMessage = _msg;
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
+
+        [HttpPost]
+        public JsonResult<GetAppointDinnerRp> GetAppointDinner([FromBody] GetAppointDinnerRt pRt) {
+            var _rp = new GetAppointDinnerRp();
+
+            try {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                    SUNMD_GetAppointDinnerResult _result = _dc.SUNMD_GetAppointDinner(pRt.RowID).FirstOrDefault();
+                    if (_result != null) {
+                        _rp.wResult = new GetAppointDinnerResultModel();
+                        _rp.wResult = _result.CastWithPropertyNames<GetAppointDinnerResultModel>();
+                    }
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        #endregion
     }
 
 
