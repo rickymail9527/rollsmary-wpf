@@ -259,18 +259,6 @@
     <None Include="Service References\OthersService\OthersService10.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\OthersService\OthersService101.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OthersService\OthersService103.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OthersService\OthersService104.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OthersService\OthersService107.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\OthersService\OthersService11.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -278,9 +266,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\OthersService\OthersService13.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OthersService\OthersService14.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\OthersService\OthersService2.xsd">

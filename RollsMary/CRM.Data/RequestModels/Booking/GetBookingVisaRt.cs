@@ -55,13 +55,10 @@ namespace CRM.Data.RequestModels.Booking {
         public string pSort { get; set; }
 
         [DataMember]
-        public string pwLangCd { get; set; }
+        public long pTravelPackageRid { get; set; }
 
         [DataMember]
-        public Int64 pwTravelPackageRid { get; set; }
-
-        [DataMember]
-        public string pwTravelPackageStatus { get; set; }
+        public string pTravelPackageStatus { get; set; }
 
         [DataMember]
         public long pBookingRid { get; set; }

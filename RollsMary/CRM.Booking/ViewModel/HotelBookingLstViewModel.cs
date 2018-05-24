@@ -177,7 +177,7 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override async void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM?.Reset();
 
             #region Custom Query
@@ -190,9 +190,6 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion Custom Query
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
         }
 
         public override bool Before_SearchCommand() {
@@ -204,18 +201,17 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
-        public override async void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bRowID = -1, bData = null, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.HOTELBOOKINGDTL };
             CreatePopup(typeof(HotelBookingDtlView), "", _param, true, ActionType.INSERT);
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_ListViewExportAllCommand(object pListView) {
@@ -301,7 +297,11 @@ namespace CRM.Booking.ViewModel {
                 bPageSize = pPageSize,
                 pBookingStatus = SearchPanelVM.UcList3VM.Key?.Trim(),
                 bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
+                bIp = LoginInfo.wCurrentIp,
+                pFromStartDt = __fromStartDateKey?.ToString(ConstantString.STR_DATETIME),
+                pToStartDt = __toStartDateKey?.ToString(ConstantString.STR_DATETIME),
+                pFromEndDt = __fromEndDateKey?.ToString(ConstantString.STR_DATETIME),
+                pToEndDt = __toEndDateKey?.ToString(ConstantString.STR_DATETIME),
             };
 
             return __repository.GetBookingHotelLst(_rt);
@@ -329,9 +329,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await this.LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
@@ -544,9 +548,7 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);

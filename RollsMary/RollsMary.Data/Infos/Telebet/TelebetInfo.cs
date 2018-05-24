@@ -110,7 +110,8 @@ namespace RollsMary.Data.Infos.Telebet {
                                 pExtNo = _extNo.ToString(),
                                 pTel = pRt.pTelSMS,
                                 pUpdBy = pRt.pUpdBy,
-                                pReservationRid = pRt.pReservationRid
+                                pReservationRid = pRt.pReservationRid,
+                                pIsVoiceCall = pRt.pIsVoiceCall
 
                             }, ref pCode, ref _errMessage);
                         }
@@ -875,7 +876,7 @@ namespace RollsMary.Data.Infos.Telebet {
                         _dict.Add("countryDialingCode", (_telList == null) ? "" : "+" + _telList[0]);
                         _dict.Add("telNo", (_telList == null) ? "" : _telList[1]);
                         _dict.Add("reserveRollingRowId", (pRt.pReservationRid ?? -1).ToString());
-                        //_dict.Add("isVoiceCall", _result.FirstOrDefault().wIsVoiceCall.ToString());
+                        _dict.Add("isVoiceCall", _result.FirstOrDefault().wIsVoiceCall.ToString());
 
                         _res = Utils.PostDataToRESTSimple2(_syncURL, Utils.CreateFormattedPostRequest(_dict));
                     }
@@ -1943,7 +1944,7 @@ namespace RollsMary.Data.Infos.Telebet {
             try {
                 using (TelebetDataContext _dc = new TelebetDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetTelebetTranLst_Telebet(pRt.pCustCName, pRt.pTelbCustomerID, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn, pRt.pSessionID, pRt.pFmDate, pRt.pToDate, pRt.pAgentCodeIn, pRt.pSysStage, pRt.pStatus, pRt.pShowWithDraw, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetTelebetTranLst_Telebet(pRt.pCustCName, pRt.pTelbCustomerID, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn, pRt.pSessionID, pRt.pFmDate, pRt.pToDate, pRt.pAgentCodeIn, pRt.pSysStage, pRt.pStatus, pRt.pShowWithDraw, pRt.bPageNum, pRt.bPageSize, pRt.bSort).ToList();
                     pMsg = "OK";
                 }
                 return _rtnList;
@@ -2099,6 +2100,86 @@ namespace RollsMary.Data.Infos.Telebet {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+
+        public List<GetTelebetAgentWalletTranListResult> GetTelebetAgentWalletTranList(GetTelebetAgentWalletTranListRt pRt, ref string pMsg) {
+            List<GetTelebetAgentWalletTranListResult> _rtnList = null;
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext()) {
+                    _rtnList = _dc.GetTelebetAgentWalletTranList(pRt.pAgentCodeIn, pRt.pTranType, pRt.pActionType, pRt.pType, pRt.pCapitalType, pRt.pStatus, pRt.pCurrCode, pRt.pLineGrp, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetTelebetAgentWalletTranByRowIDResult> GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt, ref string pMsg) {
+            List<GetTelebetAgentWalletTranByRowIDResult> _rtnList = null;
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext()) {
+                    _rtnList = _dc.GetTelebetAgentWalletTranByRowID(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+            SetProcessTelebetAgentWalletTranResult _result = new SetProcessTelebetAgentWalletTranResult();
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTelebetAgentWalletTranByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _result = _dc.SetProcessTelebetAgentWalletTran(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).FirstOrDefault();
+                    _rtnRowId = _result == null ? 0 : _result.RowID;
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<SetTelebetAgentWalletCashoutResult> SetTelebetAgentWalletCashout(SetTelebetAgentWalletCashoutRt pRt, ref int? pErrCode, ref string pMsg, ref string pGuid) {
+            List<SetTelebetAgentWalletCashoutResult> _rtn = null;
+
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTelebetAgentWalletTranByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtn = _dc.SetTelebetAgentWalletCashout(pXML, pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.bNonceToken, pRt.pUpdBy, pRt.pAuthBy, pRt.pTryRun, ref pErrCode, ref pMsg, ref pGuid).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTelebetAgentWalletCashout", _ex);
+                throw new Exception(_ex.Message);
+            }
+
         }
     }
 }

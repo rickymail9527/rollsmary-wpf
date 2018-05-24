@@ -110,5 +110,7 @@
 
 
         public System.Nullable<decimal> wWinLossHKD { get; set; }
+
+        public char wOpenSMSStatus { get; set; }
     }
 }

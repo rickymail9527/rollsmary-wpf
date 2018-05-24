@@ -1,0 +1,2 @@
+﻿1.[apiGet].[SUNCRM_GetAgentListForSMS_Credit]
+2.[apiGet].[SUNCRM_GetAgentCodeIn]

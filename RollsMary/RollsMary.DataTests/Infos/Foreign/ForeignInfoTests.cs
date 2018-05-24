@@ -81,7 +81,7 @@ namespace RollsMary.Data.Infos.Foreign.Tests {
             foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetForeignTourDtlByRIDResult> _rtnList = __info.GetForeignTourDtlByRID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetForeignTourDtlByTourRIDResult> _rtnList = __info.GetForeignTourDtlByTourRID(JsonConvert.DeserializeObject<GetByRowIdRt>(_t.wInputJson), ref _rtnMsg);
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
@@ -370,6 +370,7 @@ namespace RollsMary.Data.Infos.Foreign.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
+        [Test()]
         public void GetForeignTranSettleV2Test() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetForeignTranSettleV2").ToList();
 
@@ -384,5 +385,9 @@ namespace RollsMary.Data.Infos.Foreign.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
+
+
+
     }
 }

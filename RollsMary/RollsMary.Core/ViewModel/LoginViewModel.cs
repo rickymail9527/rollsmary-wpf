@@ -1,10 +1,13 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Core.CoreService;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using RollsMary.Share.IM.Helper;
+using RollsMary.Share.IM.Service;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -709,6 +712,9 @@ namespace RollsMary.Core.ViewModel {
                     LoginRp _rtn = await __repository.ProcessLogin(_rt);
                     if (_rtn.ProcessLogin != null) {
                         if (_rtn.ProcessLogin.wSuccess.ToString() == "Y") {
+                            var xmpp = XMPPChatService.GetSingleton();
+                            xmpp.Login(wUserID, XMPPHelper.LoginKey);
+
                             VisErrLogin = Visibility.Collapsed;
                             LoginInfo.wCageCodeIn = wCageCodeIn;
                             LoginInfo.wCageMainCodeIn = wCageCodeIn;
@@ -1068,7 +1074,7 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void GetCurrList_All() {
-            GetCurrListRp _rp = __repository.GetCurrList(new GetCurrListRt() {
+            GetCurrListToCurrRp _rp = __repository.GetCurrListToCurr(new GetCurrListRt() {
                 pCurrCode = "",
                 pLineGrp = "",
                 pToCurrCode = "",

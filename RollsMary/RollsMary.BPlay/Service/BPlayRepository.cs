@@ -1,7 +1,7 @@
 ﻿using RollsMary.BPlay.BPlayService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.BPlay.Service {
@@ -9,11 +9,9 @@ namespace RollsMary.BPlay.Service {
     public class BPlayRepository : IBPlayRepository {
 
         private BPlayServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             BPlayServiceClient _client = new BPlayServiceClient(_certBaseBinding, ConnectionSet.BPlayEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<BPlayService.IBPlayService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IBPlayService>(_client);
             return _client;
         }
 

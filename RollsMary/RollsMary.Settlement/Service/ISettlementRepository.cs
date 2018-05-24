@@ -245,5 +245,27 @@ namespace RollsMary.Settlement.Service {
         Task<string> SetEasyBetMthEndSettle(SetEasyBetMthEndSettleRt pRt);
 
         Task<GetServiceLogRp> GetServiceLog(GetServiceLogRt pRt);
+
+        Task<GetSettleInstantCardSetLstRp> GetSettleInstantCardSetLst(GetSettleInstantCardSetLstRt pRt);
+
+        Task<OnlyMsgRp> SetSettleInstantCardSet(SetSettleInstantCardSetRt pRt);
+
+        Task<OnlyMsgRp> SetSettleInstantCardSetProcess(SetSettleInstantCardSetProcessRt pRt);
+
+        Task<GetSettleInstantCommSetLstRp> GetSettleInstantCommSetLst(GetSettleInstantCommSetLstRt pRt);
+
+        Task<OnlyMsgRp> SetSettleInstantCommSet(SetSettleInstantCommSetRt pRt);
+
+        Task<OnlyMsgRp> SetSettleInstantCommSetProcess(SetSettleInstantCommSetProcessRt pRt);
+
+        Task<GetSettleInstantCardSetLst_ByAgentRp> GetSettleInstantCardSetLst_ByAgent(GetSettleInstantCardSetLst_ByAgentRt pRt);
+
+        Task<GetSettleInstantRollingV3Rp> GetSettleInstantRollingV3(GetSettleInstantRollingV3Rt pRt);
+
+        Task<SetSettleInstantV3Rp> SetSettleInstantV3(SetSettleInstantV3Rt pRt);
+
+        Task<GetChip_ByCompNoRp> GetChip_ByCompNo(GetChip_ByCompNoRt pRt);
+
+        Task<GetOutLineSettleItemSetRp> GetOutLineSettleItemSet(GetOutLineSettleItemSetRt pRt);
     }
 }

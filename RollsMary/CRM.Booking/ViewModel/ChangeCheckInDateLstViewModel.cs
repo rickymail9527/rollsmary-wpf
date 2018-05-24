@@ -127,11 +127,9 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override async void Run_ResetCommand() {
-            SearchPanelVM.Reset();
-            this.IsBusy = true;
-            await LoadData();
-            this.IsBusy = false;
+        public override void Run_ResetCommand() {
+            SearchPanelVM?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -142,6 +140,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_SearchCommand() {
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -154,9 +153,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
@@ -307,7 +310,12 @@ namespace CRM.Booking.ViewModel {
                 if (result.wAction == "ECI" || result.wAction == "ECO" || result.wAction == "LC" || result.wAction == "EX") {
                     _action = result.wAction;
                 }
-                _smsPreviewModel.pExtNo = "SMS_CRM_HOTELCHANGE_COUNTERCOLLECTKEY_" + _action;
+                if (result.wGetKeyMethod == "1") {       // Service Department Code
+                    _smsPreviewModel.pExtNo = "SMS_CRM_HOTELCHANGE_COUNTERCOLLECTKEY_" + _action;
+                } else if (result.wGetKeyMethod == "2") {  // Hotel Front Desk Code
+                    _smsPreviewModel.pExtNo = "SMS_CRM_HOTELCHANGE_HOTELCOLLECTKEY_" + _action;
+                }
+
                 CreatePopup(typeof(Share.View.Popup.PopupCRMSMSPreviewView), "", new ModelBase() {
                     bData = _smsPreviewModel,
                     bPageActionType = SMSTemplateType.SMS_CRM_HOTELCHANGE,

@@ -79,9 +79,42 @@ namespace RollsMary.Marketing.Service {
         Task<GetRoleTargetLst_ByHeaderRp> GetRoleTargetLst_ByHeaderAsync(GetRoleTargetRt pRt);
         Task<GetRoleTargetDtlRp> GetRoleTargetDtlAsync(GetRoleTargetRt pRt);
         Task<SetRoleTargetSetRp> SetRoleTargetSetAsync(SetRoleTargetSetRt pRt);
+        Task<GetCRMContactTranLstRp> GetCRMContactTranLstAsync(GetCRMContactTranLstRt pRt);
+        Task<GetAgentLangRp> GetAgentLangAsync();
+        Task<GetAgentTypeIdentityLstRp> GetAgentTypeIdentityLstAsync(GetAgentTypeIdentityLstRt pRt);
+
+        Task<GetUsr_ByRowIDRp> GetUsr_ByRowId(long RowID);
+
+        Task<GetAgent_ByKeyRp> GetAgent_ByKey(long? RowID, string agentCode = null);
 
 
+        Task<GetEAgentMDLstRp> GetEAgentMDLstAsync(GetEAgentMDLstRt pRt);
 
+        Task<GetEAgentMDInfoRp> GetEAgentMDInfoAsync(GetEAgentMDInfoRt pRt);
+
+        Task<GetEAgentMDCompInfoRp> GetEAgentMDCompInfoAsync(long RowID);
+
+        Task<GetEAgentMDOtherInfoRp> GetEAgentMDOtherInfoAsync(long RowID);
+
+        Task<GetAgentMDTelRp> GetAgentMDTelAsync(GetAgentMDTelRt pRt);
+
+        Task<SetProcessEAgentMDRp> SetProcessEAgentMDAsync(SetProcessEAgentMDRt pRt);
+
+        Task<GetEAgentLastRecordRp> GetEAgentLastRecordAsync(GetEAgentLastRecordRt pRt);
+
+        Task<GetDocumentByRefRidRp> GetDocumentByRefRid(GetDocumentByRefRidRt pRt);
+
+        Task<SetDocument_MarketingRp> SetDocumentAsync(SetDocument_MarketingRt pSetDocumentRt);
+
+        Task<GetMD_AgentDataAnalysis_V2_Manage_ContactRp> GetMD_AgentDataAnalysis_V2_Manage_ContactAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+
+        Task<GetEReturnMCommSetRp> GetEReturnMCommSetAsync(GetEReturnMCommSetRt rt);
+
+        SetEReturnMCommSetRp SetEReturnMCommSet(SetEReturnMCommSetRt rt);
+        Task<GetMD_AgentDataAnalysis_V2_MarkerCommRp> GetMD_AgentDataAnalysis_V2_MarkerComm(GetMD_AgentDataAnalysis_V2_MarkerCommRt rt);
+        Task<GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp> GetMD_AgentDataAnalysis_V2_Top_MarkerCommAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp> GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+		Task<SetLinkEAgentMDRp> SetLinkEAgentMDAsync(SetLinkEAgentMDRt pRt);
     }
 }
 

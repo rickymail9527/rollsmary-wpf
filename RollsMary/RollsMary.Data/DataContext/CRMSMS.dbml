@@ -1283,4 +1283,38 @@
       <Column Name="wGetKeyMethod" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSMSInventoryPurchase" Method="GetSMSInventoryPurchase">
+    <Parameter Name="pPurchaseRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetSMSInventoryPurchaseResult">
+      <Column Name="wReqAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wReqAgentName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wServiceCounterName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wExpensesType" Type="System.String" DbType="NVarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wItemName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTotal" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="wArrivalTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wFollowByName" Type="System.String" DbType="NVarChar(83)" CanBeNull="true" />
+      <Column Name="wFollowByTel" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="wContent" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wTelNo" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wReqlink" Type="System.String" DbType="VarChar(26) NOT NULL" CanBeNull="false" />
+      <Column Name="wFollowlink" Type="System.String" DbType="VarChar(24)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSCustwinlossOpen" Method="GetSMSCustwinlossOpen">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetSMSCustwinlossOpenResult">
+      <Column Name="wReqAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wReqAgentName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wServiceCounterName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wContent" Type="System.String" DbType="NVarChar(4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

@@ -160,23 +160,19 @@ namespace CRM.Booking.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
             CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
-            GetFilterResult(false);
-            LoadData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
+            __spvm?.Reset();
 
-            GetFilterResult(true);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
         public override void Run_SearchCommand() {
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __ucPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -195,7 +191,12 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

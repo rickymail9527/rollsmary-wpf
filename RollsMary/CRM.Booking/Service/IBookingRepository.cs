@@ -15,17 +15,13 @@ namespace CRM.Booking.Service {
         #endregion Shop
 
         #region ShowTicket
+        GetBookingShowByBookingRidRp GetBookingShowByBookingRid(GetBookingShowByBookingRidRt pRt);
 
-        Task<GetShowTicketBookingInfoRp> GetShowTicketBookingAsync(GetShowTicketBookingLstRt GetShopRt);
+        GetBookingShowByTravelPkgRidRp GetBookingShowByTravelPkgRid(GetBookingShowByTravelPkgRidRt pRt);
 
-        GetShowTicketBookingInfoRp GetShowTicketBooking(GetShowTicketBookingLstRt GetShopRt);
-
-        Task<GetShowTicketBookingLstRp> GetShowTicketBookingLstAsync(GetShowTicketBookingLstRt GetShopRt);
-        GetShowTicketBookingLstRp GetShowTicketBookingLst(GetShowTicketBookingLstRt GetShopRt);
+        GetBookingShowLstRp GetBookingShowLst(GetBookingShowLstRt pRt);
 
         ActionBookingShowTicketRp ActionBookingShowTicket(ActionBookingShowTicketRt pRt, ActionType type);
-
-        Task<GetShowTicketPriceByBookingShowIdRp> GetShowTicketPriceByBookingShowIDAsync(GetShowTicketPriceByBookingShowIdRt pRt);
 
         GetShowTicketPriceByBookingShowIdRp GetShowTicketPriceByBookingShowID(GetShowTicketPriceByBookingShowIdRt pRt);
 
@@ -103,8 +99,6 @@ namespace CRM.Booking.Service {
 
         GetTravelAgencyInvoiceRp GetTravelAgencyInvoice(GetTravelAgencyInvoiceRt pRt);
 
-        Task<GetTravelAgencyInvoiceRp> GetTravelAgencyInvoiceAsync(GetTravelAgencyInvoiceRt pRt);
-
         #endregion 旅行社管理
 
         #region Activity Log
@@ -118,21 +112,11 @@ namespace CRM.Booking.Service {
 
 
         #region Additional Expenses
-
-        Task<GetAdditionalExpensesByRowIdRp> GetAdditionalExpensesByRowIdAsync(GetAdditionalExpensesByRowIdRt getAdditionalExpensesByRowIdRt);
-
-        Task<GetAdditionalExpensesByBookingIdRp> GetAdditionalExpensesByBookingIdAsync(GetAdditionalExpensesByBookingIdRt getAdditionalExpensesByBookingIdRt);
-
-        GetAdditionalExpensesByBookingIdRp GetAdditionalExpensesByBookingId(GetAdditionalExpensesByBookingIdRt getAdditionalExpensesByBookingIdRt);
-
-        GetAdditionalExpenseRp GetAdditionalExpense(GetAdditionalExpenseRt getAdditionalExpensesRt);
-
-        Task<GetAdditionalExpenseRp> GetAdditionalExpenseAsync(GetAdditionalExpenseRt getAdditionalExpensesRt);
-
-        GetAdditionalExpenseLstRp GetAdditionalExpenseLst(GetAdditionalExpenseRt getAdditionalExpensesRt);
-
         ActionBookingAdditionalExpensesRp ActionBookingAdditionalExpenses(ActionBookingAdditionalExpensesRt pRt, long bookingId, ActionType pType);
-
+        GetAdditionalExpenseByBookingRefRidRp GetAdditionalExpenseByBookingRefRid(GetAdditionalExpenseByBookingRefRidRt pRt);
+        GetAdditionalExpenseByBookingRidRp GetAdditionalExpenseByBookingRid(GetAdditionalExpenseByBookingRidRt pRt);
+        GetAdditionalExpenseByTravelPkgRidRp GetAdditionalExpenseByTravelPkgRid(GetAdditionalExpenseByTravelPkgRidRt pRt);
+        GetAdditionalExpenseLstRp GetAdditionalExpenseLst(GetAdditionalExpenseLstRt pRt);
         #endregion Additional Expenses
 
         #region Room Additional Expenses
@@ -229,9 +213,9 @@ namespace CRM.Booking.Service {
 
         GetPassengerDetailsByAirTicketNoRp GetPassengerDetailsByAirTicketNo(GetPassengerDetailsByAirTicketNoRt pRt);
 
-        GetBookingAirTicketRp GetBookingAirTicket(GetBookingAirTicketRt getBookingAirTicketRt);
+        GetBookingAirTicketByBookingRidRp GetBookingAirTicketByBookingRid(GetBookingAirTicketByBookingRidRt pRt);
 
-        Task<GetBookingAirTicketRp> GetBookingAirTicketAsync(GetBookingAirTicketRt getBookingAirTicketRt);
+        GetBookingAirTicketByTravelPkgRidRp GetBookingAirTicketByTravelPkgRid(GetBookingAirTicketByTravelPkgRidRt pRt);
 
         ActionBookingAirTicketRp ActionBookingAirTicket(ActionBookingAirTicketRt pRt, ActionType pType);
 
@@ -257,17 +241,13 @@ namespace CRM.Booking.Service {
 
         #region Check-In Service
 
-        GetCheckInServiceRp GetCheckinServiceAirTicket(GetCheckInServiceRt pRt);
+        GetCheckInServiceRp GetCheckinService(GetCheckInServiceRt pRt);
 
-        Task<GetCheckInServiceRp> GetCheckinServiceAirTicketAsync(GetCheckInServiceRt pRt);
-
-        Task<GetCheckInServiceLstRp> GetCheckInServiceLstAsync(GetCheckInServiceRt pRt);
+        GetCheckInServiceLstRp GetCheckInServiceLst(GetCheckInServiceLstRt pRt);
 
         ActionCheckInServiceRp ActionCheckInService(ActionCheckInServiceRt pRt, ActionType pType);
 
         GetCheckInPassengerDetailListRp GetCheckInPassengerDetailList(GetCheckInPassengerDetailListRt pRt);
-
-        Task<GetCheckInPassengerDetailListRp> GetCheckInPassengerDetailListAsync(GetCheckInPassengerDetailListRt pRt);
 
         #endregion Check-In Service
 
@@ -298,21 +278,11 @@ namespace CRM.Booking.Service {
         #endregion TicketPricing
 
         #region BookingFerry
-
-        Task<GetBookingFerryRp> GetBookingFerryAsync(GetBookingFerryRt pGetBookingFerryRt);
-
-        GetBookingFerryLstRp GetBookingFerryLst(GetBookingFerryRt pGetBookingFerryRt);
-
-        Task<GetBookingFerryLstRp> GetBookingFerryLstAsync(GetBookingFerryRt pGetBookingFerryRt);
-
+        ActionBookingFerryRp ActionBookingFerry(ActionBookingFerryRt pRt, ActionType pType);
+        GetBookingFerryByBookingRidRp GetBookingFerryByBookingRid(GetBookingFerryByBookingRidRt pRt);
+        GetBookingFerryByTravelPkgRidRp GetBookingFerryByTravelPkgRid(GetBookingFerryByTravelPkgRidRt pRt);
+        GetBookingFerryLstRp GetBookingFerryLst(GetBookingFerryLstRt pRt);
         Task<GetBookingFerryTicketsAllotmentLstRp> GetBookingFerryTicketsAllotmentLstAsync(GetBookingFerryTicketsAllotmentLstRt pGetBookingFerryTicketsAllotmentLstRt);
-
-        GetBookingFerryRp GetBookingFerry(GetBookingFerryRt pGetBookingFerryRt);
-
-        ActionBookingFerryRp ActionBookingFerry(ActionBookingFerryRt pGctionBookingRt, ActionType PType);
-
-        long? GetMaxRecieptNoFerry();
-
         #endregion BookingFerry
 
         #region GetUpdateFerryHelicopterTicketsCost
@@ -490,20 +460,13 @@ namespace CRM.Booking.Service {
         #region "IPrivatePlaneRepository"
 
         #region Private Plane
+        GetBookingPrivatePlaneRp GetBookingPrivatePlane(GetBookingPrivatePlaneRt pRt);
 
-        Task<GetBookingPrivatePlaneRp> GetBookingPrivatePlaneAsync(GetBookingPrivatePlaneRt GetBookingPrivatePlaneRt);
+        GetBookingPrivatePlaneLstRp GetBookingPrivatePlaneLst(GetBookingPrivatePlaneLstRt pRt);
 
-        GetBookingPrivatePlaneRp GetBookingPrivatePlane(GetBookingPrivatePlaneRt GetBookingPrivatePlaneRt);
-
-        Task<GetBookingPrivatePlaneLstRp> GetBookingPrivatePlaneLstAsync(GetBookingPrivatePlaneRt GetBookingPrivatePlaneRt);
-
-        Task<GetBookingPrivatePlaneByBookingRIdRp> GetBookingPrivatePlaneByBookingRId(GetBookingPrivatePlaneByBookingRIdRt GetBookingPrivatePlaneByBookingRIdRt);
-
-        ActionBookingPrivatePlaneRp ActionBookingPrivatePlane(ActionBookingPrivatePlaneRt ActionBookingPrivatePlaneRt, long pBookingId, ActionType type);
+        ActionBookingPrivatePlaneRp ActionBookingPrivatePlane(ActionBookingPrivatePlaneRt pRt, long pBookingId, ActionType type);
 
         GetPrivatePlaneRouteDtlLstRp GetPrivatePlaneRouteDtlLst(GetPrivatePlaneRouteDtlLstRt pRt);
-
-        Task<GetPrivatePlaneRouteDtlLstRp> GetPrivatePlaneRouteDtlLstAsync(GetPrivatePlaneRouteDtlLstRt pRt);
 
         #endregion Private Plane
 
@@ -522,6 +485,7 @@ namespace CRM.Booking.Service {
         ActionBookingRestaurantRp ActionBookingRestaurant(ActionBookingRestaurantRt pRt, long pBookingId, ActionType pType);
 
         Task<GetBookingRestaurantLstRp> GetBookingRestaurantLstAsync(GetBookingRestaurantRt pGetBookingRestaurantRt);
+        GetBookingRestaurantLstRp GetBookingRestaurantLst(GetBookingRestaurantRt pGetBookingRestaurantRt);
 
         #endregion RestaurantBooking
 
@@ -530,17 +494,9 @@ namespace CRM.Booking.Service {
         #region "ITravelPackageRepository"
 
         #region Travel Package
+        GetBookingTravelPackageByBookingRidRp GetBookingTravelPackageByBookingRid(GetBookingTravelPackageByBookingRidRt pRt);
 
-        Task<GetBookingTravelPackageRp> GetBookingTravelPackageAsync(GetBookingTravelPackageRt GetBookingTravelPackageRt);
-
-        Task<GetBookingTravelPackageLstRp> GetBookingTravelPackageLstAsync(GetBookingTravelPackageRt GetBookingTravelPackageRt);
-        GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageRt GetBookingTravelPackageRt);
-
-        GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt);
-
-        Task<GetFerryDetailsByPackageIdRp> GetFerryDetailsByPackageIdAsync(GetFerryDetailsByPackageIdRt getFerryDetailsByPackageIdRt);
-
-        GetFerryDetailsByPackageIdRp GetFerryDetailsByPackageId(GetFerryDetailsByPackageIdRt pRt);
+        GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageLstRt pRt);
 
         Task<GetHeliDetailsByPackageIdRp> GetHeliDetailsByPackageIdAsync(GetHeliDetailsByPackageIdRt getHeliDetailsByPackageIdRt);
 
@@ -549,18 +505,6 @@ namespace CRM.Booking.Service {
         Task<GetBookingTourDetailsByPackageIdRp> GetBookingTourDetailsByPackageIdAsync(GetBookingTourDetailsByPackageIdRt getBookingTourDetailsByPackageIdRt);
 
         GetBookingTourDetailsByPackageIdRp GetBookingTourDetailsByPackageId(GetBookingTourDetailsByPackageIdRt pRt);
-
-        Task<GetAirTicketDetailsByPackageIdRp> GetAirTicketDetailsByPackageIdAsync(GetAirTicketDetailsByPackageIdRt getAirTicketDetailsByPackageIdRt);
-
-        GetAirTicketDetailsByPackageIdRp GetAirTicketDetailsByPackageId(GetAirTicketDetailsByPackageIdRt pRt);
-
-        Task<GetAddExpDetailsByPackageIdRp> GetAddExpDetailsByPackageIdAsync(GetAddExpDetailsByPackageIdRt getAddExpDetailsByPackageIdRt);
-
-        GetAddExpDetailsByPackageIdRp GetAddExpDetailsByPackageId(GetAddExpDetailsByPackageIdRt pRt);
-
-        Task<GetShowTicketBookingDetailsByPkgIdRp> GetShowTicketBookingDetailsByPkgIdAsync(GetShowTicketBookingDetailsByPkgIdRt getShowTicketBookingDetailsByPkgIdRt);
-
-        GetShowTicketBookingDetailsByPkgIdRp GetShowTicketBookingDetailsByPkgId(GetShowTicketBookingDetailsByPkgIdRt pRt);
 
         Task<GetHotelBookingRequestDetailsByPkgIdRp> GetHotelBookingRequestDetailsByPkgIdAsync(GetHotelBookingRequestDetailsByPkgIdRt getHotelBookingRequestDetailsByPkgIdRt);
 
@@ -577,15 +521,12 @@ namespace CRM.Booking.Service {
         #endregion "ITravelPackageRepository"
 
         #region "IVisaRepository"
+        ActionBookingVisaRp ActionBookingVisa(ActionBookingVisaRt pActionBookingVisaRt, long bookingId, ActionType pActionType);
 
-        GetBookingVisaRp GetBookingVisaResult(GetBookingVisaRt pGetEBookingVisaRt);
+        GetBookingVisaRp GetBookingVisa(GetBookingVisaRt pGetEBookingVisaRt);
 
-        Task<GetBookingVisaRp> GetBookingVisaResultAsync(GetBookingVisaRt pGetEBookingVisaRt);
+        GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaLstRt pRt);
 
-        ActionBookingVisaRp ActionBookingVisaListResult(ActionBookingVisaRt pActionBookingVisaRt, long bookingId, ActionType pActionType);
-
-        Task<GetBookingVisaLstRp> GetBookingVisaLstResultAsync(GetBookingVisaRt pRt);
-        GetBookingVisaLstRp GetBookingVisaLstResult(GetBookingVisaRt pRt);
 
         #region VisaCollection
 
@@ -633,9 +574,7 @@ namespace CRM.Booking.Service {
 
         Task<GetPersonRp> GetPersonAsync(GetPersonRt pRt);
 
-        GetPersonAuthRp GetPersonAuth(GetPersonRt pRt);
-
-        Task<GetPersonAuthRp> GetPersonAuthAsync(GetPersonRt pRt);
+        GetPersonAuthRp GetPersonAuth(GetPersonAuthRt pRt);
 
         GetPersonListRp GetPersonList();
 
@@ -675,8 +614,6 @@ namespace CRM.Booking.Service {
         Task<GetVoucherRp> GetVoucherAsync(GetVoucherRt pRt);
 
         GetShowRp GetShow(GetShowRt pRt);
-
-        Task<GetShowRp> GetShowAsync(GetShowRt pRt);
 
         GetPassengerDetailListByTypeRp GetPassengerDetailListByType(GetPassengerDetailListByTypeRt pRt);
 
@@ -779,6 +716,8 @@ namespace CRM.Booking.Service {
         GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt);
 
         GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt);
+
+        GetDeptReqRoomHotelDailyLstRp GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt);
         #endregion
     }
 }

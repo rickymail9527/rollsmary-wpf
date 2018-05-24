@@ -73,6 +73,7 @@ namespace CRM.Booking.ViewModel {
                     };
                     __searchPanelVM.ShowShortSearchPanel();
                 }
+
                 return __searchPanelVM;
             }
             private set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }
@@ -221,6 +222,7 @@ namespace CRM.Booking.ViewModel {
 
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -228,7 +230,7 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM.Reset();
 
             #region Custom Query
@@ -243,26 +245,23 @@ namespace CRM.Booking.ViewModel {
 
             #endregion Custom Query
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            this.SetDateCustomQuery();
         }
 
         public override void Run_SearchCommand() {
             SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
         }
 
-        public async override void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = new ActionBookingHeliRt() { bIp = LoginInfo.wCurrentIp }, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
             CreatePopup(typeof(BookingHeliDtlView), "", _param, true, ActionType.INSERT);
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public async override void Run_ListViewExportAllCommand(object pListView) {
@@ -291,9 +290,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await this.LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
@@ -409,7 +412,12 @@ namespace CRM.Booking.ViewModel {
                 bPageNum = pageNum,
                 bPageSize = pageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
+                bIp = LoginInfo.wCurrentIp,
+                pFromDebitDate = __fromDebitDtKey?.ToString(ConstantString.STR_DATETIME),
+                pToDebitDate = __toDebitDtKey?.ToString(ConstantString.STR_DATETIME),
+                pFromDepartureDate = __fromDepartureDtKey?.ToString(ConstantString.STR_DATETIME),
+                pToDepartureDate = __toDepartureDtKey?.ToString(ConstantString.STR_DATETIME),
+                pDebitDate = __debitDtKey?.ToString(ConstantString.STR_DATETIME)
             };
 
             return __repository.GetBookingHeliLst(_rt);
@@ -573,7 +581,16 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcList6VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
             }
         }
-
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "HELICOPTERTICKETBOOKINGLST_TODAYBOOKING") {
+                SearchPanelVM.UcDateTimePeriod2VM.wFmDate = DateTime.Now;
+                SearchPanelVM.UcDateTimePeriod2VM.wToDate = DateTime.Now;
+            }
+            if (SearchPanelVM.SelectedItem?.Key == "HELICOPTERTICKETBOOKINGLST_TODAYSETOFF") {
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
+            }
+        }
         private async void OnDeleteData(GetBookingHeliLstResult result) {
 
             try {
@@ -649,6 +666,8 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingheliResultData.pBookingResult.RowID = result.wBookingRid;
                 ActionBookingheliResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionBookingheliResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionBookingheliResultData.pBookingResult.wBookingStatus = "DL";
+
             }
         }
 
@@ -886,10 +905,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
                 SearchPanelVM.RefreshLayout();
+                this.SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }

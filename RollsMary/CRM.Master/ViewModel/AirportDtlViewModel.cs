@@ -1,7 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
-using CRM.Share.Global;
 using CRM.Share.Global.Constants;
+using CRM.Share.Global.OptionLst;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -284,10 +284,12 @@ namespace CRM.Master.ViewModel {
                 SetAirportRp _setAirportRp = __repository.SetAirport(rt, ParamIn.bActionType);
                 if (_setAirportRp.msg == "OK") {
                     //机场更新 static AirportList 要重新Load 更新 AirportList
-                    Common.ClearAirportLst();
+                    AirportLst.ClearAirportLst();
                     ShowMessage(DialogType.Information, string.Format("{0} {1} - {2}", "Airport ", ParamIn.bActionType.ToString(), Lang.Msg_SaveSuccess));
-                } else
+                    Run_CloseCommand();
+                } else {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Airport ", ParamIn.bActionType.ToString(), _setAirportRp.msg));
+                }
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Airport ", ParamIn.bActionType.ToString(), ex.Message));
@@ -295,7 +297,6 @@ namespace CRM.Master.ViewModel {
                 IsBusy = false;
             }
             base.Run_SaveCommand();
-            Run_CloseCommand();
         }
         #endregion
 

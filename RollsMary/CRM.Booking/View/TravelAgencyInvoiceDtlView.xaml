@@ -90,7 +90,7 @@
                                     VerticalAlignment="Bottom"
                                     Style="{StaticResource LabelStyleOverride}"
                                     Visibility="{Binding IsHotelLinkVisible, Converter={StaticResource VisiblityConverter}}">
-                                    <Hyperlink Command="{Binding OpenHotelBooking}">
+                                    <Hyperlink Command="{Binding OpenHotelBookingCommand}">
                                         <Run Text="{Binding TravelAgencyInvoiceResult.wRefNo, Mode=TwoWay}" />
                                     </Hyperlink>
                                 </TextBlock>

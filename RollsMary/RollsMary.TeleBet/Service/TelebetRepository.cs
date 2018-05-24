@@ -1,18 +1,16 @@
-﻿using RollsMary.Share.Global;
+﻿using RollsMary.Share.Class;
+using RollsMary.Share.Global;
 using RollsMary.Share.Models;
 using RollsMary.TeleBet.TelebetService;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.TeleBet.Service {
     public class TelebetRepository : ITelebetRepository {
         private TelebetServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             TelebetServiceClient _client = new TelebetServiceClient(_certBaseBinding, ConnectionSet.TelebetEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<TelebetService.ITelebetService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<ITelebetService>(_client);
             return _client;
         }
 
@@ -746,5 +744,56 @@ namespace RollsMary.TeleBet.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetTelebetAgentWalletTranListRp> GetTelebetAgentWalletTranListAsync(GetTelebetAgentWalletTranListRt pRt) {
+            GetTelebetAgentWalletTranListRp _rtn = new GetTelebetAgentWalletTranListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetAgentWalletTranListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTelebetAgentWalletTranByRowIDRp> GetTelebetAgentWalletTranByRowIDAsync(GetTelebetAgentWalletTranByRowIDRt pRt) {
+            GetTelebetAgentWalletTranByRowIDRp _rtn = new GetTelebetAgentWalletTranByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetAgentWalletTranByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetProcessTelebetAgentWalletTranRp> SetProcessTelebetAgentWalletTranAsync(SetProcessTelebetAgentWalletTranRt pRt) {
+            SetProcessTelebetAgentWalletTranRp _rtn = new SetProcessTelebetAgentWalletTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessTelebetAgentWalletTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetTelebetAgentWalletCashoutRp> SetTelebetAgentWalletCashoutAsync(SetTelebetAgentWalletCashoutRt pRt) {
+            SetTelebetAgentWalletCashoutRp _rtn = new SetTelebetAgentWalletCashoutRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetTelebetAgentWalletCashoutAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+
     }
 }

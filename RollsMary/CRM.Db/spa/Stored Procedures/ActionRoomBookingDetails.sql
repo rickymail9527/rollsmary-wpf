@@ -111,48 +111,12 @@ BEGIN
                                           DEFAULT ( 'N' ) ,
               wUseAgencyAllotment CHAR(1) NULL
                                           DEFAULT ( 'N' ) ,
-              wCancelDebitDt DATETIME2 NULL ,
-              wCancelReasonCd VARCHAR(30) NULL ,
-              wCancelBy BIGINT NULL ,
-              wCancelDt DATETIME2 NULL ,
               wStatus CHAR(1) NULL
                               DEFAULT ( 'A' ) ,
               wSeqNo INT NULL
                          DEFAULT ( (1) ) ,
-              wReqCounterRid BIGINT NULL
-                                    DEFAULT ( ( -1) ) ,
-              wAsstBooker NVARCHAR(50) NULL
-                                       DEFAULT ( '' ) ,
-              wAssBookerTel VARCHAR(100) NULL
-                                         DEFAULT ( '' ) ,
-              wReqDepartment VARCHAR(30) NULL
-                                         DEFAULT ( '' ) ,
-              wReqUserRid BIGINT NULL
-                                 DEFAULT ( ( -1) ) ,
-              wApprovalAgentCodeIn VARCHAR(14) NULL
-                                               DEFAULT ( '' ) ,
               wBookingStatus VARCHAR(5) NULL
                                         DEFAULT ( 'P' ) ,
-              wOtherReason NVARCHAR(200) NULL
-                                         DEFAULT ( '' ) ,
-              wUseTravelPkg CHAR(1)NULL
-                                         DEFAULT ( 'N' ) ,
-              wTravelPkgRid BIGINT NULL
-                                   DEFAULT ( ( -1) ) ,
-              wEventCodeRid BIGINT NULL
-                                   DEFAULT ( ( -1) ) ,
-              wAsstBookerEmail NVARCHAR(50) NULL
-                                            DEFAULT ( '' ) ,
-              wDeptFollwedCd VARCHAR(30) NULL
-                                         DEFAULT ( '' ) ,
-              wStaffFollwedRid BIGINT NULL
-                                      DEFAULT ( ( -1) ) ,
-              wStaffTelephone VARCHAR(100) NULL
-                                           DEFAULT ( '' ) ,
-              wOwnerAuthTelephone VARCHAR(100) NULL
-                                               DEFAULT ( '' ) ,
-              wDebitCounterRid BIGINT NULL
-                                      DEFAULT ( ( -1) ) ,
               wUnqualifiedRid BIGINT NULL
                                      DEFAULT ( (0) ) ,
               wBookingRid BIGINT NULL
@@ -213,29 +177,9 @@ BEGIN
                   wRoomSMSSent ,
                   wDisplayAgencyHotel ,
                   wUseAgencyAllotment ,
-                  wCancelDebitDt ,
-                  wCancelReasonCd ,
-                  wCancelBy ,
-                  wCancelDt ,
                   wStatus ,
                   wSeqNo ,
-                  wReqCounterRid ,
-                  wAsstBooker ,
-                  wAssBookerTel ,
-                  wReqDepartment ,
-                  wReqUserRid ,
-                  wApprovalAgentCodeIn ,
                   wBookingStatus ,
-                  wOtherReason ,
-                  wUseTravelPkg,
-                  wTravelPkgRid ,
-                  wEventCodeRid ,
-                  wAsstBookerEmail ,
-                  wDeptFollwedCd ,
-                  wStaffFollwedRid ,
-                  wStaffTelephone ,
-                  wOwnerAuthTelephone ,
-                  wDebitCounterRid ,
                   wUnqualifiedRid ,
                   wBookingRid ,
                   wCheckoutRemarks
@@ -292,29 +236,9 @@ BEGIN
                             b.value('@wRoomSMSSent[1]', 'char(1)') AS wRoomSMSSent,
                             b.value('@wDisplayAgencyHotel[1]', 'char(1)') AS wDisplayAgencyHotel,
                             b.value('@wUseAgencyAllotment[1]', 'char(1)') AS wUseAgencyAllotment,
-                            b.value('@wCancelDebitDt[1]', 'datetime2') AS wCancelDebitDt,
-                            b.value('@wCancelReasonCd[1]', 'varchar(30)') AS wCancelReasonCd,
-                            b.value('@wCancelBy[1]', 'bigint') AS wCancelBy,
-                            b.value('@wCancelDt[1]', 'datetime2') AS wCancelDt,
                             b.value('@wStatus[1]', 'char(1)') AS wStatus,
                             b.value('@wSeqNo[1]', 'int') AS wSeqNo,
-                            b.value('@wReqCounterRid[1]', 'bigint') AS wReqCounterRid,
-                            b.value('@wAsstBooker[1]', 'nvarchar(50)') AS wAsstBooker,
-                            b.value('@wAssBookerTel[1]', 'varchar(100)') AS wAssBookerTel,
-                            b.value('@wReqDepartment[1]', 'varchar(30)') AS wReqDepartment,
-                            b.value('@wReqUserRid[1]', 'bigint') AS wReqUserRid,
-                            b.value('@wApprovalAgentCodeIn[1]', 'varchar(14)') AS wApprovalAgentCodeIn,
                             b.value('@wBookingStatus[1]', 'varchar(5)') AS wBookingStatus,
-                            b.value('@wOtherReason[1]', 'nvarchar(200)') AS wOtherReason,
-                            b.value('@wUseTravelPkg[1]', 'char(1)') AS wUseTravelPkg,
-                            b.value('@wTravelPkgRid[1]', 'bigint') AS wTravelPkgRid,
-                            b.value('@wEventCodeRid[1]', 'bigint') AS wEventCodeRid,
-                            b.value('@wAsstBookerEmail[1]', 'nvarchar(50)') AS wAsstBookerEmail,
-                            b.value('@wDeptFollwedCd[1]', 'varchar(30)') AS wDeptFollwedCd,
-                            b.value('@wStaffFollwedRid[1]', 'bigint') AS wStaffFollwedRid,
-                            b.value('@wStaffTelephone[1]', 'varchar(100)') AS wStaffTelephone,
-                            b.value('@wOwnerAuthTelephone[1]', 'varchar(100)') AS wOwnerAuthTelephone,
-                            b.value('@wDebitCounterRid[1]', 'bigint') AS wDebitCounterRid,
                             b.value('@wUnqualifiedRid[1]', 'bigint') AS wUnqualifiedRid,
                             b.value('@wBookingRid[1]', 'bigint') AS wBookingRid,
                             b.value('@wCheckoutRemarks[1]', 'nvarchar(500)') AS wCheckoutRemarks
@@ -407,7 +331,7 @@ BEGIN
         -- 由P --> C，CL，UQ，RF，按金必須為0，退按金（房間完成后依然可以設按金，P->C不可以設置按金，如果要設，必須完成單后，再設；如果確認消費時有輸入按金，自動變0）
         SET @sOldBookingStatus = ISNULL(@sOldBookingStatus, '');
         SET @sNewBookingStatus = ISNULL(@sNewBookingStatus, '');
-        IF(@pXMLBooking IS NOT NULL AND ((@sOldBookingStatus = 'P' AND @sNewBookingStatus = 'C') OR @sNewBookingStatus IN ('CL', 'UQ', 'RF')))
+        IF(@pXMLBooking IS NOT NULL AND ((@sOldBookingStatus = 'P' AND @sNewBookingStatus = 'C') OR @sNewBookingStatus IN ('CL', 'UQ', 'RF', 'CO')))
         BEGIN
             SET @pXMLBooking.modify('replace value of(/DataSet[1]/SetBookingResult[1]/@wDepositAmt) with ("0")')
         END;
@@ -416,9 +340,10 @@ BEGIN
         IF @sNewBookingStatus != 'P' AND @sNewBookingStatus != 'RF' AND @sNewBookingStatus != 'CL' AND @sNewBookingStatus != 'UQ'
         BEGIN
             SELECT @sHasAlloment = COUNT(1) FROM @tbl AS t 
+                INNER JOIN dbo.eBooking AS eb ON t.wBookingRid=eb.RowID
                 INNER JOIN dbo.eAllotmentHotel AS ah ON t.wHotelRid = ah.wHotelRid AND t.wHotelRoomRid = ah.wRoomRid
                 INNER JOIN dbo.eAllotmentHotelDtl AS ahd ON ah.RowID = ahd.wAllotmentHotelRid
-                INNER JOIN dbo.mAllotmentGroupDtl AS agd ON ahd.wAllotmentGroupRid = agd.wAllotmentGroupRid AND agd.wCounterRid = t.wDebitCounterRid
+                INNER JOIN dbo.mAllotmentGroupDtl AS agd ON ahd.wAllotmentGroupRid = agd.wAllotmentGroupRid AND agd.wCounterRid = eb.wDebitCounterRid
                 WHERE t.wUseAgencyAllotment = 'N' AND t.RowID = @pRoomBookingDetailRid;
                     
             IF @sUseAgencyAlloment = 'N' AND @sHasAlloment = 0

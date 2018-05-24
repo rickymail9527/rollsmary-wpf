@@ -42,7 +42,8 @@ AS
                 b.wOwnerAuthTelephone ,
                 b.wDepositAmt ,
                 b.wGiftReasonCd,
-                b.wDepositDebitDt -- 按金扣數日期
+                b.wDepositDebitDt, -- 按金扣數日期
+                b.wBookingStatus
         FROM    dbo.eBooking b
         WHERE   @pBookingId = b.RowID
     END;

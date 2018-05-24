@@ -363,7 +363,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private void LoadAgentFurtherInfo(string pAgentCodeIn) {
             try {
                 var rt = new GetAgentFurtherInfoByAgentCodeUCRt() {
-                    pAgentCodeIn = AgentData.wAgentCodeIn,
+                    pAgentCodeIn = pAgentCodeIn,
                     pCompNo = LoginInfo.wCompNo,
                     pUserRid = LoginInfo.wUserRid,
                     pIncludeTerminate = IncludeTerminate
@@ -494,7 +494,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private bool _isCallGetAgentInfo = true;
         private bool _isUseCardCode = false;
         private string __IncludeTerminate = "";
-        public bool IsLoadingAgentInfo = false;
+
+        private bool __isLoadingAgentInfo;
+        public bool IsLoadingAgentInfo {
+            get { return __isLoadingAgentInfo; }
+            set { Set(() => IsLoadingAgentInfo, ref __isLoadingAgentInfo, value); }
+        }
 
         private List<GetAgentIdentityLstResult> AgentIdentityLstData = new List<GetAgentIdentityLstResult>();
 

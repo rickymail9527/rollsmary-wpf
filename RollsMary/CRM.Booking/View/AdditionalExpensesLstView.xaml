@@ -11,53 +11,41 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-        <converter:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        <converter:CRMLookupConverter x:Key="CRMLookupConverter" />
         <converter:InputDatetimeConverter x:Key="InputDatetimeConverter" />
     </local:BaseCore.Resources>
 
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <TextBlock
-                DockPanel.Dock="Top"
-                Style="{StaticResource TextStyle_ModuleHeader}"
-                Text="{x:Static lang:Lang.typeADDITIONALEXPENSESLST_Core}" />
-            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
-            <uc:UcPagerView
-                x:Name="pvAdditionalExpenses"
-                HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}"
-                DockPanel.Dock="Bottom" />
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeADDITIONALEXPENSESLST_Core}" />
+            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
+            <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" />
             <b:ListViewEx
-                x:Name="lvBookingAirTicket"
                 b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
                 b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
                 b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
                 b:GridViewSort.PagerObj="{Binding RelativeSource={RelativeSource Self}}"
                 ContextMenu="{StaticResource Template_ContextMenu_All}"
-                ItemsSource="{Binding AdditionalExpenseInfoData}"
+                ItemsSource="{Binding AdditionalExpenseLst}"
                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                 ScrollViewer.VerticalScrollBarVisibility="Visible"
-                SelectionMode="Single"
-                Tag="AdditionalExpenseInfoData">
+                SelectionMode="Single">
                 <b:ListViewEx.View>
                     <GridView>
                         <GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
+                                        <Button Command="{Binding Path=DataContext.EditAdditionalExpenseCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                         <Button
-                                            Command="{Binding Path=DataContext.EditData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                            CommandParameter="{Binding}"
-                                            Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                        <Button
-                                            Command="{Binding Path=DataContext.DeleteData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                            CommandParameter="{Binding}"
                                             IsEnabled="False"
+                                            Command="{Binding Path=DataContext.DeleteAdditionalExpenseCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                            CommandParameter="{Binding}"
                                             Style="{StaticResource ButtonStyle_ListView_Del}" />
                                         <Button
-                                            Command="{Binding Path=DataContext.sendSMS, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                            CommandParameter="{Binding}"
                                             IsEnabled="{Binding wExpenseTypeName, Converter={converter:ComparisonConverter CompareType=NullOrEmpty, IsInverse=True}}"
+                                            Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                            CommandParameter="{Binding}"
                                             Style="{StaticResource ButtonStyle_ListView_SMS}" />
                                     </StackPanel>
                                 </DataTemplate>
@@ -82,8 +70,6 @@
                         <!--  消費單號  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wOrderNo}" Header="{x:Static lang:Lang.txtQueryOrderNo}" />
                         <!--  貨幣  -->
-                        <!--<GridViewColumn DisplayMemberBinding="{Binding wCurrcode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
-                                            Header="{x:Static lang:Lang.wCurrency}" />-->
                         <GridViewColumn DisplayMemberBinding="{Binding wCurrcode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.txtCurrcenyName}" />
                         <!--  總值  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryTotalAmt}" />
@@ -94,19 +80,17 @@
                         <!--  餐廳名稱  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wRestaurantRidByName}" Header="{x:Static lang:Lang.txtQueryRestaurantRidByName}" />
                         <!--  付款方式  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE'}" Header="{x:Static lang:Lang.txtQueryPaymentMethod}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverter}, ConverterParameter='PAYMENT_TYPE'}" Header="{x:Static lang:Lang.txtQueryPaymentMethod}" />
                         <!--  備註  -->
-                        <!--<GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />-->
-                        <GridViewColumn Width="200" Header="{x:Static lang:Lang.txtQueryRemark}">
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wRemark}" TextWrapping="Wrap" />
+                                    <TextBlock Width="300" TextWrapping="Wrap" Text="{Binding wRemark}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  相關消費  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wParentRefNo}" Header="{x:Static lang:Lang.txtQueryParentRefNo}" />
-                        <!--  本館房間消費  -->
                         <!--  要求部門  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
                         <!--  要求同事  -->
@@ -116,17 +100,11 @@
                         <!--  跟進同事  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wStaffFollwedRidByCName}" Header="{x:Static lang:Lang.txtQueryStaffFollwedRidByCName}" />
                         <!--  經手人  -->
-                        <GridViewColumn
-                            b:GridViewSort.PropertyName="wUpdByCName"
-                            DisplayMemberBinding="{Binding wUpdByCName}"
-                            Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                        <GridViewColumn b:GridViewSort.PropertyName="wUpdByCName" DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                         <!--  經手日期  -->
-                        <GridViewColumn
-                            b:GridViewSort.PropertyName="wUpdDt"
-                            DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
-                            Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                        <GridViewColumn b:GridViewSort.PropertyName="wUpdDt" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                         <!--  狀態  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ADDITIONAL_EXPENSES_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='ADDITIONAL_EXPENSES_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
                         <!--  活動代碼  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wEventCodeByName}" Header="{x:Static lang:Lang.txtQueryEventCodeByName}" />
                     </GridView>

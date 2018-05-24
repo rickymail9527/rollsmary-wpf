@@ -1,10 +1,9 @@
 ﻿using RollsMary.Agent.AgentService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.ServiceModel;
-using System.ServiceModel.Channels;
 using System.Threading.Tasks;
 
 
@@ -13,21 +12,9 @@ namespace RollsMary.Agent.Service {
     public class AgentRepository : IAgentRepository {
 
         private AgentServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
-
-            // Add by Jacky to fix security timestamp
-            CustomBinding _CustomBinding = new CustomBinding(_certBaseBinding);
-
-            SymmetricSecurityBindingElement security = _CustomBinding.Elements.Find<SymmetricSecurityBindingElement>();
-            TimeSpan _clockSkew = TimeSpan.FromMinutes(30);
-            security.LocalClientSettings.MaxClockSkew = _clockSkew;
-            security.LocalServiceSettings.MaxClockSkew = _clockSkew;
-            //------------------------------
-
-            AgentServiceClient _client = new AgentServiceClient(_CustomBinding, ConnectionSet.AgentEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<AgentService.IAgentService>.Configure(_client);
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
+            AgentServiceClient _client = new AgentServiceClient(_certBaseBinding, ConnectionSet.AgentEndpointAddress);
+            Share.Utils.ConfigureCustomBinding<IAgentService>(_client);
             return _client;
         }
 
@@ -105,7 +92,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public GetAgentCapitalRp GetAgentCapital(GetByAgentCodeIn pRt) {
+        public GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt) {
             GetAgentCapitalRp _rtn = new GetAgentCapitalRp();
             using (var _client = CreateClient()) {
                 try {
@@ -117,7 +104,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetByAgentCodeIn pRt) {
+        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt) {
             GetAgentCredit_AgentSummaryRp _rtn = new GetAgentCredit_AgentSummaryRp();
             using (var _client = CreateClient()) {
                 try {
@@ -2877,6 +2864,108 @@ namespace RollsMary.Agent.Service {
                 }
             }
             return _rp;
+        }
+
+        public async Task<GetIOUTran_ByGuidRp> GetIOUTran_ByGuidAsync(GetIOUTran_ByGuidRt pRt) {
+            GetIOUTran_ByGuidRp _rp = new GetIOUTran_ByGuidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetIOUTran_ByGuidAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetAgentSummaryCredit_UpLvl_V3Rp> GetAgentSummaryCredit_UpLvl_V3Async(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt) {
+            GetAgentSummaryCredit_UpLvl_V3Rp _rp = new GetAgentSummaryCredit_UpLvl_V3Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentSummaryCredit_UpLvl_V3Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetIOUContractNoRp> GetIOUContractNoAsync(GetIOUContractNoRt pRt) {
+            GetIOUContractNoRp _rp = new GetIOUContractNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetIOUContractNoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetSMSIntroduceFollowStaffTemplateTypeRp> GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt) {
+            GetSMSIntroduceFollowStaffTemplateTypeRp _rp = new GetSMSIntroduceFollowStaffTemplateTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetSMSIntroduceFollowStaffTemplateTypeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp> GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt pRt) {
+            GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp _rp = new GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<ProcessAgentTypeImportRp> ProcessAgentTypeImportAsync(ProcessAgentTypeImportRt pRt) {
+            ProcessAgentTypeImportRp _rp = new ProcessAgentTypeImportRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.ProcessAgentTypeImportAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetAgentTypeImportListRp> GetAgentTypeImportListAsync(GetAgentTypeImportListRt pRt) {
+            GetAgentTypeImportListRp _rp = new GetAgentTypeImportListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentTypeImportListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetAgentTypeImportDtlRp> GetAgentTypeImportDtlAsync(GetAgentTypeImportDtlRt pRt) {
+            GetAgentTypeImportDtlRp _rp = new GetAgentTypeImportDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentTypeImportDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public GetCRMBookingSummaryForAgentRp GetCRMBookingSummaryForAgent(GetCRMBookingSummaryForAgentRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetCRMBookingSummaryForAgent(pRt);
+            }
         }
     }
 }

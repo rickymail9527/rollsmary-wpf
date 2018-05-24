@@ -1318,7 +1318,9 @@
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Left">
                     <Button  Command="{Binding CentroidPersonCheckCommand}" Content="{x:Static lang:Lang.global_txtCentroidPersonCheck}" 
-                         Width="140" Height="40" Style="{StaticResource ButtonStyle_Global}" HorizontalAlignment="Center" Visibility="{Binding Vis_Centroid,Converter={StaticResource BoolToVisibilityConverter}}"/>
+                         Width="140" Height="40" Style="{StaticResource ButtonStyle_Global}" HorizontalAlignment="Left" Visibility="{Binding Vis_Centroid,Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                    <uc:UcMarkerCallingListView DataContext="{Binding UcMarkerCallingListVM}" Margin="0,5,0,0"  />
                 </StackPanel>
             </StackPanel>
         </DockPanel>

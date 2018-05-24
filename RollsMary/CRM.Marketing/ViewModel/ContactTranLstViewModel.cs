@@ -41,7 +41,7 @@ namespace CRM.Marketing.ViewModel {
             get {
                 if (__UcPagerVM == null) {
                     __UcPagerVM = new UcPagerViewModel();
-                    __UcPagerVM.PageSize = 999;
+                    __UcPagerVM.PageSize = 100;
                     __UcPagerVM.PageNum = 1;
                     __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
                 }
@@ -59,8 +59,8 @@ namespace CRM.Marketing.ViewModel {
             ModuleTitle = "CRM_CONTACTTRANLST";
             TitleName = Lang.typeCRM_CONTACTTRANLST_Core;
             base.Set_ViewModel();
-
         }
+
         public override void Preload() {
 
             //Set_CommandEnable(CommandLst.AddCommand, true);
@@ -74,12 +74,8 @@ namespace CRM.Marketing.ViewModel {
 
         #region Command
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __contactCategoryKey = "";
-            __statusKey = "";
-            LoadData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -91,17 +87,20 @@ namespace CRM.Marketing.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __contactCategoryKey = __spvm.UcList1VM.Key;
             __statusKey = __spvm.UcList2VM.Key;
+            __updByNameKey = __spvm.wText1;
+            __agentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
             __UcPagerVM.PageNum = 1;
-            LoadData();
+
             base.Run_SearchCommand();
         }
 
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = ContactTranLstData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.CRM_CONTACTTRANDTL };
             CreatePopup(typeof(ContactTranDtlView), "", _param, true, ActionType.UPDATE);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
 
@@ -176,6 +175,8 @@ namespace CRM.Marketing.ViewModel {
         private string __contactCategoryKey = "";
         private string __statusKey = "";
         private string __deptCd = "";
+        private string __updByNameKey = "";
+        private string __agentCodeInKey = string.Empty;
         private async void LoadData() {
             IsBusy = true;
             try {
@@ -186,6 +187,8 @@ namespace CRM.Marketing.ViewModel {
                     pFromDateTime = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wFmDate : null,
                     pToDateTime = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wToDate : null,
                     pContactStatus = __statusKey,
+                    pUpdBy = __updByNameKey,
+                    pAgentCodeIn = __agentCodeInKey,
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageSize = __UcPagerVM.PageSize,
                     bPageNum = __UcPagerVM.PageNum,
@@ -356,6 +359,22 @@ namespace CRM.Marketing.ViewModel {
                         pDatePeriod_IsShowDateShift = false,
                         pDatePeriod_IsShowTime = false
                     });
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.Text1,
+                        pSeq = 5,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pText_Text = Lang.wUpdByName
+                    });
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.AgentCode,
+                        pSeq = 6,
+                        pVisibility = true,
+                        pAgentCode_Text = Lang.global_txtAgent
+                    });
+
+                    __spvm.UcAgentCodeVM.IsPopup = false;
+                    __spvm.UcAgentCodeVM.IsShowAgentRemark = false;
 
                 }
                 return __spvm;
@@ -370,7 +389,12 @@ namespace CRM.Marketing.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

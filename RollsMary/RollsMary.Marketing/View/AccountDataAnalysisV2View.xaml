@@ -147,16 +147,11 @@
         <!--  Content  -->
         <AdornerDecorator DockPanel.Dock="Left">
             <!--<DockPanel DockPanel.Dock="Top">-->
-
-
-
             <ScrollViewer
                 DockPanel.Dock="Left"
                 HorizontalScrollBarVisibility="Disabled"
-                VerticalScrollBarVisibility="Auto"
-                
-                >
-                
+                VerticalScrollBarVisibility="Auto">
+
                 <StackPanel>
 
                     <!--  Main Chart & Tracking  -->
@@ -226,7 +221,18 @@
                                 <ucMkt:UcMDChartTeamMemberCompareView DataContext="{Binding UcMDChartTeamMemberCompareVM}" />
                             </StackPanel>
 
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisExcelPerfContact, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartExcelPerformanceView DataContext="{Binding UcMDChartExcelPerformanceVM}" />
+                            </StackPanel>
 
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisNotStandardContact, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartNotStandardView DataContext="{Binding UcMDChartNotStandardVM}" />
+                            </StackPanel>
+
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisReturnMCommSet, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartReturnMCommSetView DataContext="{Binding UcMDChartReturnMCommSetVM}" />
+                            </StackPanel>
+                            
                         </StackPanel>
 
                         <StackPanel Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -252,7 +258,7 @@
                         HorizontalScrollBarVisibility="Auto"
                         VerticalScrollBarVisibility="Auto"
                         Visibility="{Binding VisChart, Converter={StaticResource InverseBoolToVisibilityConverter}}">
-                        <ucCRM:UCMDAgentTripListView DataContext="{Binding UCMDAgentTripListVM}" HorizontalAlignment="Center"/>
+                        <ucCRM:UCMDAgentTripListView HorizontalAlignment="Center" DataContext="{Binding UCMDAgentTripListVM}" />
 
                     </ScrollViewer>
                 </StackPanel>

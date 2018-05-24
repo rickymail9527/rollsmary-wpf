@@ -364,6 +364,18 @@ namespace CRM.Inventory.Service {
             return _rtn;
         }
 
+        public GetStockAdjustmentLstRp GetStockAdjustmentLst(GetStockAdjustmentLstRt GetStockAdjustmentLstRt) {
+            GetStockAdjustmentLstRp _rtn = new GetStockAdjustmentLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetStockAdjustmentLst(GetStockAdjustmentLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public GetStockAdjustmentRp GetStockAdjustment(GetStockAdjustmentRt GetStockAdjustmentRt) {
             GetStockAdjustmentRp _rtn = new GetStockAdjustmentRp();
             using (var _client = CreateClient()) {
@@ -778,6 +790,19 @@ namespace CRM.Inventory.Service {
             }
             return _rtn;
         }
+
+        public GetStockInventoryTotalLstRp GetStockInventoryTotalLst(GetStockInventoryTotalLstRt GetStockInventoryTotalLstRt) {
+            GetStockInventoryTotalLstRp _rtn = new GetStockInventoryTotalLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetStockInventoryTotalLst(GetStockInventoryTotalLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public GetPurchaseDtlLstByItemRp GetPurchaseDtlLstByItem(GetPurchaseDtlLstByItemRt GetPurchaseDtlLstByItemRt) {
             GetPurchaseDtlLstByItemRp _rtn = new GetPurchaseDtlLstByItemRp();
             using (var _client = CreateClient()) {

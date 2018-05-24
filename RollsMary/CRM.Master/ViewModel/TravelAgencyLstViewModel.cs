@@ -90,11 +90,7 @@ namespace CRM.Master.ViewModel {
             if (__spvm != null) {
                 __spvm.Reset();
             }
-            __txt1 = "";
-            __txt2 = "";
-            __statusKey1 = " ";
-
-            LoadTravelAgencyData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -109,6 +105,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __txt1 = __spvm.wText1;
             __txt2 = __spvm.wText2;
             __statusKey1 = __spvm.UcList1VM.Key;
@@ -124,9 +121,7 @@ namespace CRM.Master.ViewModel {
 
             CreatePopup(typeof(TravelAgencyDtlView), "", _param, true, ActionType.UPDATE);
 
-            LoadTravelAgencyData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -203,7 +198,10 @@ namespace CRM.Master.ViewModel {
                 rt.bActionType = 'D';
                 SetTravelAgencyRp _rp = _repository.SetTravelAgency(rt, ActionType.DELETE);
                 if (!_rp.msg.Equals("OK")) {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                    ShowMessage(DialogType.Error, "Service Counter Delete" + "\n" + _rp.msg);
+                } else {
+                    //有更新就要清空之前的数据 重新Load
+                    CRM.Share.Global.OptionLst.TravelAgency.Cleanup();
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Delete", ex.Message));
@@ -401,7 +399,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadTravelAgencyData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadTravelAgencyData();
+                    }
+
                     break;
             }
         }

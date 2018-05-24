@@ -1,8 +1,8 @@
 ﻿using RollsMary.Data.DataContext.StaticSysContext;
+using RollsMary.Data.Infos;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using RollsMary.Data.Infos;
 
 namespace RollsMary.Data.Helpers {
     public class InitSysInfo {
@@ -39,18 +39,17 @@ namespace RollsMary.Data.Helpers {
                     List<GetCompanyResult> _rtnList = null;
                     using (StaticSysDataContext _dc = new StaticSysDataContext()) {
                         _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                        _rtnList = _dc.GetCompany(String.Empty, 999, 1,"").ToList();
+                        _rtnList = _dc.GetCompany(String.Empty, 999, 1, "").ToList();
                     }
                     StaticSysInfo.mCompany = _rtnList;
                 }
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }
 
-        private void GetRptLookup() {           
+        private void GetRptLookup() {
             try {
                 if (StaticSysInfo.mRptLookup == null || StaticSysInfo.mRptLookup.Count == 0) {
                     List<GetRptLookUpResult> _rtnList = null;
@@ -60,14 +59,13 @@ namespace RollsMary.Data.Helpers {
                     }
                     StaticSysInfo.mRptLookup = _rtnList;
                 }
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }
 
-        private void GetCurrency() {            
+        private void GetCurrency() {
             try {
                 if (StaticSysInfo.mCurrency == null || StaticSysInfo.mCurrency.Count == 0) {
                     List<GetCurrencyResult> _rtnList = null;
@@ -77,14 +75,13 @@ namespace RollsMary.Data.Helpers {
                     }
                     StaticSysInfo.mCurrency = _rtnList;
                 }
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }
 
-        private void GetSysTable() {            
+        private void GetSysTable() {
             try {
                 if (StaticSysInfo.mSysTable == null || StaticSysInfo.mSysTable.Count == 0) {
                     List<GetSysTableResult> _rtnList = null;
@@ -94,8 +91,7 @@ namespace RollsMary.Data.Helpers {
                     }
                     StaticSysInfo.mSysTable = _rtnList;
                 }
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -111,8 +107,7 @@ namespace RollsMary.Data.Helpers {
                     }
                     StaticSysInfo.mCountry = _rtnList;
                 }
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }

@@ -12,7 +12,9 @@ namespace RollsMary.Agent.AgentService {
 
         public List<Option> AgentIdentityOptLst {
             get {
-                return __AgentIdentityOptLst ?? Func.Get_ValueSourceLineGrp("AG_ID_" + wDept, false);
+                var _type = "AG_ID_" + wDept;
+
+                return __AgentIdentityOptLst ?? Func.Get_ValueSourceLineGrp(_type.Length > 15 ? _type.Substring(0, 15) : _type, false);
             }
             set {
                 __AgentIdentityOptLst = value;

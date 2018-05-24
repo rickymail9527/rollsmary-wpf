@@ -176,12 +176,13 @@ namespace RollsMary.Data.Infos.Report {
             rptSalaryStatement_CommAll.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAccountType", Value = __rptAccountTypeName, PromptUser = false });
 
             var _rptSalaryStatement_CommAll_DataList = _settleTranDtl
-                                    .GroupBy(g => new { g.wDataSource, g.wLocationType, g.wCurrCode })
+                                    .GroupBy(g => new { g.wDataSource, g.wLocationType, g.wCurrCode, g.wCommSettleCurrCode })
                                     .Select(cl => new {
                                         wDataSource = cl.First().wDataSource,
                                         //wLocationType = "(" + ((__langCode == "en-US") ? (cl.First().wLocationTypeEName) : (cl.First().wLocationType)) + ")",
                                         wLocationType = cl.First().wLocationTypeEName,
                                         wCurrCode = cl.First().wCurrCode,
+                                        wCommSettleCurrCode = cl.First().wCommSettleCurrCode,
                                         wAgentAll_RollOrg = (cl.Sum(c => c.wAgentAll_RollOrg) ?? 0) / 10000,
                                         wAgentAll_RollOrgHKD = (cl.Sum(c => c.wAgentAll_RollOrgHKD) ?? 0) / 10000,
                                         wDnAgentAll_RollOrg = (cl.Sum(c => c.wDnAgentAll_RollOrg) ?? 0) / 10000,
@@ -193,7 +194,14 @@ namespace RollsMary.Data.Infos.Report {
                                         wDnAgentAll_CommOrg = cl.Sum(c => c.wDnAgentAll_CommOrg) ?? 0,
                                         wDnAgentAll_CommOrgHKD = cl.Sum(c => c.wDnAgentAll_CommOrgHKD) ?? 0,
                                         wAllAgent_CommOrg = cl.Sum(c => c.wAllAgent_CommOrg) ?? 0,
-                                        wAllAgent_CommOrgHKD = cl.Sum(c => c.wAllAgent_CommOrgHKD) ?? 0
+                                        wAllAgent_CommOrgHKD = cl.Sum(c => c.wAllAgent_CommOrgHKD) ?? 0,
+
+                                        wAgentAll_CommSettle = cl.Sum(c => c.wAgentAll_CommSettle) ?? 0,
+                                        wAgentAll_CommSettleHKD = cl.Sum(c => c.wAgentAll_CommSettleHKD) ?? 0,
+                                        wDnAgentAll_CommSettle = cl.Sum(c => c.wDnAgentAll_CommSettle) ?? 0,
+                                        wDnAgentAll_CommSettleHKD = cl.Sum(c => c.wDnAgentAll_CommSettleHKD) ?? 0,
+                                        wAllAgent_CommSettle = cl.Sum(c => c.wAllAgent_CommSettle) ?? 0,
+                                        wAllAgent_CommSettleHKD = cl.Sum(c => c.wAllAgent_CommSettleHKD) ?? 0
                                     })
                                     .OrderByDescending(o => o.wDataSource).ToList();
 
@@ -845,7 +853,8 @@ namespace RollsMary.Data.Infos.Report {
                         rptExpSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pPHPRate", Value = __rateList.Where(w => w.wCurrCode == "PHP" && w.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily.ToString("#,##0.######")).FirstOrDefault(), PromptUser = false });
                         rptExpSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAUDRate", Value = __rateList.Where(w => w.wCurrCode == "AUD" && w.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily.ToString("#,##0.######")).FirstOrDefault(), PromptUser = false });
                         rptExpSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pKRWRate", Value = __rateList.Where(w => w.wCurrCode == "KRW" && w.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily.ToString("#,##0.######")).FirstOrDefault(), PromptUser = false });
-
+                        rptExpSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pTWDRate", Value = __rateList.Where(w => w.wCurrCode == "TWD" && w.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily.ToString("#,##0.######")).FirstOrDefault(), PromptUser = false });
+                        rptExpSum.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pUSDRate", Value = __rateList.Where(w => w.wCurrCode == "USD" && w.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily.ToString("#,##0.######")).FirstOrDefault(), PromptUser = false });
                     }
 
                     rptExpSum.SetParam(_expenseSumLst, __langList, __langCode, _ExpSumSubLangList, _lookUpLangList);

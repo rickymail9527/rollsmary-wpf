@@ -47,82 +47,6 @@ namespace CRM.Share.Service {
         }
         #endregion
 
-        #region Person
-        public async Task<GetPerson_ShareRp> GetPersonAsync(GetPerson_ShareRt GetPersonRt) {
-            GetPerson_ShareRp _rtn = new GetPerson_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetPersonAsync(GetPersonRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetPerson_ShareRp GetPerson(GetPerson_ShareRt GetPersonRt) {
-            GetPerson_ShareRp _rtn = new GetPerson_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetPerson(GetPersonRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-
-        public async Task<GetPersonAuth_ShareRp> GetPeronAuthAsync(GetPerson_ShareRt getPersonRt) {
-            GetPersonAuth_ShareRp _rtn = new GetPersonAuth_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetPeronAuthAsync(getPersonRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetPersonAuth_ShareRp GetPeronAuth(GetPerson_ShareRt getPersonRt) {
-            GetPersonAuth_ShareRp _rtn = new GetPersonAuth_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetPeronAuth(getPersonRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetPersonList_ShareRp> GetPersonListAsync() {
-            GetPersonList_ShareRp _rtn = new GetPersonList_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetPersonListAsync();
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetPersonList_ShareRp GetPersonList() {
-            GetPersonList_ShareRp _rtn = new GetPersonList_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetPersonList();
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        #endregion
-
         #region PersonTravelDoc
         public async Task<GetPersonTravelDoc_ShareRp> GetPersonTravelDocAsync(GetPersonTravelDoc_ShareRt GetPersonTravelDocRt) {
             GetPersonTravelDoc_ShareRp _rtn = new GetPersonTravelDoc_ShareRp();
@@ -165,27 +89,16 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Voucher
-        public async Task<GetVoucher_ShareRp> GetVoucherAsync(GetVoucher_ShareRt GetVoucherRt) {
-            GetVoucher_ShareRp _rtn = new GetVoucher_ShareRp();
+        public GetVoucher_ShareRp GetVoucher(GetVoucher_ShareRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetVoucherAsync(GetVoucherRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetVoucher(pRt);
             }
-            return _rtn;
         }
+
         public SetVoucher_ShareRp SetVoucher(SetVoucher_ShareRt pRt, ActionType pType) {
-            SetVoucher_ShareRp _rtn = new SetVoucher_ShareRp();
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.SetVoucher(pRt, pType);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.SetVoucher(pRt, pType);
             }
-            return _rtn;
         }
         #endregion
 
@@ -217,18 +130,6 @@ namespace CRM.Share.Service {
 
         #region mUSER
         public GetMUsr_ById_ShareRp GetMUsr_ById(GetMUsr_ById_ShareRt pRt) {
-            GetMUsr_ById_ShareRp _rtn = new GetMUsr_ById_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetMUsr_ById(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetMUsr_ById_ShareRp> GetMUsr_ByIdAsync(GetMUsr_ById_ShareRt pRt) {
             GetMUsr_ById_ShareRp _rtn = new GetMUsr_ById_ShareRp();
             using (var _client = CreateClient()) {
                 try {
@@ -398,16 +299,16 @@ namespace CRM.Share.Service {
         #endregion
 
         #region Service Counter Dept users
-        public GetUsers_ByDept_ShareRp GetUsers_ByDept(GetUsers_ByDept_ShareRt pRt) {
-            GetUsers_ByDept_ShareRp _rtn = new GetUsers_ByDept_ShareRp();
+        public GetUserByRowIdRp GetUserByRowId(GetUserByRowIdRt pRt) {
             using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetUsers_ByDept(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
+                return _client.GetUserByRowId(pRt);
             }
-            return _rtn;
+        }
+
+        public GetUsers_ByDept_ShareRp GetUsers_ByDept(GetUsers_ByDept_ShareRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetUsers_ByDept(pRt);
+            }
         }
         #endregion
 
@@ -766,6 +667,12 @@ namespace CRM.Share.Service {
             }
             return _rtn;
         }
+
+        public GetSMSSendToSunPeopleForInventoryRp GetSMSSendToSunPeopleForInventory(GetSMSSendToSunPeopleForInventoryRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetSMSSendToSunPeopleForInventory(pRt);
+            }
+        }
         #endregion
 
         #region Event Code
@@ -1046,15 +953,15 @@ namespace CRM.Share.Service {
             }
         }
 
-        public GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt) {
+        public GetRoomBookingRefNoForShareRp GetRoomBookingRefNoForShare(GetRoomBookingRefNoForShareRt pRt) {
             using (var _client = CreateClient()) {
-                return _client.GetRoomBookingRefNoByRid(pRt);
+                return _client.GetRoomBookingRefNoForShare(pRt);
             }
         }
 
-        public GetHotelRequestByRid_ShareRp GetHotelRequestByRid(GetHotelRequestByRid_ShareRt pRt) {
+        public GetHotelRequestNoForShareRp GetHotelRequestNoForShare(GetHotelRequestNoForShareRt pRt) {
             using (var client = CreateClient()) {
-                return client.GetHotelRequestByRid(pRt);
+                return client.GetHotelRequestNoForShare(pRt);
             }
         }
         #endregion
@@ -1109,6 +1016,28 @@ namespace CRM.Share.Service {
                 }
             }
             return _rtn;
+        }
+        #endregion
+
+        #region Complaint
+        public GetComplaintForShareRp GetComplaintForShare(GetComplaintForShareRt pRt) {
+            var response = new GetComplaintForShareRp();
+            using (var client = CreateClient()) {
+                response = client.GetComplaintForShare(pRt);
+            }
+
+            return response;
+        }
+        #endregion
+
+        #region GetServiceCounterAllList
+        public GetServiceCounter_ShareRp GetServiceCounterAllList() {
+            var response = new GetServiceCounter_ShareRp();
+            using (var client = CreateClient()) {
+                response = client.GetServiceCounterList();
+            }
+
+            return response;
         }
         #endregion
     }

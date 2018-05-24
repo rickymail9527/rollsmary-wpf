@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingReceipt;
 using CRM.Booking.BookingService;
 using CRM.Booking.Helper;
+using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 using CRM.Booking.View.UserControls;
@@ -80,6 +81,7 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<SeteVoucherResult> __oldVoucherLstData;
         private string __nonceGuid = Guid.NewGuid().ToString();
         private string __original_Status = string.Empty;
+        private decimal? __oldDepositAmt;
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
@@ -286,7 +288,10 @@ namespace CRM.Booking.ViewModel {
         private ObservableCollection<Option> __regionLst;
         public ObservableCollection<Option> RegionLst {
             get { return this.__regionLst; }
-            set { Set(() => RegionLst, ref __regionLst, value); }
+            set {
+                Set(() => RegionLst, ref __regionLst, value);
+                this.RegionSuggestionProvider = new RegionSuggestionProvider(value);
+            }
         }
 
         private ObservableCollection<Option> __supplierLst;
@@ -318,7 +323,10 @@ namespace CRM.Booking.ViewModel {
                 }
             }
         }
-
+        private LeadingServiceSupplierSuggestionProvider __supplierSuggestionProvider;
+        public LeadingServiceSupplierSuggestionProvider SupplierSuggestionProvider {
+            get { return __supplierSuggestionProvider ?? (__supplierSuggestionProvider = new LeadingServiceSupplierSuggestionProvider()); }
+        }
         private Option __selectedSupplier;
         public Option SelectedSupplier {
             get { return __selectedSupplier; }
@@ -547,6 +555,11 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => UcTravelPackageVM, ref __ucTravelPackageVM, value); }
         }
 
+        private RegionSuggestionProvider __regionSuggestionProvider;
+        public RegionSuggestionProvider RegionSuggestionProvider {
+            get { return __regionSuggestionProvider; }
+            private set { Set(() => RegionSuggestionProvider, ref __regionSuggestionProvider, value); }
+        }
         private Visibility __IsVisAddMode;
         public Visibility IsVisAddMode {
             get { return __IsVisAddMode; }
@@ -629,6 +642,15 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+            string strStatus = BookingLeadingResultData?.wBookingStatus ?? "P";
+            if (strStatus == "C"
+                && __oldDepositAmt > 0
+                && Convert.ToDateTime(UCDebitDateVM.wDebitDate).Date != Convert.ToDateTime(UcStrCounterAndAccountVM.wDepositDebitDate).Date) {
+                if (MessageBox.Show(Lang.msg_DifferenceDates_IsSave, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) != MessageBoxResult.OK) {
+                    return false;
+                }
+            }
+
             if (!BeforeSaveBookingResult()) {
                 return false;
             } else if (!BeforeSaveBookingLeadingResult()) {
@@ -683,25 +705,10 @@ namespace CRM.Booking.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
-                long pBookingRid = 0;
+                //工作日誌、不達標【相關訂務】、消费券： pBookingRid = ParamIn.bRowID;
+                long pBookingRid = ParamIn.bRowID;
 
-                //工作日誌、不達標【相關訂務】： pBookingRid = ParamIn.bRowID;
-                if (ParamIn.bPageActionType?.ToString() == "LeadingServiceTravelPackage") {
-                    var data = ParamIn.bData as GetBookingLeadingResult;
-                    if (data != null) {
-                        pBookingRid = data.wBookingRid;
-                    }
-                } else {
-                    if (ParamIn.bMsg?.ToLower() == "voucher") {
-                        BookingLeadingResultData = (ParamIn.bData as GetBookingLeadingResult);
-                        ParamIn.bRowID = BookingLeadingResultData.wBookingRid;
-                        UCDebitDateVM.Status = BookingLeadingResultData.wBookingStatus;
-                    }
-
-                    pBookingRid = ParamIn.bRowID;
-                }
-
-                var hasError = await this.LoadData(pBookingRid);
+                bool hasError = await this.LoadData(pBookingRid);
 
                 if (hasError) {
                     base.PopupClose();
@@ -748,7 +755,7 @@ namespace CRM.Booking.ViewModel {
                     StatusName = StatusLst.Find(x => x.Key == "P").Title;
                     BookingLeadingResultData.wStartDt = DateTime.Now;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-                    if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY" && q.wActionType != "MENU").Any()) {
+                    if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY").Any()) {
                         IsShowCopy = Visibility.Visible;
                     }
                     ParamIn.bData = BookingLeadingResultData;
@@ -804,6 +811,7 @@ namespace CRM.Booking.ViewModel {
 
             // SMS keep status for checking
             __original_Status = BookingLeadingResultData.wBookingStatus;
+            __oldDepositAmt = BookingResultData?.wDepositAmt;
 
             Set_ViewModel();
             Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
@@ -820,6 +828,12 @@ namespace CRM.Booking.ViewModel {
             if (PaymentMethod == "DC" && UcCashTransferVM?.CashTransferLst_UserControlData?.Count > 0)
                 IsPaymentMethod_DC = false;
             UcStrCounterAndAccountVM.IsInitState = false;
+
+            if (!string.IsNullOrEmpty(BookingLeadingResultData.wTravelAgencyRid.ToString())) {
+                var _supplierlst = CRM.Share.Global.OptionLst.TravelAgency.GetLeadingTravelAgencyLst(false);
+                SelectedSupplier = _supplierlst.FirstOrDefault(dl => dl.Key == BookingLeadingResultData.wTravelAgencyRid.ToString());
+            }
+
             base.Preload();
 
             this.IsBusy = false;
@@ -905,6 +919,7 @@ namespace CRM.Booking.ViewModel {
                 ActionLeadingBookingResultData.pBookingResult.RowID = result.wBookingRid;
                 ActionLeadingBookingResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionLeadingBookingResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionLeadingBookingResultData.pBookingResult.wBookingStatus = "DL";
 
                 _rt = ActionLeadingBookingResultData;
                 _rt.bActionType = 'D';
@@ -943,15 +958,12 @@ namespace CRM.Booking.ViewModel {
         public override void Run_ResetCommand() {
             base.Run_ResetCommand();
         }
-
         public override void Run_SaveCommand() {
-            IsBusy = true;
             try {
-                SaveBookingResults();
+                if (!this.IsBusy)
+                    SaveBookingResults(base.UpdateUserRid.GetValueOrDefault(0));
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Leading Detail", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                IsBusy = false;
             }
             base.Run_SaveCommand();
         }
@@ -984,6 +996,15 @@ namespace CRM.Booking.ViewModel {
                     StatusName = StatusLst.Find(x => x.Key == LeadingServiceStatus).Title;
                     UCDebitDateVM.IsOtherReasonVisible = false;
                     UCDebitDateVM.IsCancelVisible = false;
+
+                    result = _param.bData as GetUnqualifiedResult;
+                    if (result?.wUpdBy > 0) {
+                        // Update this.BookingResult
+                        this.SetBookingDetailObject();
+
+                        // Save Result
+                        this.SaveBookingResults(result.wUpdBy);
+                    }
                 }
             }
         }
@@ -1091,7 +1112,7 @@ namespace CRM.Booking.ViewModel {
                     // load eBooking、eBookingAirTicket失敗，不再load其他數據
                     if (!hasError) {
                         GeteVoucherRp _voucherRp = null;
-                        GetAdditionalExpensesByBookingIdRp _addExpRp = null;
+                        GetAdditionalExpenseByBookingRidRp _addExpRp = null;
 
                         await Task.Factory.StartNew(() => {
                             Parallel.Invoke(
@@ -1197,12 +1218,18 @@ namespace CRM.Booking.ViewModel {
 
             __oldVoucherLstData = new ObservableCollection<SeteVoucherResult>(VoucherLstData);
         }
-        private GetAdditionalExpensesByBookingIdRp LoadAdditionalExpenseData(long pBookingRid) {
-            var _rt = new GetAdditionalExpensesByBookingIdRt() { pwBookingId = pBookingRid, pLangcd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp };
+        private GetAdditionalExpenseByBookingRidRp LoadAdditionalExpenseData(long pBookingRid) {
+            var _rt = new GetAdditionalExpenseByBookingRidRt() {
+                pBookingRid = pBookingRid,
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
 
-            return pBookingRid <= 0 ? null : __repository.GetAdditionalExpensesByBookingId(_rt);
+            return pBookingRid <= 0 ? null : __repository.GetAdditionalExpenseByBookingRid(_rt);
         }
-        private async void LoadAdditionalExpenseDataCallback(GetAdditionalExpensesByBookingIdRp _rp) {
+        private async void LoadAdditionalExpenseDataCallback(GetAdditionalExpenseByBookingRidRp _rp) {
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 var addExpLst = new List<AdditionalExpensesDetails>();
                 foreach (var result in _rp.wLst) {
@@ -1389,11 +1416,16 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private async void SaveBookingResults() {
-            this.IsBusy = true;
+        private async void SaveBookingResults(long pUpdBy) {
+
+            // 如果沒有經手人，拋出異常
+            if (pUpdBy <= 0)
+                throw new ArgumentException(Lang.global_msgMissActionCode);
+
             //获取扣數櫃台的
             BookingLeadingResultData.wCurrCode = this.GetDebitCounterCurrrCode(BookingResultData.wDebitCounterRid);
             try {
+                this.IsBusy = true;
                 if (BookingResultData == null)
                     return;
                 if (string.IsNullOrEmpty(BookingLeadingResultData.wBookingStatus)) {
@@ -1432,7 +1464,7 @@ namespace CRM.Booking.ViewModel {
                     wCancelDebitDate = UCDebitDateVM.wCancelDebitDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE),
                     wCancelReasonCd = BookingResultData.wCancelReasonCd,
                     wOtherReason = BookingResultData.wOtherReason == null ? string.Empty : BookingResultData.wOtherReason,
-                    wUpdBy = base.UpdateUserRid ?? 0,
+                    wUpdBy = pUpdBy,
                     wUpdDt = RollsMary.Share.Utils.Now,
                     wUseTravelPkg = ((UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N',
                     wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid),
@@ -1455,7 +1487,7 @@ namespace CRM.Booking.ViewModel {
                     actionBooking.pBookingResult.wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid);
                 }
 
-                actionBooking.pBookingLeadingResult = LoadBookingLeadingResult();
+                actionBooking.pBookingLeadingResult = LoadBookingLeadingResult(pUpdBy);
 
                 // set Voucher Lst Data
                 if (RemoveVoucherLstData?.Count > 0) {
@@ -1469,12 +1501,12 @@ namespace CRM.Booking.ViewModel {
                     }
                 }
                 if (VoucherLstData != null)
-                    actionBooking.pVoucherResult = VoucherLstData.ToArray();
+                    actionBooking.pVoucherResult = VoucherLstData.Foreach(item => { item.wUpdBy = pUpdBy; item.wUpdDt = RollsMary.Share.Utils.Now; }).ToArray();
 
                 // set Additional Expenses Lst Data
 
                 if (ucAdditionalExpensesLstVM != null) {
-                    actionBooking.pAdditionalExpenses = SetAdditionalExpensesList();
+                    actionBooking.pAdditionalExpenses = SetAdditionalExpensesList(pUpdBy);
                 }
 
                 ActionBookingLeadingRt _rt = new ActionBookingLeadingRt();
@@ -1490,37 +1522,36 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
                 } else {
                     IsInitState = true;
+
                     if (_rp.wBookingRid > 0) {//For Insert case need to update the bookingid values, while updating it is not required
                         BookingResultData.RowID = _rp.wBookingRid;
                         BookingLeadingResultData.wBookingRid = _rp.wBookingRid;
                         BookingLeadingResultData.RowID = _rp.wBookingLeadingRid;
                         GetDocumentByRefTableRt.pRefRID = _rp.wBookingRid;
                         GetDocumentByRefTableRt.pRefTable = "eBooking";
+
                         #region Booking Related Expenses Transaction
                         UcBookingRelatedExpTranVM.BookingRid = _rp.wBookingRid;
                         UcBookingRelatedExpTranVM.LangCd = LoginInfo.wUsrSysLang;
                         UcBookingRelatedExpTranVM.Status = 'A';
                         UcBookingRelatedExpTranVM.LoadData();
                         #endregion Booking Related Expenses Transaction
+
                         UcCashTransferVM.BookingRid = _rp.wBookingRid;
                         await UcCashTransferVM.LoadData();
                         StatusName = StatusLst.Find(x => x.Key == BookingLeadingResultData.wBookingStatus).Title;
 
-                        try {
-                            var _bookingDetails = await Task.Factory.StartNew(() => this.LoadBookingData(BookingLeadingResultData.wBookingRid));
-                            if (_bookingDetails.msg.Equals("OK") && _bookingDetails.wRecordCount > 0) {
-                                BookingResultData = _bookingDetails.wLst.FirstOrDefault();
-                                BookingLeadingResultData.wRefNo = BookingResultData.wRefNo;
-                                UCDebitDateVM.Status = BookingLeadingResultData.wBookingStatus;
-                                await LoadBookingDetailData();
-                                PaymentMethod = actionBooking.pBookingLeadingResult.wPaymentMethod;
-                            }
-                        } catch (Exception ex) {
-                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), ex.Message));
+                        var _bookingDetails = await Task.Factory.StartNew(() => this.LoadBookingData(BookingLeadingResultData.wBookingRid));
+                        if (_bookingDetails.msg.Equals("OK") && _bookingDetails.wRecordCount > 0) {
+                            BookingResultData = _bookingDetails.wLst.FirstOrDefault();
+                            BookingLeadingResultData.wRefNo = BookingResultData.wRefNo;
+                            UCDebitDateVM.Status = BookingLeadingResultData.wBookingStatus;
+                            __oldDepositAmt = BookingResultData?.wDepositAmt;
                         }
 
                         RemoveVoucherLstData.Clear();
                         __oldLeadingResult = (GetBookingLeadingResult)RollsMary.Share.Utils.CloneObject(BookingLeadingResultData);
+
                         var _AdditionalExpenseDataRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingLeadingResultData.wBookingRid));
                         this.LoadAdditionalExpenseDataCallback(_AdditionalExpenseDataRp);
                         this.LoadVoucherDataCallback(LoadVoucherData(BookingLeadingResultData.wBookingRid));
@@ -1591,7 +1622,7 @@ namespace CRM.Booking.ViewModel {
                 tmpGridList.Remove(AdditionalExpense);
             }
             AdditionalExpensesModel output = pRtn as AdditionalExpensesModel;
-            output.pAdditionalExpensesDetails.pVoucherList = output.pVoucherDetails;
+            output.pAdditionalExpensesDetails.pVoucherList = output.pVoucherLst;
             tmpGridList.Add(output.pAdditionalExpensesDetails);
             ucAdditionalExpensesLstVM.AdditionalExpensesList = tmpGridList;
             SetAdditionalFee();
@@ -1999,7 +2030,7 @@ namespace CRM.Booking.ViewModel {
                 wStaffFollwedRid = UcStrCounterAndAccountVM.wStaffFollwedRid > 0 ? UcStrCounterAndAccountVM.wStaffFollwedRid : -1,
                 wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail,
                 wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
-                wDepositAmt = BookingResultData.wDepositAmt
+                wDepositAmt = 0
             };
             actionBooking.pBookingLeadingResult = new GetBookingLeadingResult {
                 RowID = -1,
@@ -2155,7 +2186,7 @@ namespace CRM.Booking.ViewModel {
             UCDebitDateVM.UcUpdatedbyVM.IsShow = true;
         }
 
-        private GetBookingLeadingResult LoadBookingLeadingResult() {
+        private GetBookingLeadingResult LoadBookingLeadingResult(long pUpdBy) {
             GetBookingLeadingResult result = new GetBookingLeadingResult {
                 RowID = BookingLeadingResultData.RowID,
                 wBookingRid = BookingLeadingResultData.wBookingRid,
@@ -2181,7 +2212,7 @@ namespace CRM.Booking.ViewModel {
                 wUnqualifiedRid = BookingLeadingResultData.wUnqualifiedRid,
                 wCrtDt = RollsMary.Share.Utils.Now,
                 wCrtBy = base.UpdateUserRid ?? 0,
-                wUpdBy = base.UpdateUserRid ?? 0,
+                wUpdBy = pUpdBy,
                 wUpdDt = RollsMary.Share.Utils.Now
             };
             return result;
@@ -2204,7 +2235,8 @@ namespace CRM.Booking.ViewModel {
                         () => _currencyLst = Helper.Utils.GetLookupList("CURRENCY"),
                         () => _statusLst = Helper.Utils.GetLookupList("LEADING_SERVICE_STATUS", true, false).ToList(),
                         () => _giftReasonLst = Helper.Utils.GetLookupList(CRMConstant.GiftReason),
-                        () => _supplierLst = LoadSupplier()
+                        () => _supplierLst = LoadSupplier(),
+                        () => this.SupplierSuggestionProvider.LoadData()
                         );
                 });
 
@@ -2221,13 +2253,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
         private ObservableCollection<Option> LoadSupplier() {
-            var travelAgencyList = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
-            var rp = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            if (rp.msg == "OK" && rp.wLst?.Length > 0) {
-                foreach (var result in rp.wLst.Where(obj => obj.wIsLeading == 'Y'))
-                    travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
-            }
-            return travelAgencyList;
+            return CRM.Share.Global.OptionLst.TravelAgency.GetLeadingTravelAgencyLst(false);
         }
 
         private void LoadVocherLst(List<GeteVoucherResult> pResult) {
@@ -2465,29 +2491,21 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private async void OnDeleteAdditionalExpenseData(AdditionalExpensesDetails pRecord) {
-            AdditionalExpensesDetails result = pRecord;
-            VoucherLstData = new ObservableCollection<SeteVoucherResult>();
-            ActionBookingAdditionalExpensesRt _rt = new ActionBookingAdditionalExpensesRt();
-            ActionBookingAdditionalExpensesRt ActionAdditionalExpensesResultData = new ActionBookingAdditionalExpensesRt() { bIp = LoginInfo.wCurrentIp };
-            ActionAdditionalExpensesResultData.pAdditionalExpenses = new GetAdditionalExpenseResult();
+        private async void OnDeleteAdditionalExpenseData(AdditionalExpensesDetails result) {
+            var _rt = new ActionBookingAdditionalExpensesRt();
 
-            Utils.SetAdditionalExpensesDetailsForDelete(result, ref ActionAdditionalExpensesResultData);
-            VoucherLstData = Utils.LoadVoucherForDelete(result.wBookingRefRid, __repository);
-            if (VoucherLstData?.Count > 0) {
-                ActionAdditionalExpensesResultData.pVoucherResult = VoucherLstData.ToArray();
-            }
-            _rt = ActionAdditionalExpensesResultData;
+            Utils.SetAdditionalExpensesDetailsForDelete(result, ref _rt);
+            _rt.pBookingResult.wBookingStatus = "DL";
             _rt.bActionType = 'D';
-            _rt.bMainCompNo = LoginInfo.wCompMainNo;
             _rt.bNonceToken = __nonceGuid;
+            _rt.bMainCompNo = LoginInfo.wCompMainNo;
             _rt.bIp = LoginInfo.wCurrentIp;
 
-            ActionBookingAdditionalExpensesRp _rp = __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingId, ActionType.DELETE);
+            var _rp = __repository.ActionBookingAdditionalExpenses(_rt, result.wBookingRefRid, ActionType.DELETE);
             if (!_rp.msg.Equals("OK")) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Additional Expenses Booking", ParamIn.bActionType.ToString(), _rp.msg));
             }
-            var _AdditionalExpenseDataRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(result.wBookingRefRid));
+            var _AdditionalExpenseDataRp = await Task.Factory.StartNew(() => LoadAdditionalExpenseData(BookingLeadingResultData.wBookingRid));
             this.LoadAdditionalExpenseDataCallback(_AdditionalExpenseDataRp);
         }
 
@@ -2519,7 +2537,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private AdditionalExpensesResult[] SetAdditionalExpensesList() {
+        private AdditionalExpensesResult[] SetAdditionalExpensesList(long pUpdBy) {
             List<AdditionalExpensesResult> additionalExpenseResult = new List<AdditionalExpensesResult>();
             AdditionalExpensesResult objAdditionalExpensesResult;
 
@@ -2550,8 +2568,8 @@ namespace CRM.Booking.ViewModel {
                     objAdditionalExpensesResult.SetAdditionalExpenses.wBookingStatus = result.wBookingStatus;
                     objAdditionalExpensesResult.SetAdditionalExpenses.wStatusName = result.wStatusName;
                     objAdditionalExpensesResult.SetAdditionalExpenses.wTotalAmt = result.wTotalAmt;
-                    objAdditionalExpensesResult.SetAdditionalExpenses.wUpdBy = result.wUpdBy;
-                    objAdditionalExpensesResult.SetAdditionalExpenses.wUpdDt = result.wUpdDt;
+                    objAdditionalExpensesResult.SetAdditionalExpenses.wUpdBy = pUpdBy;
+                    objAdditionalExpensesResult.SetAdditionalExpenses.wUpdDt = RollsMary.Share.Utils.Now;
                     objAdditionalExpensesResult.SetAdditionalExpenses.wSpaRid = result.wSpaRid;
                     objAdditionalExpensesResult.SetAdditionalExpenses.wRestaurantRid = result.wRestaurantRid;
                     objAdditionalExpensesResult.SetAdditionalExpenses.wTravelAgencyRid = result.wTravelAgencyRid;
@@ -2591,8 +2609,8 @@ namespace CRM.Booking.ViewModel {
                             objVoucher.wStatus = item.wStatus;
                             objVoucher.wCrtDt = item.wCrtDt;
                             objVoucher.wCrtBy = item.wCrtBy;
-                            objVoucher.wUpdBy = item.wUpdBy;
-                            objVoucher.wUpdDt = item.wUpdDt;
+                            objVoucher.wUpdBy = pUpdBy;
+                            objVoucher.wUpdDt = RollsMary.Share.Utils.Now;
                             if (result != null && result.wBookingRefRid > 0) {
                                 objVoucher.wBookingRid = result.wBookingRefRid;
                             }

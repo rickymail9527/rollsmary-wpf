@@ -70,6 +70,17 @@ AS
                     BEGIN TRAN;
                 END;   
 
+            --進行刪除操作要做checking 是否有使用的記錄 有就不给删除
+            IF (@pActionType='D' OR EXISTS(SELECT * FROM #sDataSet_SetServiceCounter ds WHERE ds.wStatus='T')) AND
+               EXISTS (
+                  SELECT * FROM #sDataSet_SetServiceCounter ds
+                  INNER JOIN dbo.eBooking eb ON ds.RowID = eb.wDebitCounterRid OR ds.RowID = eb.wReqCounterRid
+               )
+               BEGIN                          
+                    SET @pErrMsg=[dbo].[fnGetErrorMsg]('3006','zh-TW');
+                    THROW 50001, '', 1;
+               END;
+
             IF @pActionType = 'I'
                 BEGIN
 				-- Set RowID by Sequence
@@ -127,7 +138,7 @@ AS
                                     s.wUpdBy ,
                                     dbo.fnUTC8Now(),
                                     s.wAddress,
-                                    s.wSMSName
+                                    ISNULL(s.wSMSName,'')
                             FROM    #sDataSet_SetServiceCounter s;
 
 

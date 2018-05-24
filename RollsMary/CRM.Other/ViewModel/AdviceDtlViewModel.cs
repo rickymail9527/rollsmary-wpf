@@ -230,6 +230,7 @@ namespace CRM.Other.ViewModel {
                 //Load when using control
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM.IncludeTerminate = "I";
                 }
                 return _UcAgentVM;
             }
@@ -287,6 +288,7 @@ namespace CRM.Other.ViewModel {
                     AdviceRid = (ParamIn.bData as GetAdviceLstResult).RowID;
                 }
                 AdviceResultData.wAim = "";
+                AdviceResultData.wRefNo = "";
                 AdviceResultData.wStatus = 'A';
                 AdviceResultData.wAgentCodeIn = "";
                 AdviceResultData.wContent = "";

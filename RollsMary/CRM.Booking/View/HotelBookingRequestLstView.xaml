@@ -174,7 +174,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
-                                            Width="200"
+                                            Width="300"
                                             Text="{Binding wRemark}"
                                             TextWrapping="Wrap" />
                                     </DataTemplate>
@@ -186,7 +186,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
-                                            Width="200"
+                                            Width="300"
                                             Text="{Binding wResponseRemark}"
                                             TextWrapping="Wrap" />
                                     </DataTemplate>

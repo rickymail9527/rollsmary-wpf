@@ -348,6 +348,25 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_wCambo_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP" && q.wCurrCode == "HKD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
         #endregion
 
+        #region 支付積分(B)
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wMacau_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "HKD" && q.wLocationGrp == "mac01").FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wMacau_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "CNY" && q.wLocationGrp == "mac01").FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wPhilips_PHP { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "PHP" && (q.wLocationGrp == "philip01" || q.wLocationGrp == "philip02")).FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wPhilips_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "CNY" && (q.wLocationGrp == "philip01" || q.wLocationGrp == "philip02")).FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wPhilips_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "HKD" && (q.wLocationGrp == "philip01" || q.wLocationGrp == "philip02")).FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wPhilips_TWD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "TWD" && (q.wLocationGrp == "philip01" || q.wLocationGrp == "philip02")).FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wAust_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "HKD" && q.wLocationGrp == "aust01").FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wAust_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "CNY" && q.wLocationGrp == "aust01").FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wAust_AUD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "AUD" && q.wLocationGrp == "aust01").FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wKorea_KRW { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "KRW" && q.wLocationGrp == "kor01").FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wKorea_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "CNY" && q.wLocationGrp == "kor01").FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wVietnam_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "HKD" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wVietnam_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "CNY" && q.wLocationGrp == "viet01").FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wCambo_USD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "USD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wCambo_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "CNY" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
+        public GetAgentPointExp_V2Result FDBS_V2_BPOINT_EXP_wCambo_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "BPOINT_EXP" && q.wCurrCode == "HKD" && q.wLocationGrp == "camb01").FirstOrDefault(); } else { return null; } } }
+        #endregion
+
         #region 卡消費
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_CARD_wMacau_HKD { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP_CARD" && q.wCurrCode == "HKD" && q.wLocationGrp == "mac01").FirstOrDefault(); } else { return null; } } }
         public GetAgentPointExp_V2Result FDBS_V2_CUR_EXP_CARD_wMacau_CNY { get { if (AgentPointExp_V2Result != null) { return AgentPointExp_V2Result.Where(q => q.wType == "CUR_EXP_CARD" && q.wCurrCode == "CNY" && q.wLocationGrp == "mac01").FirstOrDefault(); } else { return null; } } }
@@ -673,6 +692,40 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return __USD_To_HKD_Rate; }
             set { Set(() => USD_To_HKD_Rate, ref __USD_To_HKD_Rate, value); }
         }
+
+
+        //20180326
+        private decimal __PHP_To_USD_Rate;
+        public decimal PHP_To_USD_Rate {
+            get { return __PHP_To_USD_Rate; }
+            set { Set(() => PHP_To_USD_Rate, ref __PHP_To_USD_Rate, value); }
+        }
+
+        private decimal __TWD_To_HKD_Rate;
+        public decimal TWD_To_HKD_Rate {
+            get { return __TWD_To_HKD_Rate; }
+            set { Set(() => TWD_To_HKD_Rate, ref __TWD_To_HKD_Rate, value); }
+        }
+
+        private decimal __TWD_To_CNY_Rate;
+        public decimal TWD_To_CNY_Rate {
+            get { return __TWD_To_CNY_Rate; }
+            set { Set(() => TWD_To_CNY_Rate, ref __TWD_To_CNY_Rate, value); }
+        }
+
+        private decimal __USD_To_AUD_Rate;
+        public decimal USD_To_AUD_Rate {
+            get { return __USD_To_AUD_Rate; }
+            set { Set(() => USD_To_AUD_Rate, ref __USD_To_AUD_Rate, value); }
+        }
+
+
+        private decimal __USD_To_KRW_Rate;
+        public decimal USD_To_KRW_Rate {
+            get { return __USD_To_KRW_Rate; }
+            set { Set(() => USD_To_KRW_Rate, ref __USD_To_KRW_Rate, value); }
+        }
+
         #endregion
 
         #endregion
@@ -686,7 +739,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private string __pCurrCode;
         public string pCurrCode {
             get { return __pCurrCode; }
-            set { Set(() => pCurrCode, ref __pCurrCode, value); }
+            set {
+                Set(() => pCurrCode, ref __pCurrCode, value);
+                SetCurrencyConversionToolTipData();
+                RaisePropertyChanged("PointCurrencyConversionModelLst");
+            }
         }
 
         private decimal __ExpAmount;
@@ -1030,6 +1087,23 @@ namespace RollsMary.Base.ViewModel.UserControls {
             RaisePropertyChanged("FDBS_V2_CUR_EXP_wCambo_CNY");
             RaisePropertyChanged("FDBS_V2_CUR_EXP_wCambo_HKD");
 
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wMacau_HKD");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wMacau_CNY");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wPhilips_PHP");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wPhilips_CNY");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wPhilips_HKD");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wPhilips_TWD");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wAust_HKD");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wAust_CNY");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wAust_AUD");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wKorea_KRW");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wKorea_CNY");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wVietnam_HKD");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wVietnam_CNY");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wCambo_USD");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wCambo_CNY");
+            RaisePropertyChanged("FDBS_V2_BPOINT_EXP_wCambo_HKD");
+
             RaisePropertyChanged("FDBS_V2_CUR_EXP_CARD_wMacau_HKD");
             RaisePropertyChanged("FDBS_V2_CUR_EXP_CARD_wMacau_CNY");
             RaisePropertyChanged("FDBS_V2_CUR_EXP_CARD_wPhilips_PHP");
@@ -1164,6 +1238,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                 USD_To_CNY_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == "CNY").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
                 USD_To_HKD_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+
+                //20180326
+                PHP_To_USD_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "PHP" && x.wToCurrCode == "USD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                TWD_To_HKD_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "TWD" && x.wToCurrCode == "HKD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                TWD_To_CNY_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "TWD" && x.wToCurrCode == "CNY").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                USD_To_AUD_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == "AUD").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+                USD_To_KRW_Rate = GetMthEndCurrListResult.Where(x => x.wCurrCode == "USD" && x.wToCurrCode == "KRW").Select(s => s.wFxRateDivideDaily).FirstOrDefault();
+
             }
         }
 

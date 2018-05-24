@@ -452,7 +452,9 @@ namespace CRM.Master.ViewModel {
                 pCName = null,
                 pRole = null,
                 pStatus = null,
-                pLangCd = LoginInfo.wUsrSysLang,
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 

@@ -96,7 +96,7 @@ namespace RollsMary.Report.ViewModel {
         private bool __isShowUC_CUST;
         private bool __isShowUC_FXRATE;
         private bool __isShowUC_LABEL;
-        private bool __isShowUC_DEPT_MD;
+        private bool __isShowUC_DEPT;
         private bool __isShowUC_QUE;
         private bool __IsShowSearchPanelVM;
 
@@ -621,10 +621,10 @@ namespace RollsMary.Report.ViewModel {
             }
         }
 
-        public bool IsShowUC_DEPT_MD {
-            get { return __isShowUC_DEPT_MD; }
+        public bool IsShowUC_DEPT {
+            get { return __isShowUC_DEPT; }
             set {
-                Set(() => IsShowUC_DEPT_MD, ref __isShowUC_DEPT_MD, value);
+                Set(() => IsShowUC_DEPT, ref __isShowUC_DEPT, value);
             }
         }
 
@@ -758,7 +758,7 @@ namespace RollsMary.Report.ViewModel {
             IsShowUC_CUST = false;
             IsShowUC_FXRATE = false;
             IsShowUC_LABEL = false;
-            IsShowUC_DEPT_MD = false;
+            IsShowUC_DEPT = false;
             IsShowUC_QUE = false;
             IsShowSearchPanelVM = false;
 
@@ -1152,11 +1152,11 @@ namespace RollsMary.Report.ViewModel {
                                         string[] _reportShowCurrCodeFilter = new string[5] { "ROLLING1RPT", "ROLLING2RPT", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT", "RBUSINESSRPT" };
                                         string[] _reportShowFilter = new string[4] { "ROLLING1RPT", "ROLLING2RPT", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT" };
                                         string[] _reportNotShowAllLocationFilter = new string[1] { "RACCOUNTRATEDIFFREPORT" };
-										string[] _reportLocationSelectedAll = new string[1] { "RMDCONTACTNOTESRPT" };
+                                        string[] _reportLocationSelectedAll = new string[1] { "RMDCONTACTNOTESRPT" };
                                         bool _showUcCompanyCurrCodeFilter = _reportShowCurrCodeFilter.Contains(pFunctionCd);
                                         bool _showUcCompanyAdvFilter = _reportShowFilter.Contains(pFunctionCd);
                                         bool _showUcCompanyAllLocFilter = !_reportNotShowAllLocationFilter.Contains(pFunctionCd);
-										bool _isLocationSelectedAll = _reportLocationSelectedAll.Contains(pFunctionCd);
+                                        bool _isLocationSelectedAll = _reportLocationSelectedAll.Contains(pFunctionCd);
                                         if (UcCompanyVM == null) {
 
                                             if (pFunctionCd == "RCOMPWINLOSSROLLINGRPT") {
@@ -1186,15 +1186,18 @@ namespace RollsMary.Report.ViewModel {
                                                     IsShowPlayType = _showUcCompanyAdvFilter,
                                                     IsShowDoubleIdentity = _showUcCompanyAdvFilter
                                                 };
-												if (_isLocationSelectedAll) {
-                                               		UcCompanyVM.wLocation = "";
-                                            	}
+                                                if (_isLocationSelectedAll) {
+                                                    UcCompanyVM.wLocation = "";
+                                                }
                                             }
                                         }
                                         IsShowUC_COMP = true;
                                         break;
                                     case ParamType.UC_AGENT:
                                         if (UcAgentCdVM == null) UcAgentCdVM = new UcAgentViewModel() { wAgentCodeText = Utils.GetLangByKey(_item.wLabelName) };
+                                        if (pFunctionCd == "RMDWINLOSSRPTV2") {
+                                            UcAgentCdVM.IncludeTerminate = "Y";
+                                        }
                                         IsShowUC_AGENT = true;
                                         break;
                                     case ParamType.UC_AGENT_R:
@@ -1358,13 +1361,18 @@ namespace RollsMary.Report.ViewModel {
                                         }
                                         IsShowUC_LABEL = true;
                                         break;
-                                    case ParamType.UC_DEPT_MD:
+                                    case ParamType.UC_DEPT:
                                         if (UcDepartmentVM == null) {
                                             UcDepartmentVM = new UcDepartmentViewModel();
-                                            UcDepartmentVM.IsShowDepartment = false;
-                                            UcDepartmentVM.IsShowTeamMember = false;
-                                            UcDepartmentVM.SelectedDepartment = UcDepartmentVM.DepartmentResult.Where(d => d.Key == "FRONT").Single();
-                                            IsShowUC_DEPT_MD = true;
+                                            if (pFunctionCd == "RMDBUSINESSRPT") {
+                                                UcDepartmentVM.IsShowDepartment = false;
+                                                UcDepartmentVM.IsShowTeamMember = false;
+                                                UcDepartmentVM.SelectedDepartment = UcDepartmentVM.DepartmentResult.Where(d => d.Key == "DEVELOP").Single();
+                                            } else if (pFunctionCd == "AGENTMDCONTACTNOTERPT") {
+                                                UcDepartmentVM.IsShowTeamMember = false;
+                                                UcDepartmentVM.SelectedDepartment = UcDepartmentVM.DepartmentResult.Where(d => d.Key == "DEVELOP").Single();
+                                            }
+                                            IsShowUC_DEPT = true;
                                         }
                                         break;
                                     case ParamType.UC_QUE:
@@ -1725,9 +1733,13 @@ namespace RollsMary.Report.ViewModel {
                                 _value = string.Format(_item.wParamName, UcMthEndFxRateVM.wYear + UcMthEndFxRateVM.wMonth, UcMthEndFxRateVM.wCurrCode);
                             }
                             break;
-                        case ParamType.UC_DEPT_MD:
+                        case ParamType.UC_DEPT:
                             if (UcDepartmentVM != null) {
-                                _value = string.Format(_item.wParamName, UcDepartmentVM.wTeamRid);
+                                if (__crtFunCd == "AGENTMDCONTACTNOTERPT") {
+                                    _value = string.Format(_item.wParamName, UcDepartmentVM.wDepartmentRid, UcDepartmentVM.wTeamRid);
+                                } else
+                                    _value = string.Format(_item.wParamName, UcDepartmentVM.wTeamRid);
+
                             }
                             break;
                         case ParamType.UC_QUE:
@@ -1939,7 +1951,7 @@ namespace RollsMary.Report.ViewModel {
         public override void Run_PrintCommand() {
 
             //Special right For Load report with Agent is null 
-            if (ReportItems.Where(q => q.wFunctionCd == __crtFunCd).Select(s => s.wCheckAgent).FirstOrDefault() == "Y" && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {
+            if (ReportItems.Where(q => q.wFunctionCd == __crtFunCd).Select(s => s.wCheckAgent).FirstOrDefault() == "Y" && UcAgentCdVM != null && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {
                 Check_ActionCodeProcess("RPT_CHECK_AGENT", new ModelBase() { bFunctionCd = "PRINT" }, __crtFunCd, Authorized);
             } else {
                 try {
@@ -1960,7 +1972,7 @@ namespace RollsMary.Report.ViewModel {
         public override void Run_ExportCommand() {
             CheckParam();
             //Special right For Load report with Agent is null 
-            if (ReportItems.Where(q => q.wFunctionCd == __crtFunCd).Select(s => s.wCheckAgent).FirstOrDefault() == "Y" && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {
+            if (ReportItems.Where(q => q.wFunctionCd == __crtFunCd).Select(s => s.wCheckAgent).FirstOrDefault() == "Y" && UcAgentCdVM != null && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {
                 Check_ActionCodeProcess("RPT_CHECK_AGENT", new ModelBase() { bFunctionCd = "EXPORT" }, __crtFunCd, Authorized);
             } else {
                 try {

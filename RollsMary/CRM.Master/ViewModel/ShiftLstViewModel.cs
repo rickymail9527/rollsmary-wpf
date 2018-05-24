@@ -97,6 +97,7 @@ namespace CRM.Master.ViewModel {
             return base.Before_SearchCommand();
         }
         public override void Run_SearchCommand() {
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadShiftData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -106,8 +107,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = ShiftResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.SHIFTDTL };
             CreatePopup(typeof(ShiftDtlView), "", _param, true, ActionType.UPDATE);
-            LoadShiftData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
         #region Edit Command
@@ -159,7 +159,10 @@ namespace CRM.Master.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
-                __repository.SetShiftDetails(rt, ActionType.DELETE);
+                var _rp = __repository.SetShiftDetails(rt, ActionType.DELETE);
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Shift Delete", _rp.msg));
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Shift Delete", ex.Message));
             } finally {
@@ -178,12 +181,8 @@ namespace CRM.Master.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            LoadShiftData();
-            LoadStatus();
-            base.Run_ResetCommand();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -276,7 +275,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadShiftData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadShiftData();
+                    }
+
                     break;
             }
         }

@@ -1,5 +1,4 @@
-﻿using DevExpress.Xpf.Core.Native;
-using RollsMary.Share.Global.Constants;
+﻿using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -1283,7 +1282,15 @@ namespace RollsMary.Share.Global {
         public static BitmapImage CreateImage(string pPath, string pFileName) {
 
             Stream stream = Func.GetResourceStream(pPath, pFileName);
-            return ImageHelper.CreateImageFromStream(stream);
+
+            var bitmap = new BitmapImage();
+            bitmap.BeginInit();
+            bitmap.StreamSource = stream;
+            bitmap.CacheOption = BitmapCacheOption.OnLoad;
+            bitmap.EndInit();
+            bitmap.Freeze();
+
+            return bitmap;
         }
 
 

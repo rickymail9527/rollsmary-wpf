@@ -44,30 +44,30 @@ namespace CRM.Inventory.ViewModel {
         #endregion
 
         #region private properties
-        private IInventoryRepository _repository;
+        private IInventoryRepository __repository;
         private bool isReadOnly = false;
-        private bool _isUpdateGrid = false;
-        private string _currentDeptCd = "";
-        private long _currentServiceCounter = 0;
-        private long _DtlRowID = 0;
-        private bool _isDeleteDtl = false;
+        private bool __isUpdateGrid = false;
+        private string __currentDeptCd = "";
+        private long __currentServiceCounter = 0;
+        private long __DtlRowID = 0;
+        private bool __isDeleteDtl = false;
 
         #endregion private properties
 
         #region original data
-        private GetStockMovementResult _originalStockMovementResultData;
-        private UcUserViewModel _originalUcUserVM_Out;
-        private UcUserViewModel _originalUcUserVM_In;
-        private string _originalOuthouseName;
-        private string _originalSelectedServCounter;
-        private string _originalInhouseName;
-        private string _originalSelectedMovementStatus;
-        private string _originalSelectedStatus;
-        private ObservableCollection<GetStockMovementDtlLstResult> _originalStockMovementDtlLstData;
+        private GetStockMovementResult __originalStockMovementResultData;
+        private UcUserViewModel __originalUcUserVM_Out;
+        private UcUserViewModel __originalUcUserVM_In;
+        private string __originalOuthouseName;
+        private string __originalSelectedServCounter;
+        private string __originalInhouseName;
+        private string __originalSelectedMovementStatus;
+        private string __originalSelectedStatus;
+        private ObservableCollection<GetStockMovementDtlLstResult> __originalStockMovementDtlLstData;
         #endregion
 
         public StockMovementDtlViewModel(IInventoryRepository pRepository) {
-            _repository = pRepository;
+            __repository = pRepository;
         }
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -77,18 +77,6 @@ namespace CRM.Inventory.ViewModel {
             base.Set_ViewModel();
         }
 
-        //private UcPagerViewModel __UcPagerVM;
-        //public UcPagerViewModel UcPagerVM {
-        //    get {
-        //        if (__UcPagerVM == null) {
-        //            __UcPagerVM = new UcPagerViewModel();
-        //            //__UcPagerVM.PageSize = 999;
-        //            __UcPagerVM.PageNum = 1;
-        //            __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
-        //        }
-        //        return __UcPagerVM;
-        //    }
-        //}
         private UcUserViewModel __ucUserVM_Out;
         public UcUserViewModel UcUserVM_Out {
             get {
@@ -264,52 +252,29 @@ namespace CRM.Inventory.ViewModel {
             set { Set(() => OutWarehouseProvider, ref __OutWarehouseProvider, value); }
         }
 
-        private ObservableCollection<Option> __OutWarehouseList;
-        public ObservableCollection<Option> OutWarehouseList {
-            get { return this.__OutWarehouseList; }
-            set {
-                Set(() => OutWarehouseList, ref __OutWarehouseList, value);
-                if (value != null) {
-                    this.OutWarehouseProvider = new Provider.WarehouseSuggestionProvider(value?.Select(warehouseLst => new Option { Key = warehouseLst.Key, Title = warehouseLst.Title }).ToList());
-                }
-            }
-        }
-
         private List<GetWarehouseLstResult> __WarehouseLstResultData;
         public List<GetWarehouseLstResult> WarehouseLstResultData {
             get { return __WarehouseLstResultData; }
-            set {
-                Set(() => WarehouseLstResultData, ref __WarehouseLstResultData, value);
-                RaisePropertyChanged("GetWarehouseLstResultData");
-            }
+            set { Set(() => WarehouseLstResultData, ref __WarehouseLstResultData, value); }
         }
 
         private List<GetWarehouseLstResult> __AllWarehouseLstResultData;
         public List<GetWarehouseLstResult> AllWarehouseLstResultData {
             get { return __AllWarehouseLstResultData; }
-            set {
-                Set(() => AllWarehouseLstResultData, ref __AllWarehouseLstResultData, value);
-                RaisePropertyChanged("GetWarehouseLstResultDataAll");
-            }
+            set { Set(() => AllWarehouseLstResultData, ref __AllWarehouseLstResultData, value); }
         }
 
         private ObservableCollection<Option> __DepartmentLst;
         public ObservableCollection<Option> DepartmentLst {
             get { return this.__DepartmentLst; }
-            set {
-                Set(() => DepartmentLst, ref __DepartmentLst, value);
-                RaisePropertyChanged("DepartmentLst");
-            }
+            set { Set(() => DepartmentLst, ref __DepartmentLst, value); }
         }
 
 
         private ObservableCollection<Option> __InWarehouseLst;
         public ObservableCollection<Option> InWarehouseLst {
             get { return this.__InWarehouseLst; }
-            set {
-                Set(() => InWarehouseLst, ref __InWarehouseLst, value);
-                RaisePropertyChanged("InWarehouseLst");
-            }
+            set { Set(() => InWarehouseLst, ref __InWarehouseLst, value); }
         }
 
         private ObservableCollection<Option> __OutWarehouseLst;
@@ -317,7 +282,9 @@ namespace CRM.Inventory.ViewModel {
             get { return this.__OutWarehouseLst; }
             set {
                 Set(() => OutWarehouseLst, ref __OutWarehouseLst, value);
-                RaisePropertyChanged("OutWarehouseLst");
+                if (value != null) {
+                    this.OutWarehouseProvider = new Provider.WarehouseSuggestionProvider(value?.Select(warehouseLst => new Option { Key = warehouseLst.Key, Title = warehouseLst.Title }).ToList());
+                }
             }
         }
 
@@ -360,70 +327,49 @@ namespace CRM.Inventory.ViewModel {
         private ObservableCollection<Option> __MovementStatusLst;
         public ObservableCollection<Option> MovementStatusLst {
             get { return this.__MovementStatusLst; }
-            set {
-                Set(() => MovementStatusLst, ref __MovementStatusLst, value);
-                RaisePropertyChanged("MovementStatusLst");
-            }
+            set { Set(() => MovementStatusLst, ref __MovementStatusLst, value); }
         }
 
 
         private string _SelectedStatus;
         public string SelectedStatus {
             get { return this._SelectedStatus; }
-            set {
-                Set(() => SelectedStatus, ref _SelectedStatus, value);
-            }
+            set { Set(() => SelectedStatus, ref _SelectedStatus, value); }
         }
         private string _outhouseName;
         public string OuthouseName {
             get { return this._outhouseName; }
-            set {
-                Set(() => OuthouseName, ref _outhouseName, value);
-            }
+            set { Set(() => OuthouseName, ref _outhouseName, value); }
         }
         private string _inhouseName;
         public string InhouseName {
             get { return this._inhouseName; }
-            set {
-                Set(() => InhouseName, ref _inhouseName, value);
-            }
+            set { Set(() => InhouseName, ref _inhouseName, value); }
         }
 
         private ObservableCollection<Option> __StatusLst;
         public ObservableCollection<Option> StatusLst {
             get { return this.__StatusLst; }
-            set {
-                Set(() => StatusLst, ref __StatusLst, value);
-                RaisePropertyChanged("StatusLst");
-            }
+            set { Set(() => StatusLst, ref __StatusLst, value); }
         }
 
         private long _CurrentRid;
         public long CurrentRid {
             get { return this._CurrentRid; }
-            set {
-                Set(() => CurrentRid, ref _CurrentRid, value);
-
-            }
+            set { Set(() => CurrentRid, ref _CurrentRid, value); }
         }
 
         private GetStockMovementResult __StockMovementResultData;
         public GetStockMovementResult StockMovementResultData {
             get { return __StockMovementResultData; }
-            set {
-                Set(() => StockMovementResultData, ref __StockMovementResultData, value);
-                RaisePropertyChanged("GetStockMovementResultData");
-            }
+            set { Set(() => StockMovementResultData, ref __StockMovementResultData, value); }
         }
 
 
         private GetStockMovementDtlResult __StockMovementDtlResultData;
         public GetStockMovementDtlResult StockMovementDtlResultData {
             get { return __StockMovementDtlResultData; }
-            set {
-                Set(() => StockMovementDtlResultData, ref __StockMovementDtlResultData, value);
-                RaisePropertyChanged("GetStockMovementDtlResultData");
-            }
+            set { Set(() => StockMovementDtlResultData, ref __StockMovementDtlResultData, value); }
         }
 
         private ActionInventoryStockMovementRt __ActionInventoryStockMovementData;
@@ -434,28 +380,27 @@ namespace CRM.Inventory.ViewModel {
                 }
                 return __ActionInventoryStockMovementData;
             }
-            set {
-                Set(() => ActionInventoryStockMovementData, ref __ActionInventoryStockMovementData, value);
-            }
+            set { Set(() => ActionInventoryStockMovementData, ref __ActionInventoryStockMovementData, value); }
         }
 
-        private ObservableCollection<GetStockMovementDtlLstResult> __StockMovementDtlLstData;
+        private ObservableCollection<GetStockMovementDtlLstResult> __stockMovementDtlLstData;
         public ObservableCollection<GetStockMovementDtlLstResult> StockMovementDtlLstData {
-            get { return __StockMovementDtlLstData; }
+            get { return __stockMovementDtlLstData; }
             set {
-                Set(() => StockMovementDtlLstData, ref __StockMovementDtlLstData, value);
-                RaisePropertyChanged("StockMovementDtlLstData");
-                if (__StockMovementDtlLstData != null) {
-                    __StockMovementDtlLstData.CollectionChanged += StockMovementDtlLstDataCollectionChanged;
+                Set(() => StockMovementDtlLstData, ref __stockMovementDtlLstData, value);
+                this.SetStockMovementDtlPropertyChanged(value);
+                if (__stockMovementDtlLstData != null) {
+                    __stockMovementDtlLstData.CollectionChanged += StockMovementDtlLstDataCollectionChanged;
                 }
             }
         }
 
-        private ObservableCollection<GetItemLstResult> __ItemLstData;
-        public ObservableCollection<GetItemLstResult> ItemLstData {
-            get { return __ItemLstData; }
-            set { Set(() => ItemLstData, ref __ItemLstData, value); }
+        private GetItemLstResult[] __ItemLst;
+        public GetItemLstResult[] ItemLst {
+            get { return __ItemLst; }
+            set { Set(() => ItemLst, ref __ItemLst, value); }
         }
+
         private Option __selectedOuthouse;
         public Option SelectedOuthouse {
             get { return this.__selectedOuthouse; }
@@ -478,19 +423,16 @@ namespace CRM.Inventory.ViewModel {
             get { return this.__SelectedServiceCounter; }
             set {
                 Set(() => SelectedServiceCounter, ref __SelectedServiceCounter, value);
-                SelectedServCounter = value != null ? value.Key : string.Empty;
+                __currentServiceCounter = value != null ? Func.ConvertStringToInt64(value.Key) : 0;
+                LoadInWarehouse(WarehouselstRp);
+                SelectedInhouse = new Option { Key = string.Empty, Title = "" };
             }
         }
 
-        private string _SelectedServCounter;
-        public string SelectedServCounter {
-            get { return this._SelectedServCounter; }
-            set {
-                Set(() => SelectedServCounter, ref _SelectedServCounter, value);
-                _currentServiceCounter = Func.ConvertStringToInt64(_SelectedServCounter);
-                LoadInWarehouse();
-                SelectedInhouse = new Option { Key = string.Empty, Title = "" };
-            }
+        private GetWarehouseLstRp _warehouselstRp;
+        public GetWarehouseLstRp WarehouselstRp {
+            get { return this._warehouselstRp; }
+            set { Set(() => WarehouselstRp, ref _warehouselstRp, value); }
         }
 
         public override void Preload() {
@@ -502,19 +444,20 @@ namespace CRM.Inventory.ViewModel {
         }
 
         public async void OnLoadData() {
-
             this.IsBusy = true;
 
             IsVisEditMode = Visibility.Visible;
             IsEnableTopSection = true;
             isReadOnly = false;
-            _currentDeptCd = "";
+            __currentDeptCd = "";
             UcAgentVM.IsPopup = false;
             UcAgentVM.IsShowAgentRemark = false;
 
             IsShowOutUser = Visibility.Collapsed;
             IsShowInUser = Visibility.Collapsed;
-            ItemCategoryProvider.LoadData();
+
+            await Task.Factory.StartNew(() => ItemLst = this.GetItemLst());
+
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 if (ParamIn.bRowID > 0) {
                     var hasError = await this.LoadDataDetail(ParamIn.bRowID);
@@ -547,17 +490,13 @@ namespace CRM.Inventory.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.UPDATE) {
-                _currentDeptCd = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wDepartmentCode).FirstOrDefault();
-                _currentServiceCounter = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wCounterRid).FirstOrDefault();
-                SelectedServCounter = _currentServiceCounter.ToString();
+                __currentDeptCd = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wDepartmentCode).FirstOrDefault();
+                __currentServiceCounter = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wCounterRid).FirstOrDefault();
                 if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
-                    mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(q => q.RowID == _currentServiceCounter).FirstOrDefault();
-                    SelectedServiceCounter = new Option { Title = _rec.wCode.Trim() + " - " + _rec.wName.Trim(), Key = _currentServiceCounter.ToString() };
+                    mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(q => q.RowID == __currentServiceCounter).FirstOrDefault();
+                    SelectedServiceCounter = new Option { Title = _rec.wCode.Trim() + " - " + _rec.wName.Trim(), Key = __currentServiceCounter.ToString() };
                 }
                 SelectedInWarehouse = StockMovementResultData.wInWarehouseRid.ToString();
-                if (InWarehouseLst != null && InWarehouseLst.Count > 0 && SelectedInWarehouse != null) {
-                    SelectedInhouse = InWarehouseLst.Where(obj => obj.Key == SelectedInWarehouse).FirstOrDefault();
-                }
 
                 Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
                 (string.Equals(StockMovementResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)));
@@ -574,6 +513,7 @@ namespace CRM.Inventory.ViewModel {
                     IsEnableTopSection = false;
                     isReadOnly = true;
                 }
+
                 if (SelectedMovementStatus != "OPEN") {
                     IsShowOutUser = Visibility.Visible;
                 }
@@ -604,7 +544,7 @@ namespace CRM.Inventory.ViewModel {
                                 pPageSize = int.MaxValue,
                                 bIp = LoginInfo.wCurrentIp
                             };
-                            GetStockInventoryLstRp _rp = _repository.GetStockInventoryLst(_rt);
+                            var _rp = await Task.Factory.StartNew(() => this.GetStockInventoryLst(_rt));
                             //如果状态是出货或者入货 则库存已经减掉提货数量了
                             int _sum = _rp.wLst.Sum(result => result.wQty);
                             item.wUnSettledQty = SelectedMovementStatus == "OPEN" ? (_sum - item.wItemQty < 0 ? 0 : _sum - item.wItemQty) : _sum;
@@ -616,10 +556,8 @@ namespace CRM.Inventory.ViewModel {
                 }
 
             } else {
-                _currentDeptCd = LoginInfo.wDept;
+                __currentDeptCd = LoginInfo.wDept;
             }
-
-
 
             if (InWarehouseLst != null && InWarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedInWarehouse)) {
                 SelectedInhouse = InWarehouseLst.Where(obj => obj.Key == SelectedInWarehouse).FirstOrDefault();
@@ -647,11 +585,12 @@ namespace CRM.Inventory.ViewModel {
 
             IsInitState = false;
             SetOriginalData();
-            base.Preload();
+
             this.IsBusy = false;
+            base.Preload();
         }
 
-        private void NewItemDtl() {
+        private async void NewItemDtl() {
             if (string.IsNullOrEmpty(SelectedOutWarehouse)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wOutWarehouse)));
                 return;
@@ -669,7 +608,10 @@ namespace CRM.Inventory.ViewModel {
             if (_param.bData is ActionInventoryStockMovementRt && !string.IsNullOrEmpty(_param.bType) && _param.bType == "SAVE") {
                 ActionInventoryStockMovementData = (ActionInventoryStockMovementRt)_param.bData;
             }
-            LoadDtlLstData(CurrentRid);
+
+            this.IsBusy = true;
+            await LoadDtlLstData(CurrentRid);
+            this.IsBusy = false;
         }
 
         #region EditCommand
@@ -682,7 +624,7 @@ namespace CRM.Inventory.ViewModel {
                 return __editGrid;
             }
         }
-        private void EditData(object pRecord) {
+        private async void EditData(object pRecord) {
             StockMovementResultData.wOutWarehouseRid = Func.ConvertStringToInt64(SelectedOutWarehouse);
             GetStockMovementResult[] _lst = new GetStockMovementResult[1];
             _lst[0] = StockMovementResultData;
@@ -695,13 +637,16 @@ namespace CRM.Inventory.ViewModel {
             if (_param.bData is ActionInventoryStockMovementRt && !string.IsNullOrEmpty(_param.bType) && _param.bType == "SAVE") {
                 ActionInventoryStockMovementData = (ActionInventoryStockMovementRt)_param.bData;
             }
-            LoadDtlLstData(CurrentRid);
+
+            this.IsBusy = true;
+            await LoadDtlLstData(CurrentRid);
+            this.IsBusy = false;
         }
         #endregion
 
         #region DelCommand
         private ICommand __delGrid;
-        public ICommand delGrid {
+        public ICommand DelGrid {
             get {
                 if (__delGrid == null) {
                     __delGrid = new RelayCommand<object>((param) => DelData(param));
@@ -709,14 +654,17 @@ namespace CRM.Inventory.ViewModel {
                 return __delGrid;
             }
         }
-        private void DelData(object pRecord) {
-            // Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
+        private async void DelData(object pRecord) {
+            this.IsBusy = true;
             DelItem(pRecord);
-            LoadData(CurrentRid);
-            LoadDtlLstData(CurrentRid);
+
+            await LoadData(CurrentRid);
+            await LoadDtlLstData(CurrentRid);
+
+            this.IsBusy = false;
         }
 
-        public override void Run_DelCommand() {
+        public async override void Run_DelCommand() {
             try {
                 StockMovementResultData.wUpdBy = (long)base.UpdateUserRid;
                 StockMovementResultData.RecordState = Utils.ParseActionType(ActionType.DELETE).ToString();
@@ -728,7 +676,7 @@ namespace CRM.Inventory.ViewModel {
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bIp = LoginInfo.wCurrentIp;
 
-                SetStockMovementRp _rp = _repository.SetStockMovement(_rt);
+                var _rp = await Task.Factory.StartNew(() => __repository.SetStockMovement(_rt));
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Details", ParamIn.bActionType.ToString(), _rp.msg));
                 } else {
@@ -755,12 +703,17 @@ namespace CRM.Inventory.ViewModel {
         #endregion
 
         #region ProcessAction
-        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+        public async override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pActionType) {
                 case "DELETE":
+                    this.IsBusy = true;
+
                     DelItem(pParam.bData);
-                    LoadData(CurrentRid);
-                    LoadDtlLstData(CurrentRid);
+
+                    await LoadData(CurrentRid);
+                    await LoadDtlLstData(CurrentRid);
+
+                    this.IsBusy = false;
                     break;
             }
         }
@@ -770,25 +723,27 @@ namespace CRM.Inventory.ViewModel {
         private async Task<bool> LoadDataDetail(long pRowID) {
             bool hasError = false;
             try {
-                await Task.Factory.StartNew(() => {
-                    Parallel.Invoke(
-                        () => LoadData(pRowID),
-                        () => LoadDtlLstData(pRowID));
-                });
+                hasError = await this.LoadData(pRowID);
+                if (!hasError)
+                    hasError = await LoadDtlLstData(pRowID);
+
+
             } catch (Exception ex) {
                 hasError = true;
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.txtStockMovementHist, ParamIn.bActionType.ToString(), ex.Message));
             }
+
             return hasError;
         }
         #endregion
 
-        private void LoadData(long pRowID) {
+        private async Task<bool> LoadData(long pRowID) {
+            bool hasError = true;
             try {
-                GetStockMovementRp _u = _repository.GetStockMovement(new GetStockMovementRt() {
+                GetStockMovementRp _u = await Task.Factory.StartNew(() => __repository.GetStockMovement(new GetStockMovementRt() {
                     pRowID = pRowID,
                     bIp = LoginInfo.wCurrentIp
-                });
+                }));
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         GetStockMovementResult[] _lst = _u.wLst;
@@ -821,94 +776,112 @@ namespace CRM.Inventory.ViewModel {
                             IsEnableCtrl = true;
                         }
 
-                        /*ObservableCollection<GetStockMovementResult> _datalst = new ObservableCollection<GetStockMovementResult>();
-                        foreach (GetStockMovementResult _rc in _lst.ToList() ) {
-                            _datalst.Add(_rc);
-                        }*/
                         ActionInventoryStockMovementData.pLst = _lst;
 
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                 }
+                hasError = false;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
+            return hasError;
         }
 
-        private void LoadDtlLstData(long pRowID) {
-            this.IsBusy = true;
+        private async Task<bool> LoadDtlLstData(long pRowID) {
+            bool hasError = true;
+            try {
+                if (IsInitState) {
+                    var _dtlrp = await Task.Factory.StartNew(() => this.LoadDtlLstData(pRowID, 1, int.MaxValue));
+                    var list = this.LoadDtlLstDataCallback(_dtlrp);
+                    if (list != null && list?.Length > 0) {
+                        StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(list);
+                        if (StockMovementDtlLstData != null) {
+                            StockMovementDtlLstData.Foreach(fe => fe.wIsEnableDel = SelectedMovementStatus != "OPEN" ? false : true);
+                            StockMovementDtlLstData.Foreach(fe => fe.wOrgQty = fe.wItemQty);
+                        }
+                        ActionInventoryStockMovementData.pDtlLst = StockMovementDtlLstData.ToArray();
+                        List<GetStockMovementItemLstResult> _itemlst = new List<GetStockMovementItemLstResult>();
 
-            if (IsInitState) {
-                var list = this.LoadDtlLstData(pRowID, 1, int.MaxValue);
-                if (list?.Any() == true) {
-                    StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(list);
-                    if (StockMovementDtlLstData != null) {
-                        StockMovementDtlLstData.ToList().ForEach(fe => fe.wIsEnableDel = SelectedMovementStatus != "OPEN" ? false : true);
-                        StockMovementDtlLstData.ToList().ForEach(fe => fe.wOrgQty = fe.wItemQty);
-                    }
-                    ActionInventoryStockMovementData.pDtlLst = StockMovementDtlLstData.ToArray();
-                    List<GetStockMovementItemLstResult> _itemlst = new List<GetStockMovementItemLstResult>();
+                        _itemlst = new List<GetStockMovementItemLstResult>();
+                        foreach (GetStockMovementDtlLstResult _rc in StockMovementDtlLstData) {
+                            var _rt = new GetStockMovementItemLstRt {
+                                pStockMovementDtlRid = _rc.RowID,
+                                pLang = LoginInfo.wUsrSysLang,
+                                pStatus = 'A',
+                                pPageNum = 1,
+                                pPageSize = int.MaxValue,
+                                bIp = LoginInfo.wCurrentIp
+                            };
+                            var _rp = await Task.Factory.StartNew(() => __repository.GetStockMovementItemLst(_rt));
 
-                    _itemlst = new List<GetStockMovementItemLstResult>();
-                    foreach (GetStockMovementDtlLstResult _rc in StockMovementDtlLstData.ToList()) {
-                        GetStockMovementItemLstRp _rp = _repository.GetStockMovementItemLst(new GetStockMovementItemLstRt { pStockMovementDtlRid = _rc.RowID, pLang = LoginInfo.wUsrSysLang, pStatus = 'A', pPageNum = 1, pPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
-                        if (_rp != null && _rp.wLst.Count() > 0) {
-                            foreach (GetStockMovementItemLstResult _itemRec in _rp.wLst.ToList()) {
-                                _itemlst.Add(_itemRec);
+                            if (_rp != null && _rp.wLst.Count() > 0) {
+                                foreach (GetStockMovementItemLstResult _itemRec in _rp.wLst) {
+                                    _itemlst.Add(_itemRec);
+                                }
                             }
                         }
+
+                        ActionInventoryStockMovementData.pItemLst = _itemlst.ToArray();
+
+                    } else {
+                        if (StockMovementDtlLstData != null)
+                            StockMovementDtlLstData.Clear();
                     }
-
-                    ActionInventoryStockMovementData.pItemLst = _itemlst.ToArray();
-
-                    // __UcPagerVM.RecordCount = StockMovementDtlLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-
-                } else {
-                    if (StockMovementDtlLstData != null)
-                        StockMovementDtlLstData.Clear();
-
-                    // __UcPagerVM.RecordCount = 0;
+                } else {                        // Get from Memory
+                    StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>();
+                    if (ActionInventoryStockMovementData.pDtlLst?.Any() == true) {
+                        StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(ActionInventoryStockMovementData.pDtlLst.Where(q => q.RecordState != "D").ToList());
+                    }
                 }
-
-            } else {                        // Get from Memory
-                StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>();
-                if (ActionInventoryStockMovementData.pDtlLst?.Any() == true) {
-                    StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(ActionInventoryStockMovementData.pDtlLst.Where(q => q.RecordState != "D").ToList());
-                }
+                hasError = false;
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
+            return hasError;
 
-            this.IsBusy = false;
         }
 
-        private GetStockMovementDtlLstResult[] LoadDtlLstData(long pRowID, int pageNum, int pageSize) {
-            try {
+        private GetStockMovementDtlLstRp LoadDtlLstData(long pRowID, int pageNum, int pageSize) {
+            var _rt = new GetStockMovementDtlLstRt() {
+                pStockMovementRid = pRowID,
+                pLang = LoginInfo.wUsrSysLang,
+                pStatus = 'A',
+                pPageNum = pageNum,
+                pPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
+            };
+            return __repository.GetStockMovementDtlLst(_rt);
+        }
 
-                GetItemLstRp _itemRp = _repository.GetItemLst(new GetItemLstRt() { pName = "", pIsSerialItem = ' ', pStatus = ' ', pBarcode = "", pCategoryRid = 0, pPageNum = 1, pPageSize = 999999, bIp = LoginInfo.wCurrentIp });
-                GetStockMovementDtlLstRt _rt = new GetStockMovementDtlLstRt() {
-                    pStockMovementRid = pRowID,
-                    pLang = LoginInfo.wUsrSysLang,
-                    pStatus = 'A',
-                    pPageNum = pageNum,
-                    pPageSize = pageSize,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                GetStockMovementDtlLstRp _u = _repository.GetStockMovementDtlLst(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetStockMovementDtlLstResult[] _lst = _u.wLst;
-                        _u.wLst.ToList().ForEach(fe => fe.wItemName = _itemRp.wLst.Where(v => v.RowID == fe.wItemRid).Select(s => LoginInfo.wUsrSysLang == "zh-TW" ? s.wCName : s.wEName).FirstOrDefault() ?? "");
-                        return _lst;
-                    } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                    }
+        private GetStockMovementDtlLstResult[] LoadDtlLstDataCallback(GetStockMovementDtlLstRp _rp) {
+            if (_rp != null && _rp.msg == "OK") {
+                if (_rp.wLst?.Length > 0) {
+                    GetStockMovementDtlLstResult[] _lst = _rp.wLst;
+                    _rp.wLst.Foreach(fe => fe.wItemName = ItemLst?.Where(v => v.RowID == fe.wItemRid).Select(s => LoginInfo.wUsrSysLang == "zh-TW" ? s.wCName : s.wEName).FirstOrDefault() ?? "");
+                    return _lst;
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
             return null;
+        }
+
+        private GetItemLstResult[] GetItemLst() {
+            var _rt = new GetItemLstRt() {
+                pName = "",
+                pIsSerialItem = ' ',
+                pStatus = ' ',
+                pBarcode = "",
+                pCategoryRid = 0,
+                pPageNum = 1,
+                pPageSize = 999999,
+                bIp = LoginInfo.wCurrentIp
+            };
+            return __repository.GetItemLst(_rt)?.wLst;
         }
 
         #region Command
@@ -971,8 +944,7 @@ namespace CRM.Inventory.ViewModel {
             } else if (SelectedMovementStatus == "STOCK_IN" && StockMovementResultData.wInDt != null && StockMovementResultData.wOutDt > StockMovementResultData.wInDt) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgFieldATimeLessThanFieldBTime, string.Concat(Lang.wOutStockDt), string.Concat(Lang.wInStockDt)));
                 return false;
-            } else if (_isDeleteDtl && SelectedMovementStatus == "STOCK_OUT") {
-                //StockMovementResultData.wOutDt = null;
+            } else if (__isDeleteDtl && SelectedMovementStatus == "STOCK_OUT") {
                 StockMovementResultData.wOutUsrRid = 0;
                 SelectedMovementStatus = "OPEN";
                 ShowMessage(DialogType.Caution, Lang.wStockMovementMsg);
@@ -981,7 +953,8 @@ namespace CRM.Inventory.ViewModel {
             return base.Before_SaveCommand();
         }
 
-        public override void Run_SaveCommand() {
+        public async override void Run_SaveCommand() {
+            this.IsBusy = true;
             try {
                 bool isNoError = SaveResults();
                 if (isNoError) {
@@ -996,43 +969,33 @@ namespace CRM.Inventory.ViewModel {
                     ActionInventoryStockMovementData.pItemLst = null;
 
                     IsInitState = true;
-                    LoadData(CurrentRid);
-                    LoadDtlLstData(CurrentRid);
-                    LoadMovementStatus();
 
+                    await LoadData(CurrentRid);
+                    await LoadDtlLstData(CurrentRid);
+
+                    MovementStatusLst = LoadMovementStatus();
                     SelectedMovementStatus = StockMovementResultData.wMovementStatus;
 
                     // reload setting
-                    _currentDeptCd = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wDepartmentCode).FirstOrDefault();
-                    _currentServiceCounter = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wCounterRid).FirstOrDefault();
-                    SelectedServCounter = _currentServiceCounter.ToString();
+                    __currentDeptCd = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wDepartmentCode).FirstOrDefault();
+                    __currentServiceCounter = AllWarehouseLstResultData.Where(q => q.RowID == StockMovementResultData.wOutWarehouseRid).Select(s => s.wCounterRid).FirstOrDefault();
                     if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
-                        mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(q => q.RowID == _currentServiceCounter).FirstOrDefault();
-                        SelectedServiceCounter = new Option { Title = _rec.wCode.Trim() + " - " + _rec.wName.Trim(), Key = _currentServiceCounter.ToString() };
+                        mServiceCounterModel _rec = SysInfo.mServiceCounter.Where(q => q.RowID == __currentServiceCounter).FirstOrDefault();
+                        SelectedServiceCounter = new Option { Title = _rec.wCode.Trim() + " - " + _rec.wName.Trim(), Key = __currentServiceCounter.ToString() };
                     }
 
                     SelectedInWarehouse = StockMovementResultData.wInWarehouseRid.ToString();
-                    LoadInWarehouse();
+                    LoadInWarehouse(WarehouselstRp);
                     if (InWarehouseLst != null && InWarehouseLst.Count > 0 && SelectedInWarehouse != null) {
                         SelectedInhouse = InWarehouseLst.Where(obj => obj.Key == SelectedInWarehouse).FirstOrDefault();
                     }
                     IsInitState = false;
 
-                    //} else {
-                    //    Run_CloseCommand();
-                    //}
-                    //  IsVisEditMode = Visibility.Visible;
-                    // LoadMovementStatus();
-                    // LoadData(CurrentRid);
-                    //} else {
-
-                    //}
-
                     if (SelectedMovementStatus == "STOCK_IN" || SelectedMovementStatus == "STOCK_OUT") {
                         Set_CommandEnable(CommandLst.DelCommand, false);
                         MovementStatusLst.Remove(MovementStatusLst.Where(x => x.Key == "CANCEL").FirstOrDefault());
                     }
-                    _isDeleteDtl = false;
+                    __isDeleteDtl = false;
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Details", ParamIn.bActionType.ToString(), ex.Message));
@@ -1078,7 +1041,6 @@ namespace CRM.Inventory.ViewModel {
 
                 StockMovementResultData.RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString();
 
-                //SetStockMovementRt _rt = new SetStockMovementRt();
                 ActionInventoryStockMovementRt _rt = new ActionInventoryStockMovementRt();
                 GetStockMovementResult[] _lst = new GetStockMovementResult[1];
                 _lst[0] = StockMovementResultData;
@@ -1088,8 +1050,7 @@ namespace CRM.Inventory.ViewModel {
                 _rt.pDtlLst = ActionInventoryStockMovementData.pDtlLst;
                 _rt.pItemLst = ActionInventoryStockMovementData.pItemLst;
 
-                //SetStockMovementRp _rp = _repository.SetStockMovement(_rt);
-                ActionInventoryStockMovementRp _rp = _repository.ActionInventoryStockMovement(_rt);
+                ActionInventoryStockMovementRp _rp = __repository.ActionInventoryStockMovement(_rt);
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
@@ -1116,38 +1077,22 @@ namespace CRM.Inventory.ViewModel {
                 GetStockMovementDtlLstResult _result = pRecord as GetStockMovementDtlLstResult;
                 //如果删除的不是新增的
                 if (_result.RowID > 1000) {
-                    _isDeleteDtl = true;
+                    __isDeleteDtl = true;
                 }
                 // Details
                 if (ActionInventoryStockMovementData.pDtlLst != null) {
-                    foreach (GetStockMovementDtlLstResult _rc in ActionInventoryStockMovementData.pDtlLst.Where(q => q.RowID == _result.RowID).ToList()) {
+                    foreach (GetStockMovementDtlLstResult _rc in ActionInventoryStockMovementData.pDtlLst.Where(q => q.RowID == _result.RowID)) {
                         _rc.RecordState = "D";
                     }
                 }
 
                 // Items List
                 if (ActionInventoryStockMovementData.pItemLst != null) {
-                    foreach (GetStockMovementItemLstResult _rc in ActionInventoryStockMovementData.pItemLst.Where(q => q.wStockMovementDtlRid == _result.RowID).ToList()) {
+                    foreach (GetStockMovementItemLstResult _rc in ActionInventoryStockMovementData.pItemLst.Where(q => q.wStockMovementDtlRid == _result.RowID)) {
                         _rc.RecordState = "D";
                     }
                 }
 
-                /*   GetStockMovementDtlLstResult _result = pRecord as GetStockMovementDtlLstResult;
-                   _result.wUpdBy = (long)base.UpdateUserRid;
-                   _result.RecordState = "D";
-
-                   SetStockMovementDtlRt _setRt = new SetStockMovementDtlRt();
-                   GetStockMovementDtlResult[] _lst = new GetStockMovementDtlResult[1];
-                   _lst[0] = Utils.CastWithPropertyNames<GetStockMovementDtlResult>(_result);
-                   _setRt.pLst = _lst;
-                   _setRt.bMainCompNo = LoginInfo.wCompMainNo;
-
-                   SetStockMovementDtlRp _setRp = _repository.SetStockMovementDtl(_setRt);
-                   if (!_setRp.msg.Equals("OK")) {
-                       ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Movement Details - Delete", ParamIn.bActionType.ToString(), _setRp.msg));
-                   } else {
-                       ShowMessage(DialogType.Information, Lang.Msg_DelSuccess);
-                   }*/
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Stock Movement Details - Delete", ex.Message));
             }
@@ -1157,13 +1102,13 @@ namespace CRM.Inventory.ViewModel {
             try {
                 // Details
                 if (ActionInventoryStockMovementData.pDtlLst != null) {
-                    foreach (GetStockMovementDtlLstResult _rc in ActionInventoryStockMovementData.pDtlLst.ToList()) {
+                    foreach (GetStockMovementDtlLstResult _rc in ActionInventoryStockMovementData.pDtlLst) {
                         _rc.RecordState = "D";
                     }
                 }
                 // Items List
                 if (ActionInventoryStockMovementData.pItemLst != null) {
-                    foreach (GetStockMovementItemLstResult _rc in ActionInventoryStockMovementData.pItemLst.ToList()) {
+                    foreach (GetStockMovementItemLstResult _rc in ActionInventoryStockMovementData.pItemLst) {
                         _rc.RecordState = "D";
                     }
                 }
@@ -1175,12 +1120,14 @@ namespace CRM.Inventory.ViewModel {
         #endregion
 
         #region UcPagerVM
-        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private async void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadDtlLstData(CurrentRid);
+                    this.IsBusy = true;
+                    await LoadDtlLstData(CurrentRid);
+                    this.IsBusy = false;
                     break;
             }
         }
@@ -1191,103 +1138,95 @@ namespace CRM.Inventory.ViewModel {
         private async Task LoadDropDownData() {
             try {
                 ObservableCollection<Option> _salesTypeLst = null;
+                GetWarehouseLstRp _warehouselstRp = null;
+                ObservableCollection<Option> _movementStatusLst = null;
+                ObservableCollection<Option> _statusLst = null;
+                ObservableCollection<Option> _departmentLst = null;
+                WarehouseLstResultData = new List<GetWarehouseLstResult>();
+                AllWarehouseLstResultData = new List<GetWarehouseLstResult>();
+
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
-                        () => LoadOutWarehouse(),
-                        () => LoadMovementStatus(),
-                        () => LoadStatus(),
-                        () => LoadDepartment(),
-                        () => LoadInWarehouse(),
+                        () => _warehouselstRp = this.LoadWarehouseLst(),
+                        () => _movementStatusLst = this.LoadMovementStatus(),
+                        () => _statusLst = this.LoadStatus(),
+                        () => _departmentLst = this.LoadDepartment(),
                         () => _salesTypeLst = Share.Helper.Utils.GetLookupList(CRMConstant.StockSalesType, false, "", false),
-                        () => this.ItemCategoryProvider.LoadData()
-                        );
+                        () => this.ItemCategoryProvider.LoadData(),
+                        () => this.ServiceCounterProvider.LoadData());
                 });
+
                 SalesTypeLst = _salesTypeLst ?? new ObservableCollection<Option>();
+                WarehouselstRp = _warehouselstRp;
+                MovementStatusLst = _movementStatusLst;
+                StatusLst = _statusLst;
+                DepartmentLst = _departmentLst;
+
+                if (WarehouselstRp != null && WarehouselstRp.msg == "OK" && WarehouselstRp.wLst?.Length > 0) {
+                    this.LoadOutWarehouse(WarehouselstRp);
+                    this.LoadInWarehouse(WarehouselstRp);
+                }
+
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.txtStockMovementHist, ParamIn.bActionType.ToString(), ex.Message));
             }
         }
         #endregion
 
-        private void LoadStatus() {
-            try {
-                ObservableCollection<Option> sList = new ObservableCollection<Option>();
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS").ToList())
-                        sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-                }
-                StatusLst = sList;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
+        private ObservableCollection<Option> LoadStatus() {
+            ObservableCollection<Option> sList = new ObservableCollection<Option>();
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS"))
+                    sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
             }
-        }
-        private void LoadMovementStatus() {
-            IsBusy = true;
-            try {
-                string _scopeType = "STATE";
-                string _processType = "INVENTORY_MOVEMENT";
-
-                ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetProcessLstRp _rp = _repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType, bIp = LoginInfo.wCurrentIp });
-
-                // add current status
-                _lst.Add(new Option { Title = SysInfo.mCRMDBLookup.Where(x => x.wType.Equals(_processType) && x.wCode.Equals(SelectedMovementStatus)).FirstOrDefault().wTitle, Key = SelectedMovementStatus });
-
-                if (ParamIn.bActionType == ActionType.UPDATE) {
-                    if (_rp != null && _rp.wLst.Count() > 0) {
-                        foreach (GetProcessLst_InventoryResult result in _rp.wLst.Where(q => q.wPreviousStepValue == SelectedMovementStatus).ToList())
-                            _lst.Add(new Option { Title = SysInfo.mCRMDBLookup.Where(x => x.wType.Equals(_processType) && x.wCode.Equals(result.wCurrectStepValue)).FirstOrDefault().wTitle, Key = result.wCurrectStepValue });
-                    }
-                }
-                MovementStatusLst = _lst;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
-            }
+            return sList;
         }
 
-        private void LoadInWarehouse() {
-            IsBusy = true;
-            try {
-                ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+        private ObservableCollection<Option> LoadMovementStatus() {
+            ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+            GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = "STATE", pProcessType = "INVENTORY_MOVEMENT", bIp = LoginInfo.wCurrentIp });
 
-                if (!string.IsNullOrEmpty(_currentDeptCd) && _currentServiceCounter > 0) {
-                    GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
-                    if (_rp != null && _rp.wLst.Count() > 0) {
-                        if (LoginInfo.wDept == "CENTRALPURCHASE") {
-                            foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || (q.wCounterRid == _currentServiceCounter))).ToList()) {
-                                _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
-                            }
-                        } else {
-                            foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || (q.wDepartmentCode == _currentDeptCd && q.wCounterRid == _currentServiceCounter))).ToList()) {
-                                _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
-                            }
+            // add current status
+            _lst.Add(new Option { Title = SysInfo.mCRMDBLookup.Where(x => x.wType.Equals("INVENTORY_MOVEMENT") && x.wCode.Equals(SelectedMovementStatus)).FirstOrDefault().wTitle, Key = SelectedMovementStatus });
 
+            if (ParamIn.bActionType == ActionType.UPDATE) {
+                if (_rp != null && _rp.wLst.Count() > 0) {
+                    foreach (GetProcessLst_InventoryResult result in _rp.wLst.Where(q => q.wPreviousStepValue == SelectedMovementStatus))
+                        _lst.Add(new Option { Title = SysInfo.mCRMDBLookup.Where(x => x.wType.Equals("INVENTORY_MOVEMENT") && x.wCode.Equals(result.wCurrectStepValue)).FirstOrDefault().wTitle, Key = result.wCurrectStepValue });
+                }
+            }
+            return _lst;
+        }
+
+        private void LoadInWarehouse(GetWarehouseLstRp warehouseLst) {
+            ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+            if (!string.IsNullOrEmpty(__currentDeptCd) && __currentServiceCounter > 0) {
+                GetWarehouseLstRp _rp = warehouseLst;
+                if (_rp != null && _rp.wLst?.Length > 0) {
+                    if (LoginInfo.wDept == "CENTRALPURCHASE") {
+                        foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || (q.wStatus == 'A' && q.wCounterRid == __currentServiceCounter))) {
+                            _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                         }
-                        // Load Special Option for Central Purchase Dept's Service Counters
-                        List<GetWarehouseLstResult> _list = AllWarehouseLstResultData.Where(q => q.wDepartmentCode == "CENTRALPURCHASE" && q.wCounterRid == _currentServiceCounter && !_lst.Where(x => x.Key == q.RowID.ToString()).Any()).ToList();
-                        foreach (GetWarehouseLstResult _rc in _list) {
-                            _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? _rc.wCName : _rc.wEName), Key = _rc.RowID.ToString() });
+                    } else {
+                        foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedInWarehouse)) || (q.wStatus == 'A' && q.wDepartmentCode == __currentDeptCd && q.wCounterRid == __currentServiceCounter))) {
+                            _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                         }
+
+                    }
+                    // Load Special Option for Central Purchase Dept's Service Counters
+                    List<GetWarehouseLstResult> _list = AllWarehouseLstResultData.Where(q => q.wDepartmentCode == "CENTRALPURCHASE" && q.wCounterRid == __currentServiceCounter && !_lst.Where(x => x.Key == q.RowID.ToString()).Any()).ToList();
+                    foreach (GetWarehouseLstResult _rc in _list) {
+                        _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? _rc.wCName : _rc.wEName), Key = _rc.RowID.ToString() });
                     }
                 }
-                InWarehouseList = _lst;
-                InWarehouseLst = _lst;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            InWarehouseList = _lst;
+            InWarehouseLst = _lst;
         }
 
         private void LoadOutDepartment() {
-            IsBusy = true;
             try {
-
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-
                 if (!string.IsNullOrEmpty(SelectedOutWarehouse)) {
                     List<Option> _optlst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept).ToList();
                     string _deptCd = AllWarehouseLstResultData.Where(q => q.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse)).Select(s => s.wDepartmentCode).FirstOrDefault();
@@ -1298,52 +1237,60 @@ namespace CRM.Inventory.ViewModel {
                 OutDepartmentList = _lst;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
         }
 
-        private void LoadOutWarehouse() {
-            IsBusy = true;
-            try {
-                ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                WarehouseLstResultData = new List<GetWarehouseLstResult>();
+        private void LoadOutWarehouse(GetWarehouseLstRp warehouseLst) {
+            ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+            WarehouseLstResultData = new List<GetWarehouseLstResult>();
 
-                AllWarehouseLstResultData = new List<GetWarehouseLstResult>();
+            AllWarehouseLstResultData = new List<GetWarehouseLstResult>();
 
-                GetWarehouseLstRp _rp = _repository.GetWarehouseLst(new GetWarehouseLstRt() { pRowID = 0, pName = "", pDepartmentCode = "", pCounterRid = 0, pIsDefault = ' ', pWarehouseRidXML = null, pStatus = ' ', pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
-                if (_rp != null && _rp.wLst.Count() > 0) {
-                    foreach (GetWarehouseLstResult result in _rp.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse)) || (q.wDepartmentCode == LoginInfo.wDept && q.wCounterRid == LoginInfo.wServiceCounterRid))).ToList()) {
-                        WarehouseLstResultData.Add(result);
-                        _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
-                    }
-
-                    // All Warehouse
-                    AllWarehouseLstResultData = _rp.wLst.ToList();
+            GetWarehouseLstRp _rp = warehouseLst;
+            if (_rp != null && _rp.wLst?.Length > 0) {
+                foreach (GetWarehouseLstResult result in _rp.wLst.Where(item => item.RowID == Func.ConvertStringToInt64(SelectedOutWarehouse) || (item.wStatus == 'A' && item.wDepartmentCode == LoginInfo.wDept && item.wCounterRid == LoginInfo.wServiceCounterRid))) {
+                    WarehouseLstResultData.Add(result);
+                    _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                 }
-                OutWarehouseList = _lst;
-                OutWarehouseLst = _lst;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
+
+                // All Warehouse
+                AllWarehouseLstResultData = _rp.wLst.ToList();
             }
+
+            OutWarehouseLst = _lst;
         }
 
-        private void SetChangeOutWarehouse() {
+
+        private GetWarehouseLstRp LoadWarehouseLst() {
+            var _rt = new GetWarehouseLstRt() {
+                pRowID = 0,
+                pName = "",
+                pDepartmentCode = "",
+                pCounterRid = 0,
+                pIsDefault = ' ',
+                pWarehouseRidXML = null,
+                pStatus = ' ',
+                pPageNum = 1,
+                pPageSize = 99999,
+                bIp = LoginInfo.wCurrentIp
+            };
+            return __repository.GetWarehouseLst(_rt);
+        }
+
+        private async void SetChangeOutWarehouse() {
             if (!IsInitState) {
+                this.IsBusy = true;
+
                 DelAllDtl();
-                LoadDtlLstData(CurrentRid);
+                await LoadDtlLstData(CurrentRid);
                 LoadOutDepartment();
+
+                this.IsBusy = false;
             }
         }
 
-        private void LoadDepartment() {
-            try {
-                DepartmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            }
+        private ObservableCollection<Option> LoadDepartment() {
+            return new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
         }
 
         #region 把選擇item 的介面, 跟貨品轉倉記錄的介面合併
@@ -1372,6 +1319,7 @@ namespace CRM.Inventory.ViewModel {
                 //Load when using control
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM.IncludeTerminate = "I";
                 }
                 return _UcAgentVM;
             }
@@ -1404,6 +1352,11 @@ namespace CRM.Inventory.ViewModel {
         private ItemCategorySuggestionProvider __itemCategoryProvider;
         public ItemCategorySuggestionProvider ItemCategoryProvider {
             get { return __itemCategoryProvider ?? (__itemCategoryProvider = new ItemCategorySuggestionProvider()); }
+        }
+
+        private ServiceCounterSuggestionProvider __serviceCounterProvider;
+        public ServiceCounterSuggestionProvider ServiceCounterProvider {
+            get { return __serviceCounterProvider ?? (__serviceCounterProvider = new ServiceCounterSuggestionProvider()); }
         }
 
         private Option _selectedCategory;
@@ -1470,7 +1423,7 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 if (!string.IsNullOrEmpty(InputBarcode)) {
-                    GetItemByKeyRp _rp = _repository.GetItemByKey(new GetItemByKeyRt() { pBarcode = InputBarcode, pSerialNum = "", bIp = LoginInfo.wCurrentIp });
+                    GetItemByKeyRp _rp = this.GetItemByKey("SearchBarcode"); ;
                     if (_rp != null && _rp.wLst.Count() > 0) {
                         SelectedCategoryId = _rp.wLst.Select(s => s.wCategoryRid).FirstOrDefault().ToString();
                         ItemId = _rp.wLst.Select(s => s.RowID).FirstOrDefault().ToString();
@@ -1511,7 +1464,7 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 if (!string.IsNullOrEmpty(InputSerialNo)) {
-                    GetItemByKeyRp _rp = _repository.GetItemByKey(new GetItemByKeyRt() { pBarcode = "", pSerialNum = InputSerialNo, bIp = LoginInfo.wCurrentIp });
+                    GetItemByKeyRp _rp = this.GetItemByKey("SearchSerialNo");
                     if (_rp != null && _rp.wLst.Count() > 0) {
                         SelectedCategoryId = _rp.wLst.Select(s => s.wCategoryRid).FirstOrDefault().ToString();
                         ItemId = _rp.wLst.Select(s => s.RowID).FirstOrDefault().ToString();
@@ -1528,6 +1481,16 @@ namespace CRM.Inventory.ViewModel {
             }
         }
         #endregion         
+
+        private GetItemByKeyRp GetItemByKey(string wType) {
+            GetItemByKeyRt _rt = null; ;
+            if (wType == "SearchBarcode") {
+                _rt = new GetItemByKeyRt() { pBarcode = InputBarcode, pSerialNum = "", bIp = LoginInfo.wCurrentIp };
+            } else if (wType == "SearchSerialNo") {
+                _rt = new GetItemByKeyRt() { pBarcode = "", pSerialNum = InputSerialNo, bIp = LoginInfo.wCurrentIp };
+            }
+            return __repository.GetItemByKey(_rt);
+        }
 
         private int __wQty;
         public int wQty {
@@ -1550,7 +1513,7 @@ namespace CRM.Inventory.ViewModel {
         }
 
 
-        private void AddNewNormalItemDtl() {
+        private async void AddNewNormalItemDtl() {
             if (string.IsNullOrEmpty(SelectedOutWarehouse)) {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgOutWarehouseError)));
                 return;
@@ -1567,13 +1530,13 @@ namespace CRM.Inventory.ViewModel {
             }
             int _preQty = StockMovementDtlLstData.Where(item => item.wItemRid == Func.ConvertStringToInt64(ItemId)).Sum(item => item.wItemQty);
 
-            GetStockSalesItemLstByItemRp _rp = _repository.GetStockSalesItemLstByItem(new GetStockSalesItemLstByItemRt() {
+            var _rp = await Task.Factory.StartNew(() => __repository.GetStockSalesItemLstByItem(new GetStockSalesItemLstByItemRt() {
                 pWarehouseRid = Func.ConvertStringToInt64(SelectedOutWarehouse),
                 pItemRid = Func.ConvertStringToInt64(ItemId),
                 pAgentCodeIn = "",
                 pQty = wQty,
                 bIp = LoginInfo.wCurrentIp
-            });
+            }));
 
             if (_rp == null || _rp.wLst.Count() <= 0 || _rp.wLst.Max(item => item.wRunningTotalQty) < wQty) {
                 ShowMessage(DialogType.Caution, Lang.txtNotEnoughInStock);
@@ -1584,21 +1547,21 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.txtNotEnoughInStock);
                 return;
             }
-            _DtlRowID++;
+            __DtlRowID++;
 
             //copy old Dtl list
             List<GetStockMovementDtlLstResult> _pDtlList = new List<GetStockMovementDtlLstResult>();
             var _pIDtlLst = ActionInventoryStockMovementData?.pDtlLst?.Select(item => Utils.CloneObject(item))?.ToArray();
             if (_pIDtlLst != null) {
-                foreach (GetStockMovementDtlLstResult _rc in _pIDtlLst.ToList()) {
+                foreach (GetStockMovementDtlLstResult _rc in _pIDtlLst) {
                     _pDtlList.Add((GetStockMovementDtlLstResult)Utils.CloneObject(_rc));
                 }
             }
 
             //Add new Dtl List
             GetStockMovementDtlLstResult _pStockMovementDtlLstResultData = new GetStockMovementDtlLstResult() {
-                RowID = _DtlRowID,
-                TempRowID = _DtlRowID,
+                RowID = __DtlRowID,
+                TempRowID = __DtlRowID,
                 wSalesType = SelectedSalesType?.Key ?? "",
                 wAgentCodeIn = UcAgentVM.wAgentCodeIn ?? "",
                 wItemRid = Convert.ToInt64(ItemId),
@@ -1620,7 +1583,7 @@ namespace CRM.Inventory.ViewModel {
             List<GetStockMovementItemLstResult> _pItemList = new List<GetStockMovementItemLstResult>();
             var _pItemLst = ActionInventoryStockMovementData?.pItemLst?.Select(item => Utils.CloneObject(item))?.ToArray();
             if (_pItemLst != null) {
-                foreach (GetStockMovementItemLstResult _rc in _pItemLst.ToList()) {
+                foreach (GetStockMovementItemLstResult _rc in _pItemLst) {
                     _pItemList.Add((GetStockMovementItemLstResult)Utils.CloneObject(_rc));
                 }
             }
@@ -1628,9 +1591,9 @@ namespace CRM.Inventory.ViewModel {
             //Add new item List
             foreach (var item in _rp.wLst) {
                 GetStockMovementItemLstResult _pStockMovementItemLstResultData = new GetStockMovementItemLstResult() {
-                    RowID = _DtlRowID,
-                    TempRowID = _DtlRowID,
-                    wStockMovementDtlRid = _DtlRowID,
+                    RowID = __DtlRowID,
+                    TempRowID = __DtlRowID,
+                    wStockMovementDtlRid = __DtlRowID,
                     wPurchaseRid = item.wPurchaseRid,
                     wQty = item.wQty,
                     wUnitCostHKD = 0,
@@ -1645,7 +1608,7 @@ namespace CRM.Inventory.ViewModel {
 
                 //get item  wUnitCost
                 decimal _unitCost = 0;
-                GetPurchaseDtlLstByItemRp _PurchaseDtlLstByItemRp = _repository.GetPurchaseDtlLstByItem(new GetPurchaseDtlLstByItemRt() {
+                var _PurchaseDtlLstByItemRp = await Task.Factory.StartNew(() => __repository.GetPurchaseDtlLstByItem(new GetPurchaseDtlLstByItemRt() {
                     pWarehouseRid = 0,
                     pPurchaseRid = item.wPurchaseRid,
                     pItemRid = Func.ConvertStringToInt64(ItemId),
@@ -1653,7 +1616,7 @@ namespace CRM.Inventory.ViewModel {
                     pPageNum = 1,
                     pPageSize = int.MaxValue,
                     bIp = LoginInfo.wCurrentIp
-                });
+                }));
                 if (_PurchaseDtlLstByItemRp != null && _PurchaseDtlLstByItemRp.wLst.Count() > 0) {
                     _unitCost = _PurchaseDtlLstByItemRp.wLst.Select(s => s.wUnitCost * s.wCurrRate).FirstOrDefault();
                 }
@@ -1664,7 +1627,7 @@ namespace CRM.Inventory.ViewModel {
             }
 
             _pDtlList.Add(_pStockMovementDtlLstResultData);
-            StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(_pDtlList.Where(q => q.RecordState != "D").ToList());
+            StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(_pDtlList.Where(q => q.RecordState != "D"));
 
             ActionInventoryStockMovementData.pDtlLst = _pDtlList.ToArray();
             ActionInventoryStockMovementData.pItemLst = _pItemList.ToArray();
@@ -1686,7 +1649,7 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-        private void AddNewPickUpItemDtl() {
+        private async void AddNewPickUpItemDtl() {
             try {
                 if (string.IsNullOrEmpty(SelectedOutWarehouse)) {
                     ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgOutWarehouseError)));
@@ -1715,7 +1678,7 @@ namespace CRM.Inventory.ViewModel {
                     pPageSize = int.MaxValue,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetStockInventoryLstRp _rp = _repository.GetStockInventoryLst(_rt);
+                var _rp = await Task.Factory.StartNew(() => this.GetStockInventoryLst(_rt));
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     StockInventoryLst = _rp.wLst.ToList();
                 } else {
@@ -1727,7 +1690,7 @@ namespace CRM.Inventory.ViewModel {
                 List<GetStockMovementDtlLstResult> _pDtlList = new List<GetStockMovementDtlLstResult>();
                 var _pIDtlLst = ActionInventoryStockMovementData?.pDtlLst?.Select(item => Utils.CloneObject(item))?.ToArray();
                 if (_pIDtlLst != null) {
-                    foreach (GetStockMovementDtlLstResult _rc in _pIDtlLst.ToList()) {
+                    foreach (GetStockMovementDtlLstResult _rc in _pIDtlLst) {
                         _pDtlList.Add((GetStockMovementDtlLstResult)Utils.CloneObject(_rc));
                     }
                 }
@@ -1736,16 +1699,16 @@ namespace CRM.Inventory.ViewModel {
                 List<GetStockMovementItemLstResult> _pItemList = new List<GetStockMovementItemLstResult>();
                 var _pItemLst = ActionInventoryStockMovementData?.pItemLst?.Select(item => Utils.CloneObject(item))?.ToArray();
                 if (_pItemLst != null) {
-                    foreach (GetStockMovementItemLstResult _rc in _pItemLst.ToList()) {
+                    foreach (GetStockMovementItemLstResult _rc in _pItemLst) {
                         _pItemList.Add((GetStockMovementItemLstResult)Utils.CloneObject(_rc));
                     }
                 }
 
                 //Add new Dtl List
-                _DtlRowID++;
+                __DtlRowID++;
                 GetStockMovementDtlLstResult _pStockMovementDtlLstResultData = new GetStockMovementDtlLstResult() {
-                    RowID = _DtlRowID,
-                    TempRowID = _DtlRowID,
+                    RowID = __DtlRowID,
+                    TempRowID = __DtlRowID,
                     wSalesType = SelectedSalesType?.Key ?? "",
                     wAgentCodeIn = UcAgentVM.wAgentCodeIn ?? "",
                     wAgentCode_Display = UcAgentVM.wAgentCode_DisPlay,
@@ -1769,9 +1732,9 @@ namespace CRM.Inventory.ViewModel {
                 //Add new item List
                 foreach (var item in StockInventoryLst) {
                     GetStockMovementItemLstResult _pStockMovementItemLstResultData = new GetStockMovementItemLstResult() {
-                        RowID = _DtlRowID,
-                        TempRowID = _DtlRowID,
-                        wStockMovementDtlRid = _DtlRowID,
+                        RowID = __DtlRowID,
+                        TempRowID = __DtlRowID,
+                        wStockMovementDtlRid = __DtlRowID,
                         wPurchaseRid = item.wPurchaseRid,
                         wQty = 0,
                         wUnSettledQty = item.wQty,
@@ -1786,7 +1749,7 @@ namespace CRM.Inventory.ViewModel {
 
                     //get item  wUnitCost
                     decimal _unitCost = 0;
-                    GetPurchaseDtlLstByItemRp _PurchaseDtlLstByItemRp = _repository.GetPurchaseDtlLstByItem(new GetPurchaseDtlLstByItemRt() {
+                    var _PurchaseDtlLstByItemRp = await Task.Factory.StartNew(() => __repository.GetPurchaseDtlLstByItem(new GetPurchaseDtlLstByItemRt() {
                         pWarehouseRid = 0,
                         pPurchaseRid = item.wPurchaseRid,
                         pItemRid = Func.ConvertStringToInt64(ItemId),
@@ -1794,20 +1757,19 @@ namespace CRM.Inventory.ViewModel {
                         pPageNum = 1,
                         pPageSize = int.MaxValue,
                         bIp = LoginInfo.wCurrentIp
-                    });
+                    }));
                     if (_PurchaseDtlLstByItemRp != null && _PurchaseDtlLstByItemRp.wLst.Count() > 0) {
                         _unitCost = _PurchaseDtlLstByItemRp.wLst.Select(s => s.wUnitCost * s.wCurrRate).FirstOrDefault();
                     }
                     _pStockMovementItemLstResultData.wUnitCostHKD = _unitCost;
 
-                    //_pStockMovementDtlLstResultData.wTotalCostHKD += _pStockMovementItemLstResultData.wUnitCostHKD * _pStockMovementItemLstResultData.wQty;
                     _pStockMovementDtlLstResultData.wUnSettledQty += _pStockMovementItemLstResultData.wUnSettledQty;
 
                     _pItemList.Add(_pStockMovementItemLstResultData);
                 }
 
                 _pDtlList.Add(_pStockMovementDtlLstResultData);
-                StockMovementDtlLstData = StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(_pDtlList.Where(q => q.RecordState != "D").ToList());
+                StockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>(_pDtlList.Where(item => item.RecordState != "D"));
 
                 ActionInventoryStockMovementData.pDtlLst = _pDtlList.ToArray();
                 ActionInventoryStockMovementData.pItemLst = _pItemList.ToArray();
@@ -1828,21 +1790,30 @@ namespace CRM.Inventory.ViewModel {
 
         }
 
-        private void StockMovementDtlLstData_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void SetStockMovementDtlPropertyChanged(IEnumerable<GetStockMovementDtlLstResult> list) {
+            if (list?.Any() == true) {
+                foreach (var item in list) {
+                    item.PropertyChanged -= StockMovementDtlLstData_PropertyChanged;
+                    item.PropertyChanged += StockMovementDtlLstData_PropertyChanged;
+                }
+            }
+        }
+
+        private void StockMovementDtlLstData_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wItemQty":
-                    if (!_isUpdateGrid && !IsInitState) {
+                    if (!__isUpdateGrid && !IsInitState) {
                         GetStockMovementDtlLstResult _rec = (GetStockMovementDtlLstResult)sender;
                         //改变了提货数量
                         if (_rec.wItemQty != _rec.wOrgQty) {
-                            _isUpdateGrid = true;
+                            __isUpdateGrid = true;
                             int _tmpItemQty = _rec.wItemQty;
 
                             //copy old item list
                             List<GetStockMovementItemLstResult> _pItemList = new List<GetStockMovementItemLstResult>();
                             var _pItemLst = ActionInventoryStockMovementData?.pItemLst?.Select(item => Utils.CloneObject(item))?.ToArray();
                             if (_pItemLst != null) {
-                                foreach (GetStockMovementItemLstResult _rc in _pItemLst.ToList()) {
+                                foreach (GetStockMovementItemLstResult _rc in _pItemLst) {
                                     _pItemList.Add((GetStockMovementItemLstResult)Utils.CloneObject(_rc));
                                 }
                             }
@@ -1886,7 +1857,7 @@ namespace CRM.Inventory.ViewModel {
                                 _rec.wItemQty = 0;
                                 _rec.wOrgQty = 0;
                             }
-                            _isUpdateGrid = false;
+                            __isUpdateGrid = false;
                         }
 
                     }
@@ -1898,21 +1869,27 @@ namespace CRM.Inventory.ViewModel {
 
         }
 
-        private void DelAllItem() {
+        private async void DelAllItem() {
             try {
+                this.IsBusy = true;
                 // Delete Dtl List
                 ActionInventoryStockMovementData.pDtlLst?.Foreach(item => item.RecordState = "D");
                 // Delete Items List
                 ActionInventoryStockMovementData.pItemLst?.Foreach(item => item.RecordState = "D").ToList();
 
                 //Reload Dtl Data
-                LoadDtlLstData(CurrentRid);
+                await LoadDtlLstData(CurrentRid);
+
+                this.IsBusy = false;
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Stock Movement Details - Delete", ex.Message));
             }
         }
 
+        private GetStockInventoryLstRp GetStockInventoryLst(GetStockInventoryLstRt _rt) {
+            return __repository.GetStockInventoryLst(_rt);
+        }
 
 
         #endregion
@@ -1921,65 +1898,65 @@ namespace CRM.Inventory.ViewModel {
         #region set/compare original data 
         private void SetOriginalData() {
 
-            _originalStockMovementResultData = new GetStockMovementResult();
-            _originalUcUserVM_Out = new UcUserViewModel();
-            _originalUcUserVM_In = new UcUserViewModel();
-            _originalStockMovementDtlLstData = new ObservableCollection<InventoryService.GetStockMovementDtlLstResult>();
+            __originalStockMovementResultData = new GetStockMovementResult();
+            __originalUcUserVM_Out = new UcUserViewModel();
+            __originalUcUserVM_In = new UcUserViewModel();
+            __originalStockMovementDtlLstData = new ObservableCollection<InventoryService.GetStockMovementDtlLstResult>();
 
-            _originalStockMovementResultData = (GetStockMovementResult)RollsMary.Share.Utils.CloneObject(StockMovementResultData);
-            _originalUcUserVM_Out = (UcUserViewModel)RollsMary.Share.Utils.CloneObject(UcUserVM_Out);
-            _originalUcUserVM_In = (UcUserViewModel)RollsMary.Share.Utils.CloneObject(UcUserVM_In);
-            _originalOuthouseName = SelectedOuthouse?.Key;
-            _originalSelectedServCounter = SelectedServiceCounter?.Key;
-            _originalInhouseName = SelectedInhouse?.Key;
-            _originalSelectedMovementStatus = SelectedMovementStatus;
-            _originalSelectedStatus = SelectedStatus;
+            __originalStockMovementResultData = (GetStockMovementResult)RollsMary.Share.Utils.CloneObject(StockMovementResultData);
+            __originalUcUserVM_Out = (UcUserViewModel)RollsMary.Share.Utils.CloneObject(UcUserVM_Out);
+            __originalUcUserVM_In = (UcUserViewModel)RollsMary.Share.Utils.CloneObject(UcUserVM_In);
+            __originalOuthouseName = SelectedOuthouse?.Key;
+            __originalSelectedServCounter = SelectedServiceCounter?.Key;
+            __originalInhouseName = SelectedInhouse?.Key;
+            __originalSelectedMovementStatus = SelectedMovementStatus;
+            __originalSelectedStatus = SelectedStatus;
             if (StockMovementDtlLstData != null) {
                 foreach (var item in StockMovementDtlLstData) {
                     var p = (GetStockMovementDtlLstResult)RollsMary.Share.Utils.CloneObject(item);
-                    _originalStockMovementDtlLstData.Add(p);
+                    __originalStockMovementDtlLstData.Add(p);
                 }
             } else {
-                _originalStockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>();
+                __originalStockMovementDtlLstData = new ObservableCollection<GetStockMovementDtlLstResult>();
             }
 
-            if (_originalStockMovementResultData == null) {
-                _originalStockMovementResultData = new GetStockMovementResult();
+            if (__originalStockMovementResultData == null) {
+                __originalStockMovementResultData = new GetStockMovementResult();
             }
-            if (_originalUcUserVM_Out == null) {
-                _originalUcUserVM_Out = new UcUserViewModel();
+            if (__originalUcUserVM_Out == null) {
+                __originalUcUserVM_Out = new UcUserViewModel();
             }
-            if (_originalUcUserVM_In == null) {
-                _originalUcUserVM_In = new UcUserViewModel();
+            if (__originalUcUserVM_In == null) {
+                __originalUcUserVM_In = new UcUserViewModel();
             }
         }
 
         private bool CompareOriginalData() {
-            if (_originalOuthouseName != SelectedOuthouse?.Key)
+            if (__originalOuthouseName != SelectedOuthouse?.Key)
                 return false;
-            if (_originalSelectedServCounter != SelectedServiceCounter?.Key)
+            if (__originalSelectedServCounter != SelectedServiceCounter?.Key)
                 return false;
-            if (_originalInhouseName != SelectedInhouse?.Key)
+            if (__originalInhouseName != SelectedInhouse?.Key)
                 return false;
-            if (_originalSelectedMovementStatus != SelectedMovementStatus)
+            if (__originalSelectedMovementStatus != SelectedMovementStatus)
                 return false;
-            if (_originalSelectedStatus != SelectedStatus)
+            if (__originalSelectedStatus != SelectedStatus)
                 return false;
-            if (_originalUcUserVM_Out?.wUsrRid != UcUserVM_Out?.wUsrRid)
+            if (__originalUcUserVM_Out?.wUsrRid != UcUserVM_Out?.wUsrRid)
                 return false;
-            if (_originalUcUserVM_In?.wUsrRid != UcUserVM_In?.wUsrRid)
+            if (__originalUcUserVM_In?.wUsrRid != UcUserVM_In?.wUsrRid)
                 return false;
-            if (_originalStockMovementResultData.wOutDt != StockMovementResultData.wOutDt)
+            if (__originalStockMovementResultData.wOutDt != StockMovementResultData.wOutDt)
                 return false;
-            if (_originalStockMovementResultData.wInDt != StockMovementResultData.wInDt)
+            if (__originalStockMovementResultData.wInDt != StockMovementResultData.wInDt)
                 return false;
-            if (_originalStockMovementResultData.wRemarks != StockMovementResultData.wRemarks)
+            if (__originalStockMovementResultData.wRemarks != StockMovementResultData.wRemarks)
                 return false;
-            if (_originalStockMovementDtlLstData.Count != (StockMovementDtlLstData?.Count ?? 0))
+            if (__originalStockMovementDtlLstData.Count != (StockMovementDtlLstData?.Count ?? 0))
                 return false;
             if (StockMovementDtlLstData != null)
                 foreach (var item in StockMovementDtlLstData) {
-                    foreach (var p in _originalStockMovementDtlLstData) {
+                    foreach (var p in __originalStockMovementDtlLstData) {
                         if (item.RowID == p.RowID && item.wItemQty != p.wItemQty)
                             return false;
                     }

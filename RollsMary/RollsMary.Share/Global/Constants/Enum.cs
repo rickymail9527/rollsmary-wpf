@@ -942,7 +942,8 @@ namespace RollsMary.Share.Global.Constants {
         BPLAY,
         FLOOR_PLAN,
         IOU,
-        ROVE
+        ROVE,
+        AgentMD
     }
 
     [Flags]
@@ -1288,7 +1289,8 @@ namespace RollsMary.Share.Global.Constants {
         FIRST_SET_PWD,
         RESET_PWD,
         CHECKING_PWD,
-        CALL_AGENT
+        CALL_AGENT,
+        CALL_AGENT_IOU
     }
 
     public enum IVRProcessType {
@@ -1833,7 +1835,51 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 組員比較
         /// </summary>
-        TeamMemberCompare
+        TeamMemberCompare,
+        /// <summary>
+        /// 業績優異接觸
+        /// </summary>
+        ExcelPerfContact,
+        /// <summary>
+        /// 業績優異接觸 - DINNER
+        /// </summary>
+        ExcelPerfContact_DINNER,
+        /// <summary>
+        /// 業績優異接觸 - MEETING
+        /// </summary>
+        ExcelPerfContact_MEETING,
+        /// <summary>
+        /// 不達標約見
+        /// </summary>
+        NotStandardContact,
+        /// <summary>
+        /// 不達標約見 - MEETING
+        /// </summary>
+        NotStandardContact_MEETING,
+        /// <summary>
+        /// 不達標約見 - ENTERTAIN
+        /// </summary>
+        NotStandardContact_ENTERTAIN,
+        /// <summary>
+        /// 業績優異接觸 (概況)
+        /// </summary>
+        ExcelPerfContactSummary,
+        /// <summary>
+        /// 不達標約見 (概況)
+        /// </summary>
+        NotStandardContactSummary,
+        /// <summary>
+        /// 未收回M佣金 (年)
+        /// </summary>
+        ReturnMCommSet_Year,
+        /// <summary>
+        /// 未收回M佣金 (月)
+        /// </summary>
+        ReturnMCommSet_Month,
+        /// <summary>
+        /// 本月回M率
+        /// </summary>
+        ReturnMCommSet_IOURTNRatio
     }
 
     /// <summary>
@@ -2331,6 +2377,19 @@ namespace RollsMary.Share.Global.Constants {
         /// </summary>
         PlayerGroupFlowAgentCnt,
 
+        ValidInPlaceContactCnt,
+        InvalidInPlaceContactCnt,
+        TotalDinnerCnt,
+        TotalDatingCnt,
+        TotalEntertainCnt,
+        /// <summary>
+        /// 業績優異接觸
+        /// </summary>
+        ExcelPerfContact,
+        /// <summary>
+        /// 不達標約見
+        /// </summary>
+        NotStandardContact
     }
 
     /// <summary>
@@ -2433,7 +2492,12 @@ namespace RollsMary.Share.Global.Constants {
         MARKER_RTN_RATIO,
         OPERATE_ROLLING_RATIO,
         OVERSEA_ROLLING_RATIO,
-        RETENTION_RATIO
+        RETENTION_RATIO,
+        AGENTLOSS_RATIO,
+        DINMEETINCOMP_RATIO,
+        CREDITUSAGE_RATIO,
+        NONFOLLOWBKING_RATIO,
+        ACTAGINFOCOMP_RATIO
     }
     #endregion "Marketing"
 }

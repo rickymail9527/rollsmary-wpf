@@ -1682,7 +1682,7 @@ namespace RollsMary.Agent.ViewModel.UserControls {
         public string pPage { get; set; }   // (pValue as object[])[0]
         public string pValue { get; set; } // (pValue as object[])[1]
         public object pRecord { get; set; } // (pValue as object[])[2]
-
+        public string pToCurrCode { get; set; }
         public object pObject { get; set; }//for fill any type value
 
 

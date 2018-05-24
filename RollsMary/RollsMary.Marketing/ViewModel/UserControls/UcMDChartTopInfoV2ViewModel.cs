@@ -185,6 +185,42 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => wDinner_Incomplete, ref _wDinner_Incomplete, value); }
         }
 
+        private int? _wExcelPerformance_Complete = 0;
+        public int? wExcelPerformance_Complete {
+            get { return _wExcelPerformance_Complete; }
+            set { Set(() => wExcelPerformance_Complete, ref _wExcelPerformance_Complete, value); }
+        }
+
+        private int? _wExcelPerformance_Incomplete = 0;
+        public int? wExcelPerformance_Incomplete {
+            get { return _wExcelPerformance_Incomplete; }
+            set { Set(() => wExcelPerformance_Incomplete, ref _wExcelPerformance_Incomplete, value); }
+        }
+
+        private int? _wNotStandard_Complete = 0;
+        public int? wNotStandard_Complete {
+            get { return _wNotStandard_Complete; }
+            set { Set(() => wNotStandard_Complete, ref _wNotStandard_Complete, value); }
+        }
+
+        private int? _wNotStandard_Incomplete = 0;
+        public int? wNotStandard_Incomplete {
+            get { return _wNotStandard_Incomplete; }
+            set { Set(() => wNotStandard_Incomplete, ref _wNotStandard_Incomplete, value); }
+        }
+
+        private decimal? _wCurYearMthReturnComm = 0;
+        public decimal? wCurYearMthReturnComm {
+            get { return _wCurYearMthReturnComm; }
+            set { Set(() => wCurYearMthReturnComm, ref _wCurYearMthReturnComm, value); }
+        }
+
+        private decimal? _wOutstandingComm = 0;
+        public decimal? wOutstandingComm {
+            get { return _wOutstandingComm; }
+            set { Set(() => wOutstandingComm, ref _wOutstandingComm, value); }
+        }
+
 
         #endregion
 
@@ -253,28 +289,34 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => ContactCnt, ref _ContactCnt, value); }
         }
 
-        private decimal _InPlaceNoContactAgentCnt;
-        public decimal InPlaceNoContactAgentCnt {
-            get { return _InPlaceNoContactAgentCnt; }
-            set { Set(() => InPlaceNoContactAgentCnt, ref _InPlaceNoContactAgentCnt, value); }
+        private decimal _ValidInPlaceContactCnt;
+        public decimal ValidInPlaceContactCnt {
+            get { return _ValidInPlaceContactCnt; }
+            set { Set(() => ValidInPlaceContactCnt, ref _ValidInPlaceContactCnt, value); }
         }
 
-        private decimal _NoContactAgentCnt;
-        public decimal NoContactAgentCnt {
-            get { return _NoContactAgentCnt; }
-            set { Set(() => NoContactAgentCnt, ref _NoContactAgentCnt, value); }
+        private decimal _InvalidInPlaceContactCnt;
+        public decimal InvalidInPlaceContactCnt {
+            get { return _InvalidInPlaceContactCnt; }
+            set { Set(() => InvalidInPlaceContactCnt, ref _InvalidInPlaceContactCnt, value); }
         }
 
-        private decimal _TotalAdviceOpenCnt;
-        public decimal TotalAdviceOpenCnt {
-            get { return _TotalAdviceOpenCnt; }
-            set { Set(() => TotalAdviceOpenCnt, ref _TotalAdviceOpenCnt, value); }
+        private decimal _TotalDinnerCnt;
+        public decimal TotalDinnerCnt {
+            get { return _TotalDinnerCnt; }
+            set { Set(() => TotalDinnerCnt, ref _TotalDinnerCnt, value); }
         }
 
-        private decimal _TotalComplaintOpenCnt;
-        public decimal TotalComplaintOpenCnt {
-            get { return _TotalComplaintOpenCnt; }
-            set { Set(() => TotalComplaintOpenCnt, ref _TotalComplaintOpenCnt, value); }
+        private decimal _TotalDatingCnt;
+        public decimal TotalDatingCnt {
+            get { return _TotalDatingCnt; }
+            set { Set(() => TotalDatingCnt, ref _TotalDatingCnt, value); }
+        }
+
+        private decimal _TotalEntertainCnt;
+        public decimal TotalEntertainCnt {
+            get { return _TotalEntertainCnt; }
+            set { Set(() => TotalEntertainCnt, ref _TotalEntertainCnt, value); }
         }
         #endregion
 
@@ -899,6 +941,18 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             get { return _DinningBusy; }
             set { Set(() => DinningBusy, ref _DinningBusy, value); }
         }
+
+        private bool _ManageContactBusy = false;
+        public bool ManageContactBusy {
+            get { return _ManageContactBusy; }
+            set { Set(() => ManageContactBusy, ref _ManageContactBusy, value); }
+        }
+
+        private bool _ReturnMCommBusy = false;
+        public bool ReturnMCommBusy {
+            get { return _ReturnMCommBusy; }
+            set { Set(() => ReturnMCommBusy, ref _ReturnMCommBusy, value); }
+        }
         #endregion
 
         private async void LoadAchieve() {
@@ -1124,10 +1178,11 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
                 var contactLst = await __repository.GetMD_AgentDataAnalysis_V2_Top_ContactAsync(_rt);
                 ContactCnt = (int)contactLst.wLst.Where(x => x.wGroupType == MDTopAccountType.ContactCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault();
-                InPlaceNoContactAgentCnt = (int)(contactLst.wLst.Where(x => x.wGroupType == MDTopAccountType.InPlaceNoContactAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
-                NoContactAgentCnt = (int)(contactLst.wLst.Where(x => x.wGroupType == MDTopAccountType.NoContactAgentCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
-                TotalAdviceOpenCnt = (int)(contactLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalAdviceOpenCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
-                TotalComplaintOpenCnt = (int)(contactLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalComplaintOpenCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
+                ValidInPlaceContactCnt = (int)(contactLst.wLst.Where(x => x.wGroupType == MDTopAccountType.ValidInPlaceContactCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
+                InvalidInPlaceContactCnt = (int)(contactLst.wLst.Where(x => x.wGroupType == MDTopAccountType.InvalidInPlaceContactCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
+                TotalDinnerCnt = (int)(contactLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalDinnerCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
+                TotalDatingCnt = (int)(contactLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalDatingCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
+                TotalEntertainCnt = (int)(contactLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalEntertainCnt.ToString()).Select(x => x.wGroupAgentCnt).FirstOrDefault() ?? 0);
 
             } catch (System.Exception _ex) {
 

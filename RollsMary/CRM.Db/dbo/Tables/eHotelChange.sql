@@ -1,19 +1,13 @@
-CREATE TABLE [dbo].[eHotelChange] (
+﻿CREATE TABLE [dbo].[eHotelChange] (
     [RowID]                  BIGINT          NOT NULL,
     [wRoomBookingRid]        BIGINT          NOT NULL,
     [wAllotmentRid]          BIGINT          NOT NULL,
     [wAction]                VARCHAR (5)     NOT NULL,
-    [wRequestDeptCd]         VARCHAR (30)    NOT NULL,
-    [wRequestStaffRid]       BIGINT          NOT NULL,
-    [wAsstBooker]            NVARCHAR (64)   NOT NULL,
-    [wAsstBookerPhone]       VARCHAR (200)   NOT NULL,
     [wOriStartDate]          DATE            NOT NULL,
     [wOriEndDate]            DATE            NOT NULL,
     [wNewStartDate]          DATE            NOT NULL,
     [wNewEndDate]            DATE            NOT NULL,
     [wDayOfStay]             INT             NOT NULL,
-    [wDebitDt]               DATETIME2 (7)   NULL,
-    [wExpDt]                 DATETIME2 (7)   NULL,
     [wVoucherNo]             VARCHAR (40)    NOT NULL,
     [wCashReceiptNo]         NVARCHAR (40)   NOT NULL,
     [wCashTransferReceiptNo] VARCHAR (40)    NOT NULL,
@@ -31,7 +25,6 @@ CREATE TABLE [dbo].[eHotelChange] (
     [wUpdDt]                 DATETIME2 (7)   NOT NULL,
     [wUpdBy]                 BIGINT          NOT NULL,
     [wOrderNo]               NVARCHAR (60)   CONSTRAINT [DF_eHotelChange_wOrderNo] DEFAULT ('') NOT NULL,
-    [wReqCounterRid]         BIGINT          CONSTRAINT [DF_eHotelChange_wReqCounterRid] DEFAULT ((-1)) NOT NULL,
     [wAmountChange]          NUMERIC (18, 4) CONSTRAINT [DF_eHotelChange_wAmountChange] DEFAULT ((0)) NOT NULL,
     [wBookingRid]            BIGINT          CONSTRAINT [DF_eHotelChange_wBookingRid] DEFAULT ((0)) NOT NULL,
     [wCostChange]            NUMERIC (18, 4) CONSTRAINT [DF__eHotelCha__wCost__2F132DD7] DEFAULT ((0)) NOT NULL,
@@ -40,6 +33,8 @@ CREATE TABLE [dbo].[eHotelChange] (
     [wDateChange]            NVARCHAR (64)   NULL,
     CONSTRAINT [PK_eHotelChange] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

@@ -42,14 +42,14 @@ namespace CRM.Share.ViewModel {
 
         #region private properties
 
-        private IShareRepository _repository;
+        private IShareRepository __repository;
 
         #endregion private properties
 
         #region constructor
 
         public UnqualifiedDtlViewModel(IShareRepository pRepository) {
-            _repository = pRepository;
+            __repository = pRepository;
         }
 
         #endregion constructor
@@ -318,15 +318,15 @@ namespace CRM.Share.ViewModel {
             //服務櫃檯
             if (SelectedServiceStrCounter == null) {
                 Provider.ServiceCounterSuggestionProvider _serviceCounterLst = new Provider.ServiceCounterSuggestionProvider();
-                if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && _serviceCounterLst.ServiceCounterList != null) {
-                    if (_serviceCounterLst.ServiceCounterList.Where(obj => obj.Title == ServiceStrCounterName).ToList().Count == 0) {
+                if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && _serviceCounterLst.ServiceCounterLst != null) {
+                    if (_serviceCounterLst.ServiceCounterLst.Where(obj => obj.Title == ServiceStrCounterName).ToList().Count == 0) {
                         ServiceStrCounterName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
                         return false;
                     } else {
-                        SelectedServiceStrCounter = _serviceCounterLst.ServiceCounterList.Where(dl => dl.Title == ServiceStrCounterName).FirstOrDefault();
+                        SelectedServiceStrCounter = _serviceCounterLst.ServiceCounterLst.Where(dl => dl.Title == ServiceStrCounterName).FirstOrDefault();
                     }
-                } else if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && (_serviceCounterLst.ServiceCounterList == null)) {
+                } else if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && (_serviceCounterLst.ServiceCounterLst == null)) {
                     ServiceStrCounterName = string.Empty;
                     ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
                     return false;
@@ -354,6 +354,7 @@ namespace CRM.Share.ViewModel {
             try {
                 bool isNoError = SaveResults();
                 if (isNoError) {
+                    ParamIn.bData = UnqualifiedResultData;
                     Run_CloseCommand();
                 }
             } catch (Exception ex) {
@@ -375,7 +376,7 @@ namespace CRM.Share.ViewModel {
                     pRowID = pRowID,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetUnqualifiedRp _u = await _repository.GetUnqualifiedAsync(_rt);
+                GetUnqualifiedRp _u = await __repository.GetUnqualifiedAsync(_rt);
                 if (_u.msg == "OK") {
                     if (_u != null) {
                         UnqualifiedResultData = _u.result;
@@ -490,7 +491,7 @@ namespace CRM.Share.ViewModel {
                 _lst[0] = UnqualifiedResultData;
                 _rt.pLst = _lst;
                 _rt.bActionType = Utils.ParseActionType(ParamIn.bActionType);
-                SetUnqualifiedRp _rp = _repository.SetUnqualified(_rt);
+                SetUnqualifiedRp _rp = __repository.SetUnqualified(_rt);
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Unqualified Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
@@ -628,7 +629,7 @@ namespace CRM.Share.ViewModel {
                         break;
                     //表演門票預訂  RefNo like 'S%'
                     case "showticket":
-                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketInfoDtlView", rowId);
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketDtlView", rowId);
                         break;
                     //導遊預訂  RefNo like 'G%'
                     case "tour":
@@ -697,7 +698,7 @@ namespace CRM.Share.ViewModel {
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-            var response = await Task.Factory.StartNew(() => this._repository.GetBooking(request));
+            var response = await Task.Factory.StartNew(() => this.__repository.GetBooking(request));
             if (response.msg == "OK") {
                 var item = response.wLst?.FirstOrDefault();
                 if (item != null) {
@@ -713,17 +714,17 @@ namespace CRM.Share.ViewModel {
         }
 
         private async Task<UnqualifiedRelatedBookingModel> LoadRelatedBookingRoom(long refRowId) {
-            var request = new GetRoomBookingRefNoByRid_ShareRt() {
+            var request = new GetRoomBookingRefNoForShareRt() {
                 pBookingRoomRid = refRowId,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-            var response = await Task.Factory.StartNew(() => this._repository.GetRoomBookingRefNoByRid(request));
+            var response = await Task.Factory.StartNew(() => this.__repository.GetRoomBookingRefNoForShare(request));
             if (response.msg == "OK") {
                 var item = response.wLst?.FirstOrDefault();
                 if (item != null) {
                     return new UnqualifiedRelatedBookingModel {
-                        RefRowId = item.RowID,
+                        RefRowId = item.wBookingRoomRid,
                         RefNo = item.wRefNo,
                         RefType = "ebookingroom"
                     };
@@ -733,18 +734,18 @@ namespace CRM.Share.ViewModel {
             return null;
         }
 
-        private async Task<UnqualifiedRelatedBookingModel> LoadRelatedHotelRequest(long refRowId) {
-            var request = new GetHotelRequestByRid_ShareRt {
-                pRowId = refRowId,
+        private async Task<UnqualifiedRelatedBookingModel> LoadRelatedHotelRequest(long pHotelRequestRid) {
+            var request = new GetHotelRequestNoForShareRt {
+                pHotelRequestRid = pHotelRequestRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var response = await Task.Factory.StartNew(() => this._repository.GetHotelRequestByRid(request));
+            var response = await Task.Factory.StartNew(() => this.__repository.GetHotelRequestNoForShare(request));
             if (response.msg == "OK") {
                 var item = response.wLst?.FirstOrDefault();
                 if (item != null) {
                     return new UnqualifiedRelatedBookingModel {
-                        RefRowId = item.RowID,
+                        RefRowId = item.wHotelRequestRid,
                         RefNo = item.wRequestNo,
                         RefType = "eHotelRequest"
                     };

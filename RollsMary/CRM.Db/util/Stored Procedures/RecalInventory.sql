@@ -195,9 +195,7 @@ AS
                                     INNER JOIN dbo.eStockMovement sm ON sm.RowID = smd.wStockMovementRid
                                     INNER JOIN #sDataSet_RecalInventory ds ON smd.wItemRid = ds.wItemRid
                                                                               AND (ds.wOutWarehouseRid = sm.wInWarehouseRid
-                                                                                  OR ( ds.wInWarehouseRid = sm.wInWarehouseRid
-                                                                                       AND (ds.wOutWarehouseRid = 0 OR ds.wOutWarehouseRid = sm.wOutWarehouseRid )                                                                                  
-                                                                                      )
+                                                                                  OR ds.wInWarehouseRid = sm.wInWarehouseRid                                                                                       
                                                                                   )
                                                                               AND ds.wPurchaseRid = smi.wPurchaseRid
                            WHERE    smd.wStatus = 'A'
@@ -219,14 +217,15 @@ AS
                                     INNER JOIN dbo.eStockMovementDtl smd ON smd.RowID = smi.wStockMovementDtlRid
                                     INNER JOIN dbo.eStockMovement sm ON sm.RowID = smd.wStockMovementRid
                                     INNER JOIN #sDataSet_RecalInventory ds ON smd.wItemRid = ds.wItemRid
-                                                                              AND ( ( ds.wOutWarehouseRid = sm.wOutWarehouseRid
-                                                                                      AND ( ds.wInWarehouseRid = sm.wInWarehouseRid
-                                                                                            OR ds.wInWarehouseRid = 0
-                                                                                          )
-                                                                                    )
-                                                                                    OR ( ds.wInWarehouseRid = sm.wOutWarehouseRid
-                                                                                       )
-                                                                                  )
+                                                                              --AND ( ( ds.wOutWarehouseRid = sm.wOutWarehouseRid
+                                                                              --        AND ( ds.wInWarehouseRid = sm.wInWarehouseRid
+                                                                              --              OR ds.wInWarehouseRid = 0
+                                                                              --            )
+                                                                              --      )
+                                                                              --      OR ( ds.wInWarehouseRid = sm.wOutWarehouseRid
+                                                                              --         )
+                                                                              --    )
+                                                                              AND (ds.wOutWarehouseRid = sm.wOutWarehouseRid OR ds.wInWarehouseRid = sm.wOutWarehouseRid ) 
                                                                               AND ds.wPurchaseRid = smi.wPurchaseRid
                            WHERE    smd.wStatus = 'A'
                                     AND sm.wStatus = 'A'
@@ -380,8 +379,7 @@ AS
                         FROM    #sDataSet_RecalInventory_Result ri_result
                         WHERE   ri_result.wQty < 0 )
                 BEGIN			 
-                    ;
-                    SET @pErrMsg=dbo.fnGetErroMsg('2007','zh-TW');
+                    SET @pErrMsg=dbo.fnGetErrorMsg('2007','zh-TW');
                     THROW 50001, @pErrMsg, 1;
                 END;
 

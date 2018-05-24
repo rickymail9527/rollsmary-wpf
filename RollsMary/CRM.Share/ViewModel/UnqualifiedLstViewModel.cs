@@ -215,7 +215,7 @@ namespace CRM.Share.ViewModel {
                 __spvm.Reset();
             }
 
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -227,6 +227,7 @@ namespace CRM.Share.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __ucPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -235,7 +236,7 @@ namespace CRM.Share.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = UnqualifiedLstResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.CRM_UNQUALIFIEDLST };
             CreatePopup(typeof(UnqualifiedDtlView), "", _param, true, ActionType.INSERT);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         private ICommand __editGrid;
@@ -359,7 +360,12 @@ namespace CRM.Share.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

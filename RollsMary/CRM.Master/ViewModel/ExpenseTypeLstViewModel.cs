@@ -79,14 +79,8 @@ namespace CRM.Master.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __key1 = "";
-            __statusKey2 = ' ';
-            __txt1 = "";
-            __txt2 = "";
-            LoadExpenseTypeData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -101,6 +95,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __key1 = __spvm.UcList1VM.Key;
             __statusKey2 = char.Parse(__spvm.UcList2VM.Key);
             __txt1 = __spvm.wText1;
@@ -116,9 +111,7 @@ namespace CRM.Master.ViewModel {
 
             CreatePopup(typeof(ExpenseTypeDtlView), "", _param, true, ActionType.UPDATE);
 
-            LoadExpenseTypeData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -177,9 +170,12 @@ namespace CRM.Master.ViewModel {
                 rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
-                _repository.SetExpenseType(rt, ActionType.DELETE);
+                var _rp = _repository.SetExpenseType(rt, ActionType.DELETE);
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Expense Type ", ParamIn.bActionType.ToString(), _rp.msg));
+                }
             } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Delete", ex.Message));
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Expense Type Delete", ex.Message));
             } finally {
                 IsBusy = false;
             }
@@ -409,7 +405,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadExpenseTypeData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadExpenseTypeData();
+                    }
+
                     break;
             }
         }

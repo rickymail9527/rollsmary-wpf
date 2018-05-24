@@ -1119,8 +1119,8 @@ namespace RollsMary.Data.Infos {
                     List<GetRollEnq_GrpResult> _rslt = null;
 
                     _spDbCtx.CommandTimeout = 600;
-                    _rslt = _spDbCtx.GetRollEnq_Grp(pAgentCodeIn, pCompStr, pStartDate, pEndDate, pYearMth,
-                                                    pRollingAmt, pShowLevel, pLineGrp, pRtnCur, pLocationGrp, null, null, null, null, pChipType)
+                    _rslt = _spDbCtx.GetRollEnq_Grp(pAgentCodeIn, pCompStr, "", pStartDate, pEndDate, pYearMth,
+                                                    pRollingAmt, pShowLevel, pLineGrp, pRtnCur, pLocationGrp, null, null, null, null, pChipType, "", "N")
                                                     .Where(w => pRecType == "" || w.wRecType == pRecType).ToList();
                     return _rslt;
                 } catch (Exception _ex) {
@@ -1141,7 +1141,7 @@ namespace RollsMary.Data.Infos {
                     _spDbCtx.CommandTimeout = 600;
                     List<GetRollEnqResult> _rslt = null;
 
-                    _rslt = _spDbCtx.GetRollEnq(pAgentCodeIn, pCompStr, pFromDate, pToDate, pYearMth, pRollingAmt, pLineGrp, pRtnCur, pLocationGrp, null, null, null, null, pChipType)
+                    _rslt = _spDbCtx.GetRollEnq(pAgentCodeIn, pCompStr, "", pFromDate, pToDate, pYearMth, pRollingAmt, pLineGrp, pRtnCur, pLocationGrp, null, null, null, null, pChipType, "N")
                         .Where(w => pRecType == "" || w.wRecType == pRecType).ToList();
 
                     return _rslt;
