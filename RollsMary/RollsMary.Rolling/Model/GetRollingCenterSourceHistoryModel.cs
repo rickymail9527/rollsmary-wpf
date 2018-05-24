@@ -118,6 +118,16 @@ namespace RollsMary.Rolling.Model {
             }
         }
 
+        private decimal _wTotSetAmt;
+        public decimal wTotSetAmt {
+            get { return _wTotSetAmt; }
+            set {
+                _wTotSetAmt = value;
+                OnPropertyChanged("wTotSetAmt");
+            }
+        }
+
+
         private decimal _wRollingKey;
         public decimal wRollingKey {
             get { return _wRollingKey; }

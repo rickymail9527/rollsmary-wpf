@@ -341,11 +341,13 @@ namespace RollsMary.Rolling.ViewModel {
             set {
                 //wRollCombo = value.wChipCode + "|" + value.wCurrCode;
                 //if (selectedRollTran == value) return;
-
+                curBatchGuid = "";
                 if (value != null && value != _selectedRollTran) {
                     GetRollTranDtlListData(value.wTranNo);
                     if (!string.IsNullOrEmpty(value.wBatchGuid)) {
                         VisRollingKey = Visibility.Collapsed;
+                        VisAddCapital = Visibility.Collapsed;
+                        curBatchGuid = value.wBatchGuid;
                         if (IsEnableRollService == "Y") VisEditRollSer = Visibility.Visible;
                         value.wCanCheckout = false;
                     } else {
@@ -944,6 +946,14 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private string _curBatchGuid;
+        public string curBatchGuid {
+            get { return _curBatchGuid; }
+            set {
+                Set(() => curBatchGuid, ref _curBatchGuid, value);
+            }
+        }
+
         private bool _isAllSelectRollModeComp;
         public bool isAllSelectRollModeComp {
             get { return _isAllSelectRollModeComp; }
@@ -1100,7 +1110,7 @@ namespace RollsMary.Rolling.ViewModel {
             get { return _wSetType; }
             set {
                 Set(() => wSetType, ref _wSetType, value);
-                if (wSetType) {
+                if (wSetType && string.IsNullOrEmpty(curBatchGuid)) {
                     VisAddCapital = Visibility.Visible;
                     VisSumAmount = Visibility.Collapsed;
                 } else {

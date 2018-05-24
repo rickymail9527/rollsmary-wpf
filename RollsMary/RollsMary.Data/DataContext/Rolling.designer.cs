@@ -30700,7 +30700,7 @@ namespace RollsMary.Data.DataContext.RollingContext
 		
 		private string _wIsReturn;
 		
-		private System.Nullable<decimal> _wTotSetAmt1;
+		private System.Nullable<decimal> _wMarkerOutStanding;
 		
 		public GetRollingCenterSourceHistoryResult()
 		{
@@ -31122,18 +31122,18 @@ namespace RollsMary.Data.DataContext.RollingContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotSetAmt1", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wTotSetAmt1
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarkerOutStanding", DbType="Decimal(19,4)")]
+		public System.Nullable<decimal> wMarkerOutStanding
 		{
 			get
 			{
-				return this._wTotSetAmt1;
+				return this._wMarkerOutStanding;
 			}
 			set
 			{
-				if ((this._wTotSetAmt1 != value))
+				if ((this._wMarkerOutStanding != value))
 				{
-					this._wTotSetAmt1 = value;
+					this._wMarkerOutStanding = value;
 				}
 			}
 		}

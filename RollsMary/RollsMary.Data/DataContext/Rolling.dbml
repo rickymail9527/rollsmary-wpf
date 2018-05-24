@@ -2606,7 +2606,7 @@
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wIsReturn" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wTotSetAmt1" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMarkerOutStanding" Type="System.Decimal" DbType="Decimal(19,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -30379,6 +30379,9 @@ namespace RollsMary.Rolling.RollingService {
         private bool wIsSelectedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wMarkerOutStandingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -30395,9 +30398,6 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTotSetAmtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wTotSetAmt1Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTranTypeField;
@@ -30663,6 +30663,19 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wMarkerOutStanding {
+            get {
+                return this.wMarkerOutStandingField;
+            }
+            set {
+                if ((this.wMarkerOutStandingField.Equals(value) != true)) {
+                    this.wMarkerOutStandingField = value;
+                    this.RaisePropertyChanged("wMarkerOutStanding");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wRefNo {
             get {
                 return this.wRefNoField;
@@ -30736,19 +30749,6 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.wTotSetAmtField.Equals(value) != true)) {
                     this.wTotSetAmtField = value;
                     this.RaisePropertyChanged("wTotSetAmt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wTotSetAmt1 {
-            get {
-                return this.wTotSetAmt1Field;
-            }
-            set {
-                if ((this.wTotSetAmt1Field.Equals(value) != true)) {
-                    this.wTotSetAmt1Field = value;
-                    this.RaisePropertyChanged("wTotSetAmt1");
                 }
             }
         }

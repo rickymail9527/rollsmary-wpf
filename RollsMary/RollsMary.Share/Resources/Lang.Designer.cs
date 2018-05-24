@@ -29733,11 +29733,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已還原.
+        /// </summary>
+        public static string txtHasReturn {
+            get {
+                return ResourceManager.GetString("txtHasReturn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已還原金額.
         /// </summary>
         public static string txtHasReturnAmount {
             get {
                 return ResourceManager.GetString("txtHasReturnAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 還原金額(萬).
+        /// </summary>
+        public static string txtHasReturnAmountM {
+            get {
+                return ResourceManager.GetString("txtHasReturnAmountM", resourceCulture);
             }
         }
         
@@ -37456,6 +37474,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 未提取.
+        /// </summary>
+        public static string txtNotFundOutProcess {
+            get {
+                return ResourceManager.GetString("txtNotFundOutProcess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不顯示HOLD佣.
         /// </summary>
         public static string txtNotHoldCommission {
@@ -44600,6 +44627,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRollingTotalByCurrency {
             get {
                 return ResourceManager.GetString("txtRollingTotalByCurrency", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼總額(萬).
+        /// </summary>
+        public static string txtRollingTotalM {
+            get {
+                return ResourceManager.GetString("txtRollingTotalM", resourceCulture);
             }
         }
         

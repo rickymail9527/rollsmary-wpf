@@ -104,6 +104,15 @@ namespace RollsMary.Rolling.ViewModel {
             set { Set(() => VisICRSource, ref _VisICRSource, value); }
         }
 
+        private decimal _wTotalRollingAmt = 0;
+
+        public decimal wTotalRollingAmt {
+            get { return _wTotalRollingAmt; }
+            set {
+                Set(() => wTotalRollingAmt, ref _wTotalRollingAmt, value);
+            }
+        }
+
         private decimal _wDrawAmount = 0;
 
         public decimal wDrawAmount {
@@ -113,6 +122,16 @@ namespace RollsMary.Rolling.ViewModel {
                 SetAmount();
             }
         }
+
+        private decimal _wTotalSourceAmt = 0;
+
+        public decimal wTotalSourceAmt {
+            get { return _wTotalSourceAmt; }
+            set {
+                Set(() => wTotalSourceAmt, ref _wTotalSourceAmt, value);
+            }
+        }
+
 
         private decimal _wCashAmt = 0;
 
@@ -1422,7 +1441,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void SetAgent(GetRollingCentreAgentInfoResult pRecord) {
 
-            IsBusy = true;
+            // IsBusy = true;
             wRollCombo = pRecord.wChipCode + "|" + pRecord.wCurrCode;
             UcCompanyCurrVM.wCurrCode = pRecord.wCurrCode;
             RateType = pRecord.wRateType;
@@ -1437,7 +1456,7 @@ namespace RollsMary.Rolling.ViewModel {
             // LoadCardDtl(_a.wLst.FirstOrDefault().wBatchGuid);
 
             //}
-            IsBusy = false;
+            // IsBusy = false;
         }
 
         private async void LoadHistory(string pBatchGuid) {
@@ -1466,7 +1485,8 @@ namespace RollsMary.Rolling.ViewModel {
                                 wAgentCode_Display = cl.First().wAgentCode_Display,
                                 wCurrCode = cl.First().wCurrCode,
                                 wAmount = cl.Sum(c => c.wAmount),
-                                wStatus = cl.First().wStatus
+                                wStatus = cl.First().wStatus,
+                                wTotSetAmt = cl.Sum(c => c.wTotSetAmt)
                             }).ToList();
 
                     foreach (var item in _Rst) {
@@ -1476,6 +1496,7 @@ namespace RollsMary.Rolling.ViewModel {
                             wGuid = item.wGuid ?? "",
                             wAmount = item.wAmount,
                             wType = GetChipSourceTypeString(item.wGuid),
+                            wTotSetAmt = item.wTotSetAmt,
                             wStatus = item.wStatus
 
                         });
@@ -2127,22 +2148,12 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void SelectedCardData_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
 
-            //to do checking
 
             GetRollTranDtlByTranNoResult SelectData = ((GetRollTranDtlByTranNoResult)sender);
 
             switch (e.PropertyName) {
                 case "wRolling":
-
-
-
-                    break;
-                case "wCapitalAmt":
-                case "wCashAmt":
-                case "wMIOUAmt":
-                case "wIOUAmt":
-                case "wCIOUAmt":
-
+                    SetRollingAmount();
                     break;
                 case "wCardCode":
                     if (CardListData.Where(x => x.wCardCode == SelectData.wCardCode).Count() > 1) {
@@ -2434,6 +2445,7 @@ namespace RollsMary.Rolling.ViewModel {
             wIOUAmt = 0;
             wCIOUAmt = 0;
             wMIOUAmt = 0;
+            wTotalSourceAmt = 0;
 
             OnSwitchEditCommand();
         }
@@ -2454,6 +2466,13 @@ namespace RollsMary.Rolling.ViewModel {
 
             wMIOUAmt = IOULst.Where(x => x.wSourceType == "MTHINT").Select(x => x.wAmount).Sum();
 
+            wTotalSourceAmt = wCashAmt + wCapitalAmt + wIOUAmt + wCIOUAmt + wMIOUAmt;
+        }
+
+        private void SetRollingAmount() {
+            wTotalRollingAmt = 0;
+            if (CardListData.Count > 0)
+                wTotalRollingAmt = CardListData.Select(x => x.wRolling).Sum();
 
         }
 

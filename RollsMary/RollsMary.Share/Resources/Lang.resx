@@ -27514,5 +27514,19 @@
   <data name="txtHasVotedAmount" xml:space="preserve">
     <value>已取消金額</value>
   </data>
-
+  <data name="txtHasReturn" xml:space="preserve">
+    <value>已還原</value>
+  </data>
+  
+<data name="txtHasReturnAmountM" xml:space="preserve">
+    <value>還原金額(萬)</value>
+  </data>
+  
+  <data name="txtNotFundOutProcess" xml:space="preserve">
+    <value>未提取</value>
+  </data>
+  
+<data name="txtRollingTotalM" xml:space="preserve">
+    <value>轉碼總額(萬)</value>
+  </data>
 </root>
