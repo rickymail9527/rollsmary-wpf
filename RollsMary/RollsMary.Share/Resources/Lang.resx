@@ -27400,4 +27400,10 @@
   <data name="txtUnReturnM" xml:space="preserve">
     <value>(未回M)</value>
   </data>
+  <data name="ActionType_CASH_IN" xml:space="preserve">
+    <value>存點</value>
+  </data>
+  <data name="ActionType_CASH_OUT" xml:space="preserve">
+    <value>提點</value>
+  </data>
 </root>

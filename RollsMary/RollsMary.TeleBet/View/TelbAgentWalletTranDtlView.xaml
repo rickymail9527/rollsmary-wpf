@@ -45,7 +45,7 @@
                         <RowDefinition Height="35" />
                         <RowDefinition Height="35" />
                         <RowDefinition Height="35" />
-                        <RowDefinition Height="35" />
+                        <RowDefinition Height="0" />
                         <RowDefinition Height="70" />
                         <RowDefinition Height="35" />
                     </Grid.RowDefinitions>
@@ -228,11 +228,12 @@
                         </Border>
                     </Border>
 
-                    <!--  金額  -->
+                    <!--  金額  Lst和Dtl的的金額(萬) 隱藏掉.20180524  -->
                     <Border
                         Grid.Row="7"
                         Grid.Column="0"
-                        Style="{StaticResource BorderStyle_LeftTop}">
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="Hidden">
                         <Border Style="{StaticResource BorderStyle_Label}">
                             <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.global_txtAmount10k}" />
                         </Border>
@@ -240,7 +241,8 @@
                     <Border
                         Grid.Row="7"
                         Grid.Column="1"
-                        Style="{StaticResource BorderStyle_LeftTop}">
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="Hidden">
                         <Border Style="{StaticResource BorderStyle_OddRow}">
                             <TextBox
                                 Width="100"
