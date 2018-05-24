@@ -27412,4 +27412,7 @@
   <data name="txtTotalOverdueMarker" xml:space="preserve">
     <value>總過期M</value>
   </data>
+  <data name="txtPosOutOfRange" xml:space="preserve">
+    <value>坐標超出範圍</value>
+  </data>
 </root>

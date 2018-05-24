@@ -39690,6 +39690,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 坐標超出範圍.
+        /// </summary>
+        public static string txtPosOutOfRange {
+            get {
+                return ResourceManager.GetString("txtPosOutOfRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 預計距離下次入場天數.
         /// </summary>
         public static string txtPredictNextCheckIn {
