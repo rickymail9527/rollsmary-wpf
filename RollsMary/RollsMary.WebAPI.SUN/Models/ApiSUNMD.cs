@@ -444,6 +444,22 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string pUsrId { get; set; }
     }
 
+    public class SetAppointDinnerRt {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "theme")]
+        public string wTheme { get; set; }
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
+        [JsonProperty(PropertyName = "updUsrId")]
+        public long wUpdBy { get; set; }
+    }
+
+    public class GetAppointDinnerRt {
+        [JsonProperty(PropertyName = "refID")]
+        public long RowID { get; set; }
+    }
+
     #endregion
 
     #region Response Models
@@ -592,6 +608,16 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class GetTeamListRp : SUNMDApiResponseBase {
         [JsonProperty("result")]
         public List<GetTeamListResultModel> wResult { get; set; }
+    }
+
+    public class SetAppointDinnerRp : SUNMDApiResponseBase {
+        [JsonProperty("result")]
+        public SetAppointDinnerResultModel wResult { get; set; }
+    }
+
+    public class GetAppointDinnerRp : SUNMDApiResponseBase {
+        [JsonProperty("result")]
+        public GetAppointDinnerResultModel wResult { get; set; }
     }
     #endregion
 
@@ -1627,6 +1653,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wUpdBy { get; set; }
         [JsonProperty(PropertyName = "userCName")]
         public string wUpdByCName { get; set; }
+        [JsonProperty(PropertyName = "sorting")]
+        public int wSorting { get; set; }
     }
 
     public class GetManagementCategoryResultModel {
@@ -1647,6 +1675,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wTypeName { get; set; }
         [JsonProperty(PropertyName = "mdContactCategoryName")]
         public string wMDContactCategoryName { get; set; }
+        [JsonProperty(PropertyName = "sorting")]
+        public int wSorting { get; set; }
 
     }
 
@@ -1662,6 +1692,47 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty("tempGroup")]
         public string wTeamGroupID { get; set; }
     }
+
+    public class SetAppointDinnerResultModel {
+        [JsonProperty("refID")]
+        public long RowID { get; set; }
+    }
+
+    public class GetAppointDinnerResultModel {
+        [JsonProperty("agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty("agentCodeDisplay")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty("agentCName")]
+        public string wAgentCName { get; set; }
+
+        [JsonProperty("nickName")]
+        public string wAgentNickName { get; set; }
+
+        [JsonProperty("mdBossCName")]
+        public string wMDBossCName { get; set; }
+
+        [JsonProperty("mdBossNickName")]
+        public string wMDBossNickName { get; set; }
+
+        [JsonProperty("agentType")]
+        public string wAgentType { get; set; }
+
+        [JsonProperty("theme")]
+        public string wTheme { get; set; }
+
+        [JsonProperty("remark")]
+        public string wRemark { get; set; }
+
+        [JsonProperty("refRidUpdUsrId")]
+        public System.Nullable<long> wRefRIDUpdUsrId { get; set; }
+
+        [JsonProperty("refRidUpdUsrCName")]
+        public string wRefRIDUpdUsrCName { get; set; }
+    }
+
     #endregion
 
 }
