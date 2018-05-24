@@ -18331,6 +18331,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 指定飯局.
+        /// </summary>
+        public static string txtAppointDinner {
+            get {
+                return ResourceManager.GetString("txtAppointDinner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 指定飯局概況.
+        /// </summary>
+        public static string txtAppointDinnerOverview {
+            get {
+                return ResourceManager.GetString("txtAppointDinnerOverview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 預約.
         /// </summary>
         public static string txtAppointment {

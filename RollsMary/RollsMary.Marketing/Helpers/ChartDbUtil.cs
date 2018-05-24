@@ -573,7 +573,43 @@ namespace RollsMary.Marketing.Helpers {
 
                         }
                         break;
+                    case MDChartGroupType.APPOINTDINNER:
+                        _summaryList = new Dictionary<string, List<GetMD_AgentDataAnalysisV2Result>>();
+                        _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
 
+                        foreach (MDChartAppointDinner _item in Enum.GetValues(typeof(MDChartAppointDinner))) {
+                            _summaryList.Add(_item.ToString(), _dataList.Where(s => s.wGroupCode == _item.ToString()).ToList());
+                        }
+
+                        foreach (string Key in _summaryList.Keys) {
+                            if (_summaryList[Key] != null && _summaryList[Key].Count() > 0) {
+                                _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0);
+                                _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                                _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
+                                switch ((MDChartAppointDinner)Enum.Parse(typeof(MDChartAppointDinner), Key)) {
+                                    case MDChartAppointDinner.FINISHED:
+                                        _pointName = Lang.Action_Complete;
+                                        break;
+                                    case MDChartAppointDinner.UNFINISHED:
+                                        _pointName = Lang.txtInComplete;
+                                        break;
+                                }
+
+                                _pieList.Add(new ChartPieModel() {
+                                    wPercent = (_totalValue == 0) ? 1 : _percentValue,
+                                    wPointName = _pointName,
+                                    wSubDesc = string.Format("{0:P0} " + Environment.NewLine + _pointName + "數: {1}", 
+                                    (_totalValue == 0) ? 0 : _percentValue / _totalValue,
+                                    (_totalValue == 0) ? 1 : _percentValue
+                                    ),
+                                    wGroupTypeCode = MDChartGroupType.APPOINTDINNER.ToString() + Key,
+                                    wGroupAgentList = _agentList
+                                });
+                            }
+                        }
+
+                        break;
 
                     default:
                         switch (pPercentBy) {

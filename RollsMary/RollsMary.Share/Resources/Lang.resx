@@ -27370,4 +27370,10 @@
   <data name="txtThisMonthReturnMComm" xml:space="preserve">
     <value>本月回M率</value>
   </data>
+  <data name="txtAppointDinner" xml:space="preserve">
+    <value>指定飯局</value>
+  </data>
+  <data name="txtAppointDinnerOverview" xml:space="preserve">
+    <value>指定飯局概況</value>
+  </data>
 </root>
