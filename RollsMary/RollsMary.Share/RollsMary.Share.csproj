@@ -145,6 +145,7 @@
     <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
     <Compile Include="Global\OptionLst\RateTypeOption.cs" />
     <Compile Include="Global\OptionLst\RelationOptLst.cs" />
+    <Compile Include="Global\OptionLst\RollingCentreDtlStatusLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreTranTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollRefNoTypeOptLst.cs" />

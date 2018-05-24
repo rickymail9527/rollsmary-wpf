@@ -30334,6 +30334,9 @@ namespace RollsMary.Rolling.RollingService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeIn_OrgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -30370,6 +30373,9 @@ namespace RollsMary.Rolling.RollingService {
         private string wGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsReturnField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool wIsSelectedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -30389,6 +30395,9 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTotSetAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotSetAmt1Field;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTranTypeField;
@@ -30454,6 +30463,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn_Org {
+            get {
+                return this.wAgentCodeIn_OrgField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeIn_OrgField, value) != true)) {
+                    this.wAgentCodeIn_OrgField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn_Org");
                 }
             }
         }
@@ -30615,6 +30637,19 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsReturn {
+            get {
+                return this.wIsReturnField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsReturnField, value) != true)) {
+                    this.wIsReturnField = value;
+                    this.RaisePropertyChanged("wIsReturn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool wIsSelected {
             get {
                 return this.wIsSelectedField;
@@ -30701,6 +30736,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.wTotSetAmtField.Equals(value) != true)) {
                     this.wTotSetAmtField = value;
                     this.RaisePropertyChanged("wTotSetAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotSetAmt1 {
+            get {
+                return this.wTotSetAmt1Field;
+            }
+            set {
+                if ((this.wTotSetAmt1Field.Equals(value) != true)) {
+                    this.wTotSetAmt1Field = value;
+                    this.RaisePropertyChanged("wTotSetAmt1");
                 }
             }
         }
@@ -31649,9 +31697,6 @@ namespace RollsMary.Rolling.RollingService {
         private string wBatchGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wBatchGuid1Field;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCardCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -31662,6 +31707,9 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsLocalCapitalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsSkipNationField;
@@ -31725,19 +31773,6 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wBatchGuid1 {
-            get {
-                return this.wBatchGuid1Field;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wBatchGuid1Field, value) != true)) {
-                    this.wBatchGuid1Field = value;
-                    this.RaisePropertyChanged("wBatchGuid1");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCardCode {
             get {
                 return this.wCardCodeField;
@@ -31785,6 +31820,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsLocalCapital {
+            get {
+                return this.wIsLocalCapitalField;
+            }
+            set {
+                if ((this.wIsLocalCapitalField.Equals(value) != true)) {
+                    this.wIsLocalCapitalField = value;
+                    this.RaisePropertyChanged("wIsLocalCapital");
                 }
             }
         }

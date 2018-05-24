@@ -27490,5 +27490,29 @@
   <data name="msgRequireChipAndCurrCode" xml:space="preserve">
     <value>請先選擇出碼類及貨幣</value>
   </data>
-  
+  <data name="txtTotSetAmtM" xml:space="preserve">
+    <value>還款金額(萬)</value>
+  </data>
+  <data name="txtTotSetAmtM" xml:space="preserve">
+    <value>還款金額(萬)</value>
+  </data>
+  <data name="txtTotSetAmtStatus" xml:space="preserve">
+    <value>還款狀態</value>
+  </data>
+  <data name="txtNotReturn" xml:space="preserve">
+    <value>未還款</value>
+  </data>
+ <data name="txtHasReturnIOU" xml:space="preserve">
+    <value>有還款</value>
+  </data>
+<data name="txtHasReturnAmount" xml:space="preserve">
+    <value>已還原金額</value>
+  </data>
+  <data name="txtHasNotReturnAmount" xml:space="preserve">
+    <value>未還原金額</value>
+  </data>
+  <data name="txtHasVotedAmount" xml:space="preserve">
+    <value>已取消金額</value>
+  </data>
+
 </root>

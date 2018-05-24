@@ -29688,6 +29688,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 未還原金額.
+        /// </summary>
+        public static string txtHasNotReturnAmount {
+            get {
+                return ResourceManager.GetString("txtHasNotReturnAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 未有旅程.
         /// </summary>
         public static string txtHasNoTrip {
@@ -29724,11 +29733,38 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已還原金額.
+        /// </summary>
+        public static string txtHasReturnAmount {
+            get {
+                return ResourceManager.GetString("txtHasReturnAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 有還款.
+        /// </summary>
+        public static string txtHasReturnIOU {
+            get {
+                return ResourceManager.GetString("txtHasReturnIOU", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已有旅程.
         /// </summary>
         public static string txtHasTrip {
             get {
                 return ResourceManager.GetString("txtHasTrip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已取消金額.
+        /// </summary>
+        public static string txtHasVotedAmount {
+            get {
+                return ResourceManager.GetString("txtHasVotedAmount", resourceCulture);
             }
         }
         
@@ -37479,6 +37515,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNotPlaceIn {
             get {
                 return ResourceManager.GetString("txtNotPlaceIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未還款.
+        /// </summary>
+        public static string txtNotReturn {
+            get {
+                return ResourceManager.GetString("txtNotReturn", resourceCulture);
             }
         }
         
@@ -51227,6 +51272,24 @@ namespace RollsMary.Share.Resources {
         public static string txtTotSetAmtHKD10K {
             get {
                 return ResourceManager.GetString("txtTotSetAmtHKD10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 還款金額(萬).
+        /// </summary>
+        public static string txtTotSetAmtM {
+            get {
+                return ResourceManager.GetString("txtTotSetAmtM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 還款狀態.
+        /// </summary>
+        public static string txtTotSetAmtStatus {
+            get {
+                return ResourceManager.GetString("txtTotSetAmtStatus", resourceCulture);
             }
         }
         

@@ -136,7 +136,8 @@ namespace RollsMary.Store.ViewModel {
                     UcAgentVM.wAgentCodeIn = ((FinancialCentreModel)ParamIn).bAgentCodeIn;
 
 
-                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
+                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2"
+                            || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "ROLLCENTERDTL") {
                         UcAgentVM.wIsEnabled = true;
                     } else {
                         UcAgentVM.wIsEnabled = false;
@@ -146,6 +147,7 @@ namespace RollsMary.Store.ViewModel {
 
 
                 wRollingBatchGuid = ((FinancialCentreModel)ParamIn).wRollingBatchGuid;
+                wAgentCodeIn_Org = ((FinancialCentreModel)ParamIn).wAgentCodeIn_Org;
                 __DisplayType = ((FinancialCentreModel)ParamIn).pDisplayType;
                 __DisplayModel = FinancialDisplayLst.Options.Where(q => q.DisplayType == __DisplayType).FirstOrDefault();
 
@@ -1061,6 +1063,11 @@ namespace RollsMary.Store.ViewModel {
 
         private string __wRollingBatchGuid;
         public string wRollingBatchGuid { get { return __wRollingBatchGuid; } set { Set(() => wRollingBatchGuid, ref __wRollingBatchGuid, value); } }
+
+        private string __wAgentCodeIn_Org;
+        public string wAgentCodeIn_Org { get { return __wAgentCodeIn_Org; } set { Set(() => wAgentCodeIn_Org, ref __wAgentCodeIn_Org, value); } }
+
+
 
         private string __isEasyBetNewFlow;
         public string IsEastBetNewFlow { get { return __isEasyBetNewFlow; } set { Set(() => IsEastBetNewFlow, ref __isEasyBetNewFlow, value); } }
@@ -2741,6 +2748,7 @@ namespace RollsMary.Store.ViewModel {
                 pTM.wRateBase = !Vis_ChipRtnRateType ? 'D' : ChipRtnRateType.First();
                 pTM.wCanVoid = FinancialServiceType == "TRANSFER" ? 'N' : 'Y';
                 pTM.wRollingBatchGuid = wRollingBatchGuid;
+                pTM.wAgentCodeIn_Org = wAgentCodeIn_Org;
 
                 if (Vis_WithStore && IsWithStore) {
                     pTM.wWithStore = 'Y';

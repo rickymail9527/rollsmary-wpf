@@ -98,6 +98,12 @@ namespace RollsMary.Rolling.ViewModel {
             set { Set(() => VisPlayType, ref _VisPlayType, value); }
         }
 
+        private bool _VisICRSource = true;
+        public bool VisICRSource {
+            get { return _VisICRSource; }
+            set { Set(() => VisICRSource, ref _VisICRSource, value); }
+        }
+
         private decimal _wDrawAmount = 0;
 
         public decimal wDrawAmount {
@@ -451,6 +457,7 @@ namespace RollsMary.Rolling.ViewModel {
             set {
                 Set(() => RateType, ref _RateType, value);
                 AllowWithDraw = (RateType == "D");
+                VisICRSource = (RateType == "D");
             }
         }
 
@@ -727,7 +734,11 @@ namespace RollsMary.Rolling.ViewModel {
             }
             set {
                 // Set(() => SelectedGetRollingCenterLst_CR, ref _SelectedGetRollingCenterLst_CR, value);
-                LoadHistoryDtlByType("CASH", value);
+                if (value != null && value != new GetRollingCenterSourceHistoryModel()) {
+                    LoadHistoryDtlByType("CASH", value);
+                    HideColumns = "0";
+                }
+
             }
 
         }
@@ -783,7 +794,10 @@ namespace RollsMary.Rolling.ViewModel {
             }
             set {
                 // Set(() => SelectedGetRollingCenterLst_IOU, ref _SelectedGetRollingCenterLst_IOU, value);
-                LoadHistoryDtlByType("EIOU", value);
+                if (value != null && value != new GetRollingCenterSourceHistoryResult()) {
+                    LoadHistoryDtlByType("EIOU", value);
+                    HideColumns = "";
+                }
             }
 
         }
@@ -811,7 +825,10 @@ namespace RollsMary.Rolling.ViewModel {
             }
             set {
                 //Set(() => SelectedGetRollingCenterLst_FOU, ref _SelectedGetRollingCenterLst_FOU, value);
-                LoadHistoryDtlByType("FIOU", value);
+                if (value != null && value != new GetRollingCenterSourceHistoryResult()) {
+                    LoadHistoryDtlByType("FIOU", value);
+                    HideColumns = "";
+                }
             }
 
         }
@@ -850,6 +867,7 @@ namespace RollsMary.Rolling.ViewModel {
                 VisCardDtl = Visibility.Visible;
 
                 GetRollTranDtlListData(value.wRefNo);
+                SelectedCardCode = value.wCardCode;
                 // }
             }
         }
@@ -971,8 +989,20 @@ namespace RollsMary.Rolling.ViewModel {
         private bool _IsDtlBusy;
         public bool IsDtlBusy { get { return _IsDtlBusy; } set { Set(() => IsDtlBusy, ref _IsDtlBusy, value); } }
 
+        private string _HideColumns;
+        public string HideColumns { get { return _HideColumns; } set { Set(() => HideColumns, ref _HideColumns, value); } }
 
+        private bool _IsBusy3;
+        public bool IsBusy3 { get { return _IsBusy3; } set { Set(() => IsBusy3, ref _IsBusy3, value); } }
 
+        private bool _IsBusy4;
+        public bool IsBusy4 { get { return _IsBusy4; } set { Set(() => IsBusy4, ref _IsBusy4, value); } }
+
+        private bool _IsBusy5;
+        public bool IsBusy5 { get { return _IsBusy5; } set { Set(() => IsBusy5, ref _IsBusy5, value); } }
+
+        private string _SelectedCardCode;
+        public string SelectedCardCode { get { return _SelectedCardCode; } set { Set(() => SelectedCardCode, ref _SelectedCardCode, value); } }
 
         #endregion
 
@@ -1256,7 +1286,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         private async void LoadAgentExt(string AgentCodeIn) {
             try {
-                IsBusy = true;
+                //IsBusy = true;
                 GetAgentExtByAgentCodeInRt _rt = new GetAgentExtByAgentCodeInRt() {
                     pAgentCodeIn = AgentCodeIn
                 };
@@ -1286,7 +1316,7 @@ namespace RollsMary.Rolling.ViewModel {
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
             } finally {
-                IsBusy = false;
+                //IsBusy = false;
             }
         }
 
@@ -1328,6 +1358,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         private async void LoadAgentInfo(string pAgentCodeIn, string pBatchGuid, string pRefNo,
                 char pStatus, string pType) {
+            IsBusy = true;
             try {
 
                 IsEnablePlayType = true;
@@ -1348,6 +1379,7 @@ namespace RollsMary.Rolling.ViewModel {
                 GetRollingCentreAgentInfoRp _a = await _repository.GetRollingCentreAgentInfoAsync(_rt);
                 if (_a.msg == "OK" && _a.wRecordCount > 0) {
                     //IsEnableAgentInfo = false;
+                    IsBusy = false;
 
                     List<GetRollingCentreAgentInfoResult> _list = new List<GetRollingCentreAgentInfoResult>();
                     foreach (var item in _a.wLst) {
@@ -1370,6 +1402,8 @@ namespace RollsMary.Rolling.ViewModel {
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + ex.Message);
+            } finally {
+                IsBusy = false;
             }
 
         }
@@ -1388,7 +1422,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         private void SetAgent(GetRollingCentreAgentInfoResult pRecord) {
 
-
+            IsBusy = true;
             wRollCombo = pRecord.wChipCode + "|" + pRecord.wCurrCode;
             UcCompanyCurrVM.wCurrCode = pRecord.wCurrCode;
             RateType = pRecord.wRateType;
@@ -1403,10 +1437,11 @@ namespace RollsMary.Rolling.ViewModel {
             // LoadCardDtl(_a.wLst.FirstOrDefault().wBatchGuid);
 
             //}
+            IsBusy = false;
         }
 
         private async void LoadHistory(string pBatchGuid) {
-
+            //  IsBusy2 = true;
             try {
 
                 GetRollingCenterSourceHistoryRt _rt = new GetRollingCenterSourceHistoryRt() {
@@ -1423,14 +1458,15 @@ namespace RollsMary.Rolling.ViewModel {
 
                     //CASH & ECHIP_B
                     List<GetRollingCenterSourceHistoryModel> chipmodelLst = new List<GetRollingCenterSourceHistoryModel>();
-                    var _Rst = GetRollingCenterSourceHistoryRst.Where(x => x.wStatus == 'C' && (x.wType == "CASH" || x.wType == "ECHIP_B"))
-                            .GroupBy(l => l.wGuid)
+                    var _Rst = GetRollingCenterSourceHistoryRst.Where(x => x.wStatus != 'V' && (x.wType == "CASH" || x.wType == "ECHIP_B"))
+                            .GroupBy(l => new { l.wGuid, l.wStatus })
                             .Select(cl => new {
 
                                 wGuid = cl.First().wGuid,
                                 wAgentCode_Display = cl.First().wAgentCode_Display,
                                 wCurrCode = cl.First().wCurrCode,
-                                wAmount = cl.Sum(c => c.wAmount)
+                                wAmount = cl.Sum(c => c.wAmount),
+                                wStatus = cl.First().wStatus
                             }).ToList();
 
                     foreach (var item in _Rst) {
@@ -1440,6 +1476,7 @@ namespace RollsMary.Rolling.ViewModel {
                             wGuid = item.wGuid ?? "",
                             wAmount = item.wAmount,
                             wType = GetChipSourceTypeString(item.wGuid),
+                            wStatus = item.wStatus
 
                         });
                     }
@@ -1448,10 +1485,11 @@ namespace RollsMary.Rolling.ViewModel {
 
 
 
-                    GetRollingCenterLst_IOU = GetRollingCenterSourceHistoryRst.Where(x => x.wStatus == 'C' && (x.wType == "EIOU" || x.wType == "ESPIOU")).ToList();
+                    GetRollingCenterLst_IOU = GetRollingCenterSourceHistoryRst.Where(x => x.wStatus != 'V' && (x.wType == "EIOU" || x.wType == "ESPIOU")).ToList();
 
 
-                    GetRollingCenterLst_FIOU = GetRollingCenterSourceHistoryRst.Where(x => x.wStatus == 'C' && (x.wType == "FIOU")).ToList();
+
+                    GetRollingCenterLst_FIOU = GetRollingCenterSourceHistoryRst.Where(x => x.wStatus != 'V' && (x.wType == "FIOU")).ToList();
 
 
 
@@ -1461,6 +1499,8 @@ namespace RollsMary.Rolling.ViewModel {
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + ex.Message);
+            } finally {
+                // IsBusy2 = false;
             }
         }
 
@@ -1498,7 +1538,7 @@ namespace RollsMary.Rolling.ViewModel {
 
 
         private async void LoadCardHistory(string pBatchGuid) {
-
+            //  IsBusy3 = true;
             try {
 
                 GetRollingCenterSourceHistoryRt _rt = new GetRollingCenterSourceHistoryRt() {
@@ -1571,6 +1611,8 @@ namespace RollsMary.Rolling.ViewModel {
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, ex.Message);
+            } finally {
+                //  IsBusy3 = false;
             }
         }
 
@@ -1700,7 +1742,9 @@ namespace RollsMary.Rolling.ViewModel {
                     pDisplayType = FinancialDisplayType.CHIP_B,
                     wCurrCode = UcCompanyCurrVM.wCurrCode,
                     wRollingBatchGuid = curBatchGuid,
-                    bFunctionCd = FunctionCd
+                    wAgentCodeIn_Org = UcAgentVM.wAgentCodeIn,
+                    bFunctionCd = FunctionCd,
+                    bFlowCd = FunctionCd
                 }, true, ActionType.NONE, false);
             } else {
 
@@ -1797,6 +1841,7 @@ namespace RollsMary.Rolling.ViewModel {
             VisEditForm = Visibility.Collapsed;
             VisHistoryDtl = Visibility.Visible;
 
+            //IsBusy4 = true;
 
 
             switch (pData) {
@@ -1829,7 +1874,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
 
 
-
+            //IsBusy4 = false;
 
         }
 
@@ -1870,6 +1915,7 @@ namespace RollsMary.Rolling.ViewModel {
         private async void GetChipTranList(string pBatchGuid) {
 
             try {
+                ChipTranLst.Clear();
 
                 GetRollingCenterSourceHistoryRt _rt = new GetRollingCenterSourceHistoryRt() {
                     pBatchGuid = pBatchGuid,
@@ -1916,6 +1962,8 @@ namespace RollsMary.Rolling.ViewModel {
                         IsEnableTypeCR = true;
                     }
 
+                    SetAmount();
+
                     RaisePropertyChanged("ChipTranLst");
 
                 }
@@ -1926,35 +1974,11 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private async void GetChipIList(string pBatchGuid) {
-
-            try {
-
-                GetRollingCenterSourceHistoryRt _rt = new GetRollingCenterSourceHistoryRt() {
-                    pBatchGuid = pBatchGuid,
-                    pStatus = 'O',
-                    pType = "ECHIP_I",
-
-                };
-
-                GetRollingCenterSourceHistoryRp _a = await _repository.GetRollingCenterSourceHistoryAsync(_rt);
-                if (_a.msg == "OK" && _a.wRecordCount > 0) {
-
-                    foreach (var item in _a.wLst) {
-                        if (!ChipILst.Where(x => x.wGuid == item.wGuid).Any()) {
-                            ChipILst.Add(item);
-                        }
-                    }
-                }
-
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + ex.Message);
-            }
-        }
 
         private async void GetIOUList(string pBatchGuid) {
 
             try {
+                IOULst.Clear();
 
                 GetRollingCenterSourceHistoryRt _rt = new GetRollingCenterSourceHistoryRt() {
                     pBatchGuid = pBatchGuid,
@@ -1967,10 +1991,12 @@ namespace RollsMary.Rolling.ViewModel {
                 if (_a.msg == "OK" && _a.wRecordCount > 0) {
 
                     foreach (var item in _a.wLst.Where(x => x.wType == "EIOU" || x.wType == "ESPIOU")) {
-                        if (!IOULst.Where(x => x.wGuid == item.wGuid).Any()) {
-                            IOULst.Add(item);
-                        }
+                        //if (!IOULst.Where(x => x.wGuid == item.wGuid).Any()) {
+                        IOULst.Add(item);
+                        //}
                     }
+
+                    SetAmount();
                 }
 
             } catch (Exception ex) {
@@ -2216,17 +2242,19 @@ namespace RollsMary.Rolling.ViewModel {
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pFunctionCd == ViewModelCode.MARKERDTLV2.ToString() && pRtnType == PopupResultType.Success) {
                 GetIOUList(curBatchGuid);
+                LoadHistory(curBatchGuid);
                 if (IOULst.Count > 0)
                     IsEnableAgentInfo = false;
-                SetAmount();
+
             }
 
             if (pFunctionCd == ViewModelCode.FINANCIAL_CENTRE.ToString() && pRtnType == PopupResultType.Success) {
                 GetChipTranList(curBatchGuid);
+                LoadHistory(curBatchGuid);
+                if (ChipTranLst.Count > 0)
+                    IsEnableAgentInfo = false;
 
-                IsEnableAgentInfo = false;
 
-                SetAmount();
             }
 
             if (pFunctionCd == ViewModelCode.POPROLLINGCHIPI.ToString() && pRtnType == PopupResultType.Success) {
@@ -2248,7 +2276,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                 GetIOUList(curBatchGuid);
                 GetChipTranList(curBatchGuid);
-                SetAmount();
+                LoadHistory(curBatchGuid);
 
             }
 
@@ -2411,7 +2439,7 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void SetAmount() {
-            if (RateType == "M")
+            if (TypeCR == "ECHIP_B")
                 wCashAmt = ChipTranLst.Select(x => x.wAmount).Sum() + IOULst.Where(x => x.wSourceType == "HOLD_STORE").Select(x => x.wAmount).Sum();
             else
                 wCashAmt = wDrawAmount;

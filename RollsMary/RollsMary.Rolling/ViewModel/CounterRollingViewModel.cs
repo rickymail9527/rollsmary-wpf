@@ -1247,7 +1247,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private Visibility _VisEditRollSer = Visibility.Visible;
+        private Visibility _VisEditRollSer = Visibility.Collapsed;
         public Visibility VisEditRollSer {
             get { return _VisEditRollSer; }
             set {

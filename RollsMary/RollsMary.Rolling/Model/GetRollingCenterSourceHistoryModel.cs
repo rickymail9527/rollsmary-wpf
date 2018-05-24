@@ -172,6 +172,14 @@ namespace RollsMary.Rolling.Model {
             }
         }
 
+        private char _wStatus;
+        public char wStatus {
+            get { return _wStatus; }
+            set {
+                _wStatus = value;
+                OnPropertyChanged("wStatus");
+            }
+        }
 
         public event PropertyChangedEventHandler PropertyChanged;
 

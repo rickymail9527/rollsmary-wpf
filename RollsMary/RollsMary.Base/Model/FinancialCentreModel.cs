@@ -40,6 +40,7 @@ namespace RollsMary.Base.Model {
 
         public long wTelebetWalletRowID { get; set; }
         public string wRollingBatchGuid { get; set; }
+        public string wAgentCodeIn_Org { get; set; }
 
     }
 }
