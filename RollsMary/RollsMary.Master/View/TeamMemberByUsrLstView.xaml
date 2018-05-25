@@ -1,0 +1,118 @@
+﻿<local:BaseCore 
+        x:Class="RollsMary.Master.View.TeamMemberByUsrLstView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        mc:Ignorable="d ignore" >
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <uc:UcBusyCtrl x:Key="BusyCtrl2" />
+            <Style x:Key="flatButton" TargetType="Button">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}">
+                                <ContentPresenter />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="Blue" />
+                <Setter Property="Cursor" Value="Hand" />
+            </Style>
+        </DockPanel.Resources>
+
+
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock  Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+            <StackPanel>
+                <local:SearchPanelView x:Name="pvTeamMemberLst" DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <AdornerDecorator DockPanel.Dock="Bottom">
+            <StackPanel Visibility="{Binding VisReturnPanel}" Height="400">
+
+                <DockPanel DockPanel.Dock="Top">
+
+                    <StackPanel DockPanel.Dock="Right">
+                        <TextBlock x:Name="tbCRMTeam" FontWeight="Bold" Text="{x:Static lang:Lang.txtInTeam}" Margin="10 0"  />
+                        <Separator Margin="10 0" Foreground="LightGray"  />
+
+                        <b:ListViewEx Margin="10 0" x:Name="lvTeam" ItemsSource="{Binding CRMTeamData}"
+                              SelectionMode="Single" Tag="CRMTeamData"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}"
+                              VerticalAlignment="Stretch" >
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtCRMTeam}" DisplayMemberBinding="{Binding wTeamName}" ></GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtGroup}" DisplayMemberBinding="{Binding wGroupID, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDTeamLst.Options}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtDepartment}" DisplayMemberBinding="{Binding wDeptRID, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtLocation}" DisplayMemberBinding="{Binding wLocation, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationLst.Options}}" />
+
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+        </AdornerDecorator>
+
+        <AdornerDecorator>
+            <DockPanel>
+                <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right" ></uc:UcPagerView>
+                <b:ListViewEx x:Name="lvTeamMember"  ItemsSource="{Binding CRMTeamMembersData}"
+                              SelectionMode="Single" Tag="CRMTeamMembersData"                           
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              b:GridViewSort.PagerObj="{Binding ElementName=pvTeamMemberLst}"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                              VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvTeamMember}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtCRMUsrDisplayName}" DisplayMemberBinding="{Binding wUsrEName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.txtCRMUsrFullName}" DisplayMemberBinding="{Binding wUsrCName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.txtCRMStaffCode}" DisplayMemberBinding="{Binding wUsrId}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wRole}" DisplayMemberBinding="{Binding wRole, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TeamRoleLst.Options}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.txtCRMDept}" DisplayMemberBinding="{Binding wDeptCName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.txtCRMDeptCode}" DisplayMemberBinding="{Binding wDept}" />
+
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
