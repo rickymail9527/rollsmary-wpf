@@ -36367,6 +36367,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 餘額必須是.
+        /// </summary>
+        public static string txtMsgMustBeZero {
+            get {
+                return ResourceManager.GetString("txtMsgMustBeZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 需要預覽短訊內容嗎？選擇”No”會立即發送！.
         /// </summary>
         public static string txtMsgNeedPreviewSMSMessage {
@@ -61426,6 +61435,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOPROLLINGCHIPI_Core {
             get {
                 return ResourceManager.GetString("typePOPROLLINGCHIPI_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 離場交易.
+        /// </summary>
+        public static string typePOPROLLINGEXCHANGE_Core {
+            get {
+                return ResourceManager.GetString("typePOPROLLINGEXCHANGE_Core", resourceCulture);
             }
         }
         

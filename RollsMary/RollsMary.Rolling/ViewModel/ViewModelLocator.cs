@@ -35,7 +35,7 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupRollingCenterLeaveViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupRollingCenterChipIViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupRollingCenterICRViewModel>();
-
+                SimpleIoc.Default.Register<Popup.PopRollingCentreExchangeViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<Rolling.Service.IRollingRepository, Rolling.Service.RollingRepository>();
@@ -62,6 +62,7 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupRollingCenterLeaveViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupRollingCenterChipIViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupRollingCenterICRViewModel>();
+                SimpleIoc.Default.Register<Popup.PopRollingCentreExchangeViewModel>();
             }
 
 
@@ -122,6 +123,15 @@ namespace RollsMary.Rolling.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        public static Popup.PopRollingCentreExchangeViewModel PopRollingCentreExchangeView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopRollingCentreExchangeViewModel>(pKey);
+            Popup.PopRollingCentreExchangeViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopRollingCentreExchangeViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
 
         public static Popup.PopupRollingCenterChipIViewModel PopupRollingCenterChipIView(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopupRollingCenterChipIViewModel>(pKey);
@@ -240,6 +250,7 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupRollingCenterLeaveViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupRollingCenterChipIViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupRollingCenterICRViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopRollingCentreExchangeViewModel>();
         }
     }
 }

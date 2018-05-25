@@ -809,6 +809,8 @@
     <Compile Include="Models\CiscoModel.cs" />
     <Compile Include="Models\PlaceOfIssueModel.cs" />
     <Compile Include="Models\NationModel.cs" />
+    <Compile Include="Models\RollingCentreCheckOutModel.cs" />
+    <Compile Include="Models\RollingCentreCheckOut_TransferModel.cs" />
     <Compile Include="Models\RollingCentreChipIDtlModel.cs" />
     <Compile Include="Models\RollingCentreChipIModel.cs" />
     <Compile Include="Models\RollingCentreModel.cs" />

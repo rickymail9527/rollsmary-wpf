@@ -4,6 +4,9 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Data.RequestModels.Rolling {
     public class GetRollingCentreAgentInfoRt : BaseListRt {
+
+        [DataMember]
+        public int pCompNo { get; set; }
         [DataMember]
         public string pAgentCodeIn { get; set; }
 

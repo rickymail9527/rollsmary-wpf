@@ -364,6 +364,9 @@
         public const string POPROLLINGOUTSIDE = "POPROLLINGOUTSIDE";
         public const string POPROLLINGCHIPI = "POPROLLINGCHIPI";
         public const string POPROLLINGICR = "POPROLLINGICR";
+        public const string POPROLLINGEXCHANGE = "POPROLLINGEXCHANGE";
+
+
         //Store
         public const string CHIPTRAN_B_LST = "CHIPTRAN_B_LST";
         public const string CHIPTRAN_B_DTL = "CHIPTRAN_B_DTL";

@@ -27529,4 +27529,11 @@
 <data name="txtRollingTotalM" xml:space="preserve">
     <value>轉碼總額(萬)</value>
   </data>
+  <data name="typePOPROLLINGEXCHANGE_Core" xml:space="preserve">
+    <value>離場交易</value>
+  </data>
+  <data name="txtMsgMustBeZero" xml:space="preserve">
+    <value>餘額必須是</value>
+  </data>
+  0
 </root>

@@ -313,6 +313,13 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreCheckOut")]
+        SetRollingCentreCheckOutRp SetRollingCentreCheckOut(SetRollingCentreCheckOutRt pRt);
+
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetRollingV2")]
         SetRollingBatchRp SetRollingV2(SetRollingBatchRt pRt);
 
@@ -399,6 +406,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBPlayTranDtl")]
         GetBPlayTranDtlRp GetBPlayTranDtl(GetBPlayTranDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIOUOutstandingByAgent")]
+        GetIOUOutstandingByAgentRp GetIOUOutstandingByAgent(GetIOUOutstandingByAgentRt pRt);
 
     }
 }

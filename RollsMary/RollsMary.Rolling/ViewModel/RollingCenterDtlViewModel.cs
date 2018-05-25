@@ -1387,6 +1387,7 @@ namespace RollsMary.Rolling.ViewModel {
                 wBPlayRefNo = "";
 
                 GetRollingCentreAgentInfoRt _rt = new GetRollingCentreAgentInfoRt() {
+                    pCompNo = LoginInfo.wCompNo,
                     pAgentCodeIn = pAgentCodeIn,
                     pBatchGuid = pBatchGuid,
                     pRefNo = pRefNo,
@@ -1797,7 +1798,7 @@ namespace RollsMary.Rolling.ViewModel {
             string pRtnToken = "CounterRollOutSide";
             GetRollingCenterSourceHistoryModel pRecord = (GetRollingCenterSourceHistoryModel)pObject;
 
-            string[] RefNoLst = IOULst.Select(x => x.wRefNo).ToArray();
+            string[] RefNoLst = GetRollingCenterLst_IOU.Select(x => x.wRefNo).ToArray();
 
             CreatePopup(typeof(PopupRollingCenterLeaveView), pRtnToken, new RollingTranModel() {
                 wAgentCodeIn = pRecord.wAgentCodeIn,
@@ -1810,8 +1811,8 @@ namespace RollsMary.Rolling.ViewModel {
                 wCurrCode = pRecord.wCurrCode,
                 wCName = pRecord.wAgentCName,
                 wRareType = Convert.ToChar(RateType),
-                wUsedIOU = RefNoLst
-
+                wUsedIOU = RefNoLst,
+                wBatchGuid = curBatchGuid
                 //wShowType = pRecord.wShowType
             }, true);
         }
@@ -1983,10 +1984,10 @@ namespace RollsMary.Rolling.ViewModel {
                         IsEnableTypeCR = true;
                     }
 
-                    SetAmount();
+
 
                     RaisePropertyChanged("ChipTranLst");
-
+                    SetAmount();
                 }
 
 
@@ -2291,6 +2292,12 @@ namespace RollsMary.Rolling.ViewModel {
 
             }
 
+            if (pFunctionCd == ViewModelCode.POPROLLINGOUTSIDE.ToString() && pRtnType == PopupResultType.Success) {
+
+                LoadData(curBatchGuid);
+                OnSwitchEditCommand();
+
+            }
 
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);

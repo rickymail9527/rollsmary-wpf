@@ -150,5 +150,11 @@ namespace RollsMary.Rolling.Service {
 
         Task<SetRollingCentreChipI_WithdrawRp> SetRollingCentreChipI_WithdrawAsync(SetRollingCentreChipI_WithdrawRt pRt);
         Task<GetBPlayTranDtlRp> GetBPlayTranDtlAsync(GetBPlayTranDtlRt pRt);
+        SetRollingCentreCheckOutRp SetRollingCentreCheckOut(SetRollingCentreCheckOutRt pRt);
+        Task<GetIOUOutstandingByAgentRp> GetIOUOutstandingByAgentAsync(GetIOUOutstandingByAgentRt pRt);
+
+
+
+
     }
 }

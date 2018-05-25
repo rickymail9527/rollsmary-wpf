@@ -2160,7 +2160,7 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRollingCentreAgentInfo(pRt.pAgentCodeIn, pRt.pBatchGuid, pRt.pRefNo, pRt.pType, pRt.pStatus).ToList();
+                    _rtnList = _dc.GetRollingCentreAgentInfo(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pBatchGuid, pRt.pRefNo, pRt.pType, pRt.pStatus).ToList();
                     pMsg = "OK";
                     return _rtnList;
                 }
@@ -2289,6 +2289,51 @@ namespace RollsMary.Data.Infos.Rolling {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetIOUOutstandingByAgentResult> GetIOUOutstandingByAgent(GetIOUOutstandingByAgentRt pRt, ref string pMsg) {
+            List<GetIOUOutstandingByAgentResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _rtnList = _dc.GetIOUOutstandingByAgent(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pLocationGrp, pRt.pLineGrp, pRt.pCurrCode, pRt.pShowSubsidiary).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetRollingCentreCheckOutResult> SetRollingCentreCheckOut(SetRollingCentreCheckOutRt pRt, ref string pGUID, ref int? pErrCode, ref string pMsg) {
+            List<SetRollingCentreCheckOutResult> _rtnList = new List<SetRollingCentreCheckOutResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+
+                    XElement pRollingXML = null;
+                    string _pXMLStr = Transform.ToXML<RollingCentreCheckOutModel>(pRt.pRollingXML).InnerXml;
+                    pRollingXML = XElement.Parse(_pXMLStr);
+
+                    XElement pRollingDtlXML = null;
+                    string _pXMLDtlStr = Transform.ToXML<RollingCentreCheckOut_TransferModel>(pRt.pTransferXML).InnerXml;
+                    pRollingDtlXML = XElement.Parse(_pXMLDtlStr);
+
+                    _rtnList = _dc.SetRollingCentreCheckOut(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRollingXML, pRollingDtlXML, pRt.bNonceToken, pRt.pTryRun, ref pGUID, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRollingCentreCheckOut", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
 
     }
