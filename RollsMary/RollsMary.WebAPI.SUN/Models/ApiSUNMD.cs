@@ -226,6 +226,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "categoryCd")]
         public string wCategoryCd { get; set; }
 
+        [JsonProperty(PropertyName = "subCategory")]
+        public List<SetAgentDatingSubCategoryCd> wSubCategory { get; set; }
+
+        [JsonProperty(PropertyName = "subCategoryCd")]
+        public string wSubCategoryCd { get; set; }
+
         [JsonProperty(PropertyName = "deptCd")]
         public string wDeptCd { get; set; }
 
@@ -291,6 +297,12 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "categoryCd")]
         public string wCategoryCd { get; set; }
+    }
+
+    public class SetAgentDatingSubCategoryCd {
+
+        [JsonProperty(PropertyName = "subCategoryCd")]
+        public string wSubCategoryCd { get; set; }
     }
 
     public class SetAgentDatingParticipantRt {
@@ -1189,6 +1201,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "category")]
         public List<AgentDatingCategoryModel> wCategory { get; set; }
 
+        [JsonProperty(PropertyName = "subCategory")]
+        public List<AgentDatingSubCategoryModel> wSubCategory { get; set; }
+
         [JsonProperty(PropertyName = "deptCd")]
         public string wDeptCd { get; set; }
 
@@ -1304,6 +1319,14 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "categoryName")]
         public string wCategoryName { get; set; }
+    }
+
+    public class AgentDatingSubCategoryModel {
+        [JsonProperty(PropertyName = "subCategoryCd")]
+        public string wSubCategoryCd { get; set; }
+
+        [JsonProperty(PropertyName = "subCategoryName")]
+        public string wSubCategoryName { get; set; }
     }
 
     public class SetAgentDatingResultModel {
