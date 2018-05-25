@@ -53,6 +53,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 wAmount = _rst.wICRAmount;
                 wBalance = _rst.wICRAmount;
                 wCardCode = _rst.wCardCode;
+                wCurrCode = _rst.wCurrCode;
                 wRolling = 0;
                 LoadRollingCard(_rst.wBatchGuid);
 
@@ -168,6 +169,15 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 Set(() => wCardCode, ref _wCardCode, value);
             }
 
+        }
+
+        private string __wCurrCode = "";
+
+        public string wCurrCode {
+            get { return __wCurrCode; }
+            set {
+                Set(() => wCurrCode, ref __wCurrCode, value);
+            }
         }
 
         private DataList<GetRollingCenterSourceHistory_RollingCardResult> _GetRollingCenterSourceHistory_RollingCardLst;
@@ -382,6 +392,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
                     wRefNo = _rst.wICRRefNo;
                     wAgentCName = _rst.wAgentCode_Display;
+                    wCurrCode = _rst.wCurrCode;
                     wAmount = _rst.wICRAmount;
                     wBalance = _rst.wICRAmount;
                     wCardCode = _rst.wCardCode;

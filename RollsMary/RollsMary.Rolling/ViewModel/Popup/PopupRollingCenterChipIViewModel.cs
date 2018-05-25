@@ -46,7 +46,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             __wAgentCode_Display = (((RollingTranModel)ParamIn).wAgentCode_Display);
             __wAgentCode = (((RollingTranModel)ParamIn).wAgentCode);
             __wshowType = (((RollingTranModel)ParamIn).wShowType);
-            __wCurrCode = (((RollingTranModel)ParamIn).wCurrCode);
+            wCurrCode = (((RollingTranModel)ParamIn).wCurrCode);
             __CName = (((RollingTranModel)ParamIn).wCName);
             _wBatchGuid = (((RollingTranModel)ParamIn).wBatchGuid);
             //wSuspend = (((RollingTranModel)ParamIn).wSuspend);
@@ -192,6 +192,13 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             }
         }
 
+        public string wCurrCode {
+            get { return __wCurrCode; }
+            set {
+                Set(() => wCurrCode, ref __wCurrCode, value);
+            }
+        }
+
 
         #endregion
 
@@ -218,7 +225,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 pTM.wCheckGuid = 'Y';
 
                 //----------------------------------------------------------------//
-                string _Remark = string.Concat("[" + __wAgentCode_Display, " ", "離場存回 ", Lang.global_txtAmount10k, " ", Convert_10K(wTableCheckOutAmt), " ", SysInfo.CurrencyList.Where(q => q.wCurrCode == __wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wCName).FirstOrDefault(), "]");
+                string _Remark = string.Concat("[" + __wAgentCode_Display, " ", "離場存回 ", Lang.global_txtAmount10k, " ", Convert_10K(wTableCheckOutAmt), " ", SysInfo.CurrencyList.Where(q => q.wCurrCode == wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wCName).FirstOrDefault(), "]");
 
                 pTM.wDepositor = __CName;
                 pTM.wFuncCd = FunctionCd;
@@ -239,7 +246,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         wCageCodeIn = LoginInfo.wCageCodeIn,
                         wCounter = LoginInfo.wCounter,
                         wRollTranNo = wTranNo,
-                        wCurrCode = __wCurrCode,
+                        wCurrCode = wCurrCode,
                         wAgentCodeIn = wAgentCodeIn,
                         wUpdBy = base.UpdateUserRid ?? 0,
                         wAuthBy = base.UpdateAuthRid ?? 0,

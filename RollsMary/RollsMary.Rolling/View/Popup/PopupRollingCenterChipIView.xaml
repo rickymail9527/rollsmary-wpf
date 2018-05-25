@@ -12,8 +12,8 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
         <ResourceDictionary>
@@ -23,17 +23,14 @@
     </local:BaseCore.Resources>
     <AdornerDecorator Margin="0,0,0,30">
         <StackPanel b:AdornerBehaviour.Control="{StaticResource UcBusy}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeChipTran_CHIPI}"  />
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeChipTran_CHIPI}" />
 
             <StackPanel Margin="0,5" Orientation="Horizontal">
                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" />
 
-                <TextBox Style="{StaticResource TextBoxStyle}" IsReadOnly="True" >
+                <TextBox IsReadOnly="True" Style="{StaticResource TextBoxStyle}">
                     <TextBox.Text>
-                        <Binding
-                                Mode="TwoWay"
-                                Path="wAgentCardCodeDisplay"
-                                />
+                        <Binding Mode="TwoWay" Path="wAgentCardCodeDisplay" />
                     </TextBox.Text>
                 </TextBox>
 
@@ -42,30 +39,40 @@
                     Style="{StaticResource LabelStyle}"
                     Text="{x:Static lang:Lang.txtAgentCName}" />
 
-                <TextBox Style="{StaticResource TextBoxStyle}" IsReadOnly="True">
+                <TextBox IsReadOnly="True" Style="{StaticResource TextBoxStyle}">
                     <TextBox.Text>
-                        <Binding
-                                Mode="TwoWay"
-                                Path="wAgentCName"
-                                />
+                        <Binding Mode="TwoWay" Path="wAgentCName" />
                     </TextBox.Text>
                 </TextBox>
+
+                <TextBlock
+                    Margin="30,0,0,0"
+                    Style="{StaticResource LabelStyle}"
+                    Text="{x:Static lang:Lang.wCurrCode}" />
+
+                <TextBox
+                    IsReadOnly="True"
+                    Style="{StaticResource TextBoxStyle}"
+                    Text="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+
+
+
 
             </StackPanel>
 
 
-            <StackPanel
-                        Margin="0,0,0,10">
+            <StackPanel Margin="0,0,0,10">
                 <Border Style="{StaticResource BorderStyle_Header}">
 
                     <TextBlock
-                                Margin="10,0,0,0"
-                                Style="{StaticResource TextStyle_Header}"
-                                Text="{x:Static lang:Lang.txtTableCheckOut}" HorizontalAlignment="Left"/>
+                        Margin="10,0,0,0"
+                        HorizontalAlignment="Left"
+                        Style="{StaticResource TextStyle_Header}"
+                        Text="{x:Static lang:Lang.txtTableCheckOut}" />
 
                 </Border>
 
-                <Border BorderThickness="1" BorderBrush="DarkGray">
+                <Border BorderBrush="DarkGray" BorderThickness="1">
                     <StackPanel>
 
                         <!--<StackPanel Orientation="Horizontal">
@@ -117,9 +124,12 @@
                             </StackPanel>
                         </StackPanel>-->
 
-                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                        <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTableCheckOutCashAmt}" Margin="10,0,0,0"/>
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.wTableCheckOutCashAmt}" />
                                 <b:TextBoxEx
                                     MinWidth="100"
                                     PreviewTextInput="NumberValidationTextBox"
@@ -129,23 +139,24 @@
 
                             <StackPanel Margin="5,0" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTableCheckOutNChip}" />
-                                <b:TextBoxEx
-                                     MinWidth="100"
-                                Text="{Binding wCheckOutChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <b:TextBoxEx MinWidth="100" Text="{Binding wCheckOutChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </StackPanel>
 
-                            
+
 
 
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtOnHold}" Margin="10,0,0,0"/>
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.txtOnHold}" />
                             <CheckBox Margin="5,2,0,0" IsChecked="{Binding Path=wSuspend, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
                         </StackPanel>
 
                     </StackPanel>
                 </Border>
-                
+
 
 
 
@@ -153,7 +164,7 @@
 
 
 
-      
+
 
 
 

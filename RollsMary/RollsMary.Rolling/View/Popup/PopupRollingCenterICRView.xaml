@@ -42,6 +42,17 @@
                     Style="{StaticResource TextBoxStyle}"
                     Text="{Binding wAgentCName, Mode=TwoWay}" />
 
+                <TextBlock
+                    Margin="30,0,0,0"
+                    Style="{StaticResource LabelStyle}"
+                    Text="{x:Static lang:Lang.wCurrCode}" />
+
+                <TextBox
+                    IsReadOnly="True"
+                    Style="{StaticResource TextBoxStyle}"
+                    Text="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+
+
 
                 <TextBlock
                     Margin="10,0,0,0"
@@ -199,7 +210,8 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRolling_10K}" />
+
+                            <GridViewColumn DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRolling_10K}" />
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
