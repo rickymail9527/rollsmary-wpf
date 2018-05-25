@@ -107,10 +107,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="ExcelTemplate\RptGamblingIOU.xlsx" />
-    <Content Include="HTMLPage\css\bootstrap-grid.css" />
-    <Content Include="HTMLPage\css\bootstrap-grid.min.css" />
-    <Content Include="HTMLPage\css\bootstrap-reboot.css" />
-    <Content Include="HTMLPage\css\bootstrap-reboot.min.css" />
     <Content Include="HTMLPage\css\bootstrap.min.css" />
     <Content Include="HTMLPage\css\style.css" />
     <Content Include="HTMLPage\SetCompanyCoverageMap.html" />
@@ -363,13 +359,6 @@
     <Content Include="ExcelTemplate\RptAccountingShareholderProfitAndLoss.xlsx" />
     <Content Include="ExcelTemplate\RptAccountingLineGrpRolling.xlsx" />
     <Content Include="ExcelTemplate\ReturnMCommSetRPT.xlsx" />
-    
-    <Content Include="HTMLPage\css\bootstrap-grid.css.map" />
-    <Content Include="HTMLPage\css\bootstrap-grid.min.css.map" />
-    <Content Include="HTMLPage\css\bootstrap-reboot.css.map" />
-    <Content Include="HTMLPage\css\bootstrap-reboot.min.css.map" />
-    <Content Include="HTMLPage\css\bootstrap.css.map" />
-    <Content Include="HTMLPage\css\bootstrap.min.css.map" /><None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
     <Content Include="Services\UpdateClientService.svc" />
