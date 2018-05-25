@@ -164,10 +164,10 @@ namespace RollsMary.Share.Models {
 
 
         /// <summary>
-        /// RollingCentre AgentCodeIn_Org
+        /// RollingCentre AgentCodeIn
         /// </summary>
-        private string _wAgentCodeIn_Org = "";
-        public string wAgentCodeIn_Org { get { return _wAgentCodeIn_Org; } set { _wAgentCodeIn_Org = value; } }
+        private string _wRollingAgentCodeIn = "";
+        public string wRollingAgentCodeIn { get { return _wRollingAgentCodeIn; } set { _wRollingAgentCodeIn = value; } }
 
         /// <summary>
         /// RollingCentre BatchGuid

@@ -147,7 +147,7 @@ namespace RollsMary.Store.ViewModel {
 
 
                 wRollingBatchGuid = ((FinancialCentreModel)ParamIn).wRollingBatchGuid;
-                wAgentCodeIn_Org = ((FinancialCentreModel)ParamIn).wAgentCodeIn_Org;
+                wRollingAgentCodeIn = ((FinancialCentreModel)ParamIn).wRollingAgentCodeIn;
                 __DisplayType = ((FinancialCentreModel)ParamIn).pDisplayType;
                 __DisplayModel = FinancialDisplayLst.Options.Where(q => q.DisplayType == __DisplayType).FirstOrDefault();
 
@@ -1064,8 +1064,8 @@ namespace RollsMary.Store.ViewModel {
         private string __wRollingBatchGuid;
         public string wRollingBatchGuid { get { return __wRollingBatchGuid; } set { Set(() => wRollingBatchGuid, ref __wRollingBatchGuid, value); } }
 
-        private string __wAgentCodeIn_Org;
-        public string wAgentCodeIn_Org { get { return __wAgentCodeIn_Org; } set { Set(() => wAgentCodeIn_Org, ref __wAgentCodeIn_Org, value); } }
+        private string __wRollingAgentCodeIn;
+        public string wRollingAgentCodeIn { get { return __wRollingAgentCodeIn; } set { Set(() => wRollingAgentCodeIn, ref __wRollingAgentCodeIn, value); } }
 
 
 
@@ -2765,7 +2765,7 @@ namespace RollsMary.Store.ViewModel {
                 pTM.wRateBase = !Vis_ChipRtnRateType ? 'D' : ChipRtnRateType.First();
                 pTM.wCanVoid = FinancialServiceType == "TRANSFER" ? 'N' : 'Y';
                 pTM.wRollingBatchGuid = wRollingBatchGuid;
-                pTM.wAgentCodeIn_Org = wAgentCodeIn_Org;
+                pTM.wRollingAgentCodeIn = wRollingAgentCodeIn;
 
                 if (Vis_WithStore && IsWithStore) {
                     pTM.wWithStore = 'Y';

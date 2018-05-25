@@ -1764,7 +1764,7 @@ namespace RollsMary.Rolling.ViewModel {
                     pDisplayType = FinancialDisplayType.ROLLING,
                     wCurrCode = UcCompanyCurrVM.wCurrCode,
                     wRollingBatchGuid = curBatchGuid,
-                    wAgentCodeIn_Org = UcAgentVM.wAgentCodeIn,
+                    wRollingAgentCodeIn = UcAgentVM.wAgentCodeIn,
                     bFunctionCd = FunctionCd,
                     bFlowCd = FunctionCd
                 }, true, ActionType.NONE, false);
