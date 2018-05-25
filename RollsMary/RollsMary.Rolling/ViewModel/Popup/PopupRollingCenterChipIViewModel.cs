@@ -243,8 +243,8 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         wAgentCodeIn = wAgentCodeIn,
                         wUpdBy = base.UpdateUserRid ?? 0,
                         wAuthBy = base.UpdateAuthRid ?? 0,
-                        wChip = wCheckOutCashAmt,
-                        wCashChip = wCheckOutChipAmt,
+                        wChip = wCheckOutChipAmt ,
+                        wCashChip = wCheckOutCashAmt,
                         wSuspend = wSuspend
 
 
