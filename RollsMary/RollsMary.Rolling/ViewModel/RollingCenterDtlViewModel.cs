@@ -1760,7 +1760,7 @@ namespace RollsMary.Rolling.ViewModel {
             if (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
                 CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
                     bAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                    pDisplayType = FinancialDisplayType.CHIP_B,
+                    pDisplayType = FinancialDisplayType.ROLLING,
                     wCurrCode = UcCompanyCurrVM.wCurrCode,
                     wRollingBatchGuid = curBatchGuid,
                     wAgentCodeIn_Org = UcAgentVM.wAgentCodeIn,

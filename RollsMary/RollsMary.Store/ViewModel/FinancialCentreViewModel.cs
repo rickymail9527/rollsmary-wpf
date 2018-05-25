@@ -1215,6 +1215,10 @@ namespace RollsMary.Store.ViewModel {
                     if (!FinancialTypeComboLst.Options.Where(q => q.wServiceType == FinancialServiceType && q.wTranType == FinancialTranType && q.wActionType == item.Key).Any()) {
                         item.IsEnabled = false;
                     }
+
+                    if (__DisplayType == FinancialDisplayType.ROLLING && item.Key != "CASH") {
+                        item.IsEnabled = false;
+                    }
                 }
 
                 return _Rtn;
@@ -1317,6 +1321,19 @@ namespace RollsMary.Store.ViewModel {
                     UcAmountVM.IsShowAllCurrAva = false;
                     //UcAmountVM.wCompNo = LoginInfo.wCompNo;
                     UcAmountVM.wCageCodeIn = LoginInfo.wCageCodeIn;
+                }
+
+                //if rolling call Transfer centre lock Currcode
+                if (((FinancialCentreModel)ParamIn).bFunctionCd == ViewModelCode.ROLLCENTERDTL) {
+                    if (AreaType == "L") {
+                        UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
+                        UcAmountVM.IsEnabledwCurrCode = false;
+                        UcAmountVM_To.IsEnabledwCurrCode = false;
+                    } else {
+                        UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
+                        UcAmountVM.IsEnabledwCurrCode = true;
+                        UcAmountVM_To.IsEnabledwCurrCode = false;
+                    }
                 }
 
                 Reset_ExchangeRate();

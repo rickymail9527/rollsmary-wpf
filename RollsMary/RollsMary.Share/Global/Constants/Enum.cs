@@ -1283,6 +1283,8 @@ namespace RollsMary.Share.Global.Constants {
 
         GROUPM_DEPOSIT,
         GROUPM_WITHDRAWAL,
+
+        ROLLING
     }
 
     public enum IVRType {
