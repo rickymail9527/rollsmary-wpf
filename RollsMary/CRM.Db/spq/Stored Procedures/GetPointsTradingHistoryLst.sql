@@ -17,6 +17,7 @@ AS
                 pth.RowID ,
                 pth.wPointsTradingRid ,
                 pth.wAgentCodeIn ,
+                ag.wAgentCode_Display ,
                 pth.wTradingType ,
                 pth.wDiscountRatio ,
                 pth.wPoint ,
@@ -37,6 +38,7 @@ AS
             FROM dbo.ePointsTradingHistory pth
             LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = pth.wUpdBy
             LEFT JOIN RollsMary.dbo.mUsr u_cb ON u_cb.RowID = pth.wCrtBy
+            LEFT JOIN RollsMary.dbo.mAgent ag ON pth.wAgentCodeIn = ag.wAgentCodeIn
             WHERE pth.wPointsTradingRid = @pPointsTradingRid
                 AND (@pStatus IS NULL OR @pStatus=' ' OR pth.wStatus = @pStatus)
         ),

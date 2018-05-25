@@ -10,7 +10,7 @@
     [wTotalCost]       NUMERIC (18, 4) NOT NULL,
     [wIsRefund]        CHAR (1)        NOT NULL,
     [wChangeTicket]    VARCHAR (10)    NOT NULL,
-    [wPaymentMethod]   VARCHAR (10)    NOT NULL,
+    [wPaymentMethod]   VARCHAR (30)    NOT NULL,
     [wReceiptNo]       NVARCHAR (50)   CONSTRAINT [DF_eBookingAirTicket_wReceiptNo] DEFAULT ('') NOT NULL,
     [wCurrCode]        VARCHAR (10)    NOT NULL,
     [wAdditionalExp]   NUMERIC (18, 4) NOT NULL,
@@ -26,6 +26,8 @@
     [wUnqualifiedRid]  BIGINT          CONSTRAINT [DF_eBookingAirTicket_wUnqualifiedRid] DEFAULT ((0)) NOT NULL,
     CONSTRAINT [PK_eBookingAirTicket] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

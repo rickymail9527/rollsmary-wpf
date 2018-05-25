@@ -10,7 +10,7 @@
       @pReqAgentCodeIn AS VARCHAR(14) ,
       @pTravelAgencyRid AS BIGINT ,
       @pDeptCd AS VARCHAR(30) ,
-      @pPaymentMethod AS VARCHAR(10) ,
+      @pPaymentMethod AS VARCHAR(30) ,
       @pStartDt AS DATETIME2 ,
       @pEndDt AS DATETIME2 ,
       @pDestCd AS VARCHAR(30) ,

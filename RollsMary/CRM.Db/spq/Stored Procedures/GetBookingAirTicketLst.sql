@@ -16,7 +16,7 @@
     @pArrivalAirportRid BIGINT ,
     @pArrivalDt DATETIME2 ,
     @pTicketCollectionCdXML AS XML ,
-    @pPaymentMethod VARCHAR(4) ,
+    @pPaymentMethod VARCHAR(30) ,
     @pIsTicketCollected AS VARCHAR(10) ,
     @pBookingStatusXML XML ,
     @pSort VARCHAR(200) ,
