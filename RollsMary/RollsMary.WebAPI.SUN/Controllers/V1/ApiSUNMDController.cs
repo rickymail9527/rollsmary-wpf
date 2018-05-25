@@ -1336,7 +1336,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 List<GetManagementMonitorListV4Result> _result = new List<GetManagementMonitorListV4Result>();
 
                 using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
-                    _result = _dc.GetManagementMonitorListV4(new DateTime(2018, 4, 24), pRt.pUsrId).ToList(); // CHANGE the testing DateTime back to NOW
+                    _result = _dc.GetManagementMonitorListV4(DateTime.UtcNow.AddHours(8), pRt.pUsrId).ToList(); // CHANGE the testing DateTime back to NOW
                 }
 
                 if (_result != null) {
