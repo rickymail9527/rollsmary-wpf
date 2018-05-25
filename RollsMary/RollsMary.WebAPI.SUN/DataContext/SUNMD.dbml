@@ -667,10 +667,18 @@
       <Column Name="wMDContactCategoryName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
       <Column Name="wStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wStatusName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wTheme" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wUpdBy" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wSorting" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTypePriority" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDeptCode" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wGroupID" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
