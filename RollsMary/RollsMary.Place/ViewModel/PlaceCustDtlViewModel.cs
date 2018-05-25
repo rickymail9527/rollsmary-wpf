@@ -1401,6 +1401,7 @@ namespace RollsMary.Place.ViewModel {
 
                     if ((_TripRp.msg == "" || _TripRp.msg == "OK") && _TripRp.wLst.Count() > 0) {
                         CustWinLossTripLst = new ObservableCollection<GetSMSCustWinLossTripResult>(_TripRp.wLst.ToList());
+                        TripDataList = new List<Share.Models.SMS.SMSWinLossTripModel>();
 
                         var _recWithMaxDT = CustWinLossTripLst.GroupBy(g => g.wRelateCustWLTranRID).Select(s => new { wRelateCustWLTranRID = s.Key, wEndTime = s.Max(g => g.wEndTime) }).ToList();
 
@@ -2088,7 +2089,7 @@ namespace RollsMary.Place.ViewModel {
                 if (wCapitalRemarkChange) {
                     var _rtn = "";
 
-                    _rtn = _cap;
+                    _rtn = "\r\n<wtxtCapital>" + "：" + _cap;
 
                     _returnStr += _rtn + Environment.NewLine;
                 }
@@ -2097,7 +2098,7 @@ namespace RollsMary.Place.ViewModel {
                     if (wLeaveRemarkChange) {
                         var _rtn = "";
 
-                        _rtn = _leave;
+                        _rtn = "\r\n" + "<wtxtExitTable>" + "：" + _leave;
 
                         _returnStr += _rtn + Environment.NewLine;
                     }
