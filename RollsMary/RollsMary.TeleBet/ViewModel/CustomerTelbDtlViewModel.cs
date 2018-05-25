@@ -502,18 +502,27 @@ namespace RollsMary.TeleBet.ViewModel {
                     CustomerResult.wIsSetShadowPw = "Y";
                 }
 
-                Random _rnd1 = new Random(Environment.TickCount + System.Diagnostics.Process.GetCurrentProcess().Id);
-                SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
-                _symCrpt.Salt = Lang.wSalt;
+
+                //  2018-05-24 R#48313  電投客人記錄 - wTelbPw, wTelbShadowLoginPw 搬回wcf 產生, 現時發現重覆產生了
+
+                //Random _rnd1 = new Random(Environment.TickCount + System.Diagnostics.Process.GetCurrentProcess().Id);
+                //SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                //_symCrpt.Salt = Lang.wSalt;
+                //if (CustomerResult.wIsSetPassword == "Y") {
+                //    string _custPw = _rnd1.Next(100000, 999999).ToString();
+                //    CustomerResult.wTelbPw = _symCrpt.Encrypt(_custPw);
+                //    CustomerResult.wIsSysTelbPw = 'Y';
+                //}
+                //if (CustomerResult.wIsSetShadowPw == "Y") {
+                //    string _shadowPw = _rnd1.Next(100000, 999999).ToString();
+                //    CustomerResult.wTelbShadowLoginPw = _symCrpt.Encrypt(_shadowPw);
+                //}
+
+
                 if (CustomerResult.wIsSetPassword == "Y") {
-                    string _custPw = _rnd1.Next(100000, 999999).ToString();
-                    CustomerResult.wTelbPw = _symCrpt.Encrypt(_custPw);
                     CustomerResult.wIsSysTelbPw = 'Y';
                 }
-                if (CustomerResult.wIsSetShadowPw == "Y") {
-                    string _shadowPw = _rnd1.Next(100000, 999999).ToString();
-                    CustomerResult.wTelbShadowLoginPw = _symCrpt.Encrypt(_shadowPw);
-                }
+                //End  R#48313
 
                 //绑定就好
                 //CustomerResult.wTelbSMS = tbTelbSMS.Text;

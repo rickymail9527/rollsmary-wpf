@@ -1073,7 +1073,7 @@ namespace RollsMary.Marketing.Helpers {
                 foreach (GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioResult _item in _tmpDataList) {
                     _ratio = _item.wGroupAmtHKD == 0 ? 0 : (_item.wGroupOtherAmtHKD.Value / _item.wGroupAmtHKD.Value) * 100;
 
-                    _barDesc = string.Format("{0}/{1}\n({2})",
+                    _barDesc = string.Format("本月回M數: {0}萬\n本月總回M數: {1}萬\n本月回M率: {2}",
                         (_item.wGroupOtherAmtHKD.Value / tenthousand).ToString(ConstantString.STR_AMT_FORMAT_TWO),
                         (_item.wGroupAmtHKD.Value / tenthousand).ToString(ConstantString.STR_AMT_FORMAT_TWO),
                         _ratio.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT)

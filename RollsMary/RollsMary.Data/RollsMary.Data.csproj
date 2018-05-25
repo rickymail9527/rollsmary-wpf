@@ -251,9 +251,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Others.dbml</DependentUpon>
     </Compile>
-    <Compile Include="DataContext\Place.cs">
-      <DependentUpon>Place.dbml</DependentUpon>
-    </Compile>
     <Compile Include="DataContext\Place.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
