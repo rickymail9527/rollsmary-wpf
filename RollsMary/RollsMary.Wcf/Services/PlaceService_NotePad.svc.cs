@@ -1151,6 +1151,22 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
+        public GetRoleFunctionListRp GetRoleFunctionList(GetRoleFunctionListRt pRt) {
+            GetRoleFunctionListRp _rp = new GetRoleFunctionListRp();
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetRoleFunctionList(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         #region MD接觸
         public ResponseModels.SetBaseRp SetProcessMDContactNotes(SetProcessMDContactNotesRt pRt) {
             int? _ErrCode = 0;

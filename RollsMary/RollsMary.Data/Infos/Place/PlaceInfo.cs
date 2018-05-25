@@ -243,7 +243,7 @@ namespace RollsMary.Data.Infos.Place {
                     //pRt.pIsShowCustInTable = true， For Rollback處理load 客人List果part有d慢的問題
                     //IPAD要用 1月19日的ver. + B數改為B, B數編號改為編號 + 備註分行  要等聽日 or 後日update完Live先重新上返 
                     pRt.pIsShowCustInTable = true; //要等聽日 or 後日update完Live后再去掉這句.
-                    _rtnList = _dc.GetFloorPlan(pRt.pCompNo, pRt.pCageCodeIn, pRt.pType, pRt.pSeatType, pRt.pIsShowCustNoIn, pRt.pIsShowCustInTable, pRt.pIsShowCustInLobby, pRt.pIsShowPlaceSeat, pRt.pTableCodeIn, pRt.pRoomCName, pRt.pLineGrp, pRt.pPlaceExcludeLineGrp, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetFloorPlan(pRt.pCompNo, pRt.pCageCodeIn, pRt.pType, pRt.pSeatType, pRt.pIsShowCustNoIn, pRt.pIsShowCustInTable, pRt.pIsShowCustInLobby, pRt.pIsShowPlaceSeat, pRt.pTableCodeIn, pRt.pRoomCName, pRt.pLineGrp, pRt.pPlaceExcludeLineGrp, pRt.pFollowStaffRid, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
