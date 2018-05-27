@@ -11,7 +11,7 @@ namespace RollsMary.Share.Global.OptionLst {
         static RollingCentreDtlStatusLst() {
             __lst.Add(new Option() { Key = "C", Title = Lang.txtShowUsed });
             __lst.Add(new Option() { Key = "O", Title = Lang.txtNotUsed });
-            __lst.Add(new Option() { Key = "S", Title = Lang.txtNotUsed });
+            __lst.Add(new Option() { Key = "S", Title = Lang.txtHasReturn });
             __lst.Add(new Option() { Key = "V", Title = Lang.txtQueryRoomCancelled });
 
         }

@@ -168,6 +168,9 @@ namespace RollsMary.Marker.ViewModel {
         private string __wRollingBatchGuid;
         public string wRollingBatchGuid { get { return __wRollingBatchGuid; } set { Set(() => wRollingBatchGuid, ref __wRollingBatchGuid, value); } }
 
+        private string __wRollingAgentCodeIn;
+        public string wRollingAgentCodeIn { get { return __wRollingAgentCodeIn; } set { Set(() => wRollingAgentCodeIn, ref __wRollingAgentCodeIn, value); } }
+
         private string __HeaderText = Lang.typeMarkerDtlV2_Core;
         public string HeaderText { get { return __HeaderText; } set { Set(() => HeaderText, ref __HeaderText, value); } }
 
@@ -1287,9 +1290,11 @@ namespace RollsMary.Marker.ViewModel {
                     break;
                 case "ROLLCENTERDTL":
                     PageMarkerType = MarkerType.IOU;
-                    wRollingBatchGuid = ((ModelBase)ParamIn).bRollingBatchGuid;
-                    UcAmountVM.wCurrCode = ((ModelBase)ParamIn).bCurrCode;
+                    wRollingBatchGuid = ((FinancialCentreModel)ParamIn).wRollingBatchGuid;
+                    wRollingAgentCodeIn = ((FinancialCentreModel)ParamIn).wRollingAgentCodeIn;
+                    UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
                     UcAgentVM.wIsEnabled = false;
+                    UcAgentVM_Rolling.wIsEnabled = false;
                     UcAmountVM.IsEnabledwCurrCode = false;
                     break;
             }
@@ -1754,6 +1759,7 @@ namespace RollsMary.Marker.ViewModel {
             pTM.wIDNo = wIDNo;
             pTM.wFuncCd = FunctionCd;
             pTM.wRollingBatchGuid = wRollingBatchGuid;
+            pTM.wRollingAgentCodeIn = wRollingAgentCodeIn;
             pTM.TransferDtl = new System.Collections.Generic.List<TransferModelDtl>();
             int _TranID = 1;
             int _tmpDtlCount = 1;

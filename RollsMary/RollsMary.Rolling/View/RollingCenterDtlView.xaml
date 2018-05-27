@@ -68,8 +68,8 @@
 
 
     </local:BaseCore.Resources>
-    <AdornerDecorator b:AdornerBehaviour.Control="{StaticResource UcBusy1}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-        <DockPanel>
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource UcBusy1}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <TextBlock
                 DockPanel.Dock="Top"
                 Style="{StaticResource TextStyle_ModuleHeader}"
@@ -116,8 +116,8 @@
                             HorizontalAlignment="Left"
                             VerticalAlignment="Center"
                             Command="{Binding AddCapitalCommand}"
-                            Content="{x:Static lang:Lang.txtAddCapital}"
-                            Style="{StaticResource ButtonStyle_Roll}" />
+                            Style="{StaticResource ButtonStyle_ListView_Add}" />
+
 
                         <b:ListViewEx
                             Margin="0,0,0,10"
@@ -238,6 +238,7 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wType}" Header="{x:Static lang:Lang.wType}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
                                         <!--<GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollingCentreDtlStatusLst.Options}}" Header="{x:Static lang:Lang.wStatus}" />-->
+                                        <GridViewColumn DisplayMemberBinding="{Binding wTotSetAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtHasReturnAmountM}" />
 
                                         <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                             <GridViewColumn.CellTemplate>
@@ -267,7 +268,6 @@
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
 
-                                        <GridViewColumn DisplayMemberBinding="{Binding wTotSetAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtHasReturnAmountM}" />
 
                                     </GridView>
                                 </b:ListViewEx.View>
@@ -388,39 +388,36 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollingCentreTranTypeOptLst.Options}}" Header="{x:Static lang:Lang.wTranType}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
-                                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtTotSetAmtStatus}">
+ 
+                                        <GridViewColumn DisplayMemberBinding="{Binding wMarkerOutStanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wPendingAmount}" />
+                                        
+                                        <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock>
+                                                    <TextBlock Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollingCentreDtlStatusLst.Options}}">
                                                         <TextBlock.Style>
                                                             <Style TargetType="TextBlock">
-
                                                                 <Style.Triggers>
-
-                                                                    <DataTrigger Binding="{Binding wIsReturn}" Value="Y">
-                                                                        <Setter Property="Text" Value="{x:Static lang:Lang.txtHasReturnIOU}" />
+                                                                    <DataTrigger Binding="{Binding wStatus}" Value="O">
+                                                                        <Setter Property="Foreground" Value="#a32828" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding wStatus}" Value="C">
+                                                                        <Setter Property="Foreground" Value="#247c35" />
                                                                     </DataTrigger>
 
-                                                                    <DataTrigger Binding="{Binding wIsReturn}" Value="N">
-                                                                        <Setter Property="Text" Value="{x:Static lang:Lang.txtNotReturn}" />
+                                                                    <DataTrigger Binding="{Binding wStatus}" Value="S">
+                                                                        <Setter Property="Foreground" Value="#2458ad" />
                                                                     </DataTrigger>
-
-                                                                    <DataTrigger Binding="{Binding wIsReturn}" Value="C">
-                                                                        <Setter Property="Text" Value="{x:Static lang:Lang.txtMarkerRtnAmt}" />
-                                                                    </DataTrigger>
-
 
                                                                 </Style.Triggers>
+
                                                             </Style>
                                                         </TextBlock.Style>
-
-
                                                     </TextBlock>
 
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>-->
-                                        <GridViewColumn DisplayMemberBinding="{Binding wMarkerOutStanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wPendingAmount}" />
+                                        </GridViewColumn>
 
                                     </GridView>
                                 </b:ListViewEx.View>
@@ -633,11 +630,10 @@
                                     </Border>
 
                                     <Border BorderBrush="DarkGray" BorderThickness="1">
-                                        <StackPanel IsEnabled="{Binding IsEnableAgentInfo}">
+                                        <StackPanel>
                                             <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" IsEnabled="False" />
                                             <uc:UcDateShiftView DataContext="{Binding UcDateShiftVM}" IsEnabled="False" />
-
-                                            <uc:UcNationView DataContext="{Binding UcNationVM}" IsEnabled="False" />
+                                            <uc:UcNationView DataContext="{Binding UcNationVM}"  />
 
                                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtOwnerNotInPlace}" />
@@ -648,7 +644,7 @@
                                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRollChipOpt}" />
                                                 <ComboBox
                                                     DisplayMemberPath="wRollComboCName"
-                                                    IsEnabled="{Binding IsEnableRollCombo}"
+                                                    IsEnabled="{Binding IsEnableAgentInfo}"
                                                     ItemsSource="{Binding RollComboLst}"
                                                     SelectedValue="{Binding wRollCombo}"
                                                     SelectedValuePath="wRollCombo" />
@@ -689,6 +685,7 @@
                                                 ItemsSource="{x:Static opt:RateTypeOptLst.Options}"
                                                 SelectedValue="{Binding RateType}"
                                                 SelectedValuePath="Key"
+                                                IsEnabled="{Binding IsEnableAgentInfo}"
                                                 Style="{StaticResource ListBoxStyle}" />
 
 
@@ -1196,12 +1193,8 @@
                                                                     Margin="5,0"
                                                                     HorizontalAlignment="Right"
                                                                     Command="{Binding OnAddCardCommand}"
+                                                                    Style="{StaticResource ButtonStyle_ListView_Add}"
                                                                     ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
-                                                                    <Image
-                                                                        Width="20"
-                                                                        Height="20"
-                                                                        Margin="0"
-                                                                        Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
                                                                 </Button>
                                                             </GridViewColumn.Header>
                                                             <GridViewColumn.CellTemplate>

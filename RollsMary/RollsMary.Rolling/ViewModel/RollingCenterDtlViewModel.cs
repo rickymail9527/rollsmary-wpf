@@ -231,6 +231,7 @@ namespace RollsMary.Rolling.ViewModel {
                     _UcCompanyCurrVM.IsShowCurrCode = true;
                     _UcCompanyCurrVM.wCompNo = LoginInfo.wCompNo;
                     _UcCompanyCurrVM.wCurrCode = LoginInfo.wCurrCode;
+                    _UcCompanyCurrVM.IsCurrCodeEnabled = false;
                 }
                 return _UcCompanyCurrVM;
             }
@@ -999,7 +1000,11 @@ namespace RollsMary.Rolling.ViewModel {
                 Set(() => SelectedGetRollingCentreAgentInfo, ref _SelectedGetRollingCentreAgentInfo, value);
                 Reset();
                 SetAgent(SelectedGetRollingCentreAgentInfo);
-                if (SelectedGetRollingCentreAgentInfo.RowID == 0) IsEnableAgentInfo = true; else IsEnableAgentInfo = false;
+                if (SelectedGetRollingCentreAgentInfo.RowID == 0 || string.IsNullOrEmpty(SelectedGetRollingCentreAgentInfo.wChipCode) || string.IsNullOrEmpty(SelectedGetRollingCentreAgentInfo.wCurrCode)) {
+                    IsEnableAgentInfo = true;
+                } else {
+                    IsEnableAgentInfo = false;
+                }
             }
 
         }
@@ -1291,6 +1296,18 @@ namespace RollsMary.Rolling.ViewModel {
             }
 
 
+            if (IsSysEnableNationVM && IsEnableNationVM) {
+                string _provinceCode = UcNationVM.EnteredProvince == null ? "" : UcNationVM.EnteredProvince.wCountryCode ?? "";
+                if (_provinceCode == "" && // 無入
+                    UcAgentVM.AgentData.wNationality == "CHN" && // 要係中國先check
+                    wIsSkipNation == "N"
+                    ) {
+                    ShowMessage(DialogType.Error, Lang.txtMissingNationErrMsg);
+                    return false;
+                }
+            }
+
+
             return base.Before_SaveCommand();
         }
 
@@ -1375,8 +1392,8 @@ namespace RollsMary.Rolling.ViewModel {
             //}
         }
 
-        private async void LoadAgentInfo(string pAgentCodeIn, string pBatchGuid, string pRefNo,
-                char pStatus, string pType) {
+        private async void LoadAgentInfo(string pAgentCodeIn, string pBatchGuid, string pRefNo, char pStatus, string pType) {
+
             IsBusy = true;
             try {
 
@@ -1399,7 +1416,6 @@ namespace RollsMary.Rolling.ViewModel {
                 GetRollingCentreAgentInfoRp _a = await _repository.GetRollingCentreAgentInfoAsync(_rt);
                 if (_a.msg == "OK" && _a.wRecordCount > 0) {
                     //IsEnableAgentInfo = false;
-                    IsBusy = false;
 
                     List<GetRollingCentreAgentInfoResult> _list = new List<GetRollingCentreAgentInfoResult>();
                     foreach (var item in _a.wLst) {
@@ -1417,6 +1433,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                 } else {
                     // IsEnableAgentInfo = true;
+                    GetRollingCentreAgentInfoLst = new DataList<GetRollingCentreAgentInfoResult>();
                     curBatchGuid = GenGuid(__GuidType);
                 }
 
@@ -1586,7 +1603,7 @@ namespace RollsMary.Rolling.ViewModel {
                             wGuid = item.wGuid,
                             wCardCode = item.wCardCode,
                             wRefNo = item.wRefNo,
-
+                            wRolling = item.wRolling ?? 0,
                             wRollingKey = item.wRollingKey ?? 0,
                             wAmount = item.wRolling ?? 0,
                             wAgentCodeIn = item.wAgentCodeIn,
@@ -1785,7 +1802,14 @@ namespace RollsMary.Rolling.ViewModel {
                 if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2", "") == "Y") {
 
                     CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", ViewModelCode.MARKERDTLV2,
-                       new ModelBase() { bAgentCodeIn = UcAgentVM.wAgentCodeIn, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ROLLCENTERDTL, bRollingBatchGuid = curBatchGuid, bCurrCode = UcCompanyVM.wCurrCode }, true, ActionType.INSERT, false);
+                       new FinancialCentreModel() {
+                           bAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                           bActionType = ActionType.INSERT,
+                           bFunctionCd = ViewModelCode.ROLLCENTERDTL,
+                           wRollingBatchGuid = curBatchGuid,
+                           wRollingAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                           wCurrCode = UcCompanyVM.wCurrCode
+                       }, true, ActionType.INSERT, false);
 
                 }
             } else {
@@ -2067,12 +2091,13 @@ namespace RollsMary.Rolling.ViewModel {
                     wIsSkipNation = Convert.ToChar(wIsSkipNation),
                     wPeriodCodeIn = LoginInfo.wPeriodCodeIn,
                     wIsRealCash = wDrawAmount != 0 ? "Y" : "N",
-                    wRealCashAmt = wCashAmt,
+                    wRealCashAmt = wDrawAmount,
                     wCashAmt = wCashAmt,
                     wCapitalAmt = wCapitalAmt,
                     wIOUAmt = wIOUAmt,
                     wCIOUAmt = wCIOUAmt,
-                    wMIOUAmt = wMIOUAmt
+                    wMIOUAmt = wMIOUAmt,
+                    wSetType = CardListData.FirstOrDefault().wSetType,
 
                 });
                 foreach (GetRollTranDtlByTranNoResult rollData in CardListData) {
@@ -2413,17 +2438,23 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void OnAddCapitalCommand() {
-            curBatchGuid = GenGuid(__GuidType);
-            GetRollingCentreAgentInfoResult _new = new GetRollingCentreAgentInfoResult {
 
-                RowID = 0,
-                wBatchGuid = curBatchGuid,
-                wCurDateTime = DateTime.Now
-            };
+            if (GetRollingCentreAgentInfoLst.Where(q => q.RowID == 0).Count() == 0) {
 
-            GetRollingCentreAgentInfoLst.Add(_new);
+                curBatchGuid = GenGuid(__GuidType);
+                GetRollingCentreAgentInfoResult _new = new GetRollingCentreAgentInfoResult {
 
-            SelectedGetRollingCentreAgentInfo = _new;
+                    RowID = 0,
+                    wBatchGuid = curBatchGuid,
+                    wCurDateTime = DateTime.Now
+                };
+
+                GetRollingCentreAgentInfoLst.Add(_new);
+
+                SelectedGetRollingCentreAgentInfo = _new;
+            } else {
+                SelectedGetRollingCentreAgentInfo = GetRollingCentreAgentInfoLst.Where(q => q.RowID == 0).FirstOrDefault();
+            }
 
 
         }
