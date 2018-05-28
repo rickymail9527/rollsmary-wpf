@@ -345,13 +345,13 @@ namespace RollsMary.Rolling.ViewModel {
                 if (value != null && value != _selectedRollTran) {
                     GetRollTranDtlListData(value.wTranNo);
                     if (!string.IsNullOrEmpty(value.wBatchGuid)) {
-                        VisRollingKey = Visibility.Collapsed;
-                        VisAddCapital = Visibility.Collapsed;
+                        //VisRollingKey = Visibility.Collapsed;
+                        //VisAddCapital = Visibility.Collapsed;
                         curBatchGuid = value.wBatchGuid;
                         if (IsEnableRollService == "Y") VisEditRollSer = Visibility.Visible;
                         value.wCanCheckout = false;
                     } else {
-                        VisRollingKey = Visibility.Visible;
+                        //VisRollingKey = Visibility.Visible;
                         VisEditRollSer = Visibility.Collapsed;
                         value.wCanCheckout = true;
                     }
