@@ -599,6 +599,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         public List<GetManagementMonitorListResultModel> wResult { get; set; }
     }
 
+    public class GetManagementMonitorListV2Rp : SUNMDApiResponseBase {
+
+        [JsonProperty(PropertyName = "result")]
+        public List<GetManagementMonitorListV2ResultModel> wResult { get; set; }
+    }
+
     public class GetManagementCategoryRp : SUNMDApiResponseBase {
 
         [JsonProperty(PropertyName = "result")]
@@ -1657,6 +1663,43 @@ namespace RollsMary.WebAPI.SUN.Models {
         public int wSorting { get; set; }
     }
 
+    public class GetManagementMonitorListV2ResultModel {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "agentCodeDisplay")]
+        public string wAgentCode_Display { get; set; }
+        [JsonProperty(PropertyName = "agentCName")]
+        public string wAgentCName { get; set; }
+        [JsonProperty(PropertyName = "nickName")]
+        public string wNickName { get; set; }
+        [JsonProperty(PropertyName = "mdBossCName")]
+        public string wMDBossCName { get; set; }
+        [JsonProperty(PropertyName = "mdBossNickName")]
+        public string wMDBossNickName { get; set; }
+        [JsonProperty(PropertyName = "agentType")]
+        public string wAgentType { get; set; }
+        [JsonProperty(PropertyName = "theme")]
+        public string wTheme { get; set; }
+        [JsonProperty(PropertyName = "itemList")]
+        public List<CategoryItemModel> wCategoryList { get; set; }
+        [JsonProperty(PropertyName = "type")]
+        public string wType { get; set; }
+        [JsonProperty(PropertyName = "mdContactCategory")]
+        public string wMDContactCategory { get; set; }
+        [JsonProperty(PropertyName = "refRid")]
+        public long wReferRid { get; set; }
+        [JsonProperty(PropertyName = "refRidStatus")]
+        public string wStatus { get; set; }
+        [JsonProperty(PropertyName = "refRidUpdDt")]
+        public DateTime? wUpdDt { get; set; }
+        [JsonProperty(PropertyName = "refRidUpdUsrId")]
+        public string wUpdBy { get; set; }
+        [JsonProperty(PropertyName = "refRidUpdUsrCName")]
+        public string wUpdByCName { get; set; }
+        [JsonProperty(PropertyName = "followList")]
+        public List<AgentFollowModel> wAgentFollowList { get; set; }
+    }
+
     public class GetManagementCategoryResultModel {
         [JsonProperty(PropertyName = "category")]
         public string wCategory { get; set; }
@@ -1731,6 +1774,28 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty("refRidUpdUsrCName")]
         public string wRefRIDUpdUsrCName { get; set; }
+    }
+
+    public class CategoryItemModel {
+        [JsonProperty(PropertyName = "category")]
+        public string wCategory { get; set; }
+        [JsonProperty(PropertyName = "subCategory")]
+        public string wSubCategory { get; set; }
+    }
+
+    public class AgentFollowModel {
+        [JsonProperty(PropertyName = "deptCd")]
+        public string wDeptCode { get; set; }
+        [JsonProperty(PropertyName = "teamGroup")]
+        public string wGroupID { get; set; }
+        [JsonProperty(PropertyName = "teamRid")]
+        public long? wTeamRid { get; set; }
+        [JsonProperty(PropertyName = "teamName")]
+        public string wTeamName { get; set; }
+        [JsonProperty(PropertyName = "memberRid")]
+        public long? wUsrRid { get; set; }
+        [JsonProperty(PropertyName = "memberName")]
+        public string wUsrCName { get; set; }
     }
 
     #endregion

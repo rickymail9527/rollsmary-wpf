@@ -1325,6 +1325,64 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        [HttpPost]
+        public JsonResult<GetManagementMonitorListV2Rp> GetManagementMonitorListV2(GetManagementMonitorListRt pRt) {
+            GetManagementMonitorListV2Rp _rp = new GetManagementMonitorListV2Rp();
+            _rp.wResult = new List<GetManagementMonitorListV2ResultModel>();
+
+            List<string> _typeLst = new List<string> { "DINNER", "MEETING", "ENTERTAIN" };
+
+            try {
+                List<GetManagementMonitorListV4Result> _result = new List<GetManagementMonitorListV4Result>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                    _result = _dc.GetManagementMonitorListV4(DateTime.UtcNow.AddHours(8), pRt.pUsrId).ToList(); // CHANGE the testing DateTime back to NOW
+                }
+
+                if (_result != null) {
+                    var _tmpLst = _result.GroupBy(g => new { g.wMDContactCategory, g.wReferRid, g.wAgentCodeIn }, g => g, (Key, Lst) => new { wKey = Key, wLst = Lst });
+
+                    foreach (var _item in _tmpLst) {
+                        GetManagementMonitorListV4Result _baseInfo = _item.wLst.Where(m => m.wTypePriority == _item.wLst.Min(i => i.wTypePriority)).FirstOrDefault();
+                        GetManagementMonitorListV2ResultModel _model = new GetManagementMonitorListV2ResultModel();
+
+                        _model = _baseInfo.CastWithPropertyNames<GetManagementMonitorListV2ResultModel>();
+
+                        _model.wCategoryList = new List<CategoryItemModel>();
+                        _model.wCategoryList = _item.wLst.Select(s => new CategoryItemModel { wCategory = s.wCategory, wSubCategory = s.wSubCategory }).ToList();
+
+                        if (_typeLst.Contains(_model.wType)) {
+                            _model.wTheme = _item.wLst.Where(m => m.wSorting == _item.wLst.Min(i => i.wSorting)).Select(s => s.wSubCategoryName).FirstOrDefault() ?? "";
+                        }
+
+                        _model.wAgentFollowList = new List<AgentFollowModel>();
+                        AgentFollowModel _follow = _item.wLst.Select(s => new AgentFollowModel {
+                            wDeptCode = s.wDeptCode,
+                            wGroupID = s.wGroupID,
+                            wTeamName = s.wTeamName,
+                            wTeamRid = s.wTeamRid,
+                            wUsrCName = s.wUsrCName,
+                            wUsrRid = s.wUsrRid
+                        }).FirstOrDefault();
+                        _model.wAgentFollowList.Add(_follow);
+
+                        _rp.wResult.Add(_model);
+                    }
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
         #endregion
 
         [HttpPost]
