@@ -1494,9 +1494,11 @@ namespace RollsMary.Rolling.ViewModel {
                     //SetAgent(SelectedGetRollingCentreAgentInfo);
 
                 } else {
-                    // IsEnableAgentInfo = true;
+                    IsEnableAgentInfo = true;
                     GetRollingCentreAgentInfoLst = new DataList<GetRollingCentreAgentInfoResult>();
-                    curBatchGuid = GenGuid(__GuidType);
+                    //  curBatchGuid = GenGuid(__GuidType);
+
+                    OnAddCapitalCommand();
                 }
 
             } catch (Exception ex) {
