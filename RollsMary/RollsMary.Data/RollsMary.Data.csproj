@@ -376,6 +376,7 @@
     <Compile Include="Extend\Base\GetMthEndFxRateResult.cs" />
     <Compile Include="Extend\Base\GetSpecialIOUTran_Base_PrintDataResult.cs" />
     <Compile Include="Extend\Marker\GetTelebetAgentWalletTranByRowIDResult.cs" />
+    <Compile Include="Extend\Marketing\GetReturnMCommSetUsrResult.cs" />
     <Compile Include="Extend\Marketing\GetReturnMCommSetResult.cs" />
     <Compile Include="Extend\Master\GetCompanyPublicIPResult.cs" />
     <Compile Include="Extend\BPlay\GetBPlaySettleItemSetResult.cs" />
@@ -2001,6 +2002,7 @@
     <Compile Include="RequestModels\Marketing\GetAgentByKeyRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentMDTelRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentTypeIdentityLstRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetUsrFilterRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEReturnMCommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetDocumentByRefRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentLastRecordRt.cs" />
@@ -2022,6 +2024,8 @@
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTeamListByUsrIdRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentDataAnalysis_V2_MarkerCommRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetReturnMCommSetUsrRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetReturnMCommSetUsrRt.cs" />
     <Compile Include="RequestModels\Marketing\SetEReturnMCommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessEAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\SetDocument_MarketingRt.cs" />

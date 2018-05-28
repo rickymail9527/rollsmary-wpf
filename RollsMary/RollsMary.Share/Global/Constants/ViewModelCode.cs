@@ -254,7 +254,7 @@
         public const string SPECIALAGENTCATEGORYDTL = "SPECIALAGENTCATEGORYDTL";
         public const string SPECIALAGENTCATEGORYLST = "SPECIALAGENTCATEGORYLST";
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
-        public const string RETURNMCOMMISSIONSETTING = "RETURNMCOMMISSIONSETTING";
+       
         //User Control
         public const string USRDTL = "USRDTL";
 
@@ -1042,6 +1042,8 @@
         public const string MDAGENTFOLLOWPREVIEW = "MDAGENTFOLLOWPREVIEW";
         public const string MDAGENTINFODTL = "MDAGENTINFODTL";
         public const string MDAGENTINFO = "MDAGENTINFO";
+        public const string RETURNMCOMMISSIONSETTING = "RETURNMCOMMISSIONSETTING";
+        public const string RETURNMCOMMISSIONSETTING_USR = "RETURNMCOMMISSIONSETTING_USR";
 
         //Contact Tran
         public const string CRM_CONTACTTRANLST = "CRM_CONTACTTRANLST";
