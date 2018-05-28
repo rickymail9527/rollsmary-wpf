@@ -80,7 +80,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartHeight = 400,
                         ChartWidth = 500,
                         AxisXTitle = string.Format("({0})", Lang.txtYearOption),
-                        AxisYTitle = string.Format("({0})", Lang.txtThousand),
+                        AxisYTitle = string.Format("({0})", Lang.global_txt10k),
                         ColorOptList = MDChartContactColorOptLst.OptionsReturnMCommSetColor,
                         HorizontalBar = true
 
@@ -99,7 +99,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartHeight = 400,
                         ChartWidth = 500,
                         AxisXTitle = string.Format("({0})",Lang.wMontly),
-                        AxisYTitle = string.Format("({0})", Lang.txtThousand),
+                        AxisYTitle = string.Format("({0})", Lang.global_txt10k),
                         ColorOptList = MDChartContactColorOptLst.OptionsReturnMCommSetColor,
                         HorizontalBar = true
 
@@ -296,10 +296,10 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 wBarDesc = string.Format("{0}: {1}{2}" + Environment.NewLine + "{3}: {4}{5}",
                 Lang.txtReturnMCommission,
                 (g.wGroupOtherAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"),
-                Lang.txtThousand,
+                Lang.global_txt10k,
                 Lang.txtNotReturnMCommission,
                 ((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
-                Lang.txtThousand),
+                Lang.global_txt10k),
 
                 wArgumentDesc = g.wSecondGroupName,
                 // wArgumentDesc = "",
@@ -319,10 +319,10 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 wBarDesc = string.Format("{0}: {1}{2}" + Environment.NewLine + "{3}: {4}{5}",
                 Lang.txtReturnMCommission,
                 (g.wGroupOtherAmtHKD / tenthousand).GetValueOrDefault().ToString("0.##"),
-                Lang.txtThousand,
+                Lang.global_txt10k,
                 Lang.txtNotReturnMCommission,
                 ((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
-                Lang.txtThousand),
+                Lang.global_txt10k),
 
 
 

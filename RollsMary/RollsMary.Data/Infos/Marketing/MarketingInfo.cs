@@ -1438,7 +1438,7 @@ namespace RollsMary.Data.Infos.Marketing {
 
                         if (int.Parse(data_year) < DateTime.Now.Year) {
                             data.DeleteVisibility = System.Windows.Visibility.Collapsed;
-                        } else if (int.Parse(data_year) == DateTime.Now.Year && int.Parse(data_month) < DateTime.Now.Month) {
+                        } else if (int.Parse(data_year) == DateTime.Now.Year && int.Parse(data_month) <= DateTime.Now.Month) {
                             data.DeleteVisibility = System.Windows.Visibility.Collapsed;
                         } else
                             data.DeleteVisibility = System.Windows.Visibility.Visible;

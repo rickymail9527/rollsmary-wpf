@@ -1067,10 +1067,10 @@ namespace RollsMary.Marketing.Helpers {
                         wBarDesc = string.Format("{0}: {1}{2}" + Environment.NewLine + "{3}: {4}{5}",
                 Lang.txtReturnMCommission,
                 (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
-                Lang.txtThousand,
+                Lang.global_txt10k,
                 Lang.txtNotReturnMCommission,
                 ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##"),
-                Lang.txtThousand),
+                Lang.global_txt10k),
 
 
 
@@ -1091,10 +1091,10 @@ namespace RollsMary.Marketing.Helpers {
                         wBarDesc = string.Format("{0}: {1}{2}" + Environment.NewLine + "{3}: {4}{5}",
                 Lang.txtReturnMCommission,
                 (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
-                Lang.txtThousand,
+                Lang.global_txt10k,
                 Lang.txtNotReturnMCommission,
                 ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##"),
-                Lang.txtThousand),
+                Lang.global_txt10k),
 
                         wArgumentDesc = g.First().wFirstGroupName,
                         wGroupTypeCode = "MDChartReturnMCommSet_Year_1" + g.First().wFirstGroupCode,
@@ -1131,10 +1131,10 @@ namespace RollsMary.Marketing.Helpers {
                     _barDesc = string.Format("{0}: {1}{2}\n{3}: {4}{5}\n{6}: {7}",
                         Lang.txtThisMonthReturnMCommission,
                         (_item.wGroupOtherAmtHKD.Value / tenthousand).ToString(ConstantString.STR_AMT_FORMAT_TWO),
-                         Lang.txtThousand,
+                         Lang.global_txt10k,
                          Lang.txtThisMonthTotalReturnMCommission,
                         (_item.wGroupAmtHKD.Value / tenthousand).ToString(ConstantString.STR_AMT_FORMAT_TWO),
-                        Lang.txtThousand,
+                        Lang.global_txt10k,
                         Lang.txtThisMonthTotalReturnMCommissionRate,
                         _ratio.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT)
                     );

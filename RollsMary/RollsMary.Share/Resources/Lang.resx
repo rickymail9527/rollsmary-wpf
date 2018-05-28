@@ -27379,9 +27379,6 @@
   <data name="typeRETURNMCOMMISSIONSETTING_USR_Core" xml:space="preserve">
     <value>員工回M佣金設定</value>
   </data>
-  <data name="txtThousand" xml:space="preserve">
-    <value>萬</value>
-  </data>
   <data name="txtReturnMCommission" xml:space="preserve">
     <value>已收佣金</value>
   </data>

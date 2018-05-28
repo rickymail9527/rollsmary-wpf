@@ -50248,15 +50248,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 萬.
-        /// </summary>
-        public static string txtThousand {
-            get {
-                return ResourceManager.GetString("txtThousand", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 三個月.
         /// </summary>
         public static string txtThreeMth {
