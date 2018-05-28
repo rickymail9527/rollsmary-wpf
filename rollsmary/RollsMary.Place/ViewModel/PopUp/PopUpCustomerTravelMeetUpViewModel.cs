@@ -1153,6 +1153,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     _smsModel.SMSType = SMSTemplateType.SMS_AGENTTYPE;
                     _smsModel.MainCompNo = LoginInfo.wCompMainNo;
                     _smsModel.ActionType = 'I';
+                    _smsModel.RowID = AgentDtlResult.RowID;
 
                     Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
                     _smsTmp.wAgentCode = AgentDtlResult.wAgentCode;

@@ -1175,5 +1175,57 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_AppointDinnerRp> GetMD_AgentDataAnalysis_V2_AppointDinnerAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_AppointDinnerRp _rtn = new GetMD_AgentDataAnalysis_V2_AppointDinnerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_AppointDinnerAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetReturnMCommSetUsrRp> GetReturnMCommSetUsr(GetReturnMCommSetUsrRt rt) {
+            GetReturnMCommSetUsrRp _rtn = new GetReturnMCommSetUsrRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetReturnMCommSetUsrAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public SetReturnMCommSetUsrRp SetEReturnMCommSetUsr(SetReturnMCommSetUsrRt rt) {
+            SetReturnMCommSetUsrRp _rtn = new SetReturnMCommSetUsrRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetReturnMCommSetUsr(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetUsrFilterRp> GetUsrFilterAsync(GetUsrFilterRt rt) {
+            GetUsrFilterRp _rtn = new GetUsrFilterRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetUsrFilterAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+
     }
 }
