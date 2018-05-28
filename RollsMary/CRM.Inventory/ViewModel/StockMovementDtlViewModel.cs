@@ -1001,6 +1001,7 @@ namespace CRM.Inventory.ViewModel {
                     if (SelectedSalesType.Key == "PICKUP") {
                         foreach (var item in temDtl) {
                             ItemId = item.wItemRid.ToString();
+                            UcAgentVM.wAgentCodeIn = item.wAgentCodeIn;
                             bool _isNotEnoughInStock = AddNewPickUpItemDtl(item.wItemQty);
                             if (!_isNotEnoughInStock) {
                                 ActionInventoryStockMovementData.pItemLst = _pItemLst.ToArray();
@@ -1010,6 +1011,7 @@ namespace CRM.Inventory.ViewModel {
                             }
                             StockMovementDtlLstData.Where(result => result.wItemRid == item.wItemRid).Foreach(result => result.wItemQty = item.wItemQty);
                         }
+                        UcAgentVM.wAgentCodeIn = "";
                     }
 
 

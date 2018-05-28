@@ -449,7 +449,7 @@ namespace CRM.Inventory.ViewModel {
             UcAgentVM.IsShowAgentRemark = false;
 
             UcAgentVM_GusetAccount.wIsEnabled = true;
-            UcAgentVM_GusetAccount.wAgentCodeIn = Lang.txtGuestAccount;
+            UcAgentVM_GusetAccount.wAgentCodeText = Lang.txtGuestAccount;
             UcAgentVM_GusetAccount.IsPopup = false;
             UcAgentVM_GusetAccount.IsShowAgentRemark = false;
 
