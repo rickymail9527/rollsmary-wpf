@@ -1592,7 +1592,7 @@ namespace CRM.Share.ViewModel.UserControls {
                     cmbStaffReqText = rp.wLst[0].wCName;
                     wStaffRequestedName = rp.wLst[0].wCName;
                     if (__AllStaffReqLst?.Count > 0 && !string.IsNullOrEmpty(wStaffRequestedName))
-                        SelectedStaffReq = __AllStaffReqLst.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID, wDescr = lst.wUsrId }).FirstOrDefault(obj => obj.Key == wStaffRequestedName);
+                        SelectedStaffReq = __AllStaffReqLst.Select(lst => new Option { Key = lst.wCName, Title = lst.wCName + lst.Ename, KeyID = lst.RowID, wDescr = lst.wUsrId }).FirstOrDefault(obj => obj.KeyID == Convert.ToInt64(wStaffRequested));
                 } else {
                     cmbStaffReqText = string.Empty;
                     wStaffRequestedName = string.Empty;

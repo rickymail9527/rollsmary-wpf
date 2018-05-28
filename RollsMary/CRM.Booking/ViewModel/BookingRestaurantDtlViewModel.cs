@@ -2077,10 +2077,10 @@ namespace CRM.Booking.ViewModel {
             } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.wDebitAccount)));
                 return false;
-            } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wCoordinator))) {
+            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wCoordinator))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.wCoordinator)));
                 return false;
-            } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wUser))) {
+            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.wUser)));
                 return false;
             }

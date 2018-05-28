@@ -1946,10 +1946,10 @@ namespace CRM.Booking.ViewModel {
             } else if ((string.IsNullOrEmpty(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wDebitAccount)));
                 return false;
-            } else if ((string.IsNullOrEmpty(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wCoordinator))) {
+            } else if ((string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wCoordinator))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wCoordinator)));
                 return false;
-            } else if ((string.IsNullOrEmpty(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wUser))) {
+            } else if ((string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wUser))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wUser)));
                 return false;
             }

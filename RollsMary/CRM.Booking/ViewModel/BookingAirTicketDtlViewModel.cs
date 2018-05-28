@@ -3531,10 +3531,10 @@ namespace CRM.Booking.ViewModel {
             } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode))) {
                 _isValid = false;
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wDebitAccount)));
-            } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wCoordinator))) {
+            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wCoordinator))) {
                 _isValid = false;
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wCoordinator)));
-            } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wUser))) {
+            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser))) {
                 _isValid = false;
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wUser)));
             } else if (!string.IsNullOrWhiteSpace(_bookingStatus) && !new[] { "P", "RF", "UQ", "CL" }.Contains(_bookingStatus)) {
