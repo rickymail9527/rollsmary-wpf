@@ -1941,7 +1941,8 @@
                                             <DockPanel>
                                                 <StackPanel DockPanel.Dock="Left">
                                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wFollowDateTime}" />
+                                                        <!--2018-05-23  OP#18517-->
+                                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNextFollowDateTime}" />
                                                         <DatePicker SelectedDate="{Binding wFollowDateTime}" Style="{StaticResource DatePickerStyle}" />
                                                         <CheckBox
                                                             VerticalAlignment="Center"

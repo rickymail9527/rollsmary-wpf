@@ -551,34 +551,43 @@ namespace RollsMary.Data.Infos.Telebet {
                     XElement pXML = null;
                     //wTelbCustomer 電投客人
                     foreach (var row in pRt.pCustomerData) {
-                        if (row.wIsSetPassword == "Y") {
-                            bool _cont = true;
-                            //byte[] _rndByte = new byte[4];
-                            int _rndInt;
-                            int _genCount = 0;
-                            string _actionCode = "";
+                        //2018-05-24 R#48313  電投客人記錄 - wTelbPw, wTelbShadowLoginPw 搬回wcf 產生, 現時發現重覆產生了
+                        if (row.wIsSetPassword == "Y" || row.wIsSetShadowPw == "Y") {
                             Random _rnd1 = new Random(Environment.TickCount + System.Diagnostics.Process.GetCurrentProcess().Id);
-                            string _encrptActionCode = "";
-                            //_rndByte[0] = Convert.ToByte(_rnd1.Next(97, 122));
-                            //_rndByte[1] = Convert.ToByte(_rnd1.Next(97, 122));
-                            //_rndByte[2] = Convert.ToByte(_rnd1.Next(97, 122));
-                            //_rndByte[3] = Convert.ToByte(_rnd1.Next(97, 122));
-                            _rndInt = _rnd1.Next(100000, 999999);
-                            // Convert the new byte[] into a char[] and then into a string.
-                            //Encoding utf8 = Encoding.UTF8;
-                            //char[] utf8Chars = new char[utf8.GetCharCount(_rndByte, 0, _rndByte.Length)];
-                            //utf8.GetChars(_rndByte, 0, _rndByte.Length, utf8Chars, 0);
-                            // Action Code
-                            //_actionCode = String.Format("{0}{1}{2}{3}{4}", utf8Chars[0].ToString(), utf8Chars[1].ToString(), utf8Chars[2].ToString(), utf8Chars[3].ToString(), _rndInt.ToString());
-                            _actionCode = _rndInt.ToString();
-                            _genCount = _genCount + 1;
-                            // Check Existed
                             SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
                             _symCrpt.Salt = Lang.wSalt;
-                            _encrptActionCode = _symCrpt.Encrypt(_actionCode);
-                            row.wTelbPw = _encrptActionCode;
+                            if (row.wIsSetPassword == "Y") {
+                                bool _cont = true;
+                                //byte[] _rndByte = new byte[4];
+                                int _rndInt;
+                                int _genCount = 0;
+                                string _actionCode = "";
+                                string _encrptActionCode = "";
+                                //_rndByte[0] = Convert.ToByte(_rnd1.Next(97, 122));
+                                //_rndByte[1] = Convert.ToByte(_rnd1.Next(97, 122));
+                                //_rndByte[2] = Convert.ToByte(_rnd1.Next(97, 122));
+                                //_rndByte[3] = Convert.ToByte(_rnd1.Next(97, 122));
+                                _rndInt = _rnd1.Next(100000, 999999);
+                                // Convert the new byte[] into a char[] and then into a string.
+                                //Encoding utf8 = Encoding.UTF8;
+                                //char[] utf8Chars = new char[utf8.GetCharCount(_rndByte, 0, _rndByte.Length)];
+                                //utf8.GetChars(_rndByte, 0, _rndByte.Length, utf8Chars, 0);
+                                // Action Code
+                                //_actionCode = String.Format("{0}{1}{2}{3}{4}", utf8Chars[0].ToString(), utf8Chars[1].ToString(), utf8Chars[2].ToString(), utf8Chars[3].ToString(), _rndInt.ToString());
+                                _actionCode = _rndInt.ToString();
+                                _genCount = _genCount + 1;
+                                // Check Existed
 
+                                _encrptActionCode = _symCrpt.Encrypt(_actionCode);
+                                row.wTelbPw = _encrptActionCode;
+
+                            }
+                            if (row.wIsSetShadowPw == "Y") {
+                                string _shadowPw = _rnd1.Next(100000, 999999).ToString();
+                                row.wTelbShadowLoginPw = _symCrpt.Encrypt(_shadowPw);
+                            }
                         }
+
                         GetSysTable_ByItemCodeResult _sendSmsResult = _dc.GetSysTable_ByItemCode("IS_ENABLE_SMS_AGENT_WEBPW").FirstOrDefault();
                         string _sendSMSRight = _sendSmsResult != null ? _sendSmsResult.wValue : "";
                         if (_sendSMSRight == "Y") {

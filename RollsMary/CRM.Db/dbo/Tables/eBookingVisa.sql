@@ -5,7 +5,7 @@
     [wApplyDt]         DATETIME2 (7)   CONSTRAINT [DF_eBookingVisa_wApplyDt] DEFAULT (getdate()) NOT NULL,
     [wPlaceOfIssue]    VARCHAR (6)     CONSTRAINT [DF_eBookingVisa_wPlaceOfIssue] DEFAULT ('') NOT NULL,
     [wCurrCode]        VARCHAR (6)     CONSTRAINT [DF_eBookingVisa_wCurrency] DEFAULT ('HKD') NOT NULL,
-    [wPaymentMethod]   VARCHAR (10)    CONSTRAINT [DF_eBookingVisa_wPaymentMethod] DEFAULT ('') NOT NULL,
+    [wPaymentMethod]   VARCHAR (30)    CONSTRAINT [DF_eBookingVisa_wPaymentMethod] DEFAULT ('') NOT NULL,
     [wExpAmt]          NUMERIC (18, 4) CONSTRAINT [DF_eBookingVisa_wExpenseAmt] DEFAULT ((0)) NOT NULL,
     [wTotalAmt]        NUMERIC (18, 4) CONSTRAINT [DF_eBookingVisa_wTotalAmt] DEFAULT ((0)) NOT NULL,
     [wStatus]          CHAR (1)        CONSTRAINT [DF_eBookingVisa_wStatus_1] DEFAULT ('A') NOT NULL,
@@ -26,6 +26,8 @@
     CONSTRAINT [PK_eBookingVisa] PRIMARY KEY CLUSTERED ([RowId] ASC),
     CONSTRAINT [FK_eBookingVisa_eBooking] FOREIGN KEY ([wBookingRid]) REFERENCES [dbo].[eBooking] ([RowID])
 );
+
+
 
 
 

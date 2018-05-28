@@ -4,7 +4,7 @@
     [wBookDt]               DATETIME2 (7)   CONSTRAINT [DF_eCheckInService_wBookDt] DEFAULT (getdate()) NOT NULL,
     [wExpAmt]               NUMERIC (18, 4) CONSTRAINT [DF_eCheckInService_wExpenseAmt] DEFAULT ((0)) NOT NULL,
     [wTotalAmt]             NUMERIC (18, 4) CONSTRAINT [DF_eCheckInService_wTotalAmt] DEFAULT ((0)) NOT NULL,
-    [wPaymentMethod]        VARCHAR (10)    CONSTRAINT [DF_eCheckInService_wPaymentMethod] DEFAULT ('') NOT NULL,
+    [wPaymentMethod]        VARCHAR (30)    CONSTRAINT [DF_eCheckInService_wPaymentMethod] DEFAULT ('') NOT NULL,
     [wReceiptNo]            NVARCHAR (50)   CONSTRAINT [DF_eCheckInService_wRecieptNo] DEFAULT ((0)) NOT NULL,
     [wCurrCode]             VARCHAR (6)     CONSTRAINT [DF_eCheckInService_wCurrency] DEFAULT ('HKD') NOT NULL,
     [wExtraFee]             NUMERIC (18, 4) CONSTRAINT [DF_eCheckInService_wExtraFee] DEFAULT ((0)) NOT NULL,
@@ -41,6 +41,8 @@
     [wStatus]               CHAR (1)        CONSTRAINT [DF_eBookingCheckInService_wStatus] DEFAULT ('A') NOT NULL,
     CONSTRAINT [PK_eCheckInService] PRIMARY KEY CLUSTERED ([RowId] ASC)
 );
+
+
 
 
 

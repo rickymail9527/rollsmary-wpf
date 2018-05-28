@@ -153,6 +153,32 @@ AS
                             WHERE RecordState = 'I';
                 END;
             
+            -- Recal Inventory
+            SET @sRecalInventoryXML = ( SELECT DISTINCT
+                                          smd.wItemRid ,
+                                          tmp.wInWarehouseRid ,
+                                          tmp.wOutWarehouseRid ,
+                                          smi.wPurchaseRid
+                                        FROM #sDataSet_SetStockMovement tmp
+                                        LEFT JOIN dbo.eStockMovementDtl smd ON smd.wStockMovementRid = tmp.RowID
+                                        LEFT JOIN dbo.eStockMovementItem smi ON smi.wStockMovementDtlRid = smd.RowID
+                                        GROUP BY smd.wItemRid ,
+                                                 tmp.wInWarehouseRid ,
+                                                 tmp.wOutWarehouseRid ,
+                                                 smi.wPurchaseRid
+                                      FOR
+                                        XML RAW('Record') ,
+                                            ROOT('DataSet')
+                                      );  
+
+
+            EXEC util.RecalInventory @pXML = @sRecalInventoryXML, -- xml
+                @pMainCompNo = @pMainCompNo, -- int
+                @pTestMode = @pTestMode, -- int
+                @pNonceToken = @pNonceToken, -- varchar(64)
+                @pErrCode = @pErrCode OUTPUT, -- int
+                @pErrMsg = @pErrMsg OUTPUT; -- nvarchar(200)	
+
             IF EXISTS ( SELECT 1 FROM #sDataSet_SetStockMovement WHERE RecordState = 'U' )
                 BEGIN
                   UPDATE sm_t
@@ -179,32 +205,7 @@ AS
                     FROM [dbo].[eStockMovement] sm_t
                     INNER JOIN #sDataSet_SetStockMovement tmp ON sm_t.RowID = tmp.RowID
                     WHERE tmp.RecordState = 'D';
-                END;       
-                
-            -- Recal Inventory
-            SET @sRecalInventoryXML = ( SELECT DISTINCT
-                                          smd.wItemRid ,
-                                          tmp.wInWarehouseRid ,
-                                          tmp.wOutWarehouseRid ,
-                                          smi.wPurchaseRid
-                                        FROM #sDataSet_SetStockMovement tmp
-                                        LEFT JOIN dbo.eStockMovementDtl smd ON smd.wStockMovementRid = tmp.RowID
-                                        LEFT JOIN dbo.eStockMovementItem smi ON smi.wStockMovementDtlRid = smd.RowID
-                                        GROUP BY smd.wItemRid ,
-                                                 tmp.wInWarehouseRid ,
-                                                 tmp.wOutWarehouseRid ,
-                                                 smi.wPurchaseRid
-                                      FOR
-                                        XML RAW('Record') ,
-                                            ROOT('DataSet')
-                                      );  
-
-            EXEC util.RecalInventory @pXML = @sRecalInventoryXML, -- xml
-                @pMainCompNo = @pMainCompNo, -- int
-                @pTestMode = @pTestMode, -- int
-                @pNonceToken = @pNonceToken, -- varchar(64)
-                @pErrCode = @pErrCode OUTPUT, -- int
-                @pErrMsg = @pErrMsg OUTPUT; -- nvarchar(200)	   
+                END;                                    
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

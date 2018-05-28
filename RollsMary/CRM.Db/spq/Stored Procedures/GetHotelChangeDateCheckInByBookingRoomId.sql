@@ -74,8 +74,10 @@ AS
 						BR.wTotalCost AS wCurrTotalCost,
 						N'' AS wDateChange,
 						 BR.[wStartDate] AS wCheckInDateChange,-- 入住日期變動,
-						 BR.[wEndtDate] AS wCheckOutDateChange--退房日期變動,
-
+						 BR.[wEndtDate] AS wCheckOutDateChange,--退房日期變動,
+                         EBK.wCoordinator,
+                         EBK.wIsUser,
+                         EBK.wUser
                 FROM    ( SELECT    *
                           FROM      [dbo].[eBookingRoom] (NOLOCK) BR
                           WHERE     RowID = @pBookingRoomId
@@ -171,8 +173,10 @@ AS
 							when 'ECI' THEN CNG.wOriStartDate
 							when 'LC' THEN CNG.wNewStartDate
 							when 'ECO' THEN CNG.wOriEndDate
-							END AS wCheckOutDateChange--退房日期變動,
-
+							END AS wCheckOutDateChange,--退房日期變動,
+                            EBK.wCoordinator,
+                            EBK.wIsUser,
+                            EBK.wUser
                 FROM    ( SELECT    *
                           FROM      [dbo].[eHotelChange] (NOLOCK)
                           WHERE     wRoomBookingRid = @pBookingRoomId

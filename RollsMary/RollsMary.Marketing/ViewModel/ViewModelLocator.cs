@@ -36,7 +36,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDAgentInfoViewModel>();
                 SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
                 SimpleIoc.Default.Register<ReturnMCommisionSettingViewModel>();
-
+                SimpleIoc.Default.Register<ReturnMCommisionSettingUsrViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -58,6 +58,8 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDAgentInfoViewModel>();
                 SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
                 SimpleIoc.Default.Register<ReturnMCommisionSettingViewModel>();
+                SimpleIoc.Default.Register<ReturnMCommisionSettingUsrViewModel>();
+
             }
 
         }
@@ -201,6 +203,12 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static ReturnMCommisionSettingUsrViewModel ReturnMCommisionSettingUsrView(string pKey) {
+            string _key = Func.Get_RealKey<ReturnMCommisionSettingUsrViewModel>(pKey);
+            ReturnMCommisionSettingUsrViewModel _vm = ServiceLocator.Current.GetInstance<ReturnMCommisionSettingUsrViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         /// <summary>
         /// Cleans up all the resources.

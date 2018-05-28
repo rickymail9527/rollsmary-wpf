@@ -27412,4 +27412,69 @@
   <data name="txtTotalOverdueMarker" xml:space="preserve">
     <value>總過期M</value>
   </data>
-</root>
+    <value>獲取戶口背景資料</value>
+  </data>
+  <data name="msgAgentMDHasReportWithSameIDNo" xml:space="preserve">
+    <value>已有報告使用同一個証件號碼</value>
+  </data>
+  <data name="msgNameDuplicate" xml:space="preserve">
+    <value>{0} 內的名字有重複, 請檢查及重新填寫</value>
+  </data>
+  <data name="msgTelFormatError" xml:space="preserve">
+    <value>儲存失敗，{0} 內的電話號碼格式不對</value>
+  </data>
+  <data name="wEffectiveRange" xml:space="preserve">
+    <value>使用範圍</value>
+  </data>
+  <data name="wLatitude" xml:space="preserve">
+    <value>緯度</value>
+  </data>
+  <data name="wLongitude" xml:space="preserve">
+    <value>經度</value>
+  </data>
+  <data name="wRadius" xml:space="preserve">
+    <value>覆蓋半徑</value>
+  </data>
+  <data name="MsgLatitudeError" xml:space="preserve">
+    <value>緯度應是-90至90之間</value>
+  </data>
+  <data name="MsgLongitudeError" xml:space="preserve">
+    <value>經度應是-180至180之間</value>
+  </data>
+  <data name="wLatestContactDT" xml:space="preserve">
+    <value>最後聯絡日期</value>
+  </data>
+  <data name="wNextFollowDateTime" xml:space="preserve">
+    <value>下次需跟進日期</value>
+  </data>
+  <data name="txtAppointDinner" xml:space="preserve">
+    <value>指定飯局</value>
+  </data>
+  <data name="txtAppointDinnerOverview" xml:space="preserve">
+    <value>指定飯局概況</value>
+  </data>
+  <data name="typeRETURNMCOMMISSIONSETTING_USR_Core" xml:space="preserve">
+    <value>員工回M佣金設定</value>
+  </data>
+  <data name="txtThousand" xml:space="preserve">
+    <value>萬</value>
+  </data>
+  <data name="txtReturnMCommission" xml:space="preserve">
+    <value>已收佣金</value>
+  </data>
+  <data name="txtNotReturnMCommission" xml:space="preserve">
+    <value>未收佣金</value>
+  </data>
+  <data name="txtThisMonthReturnMCommission" xml:space="preserve">
+    <value>本月回M數</value>
+  </data>
+   <data name="txtThisMonthTotalReturnMCommission" xml:space="preserve">
+    <value>本月總M數</value>
+  </data>
+<data name="txtThisMonthTotalReturnMCommissionRate" xml:space="preserve">
+    <value>本月回M率</value>
+  </data>
+  <data name="txtSearchUsr" xml:space="preserve">
+    <value>員工搜尋</value>
+  </data>
+  
