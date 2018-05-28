@@ -1527,7 +1527,8 @@ namespace RollsMary.Rolling.ViewModel {
             RateType = pRecord.wRateType;
             if (string.IsNullOrEmpty(RateType.ToString())) RateType = 'D';
             wIsSkipNation = pRecord.wIsSkipNation;
-
+            wSettleCurrCode = pRecord.wSettleCurrCode;
+            IsEnableSettleCurrCode = (string.IsNullOrEmpty(wSettleCurrCode));
             //if (_a.wLst.Where(x => x.wStatus == 'O').Any()) {
             curBatchGuid = pRecord.wBatchGuid;
             LoadData(pRecord.wBatchGuid);
@@ -2144,7 +2145,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wCustType = 'N', //????????????
                     wPlayType = wPlayType,
                     wRateType = RateType,
-                    wSettleCurrCode = VisSettleCurrCode == Visibility.Visible ? wSettleCurrCode == null ? "" : wSettleCurrCode : UcCompanyCurrVM.wCurrCode,
+                    wSettleCurrCode = VisSettleCurrCode == Visibility.Visible ? string.IsNullOrEmpty(wSettleCurrCode) ? "" : wSettleCurrCode : UcCompanyCurrVM.wCurrCode,
                     wUpdBy = (base.UpdateUserRid ?? AssignUpdateUserRid) ?? 0,
                     wUpdDt = DateTime.UtcNow.AddHours(8),
                     wBatchGuid = curBatchGuid,
