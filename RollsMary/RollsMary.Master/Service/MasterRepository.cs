@@ -1066,6 +1066,28 @@ namespace RollsMary.Master.Service {
             }
             return _rtn;
         }
+        public async Task<SetCompanyCoverageRp> SetCompanyCoverage(SetCompanyCoverageRt pRt) {
+            SetCompanyCoverageRp _rtn = new SetCompanyCoverageRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetCompanyCoverageAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
 
+        public async Task<GetCompanyCoverageLstRp> GetCompanyCoverageLst(GetCompanyCoverageLstRt pRt) {
+            GetCompanyCoverageLstRp _rtn = new GetCompanyCoverageLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCompanyCoverageLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

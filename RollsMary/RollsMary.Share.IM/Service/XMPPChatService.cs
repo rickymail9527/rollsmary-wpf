@@ -6,7 +6,6 @@ using agsXMPP.protocol.x.muc;
 using RollsMary.Share.IM.Helper;
 using RollsMary.Share.IM.IMChatService;
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -20,6 +19,10 @@ namespace RollsMary.Share.IM.Service {
         /// 收到群组讯息时
         /// </summary>
         public event Action<Model.User, string, string, DateTime> NewGroupChatMessage;
+        /// <summary>
+        /// 收到群组图片时
+        /// </summary>
+        public event Action<Model.User, string, string, DateTime> NewGroupChatImage;
         /// <summary>
         /// 新用户进入群组时
         /// </summary>
@@ -48,7 +51,7 @@ namespace RollsMary.Share.IM.Service {
         private bool IsInRoom(string roomid) {
             return __roomInChating.Contains(roomid);
         }
-        private ConcurrentDictionary<string, int> __unreadCountInRoom = new ConcurrentDictionary<string, int>();
+        //private ConcurrentDictionary<string, int> __unreadCountInRoom = new ConcurrentDictionary<string, int>();
 
         //public ConcurrentDictionary<string, int> UnreadMessageCountByRequestNo {
         //    get {
@@ -168,7 +171,10 @@ namespace RollsMary.Share.IM.Service {
         /// 邀请一人加入聊天室，只能创建聊天室的人邀请
         /// </summary>
         /// <param name="userid"></param>
-        public void Invite(string userid, string subject = "") {
+        public void Invite(string userid, string subject = "", string roomid = null) {
+            if (roomid != null) {
+                __roomJid = XMPPHelper.GetRoomJid(roomid);
+            }
             if (__roomJid != null) {
                 __mm.Invite(XMPPHelper.GetJid(userid), __roomJid, subject);
             }
@@ -179,7 +185,10 @@ namespace RollsMary.Share.IM.Service {
         /// 邀请多人加入聊天室，只能创建聊天室的人邀请
         /// </summary>
         /// <param name="useridArray"></param>
-        public void InviteMultiUser(string[] useridArray) {
+        public void InviteMultiUser(string[] useridArray, string roomid = null) {
+            if (roomid != null) {
+                __roomJid = XMPPHelper.GetRoomJid(roomid);
+            }
             if (__roomJid != null && useridArray?.Length > 0) {
                 var jids = new Jid[useridArray.Length];
                 for (int i = 0; i < useridArray.Length; i++) {
@@ -269,6 +278,26 @@ namespace RollsMary.Share.IM.Service {
             }
         }
 
+        public void SendGroupChatImage(string base64Str, string roomid = null) {
+            if (base64Str != null && base64Str.Length > (500 * 1000)) {
+                throw new Exception("image too large");
+            }
+            if (roomid != null) {
+                __roomJid = XMPPHelper.GetRoomJid(roomid);
+            }
+            if (__roomJid != null) {
+                var message = new Message {
+                    Type = MessageType.groupchat,
+                    To = __roomJid,
+                    Body = ""
+                };
+                message.AddChild(new agsXMPP.protocol.x.data.Data() { Value = base64Str });
+
+                //agsXMPP.Factory.ElementFactory.AddElementType
+                __xmppClient.Send(message);
+            }
+        }
+
         private void PresenceCallback(object sender, agsXMPP.protocol.client.Presence pres, object data) {
             var mucX = pres.MucUser;
 
@@ -319,22 +348,27 @@ namespace RollsMary.Share.IM.Service {
                 var userid = "";
                 var name = "";
                 ProccessMessage(msg.From.Resource, ref dept, ref userid, ref name);
-                NewGroupChatMessage(new Model.User() {
-                    Name = name,
-                    UserID = userid,
-                    Dept = dept
-                }, msg.From.User, msg.Body, msg.XDelay != null ? msg.XDelay.Stamp : DateTime.Now);
 
-                //var requestno = msg.From.User.Substring(msg.From.User.IndexOf("_") + 1);
-                //var count = 0;
-                //if (!__unreadCountInRoom.TryGetValue(requestno, out count)) {
-                //    count = 1;
-                //    __unreadCountInRoom.TryAdd(requestno, count);
-                //} else {
-                //    __unreadCountInRoom.TryUpdate(requestno, count + 1, count);
-                //}
 
-                //NewUnreadMessage(requestno, count);
+                //image 
+                if (msg.HasTag(typeof(agsXMPP.protocol.x.data.Data)) && NewGroupChatImage != null) {
+                    var e = msg.SelectSingleElement(typeof(agsXMPP.protocol.x.data.Data));
+                    var xdata = e as agsXMPP.protocol.x.data.Data;
+                    var base64Str = xdata.Value;
+
+                    NewGroupChatImage(new Model.User() {
+                        Name = name,
+                        UserID = userid,
+                        Dept = dept
+                    }, msg.From.User, base64Str, msg.XDelay != null ? msg.XDelay.Stamp : DateTime.Now);
+                } else {
+                    NewGroupChatMessage(new Model.User() {
+                        Name = name,
+                        UserID = userid,
+                        Dept = dept
+                    }, msg.From.User, msg.Body, msg.XDelay != null ? msg.XDelay.Stamp : DateTime.Now);
+                }
+
             }
         }
 
@@ -447,6 +481,20 @@ namespace RollsMary.Share.IM.Service {
             var room = XMPPHelper.GetRoomStr(XMPPHelper.RoomId_Prefix + pRequestNo);
             var rtn = repository.GetUnreadMessageCount(new GetUnreadMessageCountRt() { pRoomId = room, pRequestRid = pRequestRid, pUserRid = pUserRid, pUserId = pUserID });
             return rtn.wCount;
+        }
+
+        public List<string> GetUserRoom(string userid) {
+            var rtn = repository.GetUserRoom(new IMChatService.GetUserRoomRt() { pUserID = userid });
+            if (rtn.msg == "OK") {
+                return rtn.wLst.ToList();
+            } else {
+                return null;
+            }
+        }
+
+        public bool EditMessage(string userid, string oldMessage, string newMessage) {
+            var rtn = repository.EditMessage(new EditMessageRt() { pUserID = userid, pOldMessage = oldMessage, pNewMessage = newMessage });
+            return rtn.msg == "OK";
         }
 
         //public Task SendUnicastMessageAsync(string recepient, string msg) {

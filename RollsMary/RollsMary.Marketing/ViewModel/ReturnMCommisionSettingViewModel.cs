@@ -162,6 +162,7 @@ namespace RollsMary.Marketing.ViewModel
                 if (_UcPagerVM == null) {
                     _UcPagerVM = new UcPagerViewModel();
                     _UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+
                 }
                 return _UcPagerVM;
             }
@@ -177,7 +178,7 @@ namespace RollsMary.Marketing.ViewModel
             get { return __EReturnMCommSetData; }
             set {
                 Set(() => EReturnMCommSetData, ref __EReturnMCommSetData, value);
-                _UcPagerVM.PageNum = 1;
+                //_UcPagerVM.PageNum = 1;
             }
         }
 
@@ -196,9 +197,10 @@ namespace RollsMary.Marketing.ViewModel
                 case "PageNum":
                 case "PageSize":
                     if (SearchStr_Org != _spvm.GetSearchStr()) {
-                       // Run_Base_Command(CommandLst.SearchCommand);
-                    } else {
+                        //Run_Base_Command(CommandLst.SearchCommand);
                         Load_Data();
+                    } else {
+                        //Load_Data();
                     }
                     break;
             }
@@ -209,7 +211,7 @@ namespace RollsMary.Marketing.ViewModel
             try
             {
                 int pageSize = _UcPagerVM.PageSize;
-                int pageNum = _UcPagerVM.PageNum;
+                int pageNum = _UcPagerVM.PageNum - 1 ;
 
 
                 __AddedRecord = 0;
@@ -237,10 +239,10 @@ namespace RollsMary.Marketing.ViewModel
                     //foreach(GetEReturnMCommSetResult t in tmp) {
                     //    t.DeleteVisibility = Visibility.Hidden;
                     //}
-                    EReturnMCommSetData = new DataList<GetReturnMCommSetResult>(_u.wLst);
-                    EReturnMCommSetData.Skip(pageNum * pageSize).Take(pageSize); //paging
+                    EReturnMCommSetData = new DataList<GetReturnMCommSetResult>(_u.wLst.Skip(pageNum * pageSize).Take(pageSize));
+                    //EReturnMCommSetData = EReturnMCommSetData.Skip(pageNum * pageSize).Take(pageSize); //paging
 
-                    _UcPagerVM.RecordCount = EReturnMCommSetData.Count();
+                    _UcPagerVM.RecordCount = _u.wLst.Count();
 
                     if (SearchPanelVM != null)
                         SearchPanelVM.ShowShortSearchPanel();

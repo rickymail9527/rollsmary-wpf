@@ -21,6 +21,8 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
         private static List<Option> __lstColor = new List<Option>();
         private static List<Option> __lstContactTypeColor = new List<Option>();
         private static List<Option> __lstComplaintColor = new List<Option>();
+        private static List<Option> __lstReturnMCommSetColor = new List<Option>();
+
         static MDChartContactColorOptLst() {
             __lstColor.Add(new Option() { Key = "1", Title = "#838383", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#838383")), wDescr = "838383 灰" });
             __lstColor.Add(new Option() { Key = "2", Title = "#F56023", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#F56023")), wDescr = "F56023 紅橘" });
@@ -29,6 +31,7 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
             __lstColor.Add(new Option() { Key = "5", Title = "#D78B99", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#D78B99")), wDescr = "D78B99 粉紅" });
             __lstColor.Add(new Option() { Key = "6", Title = "#EAD909", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#EAD909")), wDescr = "EAD909 檸檬黃" });
             __lstColor.Add(new Option() { Key = "7", Title = "#764A00", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#764A00")), wDescr = "764A00 棕啡" });
+            __lstColor.Add(new Option() { Key = "8", Title = "#165f63", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#165f63")), wDescr = "165f63 Dark Green 深綠" });
 
 
             __lstContactTypeColor.Add(__lstColor[0]);
@@ -39,10 +42,15 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
             __lstComplaintColor.Add(__lstColor[1]);
             __lstComplaintColor.Add(__lstColor[3]);
 
+            __lstReturnMCommSetColor.Add(__lstColor[7]);
+            __lstReturnMCommSetColor.Add(__lstColor[0]);
 
         }
         public static List<Option> OptionsColor { get { return __lstColor; } }
         public static List<Option> OptionsContactTypeColor { get { return __lstContactTypeColor; } }
         public static List<Option> OptionsComplaintColor { get { return __lstComplaintColor; } }
+
+        public static List<Option> OptionsReturnMCommSetColor { get { return __lstReturnMCommSetColor; } }
+
     }
 }

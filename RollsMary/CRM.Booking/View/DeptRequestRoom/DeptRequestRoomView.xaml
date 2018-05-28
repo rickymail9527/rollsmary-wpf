@@ -19,6 +19,11 @@
     Background="White"
     SnapsToDevicePixels="True"
     TextOptions.TextRenderingMode="ClearType">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Unloaded">
+            <ei:CallMethodAction MethodName="DeptReqRoomView_Unloaded" TargetObject="{Binding}"/>
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

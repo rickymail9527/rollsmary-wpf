@@ -35,7 +35,7 @@ AS
                                 pd.wClientTicketNo
                        FROM     dbo.ePassengerDetails pd
                                 LEFT JOIN mPerson p ON p.RowID = pd.wPersonRid
-                       WHERE    pd.wBookingRid = @pBookingRid
+                       WHERE    pd.wBookingRid = @pBookingRid AND pd.wStatus='A'
                      ),
                 cteAdditionExpensesData
                   AS ( SELECT   ae.wCurrcode ,

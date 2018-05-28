@@ -32380,6 +32380,9 @@ namespace RollsMary.Base.BaseService {
         private string wNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wOutstandingCommField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wPaidAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -32966,6 +32969,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wNickNameField, value) != true)) {
                     this.wNickNameField = value;
                     this.RaisePropertyChanged("wNickName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wOutstandingComm {
+            get {
+                return this.wOutstandingCommField;
+            }
+            set {
+                if ((this.wOutstandingCommField.Equals(value) != true)) {
+                    this.wOutstandingCommField = value;
+                    this.RaisePropertyChanged("wOutstandingComm");
                 }
             }
         }

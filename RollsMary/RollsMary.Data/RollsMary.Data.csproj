@@ -223,6 +223,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Marketing.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\Master.cs">
+      <DependentUpon>Master.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\Master.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -247,9 +250,6 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Others.dbml</DependentUpon>
-    </Compile>
-    <Compile Include="DataContext\Place.cs">
-      <DependentUpon>Place.dbml</DependentUpon>
     </Compile>
     <Compile Include="DataContext\Place.designer.cs">
       <AutoGen>True</AutoGen>
@@ -376,6 +376,7 @@
     <Compile Include="Extend\Base\GetMthEndFxRateResult.cs" />
     <Compile Include="Extend\Base\GetSpecialIOUTran_Base_PrintDataResult.cs" />
     <Compile Include="Extend\Marker\GetTelebetAgentWalletTranByRowIDResult.cs" />
+    <Compile Include="Extend\Marketing\GetReturnMCommSetUsrResult.cs" />
     <Compile Include="Extend\Marketing\GetReturnMCommSetResult.cs" />
     <Compile Include="Extend\Master\GetCompanyPublicIPResult.cs" />
     <Compile Include="Extend\BPlay\GetBPlaySettleItemSetResult.cs" />
@@ -750,6 +751,7 @@
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerReport.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerTran.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptVwIOUTranByCage.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ReturnMCommSetRPT.cs" />
     <Compile Include="Infos\Report\MarketingReport\AgentMDContactNoteRPT.cs" />
     <Compile Include="Infos\Report\MarketingReport\AtRptMDAgentFollowMovementDtlReport.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExMDAgentFollowMovementDtlTemplate.cs" />
@@ -1781,6 +1783,7 @@
     <Compile Include="RequestModels\Core\SetDeviceIdentityMappingRt.cs" />
     <Compile Include="RequestModels\Core\SetQNDataRt.cs" />
     <Compile Include="RequestModels\Core\WriteApiLog_CoreRt.cs" />
+    <Compile Include="RequestModels\CreditControl\ActionLyncsonReportRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentCapitalRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentCredit_AgentCodeInRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentSummary_BAmountByCurrCodeRt.cs" />
@@ -1825,6 +1828,9 @@
     <Compile Include="RequestModels\CreditControl\GetCreditControl_FreezeDtlRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetCreditControl_MthInterestByCompRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetDocumentByRefRidRt.cs" />
+    <Compile Include="RequestModels\CreditControl\GetLyncsonReportLstRt.cs" />
+    <Compile Include="RequestModels\CreditControl\CreditReportEnquiryRt.cs" />
+    <Compile Include="RequestModels\CreditControl\GetLyncsonReportRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetMonthlyInterestRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgent_UpLvlRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgent_UpLvl_AgentLevelRt.cs" />
@@ -1841,6 +1847,7 @@
     <Compile Include="RequestModels\CreditControl\SetCreditControlNoticeRt.cs" />
     <Compile Include="RequestModels\CreditControl\SetCreditControlPenaltyProblemRt.cs" />
     <Compile Include="RequestModels\CreditControl\SetCreditControlTmpCreditRt.cs" />
+    <Compile Include="RequestModels\CreditControl\SetLyncsonReportRt.cs" />
     <Compile Include="RequestModels\CRMBar\GetAgentCRMBarByKeyRt.cs" />
     <Compile Include="RequestModels\CRMBar\SUNCRM_GetAgentActivityDateRt.cs" />
     <Compile Include="RequestModels\CRMBar\SUNCRM_GetAgentScheduleByDateRt.cs" />
@@ -2001,9 +2008,11 @@
     <Compile Include="RequestModels\Marketing\GetAgentByKeyRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentMDTelRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentTypeIdentityLstRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetUsrFilterRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEReturnMCommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetDocumentByRefRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentLastRecordRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetLinkEAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDInfoRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetCRMContactTranLstRt.cs" />
@@ -2021,6 +2030,9 @@
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTeamListByUsrIdRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMD_AgentDataAnalysis_V2_MarkerCommRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetReturnMCommSetUsrRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetReturnMCommSetUsrRt.cs" />
     <Compile Include="RequestModels\Marketing\SetEReturnMCommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessEAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\SetDocument_MarketingRt.cs" />
@@ -2049,8 +2061,10 @@
     <Compile Include="RequestModels\Master\GetAgentCategoryLst_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Master\GetAgentCategory_ByRowIDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTripListRt.cs" />
+    <Compile Include="RequestModels\Master\GetCompanyCoverageLstRt.cs" />
     <Compile Include="RequestModels\Master\GetCompanyPublicIP.cs" />
     <Compile Include="RequestModels\Master\GetCompVIPMembershipClubRt.cs" />
+    <Compile Include="RequestModels\Master\GetCompanyCoverageRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamMemberLst_ByUsrRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamLst_ByUsrRt.cs" />
     <Compile Include="RequestModels\Master\GetUsrSMSTel_BySMSGrpRt.cs" />
@@ -2092,6 +2106,7 @@
     <Compile Include="RequestModels\Master\SetRoleFunction_ByListModelRt.cs" />
     <Compile Include="RequestModels\Master\SetShiftUserRt.cs" />
     <Compile Include="RequestModels\Master\SetTeamMember_ByUsrRt.cs" />
+    <Compile Include="RequestModels\Master\SetCompanyCoverageRt.cs" />
     <Compile Include="RequestModels\Master\SetTeamRt.cs" />
     <Compile Include="RequestModels\Master\SetTeamTargetSetRt.cs" />
     <Compile Include="RequestModels\Master\SetSpecialSMSRt.cs" />
@@ -2115,6 +2130,7 @@
     <Compile Include="RequestModels\Place\GetAgentByKeyRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentFollowMD_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTypeRatioRt.cs" />
+    <Compile Include="RequestModels\Place\GetCustWinLossIPadTableAmtRt.cs" />
     <Compile Include="RequestModels\Place\GetCustWinLossRt.cs" />
     <Compile Include="RequestModels\Place\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Place\GetFollowTeamMember_ByAgentCodeInRt.cs" />

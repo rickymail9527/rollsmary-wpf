@@ -85,5 +85,29 @@ namespace RollsMary.Share.IM.Service {
             }
             return _rtn;
         }
+
+        public GetUserRoomRp GetUserRoom(GetUserRoomRt pRt) {
+            GetUserRoomRp _rtn = new GetUserRoomRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUserRoom(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public EditMessageRp EditMessage(EditMessageRt pRt) {
+            EditMessageRp _rtn = new EditMessageRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.EditMessage(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

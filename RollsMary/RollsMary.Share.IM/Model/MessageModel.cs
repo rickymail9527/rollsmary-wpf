@@ -1,5 +1,6 @@
 ﻿using RollsMary.Base.ViewModel;
 using System;
+using System.Windows.Controls;
 using System.Windows.Media;
 
 namespace RollsMary.Share.IM.Model {
@@ -28,9 +29,12 @@ namespace RollsMary.Share.IM.Model {
         public MessageType MessageType { get; }
 
         public string Message { get; set; }
+
+        public Image Image { get; set; }
     }
 
     public enum MessageType : byte {
-        Text
+        Text,
+        Image
     }
 }

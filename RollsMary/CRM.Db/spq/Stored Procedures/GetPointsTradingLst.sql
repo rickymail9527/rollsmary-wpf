@@ -2,6 +2,7 @@
 CREATE PROCEDURE [spq].[GetPointsTradingLst]
     @pAgentCodeIn VARCHAR(14) ,
     @pTradingStatus VARCHAR(30) ,
+    @pTradingType VARCHAR(30) ,
     @pFromDate DATE ,
     @pToDate DATE ,
     @pLangCd VARCHAR(30) ,
@@ -64,9 +65,13 @@ AS
                        WHERE    ( @pAgentCodeIn = ''
                                   OR pt.wAgentCodeIn = @pAgentCodeIn
                                 )
-                                AND ( @pTradingStatus = ''
+                                AND ( @pTradingStatus = '' OR @pTradingStatus IS NULL
                                       OR pt.wTradingStatus = @pTradingStatus
                                     )
+                                AND (
+                                      @pTradingType = '' OR @pTradingType IS NULL
+                                      OR pt.wTradingType = @pTradingType     
+                                     )
                                 AND pt.wRequestDt >= @pFromDate
                                 AND ( pt.wRequestDt < DATEADD(DAY, 1, @pToDate) )
                                 AND pt.wStatus = @pStatus
@@ -81,7 +86,7 @@ AS
                     cteCount c
             ORDER BY d.wUpdDt DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-	FETCH NEXT @pPageSize ROWS ONLY
-        OPTION  ( RECOMPILE );
+	---FETCH NEXT @pPageSize ROWS ONLY
+        --OPTION  ( RECOMPILE );
 
     END;

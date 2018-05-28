@@ -113,7 +113,7 @@ AS
         ),
         tResult AS (
             SELECT
-                wSeqNo = ROW_NUMBER() OVER ( ORDER BY mp.RowID, mp.wAgentCodeIn ) ,
+                wSeqNo = ROW_NUMBER() OVER ( ORDER BY mp.wAgentCodeIn DESC, mp.RowID DESC ) ,
                 mp.RowID ,
                 mp.wIDNo ,
                 mp.wIsAuth ,
@@ -159,7 +159,7 @@ AS
             tResult.* ,
             wRecordCount
         FROM tResult , tCount
-        ORDER BY tResult.wSeqNo DESC
+        ORDER BY tResult.wSeqNo
         OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
         FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE ); 

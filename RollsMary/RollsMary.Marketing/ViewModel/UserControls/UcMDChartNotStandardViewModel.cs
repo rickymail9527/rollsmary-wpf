@@ -111,39 +111,42 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             decimal _tolN = 0;
 
             try {
-                _agentListStrY = pList.Where(s => s.wHasContact == "Y").Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
-                _agentListY = _agentListStrY.Split(',').Distinct().ToList();
-                _tolY = _agentListY.Count();
-                _agentListStrY = string.Join(",", _agentListY).Trim(',');
+                if (DataList.Count > 0) {
+                    _agentListStrY = pList.Where(s => s.wHasContact == "Y").Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                    _agentListY = _agentListStrY.Split(',').Distinct().ToList();
+                    _tolY = _agentListY.Count();
+                    _agentListStrY = string.Join(",", _agentListY).Trim(',');
 
-                _agentListStrN = pList.Where(s => s.wHasContact == "N").Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
-                _agentListN = _agentListStrN.Split(',').Distinct().ToList();
-                _tolN = _agentListN.Count();
-                _agentListStrN = string.Join(",", _agentListN).Trim(',');
+                    _agentListStrN = pList.Where(s => s.wHasContact == "N").Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                    _agentListN = _agentListStrN.Split(',').Distinct().ToList();
+                    _tolN = _agentListN.Count();
+                    _agentListStrN = string.Join(",", _agentListN).Trim(',');
 
-                totAgentCnt = _tolY + _tolN;
+                    totAgentCnt = _tolY + _tolN;
 
-                ResultList.Add(new GetMD_AgentDataAnalysisV2Result() {
-                    wGroupType = MDChartGroupType.NotStandardContactSummary.ToString(),
-                    wGroupCode = "Y",
-                    wGroupName = Lang.global_txtComplete,
-                    wGroupAmtHKD = 0,
-                    wGroupAgentCnt = Convert.ToInt32(_tolY),
-                    wGroupPercent = Math.Round((_tolY / totAgentCnt) * 100, 2),
-                    wGroupAgentList = _agentListStrY
+                    ResultList.Add(new GetMD_AgentDataAnalysisV2Result() {
+                        wGroupType = MDChartGroupType.NotStandardContactSummary.ToString(),
+                        wGroupCode = "Y",
+                        wGroupName = Lang.global_txtComplete,
+                        wGroupAmtHKD = 0,
+                        wGroupAgentCnt = Convert.ToInt32(_tolY),
+                        wGroupPercent = Math.Round((_tolY / totAgentCnt) * 100, 2),
+                        wGroupAgentList = _agentListStrY
 
-                });
+                    });
 
-                ResultList.Add(new GetMD_AgentDataAnalysisV2Result() {
-                    wGroupType = MDChartGroupType.NotStandardContactSummary.ToString(),
-                    wGroupCode = "N",
-                    wGroupName = Lang.txtInComplete,
-                    wGroupAmtHKD = 0,
-                    wGroupAgentCnt = Convert.ToInt32(_tolN),
-                    wGroupPercent = Math.Round((_tolN / totAgentCnt) * 100, 2),
-                    wGroupAgentList = _agentListStrN
+                    ResultList.Add(new GetMD_AgentDataAnalysisV2Result() {
+                        wGroupType = MDChartGroupType.NotStandardContactSummary.ToString(),
+                        wGroupCode = "N",
+                        wGroupName = Lang.txtInComplete,
+                        wGroupAmtHKD = 0,
+                        wGroupAgentCnt = Convert.ToInt32(_tolN),
+                        wGroupPercent = Math.Round((_tolN / totAgentCnt) * 100, 2),
+                        wGroupAgentList = _agentListStrN
 
-                });
+                    });
+                }
+
 
                 LoadChartPieData(ResultList, MDChartGroupType.NotStandardContactSummary);
                 LoadDetail("NotStandardContactSummaryN");

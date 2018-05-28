@@ -55,13 +55,14 @@ AS
                 wDeptCd VARCHAR(30),
                 wDestCd VARCHAR(10),
                 wPkgTypeCd VARCHAR(30),
-                wPaymentMethod VARCHAR(10),
+                wPaymentMethod VARCHAR(30),
                 wCurrCode VARCHAR(10),
                 wExpAmt NUMERIC(18,4),
                 wTotalAmt NUMERIC(18,4),
                 wTotalCost NUMERIC(18,4),
                 wRemark NVARCHAR(500),
                 wBookingStatus VARCHAR(5),
+                wOldBookingStatus VARCHAR(5),
                 wUnqualifiedRid BIGINT,
                 wReceiptNo NVARCHAR(50),
                 wOrderNo NVARCHAR(50),
@@ -108,6 +109,42 @@ AS
                 BEGIN
                     BEGIN TRAN;
                 END; 
+
+            --------------------------------------------------------------------------Checking-----------------------------------------------------------------------------
+            DECLARE @sErrorMsg NVARCHAR(MAX);
+
+            IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType NOT IN ('I', 'U', 'D')
+                SET @sErrorMsg = N'非法操作！';
+
+            IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType IN ('U', 'D')
+            BEGIN
+                DECLARE @sBookingType VARCHAR(30) = 'TRAVEL_PACKAGE';
+                DECLARE @sCurrentBookingStatus VARCHAR(5); -- DB当前状态
+                DECLARE @sOldBookingStatus VARCHAR(5); -- 上一次Get數據時的狀態
+                DECLARE @sNewBookingStatus VARCHAR(5); -- Save订单新状态
+                DECLARE @sLangCd VARCHAR(10) = 'zh-TW';
+                SELECT
+                    @sCurrentBookingStatus = pkg.wBookingStatus, 
+                    @sOldBookingStatus = spkg.wOldBookingStatus,
+                    @sNewBookingStatus = spkg.wBookingStatus
+                FROM dbo.eBookingTravelPackage AS pkg 
+                INNER JOIN #sDataSet_SetBookingTravelPackage AS spkg ON spkg.RowID = pkg.RowID AND spkg.wBookingRid = pkg.wBookingRid
+                WHERE pkg.wBookingRid = @pBookingRid;
+
+                -- 獲取不到DB預訂當前狀態，訂單不存在（wBookingStatus IS NOT NULL）
+                -- 如果已經有錯誤，不再Check
+                IF NULLIF(@sErrorMsg, '') IS NULL AND @sCurrentBookingStatus IS NULL
+                    SET @sErrorMsg = N'訂單不存在。';
+
+                -- 如果已經有錯誤，不再Check
+                IF NULLIF(@sErrorMsg, '') IS NULL
+                    SET @sErrorMsg = dbo.fnGetBookingStatusErrorMsg(@pActionType, @sBookingType, @sCurrentBookingStatus, @sOldBookingStatus, @sNewBookingStatus, @sLangCd);
+            
+            END;
+
+            IF NULLIF(@sErrorMsg, '') IS NOT NULL
+                THROW 50001, @sErrorMsg, 1;
+            ------------------------------------------------------------------------End Checking----------------------------------------------------------------------------
 
             ---------------------------------------------------------------------------------------------
             -- Sync Expense to rollsmary
@@ -504,11 +541,11 @@ AS
                                 INNER JOIN #sDataSet_SetBookingTravelPackage tmp ON met.[wBookingRid] = tmp.[wBookingRid]
                         WHERE   met.RowID = tmp.RowID;
                     
-                        UPDATE  b
-                        SET     wTravePkgRid = -1
-                        FROM    eBooking b
-                                INNER JOIN #sDataSet_SetBookingTravelPackage tmp ON tmp.RowID = b.wTravePkgRid
-                        WHERE   tmp.wBookingStatus IN ( 'CL', 'RF', 'UQ' );
+                        --UPDATE  b
+                        --SET     wTravePkgRid = -1
+                        --FROM    eBooking b
+                        --        INNER JOIN #sDataSet_SetBookingTravelPackage tmp ON tmp.RowID = b.wTravePkgRid
+                        --WHERE   tmp.wBookingStatus IN ( 'CL', 'RF', 'UQ' );
 
 
                     END;
@@ -533,11 +570,11 @@ AS
                             wStatus = 'T'
                     WHERE   wBookingRid = @BookingRid
                             AND wPassengerBookingStatus = 'A';
-                    UPDATE  b
-                    SET     wTravePkgRid = -1
-                    FROM    eBooking b
-                            INNER JOIN #sDataSet_SetBookingTravelPackage tmp ON tmp.RowID = b.wTravePkgRid
-                    WHERE   tmp.wBookingStatus IN ( 'CL', 'RF', 'UQ' );
+                    --UPDATE  b
+                    --SET     wTravePkgRid = -1
+                    --FROM    eBooking b
+                    --        INNER JOIN #sDataSet_SetBookingTravelPackage tmp ON tmp.RowID = b.wTravePkgRid
+                    --WHERE   tmp.wBookingStatus IN ( 'CL', 'RF', 'UQ' );
                 END;
 
             ---------------------------------------------------------------------------------------------

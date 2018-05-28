@@ -1,4 +1,12 @@
 ﻿==============================================================================================
+OP#18907, #R48232, #R48231, #R48263, #R48305, KPI回M佣金, Chart SP, MD Top Bar SP and UI, Chart to Agent List, KPI List, David, 17/05/2018
+SP:
+spq.GetMDAgentList_MDD_V2
+spq.GetMD_AgentDataAnalysis_V2_Top_MarkerComm
+spq.GetMD_AgentDataAnalysis_V2_MarkerComm
+spq.GetMDTeamMemberList_MDD_V2
+spq.GetMDTeamList_MDD_V2
+==============================================================================================
 OP#18741, SunPeople 新玩家TRIP訊息
 SP:
 spq.GetSMSCustWinLossTrip

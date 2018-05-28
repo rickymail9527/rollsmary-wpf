@@ -1288,6 +1288,13 @@ namespace RollsMary.Data.Infos {
 
                 #endregion
 
+                #region 回M佣金報表
+                case "RETURNMCOMMSETRPT":
+                    _rpt = new ReturnMCommSetRPT(__valCollect);
+
+                    break;
+
+                #endregion
 
                 default:
                     //PrintTest("Error Param");

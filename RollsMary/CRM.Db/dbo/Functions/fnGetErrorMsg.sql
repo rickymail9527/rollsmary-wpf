@@ -29,6 +29,16 @@ BEGIN
 
                     --master
                     WHEN '3001' THEN N'该房额已被使用，不能做更新或者中止操作 '
+                    WHEN '3002' THEN N'该航线已被使用,不能删除或中止'
+                    WHEN '3003' THEN N'该貨品類型已被使用,不能删除或中止'
+                    WHEN '3004' THEN N'该貨品已被使用,不能删除或中止'
+                    WHEN '3005' THEN N'该倉庫已被使用,不能删除或中止'
+                    WHEN '3006' THEN N'该服務櫃臺已被使用,不能删除或中止'
+                    WHEN '3007' THEN N'该活動代碼已被使用,不能删除或中止'
+                    WHEN '3008' THEN N'该類型已被使用,不能删除或中止'
+                    WHEN '3009' THEN N'该取票地點已被使用,不能删除或中止'
+                    WHEN '3010' THEN N'该機場已被使用,不能删除或中止'
+                    WHEN '3011' THEN N'该旅行社已被使用,不能删除或中止'
 
                     ELSE UPPER(@pErrorCd) END;
     END;

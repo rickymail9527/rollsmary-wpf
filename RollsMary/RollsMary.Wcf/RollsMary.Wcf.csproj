@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -107,7 +107,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="ExcelTemplate\RptGamblingIOU.xlsx" />
-    <Content Include="HealthCheck.aspx" />
+    <Content Include="HTMLPage\css\bootstrap.min.css" />
+    <Content Include="HTMLPage\css\style.css" />
+    <Content Include="HTMLPage\SetCompanyCoverageMap.html" />
     <Content Include="Image\RptRove_CheckBox.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked_Grey.PNG" />
@@ -117,7 +119,9 @@
     <Content Include="Services\BPlayService.svc" />
     <Content Include="Services\AgentService.svc" />
     <Content Include="clientaccesspolicy.xml" />
-    <Content Include="crossdomain.xml" />
+    <Content Include="crossdomain.xml">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Default.aspx" />
     <Content Include="Services\BaseService.svc" />
     <Content Include="Services\CreditControlService.svc" />
@@ -354,7 +358,7 @@
     <Content Include="ExcelTemplate\RptAccountingCompSalary.xlsx" />
     <Content Include="ExcelTemplate\RptAccountingShareholderProfitAndLoss.xlsx" />
     <Content Include="ExcelTemplate\RptAccountingLineGrpRolling.xlsx" />
-    <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
+    <Content Include="ExcelTemplate\ReturnMCommSetRPT.xlsx" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
     <Content Include="Services\UpdateClientService.svc" />
@@ -713,9 +717,17 @@
     <Compile Include="ResponseModels\Core\GetSysTableTypeRp.cs" />
     <Compile Include="ResponseModels\Core\GetUserRp.cs" />
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetUsrFilterRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetReturnMCommSetUsrRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEReturnMCommSetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_AppointDinnerRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_MarkerCommRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetReturnMCommSetUsrRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetEReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentQRCodeRp.cs" />
+    <Compile Include="ResponseModels\Place\GetCustWinLossIPadTableAmtRp.cs" />
     <Compile Include="ResponseModels\Place\GetVersionRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeptNotificationRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeviceIdentityMappingRp.cs" />
@@ -723,6 +735,7 @@
     <Compile Include="ResponseModels\Core\SetQNDataRp.cs" />
     <Compile Include="ResponseModels\Core\SetUsrRp.cs" />
     <Compile Include="ResponseModels\Core\WriteApiLog_CoreRp.cs" />
+    <Compile Include="ResponseModels\CreditControl\ActionLyncsonReportRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetAgentCapitalRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetAgentCredit_AgentCodeInRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetAgentCredit_AgentSummaryRp.cs" />
@@ -777,6 +790,9 @@
     <Compile Include="ResponseModels\CreditControl\GetCreditControl_RelateAgentRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetCurrListByDateRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetDocumentByRefRidRp.cs" />
+    <Compile Include="ResponseModels\CreditControl\CreditReportEnquiryRp.cs" />
+    <Compile Include="ResponseModels\CreditControl\GetLyncsonReportLstRp.cs" />
+    <Compile Include="ResponseModels\CreditControl\GetLyncsonReportRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetMonthlyInterestRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetCreditControlAgent_UpLvlRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetCreditControlAgent_UpLvl_AgentLevelRp.cs" />
@@ -798,6 +814,7 @@
     <Compile Include="ResponseModels\CreditControl\SetCreditControlNoticeRp.cs" />
     <Compile Include="ResponseModels\CreditControl\SetCreditControlPenaltyProblemRp.cs" />
     <Compile Include="ResponseModels\CreditControl\SetCreditControlTmpCreditRp.cs" />
+    <Compile Include="ResponseModels\CreditControl\SetLyncsonReportRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentCheckinActivitiesDtlRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentCheckinActivitiesRp.cs" />
     <Compile Include="ResponseModels\CRMBar\GetAgentCheckInRp.cs" />
@@ -990,14 +1007,17 @@
     <Compile Include="ResponseModels\Marketing\GetTripDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetUsr_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetDocument_MarketingRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetLinkEAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetProcessEAgentMDRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetRoleTargetSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetAgentMDRp.cs" />
     <Compile Include="ResponseModels\Master\GetAgentCategoryLst_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Master\GetAgentCategory_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Master\GetCompanyCoverageRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompVIPMembershipClubRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompWinLossCompLstRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompanyPublicIPRp.cs" />
+    <Compile Include="ResponseModels\Master\GetCompanyCoverageLstRp.cs" />
     <Compile Include="ResponseModels\Master\GetSpecialSMSSetLstRp.cs" />
     <Compile Include="ResponseModels\Master\GetDepartmentLstRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompWinLossComp_ByRowIDRp.cs" />
@@ -1035,6 +1055,7 @@
     <Compile Include="ResponseModels\Master\SetQueProcsRp.cs" />
     <Compile Include="ResponseModels\Master\SetSpecialSMSRp.cs" />
     <Compile Include="ResponseModels\Master\SetCompanyPublicIPRp.cs" />
+    <Compile Include="ResponseModels\Master\SetCompanyCoverageRp.cs" />
     <Compile Include="ResponseModels\Master\SetTeamRp.cs" />
     <Compile Include="ResponseModels\Master\SetTeamTargetSetRp.cs" />
     <Compile Include="ResponseModels\OperateDb\ActionOperateRp.cs" />
