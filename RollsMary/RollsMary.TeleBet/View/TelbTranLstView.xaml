@@ -58,16 +58,20 @@
             <DockPanel Margin="0,40,0,0">
                 <DockPanel>
                     <uc:UcPagerView
+                        x:Name="pgData"
                         HorizontalAlignment="Right"
                         DataContext="{Binding UcPagerVM}"
                         DockPanel.Dock="Bottom" />
                     <AdornerDecorator>
                         <b:ListViewEx
-                            x:Name="lvCustomer"
+                            x:Name="pgTelebetTran"
                             HorizontalAlignment="Stretch"
                             VerticalAlignment="Stretch"
                             b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                             b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                            b:GridViewSort.DataDetails="TELEBETTRANLST|TelebetTranDtlLstResult"
+                            b:GridViewSort.DataSort="True"
+                            b:GridViewSort.PagerObj="{Binding ElementName=pgData}"
                             base:ListViewBehavior.HideColumns="{Binding HideColumns}"
                             ItemsSource="{Binding TelebetTranLstResult}"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
@@ -180,7 +184,10 @@
                                         DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
                                         Header="{x:Static lang:Lang.wCurDateTime}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.wCompNo}" />
-                                    <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
+                                    <GridViewColumn
+                                        b:GridViewSort.PropertyName="wAgentCode_Display"
+                                        CellTemplate="{StaticResource Template_AgentCode}"
+                                        Header="{x:Static lang:Lang.wAgentCode}" />
                                     <!--<GridViewColumn Header="{x:Static lang:Lang.wAgentCode}">
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
@@ -189,12 +196,15 @@
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>-->
 
-                                    <GridViewColumn DisplayMemberBinding="{Binding wTelbCustomerID}" Header="{x:Static lang:Lang.wTelbLoginID}" />
+                                    <GridViewColumn
+                                        b:GridViewSort.PropertyName="wTelbCustomerID"
+                                        DisplayMemberBinding="{Binding wTelbCustomerID}"
+                                        Header="{x:Static lang:Lang.wTelbLoginID}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" Header="{x:Static lang:Lang.global_txtName}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.global_txtCurrency}" />
                                     <!--<GridViewColumn DisplayMemberBinding="{Binding wRatio}"
                                                     Header="{x:Static lang:Lang.txtBPlayRatio}"/>-->
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtBPlayRatio}">
+                                    <GridViewColumn b:GridViewSort.PropertyName="wRatio" Header="{x:Static lang:Lang.txtBPlayRatio}">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
@@ -204,16 +214,20 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
 
-                                    <GridViewColumn
-                                        b:GridViewSort.PropertyName="wDate"
-                                        DisplayMemberBinding="{Binding wDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
-                                        Header="{x:Static lang:Lang.global_txtInputDate}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtInputDate}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                                     <!--<GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:TelbTranStatusOptLst.Options}}"
                                                     Header="{x:Static lang:Lang.wStatus}" />-->
+                                    <GridViewColumn
+                                        b:GridViewSort.PropertyName="wUpdDt"
+                                        DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
+                                        Header="{x:Static lang:Lang.wUpdDt}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wSysStage, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbSysStageOptLst.Options_AllV2}}" Header="{x:Static lang:Lang.wStatus}" />
 
-                                    <GridViewColumn DisplayMemberBinding="{Binding wSessionID}" Header="{x:Static lang:Lang.txtSession}" />
+                                    <GridViewColumn
+                                        b:GridViewSort.PropertyName="wSessionID"
+                                        DisplayMemberBinding="{Binding wSessionID}"
+                                        Header="{x:Static lang:Lang.txtSession}" />
                                     <GridViewColumn Header="">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
@@ -235,7 +249,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <!--<GridViewColumn Header="">
+                                    <GridViewColumn Header="">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
@@ -266,7 +280,7 @@
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>-->
+                                    </GridViewColumn>
                                     <!--<GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>

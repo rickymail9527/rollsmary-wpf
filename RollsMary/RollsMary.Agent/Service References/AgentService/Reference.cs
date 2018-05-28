@@ -20853,6 +20853,9 @@ namespace RollsMary.Agent.AgentService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pCurrCodeField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTypeField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
             get {
@@ -20870,6 +20873,16 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.pCurrCodeField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pType {
+            get {
+                return this.pTypeField;
+            }
+            set {
+                this.pTypeField = value;
             }
         }
     }
@@ -71486,7 +71499,7 @@ namespace RollsMary.Agent.AgentService {
         private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wCreditAmtField;
+        private System.Nullable<decimal> wCreditAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wCreditAmtRatedToField;
@@ -71534,7 +71547,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wCreditAmt {
+        public System.Nullable<decimal> wCreditAmt {
             get {
                 return this.wCreditAmtField;
             }

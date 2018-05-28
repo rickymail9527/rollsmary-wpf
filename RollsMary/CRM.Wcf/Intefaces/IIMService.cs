@@ -42,5 +42,15 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetUnreadMessageCount")]
         GetUnreadMessageCountRp GetUnreadMessageCount(GetUnreadMessageCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUserRoom")]
+        GetUserRoomRp GetUserRoom(GetUserRoomRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/EditMessage")]
+        EditMessageRp EditMessage(EditMessageRt pRt);
     }
 }

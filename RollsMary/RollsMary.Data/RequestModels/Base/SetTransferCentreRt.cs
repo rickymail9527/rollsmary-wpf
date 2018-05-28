@@ -15,5 +15,8 @@ namespace RollsMary.Data.RequestModels.Base {
 
         [DataMember]
         public string pGUID { get; set; }
+
+        [DataMember]
+        public TransferModelExtend pTransferModelExtend { get; set; }
     }
 }

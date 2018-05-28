@@ -555,7 +555,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetPickupTravelAgencyLst(isIncludeTerminate: true);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetPickupTravelAgencyLst(true);
         }
 
 

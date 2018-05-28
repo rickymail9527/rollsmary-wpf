@@ -1102,7 +1102,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
             });
             List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-            if ((_rp.msg == "" || _rp.msg == "OK") && _rp.wLst.Count() > 0 && _rp.wTripRid != null && _rp.wTripRid != 0) {
+            if ((_rp.msg == "" || _rp.msg == "OK") && _rp.wLst.Count() > 0) {
 
                 Share.Models.SMS.SetSMSModel _sms_GamblersV2Model = new Share.Models.SMS.SetSMSModel();
                 _sms_GamblersV2Model.wAgentCodeIn = _model.wAgentCodeIn;
@@ -1114,9 +1114,10 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 _sms_GamblersV2Model.pTripTableName = "eMDContactNotes";
 
                 smsModelList.Add(_sms_GamblersV2Model);
+
+                BaseSetSMS(smsModelList);
             }
 
-            BaseSetSMS(smsModelList);
         }
 
         private async void SaveAgentData() {
@@ -1152,6 +1153,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     _smsModel.SMSType = SMSTemplateType.SMS_AGENTTYPE;
                     _smsModel.MainCompNo = LoginInfo.wCompMainNo;
                     _smsModel.ActionType = 'I';
+                    _smsModel.RowID = AgentDtlResult.RowID;
 
                     Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
                     _smsTmp.wAgentCode = AgentDtlResult.wAgentCode;

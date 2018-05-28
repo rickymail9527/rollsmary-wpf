@@ -482,13 +482,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                         SC_GetTelRequestResult _tr = _webApiInfo.SC_GetTelRequest(_guid, ref _SC_GetTelErrCode, ref _SC_GetTelErrMsg);
 
-                        if (_SC_GetTelErrCode == 0) {
+                        if (_SC_GetTelErrCode == 0 && _tr != null) {
                             UpdateStatusModel _model = new UpdateStatusModel() {
-                                guid = _guid
-                                , type = "CISCO"
-                                , tel_ext = _tr.wTelExt_In
-                                , datetime = DateTime.Now
-                                , status = __errNo == 9999 ? "1000" : "1200"
+                                guid = _guid,
+                                type = "CISCO",
+                                tel_ext = _tr.wTelExt_In,
+                                datetime = DateTime.Now,
+                                status = __errNo == 9999 ? "1000" : "1200"
 
                             };
 
@@ -892,13 +892,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 } else {
                     SC_GetTelRequestResult _tr = _webApiInfo.SC_GetTelRequest(_guid, ref _SC_GetTelErrCode, ref _SC_GetTelErrMsg);
 
-                    if (_SC_GetTelErrCode == 0) {
+                    if (_SC_GetTelErrCode == 0 && _tr != null) {
                         UpdateStatusModel _model = new UpdateStatusModel() {
-                            guid = _guid
-                            , type = "CISCO"
-                            , tel_ext = _tr.wTelExt_In
-                            , datetime = DateTime.Now
-                            , status = "1000"  // Close Guid 
+                            guid = _guid,
+                            type = "CISCO",
+                            tel_ext = _tr.wTelExt_In,
+                            datetime = DateTime.Now,
+                            status = "1000"  // Close Guid 
 
                         };
 
@@ -1465,7 +1465,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wContent = hdr.wContent,
                             wComplaintStatus = hdr.wComplaintStatus,
                             wCancelRemark = hdr.wCancelRemark,
-                            wUpdBy = hdr.wUpdBy
+                            wUpdBy = hdr.wUpdBy,
+                            wIntroduction = hdr.wIntroduction
                         });
 
 

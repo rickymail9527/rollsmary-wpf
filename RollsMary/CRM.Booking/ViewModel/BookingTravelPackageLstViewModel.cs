@@ -9,7 +9,6 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -18,38 +17,38 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
-
-    internal class BookingTravelPackageLstViewModel : ViewModelBase {
+    public class BookingTravelPackageLstViewModel : ViewModelBase {
         #region CLEANUP
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
             if (UcPagerVM != null) {
-                UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
+                UcPagerVM.PropertyChanged -= UcPagerVM_PropertyChanged;
                 UcPagerVM.Cleanup();
             }
+
             SearchPanelVM.Cleanup();
+
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<BookingTravelPackageLstViewModel>(TypeKey);
             /**************************************************************/
         }
-        #endregion CLEANUP
+        #endregion
 
         #region PRIVATE VARIABLES
-        private DateTime? __endDtKey;
-        private DateTime? __fromDebitDtKey = DateTime.MinValue;
-        private DateTime? __startDtKey;
-        private DateTime? __toDebitDtKey = DateTime.MaxValue;
         private IBookingRepository __repository;
-        private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
-        private List<MultipleSelection<string>> __bookingStatusXMLKeys;
+
+        // 刷新操作是否已執行
+        private bool __isResetSearchDone = false;
+
         private long? __travelAgencyRidKey = 0;
         private string __debitAgentCodeInKey = string.Empty;
         private string __deptCdKey = string.Empty;
@@ -62,91 +61,15 @@ namespace CRM.Booking.ViewModel {
         private string __refNoKey = string.Empty;
         private string __reqAgentCodeInKey = string.Empty;
         private string __reqDeptCodeKey = string.Empty;
-        #endregion PRIVATE VARIABLES
+        private DateTime? __endDtKey;
+        private DateTime? __startDtKey;
+        private DateTime? __fromDebitDtKey = DateTime.MinValue;
+        private DateTime? __toDebitDtKey = DateTime.MaxValue;
+        private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
+        private List<MultipleSelection<string>> __bookingStatusXMLKeys;
+        #endregion
 
-        #region PROPERTY        
-        private ActionBookingTravelPackageRt __actionBookingTravelPackageResultData;
-        public ActionBookingTravelPackageRt ActionBookingTravelPackageResultData {
-            get { return __actionBookingTravelPackageResultData; }
-            set { Set(() => ActionBookingTravelPackageResultData, ref __actionBookingTravelPackageResultData, value); }
-        }
-
-        private bool __isReturnBusy = false;
-        public bool IsReturnBusy {
-            get { return __isReturnBusy; }
-            set { Set(() => IsReturnBusy, ref __isReturnBusy, value); }
-        }
-
-        private DataList<Option> __cityLst;
-        public DataList<Option> CityLst {
-            get { return __cityLst; }
-            set { Set(() => CityLst, ref __cityLst, value); }
-        }
-
-        private DataList<Option> __followUpDeptCodeLst;
-        public DataList<Option> FollowUpDeptCodeLst {
-            get { return __followUpDeptCodeLst; }
-            set { Set(() => FollowUpDeptCodeLst, ref __followUpDeptCodeLst, value); }
-        }
-
-        private DataList<Option> __paymentMethodLst;
-        public DataList<Option> PaymentMethodLst {
-            get { return __paymentMethodLst; }
-            set { Set(() => PaymentMethodLst, ref __paymentMethodLst, value); }
-        }
-
-        private DataList<Option> __pkgTypeCdLst;
-        public DataList<Option> PkgTypeCdLst {
-            get { return __pkgTypeCdLst; }
-            set { Set(() => PkgTypeCdLst, ref __pkgTypeCdLst, value); }
-        }
-
-        private DataList<Option> __reqDeptCodeLst;
-        public DataList<Option> ReqDeptCodeLst {
-            get { return __reqDeptCodeLst; }
-            set { Set(() => ReqDeptCodeLst, ref __reqDeptCodeLst, value); }
-        }
-
-        private DataList<Option> __serviceCounterLst;
-        public DataList<Option> ServiceCounterLst {
-            get { return __serviceCounterLst; }
-            set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
-        }
-
-        private ObservableCollection<Option> __travelAgencyLst;
-        public ObservableCollection<Option> TravelAgencyLst {
-            get { return __travelAgencyLst; }
-            set { Set(() => TravelAgencyLst, ref __travelAgencyLst, value); }
-        }
-
-        private ICommand __editGrid;
-        public ICommand editGrid {
-            get { return __editGrid ?? (__editGrid = new RelayCommand<object>((param) => EditData(param))); }
-        }
-
-        private ICommand __removeBooking;
-        public ICommand removeBooking {
-            get { return __removeBooking ?? (__removeBooking = new RelayCommand<object>((param) => RemoveBooking(param))); }
-        }
-
-        private ICommand __sendSMS;
-        public ICommand sendSMS {
-            get { return __sendSMS ?? (__sendSMS = new RelayCommand<object>((param) => SendSMS(param))); }
-        }
-
-        private ObservableCollection<GetBookingTravelPackageLstResult> __BookingTravelPackageData;
-        public ObservableCollection<GetBookingTravelPackageLstResult> BookingTravelPackageData {
-            get { return __BookingTravelPackageData; }
-            set { Set(() => BookingTravelPackageData, ref __BookingTravelPackageData, value); }
-        }
-
-        private ObservableCollection<Option> __statusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return this.__statusLst; }
-            set { Set(() => StatusLst, ref __statusLst, value); }
-        }
-
-        //Search Panel Binding
+        #region PROPERTY
         private SearchPanelViewModel __searchPanelVM;
         public SearchPanelViewModel SearchPanelVM {
             get {
@@ -158,25 +81,71 @@ namespace CRM.Booking.ViewModel {
                 }
                 return __searchPanelVM;
             }
-            set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }
+            private set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }
         }
 
-        private UcPagerViewModel __UcPagerVM;
+        private UcPagerViewModel __ucPagerVM;
         public UcPagerViewModel UcPagerVM {
             get {
-                if (__UcPagerVM == null) {
-                    __UcPagerVM = new UcPagerViewModel {
-                        PageSize = 100,
-                        PageNum = 1
-                    };
-                    __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+                if (__ucPagerVM == null) {
+                    __ucPagerVM = new UcPagerViewModel { PageSize = 100, PageNum = 1 };
+                    __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
-                return __UcPagerVM;
+
+                return __ucPagerVM;
             }
         }
 
+        private ObservableCollection<GetBookingTravelPackageLstResult> __bookingTravelPkgLst;
+        public ObservableCollection<GetBookingTravelPackageLstResult> BookingTravelPkgLst {
+            get { return __bookingTravelPkgLst; }
+            set { Set(() => BookingTravelPkgLst, ref __bookingTravelPkgLst, value); }
+        }
+
+        private ObservableCollection<Option> __cityLst;
+        public ObservableCollection<Option> CityLst {
+            get { return __cityLst; }
+            set { Set(() => CityLst, ref __cityLst, value); }
+        }
+
+        private ObservableCollection<Option> __departmentLst;
+        public ObservableCollection<Option> DepartmentLst {
+            get { return __departmentLst; }
+            set { Set(() => DepartmentLst, ref __departmentLst, value); }
+        }
+
+        private ObservableCollection<Option> __paymentMethodLst;
+        public ObservableCollection<Option> PaymentMethodLst {
+            get { return __paymentMethodLst; }
+            set { Set(() => PaymentMethodLst, ref __paymentMethodLst, value); }
+        }
+
+        private ObservableCollection<Option> __travelPkgTypeLst;
+        public ObservableCollection<Option> TravelPkgTypeLst {
+            get { return __travelPkgTypeLst; }
+            set { Set(() => TravelPkgTypeLst, ref __travelPkgTypeLst, value); }
+        }
+
+        private ObservableCollection<Option> __serviceCounterLst;
+        public ObservableCollection<Option> ServiceCounterLst {
+            get { return __serviceCounterLst; }
+            set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
+        }
+
+        private ObservableCollection<Option> __travelAgencyLst;
+        public ObservableCollection<Option> TravelAgencyLst {
+            get { return __travelAgencyLst; }
+            set { Set(() => TravelAgencyLst, ref __travelAgencyLst, value); }
+        }
+
+        private ObservableCollection<Option> __bookingStatusLst;
+        public ObservableCollection<Option> BookingStatusLst {
+            get { return __bookingStatusLst; }
+            set { Set(() => BookingStatusLst, ref __bookingStatusLst, value); }
+        }
+
         #region Custom Query
-        private bool __sortedCustomQueryColumnAcsc = false;
+        private bool __sortedCustomQueryColumnAcsc;
         public bool SortedCustomQueryColumnAcsc {
             get { return __sortedCustomQueryColumnAcsc; }
             set { Set(() => SortedCustomQueryColumnAcsc, ref __sortedCustomQueryColumnAcsc, value); }
@@ -193,35 +162,61 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => VisibleCustomColumn, ref __visibleCustomQueryColumn, value); }
         }
 
-        private string __sortedCustomQueryColumn = "";
+        private string __sortedCustomQueryColumn = string.Empty;
         public string SortedCustomQueryColumn {
             get { return __sortedCustomQueryColumn; }
             set { Set(() => SortedCustomQueryColumn, ref __sortedCustomQueryColumn, value); }
         }
 
-        private string __sortedCustomQueryColumnName = "";
+        private string __sortedCustomQueryColumnName = string.Empty;
         public string SortedCustomQueryColumnName {
             get { return __sortedCustomQueryColumnName; }
             set { Set(() => SortedCustomQueryColumnName, ref __sortedCustomQueryColumnName, value); }
         }
-        #endregion Custom Query
-        #endregion PROPERTY
+        #endregion
+        #endregion
+
+        #region ICOMMAND
+        private ICommand __editBookingTravelPkgCommand;
+        public ICommand EditBookingTravelPkgCommand {
+            get { return __editBookingTravelPkgCommand ?? (__editBookingTravelPkgCommand = new RelayCommand<GetBookingTravelPackageLstResult>(EditBookingTravelPkg)); }
+        }
+
+        private ICommand __removeBookingTravelPkgCommand;
+        public ICommand RemoveBookingTravelPkgCommand {
+            get { return __removeBookingTravelPkgCommand ?? (__removeBookingTravelPkgCommand = new RelayCommand<GetBookingTravelPackageLstResult>(RemoveBookingTravelPkg)); }
+        }
+
+        private ICommand __sendSMSCommand;
+        public ICommand SendSMSCommand {
+            get { return __sendSMSCommand ?? (__sendSMSCommand = new RelayCommand<GetBookingTravelPackageLstResult>(SendSMS)); }
+        }
+        #endregion
 
         #region CONSTRUCTOR
         public BookingTravelPackageLstViewModel(IBookingRepository pRepository) {
             __repository = pRepository;
         }
-        #endregion CONSTRUCTOR
+        #endregion
 
-        #region OVERRIDE FUNCTIONS
-        public override bool Before_SearchCommand() {
-            return base.Before_SearchCommand();
+        #region OVERRIDE
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.BOOKINGTRAVELPACKAGELST;
+            ModuleTitle = "BOOKINGTRAVELPACKAGELST";
+            TitleName = Lang.typeBOOKINGTRAVELPACKAGELST_Core;
+
+            base.Set_ViewModel();
         }
+
         public override void Preload() {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
+            this.SearchStr = null;
+
             this.OnLoaded();
         }
+
         private async void OnLoaded() {
             this.IsBusy = true;
 
@@ -230,59 +225,64 @@ namespace CRM.Booking.ViewModel {
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
+
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteData(pParam.bData as GetBookingTravelPackageLstResult);
-        }
-
         public override void Run_AddCommand() {
-            ModelBase _param = new ModelBase() { bData = BookingTravelPackageData, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
-            CreatePopup(typeof(BookingTravelPackageDtlView), "", _param, true, ActionType.INSERT);
+            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
+            CreatePopup(typeof(BookingTravelPackageDtlView), string.Empty, _param, true, ActionType.INSERT);
+
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_ResetCommand() {
-            SearchPanelVM?.Reset();
-            #region Custom Query
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingTravelPackageLstResult));
+            this.__isResetSearchDone = false;
 
-            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
-            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
-            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+            SearchPanelVM.Reset();
 
-            GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(obj => obj.IsSelected) == null);
-            #endregion Custom Query
+            this.ResetCustomQuery();
 
-            Run_Base_Command(CommandLst.SearchCommand);
+            // 如果ResetCustomQuery已經搜索過一次，就不再進行搜索
+            if (!this.__isResetSearchDone)
+                Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_SearchCommand() {
-            SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
-            SearchStr_Org = SearchPanelVM.GetSearchStr();
+            SearchStr = SearchPanelVM.GetSearchStr();
+
             UcPagerVM.PageNum = 1;
-            //LoadData(); This command is run inside __UcPagerVM Property Changed.
-            base.Run_SearchCommand();
         }
 
-        public override void Set_ViewModel() {
-            //Set ViewModel Setting
-            FunctionCd = ViewModelCode.BOOKINGTRAVELPACKAGELST;
-            ModuleTitle = "BOOKINGTRAVELPACKAGELST";
-            TitleName = Lang.typeBOOKINGTRAVELPACKAGELST_Core;
-            base.Set_ViewModel();
-        }
-        #endregion OVERRIDE FUNCTIONS
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            try {
+                this.IsBusy = true;
 
-        #region EVENTS
-        private async void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
+                var list = this.LoadDataCallback(_rp);
+                if (list?.Length > 0)
+                    ExportToExcel.ExportFromListView<GetBookingTravelPackageLstResult>(pListView as ListView, list);
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            OnDeleteBookingTravelPkg(pParam.bData as GetBookingTravelPackageLstResult);
+        }
+        #endregion
+
+        #region PROPERTY CHANGED EVENTS
+        private async void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+                    if (SearchStr != SearchPanelVM.GetSearchStr()) {
                         Run_Base_Command(CommandLst.SearchCommand);
                     } else {
                         this.IsBusy = true;
@@ -292,28 +292,85 @@ namespace CRM.Booking.ViewModel {
                     break;
             }
         }
-        #endregion EVENTS
+        #endregion
 
-        #region ASYNC CALLS
+        #region LOADDROPDOWN
+        private async Task LoadSearchPanelData() {
+            try {
+                ObservableCollection<Option> _departmentLst = null;
+                ObservableCollection<Option> _travelAgencyLst = null;
+                ObservableCollection<Option> _serviceCounterLst = null;
+                ObservableCollection<Option> _cityLst = null;
+                ObservableCollection<Option> _paymentMethodLst = null;
+                ObservableCollection<Option> _travelPkgTypeLst = null;
+                ObservableCollection<Option> _bookingStatusLst = null;
+
+                await Task.Factory.StartNew(() => {
+                    Parallel.Invoke(
+                        () => Thread.Sleep(500), // 此處要加個延時，否則線程切換會導致界面卡比較長時間
+                        () => _departmentLst = this.LoadDepartment(),
+                        () => _travelAgencyLst = this.LoadTravelAgency(),
+                        () => _serviceCounterLst = this.LoadServiceCounter(),
+                        () => _cityLst = Helper.Utils.GetLookupList(CRMConstant.City),
+                        () => _paymentMethodLst = Helper.Utils.GetLookupList("PAYMENT_TYPE"),
+                        () => _travelPkgTypeLst = Helper.Utils.GetLookupList(CRMConstant.PackageType),
+                        () => _bookingStatusLst = Helper.Utils.GetLookupList(CRMConstant.TravelPackageStatus, false));
+                });
+
+                DepartmentLst = _departmentLst;
+                TravelAgencyLst = _travelAgencyLst;
+                ServiceCounterLst = _serviceCounterLst;
+                CityLst = _cityLst;
+                PaymentMethodLst = _paymentMethodLst;
+                TravelPkgTypeLst = _travelPkgTypeLst;
+                BookingStatusLst = _bookingStatusLst;
+
+                this.SearchPanelVM = this.GetSearchPanelVM();
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
+        }
+
+        private ObservableCollection<Option> LoadDepartment() {
+            var _departmentLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = string.Empty } };
+            _departmentLst.AddRange(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept?.Select(item => new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key }));
+
+            return _departmentLst;
+        }
+
+        private ObservableCollection<Option> LoadServiceCounter() {
+            var _serviceCounterLst = new ObservableCollection<Option>();
+            _serviceCounterLst.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+
+            return _serviceCounterLst;
+        }
+
+        private ObservableCollection<Option> LoadTravelAgency() {
+            return CRM.Share.Global.OptionLst.TravelAgency.GetTravelPkgTravelAgencyLst(true);
+        }
+        #endregion
+
+        #region LOADBOOKING
         private async Task LoadData() {
             try {
                 var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
-                    BookingTravelPackageData = new ObservableCollection<GetBookingTravelPackageLstResult>(list);
+                    BookingTravelPkgLst = new ObservableCollection<GetBookingTravelPackageLstResult>(list);
                     UcPagerVM.RecordCount = list.FirstOrDefault()?.wRecordCount ?? 0;
 
-                    SearchPanelVM?.ShowShortSearchPanel();
+                    SearchPanelVM.ShowShortSearchPanel();
                 } else {
-                    BookingTravelPackageData?.Clear();
+                    BookingTravelPkgLst?.Clear();
                     UcPagerVM.RecordCount = 0;
                 }
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
         }
+
         private GetBookingTravelPackageLstRp LoadData(int pageNum, int pageSize) {
-            var request = new GetBookingTravelPackageRt() {
+            var request = new GetBookingTravelPackageLstRt() {
                 pRefNo = __refNoKey,
                 pFromDebitDt = __fromDebitDtKey,
                 pToDebitDt = __toDebitDtKey,
@@ -331,9 +388,9 @@ namespace CRM.Booking.ViewModel {
                 pPkgTypeCd = __pkgTypeCdKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
                 pSort = SortedCustomQueryColumn,
-                bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp,
                 pFromDebitDate = __fromDebitDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
                 pToDebitDate = __toDebitDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
@@ -343,6 +400,7 @@ namespace CRM.Booking.ViewModel {
 
             return __repository.GetBookingTravelPackageLst(request);
         }
+
         private GetBookingTravelPackageLstResult[] LoadDataCallback(GetBookingTravelPackageLstRp rp) {
             GetBookingTravelPackageLstResult[] list = null;
 
@@ -407,30 +465,307 @@ namespace CRM.Booking.ViewModel {
 
             return list;
         }
-        public async override void Run_ListViewExportAllCommand(object pListView) {
-            try {
-                this.IsBusy = true;
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
-                var list = this.LoadDataCallback(_rp);
-                if (list?.Length > 0)
-                    ExportToExcel.ExportFromListView<GetBookingTravelPackageLstResult>(pListView as ListView, list);
-                base.Run_ListViewExportAllCommand(pListView);
-            } catch (Exception e) {
-                ShowMessage(DialogType.Error, e.Message);
-            } finally {
-                this.IsBusy = false;
-            }
-        }
-        #endregion ASYNC CALLS
+
+        #endregion
 
         #region PRIVATE FUNCTIONS
-        private async void EditData(object pRecord) {
-            GetBookingTravelPackageLstResult _rec = pRecord as GetBookingTravelPackageLstResult;
-            ModelBase _param = new ModelBase() { bData = _rec, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd, bRowID = _rec.wBookingRid };
-            CreatePopup(typeof(BookingTravelPackageDtlView), "", _param, true, _param.bActionType);
+        private async void EditBookingTravelPkg(GetBookingTravelPackageLstResult rseult) {
+            ModelBase _param = new ModelBase() {
+                bRowID = rseult.wBookingRid,
+                bActionType = ActionType.UPDATE,
+                bFunctionCd = FunctionCd
+            };
+            CreatePopup(typeof(BookingTravelPackageDtlView), string.Empty, _param, true, _param.bActionType);
+
             this.IsBusy = true;
             await this.LoadData();
             this.IsBusy = false;
+        }
+
+        private void RemoveBookingTravelPkg(object pRecord) {
+            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
+            }
+        }
+
+        private async void OnDeleteBookingTravelPkg(GetBookingTravelPackageLstResult result) {
+            if (result?.RowID > 0 && result?.wBookingRid > 0) {
+                try {
+                    // Check經手人，如果沒有，提示經手人錯誤
+                    long _wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                    if (_wUpdBy <= 0) {
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
+                    } else {
+                        this.IsBusy = true;
+
+                        var _rt = new ActionBookingTravelPackageRt() {
+                            bActionType = 'D',
+                            bNonceToken = __nonceGuid,
+                            bMainCompNo = LoginInfo.wCompMainNo,
+                            bIp = LoginInfo.wCurrentIp
+                        };
+
+                        _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
+                        _rt.pBookingTravelPackageResult = SetBookingTravelPackageResult(result, _wUpdBy);
+
+                        var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingTravelPackage(_rt, ActionType.DELETE));
+                        if (_rp.msg != "OK") {
+                            ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Travel Package Booking", ActionType.DELETE.ToString(), _rp.msg));
+                        } else {
+                            await this.LoadData();
+                        }
+                    }
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Travel Package Booking", e.Message));
+                } finally {
+                    this.IsBusy = true;
+                }
+            }
+        }
+
+        private SetBookingResult SetBookingResult(GetBookingTravelPackageLstResult result, long pUpdBy) {
+            return result == null ? null : new SetBookingResult {
+                RowID = result.wBookingRid,
+                wUpdBy = pUpdBy,
+                wCancelBy = pUpdBy,
+                wBookingStatus = "DL"
+            };
+        }
+
+        private GetBookingTravelPackageResult SetBookingTravelPackageResult(GetBookingTravelPackageLstResult result, long pUpdBy) {
+            return result == null ? null : new GetBookingTravelPackageResult {
+                RowID = result.RowID,
+                wBookingRid = result.wBookingRid,
+                wBookingStatus = string.Compare(result.wBookingStatus, "C", true) == 0 ? "RF" : "CL",
+                wOldBookingStatus = result.wBookingStatus,
+                wStatus = 'T',
+                wUpdBy = pUpdBy,
+                wUpdDt = RollsMary.Share.Utils.Now
+            };
+        }
+
+        private void SendSMS(GetBookingTravelPackageLstResult result) {
+            try {
+                CreatePopup(typeof(Share.View.Popup.PopupCRMSMSPreviewView), string.Empty, new ModelBase() {
+                    bPageActionType = SMSTemplateType.SMS_CRM_TRAVELPACKAGEBOOKING,
+                    bRowID = result.wBookingRid,
+                    bRefNo = "SMS_CRM_TRAVELPACKAGEBOOKING"
+                }, true);
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Travel Package Booking", e.Message));
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private SearchPanelViewModel GetSearchPanelVM() {
+            var _spvm = new SearchPanelViewModel(this.FunctionCd) {
+                ItemList = new DataList<Option>(),
+                SelectedItem = new Option(),
+                ItemListConfig = true,
+                SearchPanelModel = new List<SearchPanelModel>()
+            };
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pRefNo",
+                    pControl = SearchControl.Text1,
+                    pSeq = 1,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pText_Text = Lang.txtQueryRefNo
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pFromDebitDt",
+                    pControl = SearchControl.DateTimePeriod,
+                    pSeq = 2,
+                    pVisibility = true,
+                    pDatePeriod_txtDatePeriod = Lang.txtDebitDate,
+                    pDatePeriod_IsShowDateShift = false,
+                    pDatePeriod_IsShowTime = false
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pDebitCounterRidXML",
+                    pControl = SearchControl.UcList1,
+                    pSeq = 3,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = ServiceCounterLst.ToList(),
+                    pUcList_ItemListName = Lang.txtQueryDebitServiceCounter,
+                    pUcList_SelectionMode = SelectionMode.Multiple,
+                    pUcList_ShowType = UcListShowType.ListBox
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pReqDeptCode",
+                    pControl = SearchControl.UcList2,
+                    pSeq = 4,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = DepartmentLst.ToList(),
+                    pUcList_ItemListName = Lang.txtQueryReqDepartment,
+                    pUcList_SelectionMode = SelectionMode.Single,
+                    pUcList_ShowType = UcListShowType.ComboBox
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pFollowUpDeptCode",
+                    pControl = SearchControl.UcList3,
+                    pSeq = 5,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = DepartmentLst.ToList(),
+                    pUcList_ItemListName = Lang.txtQueryDeptFollwedCd,
+                    pUcList_SelectionMode = SelectionMode.Single,
+                    pUcList_ShowType = UcListShowType.ComboBox
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pDebitAgentCodeIn",
+                    pControl = SearchControl.AgentCode,
+                    pSeq = 6,
+                    pVisibility = true,
+                    pAgentCode_Text = Lang.txtQueryAgentCode_Display
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pReqAgentCodeIn",
+                    pControl = SearchControl.AgentCode2,
+                    pSeq = 7,
+                    pVisibility = true,
+                    pAgentCode_Text = Lang.txtQueryReqAgentCode_Display
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pTravelAgencyRid",
+                    pControl = SearchControl.UcList4,
+                    pSeq = 8,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = TravelAgencyLst.ToList(),
+                    pUcList_ItemListName = Lang.txtQueryTravelAgencyRidByName,
+                    pUcList_SelectionMode = SelectionMode.Single,
+                    pUcList_ShowType = UcListShowType.ComboBox
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pDeptCd",
+                    pControl = SearchControl.UcList5,
+                    pSeq = 9,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = CityLst.ToList(),
+                    pUcList_ItemListName = Lang.txtQueryDeptCd,
+                    pUcList_SelectionMode = SelectionMode.Single,
+                    pUcList_ShowType = UcListShowType.ComboBox
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pPaymentMethod",
+                    pControl = SearchControl.UcList6,
+                    pSeq = 10,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = PaymentMethodLst.ToList(),
+                    pUcList_ItemListName = Lang.txtQueryPaymentMethod,
+                    pUcList_SelectionMode = SelectionMode.Single,
+                    pUcList_ShowType = UcListShowType.ComboBox
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pStartDt",
+                    pControl = SearchControl.Date,
+                    pSeq = 11,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pDate_DateText = Lang.txtQueryStartDt,
+                    pDateIsShowDate = true
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pEndDt",
+                    pControl = SearchControl.Date2,
+                    pSeq = 12,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pDate_DateText = Lang.txtQueryEndtDt,
+                    pDateIsShowDate = true
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pDestCd",
+                    pControl = SearchControl.UcList7,
+                    pSeq = 13,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = CityLst.ToList(),
+                    pUcList_ItemListName = Lang.txtQueryDestCd,
+                    pUcList_SelectionMode = SelectionMode.Single,
+                    pUcList_ShowType = UcListShowType.ComboBox
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pPkgTypeCd",
+                    pControl = SearchControl.UcList8,
+                    pSeq = 14,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = TravelPkgTypeLst.ToList(),
+                    pUcList_ItemListName = Lang.txtQueryPkgTypeCd,
+                    pUcList_SelectionMode = SelectionMode.Single,
+                    pUcList_ShowType = UcListShowType.ComboBox
+                });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pBookingStatusXML",
+                    pControl = SearchControl.UcList9,
+                    pUcList_ItemListName = Lang.wStatus,
+                    pVisibility = true,
+                    pSeq = 15,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = BookingStatusLst.ToList(),
+                    pUcList_SelectionMode = SelectionMode.Multiple,
+                    pUcList_ShowType = UcListShowType.ListBox
+                });
+
+            // Assign ItemList later in Preload()
+            // Name must be CustomQueryView
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "CustomQueryView",
+                    pControl = SearchControl.UcList10,
+                    pUcList_ItemListName = Lang.txtVisibleColumn,
+                    pVisibility = true,
+                    pSeq = 16,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = new List<Option>(),
+                    pUcList_SelectionMode = SelectionMode.Multiple,
+                    pUcList_ShowType = UcListShowType.CheckBox
+                });
+
+            _spvm.UcAgentCodeVM.IsPopup = false;
+            _spvm.UcAgentCodeVM.IsShowAgentRemark = false;
+
+            _spvm.UcAgentCodeVM2.IsPopup = false;
+            _spvm.UcAgentCodeVM2.IsShowAgentRemark = false;
+
+            return _spvm;
         }
 
         private void GetFilterResult(bool pIsInit) {
@@ -482,167 +817,6 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcList9VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
             }
         }
-        private async Task LoadSearchPanelData() {
-            try {
-                DataList<Option> _serviceCounterLst = null;
-                DataList<Option> _departmentLst = null;
-                ObservableCollection<Option> _travelAgencyLst = null;
-                DataList<Option> _cityLst = null;
-                DataList<Option> _paymentMethodLst = null;
-                DataList<Option> _pkgTypeCdLst = null;
-                ObservableCollection<Option> _statusLst = null;
-
-                await Task.Factory.StartNew(() => {
-                    Parallel.Invoke(
-                        () => _serviceCounterLst = this.LoadServiceCounter(),
-                        () => _departmentLst = this.LoadDepartment(),
-                        () => _travelAgencyLst = this.LoadTravelAgency(),
-                        () => _cityLst = this.LoadCity(),
-                        () => _paymentMethodLst = this.LoadPaymentMethod(),
-                        () => _pkgTypeCdLst = this.LoadPkgTypeCd(),
-                        () => _statusLst = this.LoadStatus());
-                });
-
-                ServiceCounterLst = _serviceCounterLst;
-                ReqDeptCodeLst = _departmentLst;
-                FollowUpDeptCodeLst = _departmentLst;
-                TravelAgencyLst = _travelAgencyLst;
-                CityLst = _cityLst;
-                PaymentMethodLst = _paymentMethodLst;
-                PkgTypeCdLst = _pkgTypeCdLst;
-                StatusLst = _statusLst;
-
-                this.SearchPanelVM = this.GetSearchPanelVM();
-            } catch (Exception e) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
-            }
-        }
-        private DataList<Option> LoadCity() {
-            return new DataList<Option>(Helper.Utils.GetLookupList(CRMConstant.City));
-        }
-
-        private DataList<Option> LoadDepartment() {
-            var _departmentLst = new DataList<Option>() { new Option { Title = string.Empty, Key = string.Empty } };
-            if (DepartmentLst.OptionsForRealDept?.Count > 0) {
-                foreach (var item in DepartmentLst.OptionsForRealDept)
-                    _departmentLst.Add(new Option { Title = item.Key.Trim() + " - " + item.Title.Trim(), Key = item.Key });
-            }
-
-            return _departmentLst;
-        }
-        private DataList<Option> LoadPaymentMethod() {
-            return new DataList<Option>(Helper.Utils.GetLookupList("PAYMENT_TYPE"));
-        }
-
-        private DataList<Option> LoadPkgTypeCd() {
-            return new DataList<Option>(Helper.Utils.GetLookupList(CRMConstant.PackageType));
-        }
-        private DataList<Option> LoadServiceCounter() {
-            var _serviceCounterLst = new DataList<Option>();
-            if (SysInfo.mServiceCounter?.Count > 0) {
-                foreach (var item in SysInfo.mServiceCounter)
-                    _serviceCounterLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
-            }
-
-            return _serviceCounterLst;
-        }
-        private ObservableCollection<Option> LoadStatus() {
-            return Helper.Utils.GetLookupList(CRMConstant.TravelPackageStatus, false);
-        }
-        private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTravePacTravelAgencyLst(isIncludeTerminate: true);
-        }
-
-        private async void OnDeleteData(GetBookingTravelPackageLstResult pRecord) {
-            try {
-                IsBusy = true;
-
-                GetBookingTravelPackageLstResult result = pRecord;
-                ActionBookingTravelPackageRt _rt = new ActionBookingTravelPackageRt();
-                ActionBookingTravelPackageResultData = new ActionBookingTravelPackageRt() { bIp = LoginInfo.wCurrentIp };
-
-                ActionBookingTravelPackageResultData.pBookingTravelPackageResult = new GetBookingTravelPackageResult();
-
-                SetBookingTravelPackage(result);
-                SetTravelPackageActivityLogForDelete(result);
-
-                _rt = ActionBookingTravelPackageResultData;
-                _rt.bActionType = 'D';
-                _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                _rt.bNonceToken = __nonceGuid;
-                _rt.bIp = LoginInfo.wCurrentIp;
-
-                await Task.Factory.StartNew(() => __repository.ActionBookingTravelPackage(_rt, ActionType.DELETE));
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Travel Package Booking Delete", ex.Message));
-            } finally {
-                await this.LoadData();
-                this.IsBusy = true;
-            }
-        }
-
-        private void RemoveBooking(object pRecord) {
-            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
-            }
-        }
-
-        private void SendSMS(object pRecord) {
-            try {
-                GetBookingTravelPackageLstResult _rec = pRecord as GetBookingTravelPackageLstResult;
-                // Send SMS
-                CreatePopup(typeof(Share.View.Popup.PopupCRMSMSPreviewView), "", new ModelBase() {
-                    bPageActionType = SMSTemplateType.SMS_CRM_TRAVELPACKAGEBOOKING,
-                    bRowID = _rec.wBookingRid,
-                    bRefNo = "SMS_CRM_TRAVELPACKAGEBOOKING"
-                }, true);
-                //-----------------------------------------------------------------
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - Travel Package Booking", ex.Message));
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private void SetBookingTravelPackage(GetBookingTravelPackageLstResult result) {
-            if (result != null) {
-                ActionBookingTravelPackageResultData.pBookingTravelPackageResult.RowID = result.RowID;
-                ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wStatus = 'T';
-                if (!string.IsNullOrEmpty(result.wBookingStatus) && result.wBookingStatus.ToLower().Equals("c")) {
-                    ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus = "RF";
-                } else {
-                    ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wBookingStatus = "CL";
-                }
-
-                ActionBookingTravelPackageResultData.pBookingResult = new SetBookingResult();
-                ActionBookingTravelPackageResultData.pBookingResult.RowID = result.wBookingRid;
-                //ActionBookingTravelPackageResultData.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
-                ActionBookingTravelPackageResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
-                ActionBookingTravelPackageResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
-                ActionBookingTravelPackageResultData.pBookingResult.wBookingStatus = "DL";
-
-                //ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wUpdBy = (Int64)LoginInfo.wUserRid;
-                ActionBookingTravelPackageResultData.pBookingTravelPackageResult.wUpdBy = base.UpdateUserRid ?? 0;
-            }
-        }
-
-        private void SetTravelPackageActivityLogForDelete(GetBookingTravelPackageLstResult result) {
-            if (result == null) {
-                return;
-            }
-            string wCategory = string.Empty;
-            if (SysInfo.mCRMDBLookup?.Count > 0) {
-                foreach (var item in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "BOOKING_CATEGORY")) {
-                    if (item.wTitle.ToUpper().Equals("TRAVEL PACKAGE BOOKING")) {
-                        wCategory = item.wCode;
-                        break;
-                    }
-                }
-            }
-            if (string.IsNullOrEmpty(wCategory)) {
-                wCategory = "TRAVEL PACKAGE BOOKING";
-            }
-        }
 
         #region Custom Query
         private void SetCustomQuery() {
@@ -655,15 +829,26 @@ namespace CRM.Booking.ViewModel {
             SearchPanelVM.PropertyChanged -= SPVM_PropertyChanged;
             SearchPanelVM.PropertyChanged += SPVM_PropertyChanged;
 
-            if (SearchPanelVM.ItemList.FirstOrDefault(obj => obj.IsSelected) != null)
+            if (SearchPanelVM.ItemList.FirstOrDefault(x => x.IsSelected) != null)
                 AddPropertyChangedForColumnCheckBox();
 
             SortedCustomQueryColumn = CustomQueryData.SortedColumn;
             SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
             SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-            GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(obj => obj.IsSelected) == null);
+            GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(x => x.IsSelected) == null);
         }
+
+        private void ResetCustomQuery() {
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingTravelPackageLstResult));
+
+            SortedCustomQueryColumn = CustomQueryData.SortedColumn;
+            SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
+            SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
+
+            GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(x => x.IsSelected) == null);
+        }
+
         /// <summary>
         /// Method AddPropertyChangedForColumnCheckBox add handler for all check boxes
         /// </summary>
@@ -692,8 +877,10 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
+
+                Run_Base_Command(CommandLst.SearchCommand);
+                this.__isResetSearchDone = true;
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
@@ -725,214 +912,6 @@ namespace CRM.Booking.ViewModel {
             _item.SelectedItem.PropertyChanged += OnSPVMSelectedItemPropertyChanged;
         }
         #endregion Custom Query
-        private SearchPanelViewModel GetSearchPanelVM() {
-            var _spvm = new SearchPanelViewModel(this.FunctionCd) {
-                ItemList = new DataList<Option>(),
-                SelectedItem = new Option(),
-                ItemListConfig = true,
-                SearchPanelModel = new List<SearchPanelModel>()
-            };
-            _spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pName = "pRefNo",
-                            pControl = SearchControl.Text1,
-                            pSeq = 1,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pText_Text = Lang.txtQueryRefNo
-                        });
-
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pFromDebitDt",
-                    pControl = SearchControl.DateTimePeriod,
-                    pSeq = 2,
-                    pVisibility = true,
-                    pDatePeriod_txtDatePeriod = Lang.txtDebitDate,
-                    pDatePeriod_IsShowDateShift = false,
-                    pDatePeriod_IsShowTime = false
-                });
-
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pDebitCounterRidXML",
-                    pControl = SearchControl.UcList1,
-                    pSeq = 3,
-                    pVisibility = true,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = ServiceCounterLst.ToList(),
-                    pUcList_ItemListName = Lang.txtQueryDebitServiceCounter,
-                    pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
-                    pUcList_ShowType = UcListShowType.ListBox
-                });
-
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pReqDeptCode",
-                    pControl = SearchControl.UcList2,
-                    pSeq = 4,
-                    pVisibility = true,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = ReqDeptCodeLst.ToList(),
-                    pUcList_ItemListName = Lang.txtQueryReqDepartment,
-                    pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                    pUcList_ShowType = UcListShowType.ComboBox
-                });
-
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pFollowUpDeptCode",
-                    pControl = SearchControl.UcList3,
-                    pSeq = 5,
-                    pVisibility = true,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = FollowUpDeptCodeLst.ToList(),
-                    pUcList_ItemListName = Lang.txtQueryDeptFollwedCd,
-                    pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                    pUcList_ShowType = UcListShowType.ComboBox
-                });
-
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pDebitAgentCodeIn",
-                    pControl = SearchControl.AgentCode,
-                    pSeq = 6,
-                    pVisibility = true,
-                    pAgentCode_Text = Lang.txtQueryAgentCode_Display
-                });
-
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pReqAgentCodeIn",
-                    pControl = SearchControl.AgentCode2,
-                    pSeq = 7,
-                    pVisibility = true,
-                    pAgentCode_Text = Lang.txtQueryReqAgentCode_Display
-                });
-
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pTravelAgencyRid",
-                    pControl = SearchControl.UcList4,
-                    pSeq = 8,
-                    pVisibility = true,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = TravelAgencyLst.ToList(),
-                    pUcList_ItemListName = Lang.txtQueryTravelAgencyRidByName,
-                    pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                    pUcList_ShowType = UcListShowType.ComboBox
-                });
-
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pDeptCd",
-                    pControl = SearchControl.UcList5,
-                    pSeq = 9,
-                    pVisibility = true,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = CityLst.ToList(),
-                    pUcList_ItemListName = Lang.txtQueryDeptCd,
-                    pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                    pUcList_ShowType = UcListShowType.ComboBox
-                });
-
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pPaymentMethod",
-                    pControl = SearchControl.UcList6,
-                    pSeq = 10,
-                    pVisibility = true,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = PaymentMethodLst.ToList(),
-                    pUcList_ItemListName = Lang.txtQueryPaymentMethod,
-                    pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                    pUcList_ShowType = UcListShowType.ComboBox
-                });
-
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pStartDt",
-                    pControl = SearchControl.Date,
-                    pSeq = 11,
-                    pVisibility = true,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pDate_DateText = Lang.txtQueryStartDt,
-                    pDateIsShowDate = true
-                });
-
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pEndDt",
-                    pControl = SearchControl.Date2,
-                    pSeq = 12,
-                    pVisibility = true,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pDate_DateText = Lang.txtQueryEndtDt,
-                    pDateIsShowDate = true
-                });
-
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pDestCd",
-                    pControl = SearchControl.UcList7,
-                    pSeq = 13,
-                    pVisibility = true,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = CityLst.ToList(),
-                    pUcList_ItemListName = Lang.txtQueryDestCd,
-                    pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                    pUcList_ShowType = UcListShowType.ComboBox
-                });
-
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pPkgTypeCd",
-                    pControl = SearchControl.UcList8,
-                    pSeq = 14,
-                    pVisibility = true,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = PkgTypeCdLst.ToList(),
-                    pUcList_ItemListName = Lang.txtQueryPkgTypeCd,
-                    pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                    pUcList_ShowType = UcListShowType.ComboBox
-                });
-
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pBookingStatusXML",
-                    pControl = SearchControl.UcList9,
-                    pUcList_ItemListName = Lang.wStatus,
-                    pVisibility = true,
-                    pSeq = 15,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = StatusLst.ToList(),
-                    pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
-                    pUcList_ShowType = UcListShowType.ListBox
-                });
-
-            // Assign ItemList later in Preload()
-            // Name must be CustomQueryView
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "CustomQueryView",
-                    pControl = SearchControl.UcList10,
-                    pUcList_ItemListName = Lang.txtVisibleColumn,
-                    pVisibility = true,
-                    pSeq = 16,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = new List<Option>(),
-                    pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Multiple,
-                    pUcList_ShowType = UcListShowType.CheckBox
-                });
-
-            _spvm.UcAgentCodeVM.IsPopup = false;
-            _spvm.UcAgentCodeVM.IsShowAgentRemark = false;
-
-            _spvm.UcAgentCodeVM2.IsPopup = false;
-            _spvm.UcAgentCodeVM2.IsShowAgentRemark = false;
-
-            return _spvm;
-        }
-        #endregion Function PRIVATE FUNCTIONS
+        #endregion
     }
 }

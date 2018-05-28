@@ -134,7 +134,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             string Type = AgentGamingProductsTypeLst.Options.Where(x => x.Key.Equals(ShowWinLossType)).FirstOrDefault().wDescr;
             string CurrCode = IsCNY == 'Y' ? "CNY" : "ALL";
 
-            txtWinLossRatio = Lang.txtWinLossRatio + " (" + Location + " | " + Type + " )";
+            txtWinLossRatio = Lang.txtWinLossRatio_History + " (" + Location + " | " + Type + " )";
             txtWinLossRatio_LastMth = Lang.txtWinLossRatio_LastMth + " (" + Location + " | " + Type + " )";
 
             wWinLossRatio_LastMth = decimal.Zero;

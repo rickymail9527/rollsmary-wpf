@@ -1242,63 +1242,6 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetMDTeamList_MDD_V2" Method="GetMDTeamList_MDD_V2">
-    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetMDTeamList_MDD_V2Result">
-      <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wGroupID" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wTotalAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wRollingOperate" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wRollingCNY" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wRollingOverSea" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wRetentionRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wMarkerRtnRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wRollingRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wActiveAppointingRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wDinnerMeetingInCompleteRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wAgentLossRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wCreditUsageRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wNonFollowBookingRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wActiveAgentInfoCompleteRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetMDTeamMemberList_MDD_V2" Method="GetMDTeamMemberList_MDD_V2">
-    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetMDTeamMemberList_MDD_V2Result">
-      <Column Name="wUsrRiD" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wRole" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wKPITotal" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIOnDuty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIInPlace" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIBookingAgentRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIArea" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIProduct" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIBonus" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIKPINewMarkerAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIRollingRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wKPIMarkerRtnRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotalAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wActiveAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wDinnerMeetingInCompleteRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wAgentLossRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wCreditUsageRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wNonFollowBookingRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wActiveAgentInfoCompleteRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentLang" Method="GetAgentLang">
     <ElementType Name="GetAgentLangResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
@@ -1706,10 +1649,54 @@
       <Column Name="wPrivateTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetEAgentMDLst" Method="GetEAgentMDLst">
+    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pTeamRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pIDNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pIsAgent" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetEAgentMDLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wFollowBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wAuthBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAuthDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wMarketLevelType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wFollowByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wEditCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wIsMDAgent" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wFollowDt" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wPrivateTelCountryCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wPrivateTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wNationalityName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wIDNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetEAgentMDInfo" Method="GetEAgentMDInfo">
     <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pIDNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pIsNew" Type="System.String" DbType="VarChar(1)" />
     <ElementType Name="GetEAgentMDInfoResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wRefRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
@@ -1754,14 +1741,14 @@
       <Column Name="wRole" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetEAgentMDLst" Method="GetEAgentMDLst">
-    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(30)" />
+  <Function Name="spa.SetLinkEAgentMD" Method="SetLinkEAgentMD">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pTeamRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pIDNo" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pIsAgent" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetEAgentMDLstResult">
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTryRun" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetLinkEAgentMDResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
@@ -1774,26 +1761,8 @@
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="wAuthBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wAuthDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wMarketLevelType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wFollowByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wEditCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wIsMDAgent" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wFollowDt" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
-      <Column Name="wPrivateTelCountryCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wPrivateTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wNationalityName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wIDNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
@@ -1813,6 +1782,198 @@
       <Column Name="wMDContactCategoryName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wGroupAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wGroupAgentList" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetEReturnMCommSet" Method="SetEReturnMCommSet">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetEReturnMCommSetResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetReturnMCommSet" Method="GetReturnMCommSet">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetReturnMCommSetResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wRole" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCommRate" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMD_AgentDataAnalysis_V2_Top_MarkerComm" Method="GetMD_AgentDataAnalysis_V2_Top_MarkerComm">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetMD_AgentDataAnalysis_V2_Top_MarkerCommResult">
+      <Column Name="wOutstandingComm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurYearMthReturnComm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMDTeamMemberList_MDD_V2" Method="GetMDTeamMemberList_MDD_V2">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetMDTeamMemberList_MDD_V2Result">
+      <Column Name="wUsrRiD" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRole" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wKPITotal" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIOnDuty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIInPlace" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIBookingAgentRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIArea" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIProduct" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIBonus" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIKPINewMarkerAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIRollingRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wKPIMarkerRtnRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wActiveAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDinnerMeetingInCompleteRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wAgentLossRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCreditUsageRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wNonFollowBookingRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wActiveAgentInfoCompleteRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wOutstandingComm" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMDTeamList_MDD_V2" Method="GetMDTeamList_MDD_V2">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetMDTeamList_MDD_V2Result">
+      <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wGroupID" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTotalAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollingOperate" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollingCNY" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollingOverSea" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRetentionRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wMarkerRtnRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollingRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wActiveAppointingRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wDinnerMeetingInCompleteRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wAgentLossRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCreditUsageRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wNonFollowBookingRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wActiveAgentInfoCompleteRatio" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wOutstandingComm" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMD_AgentDataAnalysis_V2_MarkerComm" Method="GetMD_AgentDataAnalysis_V2_MarkerComm">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetMD_AgentDataAnalysis_V2_MarkerCommResult">
+      <Column Name="wGroupType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wFirstGroupCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wFirstGroupName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSecondGroupCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wSecondGroupName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupOtherCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGroupOtherAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGroupAgentList" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="wGroupOtherAgentList" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatio" Method="GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatio">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioResult">
+      <Column Name="wGroupType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wFirstGroupCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wFirstGroupName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSecondGroupCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wSecondGroupName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupOtherCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGroupOtherAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGroupAgentList" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="wGroupOtherAgentList" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMD_AgentDataAnalysis_V2_AppointDinner" Method="GetMD_AgentDataAnalysis_V2_AppointDinner">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pRole" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetMD_AgentDataAnalysis_V2_AppointDinnerResult">
+      <Column Name="wTabType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wGroupType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wGroupCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wGroupName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupAgentCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupOtherCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGroupAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGroupOtherAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGroupAgentList" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="wGroupOtherAgentList" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetReturnMCommSetUsr" Method="GetReturnMCommSetUsr">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetReturnMCommSetUsrResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCommRate" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetReturnMCommSetUsr" Method="SetReturnMCommSetUsr">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetReturnMCommSetUsrResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetUsrFilter" Method="GetUsrFilter">
+    <Parameter Name="pName" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pTeamRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pDeptRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetUsrFilterResult">
+      <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wDept" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

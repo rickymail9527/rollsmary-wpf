@@ -131,6 +131,8 @@
     <Compile Include="Global\OptionLst\HasNotOptLst.cs" />
     <Compile Include="Global\OptionLst\IntermediaryGamingYearsOptLst.cs" />
     <Compile Include="Global\OptionLst\IsApprovedOptLst.cs" />
+    <Compile Include="Global\OptionLst\LyncsonCreditRpStatusLst.cs" />
+    <Compile Include="Global\OptionLst\LyncsonCreditRpTypeLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDCharIOURtnRatioColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartCreditColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartNoOfDaysColorOptLst.cs" />
@@ -885,6 +887,7 @@
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
     <Compile Include="Models\SysTableTypeModel.cs" />
+    <Compile Include="Models\TransferModelExtend.cs" />
     <Compile Include="Models\TypeKeyTaskModel.cs" />
     <Compile Include="Models\RollComboModel.cs" />
     <Compile Include="Models\ManilaCompRollComboModel.cs" />

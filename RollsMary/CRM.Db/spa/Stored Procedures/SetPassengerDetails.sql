@@ -24,6 +24,7 @@ AS
                 [wAirlineId] ,
                 [wDepartFlightNo] ,
                 [wTakeOffDt] ,
+                wTakeOffDtStr = FORMAT(wTakeOffDt, 'yyyy-MM-dd HH:mm:ss'),
                 [wDestination] ,
                 [wPrivatePlaneBookingId] ,
                 [wClientBookingId] ,
@@ -563,43 +564,29 @@ AS
 			----------------------------------------------------------------------------------------------------
 			SELECT
 				pdOut.wBookingRid, l.wLangCd, 
-				wItemCd = 'CUST_NAME', wValue = ISNULL(SUBSTRING(
+				wItemCd = 'CUST_NAME', wValue = ISNULL(STUFF(
 						(
 							SELECT 
 								',' + CASE WHEN l.wLangCd = 'zh-TW' THEN p.wCName ELSE p.wEName END
-							From 
-								ePassengerDetails pd
-							INNER JOIN
-								mPerson p ON pd.wPersonRid = p.RowID AND pd.wStatus = 'A'
-							WHERE
-								pd.wBookingRid = pdOut.wBookingRid
+							FROM ePassengerDetails pd
+							     INNER JOIN mPerson p ON pd.wPersonRid = p.RowID AND pd.wStatus = 'A'
+							WHERE pd.wBookingRid = pdOut.wBookingRid
 							ORDER BY pd.wUpdDt
-							For XML PATH ('')
-						), 2, 1000), '')
-			INTO
-				#tmpStaging
-			FROM
-				ePassengerDetails pdOut
-			CROSS JOIN
-				(SELECT wLangCd = 'en-GB' UNION SELECT 'zh-TW') AS l
-			INNER JOIN
-				#sDataSet_SetPassengerDetails tmp ON pdOut.RowID = tmp.RowID
-			GROUP BY
-				pdOut.wBookingRid, l.wLangCd;
+							FOR XML PATH ('')
+						), 1,1,''), '')
+			INTO #tmpStaging
+			FROM ePassengerDetails pdOut
+			CROSS JOIN (SELECT wLangCd = 'en-GB' UNION SELECT 'zh-TW') AS l
+			INNER JOIN #sDataSet_SetPassengerDetails tmp ON pdOut.RowID = tmp.RowID
+			GROUP BY pdOut.wBookingRid, l.wLangCd;
 
-			DELETE
-				bm
-			FROM
-				[stg].[eBookingMisc] bm
-			INNER JOIN
-				#tmpStaging tmp ON bm.wBookingRid = tmp.wBookingRid AND bm.wLangCd = tmp.wLangCd AND bm.wItemCd = tmp.wItemCd;
+			DELETE bm
+			FROM [stg].[eBookingMisc] bm
+			INNER JOIN #tmpStaging tmp ON bm.wBookingRid = tmp.wBookingRid AND bm.wLangCd = tmp.wLangCd AND bm.wItemCd = tmp.wItemCd;
 
-			INSERT INTO 
-				[stg].[eBookingMisc] (wBookingRid, wLangCd, wItemCd, wValue)
-			SELECT
-				wBookingRid, wLangCd, wItemCd, wValue
-			FROM
-				#tmpStaging;
+			INSERT INTO [stg].[eBookingMisc] (wBookingRid, wLangCd, wItemCd, wValue)
+			SELECT wBookingRid, wLangCd, wItemCd, wValue
+			FROM #tmpStaging;
 			----------------------------------------------------------------------------------------------------
 			-- END stg.eBookingMisc
 			----------------------------------------------------------------------------------------------------

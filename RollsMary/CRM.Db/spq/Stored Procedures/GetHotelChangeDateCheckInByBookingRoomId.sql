@@ -74,8 +74,10 @@ AS
 						BR.wTotalCost AS wCurrTotalCost,
 						N'' AS wDateChange,
 						 BR.[wStartDate] AS wCheckInDateChange,-- 入住日期變動,
-						 BR.[wEndtDate] AS wCheckOutDateChange--退房日期變動,
-
+						 BR.[wEndtDate] AS wCheckOutDateChange,--退房日期變動,
+                         EBK.wCoordinator,
+                         EBK.wIsUser,
+                         EBK.wUser
                 FROM    ( SELECT    *
                           FROM      [dbo].[eBookingRoom] (NOLOCK) BR
                           WHERE     RowID = @pBookingRoomId
@@ -127,7 +129,7 @@ AS
                         END AS wStaffReqForAmendments ,
                         --CAST(EBK.wDebitDt AS DATETIME2) AS wDebitDate ,
 						--房間預訂--> 退款時填入的取消扣數日期，要自動帶入更改入住記錄> 退款記錄> 扣數日期
-						CASE WHEN CNG.wAction='RF' THEN CAST(BR.wCancelDebitDt AS DATETIME2) ELSE  CAST(EBK.wDebitDt AS DATETIME2) END AS wDebitDate ,
+						CASE WHEN CNG.wAction='RF' THEN CAST(EBK.wCancelDebitDt AS DATETIME2) ELSE  CAST(EBK.wDebitDt AS DATETIME2) END AS wDebitDate ,
                         CAST(COALESCE(EBK.wAsstBooker, '') AS NVARCHAR(200)) AS [wAssistanceBookerName] ,
                         EBK.wAssBookerTel AS [wAssistanceBookerPhone] ,
                         CNG.wNewStartDate ,
@@ -147,7 +149,7 @@ AS
                         EBK.wDebitCustomerRid ,
                         EBK.wReqDepartment AS wReqDepartment ,
                         EBK.wReqUserRid AS wReqUserRid ,
-                        BR.wApprovalAgentCodeIn ,
+                        EBK.wApprovalAgentCodeIn ,
 						EBK.wAsstBookerEmail,
 						EBK.wDeptFollwedCd,
 						EBK.wStaffFollwedRid,
@@ -171,8 +173,10 @@ AS
 							when 'ECI' THEN CNG.wOriStartDate
 							when 'LC' THEN CNG.wNewStartDate
 							when 'ECO' THEN CNG.wOriEndDate
-							END AS wCheckOutDateChange--退房日期變動,
-
+							END AS wCheckOutDateChange,--退房日期變動,
+                            EBK.wCoordinator,
+                            EBK.wIsUser,
+                            EBK.wUser
                 FROM    ( SELECT    *
                           FROM      [dbo].[eHotelChange] (NOLOCK)
                           WHERE     wRoomBookingRid = @pBookingRoomId
@@ -190,7 +194,7 @@ AS
                         LEFT JOIN [dbo].[mLookUp] (NOLOCK) LUPC ON LUPC.wCode = BR.wCurrCode
                                                               AND LUPC.wLangCd = @pLangCd
                                                               AND LUPC.wType = 'CURRENCY'
-                        LEFT JOIN RollsMary.dbo.[mUsr] (NOLOCK) USR ON USR.RowID = CNG.wRequestStaffRid
+                        LEFT JOIN RollsMary.dbo.[mUsr] (NOLOCK) USR ON USR.RowID = EBK.wReqUserRid
                 ORDER BY CNG.[wUpdDt];
             END;
     END;

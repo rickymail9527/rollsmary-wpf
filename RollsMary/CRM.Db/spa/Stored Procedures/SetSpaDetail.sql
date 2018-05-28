@@ -131,30 +131,44 @@ AS
 
 		ELSE IF @pActionType = 'U'
 			BEGIN
-				UPDATE  met SET
-					met.wName=tmp.wName,
-					met.wPhone=tmp.wPhone,
-					met.wHotelRid=tmp.wHotelRid,
-					met.wAddress=tmp.wAddress,
-					met.wWorkHours=tmp.wWorkHours,
-					met.wRemark=tmp.wRemark,
-					met.wStatus=tmp.wStatus,
-					met.wSeqNo=tmp.wSeqNo,
-					met.wUpdDt=tmp.wUpdDt,
-					met.wUpdBy=tmp.wUpdBy
-					
-				FROM    dbo.mSpa  AS met
-				INNER JOIN #sDataSet_SetSpaDetail tmp ON met.RowID = tmp.RowID
-				WHERE   met.RowID = tmp.RowID;
+                IF EXISTS (SELECT 1 FROM #sDataSet_SetSpaDetail ds INNER JOIN CRM.dbo.eAdditionalExpense e ON e.wSpaRid=ds.RowID WHERE ds.wStatus='T')
+                   BEGIN
+                       SET @pErrMsg =N'该Spa類型已被使用,不能删除或终止';	
+                   END;	
+                ELSE 
+                   BEGIN
+				       UPDATE  met SET
+				       	met.wName=tmp.wName,
+				       	met.wPhone=tmp.wPhone,
+				       	met.wHotelRid=tmp.wHotelRid,
+				       	met.wAddress=tmp.wAddress,
+				       	met.wWorkHours=tmp.wWorkHours,
+				       	met.wRemark=tmp.wRemark,
+				       	met.wStatus=tmp.wStatus,
+				       	met.wSeqNo=tmp.wSeqNo,
+				       	met.wUpdDt=tmp.wUpdDt,
+				       	met.wUpdBy=tmp.wUpdBy
+				       	
+				       FROM    dbo.mSpa  AS met
+				       INNER JOIN #sDataSet_SetSpaDetail tmp ON met.RowID = tmp.RowID
+				       WHERE   met.RowID = tmp.RowID;
+                   END;
 	 	    END;
         ELSE IF @pActionType = 'D'
           BEGIN
-			UPDATE  met SET
-					met.wStatus = 'T',
-					met.wUpdDt = dbo.fnUTC8Now()   
-				FROM dbo.mSpa AS met
-                INNER JOIN #sDataSet_SetSpaDetail tmp ON met.RowID = tmp.RowID
-                WHERE met.RowID = tmp.RowID;
+              IF EXISTS (SELECT 1 FROM #sDataSet_SetSpaDetail ds INNER JOIN CRM.dbo.eAdditionalExpense e ON e.wSpaRid=ds.RowID )
+                 BEGIN
+                     SET @pErrMsg =N'该Spa類型已被使用,不能删除或终止';	
+                 END;	
+            ELSE
+                BEGIN
+                    UPDATE  met SET
+				    met.wStatus = 'T',
+				    met.wUpdDt = dbo.fnUTC8Now()   
+				    FROM dbo.mSpa AS met
+                    INNER JOIN #sDataSet_SetSpaDetail tmp ON met.RowID = tmp.RowID
+                    WHERE met.RowID = tmp.RowID;
+                END;
           END;
 
           IF @sBeginTranCount = 0

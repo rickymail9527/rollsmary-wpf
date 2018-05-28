@@ -301,6 +301,7 @@
     <Compile Include="RequestModels\Booking\GetBookingShowByBookingRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingTourGuideRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingLeadingRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingTravelPackageByBookingRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingVisaLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferCageDtlRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferByBookingRt.cs" />
@@ -332,11 +333,13 @@
     <Compile Include="RequestModels\Booking\SetCashTransferRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptRequsetRoomRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptResponseRoomRt.cs" />
+    <Compile Include="RequestModels\IM\EditMessageRt.cs" />
     <Compile Include="RequestModels\IM\GetLastMessageInChatRoomRt.cs" />
     <Compile Include="RequestModels\IM\GetMessageHistoryInChatRoomRt.cs" />
     <Compile Include="RequestModels\IM\GetUnreadMessageCountRt.cs" />
     <Compile Include="RequestModels\IM\GetUserLstForIM_Rt.cs" />
     <Compile Include="RequestModels\IM\GetUserReadMessageRt.cs" />
+    <Compile Include="RequestModels\IM\GetUserRoomRt.cs" />
     <Compile Include="RequestModels\IM\SetUserReadMessageByRoomIdRt.cs" />
     <Compile Include="RequestModels\IM\SetUserReadMessageRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockAdjustmentRt.cs" />

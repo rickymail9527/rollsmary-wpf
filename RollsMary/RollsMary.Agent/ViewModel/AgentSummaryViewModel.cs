@@ -41,6 +41,15 @@ namespace RollsMary.Agent.ViewModel {
     /// </para>
     /// </summary>
     public class AgentSummaryViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+
+        const string GetAgentCredit_AgentSummary_type_Credit = "CREDIT";
+        const string GetAgentCredit_AgentSummary_type_CREDITCAPITAL = "CREDITCAPITAL";
+
+        const string GetAgentCredit_AgentSummary_type_CashLoan = "CASHLOAN";
+
+        const string GetAgentCredit_AgentSummary_type_CREDITAMTFOREIGN = "CREDITAMTFOREIGN";
+        const string GetAgentCredit_AgentSummary_type_CREDITAMTYELLOW = "CREDITAMTYELLOW";
+
         public override void Cleanup() {
             if (__UcTopDateVM != null) {
                 __UcTopDateVM.PropertyChanged -= __UcTopDateVM_PropertyChanged;
@@ -3541,15 +3550,16 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public async void AgentAuth_SelectionChanged(GetAgentSummary_AgentAuthResult obj) {
-
-            IsBusy = true;
-            UcAgentPhotoVM.wRefRID = obj.RowID;
-            UcAgentIDVM.wRefRID = obj.RowID;
-            UcAgentPassportVM.wRefRID = obj.RowID;
-            UcAgentApplicationVM.wRefRID = obj.RowID;
-            UcAgentSignatureVM.wRefRID = obj.RowID;
-            UcPhotoVM = UcAgentIDVM;
-            IsBusy = false;
+            if (obj != null) {
+                IsBusy = true;
+                UcAgentPhotoVM.wRefRID = obj.RowID;
+                UcAgentIDVM.wRefRID = obj.RowID;
+                UcAgentPassportVM.wRefRID = obj.RowID;
+                UcAgentApplicationVM.wRefRID = obj.RowID;
+                UcAgentSignatureVM.wRefRID = obj.RowID;
+                UcPhotoVM = UcAgentIDVM;
+                IsBusy = false;
+            }
         }
 
         public async void OnAgent_SelectionChanged() {
@@ -5070,7 +5080,6 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wToCurrCode);
                     _GridView.Columns.Add(_Col_wCapitalAmtRatedTo);
                     break;
-
                 case "PopCS_CI_M_Amount":
                     #region
                     //_GridView.Columns.Add(_Col_wCompCName);
@@ -5094,6 +5103,10 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "PopCS_CI_CREDITAMT_Amount":
+                case "PopCS_CI_CREDITAMT_CapitalAmt":
+                case "PopCS_CI_CashLoan_Amt":
+                case "Dev_PopCS_CI_Credit_Amount_Foreign":
+                case "Dev_PopCS_CI_Credit_Amount_Yellow":
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wCreditAmt);
                     _GridView.Columns.Add(_Col_wToCurrCode);
@@ -5673,7 +5686,6 @@ namespace RollsMary.Agent.ViewModel {
                     #endregion PopCS_CI_SO_Amount
 
                     break;
-
                 case "PopCS_CI_M_Amount":
 
                     #region PopCS_CI_M_Amount
@@ -5728,10 +5740,24 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case "PopCS_CI_CREDITAMT_Amount":
+                case "PopCS_CI_CREDITAMT_CapitalAmt":
+                case "PopCS_CI_CashLoan_Amt":
+                case "Dev_PopCS_CI_Credit_Amount_Foreign":
+                case "Dev_PopCS_CI_Credit_Amount_Yellow":
 
-                    #region PopCS_CI_CREDITAMT_Amount
+                    string _type = "";
+                    if (_pPage == "PopCS_CI_CREDITAMT_Amount")
+                        _type = GetAgentCredit_AgentSummary_type_Credit; //信賃額
+                    if (_pPage == "PopCS_CI_CREDITAMT_CapitalAmt")
+                        _type = GetAgentCredit_AgentSummary_type_CREDITCAPITAL; //U可簽額
+                    if (_pPage == "PopCS_CI_CashLoan_Amt")
+                        _type = GetAgentCredit_AgentSummary_type_CashLoan; //個人借貸
+                    if (_pPage == "Dev_PopCS_CI_Credit_Amount_Foreign")
+                        _type = GetAgentCredit_AgentSummary_type_CREDITAMTFOREIGN; //海外
+                    if (_pPage == "Dev_PopCS_CI_Credit_Amount_Yellow")
+                        _type = GetAgentCredit_AgentSummary_type_CREDITAMTYELLOW; //營運
 
-                    GetAgentCredit_AgentSummaryRp _PopCS_CI_CREDITAMT_AmountData = __repository.GetAgentCredit_AgentSummary(new GetAgentCapitalRt() { pAgentCodeIn = _pValue, pCurrCode = SelectedCurrency });
+                    GetAgentCredit_AgentSummaryRp _PopCS_CI_CREDITAMT_AmountData = __repository.GetAgentCredit_AgentSummary(new GetAgentCapitalRt() { pAgentCodeIn = _pValue, pCurrCode = SelectedCurrency, pType = _type });
                     if (_PopCS_CI_CREDITAMT_AmountData.wRecordCount > 0) {
                         CreatePopup_List(new PopupListModel() {
                             pView = _GridView,
@@ -5741,10 +5767,10 @@ namespace RollsMary.Agent.ViewModel {
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
-
-                    #endregion PopCS_CI_CREDITAMT_Amount
-
                     break;
+
+
+
 
                 case "PopCS_CI_FREEZE_Amount":
 
@@ -7755,7 +7781,6 @@ namespace RollsMary.Agent.ViewModel {
                     _DevGridCol.Add(_Dev_Col_wCapitalAmt);
                     _DevGridCol.Add(_Dev_Col_wMthInterestAmt_V2);
                     _DevGridCol.Add(_Dev_Col_wIOUFreezeAmt);
-
                     _DevGridCol.Add(_Dev_Col_wOutstanding_V2_NS);
                     break;
 
@@ -7782,13 +7807,11 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wFreezeRatedAmt);
                     _GridView.Columns.Add(_Col_wRefNo);
                     break;
-
                 case "Dev_PopCS_CI_EXPCREDITAMT_Amount_p":
                     _GridView.Columns.Add(_Col_wInterestDate);
                     _GridView.Columns.Add(_Col_wConfrimInterestAmount);
                     _GridView.Columns.Add(_Col_wConfrimPoint);
                     break;
-
                 case "Dev_PopCS_CI_SO_IOUNotExpired":
                 case "Dev_PopCS_CI_SO_IOUNotExpired_p":
                 case "Dev_PopCS_CI_CREDITAMTU_IOUNotExpired":

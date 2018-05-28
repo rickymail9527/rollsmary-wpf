@@ -55,7 +55,7 @@ AS
      wApplyDt DATETIME2,
      wPlaceOfIssue VARCHAR(6),
      wCurrCode VARCHAR(6),
-     wPaymentMethod VARCHAR(10),
+     wPaymentMethod VARCHAR(30),
      wExpAmt DECIMAL(18,4),
      wTotalAmt DECIMAL(18,4),
      wBookingStatus VARCHAR(5),

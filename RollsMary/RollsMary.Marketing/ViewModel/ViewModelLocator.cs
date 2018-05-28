@@ -35,8 +35,8 @@ namespace RollsMary.Marketing.ViewModel {
 				SimpleIoc.Default.Register<CRMContactTranLstViewModel>();
                 SimpleIoc.Default.Register<MDAgentInfoViewModel>();
                 SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
-
-
+                SimpleIoc.Default.Register<ReturnMCommisionSettingViewModel>();
+                SimpleIoc.Default.Register<ReturnMCommisionSettingUsrViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -57,6 +57,9 @@ namespace RollsMary.Marketing.ViewModel {
 				SimpleIoc.Default.Register<CRMContactTranLstViewModel>();
                 SimpleIoc.Default.Register<MDAgentInfoViewModel>();
                 SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
+                SimpleIoc.Default.Register<ReturnMCommisionSettingViewModel>();
+                SimpleIoc.Default.Register<ReturnMCommisionSettingUsrViewModel>();
+
             }
 
         }
@@ -192,6 +195,20 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static ReturnMCommisionSettingViewModel ReturnMCommisionSettingView(string pKey)
+        {
+            string _key = Func.Get_RealKey<ReturnMCommisionSettingViewModel>(pKey);
+            ReturnMCommisionSettingViewModel _vm = ServiceLocator.Current.GetInstance<ReturnMCommisionSettingViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static ReturnMCommisionSettingUsrViewModel ReturnMCommisionSettingUsrView(string pKey) {
+            string _key = Func.Get_RealKey<ReturnMCommisionSettingUsrViewModel>(pKey);
+            ReturnMCommisionSettingUsrViewModel _vm = ServiceLocator.Current.GetInstance<ReturnMCommisionSettingUsrViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         /// <summary>
         /// Cleans up all the resources.
@@ -216,6 +233,8 @@ namespace RollsMary.Marketing.ViewModel {
 			SimpleIoc.Default.Unregister<CRMContactTranLstViewModel>();
             SimpleIoc.Default.Unregister<MDAgentInfoViewModel>();
             SimpleIoc.Default.Unregister<MDAgentInfoDtlViewModel>();
+            SimpleIoc.Default.Unregister<ReturnMCommisionSettingViewModel>();
+
         }
     }
 }

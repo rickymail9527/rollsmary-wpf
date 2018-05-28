@@ -90,6 +90,8 @@ namespace CRM.Marketing.ViewModel {
             SearchStr_Org = __spvm.GetSearchStr();
             __contactCategoryKey = __spvm.UcList1VM.Key;
             __statusKey = __spvm.UcList2VM.Key;
+            __updByNameKey = __spvm.wText1;
+            __agentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
             __UcPagerVM.PageNum = 1;
 
             base.Run_SearchCommand();
@@ -173,6 +175,8 @@ namespace CRM.Marketing.ViewModel {
         private string __contactCategoryKey = "";
         private string __statusKey = "";
         private string __deptCd = "";
+        private string __updByNameKey = "";
+        private string __agentCodeInKey = string.Empty;
         private async void LoadData() {
             IsBusy = true;
             try {
@@ -183,6 +187,8 @@ namespace CRM.Marketing.ViewModel {
                     pFromDateTime = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wFmDate : null,
                     pToDateTime = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wToDate : null,
                     pContactStatus = __statusKey,
+                    pUpdBy = __updByNameKey,
+                    pAgentCodeIn = __agentCodeInKey,
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageSize = __UcPagerVM.PageSize,
                     bPageNum = __UcPagerVM.PageNum,
@@ -353,6 +359,22 @@ namespace CRM.Marketing.ViewModel {
                         pDatePeriod_IsShowDateShift = false,
                         pDatePeriod_IsShowTime = false
                     });
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.Text1,
+                        pSeq = 5,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pText_Text = Lang.wUpdByName
+                    });
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.AgentCode,
+                        pSeq = 6,
+                        pVisibility = true,
+                        pAgentCode_Text = Lang.global_txtAgent
+                    });
+
+                    __spvm.UcAgentCodeVM.IsPopup = false;
+                    __spvm.UcAgentCodeVM.IsShowAgentRemark = false;
 
                 }
                 return __spvm;

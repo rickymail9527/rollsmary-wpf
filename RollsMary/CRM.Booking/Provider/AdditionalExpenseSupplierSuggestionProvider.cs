@@ -1,5 +1,4 @@
-﻿using CRM.Booking.Service;
-using RollsMary.Share.Models;
+﻿using RollsMary.Share.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -9,10 +8,8 @@ using WpfControls.Editors;
 namespace CRM.Booking.Provider {
 
     public class AdditionalExpenseSupplierSuggestionProvider : ISuggestionProvider {
-        private IBookingRepository __bookingRepository;
-
         public AdditionalExpenseSupplierSuggestionProvider() {
-            SupplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(isIncludeTerminate: false);
+            SupplierLst = CRM.Share.Global.OptionLst.TravelAgency.GetTravelAgencyLst(false);
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

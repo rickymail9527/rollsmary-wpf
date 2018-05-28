@@ -41,6 +41,7 @@ namespace RollsMary.Data.Infos.Report {
             string pShowNonSettle = ConstantString.CHECKBOXVALUE_N;
             string pOperateRefNo = String.Empty;
             string pForeignTourNo = String.Empty;
+            bool pShowUsrId = true;
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pCompanies"] is string) pCompanies = __valCollect["pCompanies"].ToString();
@@ -69,6 +70,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
             if (__valCollect["pForeignTourNo"] is string) pForeignTourNo = __valCollect["pForeignTourNo"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
+            if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
 
             var _info = new ReportInfo();
 
@@ -278,7 +280,7 @@ namespace RollsMary.Data.Infos.Report {
                 //
                 AtRptSpecialMarker rptMarker = new AtRptSpecialMarker();
                 rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompGroupName", Value = (pLangCode == "en-GB" ? __compGroupEName : __compGroupName) + " " + langDict["txtTitle"], PromptUser = false });
-                rptMarker.SetOpParam(_markerDataLst, langDict, pLangCode);
+                rptMarker.SetOpParam(_markerDataLst, langDict, pLangCode, pShowUsrId);
                 rptMarker.DataSource = _lst;
                 try {
                     rptMarker.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgentCodeIns", Value = (pAgentID == "") ? langDict["txtAll"] : (pAgentCName + "(" + pAgentID + ")"), PromptUser = false });

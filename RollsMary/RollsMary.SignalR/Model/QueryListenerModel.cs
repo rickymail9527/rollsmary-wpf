@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNet.SignalR;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 using RollsMary.SignalR.Constants;
 using RollsMary.SignalR.Helper;
 using RollsMary.SignalR.Hubs;
@@ -8,8 +10,8 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Diagnostics;
 using System.Linq;
-using System.Reflection;
 using System.Security.Permissions;
+using System.Threading;
 
 namespace RollsMary.SignalR.Model {
 
@@ -32,10 +34,11 @@ namespace RollsMary.SignalR.Model {
         #endregion private properties
 
         //Constructor
-        public QueryListenerModel(string pConnectionStr, string pQueryName, string pQueryType, string pObserveCmd, string pAnalyseCmd, DateTime pLastestUpdatetime, string pTableName, string pExtraCondition) {
+        public QueryListenerModel(string pConnectionStr, string pDBName, string pQueryName, string pQueryType, string pObserveCmd, string pAnalyseCmd, DateTime pLastestUpdatetime, string pTableName, string pExtraCondition) {
             __connectionStr = pConnectionStr;
             __observeCmd = pObserveCmd;
             __analyseCmd = pAnalyseCmd;
+            __dbName = pDBName;
             __queryName = pQueryName;
             __queryType = pQueryType;
             __lastValue = pLastestUpdatetime;
@@ -151,53 +154,94 @@ namespace RollsMary.SignalR.Model {
             private set { __tableName = value; }
         }
 
+        private string __dbName = string.Empty;
+        public string DBName {
+            get { return __dbName; }
+            private set { __dbName = value; }
+        }
         #endregion getters and setters
 
         #region public functions
 
         public void RebindDependency() {
             //the connection string to your database
-
             if (!CheckUserPermissions()) {
                 EventLog.WriteEntry("RollsMarySignalRService", "SignalR Check User Permissions Failed", EventLogEntryType.Error);
                 //return;  //first we need to check that the current user has the proper permissions, otherwise display the error
             }
+
             bool _sqlDependencyResult = false;
             while (!_sqlDependencyResult) {
                 try {
-                    using (SqlConnection _sqlConn = new SqlConnection(__connectionStr)) {
-                        using (SqlCommand _sqlObserveCmd = new SqlCommand()) {
-                            _sqlObserveCmd.Connection = _sqlConn;
-                            _sqlObserveCmd.Connection.Open();
-
-                            //tell our command object what to execute
-                            _sqlObserveCmd.CommandType = System.Data.CommandType.Text;
-
-                            _sqlObserveCmd.CommandText = ObserveCmd + ConditionUpdateTimeObserveStr + " @pLatestUpdateTime" + " " + ExtraCondition;
-                            _sqlObserveCmd.Parameters.Add(new SqlParameter("pLatestUpdateTime", SqlDbType.DateTime2) {
-                                Value = LatestUpdateTime
-                            });
-
-                            //_sqlObserveCmd.CommandText = ObserveCmd + ConditionRowIDStr + (LastValue ?? "").ToString() + " " + ExtraCondition;
-                            _sqlObserveCmd.Notification = null;
-
-                            SqlDependency dependency = new SqlDependency(_sqlObserveCmd);
-                            dependency.OnChange += new OnChangeEventHandler(dependency_OnDataChangedDelegate);
-                            _sqlDependencyResult = true;
-
-                            if (_sqlConn.State != ConnectionState.Open) _sqlConn.Open();
-                            //Execute once
-                            using (SqlDataReader _reader = _sqlObserveCmd.ExecuteReader()) {
-                            }
-                        }
+                    switch (__dbName?.ToUpper()) {
+                        case "CRM":
+                            this.RebindCRMDependency();
+                            break;
+                        default:
+                            this.RebindRMDependency();
+                            break;
                     }
+
+                    _sqlDependencyResult = true;
                 } catch (Exception) {
-                    System.Threading.Thread.Sleep(5000);
+                    Thread.Sleep(5000);
                 }
             }
         }
 
-        private void dependency_OnDataChangedDelegate(object sender, SqlNotificationEventArgs e) {
+        private void RebindRMDependency() {
+            using (SqlConnection _sqlConn = new SqlConnection(__connectionStr)) {
+                using (SqlCommand _sqlObserveCmd = new SqlCommand()) {
+                    _sqlObserveCmd.Connection = _sqlConn;
+                    _sqlObserveCmd.Connection.Open();
+
+                    //tell our command object what to execute
+                    _sqlObserveCmd.CommandType = CommandType.Text;
+
+                    _sqlObserveCmd.CommandText = ObserveCmd + ConditionUpdateTimeObserveStr + " @pLatestUpdateTime" + " " + ExtraCondition;
+                    _sqlObserveCmd.Parameters.Add(new SqlParameter("pLatestUpdateTime", SqlDbType.DateTime2) {
+                        Value = LatestUpdateTime
+                    });
+
+                    //_sqlObserveCmd.CommandText = ObserveCmd + ConditionRowIDStr + (LastValue ?? "").ToString() + " " + ExtraCondition;
+                    _sqlObserveCmd.Notification = null;
+
+                    SqlDependency dependency = new SqlDependency(_sqlObserveCmd);
+                    dependency.OnChange += new OnChangeEventHandler(OnRMDataChanged);
+
+                    if (_sqlConn.State != ConnectionState.Open) _sqlConn.Open();
+                    //Execute once
+                    using (SqlDataReader _reader = _sqlObserveCmd.ExecuteReader()) {
+                    }
+                }
+            }
+        }
+
+        private void RebindCRMDependency() {
+            using (var _conn = new SqlConnection(__connectionStr)) {
+                using (var _cmd = new SqlCommand() { Connection = _conn }) {
+                    _cmd.Connection.Open();
+
+                    //tell our command object what to execute
+                    _cmd.CommandType = CommandType.Text;
+                    _cmd.Notification = null;
+                    _cmd.CommandText = ObserveCmd + ConditionUpdateTimeObserveStr + " @pLatestUpdateTime" + " " + ExtraCondition;
+                    _cmd.Parameters.Add(new SqlParameter("pLatestUpdateTime", SqlDbType.DateTime2) {
+                        Value = LatestUpdateTime
+                    });
+
+                    var dependency = new SqlDependency(_cmd);
+                    dependency.OnChange += new OnChangeEventHandler(OnCRMDataChanged);
+
+                    //Execute once
+                    _cmd.ExecuteReader().Dispose();
+                }
+            }
+
+            LastValue = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
+        }
+
+        private void OnRMDataChanged(object sender, SqlNotificationEventArgs e) {
             if (e.Type != SqlNotificationType.Change) {
                 EventLog.WriteEntry("RollsMarySignalRService", "SignalR Broker Service Special Type: " + SqlNotificationType.Change.ToString(), EventLogEntryType.Information);
                 return;
@@ -205,7 +249,7 @@ namespace RollsMary.SignalR.Model {
 
             //sql notification will have been used up at this stage - will be rebined later in code
             SqlDependency dependency = sender as SqlDependency;
-            dependency.OnChange -= new OnChangeEventHandler(dependency_OnDataChangedDelegate);
+            dependency.OnChange -= new OnChangeEventHandler(OnRMDataChanged);
 
             //Get analyst data
             try {
@@ -414,6 +458,72 @@ namespace RollsMary.SignalR.Model {
             } catch (Exception _ex) {
                 Console.WriteLine(_ex.Message);
                 EventLog.WriteEntry("RollsMarySignalRService", "SignalR Push Data Error:" + _ex.Message, EventLogEntryType.Error);
+            } finally {
+                RebindDependency();
+            }
+        }
+
+        private void OnCRMDataChanged(object sender, SqlNotificationEventArgs e) {
+            if (e.Type != SqlNotificationType.Change) {
+                EventLog.WriteEntry("RollsMarySignalRService", "SignalR Broker Service Special Type: " + SqlNotificationType.Change.ToString(), EventLogEntryType.Information);
+                return;
+            }
+
+            //sql notification will have been used up at this stage - will be rebined later in code
+            var dependency = sender as SqlDependency;
+            dependency.OnChange -= new OnChangeEventHandler(OnCRMDataChanged);
+
+            //Get analyst data
+            try {
+                using (var _conn = new SqlConnection(__connectionStr)) {
+                    using (var _cmd = new SqlCommand() { Connection = _conn }) {
+                        _cmd.Connection.Open();
+
+                        //tell our command object what to execute
+                        _cmd.CommandType = CommandType.Text;
+                        _cmd.CommandText = AnalyseCmd + ConditionUpdateTimeAnalyseStr + " " + LatestUpdateTimeStr;
+                        _cmd.Notification = null;
+
+                        var _table = new DataTable();
+                        var _message = string.Empty;
+                        var _dateFormater = new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd" };
+                        var _dateTimeFormater = new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd HH:mm:ss" };
+                        using (var _reader = _cmd.ExecuteReader()) {
+                            _table.Load(_reader);
+                            switch (__queryName) {
+                                case QueryName.CRM_AllotmentHotelDaily: {
+                                        // 房間配額可能會出現大批量更新，此處延時5秒，減少重複推送
+                                        Thread.Sleep(5000);
+
+                                        var _lst = _table.DataTableToList<CRM.AllotmentHotelDailyChangeModel>();
+
+                                        if (_lst?.Count > 0)
+                                            _message = JsonConvert.SerializeObject(_lst.Select(item => item.wDate).Distinct(), Formatting.None, _dateFormater);
+                                    }
+                                    break;
+                                case QueryName.CRM_DeptRespRoom: {
+                                        var _lst = _table.DataTableToList<CRM.DeptRespRoomChangeModel>();
+
+                                        if (_lst?.Count(item => item != null) > 0)
+                                            _message = JsonConvert.SerializeObject(_lst.Where(item => item != null).Distinct(), Formatting.None, _dateFormater);
+                                    }
+                                    break;
+                                default:
+                                    break;
+                            }
+
+                            if (!string.IsNullOrWhiteSpace(_message)) {
+                                var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
+                                _context.Clients.All.PushCRMDataChanged(__queryName, _message);
+                            }
+
+                            LastValue = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
+                        }
+                    }
+                }
+            } catch (Exception ex) {
+                Console.WriteLine(ex.Message);
+                EventLog.WriteEntry("RollsMarySignalRService", "SignalR Push Data Error:" + ex.Message, EventLogEntryType.Error);
             } finally {
                 RebindDependency();
             }

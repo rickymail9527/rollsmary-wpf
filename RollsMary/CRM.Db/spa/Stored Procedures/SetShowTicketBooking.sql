@@ -69,6 +69,7 @@ AS
     wRemark NVARCHAR(500),  
     wStatus VARCHAR(2),  
     wBookingStatus VARCHAR(5),
+    wOldBookingStatus VARCHAR(5),
     wUnqualifiedRid BIGINT
     ,wHaveTicket CHAR(1)
     ,wOtherName NVARCHAR(100)
@@ -93,6 +94,42 @@ AS
                 BEGIN
                     BEGIN TRAN;
                 END;
+            
+            --------------------------------------------------------------------------Checking-----------------------------------------------------------------------------
+            DECLARE @sErrorMsg NVARCHAR(MAX);
+
+            IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType NOT IN ('I', 'U', 'D')
+                SET @sErrorMsg = N'非法操作！';
+
+            IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType IN ('U', 'D')
+            BEGIN
+                DECLARE @sBookingType VARCHAR(30) = 'SHOWTICKET';
+                DECLARE @sCurrentBookingStatus VARCHAR(5); -- DB当前状态
+                DECLARE @sOldBookingStatus VARCHAR(5); -- 上一次Get數據時的狀態
+                DECLARE @sNewBookingStatus VARCHAR(5); -- Save订单新状态
+                DECLARE @sLangCd VARCHAR(10) = 'zh-TW';
+                SELECT
+                    @sCurrentBookingStatus = bs.wBookingStatus, 
+                    @sOldBookingStatus = sbat.wOldBookingStatus,
+                    @sNewBookingStatus = sbat.wBookingStatus
+                FROM dbo.eBookingShow AS bs 
+                INNER JOIN #sDataSet_SetShowTicketBooking AS sbat ON sbat.RowID = bs.RowID AND sbat.wBookingRid = bs.wBookingRid
+                WHERE bs.wBookingRid = @pBookingRid;
+
+                -- 獲取不到DB預訂當前狀態，訂單不存在（wBookingStatus IS NOT NULL）
+                -- 如果已經有錯誤，不再Check
+                IF NULLIF(@sErrorMsg, '') IS NULL AND @sCurrentBookingStatus IS NULL
+                    SET @sErrorMsg = N'訂單不存在。';
+
+                -- 如果已經有錯誤，不再Check
+                IF NULLIF(@sErrorMsg, '') IS NULL
+                    SET @sErrorMsg = dbo.fnGetBookingStatusErrorMsg(@pActionType, @sBookingType, @sCurrentBookingStatus, @sOldBookingStatus, @sNewBookingStatus, @sLangCd);
+            
+            END;
+
+            IF NULLIF(@sErrorMsg, '') IS NOT NULL
+                THROW 50001, @sErrorMsg, 1;
+            ------------------------------------------------------------------------End Checking----------------------------------------------------------------------------
 /*
                 DECLARE @errorMsg varchar(max);	
 

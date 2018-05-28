@@ -607,7 +607,7 @@ namespace CRM.Booking.ViewModel {
             }
 
             if (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wTravelAgencyRid.ToString() != null) {
-                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetRestaurantTravelAgencyLst(isIncludeTerminate: true);
+                var _supplierLst = CRM.Share.Global.OptionLst.TravelAgency.GetRestaurantTravelAgencyLst(true);
                 SelectedSupplier = _supplierLst.FirstOrDefault(dl => dl.Key == ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wTravelAgencyRid.ToString());
             }
             if (__allRestaurantLst?.Count > 0 && GetRestaurantSettingByNameResultData?.RowID > 0) {
@@ -1226,11 +1226,11 @@ namespace CRM.Booking.ViewModel {
                 //----------------------------------------------------------
                 if (ParamIn.bActionType != ActionType.INSERT) {
                     if (__originalBookingStatus != ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus &&
-                    (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == "C" || ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == "RF")) {
+                    (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == "C" || (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == "CL" && __originalBookingStatus == "C"))) {
                         string _smsTemplateType = "";
                         if (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == "C")
                             _smsTemplateType = SMSTemplateType.SMS_CRM_RESTAURANTBOOKING;
-                        else if (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == "RF")
+                        else if (ActionBookingRestaurantResultData.pSetBookingRestaurantResult.wBookingStatus == "CL")
                             _smsTemplateType = SMSTemplateType.SMS_CRM_RESTAURANTBOOKING_CANCEL;
 
                         try {
@@ -1542,7 +1542,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetRestaurantTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetRestaurantTravelAgencyLst(false);
         }
 
         private ObservableCollection<Option> LoadRestaurantList() {

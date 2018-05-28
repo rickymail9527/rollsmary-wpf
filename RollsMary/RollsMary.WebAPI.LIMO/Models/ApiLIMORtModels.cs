@@ -211,4 +211,11 @@ namespace RollsMary.WebAPI.LIMO.Models
         public string wAgentCodeIn { get; set; }
     }
 
+    [DataContract]
+    public class LIMO_GetCustomerIdentityRt {
+        [DataMember]
+        public DateTime? LstUpdDt { get; set; }
+
+    }
+
 }

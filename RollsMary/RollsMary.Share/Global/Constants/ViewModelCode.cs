@@ -253,8 +253,8 @@
         public const string SERVICE_COUNTER_LOGDTBOOK = "SERVICE_COUNTER_LOGDTBOOK";
         public const string SPECIALAGENTCATEGORYDTL = "SPECIALAGENTCATEGORYDTL";
         public const string SPECIALAGENTCATEGORYLST = "SPECIALAGENTCATEGORYLST";
-
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
+       
         //User Control
         public const string USRDTL = "USRDTL";
 
@@ -328,6 +328,8 @@
         public const string CREDITCONTROL_TMPCREDIT = "CREDITCONTROL_TMPCREDIT";
         public const string CREDITCONTROL_NOTICE = "CREDITCONTROL_NOTICE";
         public const string CREDITCONTROL_APPOINTMENT = "CREDITCONTROL_APPOINTMENT";
+        public const string LYNCSONCREDITRPTLST = "LYNCSONCREDITRPTLST";
+        public const string LYNCSONCREDITRPTDTL = "LYNCSONCREDITRPTDTL";
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
@@ -997,6 +999,8 @@
         public const string UCMDTEAMSTRUCTURE = "UCMDTEAMSTRUCTURE";
         public const string UCMDCHARTDATING = "UCMDCHARTDATING";
         public const string UCMDCHARTDINING = "UCMDCHARTDINING";
+        public const string UCMDCHARTRETURNMCOMM = "UCMDCHARTRETURNMCOMM";
+        public const string UCMDCHARTAPPOINTDINNER = "UCMDCHARTAPPOINTDINNER";
 
         //客戶組別分析
         public const string TEAMANALYSIS = "TEAMANALYSIS";
@@ -1048,6 +1052,8 @@
         public const string MDAGENTFOLLOWPREVIEW = "MDAGENTFOLLOWPREVIEW";
         public const string MDAGENTINFODTL = "MDAGENTINFODTL";
         public const string MDAGENTINFO = "MDAGENTINFO";
+        public const string RETURNMCOMMISSIONSETTING = "RETURNMCOMMISSIONSETTING";
+        public const string RETURNMCOMMISSIONSETTING_USR = "RETURNMCOMMISSIONSETTING_USR";
 
         //Contact Tran
         public const string CRM_CONTACTTRANLST = "CRM_CONTACTTRANLST";

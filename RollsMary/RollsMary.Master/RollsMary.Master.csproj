@@ -52,6 +52,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Runtime.Serialization" />
@@ -99,6 +103,7 @@
     <Compile Include="Service\IMasterRepository.cs" />
     <Compile Include="Service\MasterRepository.cs" />
     <Compile Include="ViewModel\AuthorSourceViewModel.cs" />
+    <Compile Include="ViewModel\CompanyDtlCompanyCoverageViewModel.cs" />
     <Compile Include="ViewModel\CompanyPublicIPViewModel.cs" />
     <Compile Include="ViewModel\GiftLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossCompLstViewModel.cs" />
@@ -143,6 +148,9 @@
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="View\AuthorSourceView.xaml.cs">
       <DependentUpon>AuthorSourceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompanyDtlCompanyCoverageView.xaml.cs">
+      <DependentUpon>CompanyDtlCompanyCoverageView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\CompanyPublicIPView.xaml.cs">
       <DependentUpon>CompanyPublicIPView.xaml</DependentUpon>
@@ -271,6 +279,10 @@
     <Page Include="View\AuthorSourceView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CompanyDtlCompanyCoverageView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\CompanyPublicIPView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -466,9 +478,6 @@
     <None Include="Service References\MasterService\MasterService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService1111.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -490,18 +499,6 @@
     <None Include="Service References\MasterService\MasterService8.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService81.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService82.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService83.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService84.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MasterService\MasterService9.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -512,6 +509,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategory_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyCoverageLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyCoverageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyPublicIPRp.datasource">
@@ -665,6 +668,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyCoverageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyPublicIPRp.datasource">

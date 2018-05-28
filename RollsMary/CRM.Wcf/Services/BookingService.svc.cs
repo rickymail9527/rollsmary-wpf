@@ -1736,18 +1736,17 @@ namespace CRM.Wcf.Services {
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt) {
-            GetBookingTravelPackageRp _rp = new GetBookingTravelPackageRp();
-            string _msg = String.Empty;
+        public GetBookingTravelPackageByBookingRidRp GetBookingTravelPackageByBookingRid(GetBookingTravelPackageByBookingRidRt pRt) {
+            var _rp = new GetBookingTravelPackageByBookingRidRp();
+            string _msg = string.Empty;
 
             try {
-                BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetBookingTravelPackage(pRt, ref _msg).ToList();
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetBookingTravelPackageByBookingRid(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
 
@@ -1759,7 +1758,7 @@ namespace CRM.Wcf.Services {
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageRt pRt) {
+        public GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageLstRt pRt) {
             GetBookingTravelPackageLstRp _rp = new GetBookingTravelPackageLstRp();
             string _msg = String.Empty;
 

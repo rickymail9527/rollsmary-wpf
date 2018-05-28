@@ -189,6 +189,7 @@ namespace RollsMary.Share.Global.Constants {
         public static readonly string STR_AMT_FORMAT10k = string.Format("#,##0.#### {0}", Lang.global_txt10k);
         public static readonly string STR_AMT_FORMAT10k_EXT = string.Format("#,##0.#### ({0})", Lang.global_txt10k);
         public static readonly string STR_AMT_FORMAT100M = string.Format("#,##0.#### {0}", Lang.txtHundredm);
+        public static readonly string STR_AMT_FORMAT10k_ONE = string.Format("#,##0.# {0}", Lang.global_txt10k);
 
 
         public static readonly string STR_PERCENT_FORMAT = string.Format("#,##0.####{0}", "\\%");

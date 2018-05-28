@@ -1,4 +1,5 @@
-﻿CREATE PROCEDURE [spq].[GetStockSalesDtlLstByItem]
+﻿
+CREATE PROCEDURE [spq].[GetStockSalesDtlLstByItem]
     @pWarehouseRid BIGINT ,
     @pItemRid BIGINT ,
     @pLang VARCHAR(10) ,
@@ -7,12 +8,12 @@
 AS
     BEGIN
         SET NOCOUNT ON;	  	
-                
+				
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
         
         SET @pLang = LOWER(ISNULL(@pLang, 'zh-tw'));
-    
+	
         WITH    cteData
                   AS ( SELECT   ssd.RowID ,
                                 wOutWarehouseRid ,
@@ -41,7 +42,7 @@ AS
                                 END AS wItemName ,
                                 ssd.wTotalCostHKD ,
                                 ssd.wTotalPriceHKD ,
-                                ssd.wUnitPriceHKD ,
+								ssd.wUnitPriceHKD ,
                                 ssd.wQty ,
                                 ssd.wCrtDt ,
                                 ssd.wCrtBy ,
@@ -66,6 +67,7 @@ AS
                                 LEFT JOIN RollsMary.dbo.mUsr u_s ON u_s.RowID = ss.wSalesmanRid
                        WHERE    ss.wOutWarehouseRid = @pWarehouseRid
                                 AND ssd.wItemRid = @pItemRid
+                                AND ssd.wStatus = 'A'
                      ),
                 cteCount
                   AS ( SELECT   wRecordCount = COUNT(*)
@@ -77,6 +79,6 @@ AS
                     cteCount c
             ORDER BY d.RowID DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-    FETCH NEXT @pPageSize ROWS ONLY
+	FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );
     END;

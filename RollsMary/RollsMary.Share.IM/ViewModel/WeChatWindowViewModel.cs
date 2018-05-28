@@ -1,9 +1,9 @@
-﻿using RollsMary.Share.IM.Helper;
-using RollsMary.Share.IM.Model;
-using RollsMary.Share.IM.Service;
-using GalaSoft.MvvmLight.Threading;
+﻿using GalaSoft.MvvmLight.Threading;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
+using RollsMary.Share.IM.Helper;
+using RollsMary.Share.IM.Model;
+using RollsMary.Share.IM.Service;
 using System;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
@@ -17,9 +17,9 @@ namespace RollsMary.Share.IM.ViewModel {
         private string __assemblyName;
         private XMPPChatService __xmpp;
         public WeChatWindowViewModel() {
-            GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<string>(this, "WeChat_Title", false, (title) => {
-                //__roomRequest = req;
-                Title = title;
+            GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<string>(this, "WeChat_Title", false, (req) => {
+                __requestNo = req;
+                Title = string.Format("{0} - 訂房對話", __requestNo);
             });
         }
 
@@ -28,6 +28,12 @@ namespace RollsMary.Share.IM.ViewModel {
             get { return __title; }
             set { SetValue(ref __title, value); }
         }
+
+        private string __requestNo = "";
+        //public string RequestNo {
+        //    get { return __requestNo; }
+        //    set { SetValue(ref __requestNo, value); }
+        //}
 
         private ObservableCollection<MessageModel> __messageLst;
         public ObservableCollection<MessageModel> MessageLst {
@@ -44,12 +50,14 @@ namespace RollsMary.Share.IM.ViewModel {
 
             __xmpp = XMPPChatService.GetSingleton();
             __xmpp.NewGroupChatMessage += Xmpp_NewGroupChatMessage;
-
+            //__xmpp.NewGroupChatImage += __xmpp_NewGroupChatImage;
             LoadMessageHistory();
         }
 
+
+
         public async void LoadMessageHistory() {
-            var roomid = XMPPHelper.GetRoomJid("roomchat_" + Title.Substring(0, Title.IndexOf("-")).Trim());
+            var roomid = XMPPHelper.GetRoomJid(XMPPHelper.RoomId_Prefix + __requestNo);
             var list = await Task.Factory.StartNew(() =>
                  __xmpp.GetMessageHistoryInChatRoom(roomid.ToString())
             );
@@ -69,11 +77,26 @@ namespace RollsMary.Share.IM.ViewModel {
         }
 
         public void SendMessage(string message) {
-            __xmpp.SendGroupChatMessage(message);
-            //this.Xmpp_NewGroupChatMessage(new User { Dept = LoginInfo.wDept, Name = LoginInfo.wUserId, UserID = LoginInfo.wUserId }, message, DateTime.Now);
-            //this.MessageLst.Add(new MessageModel(LoginInfo.wUserId, MessageType.Text) { Message = message, DeptCd = "CS", UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/cs-people-icon.png", DeptName = "CS", UserName = LoginInfo.wUserId, BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#bee2f8")) });
-            //this.MessageLst.Add(new MessageModel("2", MessageType.Text) { Message = message, DeptCd = "MD", UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/md-people-icon.png", DeptName = "MD", UserName = "張三", BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")) });
+            __xmpp.SendGroupChatMessage(message, XMPPHelper.RoomId_Prefix + __requestNo);
         }
+
+        //public async void EditMessage(string oldMessage, string newMessage) {
+        //    var isSuccess = await Task.Factory.StartNew(() => {
+        //        return __xmpp.EditMessage(LoginInfo.wUserId, oldMessage, newMessage);
+        //    });
+        //    if (isSuccess) {
+
+        //    }
+        //}
+
+        //public async void DeleteMessage(string oldMessage) {
+        //    var isSuccess = await Task.Factory.StartNew(() => {
+        //        return __xmpp.EditMessage(LoginInfo.wUserId, oldMessage, "此消息已被删除");
+        //    });
+        //    if (isSuccess) {
+
+        //    }
+        //}
 
         private void Xmpp_NewGroupChatMessage(User user, string roomid, string message, DateTime stamp) {
             //使用agsXMPP类库后需要调用UI线程
@@ -91,5 +114,31 @@ namespace RollsMary.Share.IM.ViewModel {
             }), null);
 
         }
+
+        //private void __xmpp_NewGroupChatImage(User user, string roomid, string base64Str, DateTime stamp) {
+        //    byte[] binaryData = Convert.FromBase64String(base64Str);
+
+        //    BitmapImage bi = new BitmapImage();
+        //    bi.BeginInit();
+        //    bi.StreamSource = new MemoryStream(binaryData);
+        //    bi.EndInit();
+
+        //    Image img = new Image();
+        //    img.Source = bi;
+
+        //    DispatcherHelper.UIDispatcher.BeginInvoke(new Action(() => {
+        //        this.MessageLst.Add(new MessageModel(user.UserID, MessageType.Image) {
+        //            Image = img,
+        //            Message = "",
+        //            DeptCd = user.Dept,
+        //            UserIcon = $"pack://application:,,,/{__assemblyName};component/Resources/{DeptLst.SupportDept(user.Dept).ToLower()}-people-icon.png",
+        //            DeptName = user.Dept,
+        //            DeptColor = DeptLst.GetDeptColor(user.Dept),
+        //            UserName = user.Name,
+        //            BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString(user.UserID == LoginInfo.wUserId ? "#FFBEE2F8" : "#FFFFFF")),
+        //            MessageDateTime = stamp
+        //        });
+        //    }), null);
+        //}
     }
 }

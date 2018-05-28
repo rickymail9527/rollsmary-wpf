@@ -13462,10 +13462,10 @@
     <value>公司</value>
   </data>
   <data name="typeCRM_CONTACTTRANDTL_Core" xml:space="preserve">
-    <value>約會記錄</value>
+    <value>約會/接觸</value>
   </data>
   <data name="typeCRM_CONTACTTRANLST_Core" xml:space="preserve">
-    <value>約會管理</value>
+    <value>約會/接觸</value>
   </data>
   <data name="typeCRM_CONTACTTRANUSRDTL_Core" xml:space="preserve">
     <value>參與員工</value>
@@ -25743,7 +25743,7 @@
   </data>
   <data name="txtDatingType" xml:space="preserve">
     <value>約會類型</value>
-  </data>  
+  </data>
   <data name="txtDatingTypeOverview" xml:space="preserve">
     <value>約會類型概況</value>
   </data>
@@ -26243,7 +26243,7 @@
     <value>應酬原因</value>
   </data>
   <data name="txtPeriod" xml:space="preserve">
-    <value>時段</value>
+    <value>周期</value>
   </data>
   <data name="txtPurpose" xml:space="preserve">
     <value>效益</value>
@@ -26307,9 +26307,6 @@
   </data>
   <data name="typeACCOUNTINGSUPPORTCOMPLST_Report" xml:space="preserve">
     <value>支援各館分配表</value>
-  </data>
-  <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">
-    <value>股東分紅比例設定記錄</value>
   </data>
   <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">
     <value>轉碼倍數分紅記錄</value>
@@ -26424,9 +26421,6 @@
   </data>
   <data name="txtAccountingPeriod" xml:space="preserve">
     <value>會計周期</value>
-  </data>
-  <data name="txtPeriod" xml:space="preserve">
-    <value>周期</value>
   </data>
   <data name="txtGrpShareholder" xml:space="preserve">
     <value>集團股東線</value>
@@ -27184,14 +27178,8 @@
   <data name="txtSettleCurrCodeNotMatch" xml:space="preserve">
     <value>借貸單結算貨幣與轉碼結算貨幣不符</value>
   </data>
-  <data name="SMS_BIRTHDAY_REMIND_BOSS" xml:space="preserve">
-    <value>生日訊息(系統發送給華哥)</value>
-  </data>
-  <data name="SMS_BIRTHDAY_REMIND_CLIENT" xml:space="preserve">
-    <value>生日訊息(公司發送給生日之客戶)</value>
-  </data>
-  <data name="SMS_BIRTHDAY_REMIND_MANAGE" xml:space="preserve">
-    <value>生日訊息(系統發送給華哥及太陽城集團高層)</value>
+  <data name="SMS_BIRTHDAY" xml:space="preserve">
+    <value>生日訊息</value>
   </data>
   <data name="global_msgMissingCapitalAmt" xml:space="preserve">
     <value>必須填上本金備註</value>
@@ -27403,19 +27391,19 @@
   <data name="wCreditAmtRatedTo" xml:space="preserve">
     <value>兌換信貸額總值(萬)</value>
   </data>
-<data name="global_txtPenaltyAmt10K_RatedTo" xml:space="preserve">
+  <data name="global_txtPenaltyAmt10K_RatedTo" xml:space="preserve">
     <value>兌換罰息金額(萬)</value>
   </data>
-<data name="txtIOUPenaltyAmt10K_RatedTo" xml:space="preserve">
+  <data name="txtIOUPenaltyAmt10K_RatedTo" xml:space="preserve">
     <value>兌換罰息扣結算金額（萬）</value>
   </data>
-<data name="txtOutstandAmt10K_RatedTo" xml:space="preserve">
+  <data name="txtOutstandAmt10K_RatedTo" xml:space="preserve">
     <value>兌換未歸還(萬)</value>
   </data>
-<data name="txtRtnAmt10K_RatedTo" xml:space="preserve">
+  <data name="txtRtnAmt10K_RatedTo" xml:space="preserve">
     <value>兌換歸還(萬)</value>
   </data>
-<data name="txtShowRemainPenalty_RatedTo" xml:space="preserve">
+  <data name="txtShowRemainPenalty_RatedTo" xml:space="preserve">
     <value>兌換罰息餘額</value>
   </data>
   <data name="txtExcelPerfContact" xml:space="preserve">
@@ -27535,5 +27523,142 @@
   <data name="txtMsgMustBeZero" xml:space="preserve">
     <value>餘額必須是</value>
   </data>
-  0
+  <data name="RepayMarkerCommissionSetting" xml:space="preserve">
+    <value>回M佣金設定</value>
+  </data>
+  <data name="txtRepayMarkerCommissionRate" xml:space="preserve">
+    <value>回M佣金</value>
+  </data>
+  <data name="typeRETURNMCOMMISSIONSETTING_Core" xml:space="preserve">
+    <value>回M佣金設定</value>
+  </data>
+  <data name="txtBPointExp" xml:space="preserve">
+    <value>支付積分(B)</value>
+  </data>
+  <data name="txtRelatedRemark" xml:space="preserve">
+    <value>相關備註:</value>
+  </data>
+  <data name="txtWinLossRatio_History" xml:space="preserve">
+    <value>歷史殺數率</value>
+  </data>
+  <data name="global_txtGatheringCertification" xml:space="preserve">
+    <value>收款受領證書</value>
+  </data>
+  <data name="txtRole" xml:space="preserve">
+    <value>權限</value>
+  </data>
+  <data name="txtMDChartType_ReturnMCommission" xml:space="preserve">
+    <value>未收回M佣金</value>
+  </data>
+  <data name="txtIOUNotReturn" xml:space="preserve">
+    <value>未回收</value>
+  </data>
+  <data name="txtNotReturnIOUComm" xml:space="preserve">
+    <value>未回M佣</value>
+  </data>
+  <data name="txtNotReturnIOUComm_10k" xml:space="preserve">
+    <value>未回M佣(萬)</value>
+  </data>
+  <data name="SMS_CRM_INV_CUSTWINLOSS_OPEN" xml:space="preserve">
+    <value>入場存貨提示</value>
+  </data>
+  <data name="typeRETURNMCOMMSETRPT_Report" xml:space="preserve">
+    <value>回M佣金報表</value>
+  </data>
+  <data name="txtThisMonthReturnMComm" xml:space="preserve">
+    <value>本月回M率</value>
+  </data>
+  <data name="txtTotalDiningCnt" xml:space="preserve">
+    <value>總數飯局</value>
+  </data>
+  <data name="txtTotalEntertainCnt" xml:space="preserve">
+    <value>應酬次數</value>
+  </data>
+  <data name="txtTotalMeetCnt" xml:space="preserve">
+    <value>總數約見</value>
+  </data>
+  <data name="txtCity" xml:space="preserve">
+    <value>縣</value>
+  </data>
+  <data name="txtEstReadyDate" xml:space="preserve">
+    <value>預計完成日期</value>
+  </data>
+  <data name="txtIdentifyIDNo" xml:space="preserve">
+    <value>身份証號碼</value>
+  </data>
+  <data name="txtProvince" xml:space="preserve">
+    <value>省</value>
+  </data>
+  <data name="typeLYNCSONCREDITRPTDTL_Core" xml:space="preserve">
+    <value>征信報告紀錄</value>
+  </data>
+  <data name="typeLYNCSONCREDITRPTLST_Core" xml:space="preserve">
+    <value>征信報告管理</value>
+  </data>
+  <data name="btnGetAgentMDInfo" xml:space="preserve">
+    <value>獲取戶口背景資料</value>
+  </data>
+  <data name="msgAgentMDHasReportWithSameIDNo" xml:space="preserve">
+    <value>已有報告使用同一個証件號碼</value>
+  </data>
+  <data name="msgNameDuplicate" xml:space="preserve">
+    <value>{0} 內的名字有重複, 請檢查及重新填寫</value>
+  </data>
+  <data name="msgTelFormatError" xml:space="preserve">
+    <value>儲存失敗，{0} 內的電話號碼格式不對</value>
+  </data>
+  <data name="wEffectiveRange" xml:space="preserve">
+    <value>使用範圍</value>
+  </data>
+  <data name="wLatitude" xml:space="preserve">
+    <value>緯度</value>
+  </data>
+  <data name="wLongitude" xml:space="preserve">
+    <value>經度</value>
+  </data>
+  <data name="wRadius" xml:space="preserve">
+    <value>覆蓋半徑</value>
+  </data>
+  <data name="MsgLatitudeError" xml:space="preserve">
+    <value>緯度應是-90至90之間</value>
+  </data>
+  <data name="MsgLongitudeError" xml:space="preserve">
+    <value>經度應是-180至180之間</value>
+  </data>
+  <data name="wLatestContactDT" xml:space="preserve">
+    <value>最後聯絡日期</value>
+  </data>
+  <data name="wNextFollowDateTime" xml:space="preserve">
+    <value>下次需跟進日期</value>
+  </data>
+  <data name="txtAppointDinner" xml:space="preserve">
+    <value>指定飯局</value>
+  </data>
+  <data name="txtAppointDinnerOverview" xml:space="preserve">
+    <value>指定飯局概況</value>
+  </data>
+  <data name="typeRETURNMCOMMISSIONSETTING_USR_Core" xml:space="preserve">
+    <value>員工回M佣金設定</value>
+  </data>
+  <data name="txtThousand" xml:space="preserve">
+    <value>萬</value>
+  </data>
+  <data name="txtReturnMCommission" xml:space="preserve">
+    <value>已收佣金</value>
+  </data>
+  <data name="txtNotReturnMCommission" xml:space="preserve">
+    <value>未收佣金</value>
+  </data>
+  <data name="txtThisMonthReturnMCommission" xml:space="preserve">
+    <value>本月回M數</value>
+  </data>
+   <data name="txtThisMonthTotalReturnMCommission" xml:space="preserve">
+    <value>本月總M數</value>
+  </data>
+<data name="txtThisMonthTotalReturnMCommissionRate" xml:space="preserve">
+    <value>本月回M率</value>
+  </data>
+  <data name="txtSearchUsr" xml:space="preserve">
+    <value>員工搜尋</value>
+  </data>
 </root>
