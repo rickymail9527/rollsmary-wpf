@@ -59,6 +59,11 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         public override bool Before_SaveCommand() {
 
 
+            if ((wCheckOutCashAmt + wCheckOutChipAmt) <= 0) {
+                ShowMessage(DialogType.Warning, Lang.txtMsgLessThanZero);
+                return false;
+            }
+
             //if ((wTableCheckOutAmt == null || wTips == null) && __wshowType == "BG") {
             //    ShowMessage(DialogType.Caution, Lang.global_msgMissData);
             //    return false;
@@ -95,8 +100,10 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         public override void Run_SavePrintCommand() {
-            SaveData(true);
-            base.Run_SavePrintCommand();
+            if (Before_SaveCommand()) {
+                SaveData(true);
+                base.Run_SavePrintCommand();
+            }
         }
 
         #region Data Binding
@@ -313,7 +320,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                             if (isPrint) {
                                 if (pTCM.TransferCentreResult != null && pTCM.TransferCentreResult.Count > 0) {
                                     //方法裏有close
-                                 
+
                                     await BaseSinglePrint(_rp_Confirm.wLst.FirstOrDefault().RowID ?? -1, TransferType.CHIP.ToString());
 
                                 }

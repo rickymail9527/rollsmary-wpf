@@ -36502,6 +36502,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 金額不能少過或等於0.
+        /// </summary>
+        public static string txtMsgLessThanZero {
+            get {
+                return ResourceManager.GetString("txtMsgLessThanZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總數不能大於存單金額.
+        /// </summary>
+        public static string txtMsgMoreThanICRAmount {
+            get {
+                return ResourceManager.GetString("txtMsgMoreThanICRAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 餘額必須是.
         /// </summary>
         public static string txtMsgMustBeZero {

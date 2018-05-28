@@ -27661,4 +27661,11 @@
   <data name="txtSearchUsr" xml:space="preserve">
     <value>員工搜尋</value>
   </data>
+  <data name="txtMsgLessThanZero" xml:space="preserve">
+    <value>金額不能少過或等於0</value>
+  </data>
+  <data name="txtMsgMoreThanICRAmount" xml:space="preserve">
+    <value>總數不能大於存單金額</value>
+  </data>
+  
 </root>

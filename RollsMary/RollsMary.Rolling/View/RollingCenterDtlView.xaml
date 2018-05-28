@@ -1259,7 +1259,19 @@
                                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}">
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
-                                                                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wCardCode}" />
+                                                                    <TextBox Text="{Binding wCardCode}">
+                                                                        <TextBox.Style>
+                                                                            <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding wIsKeyType}" Value="true">
+                                                                                        <Setter Property="IsReadOnly" Value="True" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+
+                                                                            </Style>
+                                                                        </TextBox.Style>
+                                                                    </TextBox>
+
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>

@@ -68,7 +68,22 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         public override bool Before_SaveCommand() {
 
+            if (GetRollingCenterSourceHistory_RollingCardLst.Where(x => string.IsNullOrEmpty(x.wCardCode)).Any()) {
+                ShowMessage(DialogType.Warning, Lang.msgFillCardNo);
+                return false;
+            }
 
+
+            if (GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum() <= 0) {
+                ShowMessage(DialogType.Warning, Lang.txtMsgLessThanZero);
+                return false;
+            }
+
+            if (GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum() > wAmount) {
+
+                ShowMessage(DialogType.Warning, Lang.txtMsgMoreThanICRAmount);
+                return false;
+            }
 
 
             return base.Before_SaveCommand();
@@ -81,8 +96,10 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         }
 
         public override void Run_SavePrintCommand() {
-            SaveData(true);
-            base.Run_SavePrintCommand();
+            if (Before_SaveCommand()) {
+                SaveData(true);
+                base.Run_SavePrintCommand();
+            }
         }
 
         private ICommand _OnAddCardCommand;
@@ -339,7 +356,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                                     foreach (var item in _rp_Confirm.wLst) {
                                         await BaseSinglePrint(item.RowID ?? -1, TransferType.CHIP.ToString());
                                     }
-                                    
+
 
                                 }
                             }
@@ -487,12 +504,12 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             switch (e.PropertyName) {
                 case "wICRAmount":
 
-                    if (wAmount - GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum() < 0) {
-                        SelectData.wICRAmount = 0;
-                        ShowMessage(DialogType.Warning, Lang.msgNotEnoughBalance);
-                    } else {
-                        wBalance = wAmount - GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum();
-                    }
+                    //if (wAmount - GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum() < 0) {
+                    //    SelectData.wICRAmount = 0;
+                    //    ShowMessage(DialogType.Warning, Lang.msgNotEnoughBalance);
+                    //} else {
+                    wBalance = wAmount - GetRollingCenterSourceHistory_RollingCardLst.Select(x => x.wICRAmount).Sum();
+                    //}
 
                     break;
 
