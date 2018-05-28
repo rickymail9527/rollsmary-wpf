@@ -336,8 +336,10 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                             if (IsPrint) {
                                 if (pTCM.TransferCentreResult != null && pTCM.TransferCentreResult.Count > 0) {
                                     //方法裏有close
-
-                                    await BaseSinglePrint(_rp_Confirm.wLst.FirstOrDefault().RowID ?? -1, TransferType.CHIP.ToString());
+                                    foreach (var item in _rp_Confirm.wLst) {
+                                        await BaseSinglePrint(item.RowID ?? -1, TransferType.CHIP.ToString());
+                                    }
+                                    
 
                                 }
                             }

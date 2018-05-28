@@ -1468,7 +1468,7 @@ namespace RollsMary.Rolling.ViewModel {
                 GetRollingCentreAgentInfoRt _rt = new GetRollingCentreAgentInfoRt() {
                     pCompNo = LoginInfo.wCompNo,
                     pAgentCodeIn = pAgentCodeIn,
-                    pBatchGuid = pBatchGuid,
+                    pBatchGuid = string.Empty,
                     pRefNo = pRefNo,
                     pStatus = pStatus,
                     pType = pType
@@ -1490,7 +1490,7 @@ namespace RollsMary.Rolling.ViewModel {
                     GetRollingCentreAgentInfoLst = new DataList<GetRollingCentreAgentInfoResult>(_list);
                     IsLoadFromAgent = false;
                     UcAgentVM.wAgentCodeIn = GetRollingCentreAgentInfoLst.FirstOrDefault().wAgentCodeIn;
-                    SelectedGetRollingCentreAgentInfo = GetRollingCentreAgentInfoLst.FirstOrDefault();
+                    SelectedGetRollingCentreAgentInfo = GetRollingCentreAgentInfoLst.Where(x => (x.wBatchGuid == pBatchGuid || string.IsNullOrEmpty(pBatchGuid))).FirstOrDefault();
                     //SetAgent(SelectedGetRollingCentreAgentInfo);
 
                 } else {
@@ -1871,7 +1871,7 @@ namespace RollsMary.Rolling.ViewModel {
                            bFunctionCd = ViewModelCode.ROLLCENTERDTL,
                            wRollingBatchGuid = curBatchGuid,
                            wRollingAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                           wCurrCode = UcCompanyVM.wCurrCode
+                           wCurrCode = UcCompanyCurrVM.wCurrCode
                        }, true, ActionType.INSERT, false);
 
                 }
