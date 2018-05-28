@@ -477,5 +477,21 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetMD_AgentDataAnalysis_V2_AppointDinner")]
         GetMD_AgentDataAnalysis_V2_AppointDinnerRp GetMD_AgentDataAnalysis_V2_AppointDinner(GetMD_AgentDataAnalysis_V2Rt rt);
 
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetReturnMCommSetUsr")]
+        GetReturnMCommSetUsrRp GetReturnMCommSetUsr(GetReturnMCommSetUsrRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetReturnMCommSetUsr")]
+        SetReturnMCommSetUsrRp SetReturnMCommSetUsr(SetReturnMCommSetUsrRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUsrFilter")]
+        GetUsrFilterRp GetUsrFilter(GetUsrFilterRt rt);
+
     }
 }
