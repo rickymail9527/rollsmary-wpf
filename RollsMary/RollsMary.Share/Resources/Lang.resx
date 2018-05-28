@@ -27466,4 +27466,7 @@
   <data name="wNextFollowDateTime" xml:space="preserve">
     <value>下次需跟進日期</value>
   </data>
+  <data name="txtSMSAgentCode" xml:space="preserve">
+    <value>戶口：</value>
+  </data>
 </root>
