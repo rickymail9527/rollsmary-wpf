@@ -370,7 +370,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                             wAmount = item.wInputIOURtnAmt ?? 0,
                             wPenalty = item.wInputPenaltyRtnAmt ?? 0,
                             wRefNo = item.wRefNo,
-                            wRefRID = item.RowId ?? 0,
+                            wRefRID = item.wIOURid,
                             wCurrCode = item.wCurrCode
                         });
                     }
@@ -384,7 +384,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                             wAmount = item.wInputIOURtnAmt ?? 0,
                             wPenalty = item.wInputPenaltyRtnAmt ?? 0,
                             wRefNo = item.wRefNo,
-                            wRefRID = item.RowId ?? 0,
+                            wRefRID = item.wIOURid,
                             wCurrCode = item.wCurrCode
                         });
                     }
