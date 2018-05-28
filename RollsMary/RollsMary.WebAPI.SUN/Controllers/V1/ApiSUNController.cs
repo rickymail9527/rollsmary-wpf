@@ -1022,7 +1022,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         // 1.15   Get Agent Net Point In HKD (戶口積分餘額-折算成HKD)
         #region  1.15   Get Agent Net Point In HKD (戶口積分餘額-折算成HKD)
-        [HttpPost]
+        [HttpPost, HttpGet]
         public AgentNetPointInHKDLst GetAgentNetPointInHKD(string pData) {
             AgentNetPointInHKDLst _rtn = new AgentNetPointInHKDLst();
             List<AgentNetPointInHKD> _list = new List<AgentNetPointInHKD>();
@@ -1069,7 +1069,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                                             select new AgentNetPointInHKD() {
                                                                 agent_codein = g.Key.wAgentCodeIn,
                                                                 currency_code = "HKD",
-                                                                net_point = (g.Sum(s => s.wAmount_NonShare).Value + g.Sum(s => s.wAmount_Share).Value) / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode)
+                                                                net_point = (g.Sum(s => s.wAmount_NonShare).Value + g.Sum(s => s.wAmount_Share).Value) / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode),
+                                                                //20180516 OP#18500 API 1.15 GetAgentNetPointInHKD 加兩個return 1. 共用積分餘額 [share_point_remain] 2. 永利積分餘額 [nonshare_point_remain] [branch: GZ-LitterTask]
+                                                                nonshare_point_remain = g.Sum(s => s.wAmount_NonShare).Value / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode),
+                                                                share_point_remain = g.Sum(s => s.wAmount_Share).Value / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode)
                                                             }).ToList();
                         if (_result != null && _result.Count() > 0) {
                             _list = (from o in _result
@@ -1077,7 +1080,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                      select new AgentNetPointInHKD() {
                                          agent_codein = g.Key,
                                          currency_code = "HKD",
-                                         net_point = Math.Round(g.Sum(s => s.net_point), 4)
+                                         net_point = Math.Round(g.Sum(s => s.net_point), 4),
+                                         //20180516 OP#18500 API 1.15 GetAgentNetPointInHKD 加兩個return 1. 共用積分餘額 [share_point_remain] 2. 永利積分餘額 [nonshare_point_remain] [branch: GZ-LitterTask]
+                                         nonshare_point_remain = Math.Round(g.Sum(s => s.nonshare_point_remain), 4),
+                                         share_point_remain = Math.Round(g.Sum(s => s.share_point_remain), 4)
                                      }).ToList();
 
                         }
