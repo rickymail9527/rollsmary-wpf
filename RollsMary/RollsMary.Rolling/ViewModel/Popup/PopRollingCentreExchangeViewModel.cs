@@ -29,7 +29,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
             SetRollingCentreCheckOutRp _u = __repository.SetRollingCentreCheckOut((SetRollingCentreCheckOutRt)ParamIn.bRt);
 
-            if (_u.ErrCode == 0 ) {
+            if (_u.ErrCode == 0) {
                 RollingCentreCheckOutData = new ObservableCollection<SetRollingCentreCheckOutResult>(_u.wLst);
 
             } else {
@@ -109,6 +109,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
                     ((SetRollingCentreCheckOutRt)pParam.bRt).pRollingXML.FirstOrDefault().wUpdBy = UpdateUserRid ?? 0;
                     ((SetRollingCentreCheckOutRt)pParam.bRt).pRollingXML.FirstOrDefault().wAuthBy = UpdateAuthRid ?? 0;
+                    ((SetRollingCentreCheckOutRt)pParam.bRt).pTryRun = 'N';
 
                     SetRollingCentreCheckOutRp _u = __repository.SetRollingCentreCheckOut((SetRollingCentreCheckOutRt)pParam.bRt);
                     if (_u.ErrCode == 0) {
