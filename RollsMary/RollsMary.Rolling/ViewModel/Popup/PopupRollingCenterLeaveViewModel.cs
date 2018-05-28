@@ -316,7 +316,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         wTableCheckOutAmt = wTableCheckOutAmt??0,
                         wTips = wTips??0,
                         wWinLoss = wWinLoss??0,
-                        wChip = wCheckOutCashAmt,
+                        wChip = wCheckOutChipAmt,
                         wCashChip = wCheckOutCashAmt,
                         wCurrCode = __wCurrCode
                     }
