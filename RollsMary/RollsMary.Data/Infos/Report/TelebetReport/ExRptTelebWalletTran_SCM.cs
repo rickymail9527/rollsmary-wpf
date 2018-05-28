@@ -61,8 +61,8 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["A" + _StartRow].Value = item.wCurDateTime.ToString(ConstantString.STR_DATEMINUTE);
                             _ws.Cells["B" + _StartRow].Value = item.wAgentCode_Display;
                             _ws.Cells["C" + _StartRow].Value = item.wAgentCName;
-                            _ws.Cells["D" + _StartRow].Value = GetTranTypeStr(item.wActionType);
-                            _ws.Cells["E" + _StartRow].Value = item.wTranType == "CS" ? Lang.typeChipTran_CS : Lang.type_CASHR;
+                            _ws.Cells["D" + _StartRow].Value = RollsMary.Share.Global.OptionLst.TelbAgentWalletActionTypeLst.Options.Where(r => r.Key == item.wActionType).Select(s => s.Title).FirstOrDefault();//GetTranTypeStr(item.wActionType);
+                            _ws.Cells["E" + _StartRow].Value = Share.Global.OptionLst.TelbAgentWalletTranTypeLst.Options.Where(r => r.Key == item.wTranType).Select(s => s.Title).FirstOrDefault();// item.wTranType == "CS" ? Lang.typeChipTran_CS : Lang.type_CASHR;
                             _ws.Cells["F" + _StartRow].Value = item.wCurrCode;
                             _ws.Cells["G" + _StartRow].Value = item.wRatio.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
                             _ws.Cells["H" + _StartRow].Value = ((item.wAmount ?? 0) / (decimal)10000.0).ToString("0.######");
@@ -98,28 +98,29 @@ namespace RollsMary.Data.Infos.Report {
             return __streamArr;
         }
 
-        private string GetTranTypeStr(string tranType) {
-            string rtnStr = string.Empty;
-            switch (tranType) {
-                case "CASH_IN":
-                    rtnStr = Lang.TranType_CASH_IN;
-                    break;
-                case "ASSIGN_POINT":
-                    rtnStr = Lang.TranType_ASSIGN_POINT;
-                    break;
-                case "PLAY_EXIT_SETTLE":
-                    rtnStr = Lang.TranType_PLAY_EXIT_SETTLE;
-                    break;
-                case "FUND_OUT_SETTLE":
-                    rtnStr = Lang.TranType_FUND_OUT_SETTLE;
-                    break;
-                case "CASH_OUT":
-                    rtnStr = Lang.TranType_CASH_OUT;
-                    break;
-            }
-            return rtnStr;
+        //改用RollsMary.Share.Global.OptionLst.TelbAgentWalletActionTypeLst
+        //private string GetTranTypeStr(string tranType) {
+        //    string rtnStr = string.Empty;
+        //    switch (tranType) {
+        //        case "CASH_IN":
+        //            rtnStr = Lang.TranType_CASH_IN;
+        //            break;
+        //        case "ASSIGN_POINT":
+        //            rtnStr = Lang.TranType_ASSIGN_POINT;
+        //            break;
+        //        case "PLAY_EXIT_SETTLE":
+        //            rtnStr = Lang.TranType_PLAY_EXIT_SETTLE;
+        //            break;
+        //        case "FUND_OUT_SETTLE":
+        //            rtnStr = Lang.TranType_FUND_OUT_SETTLE;
+        //            break;
+        //        case "CASH_OUT":
+        //            rtnStr = Lang.TranType_CASH_OUT;
+        //            break;
+        //    }
+        //    return rtnStr;
 
-        }
+        //}
 
 
         private Dictionary<string, List<GetRptTelebetAgentWalletTranResult>> GetRptDicitionaryByCurrCodeType(List<GetRptTelebetAgentWalletTranResult> dataLst) {
