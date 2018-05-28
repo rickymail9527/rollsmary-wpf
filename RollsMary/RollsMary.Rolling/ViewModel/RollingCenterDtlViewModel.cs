@@ -104,6 +104,13 @@ namespace RollsMary.Rolling.ViewModel {
             set { Set(() => VisICRSource, ref _VisICRSource, value); }
         }
 
+        private Visibility _VisSettleCurrCode = Visibility.Collapsed;
+        public Visibility VisSettleCurrCode {
+            get { return _VisSettleCurrCode; }
+            set { Set(() => VisSettleCurrCode, ref _VisSettleCurrCode, value); }
+        }
+
+
         private decimal _wTotalRollingAmt = 0;
 
         public decimal wTotalRollingAmt {
@@ -184,6 +191,14 @@ namespace RollsMary.Rolling.ViewModel {
             get { return _wSetType; }
             set {
                 Set(() => wSetType, ref _wSetType, value);
+            }
+        }
+
+        private string _wSettleCurrCode = "";
+        public string wSettleCurrCode {
+            get { return _wSettleCurrCode; }
+            set {
+                Set(() => wSettleCurrCode, ref _wSettleCurrCode, value);
             }
         }
 
@@ -284,6 +299,17 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private List<CurrencyModel> _SettleCurrCodeList;
+        public List<CurrencyModel> SettleCurrCodeList {
+            get {
+                return _SettleCurrCodeList;
+            }
+
+            set {
+                Set(() => SettleCurrCodeList, ref _SettleCurrCodeList, value);
+            }
+        }
+
 
 
         private string _wRefTranNo = "";
@@ -355,13 +381,22 @@ namespace RollsMary.Rolling.ViewModel {
                 if (RollComboLst.Where(q => q.wRollCombo == wRollCombo).Any()) {
                     SelectedRollCombo = RollComboLst.Where(q => q.wRollCombo == wRollCombo && q.wPlayType == (wPlayType ?? "")).FirstOrDefault();
 
+                    //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+
+                    if (SysInfo.RollCombo != null && !string.IsNullOrEmpty(wRollCombo)) {
+                        string[] wSettleCurrCodeList = SysInfo.RollCombo.Where(r => r.wRollCombo == wRollCombo).FirstOrDefault().wSettleCurrCode.Split(',');
+                        SettleCurrCodeList = SysInfo.CurrencyList.Where(x => wSettleCurrCodeList.Contains(x.wCurrCode)).ToList();
+                    }
+
                     RaisePropertyChanged("UcCompanyCurrVM");
                     RaisePropertyChanged("wChipCode");
-                    //if (SelectedRollCombo == null) {
-                    //    GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, UcAgentVM.wAgentCodeIn, UcAgentVM.wCardCode, UcCompanyCurrVM.wCurrCode);
-                    //} else {
-                    //    GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, UcAgentVM.wAgentCodeIn, UcAgentVM.wCardCode, SelectedRollCombo.wIOUCurrCode);
-                    //}
+                    RaisePropertyChanged("SettleCurrCodeList");
+
+
+                    if (IsEnableSettleCurrCode) {
+                        wSettleCurrCode = _UcCompanyCurrVM.wCurrCode;
+                    }
+                    RaisePropertyChanged("wSettleCurrCode");
 
                 }
 
@@ -411,7 +446,7 @@ namespace RollsMary.Rolling.ViewModel {
                 Reset();
                 if (string.IsNullOrEmpty(curBatchGuid) && !string.IsNullOrEmpty(_ucAgentVM_AgentData_wAgentCodeIn)) {
 
-                    wIsSkipNation = "N";
+                    wIsSkipNation = 'N';
                     _ProvinceCode_Org = "";
                     _CountyCode_Org = "";
                     _CityCode_Org = "";
@@ -463,21 +498,21 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
 
-        private string _wIsSkipNation = "N";
-        public string wIsSkipNation {
+        private char _wIsSkipNation = 'N';
+        public char wIsSkipNation {
             get { return _wIsSkipNation; }
             set {
                 Set(() => wIsSkipNation, ref _wIsSkipNation, value);
             }
         }
 
-        private string _RateType = "D";
-        public string RateType {
+        private char _RateType = 'D';
+        public char RateType {
             get { return _RateType; }
             set {
                 Set(() => RateType, ref _RateType, value);
-                AllowWithDraw = (RateType == "D");
-                VisICRSource = (RateType == "D");
+                AllowWithDraw = (RateType == 'D');
+                VisICRSource = (RateType == 'D');
             }
         }
 
@@ -1028,6 +1063,13 @@ namespace RollsMary.Rolling.ViewModel {
         private string _SelectedCardCode;
         public string SelectedCardCode { get { return _SelectedCardCode; } set { Set(() => SelectedCardCode, ref _SelectedCardCode, value); } }
 
+        public bool _IsEnableSettleCurrCode = false;
+        public bool IsEnableSettleCurrCode {
+            get { return _IsEnableSettleCurrCode; }
+            set {
+                Set(() => IsEnableSettleCurrCode, ref _IsEnableSettleCurrCode, value);
+            }
+        }
         #endregion
 
         #region ICommand
@@ -1199,6 +1241,17 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private ICommand _PrintChipICommand;
+        public ICommand PrintChipICommand {
+            get {
+                if (_PrintChipICommand == null) {
+                    _PrintChipICommand = new RelayCommand<object>((param) => OnPrintChipICommand((param)));
+                }
+                return _PrintChipICommand;
+            }
+        }
+
+
         #endregion
 
 
@@ -1210,6 +1263,10 @@ namespace RollsMary.Rolling.ViewModel {
             IsEnableNationVM = IsSysEnableNationVM;
             IsNationVMVisibility = IsSysEnableNationVM ? Visibility.Visible : Visibility.Collapsed;
 
+            string _enableSettleCurrCode = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N";
+            string[] _enableSettleCurrCodeList = string.IsNullOrEmpty(_enableSettleCurrCode) ? new string[] { } : _enableSettleCurrCode.Split(',');
+            IsEnableSettleCurrCode = !_enableSettleCurrCodeList.Any(x => x == LoginInfo.wLocation.ToString());
+            VisSettleCurrCode = IsEnableSettleCurrCode ? Visibility.Visible : Visibility.Collapsed;
 
             UcCompanyVM.wCompNo = LoginInfo.wCompNo;
             UcDateShiftVM.wShift = LoginInfo.wInputShift;
@@ -1274,6 +1331,11 @@ namespace RollsMary.Rolling.ViewModel {
                 return false;
             }
 
+            if (string.IsNullOrEmpty(wSettleCurrCode) && VisSettleCurrCode == Visibility.Visible) {
+                ShowMessage(DialogType.Error, Lang.msgInfoInputMissing + " (" + Lang.txtSettleCurrCode + ")");
+                return false;
+            }
+
             if (wDrawAmount == 0 && ChipTranLst.Count == 0 && IOULst.Count == 0) {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissingRollSource);
                 return false;
@@ -1300,7 +1362,7 @@ namespace RollsMary.Rolling.ViewModel {
                 string _provinceCode = UcNationVM.EnteredProvince == null ? "" : UcNationVM.EnteredProvince.wCountryCode ?? "";
                 if (_provinceCode == "" && // 無入
                     UcAgentVM.AgentData.wNationality == "CHN" && // 要係中國先check
-                    wIsSkipNation == "N"
+                    (wIsSkipNation == 'N' || wIsSkipNation == '\0')
                     ) {
                     ShowMessage(DialogType.Error, Lang.txtMissingNationErrMsg);
                     return false;
@@ -1463,8 +1525,8 @@ namespace RollsMary.Rolling.ViewModel {
             wRollCombo = pRecord.wChipCode + "|" + pRecord.wCurrCode;
             UcCompanyCurrVM.wCurrCode = pRecord.wCurrCode;
             RateType = pRecord.wRateType;
-            if (string.IsNullOrEmpty(RateType)) RateType = "D";
-            wIsSkipNation = pRecord.wIsSkipNation ?? "N";
+            if (string.IsNullOrEmpty(RateType.ToString())) RateType = 'D';
+            wIsSkipNation = pRecord.wIsSkipNation;
 
             //if (_a.wLst.Where(x => x.wStatus == 'O').Any()) {
             curBatchGuid = pRecord.wBatchGuid;
@@ -1666,7 +1728,7 @@ namespace RollsMary.Rolling.ViewModel {
                 ProvinceCode = string.Empty
             };
             UcNationVM.VisDetail = Visibility.Collapsed;
-            wIsSkipNation = "N";
+            wIsSkipNation = 'N';
 
         }
 
@@ -1720,7 +1782,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                     } else if (_RstLst.Where(x => x.wType == "ECHIP_B").Any()) {
 
-                        RateType = "D";
+                        RateType = 'D';
                         TypeCR = "ECHIP_B";
 
                         List<GetRollingCenterSourceHistoryModel> _Lst = new List<GetRollingCenterSourceHistoryModel>();
@@ -2066,7 +2128,7 @@ namespace RollsMary.Rolling.ViewModel {
                 RollingBatchModel rbm = new RollingBatchModel();
                 rbm.RollingHdr = new List<RollingHeaderModel>();
                 rbm.RollingDtl = new List<RollingDetailModel>();
-                if (string.IsNullOrEmpty(wIsSkipNation)) wIsSkipNation = "N";
+                if (wIsSkipNation == '\0') wIsSkipNation = 'N';
                 rbm.RollingHdr.Add(new RollingHeaderModel() {
                     wTmpRowID = 1,
                     wAgentCodeIn = UcAgentVM.wAgentCodeIn,
@@ -2082,13 +2144,13 @@ namespace RollsMary.Rolling.ViewModel {
                     wCustType = 'N', //????????????
                     wPlayType = wPlayType,
                     wRateType = RateType,
-                    wSettleCurrCode = UcCompanyCurrVM.wCurrCode,
+                    wSettleCurrCode = VisSettleCurrCode == Visibility.Visible ? wSettleCurrCode == null ? "" : wSettleCurrCode : UcCompanyCurrVM.wCurrCode,
                     wUpdBy = (base.UpdateUserRid ?? AssignUpdateUserRid) ?? 0,
                     wUpdDt = DateTime.UtcNow.AddHours(8),
                     wBatchGuid = curBatchGuid,
                     wIsMthInterestRoll = 'N', //??????????
                     wIsLocalCapital = 'N', //??????????
-                    wIsSkipNation = Convert.ToChar(wIsSkipNation),
+                    wIsSkipNation = wIsSkipNation,
                     wPeriodCodeIn = LoginInfo.wPeriodCodeIn,
                     wIsRealCash = wDrawAmount != 0 ? "Y" : "N",
                     wRealCashAmt = wDrawAmount,
@@ -2199,9 +2261,12 @@ namespace RollsMary.Rolling.ViewModel {
             //if (wShowType == "BG")
             //    SaveData_New();
             //else
-            IsSavePrint = true;
-            SaveData();
-            base.Run_SavePrintCommand();
+
+            if (Before_SaveCommand()) {
+                IsSavePrint = true;
+                SaveData();
+                base.Run_SavePrintCommand();
+            }
             //IOURecordSelected = null;
         }
 
@@ -2459,6 +2524,15 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
+        private void OnPrintChipICommand(object pObject) {
+
+            GetRollingCenterSourceHistoryICR_RollingCardResult _record = (GetRollingCenterSourceHistoryICR_RollingCardResult)pObject;
+
+            BaseSinglePrint(_record.wICRRefRid, TransferType.CHIP.ToString());
+
+
+        }
+
 
         private void Reset() {
             curBatchGuid = "";
@@ -2484,6 +2558,7 @@ namespace RollsMary.Rolling.ViewModel {
             wCIOUAmt = 0;
             wMIOUAmt = 0;
             wTotalSourceAmt = 0;
+            wTotalRollingAmt = 0;
 
             OnSwitchEditCommand();
         }

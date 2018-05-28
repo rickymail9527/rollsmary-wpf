@@ -22,7 +22,7 @@ namespace RollsMary.Share.Models {
         public char wStatus { get; set; }
         public char wCustType { get; set; }
         public string wPlayType { get; set; }
-        public string wRateType { get; set; }
+        public char wRateType { get; set; }
         public string wSettleCurrCode { get; set; }
         public long wUpdBy { get; set; }
         public DateTime wUpdDt { get; set; }

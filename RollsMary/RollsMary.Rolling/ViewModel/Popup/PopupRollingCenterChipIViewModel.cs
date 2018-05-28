@@ -94,7 +94,13 @@ namespace RollsMary.Rolling.ViewModel.Popup {
 
         }
 
+        public override void Run_SavePrintCommand() {
+            SaveData(true);
+            base.Run_SavePrintCommand();
+        }
+
         #region Data Binding
+        private string __GuidType = "STC"; // CRL | BRL | TRL |TBR
         private string __wshowType;
         private string __wAgentCode;
         private string __wAgentCode_Display;
@@ -205,7 +211,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         #region Function
 
 
-        private async void SaveData() {
+        private async void SaveData(bool isPrint = false) {
             IsBusy = true;
             try {
 
@@ -242,6 +248,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 List<Share.Models.RollingCentreChipIModel> _RollingXML = new List<Share.Models.RollingCentreChipIModel>() {
                     new Share.Models.RollingCentreChipIModel() {
                         wBatchGuid = wBatchGuid,
+                        wGuid = GenGuid(__GuidType),
                         wCompNo = LoginInfo.wCompNo,
                         wCageCodeIn = LoginInfo.wCageCodeIn,
                         wCounter = LoginInfo.wCounter,
@@ -300,7 +307,22 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         rt.pTryRun = 'N';
                         SetRollingCentreChipIRp _rp_Confirm = await _repository.SetRollingCentreChipIAsync(rt);
                         if (_rp_Confirm.ErrCode == 0) {
+
                             ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+
+                            if (isPrint) {
+                                if (pTCM.TransferCentreResult != null && pTCM.TransferCentreResult.Count > 0) {
+                                    //方法裏有close
+                                 
+                                    await BaseSinglePrint(_rp_Confirm.wLst.FirstOrDefault().RowID ?? -1, TransferType.CHIP.ToString());
+
+                                }
+                            }
+                            //else {
+                            //   Run_CloseCommand(_RtnResult);
+                            //}
+
+
                             PopupClose(true);
                         } else {
                             ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp_Confirm.msg);
@@ -310,7 +332,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         ShowMessage(DialogType.Information, Lang.global_btnCancel);
                     }
 
-                    PopupClose(true);
+                    //PopupClose(true);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
                 }

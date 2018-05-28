@@ -352,6 +352,21 @@
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
 
+                                        <GridViewColumn Header="{}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button
+                                                            Command="{Binding Path=DataContext.PrintChipICommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                            CommandParameter="{Binding}"
+                                                            Style="{StaticResource GridPrintButton}" />
+
+
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>
@@ -388,9 +403,9 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wTranType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RollingCentreTranTypeOptLst.Options}}" Header="{x:Static lang:Lang.wTranType}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
- 
+
                                         <GridViewColumn DisplayMemberBinding="{Binding wMarkerOutStanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wPendingAmount}" />
-                                        
+
                                         <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
@@ -633,7 +648,7 @@
                                         <StackPanel>
                                             <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" IsEnabled="False" />
                                             <uc:UcDateShiftView DataContext="{Binding UcDateShiftVM}" IsEnabled="False" />
-                                            <uc:UcNationView DataContext="{Binding UcNationVM}"  />
+                                            <uc:UcNationView DataContext="{Binding UcNationVM}" />
 
                                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtOwnerNotInPlace}" />
@@ -678,14 +693,26 @@
                                                 <uc:UcCompanyView Margin="0,3,0,0" DataContext="{Binding UcCompanyCurrVM}" />
                                             </StackPanel>
 
+                                            <StackPanel Orientation="Horizontal" Visibility="{Binding VisSettleCurrCode}">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSettleCurrCode}" />
+                                                <ComboBox
+                                                    Width="100"
+                                                    DisplayMemberPath="wCName"
+                                                    IsEnabled="{Binding IsEnableSettleCurrCode}"
+                                                    ItemsSource="{Binding SettleCurrCodeList}"
+                                                    SelectedIndex="0"
+                                                    SelectedValue="{Binding wSettleCurrCode}"
+                                                    SelectedValuePath="wCurrCode" />
+                                            </StackPanel>
+
                                             <b:ListBoxEx
                                                 Margin="80,0,0,0"
                                                 DisplayMemberPath="Title"
+                                                IsEnabled="{Binding IsEnableAgentInfo}"
                                                 ItemContainerStyle="{StaticResource ListBoxItemStyle_CC}"
                                                 ItemsSource="{x:Static opt:RateTypeOptLst.Options}"
                                                 SelectedValue="{Binding RateType}"
                                                 SelectedValuePath="Key"
-                                                IsEnabled="{Binding IsEnableAgentInfo}"
                                                 Style="{StaticResource ListBoxStyle}" />
 
 
@@ -1194,8 +1221,7 @@
                                                                     HorizontalAlignment="Right"
                                                                     Command="{Binding OnAddCardCommand}"
                                                                     Style="{StaticResource ButtonStyle_ListView_Add}"
-                                                                    ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
-                                                                </Button>
+                                                                    ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}" />
                                                             </GridViewColumn.Header>
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>

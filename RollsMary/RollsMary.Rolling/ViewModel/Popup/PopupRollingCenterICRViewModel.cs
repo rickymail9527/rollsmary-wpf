@@ -79,6 +79,12 @@ namespace RollsMary.Rolling.ViewModel.Popup {
             base.Run_SaveCommand();
 
         }
+
+        public override void Run_SavePrintCommand() {
+            SaveData(true);
+            base.Run_SavePrintCommand();
+        }
+
         private ICommand _OnAddCardCommand;
         public ICommand OnAddCardCommand {
             get {
@@ -234,7 +240,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         #region Function
 
 
-        private async void SaveData() {
+        private async void SaveData(bool IsPrint = false) {
             IsBusy = true;
             try {
                 char _TryRun = 'Y';
@@ -327,8 +333,15 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         rt.pTryRun = 'N';
                         SetRollingCentreChipI_WithdrawRp _rp_Confirm = await _repository.SetRollingCentreChipI_WithdrawAsync(rt);
                         if (_rp_Confirm.ErrCode == 0) {
-                            ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                            PopupClose(true);
+                            if (IsPrint) {
+                                if (pTCM.TransferCentreResult != null && pTCM.TransferCentreResult.Count > 0) {
+                                    //方法裏有close
+
+                                    await BaseSinglePrint(_rp_Confirm.wLst.FirstOrDefault().RowID ?? -1, TransferType.CHIP.ToString());
+
+                                }
+                            }
+
                         } else {
                             ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp_Confirm.msg);
                         }
