@@ -323,6 +323,6 @@ namespace RollsMary.Wcf.Services {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRoleFunctionList")]
-        GetRoleFunctionListRp GetRoleFunctionList(GetRoleFunctionListRt pRt);
+        GetRoleFunctionList_ByTypeRp GetRoleFunctionList(GetRoleFunctionList_ByTypeRt pRt);
     }
 }
