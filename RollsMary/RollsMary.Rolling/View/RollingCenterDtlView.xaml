@@ -1259,7 +1259,7 @@
                                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}">
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
-                                                                    <TextBox Text="{Binding wCardCode}">
+                                                                    <TextBox Text="{Binding wCardCode}" CharacterCasing="Upper">
                                                                         <TextBox.Style>
                                                                             <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
                                                                                 <Style.Triggers>
@@ -1293,7 +1293,7 @@
                                                         </GridViewColumn>
 
 
-                                                        <GridViewColumn Header="{x:Static lang:Lang.txtRefType}">
+                                                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtRefType}">
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <ComboBox
@@ -1312,7 +1312,7 @@
                                                                     <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wTranNo}" />
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
-                                                        </GridViewColumn>
+                                                        </GridViewColumn>-->
 
                                                         <GridViewColumn Header="{x:Static lang:Lang.wRemark}">
                                                             <GridViewColumn.CellTemplate>
