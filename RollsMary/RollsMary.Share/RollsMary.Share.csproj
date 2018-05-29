@@ -158,9 +158,11 @@
     <Compile Include="Global\OptionLst\SpecialAgentCagegoryOptLst.cs" />
     <Compile Include="Global\OptionLst\SettleInstantCardTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletActionTypeLst.cs" />
+    <Compile Include="Global\OptionLst\TelbAgentWalletCurrCodeLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletCapitalTypeLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletStatusLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletTranTypeLst.cs" />
+    <Compile Include="Global\OptionLst\TelbWalletTranRatioOptLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
     <Compile Include="Global\OptionLst\MDTeamLst.cs" />
     <Compile Include="Global\OptionLst\AgentMDTypeLst.cs" />

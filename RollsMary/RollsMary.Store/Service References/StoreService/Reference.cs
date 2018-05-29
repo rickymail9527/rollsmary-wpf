@@ -3021,6 +3021,9 @@ namespace RollsMary.Store.StoreService {
         private string wIOUGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3346,6 +3349,19 @@ namespace RollsMary.Store.StoreService {
                 if ((object.ReferenceEquals(this.wIOUGuidField, value) != true)) {
                     this.wIOUGuidField = value;
                     this.RaisePropertyChanged("wIOUGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRatio {
+            get {
+                return this.wRatioField;
+            }
+            set {
+                if ((this.wRatioField.Equals(value) != true)) {
+                    this.wRatioField = value;
+                    this.RaisePropertyChanged("wRatio");
                 }
             }
         }

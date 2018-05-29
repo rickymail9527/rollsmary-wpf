@@ -2116,7 +2116,7 @@ namespace RollsMary.Data.Infos.Telebet {
             List<GetTelebetAgentWalletTranListResult> _rtnList = null;
             try {
                 using (TelebetDataContext _dc = new TelebetDataContext()) {
-                    _rtnList = _dc.GetTelebetAgentWalletTranList(pRt.pAgentCodeIn, pRt.pTranType, pRt.pActionType, pRt.pType, pRt.pCapitalType, pRt.pStatus, pRt.pCurrCode, pRt.pLineGrp, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetTelebetAgentWalletTranList(pRt.pAgentCodeIn, pRt.pTranType, pRt.pActionType, pRt.pType, pRt.pCapitalType, pRt.pStatus, pRt.pCurrCode, pRt.pRatio, pRt.pCompNo, pRt.pCageCodeIn, pRt.pBeginDt, pRt.pEndDt, pRt.pLineGrp, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -2190,5 +2190,37 @@ namespace RollsMary.Data.Infos.Telebet {
             }
 
         }
+
+        public List<GetTelebetAgentWalletBalByAgentCodeInResult> GetTelebetAgentWalletBalByAgentCodeIn(GetTelebetAgentWalletBalByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetTelebetAgentWalletBalByAgentCodeInResult> _rtnList = null;
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext()) {
+                    _rtnList = _dc.GetTelebetAgentWalletBalByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetTelebetCustomerIDAmountInfoResult> GetTelebetCustomerIDAmountInfo(GetTelebetCustomerIDAmountInfoRt pRt, ref string pMsg) {
+            List<GetTelebetCustomerIDAmountInfoResult> _rtnList = null;
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext()) {
+                    _rtnList = _dc.GetTelebetCustomerIDAmountInfo(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pRatio).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
     }
 }

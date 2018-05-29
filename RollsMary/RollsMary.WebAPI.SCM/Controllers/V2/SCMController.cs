@@ -924,6 +924,119 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
             return Json(_rp);
         }
 
+        // SCM To 
+        [ActionName("sync_easybet_gameInfo")]
+        [HttpPost]
+        public JsonResult<EasyBetGameInfoRp> SetEasyBetGameInfo([FromBody] EasyBetGameInfoRt pRt) {
+            EasyBetGameInfoRp _rp = new EasyBetGameInfoRp();
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (SCMDataContext _dc = new SCMDataContext(__cs)) {
+                    _dc.CommandTimeout = 90;
+                    SCM_GetTelebetTranLstResult _telebetTranLstResult = new SCM_GetTelebetTranLstResult();
+
+                    //EasyBetGameHist
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetEasyBetGameInfoDataModel>(pRt.pDataList).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _dc.SetEasyBetGameInfo(pXML, "", ref _errCode, ref _errMsg);
+
+                    if (_errCode == 0) {
+                        _rp.code = "0001";
+                        _rp.msg = "Success";
+                    } else {
+                        _rp.code = "999";
+                        _rp.msg = _errMsg;
+                    }
+                }
+
+                return Json(_rp);
+            } catch (Exception _ex) {
+                _rp.msg = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+
+        [ActionName("telebet_premium_assign_point")]
+        [HttpPost]
+        public JsonResult<TelebetPremiumAssignPointRequestRp> TelebetPremiumAssignPointRequest([FromBody] TelebetPremiumAssignPointRequestRt pRt) {
+            int? __errCode = 0;
+            string __errMsg = string.Empty;
+            TelebetPremiumAssignPointRequestRp _rp = new TelebetPremiumAssignPointRequestRp();
+            TelebetPremiumAssignPointRequestDataModel _data = new TelebetPremiumAssignPointRequestDataModel();
+
+            try {
+                using (SCMDataContext _dc = new SCMDataContext(__cs)) {
+                    _dc.CommandTimeout = 90;
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<TelebetPremiumAssignPointDataModel>(pRt.pDataList).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    SetTelebetPremiumAccAssignPointResult _lst = new SetTelebetPremiumAccAssignPointResult();
+                    _lst = _dc.SetTelebetPremiumAccAssignPoint(pRt.wFmSessionID, pRt.wFmAgentCodeIn, pRt.wFmCustomerRid, pRt.wCurrCode, pRt.wRatio, pRt.wAmount, pRt.wToSessionID, pRt.wToCustomerRid,
+                        pRt.wAmount_C, pRt.wAmount_S, pRt.wAmount_I, pRt.wAmount_CI, pRt.wAmount_MI, pRt.wAgentTotCustCurTableBal_HKD, pRt.wAgentTotCustCurTableBal_CNY, pRt.wAgentTotCustCurTableBal_PHP,
+                        pRt.wFundInRid, pXML, ref __errCode, ref __errMsg).FirstOrDefault();
+
+
+                    if (_lst != null) {
+                        _rp.wData.wZoneCD = _lst.wZoneCD;
+                        _rp.wData.wChipCode = _lst.wChipCode;
+                        _rp.wData.wTelebetTranDtlRowID = _lst.wTelebetTranDtlRowID.GetValueOrDefault();
+                        _rp.wData.wAmount_C = _lst.wAmount_C.GetValueOrDefault();
+                        _rp.wData.wAmount_S = _lst.wAmount_S.GetValueOrDefault();
+                        _rp.wData.wAmount_I = _lst.wAmount_I.GetValueOrDefault();
+                        _rp.wData.wAmount_CI = _lst.wAmount_CI.GetValueOrDefault();
+                        _rp.wData.wAmount_MI = _lst.wAmount_MI.GetValueOrDefault();
+                    }
+
+                    if (__errCode == 0) {
+                        _rp.code = "0001";
+                        _rp.msg = "Success";
+                    } else {
+                        _rp.code = __errCode.ToString();
+                        _rp.msg = GetErrMessage(_rp.code);
+                    }
+
+                    // API Log
+                    Dictionary<string, string> _dictInt = new Dictionary<string, string>();
+                    _dictInt.Add("pFmSessionID", pRt.wFmSessionID.ToString());
+                    _dictInt.Add("pFmAgentCodeIn", pRt.wFmAgentCodeIn);
+                    _dictInt.Add("pFmCustomerRid", pRt.wFmCustomerRid.ToString());
+                    _dictInt.Add("pCurrCode", pRt.wCurrCode);
+                    _dictInt.Add("pRatio", pRt.wRatio.ToString());
+                    _dictInt.Add("pAmount", pRt.wAmount.ToString());
+                    _dictInt.Add("pToSessionID", pRt.wToSessionID.ToString());
+                    _dictInt.Add("pToCustomerRid", pRt.wToCustomerRid.ToString());
+                    _dictInt.Add("pAmount_C", pRt.wAmount_C.ToString());
+                    _dictInt.Add("pAmount_S", pRt.wAmount_S.ToString());
+                    _dictInt.Add("pAmount_I", pRt.wAmount_I.ToString());
+                    _dictInt.Add("pAmount_CI", pRt.wAmount_CI.ToString());
+                    _dictInt.Add("pAmount_MI", pRt.wAmount_MI.ToString());
+                    _dictInt.Add("pAgentTotCustCurTableBal_HKD", pRt.wAgentTotCustCurTableBal_HKD.ToString());
+                    _dictInt.Add("pAgentTotCustCurTableBal_CNY", pRt.wAgentTotCustCurTableBal_CNY.ToString());
+                    _dictInt.Add("pAgentTotCustCurTableBal_PHP", pRt.wAgentTotCustCurTableBal_PHP.ToString());
+                    _dictInt.Add("pFundInRid", pRt.wFundInRid.ToString());
+                    _dictInt.Add("pXML", pXML.ToString());
+
+
+                    string _paramIn = Utils.CreateFormattedPostRequest(_dictInt);
+                    WriteApiLog(33, "telebet_premium_assign_point", "", _paramIn, "O", "Rollex", String.Empty, pRt.wFundInRid, "C", DateTime.UtcNow.AddHours(8), "");
+                }
+
+                return Json(_rp);
+            } catch (Exception _ex) {
+                _rp.msg = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
 
         private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
             int? _errCode = 0;

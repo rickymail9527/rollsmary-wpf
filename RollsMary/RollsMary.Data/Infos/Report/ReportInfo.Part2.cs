@@ -1446,18 +1446,13 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-        public List<GetRptMonthlyIntDtlSumResult> GetRptMonthlyIntDtlSum(string pYearMth, string pAgentCodeIn, string pLineGrp, string pLocationGrp)
-        {
+        public List<GetRptMonthlyIntDtlSumResult> GetRptMonthlyIntDtlSum(string pYearMth, string pAgentCodeIn, string pLineGrp, string pLocationGrp) {
             List<GetRptMonthlyIntDtlSumResult> _rtnList = new List<GetRptMonthlyIntDtlSumResult>();
-            try
-            {
-                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt))
-                {
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetRptMonthlyIntDtlSum(pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp).ToList();
                 }
-            }
-            catch (Exception _ex)
-            {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptPointTransfer", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -1677,7 +1672,19 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-        public List<GetRptReturnMCommResult> GetRptReturnMComm(string pYearMth, string pLineGrp, string pRole) {
+        public List<GetRptTelebetAgentWalletTranResult> GetRptTelebetAgentWalletTran(string pAgentCodeIn, string pCurrCode, DateTime? pFDate, DateTime? pTDate, String pLineGrp) {
+            List<GetRptTelebetAgentWalletTranResult> _rtnList = new List<GetRptTelebetAgentWalletTranResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptTelebetAgentWalletTran(pAgentCodeIn, pCurrCode, pFDate, pTDate, pLineGrp).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptTelebetAgentWalletTran", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+		public List<GetRptReturnMCommResult> GetRptReturnMComm(string pYearMth, string pLineGrp, string pRole) {
             List<GetRptReturnMCommResult> _rtnList = new List<GetRptReturnMCommResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
@@ -1689,7 +1696,5 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
-
-
     }
 }

@@ -38,6 +38,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         public override void Cleanup() {
             Messenger.Default.Unregister<FlowMessage>(this, OnFlowMessage);
+            Messenger.Default.Unregister<TelbWalletTranToFlowModelMessage>(this, OnTelbWalletTranToFlowModelMessage);
             Variable.StaticPropertyChanged -= Variable_GlobalPropertyChanged;
             base.Cleanup();
 
@@ -510,6 +511,10 @@ namespace RollsMary.Base.ViewModel.Popup {
         /// Initializes a new instance of the PopupBaseWindowViewModel class.
         /// </summary>
         public PopupFlowWindowViewModel() {
+
+            Messenger.Default.Unregister<TelbWalletTranToFlowModelMessage>(this, OnTelbWalletTranToFlowModelMessage);
+            Messenger.Default.Register<TelbWalletTranToFlowModelMessage>(this, OnTelbWalletTranToFlowModelMessage);
+
             Messenger.Default.Register<FlowMessage>(this, OnFlowMessage);
 
             IsPopup = true;
@@ -641,7 +646,12 @@ namespace RollsMary.Base.ViewModel.Popup {
             GridViewColumn _Col_wCapitalDepositAmount = new GridViewColumn { Header = Lang.global_txtAmount10k, CellTemplate = Application.Current.FindResource("Flow_Template_CapitalDepositAmt") as DataTemplate };
 
             //fix bug 要像資金存入那樣... 如果點了金額 可以跳回去 20180412
-            GridViewColumn _Col_wEasyBetWalletAmount = new GridViewColumn { Header = Lang.global_txtAmount10k, CellTemplate = Application.Current.FindResource("Flow_Template_CapitalDepositAmt") as DataTemplate };
+            //  GridViewColumn _Col_wEasyBetWalletAmount = new GridViewColumn { Header = Lang.global_txtAmount10k, CellTemplate = Application.Current.FindResource("Flow_Template_CapitalDepositAmt") as DataTemplate };
+            //原來的"金額(萬)" 要改為 "點數(萬)",加上佔比例 20180509
+            GridViewColumn _Col_wEasyBetWalletAmount = new GridViewColumn { Header = Lang.wAmountPoint, CellTemplate = Application.Current.FindResource("Flow_Template_CapitalDepositAmt") as DataTemplate };
+            GridViewColumn _Col_wEasyBetWalletRatioAmount = new GridViewColumn { Header = Lang.global_txtAmount10k, DisplayMemberBinding = new Binding("wRatioAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
+            GridViewColumn _Col_wEasyBetWalletRatio = new GridViewColumn { Header = Lang.txtProportion, DisplayMemberBinding = new Binding("wRatio") { StringFormat = ConstantString.STR_PERCENT_FORMAT_SHORT } };
+
             //DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
 
             GridViewColumn _Col_wAgentCode = new GridViewColumn { Header = Lang.global_txtAgent, DisplayMemberBinding = new Binding("wAgentCode_Display") };
@@ -711,6 +721,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                     //fix bug 要像資金存入那樣... 如果點了金額 可以跳回去 20180412
                     // _GridView.Columns.Add(_Col_wAmount);
                     _GridView.Columns.Add(_Col_wEasyBetWalletAmount);
+                    //原來的"金額(萬)" 要改為 "點數(萬)",加上佔比例 20180509
+                    _GridView.Columns.Add(_Col_wEasyBetWalletRatioAmount);
+                    _GridView.Columns.Add(_Col_wEasyBetWalletRatio);
+
+
+
                     break;
             }
 
@@ -777,8 +793,14 @@ namespace RollsMary.Base.ViewModel.Popup {
                     await Task.WhenAll(_tasklist.Select(s => s.Item3));
 
                     foreach (var item in _tasklist) {
+
                         //Set Title
-                        item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core");
+                        //OP#17393  好E投錢包記錄 Dtl界面左邊部分增加一個綜合借貸(未回M)
+                        if (item.Item2.wFlowCd == "EasyBetWallet" && item.Item2.wFunctionCd == "MARKERDTLV2" && item.Item2.wParamField == "pAgentCodeIn") {
+                            item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core") + Lang.txtUnReturnM;
+                        } else {
+                            item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core");
+                        }
 
                         GetDataTableRp_Base _Data = await item.Item3;
 
@@ -816,6 +838,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         SessionID = fm.pSessionID,
                         TelbSessionID = fm.pTelbSessionID
                     });
+
                 }
             } catch (Exception _ex) {
 
@@ -1021,6 +1044,11 @@ namespace RollsMary.Base.ViewModel.Popup {
         private void CloseCommand() {
             ParentWindow.DialogResult = true;
             Messenger.Default.Unregister<FlowMessage>(this, OnFlowMessage);
+        }
+
+        private void OnTelbWalletTranToFlowModelMessage(TelbWalletTranToFlowModelMessage message) {
+            FlowModel _fm = message.pFlowModel;
+            LoadData(_fm);
         }
 
         #endregion private functions
