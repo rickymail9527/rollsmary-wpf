@@ -1262,6 +1262,7 @@ namespace RollsMary.Rolling.ViewModel {
             IsSysEnableNationVM = _enableNationVM == "Y" ? true : false;
             IsEnableNationVM = IsSysEnableNationVM;
             IsNationVMVisibility = IsSysEnableNationVM ? Visibility.Visible : Visibility.Collapsed;
+            TypeCR = "CASH";
 
             string _enableSettleCurrCode = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N";
             string[] _enableSettleCurrCodeList = string.IsNullOrEmpty(_enableSettleCurrCode) ? new string[] { } : _enableSettleCurrCode.Split(',');
@@ -1271,6 +1272,8 @@ namespace RollsMary.Rolling.ViewModel {
             UcCompanyVM.wCompNo = LoginInfo.wCompNo;
             UcDateShiftVM.wShift = LoginInfo.wInputShift;
             UcDateShiftVM.wDate = LoginInfo.wInputDate;
+
+
 
             _UcCompanyCurrVM = null;
 
@@ -1527,7 +1530,7 @@ namespace RollsMary.Rolling.ViewModel {
             wRollCombo = pRecord.wChipCode + "|" + pRecord.wCurrCode;
             UcCompanyCurrVM.wCurrCode = pRecord.wCurrCode;
             RateType = pRecord.wRateType;
-            if (string.IsNullOrEmpty(RateType.ToString())) RateType = 'D';
+            if (RateType == '\0') RateType = 'D';
             wIsSkipNation = pRecord.wIsSkipNation;
             wSettleCurrCode = pRecord.wSettleCurrCode;
             IsEnableSettleCurrCode = (string.IsNullOrEmpty(wSettleCurrCode));
@@ -2554,6 +2557,7 @@ namespace RollsMary.Rolling.ViewModel {
             IOULst = new DataList<GetRollingCenterSourceHistoryResult>();
             CardListData = new DataList<GetRollTranDtlByTranNoResult>();
             SelectedCardData = new GetRollTranDtlByTranNoResult();
+            TypeCR = "CASH";
 
             wCashAmt = 0;
             wCapitalAmt = 0;
