@@ -355,6 +355,8 @@
     <Content Include="ExcelTemplate\RptAccountingShareholderProfitAndLoss.xlsx" />
     <Content Include="ExcelTemplate\RptAccountingLineGrpRolling.xlsx" />
     <Content Include="ExcelTemplate\ReturnMCommSetRPT.xlsx" />
+    <Content Include="ExcelTemplate\RptVIPUsage - Copy.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentFollowHistory.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -442,6 +444,7 @@
     <Compile Include="ResponseModels\Agent\GetAgentPreferenceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummaryCredit_UpLvl_V3Rp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentFollowHistoryRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_RollingLvRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_AllIOUTrace_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_CheckInDetailRp.cs" />

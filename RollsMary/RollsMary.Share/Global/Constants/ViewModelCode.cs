@@ -45,6 +45,7 @@
         public const string UCMDTEAMLIST = "UCMDTEAMLIST";
         public const string UCMDTEAMMEMBERLIST = "UCMDTEAMMEMBERLIST";
         public const string AGENT_ECOMMUNICATION = "AGENT_ECOMMUNICATION";
+        public const string AGENT_FOLLOWHISTORY = "AGENT_FOLLOWHISTORY";
         //Place
         public const string PLACE = "PLACE";
         public const string PLACE_CUST = "PLACE_CUST";

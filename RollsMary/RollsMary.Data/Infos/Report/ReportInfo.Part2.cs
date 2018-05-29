@@ -1690,6 +1690,19 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+        public List<GetRptAgentFollowHistoryResult> GetRptAgentFollowHistory(string pAgentCodeIn, string pYearMth) {
+            List<GetRptAgentFollowHistoryResult> _rtnList = new List<GetRptAgentFollowHistoryResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptAgentFollowHistory(pAgentCodeIn, pYearMth).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptAgentFollowHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
 
     }
 }

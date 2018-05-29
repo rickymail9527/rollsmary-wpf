@@ -17008,6 +17008,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 跟進同事員工號碼.
+        /// </summary>
+        public static string txtAgentFollow_StaffID {
+            get {
+                return ResourceManager.GetString("txtAgentFollow_StaffID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 代理跟進組別人.
         /// </summary>
         public static string txtAgentFollowDtl {
@@ -51826,6 +51835,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 更改日期/時間.
+        /// </summary>
+        public static string txtUpdateDateTime {
+            get {
+                return ResourceManager.GetString("txtUpdateDateTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 最後
         ///修改日期.
         /// </summary>
@@ -53983,6 +54001,15 @@ namespace RollsMary.Share.Resources {
         public static string typeAGENT_ECOMMUNICATION_Core {
             get {
                 return ResourceManager.GetString("typeAGENT_ECOMMUNICATION_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 歷史跟進人.
+        /// </summary>
+        public static string typeAGENT_FOLLOWHISTORY_Core {
+            get {
+                return ResourceManager.GetString("typeAGENT_FOLLOWHISTORY_Core", resourceCulture);
             }
         }
         
@@ -61597,6 +61624,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRAGENTDATARPT_Report {
             get {
                 return ResourceManager.GetString("typeRAGENTDATARPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD戶口歷史跟進人.
+        /// </summary>
+        public static string typeRAGENTFOLLOWHISTORYRPT_REPORT {
+            get {
+                return ResourceManager.GetString("typeRAGENTFOLLOWHISTORYRPT_REPORT", resourceCulture);
             }
         }
         
