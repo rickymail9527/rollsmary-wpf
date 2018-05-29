@@ -677,6 +677,12 @@ namespace CRM.Booking.ViewModel {
             get { return __isVisPaymentMethod_GC; }
             set { Set(() => IsVisPaymentMethod_GC, ref __isVisPaymentMethod_GC, value); }
         }
+
+        private Visibility __isShowCopy = Visibility.Hidden;
+        public Visibility IsShowCopy {
+            get { return __isShowCopy; }
+            set { Set(() => IsShowCopy, ref __isShowCopy, value); }
+        }
         #endregion PROPERTY
 
         #region ICOMMAND
@@ -851,6 +857,11 @@ namespace CRM.Booking.ViewModel {
                     wDepartDt = DateTime.Now
                 };
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+
+                if (LoginInfo.RoleFunctionList.Any(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY")) {
+                    IsShowCopy = Visibility.Visible;
+                }
+
                 UcDebitDateVM.Status = _bookingStatus;
                 UcDebitDateVM.UcUpdatedbyVM.IsShow = true;
                 UcDebitDateVM.UcUpdatedbyVM.wUpdByCName = BookingFerryResult.wUpdByCName;
@@ -2826,6 +2837,7 @@ namespace CRM.Booking.ViewModel {
                 wAsstBookerEmail = UcStrCounterAndAccountVM.wAsstBookerEmail.IsNull(string.Empty),
                 wOwnerAuthTelephone = UcStrCounterAndAccountVM.wOwnerAuthTelephone.IsNull(string.Empty),
                 wDepositAmt = 0,
+                wDepositDebitDt = DateTime.Now.Date,
                 wCoordinator = UcStrCounterAndAccountVM.wCoordinator,
                 wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
                 wUser = UcStrCounterAndAccountVM.wUser

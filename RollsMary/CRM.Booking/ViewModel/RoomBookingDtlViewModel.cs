@@ -1129,6 +1129,8 @@ namespace CRM.Booking.ViewModel {
                         RoomBookingDetailsResultData.wNoteRemark = tempActionRoomBookingData.pSetRoomBookingDetailsResult.wNoteRemark;
                         RoomBookingDetailsResultData.wIsConnectedRoom = tempActionRoomBookingData.pSetRoomBookingDetailsResult.wIsConnectedRoom;
                     }
+
+                    __IsCheckAvailability = true;
                 }
                 ParamIn.bActionType = ActionType.INSERT;
             }
@@ -2650,7 +2652,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void AmountCalculations() {
-            if (!IsInitState) {
+            if (!IsInitState || (ParamIn.bType == "COPY" && IsInitState)) {//COPY 时 要添加相应的 入住记录
                 if (__IsCheckAvailability) {
                     if (__selectedHotelRid > 0) {
                         IsBusy = true;
@@ -3281,10 +3283,9 @@ namespace CRM.Booking.ViewModel {
             ActionRoomBookingDetailsRt tempactionRoomBooking = new ActionRoomBookingDetailsRt() { bIp = LoginInfo.wCurrentIp };
             tempactionRoomBooking.pBookingResult = GetBookingResultRecord();
             tempactionRoomBooking.pSetRoomBookingDetailsResult = LoadRoomBookingDetailsResult();
-            Before_CloseCommand();
             base.Run_CloseCommand();
 
-            ModelBase _param = new ModelBase() { bData = tempactionRoomBooking, bActionType = ActionType.COPY, bFunctionCd = ViewModelCode.BOOKINGCHECKINLST, bRowID = ParamIn.bRowID };
+            ModelBase _param = new ModelBase() { bData = tempactionRoomBooking, bActionType = ActionType.COPY, bFunctionCd = ViewModelCode.BOOKINGCHECKINLST, bRowID = ParamIn.bRowID, bType = "COPY" };
             CreatePopup(typeof(RoomBookingDtlView), string.Empty, _param, true, _param.bActionType);
         }
 
