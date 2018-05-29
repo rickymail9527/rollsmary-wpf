@@ -27469,4 +27469,7 @@
   <data name="txtSMSAgentCode" xml:space="preserve">
     <value>戶口：</value>
   </data>
+  <data name="typeUCVOUCHERLST_Core" xml:space="preserve">
+    <value>消費券管理</value>
+  </data>
 </root>

@@ -65255,6 +65255,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 消費券管理.
+        /// </summary>
+        public static string typeUCVOUCHERLST_Core {
+            get {
+                return ResourceManager.GetString("typeUCVOUCHERLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 更新票務成本記錄.
         /// </summary>
         public static string typeUPDATEFERRYHELICOPTERTICKETSCOSTDTL_Core {
