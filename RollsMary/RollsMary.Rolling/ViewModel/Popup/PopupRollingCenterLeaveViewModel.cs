@@ -362,31 +362,35 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     }
                 }
 
-                if (IOULst_Using.Where(x => x.wInputIOURtnAmt > 0 || x.wInputPenaltyRtnAmt > 0).Any()) {
-                    foreach (var item in IOULst_Using.Where(x => x.wInputIOURtnAmt > 0 || x.wInputPenaltyRtnAmt > 0)) {
-                        _TransferXML.Add(new RollingCentreCheckOut_TransferModel {
-                            wAgentCodeIn = wAgentCodeIn,
-                            wType = "IOU",
-                            wAmount = item.wInputIOURtnAmt ?? 0,
-                            wPenalty = item.wInputPenaltyRtnAmt ?? 0,
-                            wRefNo = item.wRefNo,
-                            wRefRID = item.wIOURid,
-                            wCurrCode = item.wCurrCode
-                        });
+                if (IOULst_Using != null) {
+                    if (IOULst_Using.Where(x => x.wInputIOURtnAmt > 0 || x.wInputPenaltyRtnAmt > 0).Any()) {
+                        foreach (var item in IOULst_Using.Where(x => x.wInputIOURtnAmt > 0 || x.wInputPenaltyRtnAmt > 0)) {
+                            _TransferXML.Add(new RollingCentreCheckOut_TransferModel {
+                                wAgentCodeIn = wAgentCodeIn,
+                                wType = "IOU",
+                                wAmount = item.wInputIOURtnAmt ?? 0,
+                                wPenalty = item.wInputPenaltyRtnAmt ?? 0,
+                                wRefNo = item.wRefNo,
+                                wRefRID = item.wIOURid,
+                                wCurrCode = item.wCurrCode
+                            });
+                        }
                     }
                 }
 
-                if (OtherIOULst.Where(x => x.wInputIOURtnAmt > 0 || x.wInputPenaltyRtnAmt > 0).Any()) {
-                    foreach (var item in OtherIOULst.Where(x => x.wInputIOURtnAmt > 0 || x.wInputPenaltyRtnAmt > 0)) {
-                        _TransferXML.Add(new RollingCentreCheckOut_TransferModel {
-                            wAgentCodeIn = wAgentCodeIn,
-                            wType = "IOU",
-                            wAmount = item.wInputIOURtnAmt ?? 0,
-                            wPenalty = item.wInputPenaltyRtnAmt ?? 0,
-                            wRefNo = item.wRefNo,
-                            wRefRID = item.wIOURid,
-                            wCurrCode = item.wCurrCode
-                        });
+                if (OtherIOULst != null) {
+                    if (OtherIOULst.Where(x => x.wInputIOURtnAmt > 0 || x.wInputPenaltyRtnAmt > 0).Any()) {
+                        foreach (var item in OtherIOULst.Where(x => x.wInputIOURtnAmt > 0 || x.wInputPenaltyRtnAmt > 0)) {
+                            _TransferXML.Add(new RollingCentreCheckOut_TransferModel {
+                                wAgentCodeIn = wAgentCodeIn,
+                                wType = "IOU",
+                                wAmount = item.wInputIOURtnAmt ?? 0,
+                                wPenalty = item.wInputPenaltyRtnAmt ?? 0,
+                                wRefNo = item.wRefNo,
+                                wRefRID = item.wIOURid,
+                                wCurrCode = item.wCurrCode
+                            });
+                        }
                     }
                 }
                 #endregion
