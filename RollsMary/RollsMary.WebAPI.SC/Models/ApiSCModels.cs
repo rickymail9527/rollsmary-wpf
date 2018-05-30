@@ -712,6 +712,28 @@ public class SyncExpenseRtn : WsMsg {
     public long wAcsRowId { get; set; }
 }
 
+public class SC_GetAgentTelLstRt {
+    public string pADAccount { get; set; }
+}
+
+public class SC_GetAgentTelLstRp : WsMsg {
+    public List<AgentTelInfo> wList { get; set; }
+}
+
+public class AgentTelInfo {
+    public string wAgentCodeIn { get; set; }
+    public string wAgentCode_Display { get; set; }
+    public string wCName { get; set; }
+    public string wNickname { get; set; }
+    public string wIsMDBoss { get; set; }
+    public List<TelInfo> wTelList { get; set; }
+}
+
+public class TelInfo {
+    public string wDialCode { get; set; }
+    public string wTel { get; set; }
+}
+
 public enum EXP_TYPE {
     LIMO,
     HOTEL,
