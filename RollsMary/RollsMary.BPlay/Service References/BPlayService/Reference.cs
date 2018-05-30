@@ -4005,7 +4005,7 @@ namespace RollsMary.BPlay.BPlayService {
         private System.Nullable<int> wMainDailySeqNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wMaxIOUHoldAmtField;
+        private decimal wMaxIOUHoldAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wMaxIOUHoldAmtTempField;
@@ -5333,7 +5333,7 @@ namespace RollsMary.BPlay.BPlayService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wMaxIOUHoldAmt {
+        public decimal wMaxIOUHoldAmt {
             get {
                 return this.wMaxIOUHoldAmtField;
             }
