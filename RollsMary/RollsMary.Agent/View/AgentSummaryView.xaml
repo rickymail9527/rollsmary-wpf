@@ -4785,7 +4785,7 @@
 
                             </StackPanel>
 
-                            <!--<dxg:GridControl
+                            <dxg:GridControl
                                 Height="600"
                                 MaxHeight="600"
                                 b:IgnoreMouseWheelBehaviorGridCtr.IgnoreMouseWheel="True"
@@ -4849,15 +4849,15 @@
                                     </dxg:GridColumn>
 
 
-                                    --><!--  暫存未取  -->
-                                    <!--<dxg:GridColumn Header="{x:Static lang:Lang.wCName}" FieldName="wCName" Binding="{Binding wCName}" ReadOnly="True" />--><!--
+                                      <!--暫存未取-->  
+                                    <dxg:GridColumn Header="{x:Static lang:Lang.wCName}" FieldName="wCName" Binding="{Binding wCName}" ReadOnly="True" />
                                     <dxg:GridColumn
                                         Binding="{Binding wCName}"
                                         FieldName="wCName"
                                         Header="AAA"
                                         ReadOnly="True" />
-                                    --><!--  總信貸額  -->
-                                    <!--<dxg:GridColumn Width="150" Header="{x:Static lang:Lang.wTotalCredit_10K}" DisplayMemberBinding="{Binding wCredit_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />--><!--
+                                      <!--總信貸額-->  
+                                    <dxg:GridColumn Width="150" Header="{x:Static lang:Lang.wTotalCredit_10K}" DisplayMemberBinding="{Binding wCredit_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />
                                     <dxg:GridColumn
                                         Binding="{Binding wCredit_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wCredit_Sum"
@@ -4869,7 +4869,7 @@
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                    --><!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wOutstandingGroup}" DisplayMemberBinding="{Binding wRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />--><!--
+                                    <dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wOutstandingGroup}" DisplayMemberBinding="{Binding wRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wRealOutstanding_Sum"
@@ -4895,15 +4895,15 @@
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                    --><!--  已簽額  --><!--
+                                      <!--已簽額-->  
                                     <dxg:GridColumn
                                         Width="140"
                                         Binding="{Binding wOverOutstanding, Converter={StaticResource Amount10kConvertor}}"
                                         EditSettings="{StaticResource Mask_Num4}"
                                         FieldName="wOverOutstanding"
                                         Header="{x:Static lang:Lang.wOverOutstanding_10K}" />
-                                    --><!--  過期  -->
-                                    <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wExpireOutstanding_10K}" DisplayMemberBinding="{Binding wRealOutstanding_OD_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />--><!--
+                                      <!--過期-->  
+                                    <dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wExpireOutstanding_10K}" DisplayMemberBinding="{Binding wRealOutstanding_OD_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_OD_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wRealOutstanding_OD_Sum"
@@ -4928,8 +4928,8 @@
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
-                                    --><!--  未結算  -->
-                                    <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wSettleStatusOutstanding_10K}" DisplayMemberBinding="{Binding wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />--><!--
+                                      <!--未結算-->  
+                                    <dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wSettleStatusOutstanding_10K}" DisplayMemberBinding="{Binding wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wOutstanding_NSettle"
@@ -4951,8 +4951,8 @@
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
-                                    --><!--  暫存未取  -->
-                                    <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wIOUStore_10K}" DisplayMemberBinding="{Binding wOutstanding_Store, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />--><!--
+                                      <!--暫存未取-->  
+                                    <dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wIOUStore_10K}" DisplayMemberBinding="{Binding wOutstanding_Store, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wOutstanding_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wOutstanding_Store"
@@ -4975,7 +4975,7 @@
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                    --><!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_CAP}" DisplayMemberBinding="{Binding wRealOutstanding_CAP, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />--><!--
+                                    <dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_CAP}" DisplayMemberBinding="{Binding wRealOutstanding_CAP, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_CAPITAL, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wRealOutstanding_CAPITAL"
@@ -4987,7 +4987,7 @@
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                    --><!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_IO}" DisplayMemberBinding="{Binding wRealOutstanding_IO, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />--><!--
+                                    <dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_IO}" DisplayMemberBinding="{Binding wRealOutstanding_IO, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_IO, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wRealOutstanding_IO"
@@ -5010,7 +5010,7 @@
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                    --><!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_Y}" DisplayMemberBinding="{Binding wRealOutstanding_Y, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />--><!--
+                                    <dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_Y}" DisplayMemberBinding="{Binding wRealOutstanding_Y, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wRealOutstanding_Y"
@@ -5022,7 +5022,7 @@
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                    --><!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_F}" DisplayMemberBinding="{Binding wRealOutstanding_F, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />--><!--
+                                    <dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_F}" DisplayMemberBinding="{Binding wRealOutstanding_F, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wRealOutstanding_F"
@@ -5053,7 +5053,7 @@
                                         </dxg:TreeListView.UseLightweightTemplates>
                                     </dxg:TreeListView>
                                 </dxg:GridControl.View>
-                            </dxg:GridControl>-->
+                            </dxg:GridControl>
                         </StackPanel>
                     </StackPanel>
                 </AdornerDecorator>
