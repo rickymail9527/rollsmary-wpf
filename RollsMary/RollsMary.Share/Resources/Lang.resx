@@ -27397,5 +27397,20 @@
   <data name="txtSearchUsr" xml:space="preserve">
     <value>員工搜尋</value>
   </data>
-  
+  <data name="txtAgentFollow_StaffID" xml:space="preserve">
+    <value>跟進同事員工號碼</value>
+  </data>
+  <data name="txtAgentFollow_StaffID" xml:space="preserve">
+    <value>跟進同事員工號碼</value>
+  </data>
+  <data name="txtUpdateDateTime" xml:space="preserve">
+    <value>更改日期/時間</value>
+  </data>
+  <data name="typeAGENT_FOLLOWHISTORY_Core" xml:space="preserve">
+    <value>歷史跟進人</value>
+  </data>
+  <data name="typeRAGENTFOLLOWHISTORYRPT_REPORT" xml:space="preserve">
+    <value>MD戶口歷史跟進人</value>
+  </data>
+
 </root>

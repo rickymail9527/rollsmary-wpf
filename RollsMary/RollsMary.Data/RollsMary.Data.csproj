@@ -806,6 +806,7 @@
     <Compile Include="Infos\Report\OtherReport\ExRptMDContactNotes.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDWinLoss.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDWinLossV2.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptAgentFollowHistory.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptReward.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPlaceCust.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPlaceNotifyTran.cs" />
@@ -1563,6 +1564,7 @@
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeTranV2LstRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAnyTranRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCapitalRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentFollowHistory.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCardInfoRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCardInfo_MDDRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCommDrinkDtl_AgentRt.cs" />

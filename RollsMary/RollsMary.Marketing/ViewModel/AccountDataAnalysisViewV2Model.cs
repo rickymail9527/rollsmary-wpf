@@ -1728,22 +1728,22 @@ namespace RollsMary.Marketing.ViewModel {
             if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Month")) {
                 if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Month_1")) {
                     _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Month_1", "");
-                    return Lang.txtRepayMarkerCommissionRate + _rtn.Substring(0, 4) + "年" + _rtn.Substring(4, 2) + "月";
+                    return Lang.txtRepayMarkerCommissionRate + " - " + _rtn.Substring(0, 4) + "年" + _rtn.Substring(4, 2) + "月";
                 }
                 if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Month")) {
                     _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Month", "");
-                    return Lang.txtRepayMarkerCommissionRate + _rtn.Substring(0, 4) + "年" + _rtn.Substring(4, 2) + "月";
+                    return Lang.txtRepayMarkerCommissionRate + " - " + _rtn.Substring(0, 4) + "年" + _rtn.Substring(4, 2) + "月";
                 }
             }
 
             if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Year")) {
                 if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Year_1")) {
                     _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Year_1", "");
-                    return Lang.txtRepayMarkerCommissionRate + _rtn + "年";
+                    return Lang.txtRepayMarkerCommissionRate + " - " + _rtn + "年";
                 }
                 if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Year")) {
                     _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Year", "");
-                    return Lang.txtRepayMarkerCommissionRate + _rtn + "年";
+                    return Lang.txtRepayMarkerCommissionRate + " - " + _rtn + "年";
                 }
             }
 
@@ -2432,10 +2432,10 @@ namespace RollsMary.Marketing.ViewModel {
                     _rtn = Lang.txtEntertainType;
                     break;
                 case "APPOINTDINNERFINISHED":
-                    _rtn = Lang.txtAppointDinnerOverview + Lang.Action_Complete;
+                    _rtn = Lang.txtAppointDinnerOverview + " - " + Lang.Action_Complete;
                     break;
                 case "APPOINTDINNERUNFINISHED":
-                    _rtn = Lang.txtAppointDinnerOverview + Lang.txtInComplete;
+                    _rtn = Lang.txtAppointDinnerOverview + " - " + Lang.txtInComplete;
                     break;
 
                 default:
