@@ -484,7 +484,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                         long _sessionID = pRt.pDataList.Select(s => s.wSessionID).FirstOrDefault();
                         _dc.SetQueProcsTelebetExit(10, "1000000001", "1", "", _sessionID, 1000000000, ref _errCode, ref _errMsg);
 
-                        //_dc.SetQueProcsEasyBetExchange(10, "1000000001", "1", "", _sessionID, 1000000000, ref _errCode, ref _errMsg);
+                        _dc.SetQueProcsEasyBetExchange(10, "1000000001", "1", "", _sessionID, 1000000000, ref _errCode, ref _errMsg);
                         //_dc.SetTelebetRolling(10, "1000000001", "1", "", pRt.pDataList.Select(s => s.wSessionID).FirstOrDefault(), 1000000000, ref _errCode, ref _errMsg);
                     }
 
@@ -548,8 +548,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     long _sRefRid = pRt.pDataList.Select(s => s.wRefRid).FirstOrDefault();
 
                     if (_errCode == 0) {
-                        //_dc.SetQueProcsEasyBetFundOut(10, "1000000001", "1", "", _sessionID, _sRefRid, 1000000000, ref _errCode, ref _errMsg);
-                        //_dc.SetTelebetRolling(10, "1000000001", "1", "", pRt.pDataList.Select(s => s.wSessionID).FirstOrDefault(), 1000000000, ref _errCode, ref _errMsg);
+                        _dc.SetQueProcsEasyBetFundOut(10, "1000000001", "1", "", _sessionID, _sRefRid, 1000000000, ref _errCode, ref _errMsg);
                     }
 
                     if (pRt.pDataList.Count > 0) {
