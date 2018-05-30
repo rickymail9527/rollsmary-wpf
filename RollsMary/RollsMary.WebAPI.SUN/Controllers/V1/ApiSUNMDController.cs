@@ -1343,6 +1343,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #endregion
 
+        // 3.1
         [HttpPost]
         public JsonResult<GetTeamListRp> GetTeamList() {
             var _rp = new GetTeamListRp();
