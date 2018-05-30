@@ -1,0 +1,10 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [spq].[GetCompanyLineGrp]
+AS
+BEGIN
+	SELECT * FROM mCompanyLineGrp WHERE wExpireYearMth = ''
+END
+GO
