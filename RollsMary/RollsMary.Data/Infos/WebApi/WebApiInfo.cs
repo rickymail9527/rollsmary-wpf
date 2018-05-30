@@ -1575,7 +1575,7 @@ namespace RollsMary.Data.Infos.WebApi {
                                 AcsUtils.WriteEvtLog("REDIS", JsonConvert.SerializeObject(pRt) + Environment.NewLine + Environment.NewLine + string.Format("Redis: {0}", _redisValue));
                             }
                             _redisDB.StringIncrement(_redisKey, 1);
-                            _redis.
+                            _redis.Dispose();
                         }
                     } catch (Exception _ex) {
                         AcsUtils.WriteEvtLog("REDIS", _ex);
