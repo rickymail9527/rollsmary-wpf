@@ -6,6 +6,7 @@ using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -22,6 +23,7 @@ namespace RollsMary.Data.Infos.Agent {
     public class AgentInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
 
         public List<GetAgentSummary_ExistResult> GetAgentSummary_Exist(GetAgentSummaryRt pRt, ref string pMsg) {
             List<GetAgentSummary_ExistResult> _rtn = null;
@@ -408,6 +410,7 @@ namespace RollsMary.Data.Infos.Agent {
 
         public long SetAgentRemark(SetAgentRemarkRt pRt, ref int? pErrCode, ref string pMsg) {
             long? _rtnRowId = -1;
+
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
@@ -418,9 +421,25 @@ namespace RollsMary.Data.Infos.Agent {
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
+
+                    //Redis - check cache
+                    try {
+                        using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                            var _redisServer = _redis.GetServer(RedisConnectionString.Substring(0, RedisConnectionString.IndexOf(',')));
+                            IDatabase _redisDB = _redis.GetDatabase(1);
+
+                            foreach (string _agentCodeIn in pRt.pAgentRemarkData.Select(q => q.wAgentCodeIn).Distinct()) {
+                                foreach (RedisKey _key in _redisServer.Keys(1, string.Format("GETREMARKLST_{0}_*", _agentCodeIn))) {
+                                    _redisDB.KeyDelete(_key);
+                                }
+                            }
+                        }
+                    } catch (Exception _ex) {
+                        AcsUtils.WriteEvtLog("REDIS", _ex);
+                    }
                 }
                 return _rtnRowId ?? -1;
-            } catch (System.Exception _ex) {
+            } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1570,16 +1589,25 @@ namespace RollsMary.Data.Infos.Agent {
 
         public List<GetAgentSummary_AmountByCurrCodeResult> GetAgentSummary_AmountByCurrCode(GetAgentSummary_AmountByCurrCodeRt pRt, ref string pMsg) {
             List<GetAgentSummary_AmountByCurrCodeResult> _rtnList = new List<GetAgentSummary_AmountByCurrCodeResult>();
+
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = 300;
 
-                    //XElement pXML = null;
-                    //string _pXMLStr = Transform.ToXML<FilterModel>(pRt.pFilter).InnerXml;
-                    //pXML = XElement.Parse(_pXMLStr);
                     _rtnList = _dc.GetAgentSummary_AmountByCurrCode(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pCardCodeIn, pRt.pShowCommDrink, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn).ToList();
                 }
                 pMsg = "OK";
+
+                //Redis - save the result set
+                //try {
+                //    ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString);
+                //    IDatabase _redisDB = _redis.GetDatabase();
+                //    string _redisKey = string.Format("SUMMARY_{0}_{1}_{2}_{3}_{4}_{5}_{6}_{7}", pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pCardCodeIn, pRt.pShowCommDrink, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn);
+                //    _redisDB.StringSet(_redisKey, JsonConvert.SerializeObject(_rtnList));
+                //} catch (Exception _ex) {
+                //    AcsUtils.WriteEvtLog("REDIS", _ex);
+                //}
+
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
