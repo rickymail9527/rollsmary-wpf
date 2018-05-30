@@ -678,11 +678,6 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => IsVisPaymentMethod_GC, ref __isVisPaymentMethod_GC, value); }
         }
 
-        private Visibility __isShowCopy = Visibility.Hidden;
-        public Visibility IsShowCopy {
-            get { return __isShowCopy; }
-            set { Set(() => IsShowCopy, ref __isShowCopy, value); }
-        }
         #endregion PROPERTY
 
         #region ICOMMAND
@@ -857,10 +852,6 @@ namespace CRM.Booking.ViewModel {
                     wDepartDt = DateTime.Now
                 };
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
-
-                if (LoginInfo.RoleFunctionList.Any(q => q.wFunctionCd == FunctionCd && q.wActionType == "COPY")) {
-                    IsShowCopy = Visibility.Visible;
-                }
 
                 UcDebitDateVM.Status = _bookingStatus;
                 UcDebitDateVM.UcUpdatedbyVM.IsShow = true;
