@@ -6,6 +6,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -873,6 +874,8 @@ namespace RollsMary.Agent.ViewModel {
                             BaseSetSMS(smsModelList);
                         }
 
+                        SendSMSAgentType(_oldAgent, _newAgent);
+
                     }
                     //Run_CloseCommand(PopupResultType.Success);
                 } else {
@@ -990,7 +993,77 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        public void SendSMSAgentType(GetAgent_ByKeyResult _orgAgent, GetAgent_ByKeyResult _newAgent) {
+            string _contentChangeStr = "";
+            _contentChangeStr += Environment.NewLine;
+            bool isSendSMS = false;
 
+            try {
+                SMSAgentUpdateChangeModel _org = new SMSAgentUpdateChangeModel {
+                    wAgentType = _orgAgent.wAgentType,
+                    wMarketLevelType = AgentExtResult_ORG.wMarketLevelType,
+                    wIsPatron = AgentExtResult_ORG.wIsPatron,
+                    wNationality = _countryList.Where(q => q.wCountryCode == _orgAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _orgAgent.wNationality).FirstOrDefault().wCName : "",
+                    wProvince = AgentExtResult_ORG.wProvinceDesc,
+                    wCity = AgentExtResult_ORG.wCityDesc,
+                    wNickName = _orgAgent.wNickName ?? "",
+                    wMDBossPhoto = "",
+                    wEmail = _orgAgent.wEmail,
+                    wQQ = _orgAgent.wQQ,
+                    wWeChat = _orgAgent.wWeChat,
+                    wWhatsApp = _orgAgent.wWhatsapp,
+                    wLINE = _orgAgent.wLine
+                };
+
+
+                SMSAgentUpdateChangeModel _new = new SMSAgentUpdateChangeModel {
+                    wAgentType = _newAgent.wAgentType,
+                    wMarketLevelType = AgentExtResult_ORG.wMarketLevelType, // not editable
+                    wIsPatron = AgentExtResult_ORG.wIsPatron, // not editable
+                    wNationality = _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).FirstOrDefault().wCName : "",
+                    wProvince = _newAgent.wProvinceDesc ?? "",
+                    wCity = _newAgent.wCityDesc ?? "",
+                    wNickName = _newAgent.wNickName ?? "",
+                    wMDBossPhoto = "",
+                    wEmail = _newAgent.wEmail,
+                    wQQ = _newAgent.wQQ,
+                    wWeChat = _newAgent.wWeChat,
+                    wWhatsApp = _newAgent.wWhatsapp,
+                    wLINE = _newAgent.wLine
+                };
+
+                _contentChangeStr += GetSMSAgentUpdateContentStr(_org, _new, ref isSendSMS);
+
+                if (isSendSMS) {
+                    List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+
+                    SetSMSModel _smsModel = new SetSMSModel();
+                    _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                    _smsModel.SMSType = SMSTemplateType.SMS_AGENTTYPE;
+                    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                    _smsModel.ActionType = 'I';
+                    _smsModel.RowID = AgentDtlResult.RowID;
+
+                    SMSAgentUpdateModel _smsTmp = new SMSAgentUpdateModel();
+                    _smsTmp.wAgentCode = AgentDtlResult.wAgentCode;
+                    _smsTmp.wAgentCName = AgentDtlResult.wCName;
+                    _smsTmp.wAgentEName = AgentDtlResult.wEName;
+                    //_smsTmp.wType = AgentDtlResult.wType;
+                    _smsTmp.wChangedContent = _contentChangeStr;
+                    _smsTmp.wCageCName = LoginInfo.wCageCName;
+                    _smsTmp.wCageEName = LoginInfo.wCageEName;
+                    _smsTmp.wCurDateTime = AgentDtlResult.wUpdDt ?? DateTime.UtcNow.AddHours(8);
+                    _smsModel.pAgnetUpdateModel = _smsTmp;
+                    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+
+                    smsModelList.Add(_smsModel);
+                    BaseSetSMS(smsModelList);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+
+        }
 
         #endregion
 
