@@ -1397,5 +1397,27 @@ namespace RollsMary.Data.Infos.Marketing.Tests {
 
         //}
 
+        [Test()]
+        public void GetSpecifyDinnerTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSpecifyDinner").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetSpecifyDinnerResult> _rtnList = __info.GetSpecifyDinner(JsonConvert.DeserializeObject<GetSpecifyDinnerRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        //[Test()]
+        //public void SetSpecifyDinner() {
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetReturnMCommSetUsr").ToList();
+
+        //}
+
+
     }
 }

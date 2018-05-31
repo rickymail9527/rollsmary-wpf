@@ -169,6 +169,7 @@
     <Compile Include="ViewModel\AccountDataAnalysisViewV2Model.cs" />
     <Compile Include="ViewModel\AccountDataAnalysisViewModel.cs" />
     <Compile Include="ViewModel\AgentMDLstViewModel.cs" />
+    <Compile Include="ViewModel\AgentAppointDinnerViewModel.cs" />
     <Compile Include="ViewModel\MDAgentInfoDtlViewModel.cs" />
     <Compile Include="ViewModel\MDAgentInfoViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewModel.cs" />
@@ -181,6 +182,9 @@
     <Compile Include="ViewModel\UserControls\UcMDChartReturnMCommSetViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartTeamMemberCompareViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcRoleTargetSettingViewModel.cs" />
+    <Compile Include="View\AgentAppointDinner.xaml.cs">
+      <DependentUpon>AgentAppointDinner.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\MDAgentInfoDtlView.xaml.cs">
       <DependentUpon>MDAgentInfoDtlView.xaml</DependentUpon>
     </Compile>
@@ -365,9 +369,6 @@
     </None>
     <AppDesigner Include="Properties\" />
     <None Include="Service References\MarketingService\MarketingService.wsdl" />
-    <None Include="Service References\MarketingService\MarketingService.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MarketingService\MarketingService1.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -378,6 +379,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService13.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService2.xsd">
@@ -614,6 +618,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetRoleTargetLst_ByHeaderRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetSpecifyDinnerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamListByUsrIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -674,6 +681,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetRoleTargetSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetSpecifyDinnerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
@@ -693,6 +703,10 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\AgentAppointDinner.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\MDAgentInfoDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

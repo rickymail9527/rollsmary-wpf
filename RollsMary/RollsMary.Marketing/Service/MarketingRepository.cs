@@ -1211,6 +1211,31 @@ namespace RollsMary.Marketing.Service {
             return _rtn;
         }
 
+        public async Task<GetSpecifyDinnerRp> GetSpecifyDinnerAsync(GetSpecifyDinnerRt pRt) {
+            GetSpecifyDinnerRp _rp = new GetSpecifyDinnerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetSpecifyDinnerAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public SetSpecifyDinnerRp SetSpecifyDinner(SetSpecifyDinnerRt pRt) {
+            SetSpecifyDinnerRp _rtn = new SetSpecifyDinnerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetSpecifyDinner(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
 
 
     }

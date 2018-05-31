@@ -27412,5 +27412,35 @@
   <data name="typeRAGENTFOLLOWHISTORYRPT_REPORT" xml:space="preserve">
     <value>MD戶口歷史跟進人</value>
   </data>
+  <data name="wAgentAlias" xml:space="preserve">
+    <value>戶口別名</value>
+  </data>
+  <data name="wDinnerTopic" xml:space="preserve">
+    <value>飯局主題</value>
+  </data>
+  <data name="wDinnerRemark" xml:space="preserve">
+    <value>飯局備注</value>
+  </data>
+  <data name="wRollingThisLastMonth" xml:space="preserve">
+    <value>轉碼 (本月 | 上月)</value>
+  </data>
+ <data name="txtTotalInterest" xml:space="preserve">
+    <value>總利息</value>
+  </data>
+  <data name="txtChangeAppointDinnerInfo" xml:space="preserve">
+    <value>修改指定飯局資料</value>
+  </data>
+  <data name="txtCreateAppointDinnerInfo" xml:space="preserve">
+    <value>新增指定飯局資料</value>
+  </data>
+  <data name="txtAppointDinnerInfo" xml:space="preserve">
+    <value>指定飯局資料</value>
+  </data>
+  <data name="txt_msgAgentNotInList" xml:space="preserve">
+    <value>AGENT不在列表中</value>
+  </data>
+ <data name="typeUCAGENTAPPOINTDINNER_Core" xml:space="preserve">
+    <value>修改指定飯局資料</value>
+  </data>
 
 </root>

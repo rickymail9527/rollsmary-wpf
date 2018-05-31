@@ -37,6 +37,8 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
                 SimpleIoc.Default.Register<ReturnMCommisionSettingViewModel>();
                 SimpleIoc.Default.Register<ReturnMCommisionSettingUsrViewModel>();
+                SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
+
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -59,6 +61,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
                 SimpleIoc.Default.Register<ReturnMCommisionSettingViewModel>();
                 SimpleIoc.Default.Register<ReturnMCommisionSettingUsrViewModel>();
+                SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
 
             }
 
@@ -210,6 +213,13 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static AgentAppointDinnerViewModel AgentAppointDinnerView(string pKey) {
+            string _key = Func.Get_RealKey<AgentAppointDinnerViewModel>(pKey);
+            AgentAppointDinnerViewModel _vm = ServiceLocator.Current.GetInstance<AgentAppointDinnerViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -234,7 +244,7 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<MDAgentInfoViewModel>();
             SimpleIoc.Default.Unregister<MDAgentInfoDtlViewModel>();
             SimpleIoc.Default.Unregister<ReturnMCommisionSettingViewModel>();
-
+            SimpleIoc.Default.Unregister<AgentAppointDinnerViewModel>();
         }
     }
 }
