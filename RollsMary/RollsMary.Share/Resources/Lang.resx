@@ -13146,9 +13146,6 @@
   <data name="typeCOMPANY_PROMOTION_Core" xml:space="preserve">
     <value>戶口推廣</value>
   </data>
-  <data name="typeCOMPANY_REPORT_Core" xml:space="preserve">
-    <value>報表</value>
-  </data>
   <data name="typeCOMPCREDITDASHBOARD_Core" xml:space="preserve">
     <value>集團信貸Dashboard</value>
   </data>
@@ -13247,10 +13244,7 @@
   </data>
   <data name="typeCOUNTER_Core1" xml:space="preserve">
     <value>服務櫃台資料管理</value>
-  </data>
-  <data name="typeCPY_REPORT_Core" xml:space="preserve">
-    <value>報表</value>
-  </data>
+  </data>  
   <data name="typeCREDITCONTROLLSTV2_Core" xml:space="preserve">
     <value>信貸監控V2</value>
   </data>
