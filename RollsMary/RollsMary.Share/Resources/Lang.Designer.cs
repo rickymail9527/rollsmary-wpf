@@ -65437,6 +65437,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to VIP跟進人員批量管理.
+        /// </summary>
+        public static string typeVIPAGENTFOLLOWACTIONDTL_Core {
+            get {
+                return ResourceManager.GetString("typeVIPAGENTFOLLOWACTIONDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to VIP進出時間報表.
         /// </summary>
         public static string typeVIPINOUTTIMERPT_ReportGrp {

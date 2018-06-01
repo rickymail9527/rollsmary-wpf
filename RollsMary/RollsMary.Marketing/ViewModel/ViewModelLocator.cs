@@ -32,12 +32,15 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<TeamAnalysisViewModel>();
                 SimpleIoc.Default.Register<RoleTargetLstViewModel>();
                 SimpleIoc.Default.Register<RoleTargetDtlViewModel>();
-				SimpleIoc.Default.Register<CRMContactTranLstViewModel>();
+                SimpleIoc.Default.Register<CRMContactTranLstViewModel>();
                 SimpleIoc.Default.Register<MDAgentInfoViewModel>();
                 SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
                 SimpleIoc.Default.Register<ReturnMCommisionSettingViewModel>();
                 SimpleIoc.Default.Register<ReturnMCommisionSettingUsrViewModel>();
                 SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
+                SimpleIoc.Default.Register<MDVIPAgentFollowActionViewModel>();
+                SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
+
 
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
@@ -56,12 +59,14 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<TeamAnalysisViewModel>();
                 SimpleIoc.Default.Register<RoleTargetLstViewModel>();
                 SimpleIoc.Default.Register<RoleTargetDtlViewModel>();
-				SimpleIoc.Default.Register<CRMContactTranLstViewModel>();
+                SimpleIoc.Default.Register<CRMContactTranLstViewModel>();
                 SimpleIoc.Default.Register<MDAgentInfoViewModel>();
                 SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
                 SimpleIoc.Default.Register<ReturnMCommisionSettingViewModel>();
                 SimpleIoc.Default.Register<ReturnMCommisionSettingUsrViewModel>();
                 SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
+                SimpleIoc.Default.Register<MDVIPAgentFollowActionViewModel>();
+                SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
 
             }
 
@@ -145,6 +150,21 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static MDVIPAgentFollowActionViewModel MDVIPAgentFollowActionView(string pKey) {
+            string _key = Func.Get_RealKey<MDVIPAgentFollowActionViewModel>(pKey);
+            MDVIPAgentFollowActionViewModel _vm = ServiceLocator.Current.GetInstance<MDVIPAgentFollowActionViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+        public static MDAgentFollowMovementDtlViewModel MDVIPAgentFollowActionDtlView(string pKey) {
+            string _key = Func.Get_RealKey<MDAgentFollowMovementDtlViewModel>(pKey);
+            MDAgentFollowMovementDtlViewModel _vm = ServiceLocator.Current.GetInstance<MDAgentFollowMovementDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
         public static MDAgentInfoViewModel MDAgentInfoView(string pKey) {
             string _key = Func.Get_RealKey<MDAgentInfoViewModel>(pKey);
@@ -198,8 +218,7 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
-        public static ReturnMCommisionSettingViewModel ReturnMCommisionSettingView(string pKey)
-        {
+        public static ReturnMCommisionSettingViewModel ReturnMCommisionSettingView(string pKey) {
             string _key = Func.Get_RealKey<ReturnMCommisionSettingViewModel>(pKey);
             ReturnMCommisionSettingViewModel _vm = ServiceLocator.Current.GetInstance<ReturnMCommisionSettingViewModel>(_key);
             _vm.TypeKey = _key;
@@ -240,11 +259,13 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<TeamAnalysisViewModel>();
             SimpleIoc.Default.Unregister<RoleTargetLstViewModel>();
             SimpleIoc.Default.Unregister<RoleTargetDtlViewModel>();
-			SimpleIoc.Default.Unregister<CRMContactTranLstViewModel>();
+            SimpleIoc.Default.Unregister<CRMContactTranLstViewModel>();
             SimpleIoc.Default.Unregister<MDAgentInfoViewModel>();
             SimpleIoc.Default.Unregister<MDAgentInfoDtlViewModel>();
             SimpleIoc.Default.Unregister<ReturnMCommisionSettingViewModel>();
             SimpleIoc.Default.Unregister<AgentAppointDinnerViewModel>();
+            SimpleIoc.Default.Unregister<MDVIPAgentFollowActionViewModel>();
+            SimpleIoc.Default.Unregister<MDVIPAgentFollowActionDtlViewModel>();
         }
     }
 }
