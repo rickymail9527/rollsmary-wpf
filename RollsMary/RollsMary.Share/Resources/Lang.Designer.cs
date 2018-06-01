@@ -56426,15 +56426,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 報表.
-        /// </summary>
-        public static string typeCOMPANY_REPORT_Core {
-            get {
-                return ResourceManager.GetString("typeCOMPANY_REPORT_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 儀標板.
         /// </summary>
         public static string typeCOMPANYDASHBOARD_Core {
@@ -56782,15 +56773,6 @@ namespace RollsMary.Share.Resources {
         public static string typeCOUNTERSHIFTLST_Core {
             get {
                 return ResourceManager.GetString("typeCOUNTERSHIFTLST_Core", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 報表.
-        /// </summary>
-        public static string typeCPY_REPORT_Core {
-            get {
-                return ResourceManager.GetString("typeCPY_REPORT_Core", resourceCulture);
             }
         }
         
