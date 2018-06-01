@@ -2200,7 +2200,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
                                 _noUplevelFlow = false;
-
+                                _ForeignCustStatus.wResend = pRt.pResend;
 
                                 switch (pRt.pSMSType) {
                                     case SMSTemplateType.SMS_FOREIGN_OPEN:
