@@ -689,24 +689,24 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rp.wSuccess = _errCode == 0 ? true : false;
                     _rp.wMessage = _msg;
 
-                    if (_rp.wSuccess == true && _rp.result.RowID != 0) {
-                        using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                            long? _pTripRid = 0;
+                    //if (_rp.wSuccess == true && _rp.result.RowID != 0) {
+                    //    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    //        long? _pTripRid = 0;
 
-                            List<GetSMSCustWinLossTripResult> _WLTripLst = _dc.GetSMSCustWinLossTrip(_rp.result.RowID, "eMDContactNotes", ref _pTripRid).ToList();
+                    //        List<GetSMSCustWinLossTripResult> _WLTripLst = _dc.GetSMSCustWinLossTrip(_rp.result.RowID, "eMDContactNotes", ref _pTripRid).ToList();
 
-                            if (_WLTripLst.Count > 0) {
-                                SetTransferSMSRt _smsRt = new SetTransferSMSRt() {
-                                    pSMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2,
-                                    pRowID = _rp.result.RowID,
-                                    pCompNo = 95,
-                                    pTripTableName = "eMDContactNotes"
-                                };
-                                string _smsResultMsg = "";
-                                _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
-                            }
-                        }
-                    }
+                    //        if (_WLTripLst.Count > 0) {
+                    //            SetTransferSMSRt _smsRt = new SetTransferSMSRt() {
+                    //                pSMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2,
+                    //                pRowID = _rp.result.RowID,
+                    //                pCompNo = 95,
+                    //                pTripTableName = "eMDContactNotes"
+                    //            };
+                    //            string _smsResultMsg = "";
+                    //            _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+                    //        }
+                    //    }
+                    //}
 
                 } catch (Exception _ex) {
                     _rp.wCode = 999;
