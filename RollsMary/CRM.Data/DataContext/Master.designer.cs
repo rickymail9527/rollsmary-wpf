@@ -814,13 +814,6 @@ namespace CRM.Data.DataContext.MasterDataContext
 			return ((ISingleResult<SetServiceCounterLogResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTaskSheetLst")]
-		public ISingleResult<GetTaskSheetLstResult> GetTaskSheetLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDeptCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pCounterRidXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pRelatedAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pTaskSheetStatusXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pSort, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCd, pCounterRidXML, pRelatedAgentCodeIn, pFromDate, pToDate, pTaskSheetStatusXML, pSort, pLangCd, pPageSize, pPageNum);
-			return ((ISingleResult<GetTaskSheetLstResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetShiftHandover")]
 		public ISingleResult<GetShiftHandoverResult> GetShiftHandover([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromShiftDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToShiftDt, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDepartment, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pShiftRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pCounterRidXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pStatusXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pSort, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
 		{
@@ -1069,6 +1062,13 @@ namespace CRM.Data.DataContext.MasterDataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
 			pErrMsg = ((string)(result.GetParameterValue(7)));
 			return ((ISingleResult<SetAllotmentHotelResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTaskSheetLst")]
+		public ISingleResult<GetTaskSheetLstResult> GetTaskSheetLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDeptCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pCounterRidXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pRelatedAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pTaskSheetStatusXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(200)")] string pSort, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDeptCd, pCounterRidXML, pRelatedAgentCodeIn, pFromDate, pToDate, pTaskSheetStatusXML, pSort, pLangCd, pPageSize, pPageNum);
+			return ((ISingleResult<GetTaskSheetLstResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -22948,500 +22948,6 @@ namespace CRM.Data.DataContext.MasterDataContext
 		}
 	}
 	
-	public partial class GetTaskSheetLstResult
-	{
-		
-		private long _RowID;
-		
-		private int _wCompNo;
-		
-		private long _wCounterRid;
-		
-		private string _wDepartment;
-		
-		private long _wUsrRid;
-		
-		private System.DateTime _wDate;
-		
-		private string _wTaskType;
-		
-		private string _wSubTaskType;
-		
-		private char _wIsInhouse;
-		
-		private string _wContent;
-		
-		private string _wRemark;
-		
-		private string _wRelateAgentCodeIn;
-		
-		private string _wRelatedType;
-		
-		private System.Nullable<long> _wRelatedRid;
-		
-		private char _wHasDoc;
-		
-		private char _wStatus;
-		
-		private System.DateTime _wCrtDt;
-		
-		private System.DateTime _wUpdDt;
-		
-		private string _wTaskTypeTitle;
-		
-		private string _wSubTaskTypeTitle;
-		
-		private string _wUpdByCName;
-		
-		private string _wCreatedByCName;
-		
-		private string _wTaskSheetStatus;
-		
-		private string _wServiceCounterName;
-		
-		private string _wRelatedRidByNo;
-		
-		private string _wReqAgentCode_Display;
-		
-		private System.Nullable<int> _wRecordCount;
-		
-		public GetTaskSheetLstResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
-		public int wCompNo
-		{
-			get
-			{
-				return this._wCompNo;
-			}
-			set
-			{
-				if ((this._wCompNo != value))
-				{
-					this._wCompNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCounterRid", DbType="BigInt NOT NULL")]
-		public long wCounterRid
-		{
-			get
-			{
-				return this._wCounterRid;
-			}
-			set
-			{
-				if ((this._wCounterRid != value))
-				{
-					this._wCounterRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDepartment", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wDepartment
-		{
-			get
-			{
-				return this._wDepartment;
-			}
-			set
-			{
-				if ((this._wDepartment != value))
-				{
-					this._wDepartment = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRid", DbType="BigInt NOT NULL")]
-		public long wUsrRid
-		{
-			get
-			{
-				return this._wUsrRid;
-			}
-			set
-			{
-				if ((this._wUsrRid != value))
-				{
-					this._wUsrRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date NOT NULL")]
-		public System.DateTime wDate
-		{
-			get
-			{
-				return this._wDate;
-			}
-			set
-			{
-				if ((this._wDate != value))
-				{
-					this._wDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTaskType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wTaskType
-		{
-			get
-			{
-				return this._wTaskType;
-			}
-			set
-			{
-				if ((this._wTaskType != value))
-				{
-					this._wTaskType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSubTaskType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wSubTaskType
-		{
-			get
-			{
-				return this._wSubTaskType;
-			}
-			set
-			{
-				if ((this._wSubTaskType != value))
-				{
-					this._wSubTaskType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsInhouse", DbType="Char(1) NOT NULL")]
-		public char wIsInhouse
-		{
-			get
-			{
-				return this._wIsInhouse;
-			}
-			set
-			{
-				if ((this._wIsInhouse != value))
-				{
-					this._wIsInhouse = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContent", DbType="NVarChar(4000) NOT NULL", CanBeNull=false)]
-		public string wContent
-		{
-			get
-			{
-				return this._wContent;
-			}
-			set
-			{
-				if ((this._wContent != value))
-				{
-					this._wContent = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
-		public string wRemark
-		{
-			get
-			{
-				return this._wRemark;
-			}
-			set
-			{
-				if ((this._wRemark != value))
-				{
-					this._wRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelateAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wRelateAgentCodeIn
-		{
-			get
-			{
-				return this._wRelateAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wRelateAgentCodeIn != value))
-				{
-					this._wRelateAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelatedType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wRelatedType
-		{
-			get
-			{
-				return this._wRelatedType;
-			}
-			set
-			{
-				if ((this._wRelatedType != value))
-				{
-					this._wRelatedType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelatedRid", DbType="BigInt")]
-		public System.Nullable<long> wRelatedRid
-		{
-			get
-			{
-				return this._wRelatedRid;
-			}
-			set
-			{
-				if ((this._wRelatedRid != value))
-				{
-					this._wRelatedRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasDoc", DbType="Char(1) NOT NULL")]
-		public char wHasDoc
-		{
-			get
-			{
-				return this._wHasDoc;
-			}
-			set
-			{
-				if ((this._wHasDoc != value))
-				{
-					this._wHasDoc = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCrtDt
-		{
-			get
-			{
-				return this._wCrtDt;
-			}
-			set
-			{
-				if ((this._wCrtDt != value))
-				{
-					this._wCrtDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTaskTypeTitle", DbType="NVarChar(50)")]
-		public string wTaskTypeTitle
-		{
-			get
-			{
-				return this._wTaskTypeTitle;
-			}
-			set
-			{
-				if ((this._wTaskTypeTitle != value))
-				{
-					this._wTaskTypeTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSubTaskTypeTitle", DbType="NVarChar(50)")]
-		public string wSubTaskTypeTitle
-		{
-			get
-			{
-				return this._wSubTaskTypeTitle;
-			}
-			set
-			{
-				if ((this._wSubTaskTypeTitle != value))
-				{
-					this._wSubTaskTypeTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(40)")]
-		public string wUpdByCName
-		{
-			get
-			{
-				return this._wUpdByCName;
-			}
-			set
-			{
-				if ((this._wUpdByCName != value))
-				{
-					this._wUpdByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreatedByCName", DbType="NVarChar(40)")]
-		public string wCreatedByCName
-		{
-			get
-			{
-				return this._wCreatedByCName;
-			}
-			set
-			{
-				if ((this._wCreatedByCName != value))
-				{
-					this._wCreatedByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTaskSheetStatus", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wTaskSheetStatus
-		{
-			get
-			{
-				return this._wTaskSheetStatus;
-			}
-			set
-			{
-				if ((this._wTaskSheetStatus != value))
-				{
-					this._wTaskSheetStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceCounterName", DbType="NVarChar(20)")]
-		public string wServiceCounterName
-		{
-			get
-			{
-				return this._wServiceCounterName;
-			}
-			set
-			{
-				if ((this._wServiceCounterName != value))
-				{
-					this._wServiceCounterName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelatedRidByNo", DbType="VarChar(30)")]
-		public string wRelatedRidByNo
-		{
-			get
-			{
-				return this._wRelatedRidByNo;
-			}
-			set
-			{
-				if ((this._wRelatedRidByNo != value))
-				{
-					this._wRelatedRidByNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReqAgentCode_Display", DbType="NVarChar(30)")]
-		public string wReqAgentCode_Display
-		{
-			get
-			{
-				return this._wReqAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wReqAgentCode_Display != value))
-				{
-					this._wReqAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetShiftHandoverResult
 	{
 		
@@ -34663,6 +34169,536 @@ namespace CRM.Data.DataContext.MasterDataContext
 				if ((this._wUpdBy != value))
 				{
 					this._wUpdBy = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetTaskSheetLstResult
+	{
+		
+		private long _RowID;
+		
+		private int _wCompNo;
+		
+		private long _wCounterRid;
+		
+		private string _wDepartment;
+		
+		private long _wUsrRid;
+		
+		private System.DateTime _wDate;
+		
+		private string _wTaskType;
+		
+		private string _wSubTaskType;
+		
+		private char _wIsInhouse;
+		
+		private string _wContent;
+		
+		private string _wRemark;
+		
+		private string _wRelateAgentCodeIn;
+		
+		private string _wRelatedType;
+		
+		private System.Nullable<long> _wRelatedRid;
+		
+		private char _wHasDoc;
+		
+		private char _wStatus;
+		
+		private System.DateTime _wCrtDt;
+		
+		private System.DateTime _wUpdDt;
+		
+		private string _wTaskTypeTitle;
+		
+		private string _wSubTaskTypeTitle;
+		
+		private string _wUpdByCName;
+		
+		private string _wCreatedByCName;
+		
+		private string _wTaskSheetStatus;
+		
+		private string _wServiceCounterName;
+		
+		private string _wRelatedRidByNo;
+		
+		private string _wReqAgentCode_Display;
+		
+		private string _wStaff;
+		
+		private string _wStaffName;
+		
+		private System.Nullable<int> _wRecordCount;
+		
+		public GetTaskSheetLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCounterRid", DbType="BigInt NOT NULL")]
+		public long wCounterRid
+		{
+			get
+			{
+				return this._wCounterRid;
+			}
+			set
+			{
+				if ((this._wCounterRid != value))
+				{
+					this._wCounterRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDepartment", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wDepartment
+		{
+			get
+			{
+				return this._wDepartment;
+			}
+			set
+			{
+				if ((this._wDepartment != value))
+				{
+					this._wDepartment = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRid", DbType="BigInt NOT NULL")]
+		public long wUsrRid
+		{
+			get
+			{
+				return this._wUsrRid;
+			}
+			set
+			{
+				if ((this._wUsrRid != value))
+				{
+					this._wUsrRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date NOT NULL")]
+		public System.DateTime wDate
+		{
+			get
+			{
+				return this._wDate;
+			}
+			set
+			{
+				if ((this._wDate != value))
+				{
+					this._wDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTaskType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wTaskType
+		{
+			get
+			{
+				return this._wTaskType;
+			}
+			set
+			{
+				if ((this._wTaskType != value))
+				{
+					this._wTaskType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSubTaskType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wSubTaskType
+		{
+			get
+			{
+				return this._wSubTaskType;
+			}
+			set
+			{
+				if ((this._wSubTaskType != value))
+				{
+					this._wSubTaskType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsInhouse", DbType="Char(1) NOT NULL")]
+		public char wIsInhouse
+		{
+			get
+			{
+				return this._wIsInhouse;
+			}
+			set
+			{
+				if ((this._wIsInhouse != value))
+				{
+					this._wIsInhouse = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContent", DbType="NVarChar(4000) NOT NULL", CanBeNull=false)]
+		public string wContent
+		{
+			get
+			{
+				return this._wContent;
+			}
+			set
+			{
+				if ((this._wContent != value))
+				{
+					this._wContent = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelateAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wRelateAgentCodeIn
+		{
+			get
+			{
+				return this._wRelateAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wRelateAgentCodeIn != value))
+				{
+					this._wRelateAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelatedType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wRelatedType
+		{
+			get
+			{
+				return this._wRelatedType;
+			}
+			set
+			{
+				if ((this._wRelatedType != value))
+				{
+					this._wRelatedType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelatedRid", DbType="BigInt")]
+		public System.Nullable<long> wRelatedRid
+		{
+			get
+			{
+				return this._wRelatedRid;
+			}
+			set
+			{
+				if ((this._wRelatedRid != value))
+				{
+					this._wRelatedRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasDoc", DbType="Char(1) NOT NULL")]
+		public char wHasDoc
+		{
+			get
+			{
+				return this._wHasDoc;
+			}
+			set
+			{
+				if ((this._wHasDoc != value))
+				{
+					this._wHasDoc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCrtDt
+		{
+			get
+			{
+				return this._wCrtDt;
+			}
+			set
+			{
+				if ((this._wCrtDt != value))
+				{
+					this._wCrtDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTaskTypeTitle", DbType="NVarChar(50)")]
+		public string wTaskTypeTitle
+		{
+			get
+			{
+				return this._wTaskTypeTitle;
+			}
+			set
+			{
+				if ((this._wTaskTypeTitle != value))
+				{
+					this._wTaskTypeTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSubTaskTypeTitle", DbType="NVarChar(50)")]
+		public string wSubTaskTypeTitle
+		{
+			get
+			{
+				return this._wSubTaskTypeTitle;
+			}
+			set
+			{
+				if ((this._wSubTaskTypeTitle != value))
+				{
+					this._wSubTaskTypeTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(40)")]
+		public string wUpdByCName
+		{
+			get
+			{
+				return this._wUpdByCName;
+			}
+			set
+			{
+				if ((this._wUpdByCName != value))
+				{
+					this._wUpdByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreatedByCName", DbType="NVarChar(40)")]
+		public string wCreatedByCName
+		{
+			get
+			{
+				return this._wCreatedByCName;
+			}
+			set
+			{
+				if ((this._wCreatedByCName != value))
+				{
+					this._wCreatedByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTaskSheetStatus", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wTaskSheetStatus
+		{
+			get
+			{
+				return this._wTaskSheetStatus;
+			}
+			set
+			{
+				if ((this._wTaskSheetStatus != value))
+				{
+					this._wTaskSheetStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceCounterName", DbType="NVarChar(20)")]
+		public string wServiceCounterName
+		{
+			get
+			{
+				return this._wServiceCounterName;
+			}
+			set
+			{
+				if ((this._wServiceCounterName != value))
+				{
+					this._wServiceCounterName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelatedRidByNo", DbType="VarChar(30)")]
+		public string wRelatedRidByNo
+		{
+			get
+			{
+				return this._wRelatedRidByNo;
+			}
+			set
+			{
+				if ((this._wRelatedRidByNo != value))
+				{
+					this._wRelatedRidByNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReqAgentCode_Display", DbType="NVarChar(30)")]
+		public string wReqAgentCode_Display
+		{
+			get
+			{
+				return this._wReqAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wReqAgentCode_Display != value))
+				{
+					this._wReqAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStaff", DbType="VarChar(15)")]
+		public string wStaff
+		{
+			get
+			{
+				return this._wStaff;
+			}
+			set
+			{
+				if ((this._wStaff != value))
+				{
+					this._wStaff = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStaffName", DbType="NVarChar(30)")]
+		public string wStaffName
+		{
+			get
+			{
+				return this._wStaffName;
+			}
+			set
+			{
+				if ((this._wStaffName != value))
+				{
+					this._wStaffName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
+		public System.Nullable<int> wRecordCount
+		{
+			get
+			{
+				return this._wRecordCount;
+			}
+			set
+			{
+				if ((this._wRecordCount != value))
+				{
+					this._wRecordCount = value;
 				}
 			}
 		}

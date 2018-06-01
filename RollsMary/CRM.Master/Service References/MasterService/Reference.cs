@@ -30788,6 +30788,12 @@ namespace CRM.Master.MasterService {
         private string wServiceCounterNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStaffField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStaffNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -31054,6 +31060,32 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wServiceCounterNameField, value) != true)) {
                     this.wServiceCounterNameField = value;
                     this.RaisePropertyChanged("wServiceCounterName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStaff {
+            get {
+                return this.wStaffField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStaffField, value) != true)) {
+                    this.wStaffField = value;
+                    this.RaisePropertyChanged("wStaff");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStaffName {
+            get {
+                return this.wStaffNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStaffNameField, value) != true)) {
+                    this.wStaffNameField = value;
+                    this.RaisePropertyChanged("wStaffName");
                 }
             }
         }
