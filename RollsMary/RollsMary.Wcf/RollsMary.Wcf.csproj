@@ -357,6 +357,7 @@
     <Content Include="ExcelTemplate\ReturnMCommSetRPT.xlsx" />
     <Content Include="ExcelTemplate\RptVIPUsage - Copy.xlsx" />
     <Content Include="ExcelTemplate\RptAgentFollowHistory.xlsx" />
+    <Content Include="ExcelTemplate\ExMDVIPFOLLOWACTIONDTL_Template.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

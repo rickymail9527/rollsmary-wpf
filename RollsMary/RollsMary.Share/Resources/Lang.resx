@@ -27442,5 +27442,11 @@
  <data name="typeUCAGENTAPPOINTDINNER_Core" xml:space="preserve">
     <value>修改指定飯局資料</value>
   </data>
+  <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
+    <value>VIP跟進人員批量編輯</value>
+  </data>
+  <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
+    <value>VIP跟進人員批量管理</value>
+  </data>
 
 </root>

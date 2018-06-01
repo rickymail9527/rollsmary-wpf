@@ -172,6 +172,8 @@
     <Compile Include="ViewModel\AgentAppointDinnerViewModel.cs" />
     <Compile Include="ViewModel\MDAgentInfoDtlViewModel.cs" />
     <Compile Include="ViewModel\MDAgentInfoViewModel.cs" />
+    <Compile Include="ViewModel\MDVIPAgentFollowActionDtlViewModel.cs" />
+    <Compile Include="ViewModel\MDVIPAgentFollowActionViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewUsrModel.cs" />
     <Compile Include="ViewModel\RoleTargetDtlViewModel.cs" />
@@ -190,6 +192,12 @@
     </Compile>
     <Compile Include="View\MDAgentInfoView.xaml.cs">
       <DependentUpon>MDAgentInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MDVIPAgentFollowActionDtlView.xaml.cs">
+      <DependentUpon>MDVIPAgentFollowActionDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MDVIPAgentFollowActionView.xaml.cs">
+      <DependentUpon>MDVIPAgentFollowActionView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ReturnMCommisionSettingUsrView.xaml.cs">
       <DependentUpon>ReturnMCommisionSettingUsrView.xaml</DependentUpon>
@@ -714,6 +722,14 @@
     <Page Include="View\MDAgentInfoView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MDVIPAgentFollowActionDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MDVIPAgentFollowActionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\ReturnMCommisionSettingUsrView.xaml">
       <Generator>MSBuild:Compile</Generator>
