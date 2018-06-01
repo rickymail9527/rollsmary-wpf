@@ -2932,7 +2932,9 @@ namespace RollsMary.Marketing.ViewModel {
         private void OnGetAgentMDInfoCommand() {
             //string _IDNo = GetEAgentMDInfoRst.wIDNo;
 
-            SetLinkAgentMD("N");
+            //SetLinkAgentMD("N");
+            OnGetInfoByID();
+
         }
 
         public override void Run_ApproveCommand() {
