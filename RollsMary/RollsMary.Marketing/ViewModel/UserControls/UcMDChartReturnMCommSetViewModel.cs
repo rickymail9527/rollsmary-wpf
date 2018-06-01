@@ -24,6 +24,11 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             if (_UcChartXYStackedBarViewModel_ReturnMCommission_Month != null) {
                 _UcChartXYStackedBarViewModel_ReturnMCommission_Month.Cleanup();
             }
+
+            if (_UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth != null) {
+                _UcChartXYStackedBarViewModel_ReturnMCommission_CurrentMonth.Cleanup();
+            }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<UcMDChartReturnMCommSetViewModel>(TypeKey);

@@ -285,8 +285,10 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private void SetAgentVMAgentCode (string pAgentCodeIn) {
-            UcAgentVM.wAgentCodeIn = pAgentCodeIn;
-            RaisePropertyChanged("UcAgentVM");
+            if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
+                UcAgentVM.wAgentCodeIn = pAgentCodeIn;
+                RaisePropertyChanged("UcAgentVM");
+            }
 
         }
 
