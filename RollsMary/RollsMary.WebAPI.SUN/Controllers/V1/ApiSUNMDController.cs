@@ -1,4 +1,5 @@
 ﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
 using RollsMary.Share;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.WebAPI.SUN.DataContext;
@@ -1151,5 +1152,84 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return Json(_rp);
         }
+
+        [HttpPost]
+        public JsonResult<GetCurActiveRollTranV2Rp> GetCurActiveRollTranV2(string pData) {
+
+            GetCurActiveRollTranV2Rt _rt = JsonConvert.DeserializeObject<GetCurActiveRollTranV2Rt>(pData);
+            GetCurActiveRollTranV2Rp _rp = new GetCurActiveRollTranV2Rp();
+
+            try {
+                _rp.wLst = new List<GetCurActiveRollTranDataModel>();
+                List<SUNMD_GetCurActiveRollTranV2Result> _lst = new List<SUNMD_GetCurActiveRollTranV2Result>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    _lst = _dc.SUNMD_GetCurActiveRollTranV2(_rt.pAgentCodeIn, _rt.pLatitude, _rt.pLongitude).ToList();
+                }
+                if (_lst.Any()) {
+                    _lst.ForEach(e => _rp.wLst.Add(e.CastWithPropertyNames<GetCurActiveRollTranDataModel>()));
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        [HttpPost]
+        public JsonResult<SetProcessMDContactNotesV2Rp> SetProcessMDContactNotesV2([FromBody] SetProcessMDContactNotesV2Rt pRt) {
+            SetProcessMDContactNotesV2Rp _rp = new SetProcessMDContactNotesV2Rp();
+            _rp.result = new SetTripEventResultModel();
+
+            string _msg = "";
+            int? _errCode = 0;
+
+            SUNMD_SetProcessMDContactNotesV2Result _rtn = new SUNMD_SetProcessMDContactNotesV2Result();
+
+            List<SetMDContactNotesDataV2Model> _wHeader = new List<SetMDContactNotesDataV2Model>();
+            _wHeader.Add(pRt.wHeader);
+
+            List<MDContactNoteDtlDataModel> _wDtl = new List<MDContactNoteDtlDataModel>();
+            _wDtl.AddRange(pRt.wDtl);
+
+            if (!ModelState.IsValid) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    XElement pXML = null;
+                    XElement pDtlXML = null;
+                    string _pXMLStr = Transform.ToXML<SetMDContactNotesDataV2Model>(_wHeader).InnerXml;
+                    string _pDtlXMLStr = Transform.ToXML<MDContactNoteDtlDataModel>(_wDtl).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    pDtlXML = XElement.Parse(_pDtlXMLStr);
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                        _rtn = _dc.SUNMD_SetProcessMDContactNotesV2(pXML, pDtlXML, ref _errCode, ref _msg).FirstOrDefault();
+                    }
+
+                    _rp.result.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
+                    _rp.wCode = _errCode ?? 0;
+                    _rp.wSuccess = _errCode == 0 ? true : false;
+                    _rp.wMessage = _msg;
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
     }
+
+
+
 }

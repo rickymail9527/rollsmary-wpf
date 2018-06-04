@@ -108,7 +108,15 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string pAgentCodeIn { get; set; }
     }
+    public class GetCurActiveRollTranV2Rt {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string pAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "latitude")]
+        public decimal pLatitude { get; set; }
+        [JsonProperty(PropertyName = "longitude")]
+        public decimal pLongitude { get; set; }
 
+    }
     public class GetMDContactNotesByRowIDRt {
         [JsonProperty(PropertyName = "rollTranNo")]
         public string pRollTranNo { get; set; }
@@ -121,6 +129,15 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "wMDContactNote")]
         public SetMDContactNotesDataModel wHeader { get; set; }
+
+        [JsonProperty(PropertyName = "wMDContactNoteDtl")]
+        public List<MDContactNoteDtlDataModel> wDtl { get; set; }
+    }
+
+    public class SetProcessMDContactNotesV2Rt {
+
+        [JsonProperty(PropertyName = "wMDContactNote")]
+        public SetMDContactNotesDataV2Model wHeader { get; set; }
 
         [JsonProperty(PropertyName = "wMDContactNoteDtl")]
         public List<MDContactNoteDtlDataModel> wDtl { get; set; }
@@ -477,6 +494,11 @@ namespace RollsMary.WebAPI.SUN.Models {
         public List<GetCurActiveRollTranDataModel> wLst { get; set; }
     }
 
+    public class GetCurActiveRollTranV2Rp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public List<GetCurActiveRollTranDataModel> wLst { get; set; }
+    }
+
     public class GetMDContactNoteOptionListRp : SUNMDApiResponseBase {
         [JsonProperty(PropertyName = "Followby")]
         public List<MDContactNoteOptionModel> wFlst { get; set; }
@@ -491,6 +513,11 @@ namespace RollsMary.WebAPI.SUN.Models {
     }
 
     public class SetProcessMDContactNotesRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public SetTripEventResultModel result { get; set; }
+    }
+
+    public class SetProcessMDContactNotesV2Rp : SUNMDApiResponseBase {
         [JsonProperty(PropertyName = "result")]
         public SetTripEventResultModel result { get; set; }
     }
@@ -920,6 +947,44 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wOnsitePublicIP { get; set; }
 
     }
+
+    public class SetMDContactNotesDataV2Model {
+        [JsonProperty(PropertyName = "RowID")]
+        public long? RowID { get; set; }
+        //[JsonProperty(PropertyName = "wAgentType")]
+        //public string wAgentType { get; set; }
+        [JsonProperty(PropertyName = "wRollTranNo")]
+        public string wTranNo { get; set; }
+        [JsonProperty(PropertyName = "wContactRemark")]
+        public string wContactRemark { get; set; }
+        [JsonProperty(PropertyName = "wOnSiteRemark")]
+        public string wOnSiteRemark { get; set; }
+        //[JsonProperty(PropertyName = "wFieldIdentity")]
+        //public string wFieldIdentity { get; set; }
+        [JsonProperty(PropertyName = "wOnSiteContactBy")]
+        public long? wOnSiteContactBy { get; set; }
+        [JsonProperty(PropertyName = "wFollowBy")]
+        public long? wMDFollowBy { get; set; }
+        [JsonProperty(PropertyName = "wUpdBy")]
+        public long wMDUpdBy { get; set; }
+
+        [JsonProperty(PropertyName = "wPublicIP")]
+        public string wPublicIP { get; set; }
+        [JsonProperty(PropertyName = "wOnsitePublicIP")]
+        public string wOnsitePublicIP { get; set; }
+
+        [JsonProperty(PropertyName = "wLatitude")]
+        public string wLatitude { get; set; }
+        [JsonProperty(PropertyName = "wOnSiteLatitude")]
+        public string wOnSiteLatitude { get; set; }
+
+        [JsonProperty(PropertyName = "wLongitude")]
+        public string wLongitude { get; set; }
+        [JsonProperty(PropertyName = "wOnSiteLongitude")]
+        public string wOnSiteLongitude { get; set; }
+
+    }
+
 
     public class AgentModel {
         [JsonProperty(PropertyName = "agentCodeIn")]
