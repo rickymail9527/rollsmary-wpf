@@ -17,5 +17,9 @@ namespace RollsMary.Share.IM.Service {
         GetUserRoomRp GetUserRoom(GetUserRoomRt pRt);
 
         EditMessageRp EditMessage(EditMessageRt pRt);
+
+        GetChatFilesRp GetChatFiles(GetChatFilesRt pRt);
+
+        SetChatFilesRp SetChatFiles(SetChatFilesRt pRt);
     }
 }

@@ -1,7 +1,9 @@
-﻿using RollsMary.Base.ViewModel;
+﻿
+using RollsMary.Share.IM.ViewModel;
 using System;
-using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace RollsMary.Share.IM.Model {
     public class MessageModel : MvvmObserver {
@@ -9,6 +11,8 @@ namespace RollsMary.Share.IM.Model {
             this.UserId = userId;
             this.MessageType = messageType;
         }
+
+        public Guid Key { get; set; }
 
         public string UserId { get; }
 
@@ -30,7 +34,13 @@ namespace RollsMary.Share.IM.Model {
 
         public string Message { get; set; }
 
-        public Image Image { get; set; }
+        public FlowDocument MessageDoc { get; set; }
+
+        private BitmapSource __image;
+        public BitmapSource Image {
+            get { return __image; }
+            set { SetValue(ref __image, value); }
+        }
     }
 
     public enum MessageType : byte {

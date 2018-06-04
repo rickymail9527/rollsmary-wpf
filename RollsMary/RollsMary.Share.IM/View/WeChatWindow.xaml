@@ -2,15 +2,20 @@
     x:Class="RollsMary.Share.IM.View.WeChatWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cmd="clr-namespace:GalaSoft.MvvmLight.Command;assembly=GalaSoft.MvvmLight.Platform"
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:helper="clr-namespace:RollsMary.Share.IM.Helper"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-    xmlns:login="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:lang="clr-namespace:RollsMary.Share.IM.Resources"
+    xmlns:local="clr-namespace:RollsMary.Share.IM.Behavior"
+    xmlns:login="clr-namespace:RollsMary.Share.IM.Model"
+    xmlns:uc="clr-namespace:RollsMary.Share.IM.UserControl"
     Title="WeChat"
     Width="600"
     Height="450"
     HorizontalAlignment="Right"
     VerticalAlignment="Bottom"
+    AllowDrop="True"
     AllowsTransparency="True"
     Background="Transparent"
     FontSize="14"
@@ -20,16 +25,31 @@
         <i:EventTrigger EventName="Loaded">
             <ei:CallMethodAction MethodName="Window_Loaded" TargetObject="{Binding}" />
         </i:EventTrigger>
+        <i:EventTrigger EventName="Drop">
+            <ei:CallMethodAction MethodName="Window_Drop" TargetObject="{Binding}" />
+        </i:EventTrigger>
+        <i:EventTrigger EventName="DragEnter">
+            <ei:CallMethodAction MethodName="Window_DragEnter" TargetObject="{Binding}" />
+        </i:EventTrigger>
+        <i:EventTrigger EventName="DragOver">
+            <ei:CallMethodAction MethodName="Window_DragEnter" TargetObject="{Binding}" />
+        </i:EventTrigger>
         <i:EventTrigger EventName="MouseLeftButtonDown">
             <ei:CallMethodAction MethodName="DragMove" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
         </i:EventTrigger>
+        <!--<i:EventTrigger EventName="Drop">
+            <cmd:EventToCommand Command="{Binding ItemsDroppedCommand}" PassEventArgsToCommand="True" />
+        </i:EventTrigger>-->
     </i:Interaction.Triggers>
     <Window.Resources>
+
         <ResourceDictionary>
+
             <ResourceDictionary.MergedDictionaries>
+
                 <ResourceDictionary Source="/RollsMary.Share.IM;component/View/ShareSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
-
+            <helper:FlowDocumentToXamlConverter x:Key="flowDocumentConverter" />
             <SolidColorBrush x:Key="Window.Background" Color="#FFF2F2F2" />
             <SolidColorBrush x:Key="Window.TitleBackground" Color="#FF2CA2DD" />
             <SolidColorBrush x:Key="SendButton.Background" Color="#FF2BBF60" />
@@ -82,7 +102,7 @@
             <RowDefinition Height="40" />
             <RowDefinition Height="*" />
             <RowDefinition Height="2" />
-            <RowDefinition Height="Auto" MinHeight="80" MaxHeight="200" />
+            <RowDefinition Height="100" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <!--  Header  -->
@@ -139,15 +159,62 @@
                             </Setter.Value>
                         </Setter>
                     </Style>
+                    <Style x:Key="ReadOnlyRichTextBoxStyle" TargetType="{x:Type RichTextBox}">
+                        <Setter Property="Margin" Value="0" />
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="BorderThickness" Value="0" />
+                        <Setter Property="IsReadOnly" Value="True" />
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type TextBoxBase}">
+                                    <Border
+                                        x:Name="border"
+                                        Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        SnapsToDevicePixels="True">
+                                        <ScrollViewer
+                                            x:Name="PART_ContentHost"
+                                            Background="Transparent"
+                                            Focusable="False"
+                                            HorizontalScrollBarVisibility="Hidden"
+                                            VerticalScrollBarVisibility="Hidden" />
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsEnabled" Value="False">
+                                            <Setter TargetName="border" Property="Opacity" Value="0.56" />
+                                        </Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="border" Property="BorderBrush" Value="#FF7EB4EA" />
+                                        </Trigger>
+                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                            <Setter TargetName="border" Property="BorderBrush" Value="#FF569DE5" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
 
                     <ControlTemplate x:Key="MyMessageTemplate" TargetType="{x:Type ListBoxItem}">
-                        <DockPanel HorizontalAlignment="Right" Margin="32,4,4,4">
-                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                        <DockPanel Margin="32,4,4,4" HorizontalAlignment="Right">
+                            <StackPanel
+                                VerticalAlignment="Top"
+                                DockPanel.Dock="Right"
+                                Orientation="Horizontal">
                                 <TextBlock VerticalAlignment="Center" FontSize="14">
                                     <Run Text="{Binding UserName}" />
-                                    <TextBlock Foreground="White" Padding="4,2" Text="{Binding DeptCd}" Background="{Binding DeptColor}"/>
+                                    <TextBlock
+                                        Padding="4,2"
+                                        Background="{Binding DeptColor}"
+                                        Foreground="White"
+                                        Text="{Binding DeptCd}" />
                                 </TextBlock>
-                                <Ellipse Width="32" Height="32" Margin="4">
+                                <Ellipse
+                                    Width="32"
+                                    Height="32"
+                                    Margin="4">
                                     <Ellipse.Fill>
                                         <ImageBrush ImageSource="{Binding UserIcon}" Stretch="Uniform" />
                                     </Ellipse.Fill>
@@ -155,50 +222,74 @@
                             </StackPanel>
                             <Border
                                 MinHeight="40"
-                                Padding="4"
                                 Margin="0,0,8,0"
-                                CornerRadius="4"
-                                Background="{Binding BgColor, TargetNullValue={x:Static Colors.White}}">
+                                Padding="4"
+                                Background="{Binding BgColor, TargetNullValue={x:Static Colors.White}}"
+                                CornerRadius="4">
                                 <StackPanel>
                                     <TextBox Style="{StaticResource ReadOnlyTextBoxStyle}" Text="{Binding Message, Mode=OneWay}" />
+                                    <Image Source="{Binding Image}" Stretch="Uniform" />
+                                    <!--<uc:BindableRichTextBox BindableDocument="{Binding MessageDoc, Mode=OneWay}" Style="{StaticResource ReadOnlyRichTextBoxStyle}">
+                                        <uc:BindableRichTextBox.Resources>
+                                            <Style TargetType="{x:Type Paragraph}">
+                                                <Setter Property="Margin" Value="0" />
+                                            </Style>
+                                        </uc:BindableRichTextBox.Resources>
+                                    </uc:BindableRichTextBox>-->
                                     <TextBlock
-                                        Foreground="#FF4B515F"
-                                        TextAlignment="Right"
                                         Padding="0,4"
                                         FontSize="10"
-                                        Text="{Binding MessageDateTime, StringFormat='{}{0:MM/dd HH:mm}'}" />
+                                        Foreground="#FF4B515F"
+                                        Text="{Binding MessageDateTime, StringFormat='{}{0:MM/dd HH:mm}'}"
+                                        TextAlignment="Right" />
                                 </StackPanel>
                             </Border>
                         </DockPanel>
                     </ControlTemplate>
 
                     <ControlTemplate x:Key="OtherMessageTemplate" TargetType="{x:Type ListBoxItem}">
-                        <DockPanel HorizontalAlignment="Left" Margin="4,4,32,4">
-                            <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
-                                <Ellipse Width="32" Height="32" Margin="4">
+                        <DockPanel Margin="4,4,32,4" HorizontalAlignment="Left">
+                            <StackPanel VerticalAlignment="Top" Orientation="Horizontal">
+                                <Ellipse
+                                    Width="32"
+                                    Height="32"
+                                    Margin="4">
                                     <Ellipse.Fill>
                                         <ImageBrush ImageSource="{Binding UserIcon}" Stretch="Uniform" />
                                     </Ellipse.Fill>
                                 </Ellipse>
                                 <TextBlock VerticalAlignment="Center" FontSize="14">
-                                    <TextBlock Foreground="White" Padding="4,2" Text="{Binding DeptCd}" Background="{Binding DeptColor}"/>
+                                    <TextBlock
+                                        Padding="4,2"
+                                        Background="{Binding DeptColor}"
+                                        Foreground="White"
+                                        Text="{Binding DeptCd}" />
                                     <Run Text="{Binding UserName}" />
                                 </TextBlock>
                             </StackPanel>
                             <Border
                                 MinHeight="40"
-                                Padding="4"
                                 Margin="8,0,0,0"
-                                CornerRadius="4"
-                                Background="{Binding BgColor, TargetNullValue={x:Static Colors.White}}">
+                                Padding="4"
+                                Background="{Binding BgColor, TargetNullValue={x:Static Colors.White}}"
+                                CornerRadius="4">
                                 <StackPanel>
                                     <TextBox Style="{StaticResource ReadOnlyTextBoxStyle}" Text="{Binding Message, Mode=OneWay}" />
+                                    <Image Source="{Binding Image}" Stretch="Uniform" />
+                                    <!--<uc:BindableRichTextBox BindableDocument="{Binding MessageDoc, Mode=OneWay}" Style="{StaticResource ReadOnlyRichTextBoxStyle}">
+                                        <uc:BindableRichTextBox.Resources>
+                                            <Style TargetType="{x:Type Paragraph}">
+                                                <Setter Property="Margin" Value="0" />
+                                            </Style>
+                                        </uc:BindableRichTextBox.Resources>
+                                    </uc:BindableRichTextBox>-->
+
                                     <TextBlock
-                                        Foreground="#FF4B515F"
-                                        TextAlignment="Right"
                                         Padding="0,4"
                                         FontSize="10"
-                                        Text="{Binding MessageDateTime, StringFormat='{}{0:MM/dd HH:mm}'}" />
+                                        Foreground="#FF4B515F"
+                                        Text="{Binding MessageDateTime, StringFormat='{}{0:MM/dd HH:mm}'}"
+                                        TextAlignment="Right" />
                                 </StackPanel>
                             </Border>
                         </DockPanel>
@@ -242,7 +333,10 @@
                 </ListBox.Resources>
             </ListBox>
         </ScrollViewer>
-        <GridSplitter Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+        <GridSplitter
+            Grid.Row="2"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch" />
         <!--  Message Input  -->
         <Border
             Grid.Row="3"
@@ -250,10 +344,67 @@
             Background="{StaticResource Window.Background}"
             BorderBrush="LightGray"
             BorderThickness="0,1,0,0">
-            <TextBox Name="MessageContent" FontSize="14" TextWrapping="Wrap">
+
+            <!--<uc:BindableRichTextBox
+                x:Name="MessageContent"
+                Margin="0"
+                Padding="0"
+                BindableDocument="{Binding InputDocument, Mode=TwoWay}"
+                BorderThickness="0"
+                VerticalScrollBarVisibility="Auto">
+                <uc:BindableRichTextBox.Resources>
+                    <Style TargetType="{x:Type Paragraph}">
+                        <Setter Property="Margin" Value="0" />
+                    </Style>
+                </uc:BindableRichTextBox.Resources>
                 <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="PreviewDragEnter">
+                        <ei:CallMethodAction MethodName="Window_DragEnter" TargetObject="{Binding}" />
+                    </i:EventTrigger>
+                    <i:EventTrigger EventName="PreviewDragOver">
+                        <ei:CallMethodAction MethodName="Window_DragEnter" TargetObject="{Binding}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </uc:BindableRichTextBox>-->
+
+
+            <TextBox
+                Name="MessageContent"
+                AllowDrop="True"
+                FontSize="14"
+                Text="{Binding InputMessage, UpdateSourceTrigger=PropertyChanged}"
+                TextWrapping="Wrap">
+
+                <i:Interaction.Behaviors>
+                    <local:TextBoxClipboardBehavior />
+                </i:Interaction.Behaviors>
+                <TextBox.Background>
+                    <ImageBrush
+                        AlignmentX="Right"
+                        ImageSource="{Binding Photo}"
+                        Stretch="Uniform" />
+                </TextBox.Background>
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="PreviewDrop">
+                        <ei:CallMethodAction MethodName="Window_Drop" TargetObject="{Binding}" />
+                    </i:EventTrigger>
+                    <i:EventTrigger EventName="PreviewDragEnter">
+                        <ei:CallMethodAction MethodName="Window_DragEnter" TargetObject="{Binding}" />
+                    </i:EventTrigger>
+                    <i:EventTrigger EventName="PreviewDragOver">
+                        <ei:CallMethodAction MethodName="Window_DragEnter" TargetObject="{Binding}" />
+                    </i:EventTrigger>
+                    <ei:KeyTrigger
+                        Key="Return"
+                        FiredOn="KeyUp"
+                        Modifiers="Ctrl">
+                        <i:CallMethodAction MethodName="NewLine" TargetObject="{Binding}" />
+                    </ei:KeyTrigger>
                     <ei:KeyTrigger Key="Return" FiredOn="KeyUp">
-                        <i:CallMethodAction MethodName="SendMessage" Parameter="{Binding ElementName=MessageContent, Path=Text}" TargetObject="{Binding}" />
+                        <i:CallMethodAction
+                            MethodName="SendMessage"
+                            Parameter="{Binding ElementName=MessageContent, Path=Text}"
+                            TargetObject="{Binding}" />
                     </ei:KeyTrigger>
                     <ei:KeyTrigger Key="Return" FiredOn="KeyUp">
                         <ei:ChangePropertyAction PropertyName="Text" TargetObject="{Binding ElementName=MessageContent}" />
@@ -276,26 +427,48 @@
             </TextBox>
         </Border>
         <!--  Send Control  -->
-        <Border Grid.Row="4" Background="{StaticResource Window.Background}" CornerRadius="0,0,4,4">
-            <Button
-                Width="80"
-                Height="32"
-                Margin="0,2,8,4"
-                HorizontalAlignment="Right"
-                Background="{StaticResource SendButton.Background}"
-                Content="{x:Static lang:Lang.global_btnSend}"
-                Foreground="White"
-                Style="{StaticResource StandardButtonStyle}">
-                <i:Interaction.Triggers>
-                    <i:EventTrigger EventName="Click">
-                        <i:CallMethodAction MethodName="SendMessage" Parameter="{Binding ElementName=MessageContent, Path=Text}" TargetObject="{Binding}" />
-                    </i:EventTrigger>
-                    <i:EventTrigger EventName="Click">
-                        <ei:ChangePropertyAction PropertyName="Text" TargetObject="{Binding ElementName=MessageContent}" />
-                        <ei:CallMethodAction MethodName="ScrollToEnd" TargetObject="{Binding ElementName=MessageHistory}" />
-                    </i:EventTrigger>
-                </i:Interaction.Triggers>
-            </Button>
+        <Border
+            Grid.Row="4"
+            Background="{StaticResource Window.Background}"
+            CornerRadius="0,0,4,4">
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                <Button
+                    Height="32"
+                    MinWidth="80"
+                    Margin="0,4,8,2"
+                    Background="{StaticResource SendButton.Background}"
+                    Content="{x:Static lang:Lang.global_btnUploadImage}"
+                    Foreground="White"
+                    Style="{StaticResource StandardButtonStyle}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Click">
+                            <i:CallMethodAction MethodName="UploadImage" TargetObject="{Binding}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </Button>
+                <Button
+                    Width="80"
+                    Height="32"
+                    Margin="0,2,8,4"
+                    Background="{StaticResource SendButton.Background}"
+                    Content="{x:Static lang:Lang.global_btnSend}"
+                    Foreground="White"
+                    Style="{StaticResource StandardButtonStyle}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Click">
+                            <i:CallMethodAction
+                                MethodName="SendMessage"
+                                Parameter="{Binding ElementName=MessageContent, Path=Text}"
+                                TargetObject="{Binding}" />
+                        </i:EventTrigger>
+                        <i:EventTrigger EventName="Click">
+                            <ei:ChangePropertyAction PropertyName="Text" TargetObject="{Binding ElementName=MessageContent}" />
+                            <ei:CallMethodAction MethodName="ScrollToEnd" TargetObject="{Binding ElementName=MessageHistory}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </Button>
+            </StackPanel>
+
         </Border>
     </Grid>
 </Window>

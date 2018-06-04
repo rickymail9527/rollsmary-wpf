@@ -15,5 +15,8 @@ namespace CRM.Data.RequestModels.IM {
 
         [DataMember]
         public string pUserId { get; set; }
+
+        [DataMember]
+        public string pDept { get; set; }
     }
 }
