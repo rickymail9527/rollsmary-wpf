@@ -48122,6 +48122,9 @@ namespace RollsMary.Agent.AgentService {
         private string wAgentTeamNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wRecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStarField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -48211,6 +48214,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wAgentTeamNameField, value) != true)) {
                     this.wAgentTeamNameField = value;
                     this.RaisePropertyChanged("wAgentTeamName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wRecordCount {
+            get {
+                return this.wRecordCountField;
+            }
+            set {
+                if ((this.wRecordCountField.Equals(value) != true)) {
+                    this.wRecordCountField = value;
+                    this.RaisePropertyChanged("wRecordCount");
                 }
             }
         }
