@@ -133,7 +133,8 @@ namespace CRM.Inventory.ViewModel {
             try {
 
                 GetItemCategoryRt _rt = new GetItemCategoryRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetItemCategoryRp _u = _repository.GetItemCategory(_rt);
                 if (_u.msg == "OK") {
@@ -199,6 +200,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = ItemCategoryResultData;
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetItemCategoryRp _rp = _repository.SetItemCategory(_rt);
                 if (!_rp.msg.Equals("OK")) {

@@ -21,7 +21,6 @@
                 <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
                 <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
                 <providers:FerryTicketsServiceCounterSuggestionProvider x:Key="ServiceCounterSuggestionProvider" />
-                <providers:FerryRouteSuggestionProvider x:Key="FerryRouteSuggestionProvider" />
                 <DataTemplate x:Key="AutoTemplate">
                     <Grid>
                         <TextBlock Text="{Binding Path=Title}" />
@@ -130,7 +129,7 @@
                                 DisplayMember="Title"
                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                 MaxLength="50"
-                                Provider="{StaticResource ResourceKey=FerryRouteSuggestionProvider}"
+                                Provider="{Binding FerryRouteSuggestionProvider, Mode=OneWay,IsAsync=True}"
                                 Text="{Binding RouteName, Mode=TwoWay}"
                                 Watermark="">
                                 <editors:AutoCompleteTextBox.SelectedItem>

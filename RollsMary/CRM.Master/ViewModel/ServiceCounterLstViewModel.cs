@@ -12,6 +12,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -59,12 +60,13 @@ namespace CRM.Master.ViewModel {
 
                     LoadRegionData();
                     LoadHotelCode();
+                    LoadStatusData();
                     __spvm.SearchPanelModel.Add(
                        new SearchPanelModel {
                            pControl = SearchControl.UcList1,
                            pUcList_ItemListName = Lang.wDefaultHotelCode,
                            pVisibility = true,
-                           pSeq = 1,
+                           pSeq = 2,
                            pParentPanel = ParentPanel.NormalPanel,
                            pUcList_ItemList = HotelCodeLst.ToList(),
                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -76,7 +78,7 @@ namespace CRM.Master.ViewModel {
                            pControl = SearchControl.UcList2,
                            pUcList_ItemListName = Lang.wRegion,
                            pVisibility = true,
-                           pSeq = 2,
+                           pSeq = 1,
                            pParentPanel = ParentPanel.NormalPanel,
                            pUcList_ItemList = RegionLst.ToList(),
                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -103,9 +105,17 @@ namespace CRM.Master.ViewModel {
                           pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                           pUcList_ShowType = UcListShowType.ComboBox
                       });
+
+                    __spvm.UcList2VM.PropertyChanged -= UcList2VM_PropertyChanged;
+                    __spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
                 }
                 return __spvm;
             }
+        }
+        private void UcList2VM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            __key2 = __spvm.UcList2VM.Key;
+            LoadHotelCode();
+            __spvm.UcList1VM.ItemList = HotelCodeLst.ToList();
         }
 
         private string __statusKey3 = " ";
@@ -202,7 +212,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadServiceCounterData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadServiceCounterData();
+                    }
+
                     break;
             }
         }
@@ -219,18 +234,21 @@ namespace CRM.Master.ViewModel {
         private void LoadHotelCode() {
             ObservableCollection<Option> _hotelCodeList = new ObservableCollection<Option>();
             _hotelCodeList.Add(new Option { Title = string.Empty, Key = "0" });
-            if (SysInfo.Hotel != null && SysInfo.Hotel.Count > 0) {
-                foreach (HotelModel result in SysInfo.Hotel.ToList())
-                    if (LoginInfo.wUsrSysLang.ToLower() == "en-gb") {
-                        _hotelCodeList.Add(new Option { Title = result.wEName, Key = result.wCName.ToString() });
-                    } else {
-                        _hotelCodeList.Add(new Option { Title = result.wCName, Key = result.wCName.ToString() });
-                    }
+
+            if (!string.IsNullOrEmpty(__key2)) {
+                var _list = CRM.Share.Global.OptionLst.HotelLst.GetHotelLst()?.Where(item => item.wDescr == __key2);
+                if (_list != null)
+                    _hotelCodeList.AddRange(_list);
+
+                HotelCodeLst = _hotelCodeList;
+            } else {
+                HotelCodeLst = _hotelCodeList;
             }
-            HotelCodeLst = _hotelCodeList;
+
+        }
+        private void LoadStatusData() {
             StatusLst = Helper.Utils.GetLookupList("COMMON_STATUS");
         }
-
         private void LoadRegionData() {
             IsBusy = true;
             try {
@@ -251,7 +269,8 @@ namespace CRM.Master.ViewModel {
                     pName = string.IsNullOrEmpty(__txt1) ? "" : __txt1,
                     pStatus = string.IsNullOrWhiteSpace(__statusKey3) ? ' ' : __statusKey3.ToCharArray()[0],
                     bPageNum = __ucPagerVM.PageNum,
-                    bPageSize = __ucPagerVM.PageSize
+                    bPageSize = __ucPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetServiceCounterRp _u = await __repository.GetServiceCounterAsync(_rt);
                 if (_u.msg == "OK") {
@@ -350,6 +369,7 @@ namespace CRM.Master.ViewModel {
                 ParamIn.bActionType = ActionType.DELETE;
 
                 ActionStrCounterRt _rt = new ActionStrCounterRt();
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pResult = _actionResult;
                 _rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -357,6 +377,10 @@ namespace CRM.Master.ViewModel {
                 ActionStrCounterRp _rp = __repository.ActionServiceCounter(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Service Counter Details", ParamIn.bActionType.ToString(), _rp.msg));
+                } else {
+                    //当服務櫃臺有更新，則要重新Load 服務櫃臺
+                    CRM.Share.Global.OptionLst.ServiceCounterLst.ClearServiceCounterLst();
+
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Delete", ex.Message));
@@ -375,7 +399,8 @@ namespace CRM.Master.ViewModel {
 
         private SetServiceCounterContactResult[] SetServiceCounterContacts(long pStrCounterId) {
             GetServiceCounterContactRp _u = __repository.GetServiceCounterContact(new GetServiceCounterContactRt {
-                wSeriverCounterRid = pStrCounterId
+                wSeriverCounterRid = pStrCounterId,
+                bIp = LoginInfo.wCurrentIp
             });
 
             List<SetServiceCounterContactResult> _pLst = new List<SetServiceCounterContactResult>();
@@ -410,7 +435,8 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            LoadServiceCounterData();
+            //LoadServiceCounterData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -423,26 +449,18 @@ namespace CRM.Master.ViewModel {
 
             CreatePopup(typeof(ServiceCounterDtlView), "", _param, true, ActionType.UPDATE);
 
-            LoadServiceCounterData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __key1 = "";
-            __key2 = "";
-            __txt1 = "";
-            __statusKey3 = " ";
-
-            LoadServiceCounterData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
 
             __key1 = __spvm.UcList1VM.Key;
             __key2 = __spvm.UcList2VM.Key;

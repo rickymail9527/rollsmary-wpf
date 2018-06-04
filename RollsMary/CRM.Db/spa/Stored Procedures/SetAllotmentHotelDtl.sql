@@ -106,11 +106,11 @@ BEGIN
 						);
 			END;
 
-			IF @sAllotmentGroupId>0
+			/*IF @sAllotmentGroupId>0
 			BEGIN
 				DECLARE @errorMessage VARCHAR(100)= (SELECT TOP 1 wName FROM dbo.mAllotmentGroup WHERE RowID=@sAllotmentGroupId);
 				RAISERROR (@errorMessage,16,5);
-			END
+			END*/
 
 			IF @sIsSpecialPeriodDate='Y'
 			BEGIN
@@ -119,7 +119,29 @@ BEGIN
 					FROM (SELECT * FROM dbo.eAllotmentHotel WHERE wStatus='A' AND wIsSpecialDate='N'
 						AND wRoomRid IN (SELECT TOP 1 wRoomRid FROM dbo.eAllotmentHotel WHERE RowID=@pAllotmentHotelRid)) ALTN
 					INNER JOIN dbo.eAllotmentHotelDtl ALTDN ON ALTDN.wAllotmentHotelRid=ALTN.RowID) x;
-			
+			    
+                /*IF (SELECT COUNT(1)
+                  FROM dbo.eAllotmentHotelDaily DLY
+                  INNER JOIN  dbo.eHotelCheckIn AS e ON DLY.wRoomRid = e.wRoomRid AND DLY.wAllotmentGroupRid = e.wAllotmentGroupRid  AND DLY.wDate = e.wBookingDate AND e.wStatus = 'A' 
+                  INNER JOIN dbo.eBookingRoom AS room ON e.wRoomBookingRid=room.RowID AND room.wBookingStatus !='P' 
+				  INNER JOIN (SELECT * FROM dbo.eAllotmentHotel WHERE RowID=@pAllotmentHotelRid) ALT ON ALT.wRoomRid=DLY.wRoomRid                      
+				  INNER JOIN (SELECT * FROM dbo.eAllotmentHotelDtl DTL 
+                                       WHERE DTL.wAllotmentHotelRid = @pAllotmentHotelRid
+					                    AND DTL.wAllotmentGroupRid NOT IN (SELECT wAllotmentGroupRid FROM #sDataSet_SetAllotmentHotelDtl)
+				             ) ALTDTL ON ALTDTL.wAllotmentGroupRid=DLY.wAllotmentGroupRid
+				                      AND DLY.wDate BETWEEN ALT.wStartDate AND ALT.wEndDate
+				                      AND ALT.wIsSpecialDate = 'Y'
+				                      AND DLY.wIsCustomized = 'N'
+				                      AND ((DLY.wAllotmentGroupRid IN (SELECT wAllotmentGroupRid FROM #sNormalPeriodData WHERE wAllotmentGroupRid=DLY.wAllotmentGroupRid)
+							          AND (DLY.wDate < (SELECT TOP 1 wStartDate FROM #sNormalPeriodData WHERE wAllotmentGroupRid=DLY.wAllotmentGroupRid)
+								           OR DLY.wDate > (SELECT TOP 1 wEndDate FROM #sNormalPeriodData WHERE wAllotmentGroupRid=DLY.wAllotmentGroupRid)))
+                                           OR (DLY.wAllotmentGroupRid NOT IN (SELECT wAllotmentGroupRid FROM #sNormalPeriodData WHERE wAllotmentGroupRid=DLY.wAllotmentGroupRid)))                                   
+                 )>0
+                BEGIN
+                SET @pErrMsg=dbo.fnGetErroMsg('3001','zh-TW');
+                    THROW 50001, @pErrMsg, 1;
+                END;*/
+
 				UPDATE DLY
 					SET DLY.wStatus='T',
 						DLY.wUpdDt=dbo.fnUTC8Now(),
@@ -145,6 +167,29 @@ BEGIN
 			END
 			ELSE
 			BEGIN
+
+                /*IF (SELECT COUNT(1)
+                  FROM dbo.eAllotmentHotelDaily DLY
+                  INNER JOIN  dbo.eHotelCheckIn AS e ON DLY.wRoomRid = e.wRoomRid AND DLY.wAllotmentGroupRid = e.wAllotmentGroupRid  AND DLY.wDate = e.wBookingDate AND e.wStatus = 'A' 
+                  INNER JOIN dbo.eBookingRoom AS room ON e.wRoomBookingRid=room.RowID AND room.wBookingStatus !='P' 
+				  INNER JOIN (SELECT * FROM dbo.eAllotmentHotel WHERE RowID=@pAllotmentHotelRid)ALT ON ALT.wRoomRid=DLY.wRoomRid
+				  INNER JOIN (SELECT * FROM dbo.eAllotmentHotelDtl DTL
+								       WHERE DTL.wAllotmentHotelRid = @pAllotmentHotelRid
+								         AND DTL.wAllotmentGroupRid NOT IN (SELECT wAllotmentGroupRid FROM #sDataSet_SetAllotmentHotelDtl)
+                             ) ALTDTL ON ALTDTL.wAllotmentGroupRid=DLY.wAllotmentGroupRid 
+                                      AND DLY.wDate BETWEEN ALT.wStartDate AND CAST(DATEADD(DAY,-1,CAST(DATEADD(YEAR,1,ALT.wStartDate) AS DATE)) AS DATE)
+						              AND ALT.wIsSpecialDate='N'
+						              AND DLY.wIsCustomized = 'N'
+						              AND ((DLY.wAllotmentGroupRid IN (SELECT wAllotmentGroupRid FROM #sSpecialPeriodData WHERE wAllotmentGroupRid=DLY.wAllotmentGroupRid)
+							                AND (DLY.wDate < (SELECT TOP 1 wStartDate FROM #sSpecialPeriodData WHERE wAllotmentGroupRid=DLY.wAllotmentGroupRid) 
+                                            OR DLY.wDate > (SELECT TOP 1 wEndDate FROM #sSpecialPeriodData WHERE wAllotmentGroupRid=DLY.wAllotmentGroupRid)))
+							                OR (DLY.wAllotmentGroupRid NOT IN (SELECT wAllotmentGroupRid FROM #sSpecialPeriodData WHERE wAllotmentGroupRid=DLY.wAllotmentGroupRid)))                                   
+                 )>0
+                BEGIN
+                SET @pErrMsg=dbo.fnGetErroMsg('3001','zh-TW');
+                    THROW 50001, @pErrMsg, 1;
+                END;*/
+                           
 				UPDATE DLY
 				SET DLY.wStatus='T',
 					DLY.wUpdDt=dbo.fnUTC8Now(),
@@ -490,7 +535,7 @@ BEGIN
 						WHERE wHotelRid = (SELECT TOP 1 wHotelRid FROM dbo.eAllotmentHotel WHERE RowId = @pAllotmentHotelRid)
 						AND wRoomRid = (SELECT TOP 1 wRoomRid FROM dbo.eAllotmentHotel WHERE RowId = @pAllotmentHotelRid)
 						AND wStatus = 'A')
-			OR wDate > (SELECT DATEADD(DAY,-1, MAX(ISNULL(h.wEndDate, '9999-12-31'))) FROM dbo.eAllotmentHotel h INNER JOIN dbo.eAllotmentHotelDtl d ON d.wAllotmentHotelRid=h.RowID
+			OR wDate > (SELECT DATEADD(DAY,0, MAX(ISNULL(h.wEndDate, '9999-12-31'))) FROM dbo.eAllotmentHotel h INNER JOIN dbo.eAllotmentHotelDtl d ON d.wAllotmentHotelRid=h.RowID
 						WHERE wHotelRid = (SELECT TOP 1 wHotelRid FROM dbo.eAllotmentHotel WHERE RowId = @pAllotmentHotelRid)
 						AND wRoomRid = (SELECT TOP 1 wRoomRid FROM dbo.eAllotmentHotel WHERE RowId = @pAllotmentHotelRid)
 						AND wStatus = 'A')

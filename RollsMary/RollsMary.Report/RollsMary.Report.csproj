@@ -116,8 +116,13 @@
     <Compile Include="Helpers\CRMRptOptionLst\VoucherStatusLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\VoucherTypeLst.cs" />
     <Compile Include="Helpers\InsertMComboBox.cs" />
+    <Compile Include="Helpers\RptOptionLst\DeptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\EasyBetStatusOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\CustWinLossTranStatusOpLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RollTypeCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\TeamRoleLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\YesNoOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\WinLossPlayTypeLst.cs" />
     <Compile Include="Model\GetCRMReportLstResult.cs" />
     <Compile Include="Service References\CRMReportService\Reference.cs">
       <AutoGen>True</AutoGen>
@@ -382,6 +387,12 @@
     <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetReportListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetTeamListByUsrIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetTeamMemberList_MarketingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ReportService\RollsMary.Report.ReportService.OPDB_GetReportOperateCompOptLst_REPORTRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -422,21 +433,6 @@
     <WCFMetadataStorage Include="Service References\ReportService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\ReportService\ReportService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\ReportService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\ReportService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\ReportService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\CRMReportService\ReportService.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -447,6 +443,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\CRMReportService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ReportService\ReportService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ReportService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ReportService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ReportService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

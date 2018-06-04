@@ -13,10 +13,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// Summary description for AtRptSalarySummaryLocalComplex.
     /// </summary>
     public partial class AtRptSalaryStatement_CommAll : DataDynamics.ActiveReports.ActiveReport {
-		private List<GetRptLangResult> __LangList;
-		private string __LangCode = "zh-TW";
+        private List<GetRptLangResult> __LangList;
+        private string __LangCode = "zh-TW";
 
-		public AtRptSalaryStatement_CommAll() {
+        public AtRptSalaryStatement_CommAll() {
             //
             // Required for Windows Form Designer support
             //
@@ -25,14 +25,14 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.Document.Printer.PrinterName = "";
             this.PageSettings.Orientation = PageOrientation.Landscape;
             this.PageSettings.PaperKind = System.Drawing.Printing.PaperKind.A4;
-			this.PageSettings.Margins = new Margins((float)0.2, (float)0.2, (float)0.2, (float)0.2);
+            this.PageSettings.Margins = new Margins((float)0.2, (float)0.2, (float)0.2, (float)0.2);
 
 
-		}
+        }
 
         public void SetParam(List<GetRptLangResult> _LangList, string pLangCode) {
-			__LangList = _LangList;
-			__LangCode = pLangCode;
+            __LangList = _LangList;
+            __LangCode = pLangCode;
 
             if (pLangCode == "en-GB") {
                 tbTranditionalChinese.Text = "";
@@ -50,20 +50,20 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
 
             //Change OutputFormat by LangCode 
             ChangeOutputFormat(wAgentAll_RollOrg);
-			ChangeOutputFormat(wDnAgentAll_RollOrg);
-			ChangeOutputFormat(wAllAgent_RollOrg);
-			ChangeOutputFormat(wTotAgentC_RollOrg);
-			ChangeOutputFormat(wTotAgentS_RollOrg);
-			ChangeOutputFormat(wTotAllAgent_RollOrg);
-			ChangeOutputFormat(wTotalAgentAll_RollOrgHKD);
-			ChangeOutputFormat(wTotalDnAgentAll_RollOrgHKD);
-			ChangeOutputFormat(wTotalAllAgent_RollOrgHKD);
+            ChangeOutputFormat(wDnAgentAll_RollOrg);
+            ChangeOutputFormat(wAllAgent_RollOrg);
+            ChangeOutputFormat(wTotAgentC_RollOrg);
+            ChangeOutputFormat(wTotAgentS_RollOrg);
+            ChangeOutputFormat(wTotAllAgent_RollOrg);
+            ChangeOutputFormat(wTotalAgentAll_RollOrgHKD);
+            ChangeOutputFormat(wTotalDnAgentAll_RollOrgHKD);
+            ChangeOutputFormat(wTotalAllAgent_RollOrgHKD);
 
-			BindingLangList();
-		}
-		
-		private void ChangeOutputFormat(TextBox txb) {
-			if (txb == null || txb.Text == null) return;
+            BindingLangList();
+        }
+
+        private void ChangeOutputFormat(TextBox txb) {
+            if (txb == null || txb.Text == null) return;
             if (__LangCode == "en-GB") {
                 txb.OutputFormat = "#,##0(TenK);-#,##0(TenK)";
             } else if (__LangCode == "ko-KR") {
@@ -75,51 +75,55 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             }
         }
 
-		private void BindingLangList() {
-			txtTranditionalChinese.Text = __LangList.Where(w => w.wFieldName == "txtTranditionalChinese").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtSimplifiedChinese.Text = __LangList.Where(w => w.wFieldName == "txtSimplifiedChinese").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtEnglish.Text = __LangList.Where(w => w.wFieldName == "txtEnglish").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtKorean.Text = __LangList.Where(w => w.wFieldName == "txtKorean").Select(s => s.wValue).FirstOrDefault() ?? "";            
+        private void BindingLangList() {
+            txtTranditionalChinese.Text = __LangList.Where(w => w.wFieldName == "txtTranditionalChinese").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtSimplifiedChinese.Text = __LangList.Where(w => w.wFieldName == "txtSimplifiedChinese").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtEnglish.Text = __LangList.Where(w => w.wFieldName == "txtEnglish").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtKorean.Text = __LangList.Where(w => w.wFieldName == "txtKorean").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtJapanese.Text = __LangList.Where(w => w.wFieldName == "txtJapanese").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtThailand.Text = __LangList.Where(w => w.wFieldName == "txtThailand").Select(s => s.wValue).FirstOrDefault() ?? "";
 
             txtMacau.Text = __LangList.Where(w => w.wFieldName == "txtMacau").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtPhilippines.Text = __LangList.Where(w => w.wFieldName == "txtPhilippines").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtAustralia.Text = __LangList.Where(w => w.wFieldName == "txtAustralia").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtKorea.Text = __LangList.Where(w => w.wFieldName == "txtKorea").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtUnitedStates.Text = __LangList.Where(w => w.wFieldName == "txtUnitedStates").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtItaly.Text = __LangList.Where(w => w.wFieldName == "txtItaly").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtCambodia.Text = __LangList.Where(w => w.wFieldName == "txtCambodia").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtMalaysia.Text = __LangList.Where(w => w.wFieldName == "txtMalaysia").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtVietnam.Text = __LangList.Where(w => w.wFieldName == "txtVietnam").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtSingapore.Text = __LangList.Where(w => w.wFieldName == "txtSingapore").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtCzechRepublic.Text = __LangList.Where(w => w.wFieldName == "txtCzechRepublic").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtPhilippines.Text = __LangList.Where(w => w.wFieldName == "txtPhilippines").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtAustralia.Text = __LangList.Where(w => w.wFieldName == "txtAustralia").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtKorea.Text = __LangList.Where(w => w.wFieldName == "txtKorea").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtUnitedStates.Text = __LangList.Where(w => w.wFieldName == "txtUnitedStates").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtItaly.Text = __LangList.Where(w => w.wFieldName == "txtItaly").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtCambodia.Text = __LangList.Where(w => w.wFieldName == "txtCambodia").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtMalaysia.Text = __LangList.Where(w => w.wFieldName == "txtMalaysia").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtVietnam.Text = __LangList.Where(w => w.wFieldName == "txtVietnam").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtSingapore.Text = __LangList.Where(w => w.wFieldName == "txtSingapore").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtCzechRepublic.Text = __LangList.Where(w => w.wFieldName == "txtCzechRepublic").Select(s => s.wValue).FirstOrDefault() ?? "";
 
-			txtTitle.Text = __LangList.Where(w => w.wFieldName == "txtTitle").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtRolling.Text = __LangList.Where(w => w.wFieldName == "txtRolling").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtCommission.Text = __LangList.Where(w => w.wFieldName == "txtCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtValueInOrgCurr_1.Text = __LangList.Where(w => w.wFieldName == "txtValueInOrgCurr").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtValueInOrgCurr_2.Text = __LangList.Where(w => w.wFieldName == "txtValueInOrgCurr").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtThisAccount_1.Text = __LangList.Where(w => w.wFieldName == "txtThisAccount").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtThisAccount_2.Text = __LangList.Where(w => w.wFieldName == "txtThisAccount").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtSubAgent_1.Text = __LangList.Where(w => w.wFieldName == "txtSubAgent").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtSubAgent_2.Text = __LangList.Where(w => w.wFieldName == "txtSubAgent").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtTotalValueInOrgCurr_1.Text = __LangList.Where(w => w.wFieldName == "txtTotalValueInOrgCurr").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtTotalValueInOrgCurr_2.Text = __LangList.Where(w => w.wFieldName == "txtTotalValueInOrgCurr").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtTotalValueIn10KHKD_1.Text = __LangList.Where(w => w.wFieldName == "txtTotalValueIn10KHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtTotalValueIn10KHKD_2.Text = __LangList.Where(w => w.wFieldName == "txtTotalValueIn10KHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtAllLocationIn10KHKD_1.Text = __LangList.Where(w => w.wFieldName == "txtAllLocationIn10KHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
-			txtAllLocationIn10KHKD_2.Text = __LangList.Where(w => w.wFieldName == "txtAllLocationIn10KHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
-		}
+            txtTitle.Text = __LangList.Where(w => w.wFieldName == "txtTitle").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtRolling.Text = __LangList.Where(w => w.wFieldName == "txtRolling").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtCommission.Text = __LangList.Where(w => w.wFieldName == "txtCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtValueInOrgCurr_1.Text = __LangList.Where(w => w.wFieldName == "txtValueInOrgCurr").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtValueInOrgCurr_2.Text = __LangList.Where(w => w.wFieldName == "txtValueInOrgCurr").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtThisAccount_1.Text = __LangList.Where(w => w.wFieldName == "txtThisAccount").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtThisAccount_2.Text = __LangList.Where(w => w.wFieldName == "txtThisAccount").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtSubAgent_1.Text = __LangList.Where(w => w.wFieldName == "txtSubAgent").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtSubAgent_2.Text = __LangList.Where(w => w.wFieldName == "txtSubAgent").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtTotalValueInOrgCurr_1.Text = __LangList.Where(w => w.wFieldName == "txtTotalValueInOrgCurr").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtTotalValueInOrgCurr_2.Text = __LangList.Where(w => w.wFieldName == "txtTotalValueInOrgCurr").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtTotalValueIn10KHKD_1.Text = __LangList.Where(w => w.wFieldName == "txtTotalValueIn10KHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtTotalValueIn10KHKD_2.Text = __LangList.Where(w => w.wFieldName == "txtTotalValueIn10KHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtAllLocationIn10KHKD_1.Text = __LangList.Where(w => w.wFieldName == "txtAllLocationIn10KHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtAllLocationIn10KHKD_2.Text = __LangList.Where(w => w.wFieldName == "txtAllLocationIn10KHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
+        }
 
-		private void detail_Format(object sender, EventArgs e) {
+        private void detail_Format(object sender, EventArgs e) {
             CheckField(wDnAgentAll_RollOrg);
             CheckField(wAgentAll_RollOrg);
-            
+
             CheckField(wAllAgent_RollOrg);
             CheckField(wAgentAll_CommOrg);
             CheckField(wAllAgent_CommOrg);
             CheckField(wDnAgentAll_CommOrg);
+
+            CheckField(wAgentAll_CommSettle);
+            CheckField(wAllAgent_CommSettle);
+            CheckField(wDnAgentAll_CommSettle);
         }
 
         private void reportFooter1_Format(object sender, EventArgs e) {
@@ -150,15 +154,15 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         }
 
         private void pageHeader_Format(object sender, EventArgs e) {
-			
+
         }
 
         private void reportHeader1_Format(object sender, EventArgs e) {
-            
+
         }
 
         private void groupHeader2_Format(object sender, EventArgs e) {
-            if (txtLocationType.Text=="Macau")
+            if (txtLocationType.Text == "Macau")
                 txtLocationType.Text = __LangList.Where(w => w.wFieldName == "txtLocationTypeMacau").Select(s => s.wValue).FirstOrDefault() ?? "";
             else
                 txtLocationType.Text = __LangList.Where(w => w.wFieldName == "txtLocationTypeOverseas").Select(s => s.wValue).FirstOrDefault() ?? "";
@@ -168,7 +172,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             else
                 txtLocationType_2.Text = __LangList.Where(w => w.wFieldName == "txtLocationTypeOverseas").Select(s => s.wValue).FirstOrDefault() ?? "";
 
-      
+
         }
-	}
+    }
 }

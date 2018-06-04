@@ -79,7 +79,9 @@ AS
                                 '' AS wRoute ,
                                 CAST(0 AS BIT) AS wIsSelected ,
                                 eb.wRefNo ,
-                                afr.wBookingRid
+                                afr.wBookingRid,
+                                afr.wInitialsTkt,
+                                afr.wTicketNum
                        FROM     [CRM].[dbo].[eAllotmentTicket] afr
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = afr.wUpdBy
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = afr.wCrtBy
@@ -103,12 +105,11 @@ AS
                                       OR v.SelectionItem IS NOT NULL
                                     )
                                 AND ( @pInitialsTkt = ''
-                                      OR ( @pInitialsTkt = afr.wInitialsTkt
-                                           AND ( @pTicketType = ''
-                                                 OR @pTicketType = afr.wTicketType
-                                               )
-                                         )
+                                      OR @pInitialsTkt = afr.wInitialsTkt
                                     )
+                                AND ( @pTicketType = ''
+                                      OR @pTicketType = afr.wTicketType
+                                     )
                                 AND ( @pRouteRid = 0
                                       OR @pRouteRid = afr.wRouteRid
                                     )
@@ -121,8 +122,7 @@ AS
                     wRecordCount
             FROM    tResult ,
                     tCount
-            ORDER BY CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wCrtDt
-                     END DESC
-                    OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-		  FETCH NEXT @pPageSize ROWS ONLY;
+            ORDER BY  wInitialsTkt, wTicketNum DESC -- 舊數據需要Update一下：UPDATE dbo.eAllotmentTicket SET wTicketNum = CAST(REPLACE(wTicketNo, ISNULL(wInitialsTkt, ''), '') AS INT)
+            OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
+            FETCH NEXT @pPageSize ROWS ONLY;
     END;

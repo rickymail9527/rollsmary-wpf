@@ -206,7 +206,24 @@ namespace CRM.Master.ViewModel {
                 Set(() => LineGrpText, ref __lineGrpText, value);
             }
         }
-
+        private string __counterName;
+        public string CounterName {
+            get {
+                return __counterName;
+            }
+            set {
+                Set(() => CounterName, ref __counterName, value);
+            }
+        }
+        private string __lineGrpName;
+        public string LineGrpName {
+            get {
+                return __lineGrpName;
+            }
+            set {
+                Set(() => LineGrpName, ref __lineGrpName, value);
+            }
+        }
         private ObservableCollection<Option> __voucherStatusLst;
         public ObservableCollection<Option> VoucherStatusLst {
             get { return __voucherStatusLst; }
@@ -336,6 +353,38 @@ namespace CRM.Master.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            //出票場館
+            if (SelectedCounter == null) {
+                if (!string.IsNullOrWhiteSpace(CounterName) && CounterLst != null && CounterLst.Count > 0) {
+                    if (CounterLst.Where(obj => obj.Title == CounterName).ToList().Count == 0) {
+                        CounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wSellingCounter)));
+                        return false;
+                    } else {
+                        SelectedCounter = CounterLst.Where(dl => dl.Title == CounterName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(CounterName) && (CounterLst == null || CounterLst.Count == 0)) {
+                    CounterName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wSellingCounter)));
+                    return false;
+                }
+            }
+            //廳圍
+            if (SelectedLineGrp == null) {
+                if (!string.IsNullOrWhiteSpace(LineGrpName) && CompLineGrpLst != null && CompLineGrpLst.Count > 0) {
+                    if (CompLineGrpLst.Where(obj => obj.Title == LineGrpName).ToList().Count == 0) {
+                        LineGrpName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wLineGrp)));
+                        return false;
+                    } else {
+                        SelectedLineGrp = CompLineGrpLst.Where(dl => dl.Title == LineGrpName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(LineGrpName) && (CompLineGrpLst == null || CompLineGrpLst.Count == 0)) {
+                    LineGrpName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wLineGrp)));
+                    return false;
+                }
+            }
             if (wCounterRID.Equals(0)) {
                 //必需填入出票場館
                 ShowMessage(DialogType.Caution, string.Format(Lang.msgSellingCounterError));
@@ -425,6 +474,7 @@ namespace CRM.Master.ViewModel {
                 }
 
                 SetVoucherRt rt = new SetVoucherRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -444,7 +494,7 @@ namespace CRM.Master.ViewModel {
             if (!IsDirty) {
                 IsDirty = CompareVoucherDtl();
             }
-            bool result= base.Before_CloseCommand();
+            bool result = base.Before_CloseCommand();
             if (!result) {
                 Run_Base_Command(CommandLst.SaveCommand);
             }
@@ -465,6 +515,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetVoucherRt rt = new SetVoucherRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetVoucher(rt, ActionType.DELETE);
@@ -550,7 +601,8 @@ namespace CRM.Master.ViewModel {
                     @pDefaultHotelCode = "",
                     @pName = "",
                     @pStatus = ' ',
-                    bPageSize = 999
+                    bPageSize = 999,
+                    bIp = LoginInfo.wCurrentIp
                 });
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetServiceCounterResult result in _u.wLst.Where(x => x.wStatus.Equals('A')))
@@ -573,42 +625,73 @@ namespace CRM.Master.ViewModel {
         }
 
         private void OpenBookingPopup() {
-            if (_voucherResult == null || string.IsNullOrEmpty(_voucherResult.wBookingType) || _voucherResult.wBookingRid <= 0) {
-                return;
-            }
-            if (_voucherResult.wBookingType.ToLower().Equals("heli")) {
-                ModelBase _param = new ModelBase() { bRowID = Convert.ToInt64(_voucherResult.wBookingRid), bData = null, bMsg = "voucher", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HELICOPTERTICKETBOOKINGLST };
-                CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingHeliDtlView", "", _param, true, ActionType.UPDATE);
-            } else if (_voucherResult.wBookingType.ToLower().Equals("airticket")) {
-                ModelBase _param = new ModelBase() { bRowID = Convert.ToInt64(_voucherResult.wBookingRid), bData = null, bMsg = "voucher", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HELICOPTERTICKETBOOKINGLST };
-                CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingAirTicketDtlView", "", _param, true, ActionType.UPDATE);
-            } else if (_voucherResult.wBookingType.ToLower().Equals("ferry")) {
-                ModelBase _param = new ModelBase() { bRowID = Convert.ToInt64(_voucherResult.wBookingRid), bData = null, bMsg = "voucher", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HELICOPTERTICKETBOOKINGLST };
-                CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingFerryDtlView", "", _param, true, ActionType.UPDATE);
-            } else if (_voucherResult.wBookingType.ToLower().Equals("showticket")) {
-                ModelBase _param = new ModelBase() { bRowID = Convert.ToInt64(_voucherResult.wBookingRid), bData = null, bMsg = "voucher", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HELICOPTERTICKETBOOKINGLST };
-                CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketInfoDtlView", "", _param, true, ActionType.UPDATE);
-            } else if (_voucherResult.wBookingType.ToLower().Equals("leading_service")) {
-                ModelBase _param = new ModelBase() { bRowID = Convert.ToInt64(_voucherResult.wBookingRid), bData = null, bMsg = "voucher", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.LEADINGSERVICELST };
-                CreatePopup("CRM.Booking.dll", "CRM.Booking.View.LeadingServiceDtlView", "", _param, true, ActionType.UPDATE);
-            } else if (_voucherResult.wBookingType.ToLower().Equals("tour")) {
-                ModelBase _param = new ModelBase() { bRowID = Convert.ToInt64(_voucherResult.wBookingRid), bData = null, bMsg = "voucher", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TOURGUIDELST };
-                CreatePopup("CRM.Booking.dll", "CRM.Booking.View.TourGuideDtlView", "", _param, true, ActionType.UPDATE);
-            } else if (_voucherResult.wBookingType.ToLower().Equals("pickup_service")) {
-                ModelBase _param = new ModelBase() { bRowID = Convert.ToInt64(_voucherResult.wBookingRid), bData = null, bMsg = "voucher", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TOURGUIDELST };
-                CreatePopup("CRM.Booking.dll", "CRM.Booking.View.PickupServiceDtlView", "", _param, true, ActionType.UPDATE);
-            } else if (_voucherResult.wBookingType.ToLower().Equals("pp")) {
-                ModelBase _param = new ModelBase() { bRowID = Convert.ToInt64(_voucherResult.wBookingRid), bData = null, bMsg = "voucher", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TOURGUIDELST };
-                CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingPrivatePlaneDtlView", "", _param, true, ActionType.UPDATE);
-            } else if (_voucherResult.wBookingType.ToLower().Equals("chk_in_svc")) {
-                ModelBase _param = new ModelBase() { bRowID = Convert.ToInt64(_voucherResult.wBookingRid), bData = null, bMsg = "voucher", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TOURGUIDELST };
-                CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingCheckInDtlView", "", _param, true, ActionType.UPDATE);
-            } else if (_voucherResult.wBookingType.ToLower().Equals("visa")) {
-                ModelBase _param = new ModelBase() { bRowID = Convert.ToInt64(_voucherResult.wBookingRid), bData = null, bMsg = "voucher", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TOURGUIDELST };
-                CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingVisaApplicationDtlView", "", _param, true, ActionType.UPDATE);
-            } else if (_voucherResult.wBookingType.ToLower().Equals("additionalexpenses")) {
-                ModelBase _param = new ModelBase() { bRowID = Convert.ToInt64(_voucherResult.wBookingRid), bData = null, bMsg = "voucher", bPageActionType = "ActionAdditionalExpenses", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TOURGUIDELST };
-                CreatePopup("CRM.Booking.dll", "CRM.Booking.View.AdditionalExpensesInfoDtlView", "", _param, true, ActionType.UPDATE);
+            if (!string.IsNullOrWhiteSpace(_voucherResult?.wBookingType) && _voucherResult.wBookingRid > 0) {
+
+                long pBookingRid = _voucherResult.wBookingRid.Value;
+                string pFunctionCd = null;
+                string pViewName = null;
+                string pPageActionType = null;
+                bool pShouldPopupDtl = true;
+
+                switch (_voucherResult.wBookingType.ToLower()) {
+                    case "heli":
+                        pFunctionCd = ViewModelCode.HELICOPTERTICKETBOOKINGLST;
+                        pViewName = "CRM.Booking.View.BookingHeliDtlView";
+                        break;
+                    case "airticket":
+                        pFunctionCd = ViewModelCode.HELICOPTERTICKETBOOKINGLST;
+                        pViewName = "CRM.Booking.View.BookingAirTicketDtlView";
+                        break;
+                    case "ferry":
+                        pFunctionCd = ViewModelCode.HELICOPTERTICKETBOOKINGLST;
+                        pViewName = "CRM.Booking.View.BookingFerryDtlView";
+                        break;
+                    case "showticket":
+                        pFunctionCd = ViewModelCode.HELICOPTERTICKETBOOKINGLST;
+                        pViewName = "CRM.Booking.View.BookingShowTicketDtlView";
+                        break;
+                    case "leading_service":
+                        pFunctionCd = ViewModelCode.LEADINGSERVICELST;
+                        pViewName = "CRM.Booking.View.LeadingServiceDtlView";
+                        break;
+                    case "tour":
+                        pFunctionCd = ViewModelCode.TOURGUIDELST;
+                        pViewName = "CRM.Booking.View.TourGuideDtlView";
+                        break;
+                    case "pickup_service":
+                        pFunctionCd = ViewModelCode.TOURGUIDELST;
+                        pViewName = "CRM.Booking.View.PickupServiceDtlView";
+                        break;
+                    case "pp":
+                        pFunctionCd = ViewModelCode.TOURGUIDELST;
+                        pViewName = "CRM.Booking.View.BookingPrivatePlaneDtlView";
+                        break;
+                    case "chk_in_svc":
+                        pFunctionCd = ViewModelCode.TOURGUIDELST;
+                        pViewName = "CRM.Booking.View.BookingCheckInDtlView";
+                        break;
+                    case "visa":
+                        pFunctionCd = ViewModelCode.TOURGUIDELST;
+                        pViewName = "CRM.Booking.View.BookingVisaApplicationDtlView";
+                        break;
+                    case "additionalexpenses":
+                        pPageActionType = "ActionAdditionalExpenses";
+                        pFunctionCd = ViewModelCode.TOURGUIDELST; ;
+                        pViewName = "CRM.Booking.View.AdditionalExpensesInfoDtlView";
+                        break;
+                    case "travel_package":
+                        pFunctionCd = ViewModelCode.TRAVELAGENCYLST;
+                        pViewName = "CRM.Booking.View.BookingTravelPackageDtlView";
+                        break;
+                    default:
+                        pShouldPopupDtl = false;
+                        break;
+                }
+
+                if (pShouldPopupDtl) {
+                    ModelBase _param = new ModelBase() { bRowID = pBookingRid, bMsg = "voucher", bPageActionType = pPageActionType, bActionType = ActionType.UPDATE, bFunctionCd = pFunctionCd };
+                    CreatePopup("CRM.Booking.dll", pViewName, "", _param, true, ActionType.UPDATE);
+                }
             }
         }
     }

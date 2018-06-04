@@ -1,10 +1,8 @@
-﻿using RollsMary.Data.DataContext.OperateDbContext;
-using RollsMary.Data.Infos.OperateDb;
+﻿using RollsMary.Data.Infos.OperateDb;
 using RollsMary.Data.RequestModels.OperateDb;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.OperateDb;
 using System;
-using System.Data.Linq;
 using System.Linq;
 using System.ServiceModel;
 
@@ -1045,10 +1043,10 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wByteFileLst = new System.Collections.Generic.List<byte[]>();
                 byte[] byteArray = null;
-                if (_rp.wLst.Count > 0) {
-                    Binary bin = _rp.wLst[0].wFileData;
-                    _rp.wByteFileLst.Add(bin.ToArray());
-                }
+                //if (_rp.wLst.Count > 0) {
+                //    Binary bin = _rp.wLst[0].wFileData;
+                //    _rp.wByteFileLst.Add(bin.ToArray());
+                //}
 
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
@@ -1068,12 +1066,12 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wByteFileLst = new System.Collections.Generic.List<byte[]>();
                 byte[] byteArray = null;
-                if (_rp.wLst.Count > 0) {
-                    foreach (GetDocumentByCategoryTypeResult wResult in _rp.wLst) {
-                        Binary bin = wResult.wFileData;
-                        _rp.wByteFileLst.Add(bin.ToArray());
-                    }
-                }
+                //if (_rp.wLst.Count > 0) {
+                //    foreach (GetDocumentByCategoryTypeResult wResult in _rp.wLst) {
+                //        Binary bin = wResult.wFileData;
+                //        _rp.wByteFileLst.Add(bin.ToArray());
+                //    }
+                //}
 
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

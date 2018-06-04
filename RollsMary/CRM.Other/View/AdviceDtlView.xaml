@@ -53,6 +53,16 @@
                     Margin="0,0,0,5"
                     DockPanel.Dock="Top"
                     Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wContactTranRefNo}" />
+                    <TextBox
+                        IsEnabled="False"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{Binding AdviceResultData.wRefNo}" />
+                </StackPanel>
+                <StackPanel
+                    Margin="0,0,0,5"
+                    DockPanel.Dock="Top"
+                    Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSubject}" />
                     <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding AdviceResultData.wAim, Mode=TwoWay}" />
                     <CheckBox IsChecked="{Binding IsHighPriority}" IsEnabled="{Binding IsEnable}" />
@@ -97,7 +107,7 @@
                         ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                         MaxLength="50"
                         Provider="{StaticResource ResourceKey=DepartmentSuggestionProvider}"
-                        Text=""
+                        Text="{Binding DeptCdName, Mode=TwoWay}"
                         Watermark="">
                         <editors:AutoCompleteTextBox.SelectedItem>
                             <Binding

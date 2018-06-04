@@ -1,9 +1,24 @@
-﻿using RollsMary.Share.Helper;
+﻿using Newtonsoft.Json;
+using RollsMary.Share.Helper;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace RollsMary.WebAPI.SUN.Models {
+
+
+
+    public class GetAgentSummaryRt {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string pAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "yearmth")]
+        public string pYearMth { get; set; }
+    }
+
+
+
+
+
     // 1.1   Get Agent(戶口信息)
     public class AgentInfoLst : WsMsg {
         public List<AgentInfo> data { get; set; }
@@ -77,6 +92,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         // public decimal freeze_marker_sub { get; set; }
         public decimal rolling_instant_self { get; set; }
         public decimal rolling_instant_sub { get; set; }
+
+        //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+        public string type { get; set; }
     }
 
     //1.3   Get Agent Rolling Detail (戶口概況- 轉碼明細) 
@@ -104,6 +122,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string currency_code { get; set; }
         public string currency_name { get; set; }
         public decimal amount { get; set; }
+        //2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+        public string type { get; set; }
     }
     // 1.5 Agent Card Balance  (戶口結餘)
     public class AgentCardBalLst : WsMsg {
@@ -168,6 +188,7 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class AgentExpenseDetail {
         public DateTime? process_time { get; set; }
         public string customer_Name { get; set; }
+        public string exp_type { get; set; }
 
         public string company_no_TT { get; set; }
         public int? company_no { get; set; }
@@ -251,7 +272,7 @@ namespace RollsMary.WebAPI.SUN.Models {
     }
     public class AgentBFSummaryExp {
         public string period { get; set; }
-
+        public string exp_type { get; set; }
         public string company_no_TT { get; set; }
         public int? company_no { get; set; }
         public string company_name { get; set; }
@@ -355,6 +376,14 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal rolling { get; set; }
         public decimal win_loss { get; set; }
         public decimal expense { get; set; }
+        // 還原 20180313 API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示
+        ////API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224
+        //public decimal shareNetPoint { get; set; }
+        ////API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224
+        //public decimal nonShareNetPoint { get; set; }
+
+        //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+        public string type { get; set; }
     }
 
     // 1.14   Get Agent Marker In HKD (戶口總貸款-折算成HKD)
@@ -391,6 +420,37 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string agent_codein { get; set; }
         public string currency_code { get; set; }
         public decimal net_point { get; set; }
+
+        //20180516 OP#18500 API 1.15 GetAgentNetPointInHKD 加兩個return 1. 共用積分餘額 [share_point_remain] 2. 永利積分餘額 [nonshare_point_remain] [branch: GZ-LitterTask]
+        public decimal share_point_remain { get; set; }
+        public decimal nonshare_point_remain { get; set; }
+    }
+    // 1.16  Get CHIPI Detail (存單明細)
+    public class CHIPIDtlLst : WsMsg {
+        public List<CHIPIData> data { get; set; }
+        public CHIPIDtlLst() {
+            this.Reset();
+        }
+        public override void Reset() {
+            base.Reset();
+            data = new List<CHIPIData>();
+        }
+    }
+
+    public class CHIPIData {
+        public string process_type_TT { get; set; }
+        public string process_type { get; set; }
+        public DateTime? process_time { get; set; }
+        public string company_no_TT { get; set; }
+        public int company_no { get; set; }
+        public string company_name { get; set; }
+        public string depositor { get; set; }
+        public string reference_no { get; set; }
+        public string currency_code_TT { get; set; }
+        public string currency_code { get; set; }
+        public decimal freeze_deposit { get; set; }
+        public string remark { get; set; }
+
     }
 
     // 2.1   Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)
@@ -598,6 +658,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string cage_code_in_TT { get; set; }
         public string cage_code_in { get; set; }
         public string cage_name { get; set; }
+        //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+        public string type { get; set; }
     }
 
 
@@ -1034,6 +1096,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string agent_name { get; set; }
         public string currency_code_TT { get; set; }
         public string currency_code { get; set; }
+        //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+        public string type { get; set; }
         public decimal amount { get; set; }
         public DateTime? latest_transaction_datetime { get; set; }
     }
@@ -1171,6 +1235,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public int month { get; set; }
         public string currency_code_TT { get; set; }
         public string currency_code { get; set; }
+        //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+        public string type { get; set; }
         public decimal rolling { get; set; }
     }
 
@@ -1297,6 +1363,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string agent_name { get; set; }
         public string currency_code_TT { get; set; }
         public string currency_code { get; set; }
+        //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+        public string type { get; set; }
+
         public decimal rolling { get; set; }
         public decimal win_loss { get; set; }
         public DateTime? checkin_time { get; set; }
@@ -1592,7 +1661,11 @@ namespace RollsMary.WebAPI.SUN.Models {
         public List<DataSet_RelationAccount> DataSet_RelatedAccount { get; set; }
         public List<DataSet_ContactCount> DataSet_ContactCount { get; set; }
         public List<DataSet_ContactDtl> DataSet_ContactDtl { get; set; }
-
+        public string LASTCHECKIN_REMARK { get; set; }
+        public List<LASTCHECKIN_DATA> LASTCHECKIN_DATA { get; set; }
+        public decimal LASTCHECKIN_COMPAMOUNTINHKD { get; set; }
+        public List<LASTCHECKIN_COMPDATA> LASTCHECKIN_COMPDATA { get; set; }
+        public decimal? LTD_WINLOSSRATE { get; set; }
 
         public AgentWinLossLstV2() {
             this.Reset();
@@ -1730,6 +1803,25 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wContent { get; set; }
         public string wFollowCName { get; set; }
 
+    }
+
+    public class LASTCHECKIN_DATA {
+        public DateTime? LASTECHECKIN_DATE { get; set; }
+        public string LASTCHECKIN_CURRENCY { get; set; }
+        public decimal? LASTCHECKIN_CAPITAL { get; set; }
+        public decimal? LASTCHECKIN_WINLOSS { get; set; }
+        public int LASTCHECKIN_HASCOMP { get; set; }
+    }
+
+    public class LASTCHECKIN_COMPDATA {
+        public long LASTCHECKIN_COMPROWID { get; set; }
+        public string LASTCHECKIN_COMPCATEGORY { get; set; }
+        public string LASTCHECKIN_COMPSUBCATEGORY { get; set; }
+        public DateTime? LASTCHECKIN_COMPDATETIME { get; set; }
+        public string LASTCHECKIN_COMPBY { get; set; }
+        public string LASTCHECKIN_COMPCONTENT { get; set; }
+        public char LASTCHECKIN_COMPRECEIVED { get; set; }
+        public char LASTCHECKIN_COMPSTATUS { get; set; }
     }
 
     #endregion

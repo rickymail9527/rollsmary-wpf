@@ -68,7 +68,7 @@ namespace RollsMary.Expense.ViewModel {
 
                     _spvm.UcList3VM.IsShow = Visibility.Collapsed;
                     _spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
-                    _spvm.UcDateTimePeriodVM.txtDate = Lang.wVoucherDt;
+                    _spvm.UcDateTimePeriodVM.txtDate = Lang.wDebitDate;
 
                     //單號，房號，線組
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 8, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.txtLineGrp, pText_Text_Ext = "(A-Z)" });
@@ -413,6 +413,7 @@ namespace RollsMary.Expense.ViewModel {
 
         public override void Run_SearchCommand() {
             //LoadData();
+            SearchStr_Org = _spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -473,7 +474,11 @@ namespace RollsMary.Expense.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadData();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
                     break;
             }
         }
@@ -900,8 +905,8 @@ namespace RollsMary.Expense.ViewModel {
 
             _spvm.UcDateTimePeriodVM.IsShowTime = false;
             _spvm.UcDateTimePeriodVM.IsShowDateShift = false;
-            _spvm.UcDateTimePeriodVM.wFmDate = LoginInfo.wInputDate;
-            _spvm.UcDateTimePeriodVM.wToDate = LoginInfo.wInputDate;
+            _spvm.UcDateTimePeriodVM.wFmDate = DateTime.Now.Date;
+            _spvm.UcDateTimePeriodVM.wToDate = DateTime.Now.Date.AddDays(1).AddMilliseconds(-1);
 
         }
 

@@ -232,6 +232,7 @@ namespace CRM.Master.ViewModel {
                 });
 
                 SetRouteTicketRt rt = new SetRouteTicketRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -272,7 +273,7 @@ namespace CRM.Master.ViewModel {
 
         private void LoadRouteLst() {
             ObservableCollection<Option> routeList = new ObservableCollection<Option>();
-            GetRouteRp _u = _repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang });
+            GetRouteRp _u = _repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
             routeList.Add(new Option { Title = string.Empty, Key = " " });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 foreach (GetRoute_MasterResult result in _u.wLst)
@@ -282,7 +283,7 @@ namespace CRM.Master.ViewModel {
         }
 
         private void LoadRouteTicketData() {
-            GetRouteTicketRp _u = _repository.GetRouteTicket(new GetRouteTicketRt { bPageSize = int.MaxValue, bLangCd = LoginInfo.wUsrSysLang });
+            GetRouteTicketRp _u = _repository.GetRouteTicket(new GetRouteTicketRt { bPageSize = int.MaxValue, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
 
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 RouteTicketResultLst = _u.wLst;

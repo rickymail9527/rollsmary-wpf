@@ -5,12 +5,12 @@ namespace CRM.Data.RequestModels.Agent {
     public class GetDownlineSettingsRt : BaseListRt {
 
         [DataMember]
-        public string pwAgentCodeIn { get; set; }
+        public string pAgentCodeIn { get; set; }
         [DataMember]
-        public int pwForDownline { get; set; }
+        public int pForDownline { get; set; }
         [DataMember]
-        public string pwUplineSettingType { get; set; }
+        public string pUplineSettingType { get; set; }
         [DataMember]
-        public string pwLangCd { get; set; }
+        public string pLangCd { get; set; }
     }
 }

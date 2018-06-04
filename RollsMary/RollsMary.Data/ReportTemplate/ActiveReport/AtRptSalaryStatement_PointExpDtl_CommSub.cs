@@ -49,7 +49,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             //txtOverall.Text = __RollLangList.Where(w => w.wFieldName == "txtOverall").Select(s => s.wValue).FirstOrDefault() ?? "";
             //txtTotalRollingInHKD.Text = __RollLangList.Where(w => w.wFieldName == "txtTotalRollingInHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
 
-            txtDispatchCommission.Text = __LangList.Where(w => w.wFieldName == "txtDispatchCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
+            //txtDispatchCommission.Text = __LangList.Where(w => w.wFieldName == "txtDispatchCommission").Select(s => s.wValue).FirstOrDefault() ?? "";
 
         }
 
@@ -74,6 +74,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             CheckField(tbPHPDtl_P);
             CheckField(tbHKDDtl_P);
             CheckField(tbCNYDtl_P);
+            CheckField(tbTWDDtl_P);
             CheckField(tbAUDDtl_A);
             CheckField(tbHKDDtl_A);
             CheckField(tbCNYDtl_A);
@@ -81,6 +82,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             CheckField(tbCNYDtl_K);
             CheckField(tbHKDDtl_V);
             CheckField(tbCNYDtl_V);
+            CheckField(tbHKDDtl_C);
+            CheckField(tbCNYDtl_C);
+            CheckField(tbUSDDtl_C);
         }
 
         private void reportFooter1_Format(object sender, EventArgs e) {

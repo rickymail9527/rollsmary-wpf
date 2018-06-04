@@ -47,7 +47,8 @@ AS
 				wStatus VARCHAR(20) ,
 				wSeqNo BIGINT ,
 				wUpdBy BIGINT ,
-				wUpdDt DATETIME2(7)
+				wUpdDt DATETIME2(7),
+				wAddress NVARCHAR(500)
 			);
 
 		 --better don't put everything within try, for example
@@ -68,6 +69,41 @@ AS
                     BEGIN TRAN;
                 END;
 	        
+           
+
+            --進行刪除操作或者中止要做checking 是否有使用的記錄 有就不给删除
+            IF @pActionType ='D' OR EXISTS ( SELECT *  FROM #sDataSet_SetTicketCollectionPoint ds WHERE ds.wStatus ='T')
+            BEGIN
+              DECLARE @sTable TABLE( wTableIndex BIGINT IDENTITY(1,1) PRIMARY KEY, wTableName VARCHAR(30));
+              DECLARE @sTableIndex INT = 0;
+              DECLARE @sTableName VARCHAR(30);
+              DECLARE @sErrMsg NVARCHAR(MAX);
+              DECLARE @sSql NVARCHAR(MAX);
+
+              INSERT INTO @sTable (wTableName) VALUES
+               ('dbo.eVisaCollection'),
+               ('dbo.eTicketCollection');            
+              
+              SELECT @sTableIndex = COUNT(1) FROM @sTable;
+
+              WHILE @sTableIndex > 0
+              BEGIN
+                SELECT @sTableName = wTableName FROM @sTable WHERE wTableIndex = @sTableIndex;
+
+                SET @sSql = CONCAT('SELECT TOP(1) @sErrMsg = dbo.fnGetErrorMsg(''3009'',''zh-TW'') FROM #sDataSet_SetTicketCollectionPoint AS ds INNER JOIN ',  @sTableName, ' AS airport ON airport.wTicCollPoint =  ds.wCode ');
+
+                EXEC sp_executesql @sSql, N'@sErrMsg NVARCHAR(MAX) OUTPUT' , @sErrMsg = @sErrMsg OUTPUT   
+                
+                IF ISNULL(@sErrMsg, '') <> ''
+                BEGIN
+                    SET @pErrMsg = @sErrMsg;
+                    THROW 50001, '', 1;
+                END;
+
+                SET @sTableIndex = @sTableIndex -1;
+              END
+            END
+
             IF @pActionType = 'I'
                 BEGIN
 				-- Set RowID by Sequence
@@ -102,7 +138,8 @@ AS
 								[wCrtBy],
 								[wCrtDt],
 								[wUpdBy],
-								[wUpdDt]
+								[wUpdDt],
+								[wAddress]
 								
 							)
                             SELECT
@@ -119,7 +156,8 @@ AS
 									s.wUpdBy ,
 									dbo.fnUTC8Now(),
 									s.wUpdBy ,
-									dbo.fnUTC8Now()
+									dbo.fnUTC8Now(),
+									s.wAddress
                             FROM    #sDataSet_SetTicketCollectionPoint s;
 
 
@@ -139,7 +177,8 @@ AS
 								mtc.wStatus= tmp.wStatus ,
 								mtc.wSeqNo= tmp.wSeqNo ,
                                 mtc.wUpdBy = tmp.wUpdBy ,
-                                mtc.wUpdDt = dbo.fnUTC8Now()
+                                mtc.wUpdDt = dbo.fnUTC8Now(),
+								mtc.wAddress=tmp.wAddress
                         FROM    dbo.mTicketCollectionPoint AS mtc
                                 INNER JOIN #sDataSet_SetTicketCollectionPoint tmp ON mtc.RowID = tmp.RowID
                         WHERE   mtc.RowID = tmp.RowID;

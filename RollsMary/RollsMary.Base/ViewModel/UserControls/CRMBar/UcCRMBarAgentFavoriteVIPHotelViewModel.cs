@@ -38,6 +38,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #endregion commands
 
         #region getters and setters
+        private string __wAgentCodeIn;
+        public string wAgentCodeIn {
+            get { return __wAgentCodeIn; }
+            set {
+                Set(() => wAgentCodeIn, ref __wAgentCodeIn, value);
+            }
+        }
+
         private string __wTitle;
         public string wTitle {
             get { return __wTitle; }
@@ -253,14 +261,14 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #region public functions
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = "UCAGENTAUTH";
+            FunctionCd = "CRM_RIGHT_BAR";
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
                     __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
-                    new Model.Messages.AuthorizedMessage() { pAuthorized = Authorized });
+                    new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
                     break;
             }
@@ -298,7 +306,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                 case "SHOWTAB":
                 case "CRMBAR_FAVVIPHOTEL":
                     IsShowTab = !IsShowTab;
-
+                    if (IsShowTab) {
+                        GetAgentFavoriteVIPHotel(wAgentCodeIn);
+                    }
                     break;
 
                 case "SHOWCOMP":
@@ -317,41 +327,50 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
 
         public async void GetAgentFavoriteVIPHotel(string pAgentCodeIn) {
-            GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                AgentCodeIn = pAgentCodeIn
-            };
-            try {
-                GetAgentFavoriteVIPHotelRp _rtn = await __repository.GetAgentFavoriteVIPHotelAsync(_rt);
-                if (_rtn.wData != null) {
-                    SUNCRM_GetAgentFavoriteVIPHotelResult AgentFavoriteVIPHotel = new SUNCRM_GetAgentFavoriteVIPHotelResult();
-                    AgentFavoriteVIPHotel = _rtn.wData.FirstOrDefault();
+            if (wAgentCodeIn != pAgentCodeIn)
+                wAgentCodeIn = pAgentCodeIn;
 
-                    if (AgentFavoriteVIPHotel != null) {
-                        wCheckin_R1 = AgentFavoriteVIPHotel.wCheckin_R1 ?? 0;
-                        wCheckin_R2 = AgentFavoriteVIPHotel.wCheckin_R2 ?? 0;
-                        wCheckin_R3 = AgentFavoriteVIPHotel.wCheckin_R3 ?? 0;
-                        wCheckin_R4 = AgentFavoriteVIPHotel.wCheckin_R4 ?? 0;
-                        wCheckin_R5 = AgentFavoriteVIPHotel.wCheckin_R5 ?? 0;
-                        wCName_R1 = AgentFavoriteVIPHotel.wCName_R1;
-                        wCName_R2 = AgentFavoriteVIPHotel.wCName_R2;
-                        wCName_R3 = AgentFavoriteVIPHotel.wCName_R3;
-                        wCName_R4 = AgentFavoriteVIPHotel.wCName_R4;
-                        wCName_R5 = AgentFavoriteVIPHotel.wCName_R5;
-                        wHotelCheckin_R1 = AgentFavoriteVIPHotel.wHotelCheckin_R1;
-                        wHotelCheckin_R2 = AgentFavoriteVIPHotel.wHotelCheckin_R2;
-                        wHotelCheckin_R3 = AgentFavoriteVIPHotel.wHotelCheckin_R3;
-                        wHotelCheckin_R4 = AgentFavoriteVIPHotel.wHotelCheckin_R4;
-                        wHotelCheckin_R5 = AgentFavoriteVIPHotel.wHotelCheckin_R5;
-                        wHotelName_R1 = AgentFavoriteVIPHotel.wHotelName_R1;
-                        wHotelName_R2 = AgentFavoriteVIPHotel.wHotelName_R2;
-                        wHotelName_R3 = AgentFavoriteVIPHotel.wHotelName_R3;
-                        wHotelName_R4 = AgentFavoriteVIPHotel.wHotelName_R4;
-                        wHotelName_R5 = AgentFavoriteVIPHotel.wHotelName_R5;
+            if (IsShowTab) {
+                IsBusy = true;
+
+                GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
+                    AgentCodeIn = pAgentCodeIn
+                };
+                try {
+                    GetAgentFavoriteVIPHotelRp _rtn = await __repository.GetAgentFavoriteVIPHotelAsync(_rt);
+                    if (_rtn.wData != null) {
+                        SUNCRM_GetAgentFavoriteVIPHotelResult AgentFavoriteVIPHotel = new SUNCRM_GetAgentFavoriteVIPHotelResult();
+                        AgentFavoriteVIPHotel = _rtn.wData.FirstOrDefault();
+
+                        if (AgentFavoriteVIPHotel != null) {
+                            wCheckin_R1 = AgentFavoriteVIPHotel.wCheckin_R1 ?? 0;
+                            wCheckin_R2 = AgentFavoriteVIPHotel.wCheckin_R2 ?? 0;
+                            wCheckin_R3 = AgentFavoriteVIPHotel.wCheckin_R3 ?? 0;
+                            wCheckin_R4 = AgentFavoriteVIPHotel.wCheckin_R4 ?? 0;
+                            wCheckin_R5 = AgentFavoriteVIPHotel.wCheckin_R5 ?? 0;
+                            wCName_R1 = AgentFavoriteVIPHotel.wCName_R1;
+                            wCName_R2 = AgentFavoriteVIPHotel.wCName_R2;
+                            wCName_R3 = AgentFavoriteVIPHotel.wCName_R3;
+                            wCName_R4 = AgentFavoriteVIPHotel.wCName_R4;
+                            wCName_R5 = AgentFavoriteVIPHotel.wCName_R5;
+                            wHotelCheckin_R1 = AgentFavoriteVIPHotel.wHotelCheckin_R1;
+                            wHotelCheckin_R2 = AgentFavoriteVIPHotel.wHotelCheckin_R2;
+                            wHotelCheckin_R3 = AgentFavoriteVIPHotel.wHotelCheckin_R3;
+                            wHotelCheckin_R4 = AgentFavoriteVIPHotel.wHotelCheckin_R4;
+                            wHotelCheckin_R5 = AgentFavoriteVIPHotel.wHotelCheckin_R5;
+                            wHotelName_R1 = AgentFavoriteVIPHotel.wHotelName_R1;
+                            wHotelName_R2 = AgentFavoriteVIPHotel.wHotelName_R2;
+                            wHotelName_R3 = AgentFavoriteVIPHotel.wHotelName_R3;
+                            wHotelName_R4 = AgentFavoriteVIPHotel.wHotelName_R4;
+                            wHotelName_R5 = AgentFavoriteVIPHotel.wHotelName_R5;
+                        }
+
                     }
-
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
             }
         }
         void __UcSubHeaderShowCompVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {

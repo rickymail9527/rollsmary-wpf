@@ -10,6 +10,7 @@
         xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
         xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+        xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"        
         Icon="./Resources/MainIcon.ico"
         Height="900"
         Width="1600"
@@ -34,6 +35,8 @@
         <KeyBinding Command="{Binding ShowDevCommand}"  Modifiers="Ctrl" Key="H" />
         <KeyBinding Command="{Binding ShowIVRCommand}"  Modifiers="Ctrl" Key="I" />
         <KeyBinding Command="{Binding SetDefaultStaffCardCommand}"  Modifiers="Ctrl" Key="R" />
+        <KeyBinding Command="{Binding StartTrace}"  Modifiers="Ctrl" Key="F11" />
+        <KeyBinding Command="{Binding EndTrace}"  Modifiers="Ctrl" Key="F12" />
     </Window.InputBindings>
     <intr:Interaction.Behaviors>
         <b:KeyForwardBehavior />
@@ -65,6 +68,9 @@
                     <uc:MenuView DataContext="{Binding MenuList}" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,10,0">
+                    <StackPanel Visibility="{Binding Tracing, Converter={converter:ValueToVisibilityConverter}}" ToolTip="{x:Static lang:Lang.txtSignalRDisconnected}" Orientation="Horizontal" Margin="0,0,8,0">
+                        <fa:ImageAwesome Icon="Microphone" Width="15"  Foreground="#FFFF0000" />
+                    </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,8,0">
                         <Ellipse Height="15" Width="15" Visibility="{Binding SignalRConnected, Converter={StaticResource BoolToVisibilityConverter}}" ToolTip="{x:Static lang:Lang.txtSignalRConnected}">
                             <Ellipse.Fill>
@@ -113,6 +119,9 @@
                     <uc:SearchView DataContext="{Binding SearchMarkerVM}" Margin="10,0,0,0" />
                     <!--搜尋戶口-->
                     <ContentControl Content="{Binding AgentSummarySearchControl}" Margin="10,0,0,0" />
+                    <!--搜尋預訂單號-->
+                    <uc:SearchView DataContext="{Binding SearchCRMBookingVM}" Visibility="{Binding IsSearchBookingVisbility, Converter={StaticResource BoolToVisibilityConverter}}" Margin="10,0,0,0" />
+
                     <uc:CiscoBarView DataContext="{Binding CiscoBarVM}"  Margin="10,0,0,0" />
                 </StackPanel>
 

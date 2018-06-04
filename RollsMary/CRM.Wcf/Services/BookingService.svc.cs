@@ -53,39 +53,54 @@ namespace CRM.Wcf.Services {
 
         #region ShowTicket
 
-        public GetShowTicketBookingInfoRp GetShowTicketBooking(GetShowTicketBookingLstRt pRt) {
-            GetShowTicketBookingInfoRp _rp = new GetShowTicketBookingInfoRp();
-
-            string _msg = String.Empty;
+        public GetBookingShowByBookingRidRp GetBookingShowByBookingRid(GetBookingShowByBookingRidRt pRt) {
+            var _rp = new GetBookingShowByBookingRidRp();
+            var _msg = string.Empty;
 
             try {
-                BookingInfo _info = new BookingInfo(); ;
-                _rp.wLst = _info.GetBookingShowTicket(pRt, ref _msg).ToList();
+                var _info = new BookingInfo(); ;
+                _rp.wLst = _info.GetBookingShowByBookingRid(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
 
             return _rp;
         }
 
-
-        public GetShowTicketBookingLstRp GetShowTicketBookingLst(GetShowTicketBookingLstRt pRt) {
-            GetShowTicketBookingLstRp _rp = new GetShowTicketBookingLstRp();
-
-            string _msg = String.Empty;
+        public GetBookingShowByTravelPkgRidRp GetBookingShowByTravelPkgRid(GetBookingShowByTravelPkgRidRt pRt) {
+            var _rp = new GetBookingShowByTravelPkgRidRp();
+            var _msg = string.Empty;
 
             try {
-                BookingInfo _info = new BookingInfo(); ;
-                _rp.wLst = _info.GetBookingShowTicketLst(pRt, ref _msg).ToList();
+                var _info = new BookingInfo(); ;
+                _rp.wLst = _info.GetBookingShowByTravelPkgRid(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetBookingShowLstRp GetBookingShowLst(GetBookingShowLstRt pRt) {
+            var _rp = new GetBookingShowLstRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new BookingInfo(); ;
+                _rp.wLst = _info.GetBookingShowLst(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
 
@@ -100,8 +115,7 @@ namespace CRM.Wcf.Services {
             long? wBookingRid = 0;
             try {
                 BookingInfo _info = new BookingInfo(); ;
-                //_rp.wLst = _info.ActionBookingAirTicket(pRt, type, pRt.pResult.pBookingAirResult.wBookingRid, ref _ErrCode, ref _msg).ToList();
-                _rp.wLst = _info.ActionBookingShowTicket(pRt, type, pRt.pResult.pBookingShowTicketResult.wBookingRid, ref _ErrCode, ref _msg, ref wBookingRid, ref wBookingShowRid).ToList();
+                _rp.wLst = _info.ActionBookingShowTicket(pRt, type, pRt.pBookingShowResult.wBookingRid, ref _ErrCode, ref _msg, ref wBookingRid, ref wBookingShowRid).ToList();
                 _rp.ErrCode = _ErrCode;
                 _rp.msg = _msg;
                 _rp.wBookingRid = wBookingRid != null ? Convert.ToInt64(wBookingRid) : 0;
@@ -519,6 +533,14 @@ namespace CRM.Wcf.Services {
             }
 
             return _rp;
+        }
+
+        public void CheckRoomKeyPasscode(ref string pKeyPasscode) {
+            try {
+                BookingInfo _info = new BookingInfo();
+                _info.CheckRoomKeyPasscode(ref pKeyPasscode);
+            } catch (Exception _ex) {
+            }
         }
         #endregion
 
@@ -1093,42 +1115,78 @@ namespace CRM.Wcf.Services {
         }
         #endregion
 
-        #region BookingFerry
-        public GetBookingFerryRp GetBookingFerry(GetBookingFerryRt pRt) {
-            GetBookingFerryRp _rp = new GetBookingFerryRp();
-            string _msg = String.Empty;
+        #region Booking Ferry
+        public ActionBookingFerryRp ActionBookingFerry(ActionBookingFerryRt pRt, ActionType type) {
+            var _rp = new ActionBookingFerryRp();
+            var _msg = string.Empty;
+            int? _errCode = 0;
 
             try {
-                BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetBookingFerry(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                long? pBookingRid = pRt?.pBookingFerryResult?.wBookingRid ?? 0;
 
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                var _info = new BookingInfo();
+                _rp.wLst = _info.ActionBookingFerry(pRt, type, ref pBookingRid, ref _errCode, ref _msg);
+                _rp.wBookingId = pBookingRid.GetValueOrDefault(0);
+                _rp.ErrCode = _errCode;
+                _rp.msg = _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        public GetBookingFerryByBookingRidRp GetBookingFerryByBookingRid(GetBookingFerryByBookingRidRt pRt) {
+            var _rp = new GetBookingFerryByBookingRidRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetBookingFerryByBookingRid(pRt, ref _msg).ToList();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
 
             return _rp;
         }
 
-        public GetBookingFerryLstRp GetBookingFerryLst(GetBookingFerryRt pRt) {
-            GetBookingFerryLstRp _rp = new GetBookingFerryLstRp();
-            string _msg = String.Empty;
+        public GetBookingFerryByTravelPkgRidRp GetBookingFerryByTravelPkgRid(GetBookingFerryByTravelPkgRidRt pRt) {
+            var _rp = new GetBookingFerryByTravelPkgRidRp();
+            string _msg = string.Empty;
 
             try {
-                BookingInfo _info = new BookingInfo();
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetBookingFerryByTravelPkgRid(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetBookingFerryLstRp GetBookingFerryLst(GetBookingFerryLstRt pRt) {
+            var _rp = new GetBookingFerryLstRp();
+            string _msg = string.Empty;
+
+            try {
+                var _info = new BookingInfo();
                 _rp.wLst = _info.GetBookingFerryLst(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
 
             return _rp;
         }
+
         public GetBookingFerryTicketsAllotmentLstRp GetBookingFerryTicketsAllotmentLst(GetBookingFerryTicketsAllotmentLstRt pRt) {
             GetBookingFerryTicketsAllotmentLstRp _rp = new GetBookingFerryTicketsAllotmentLstRp();
             string _msg = String.Empty;
@@ -1145,39 +1203,6 @@ namespace CRM.Wcf.Services {
             }
 
             return _rp;
-        }
-
-        public ActionBookingFerryRp ActionBookingFerry(ActionBookingFerryRt pRt, ActionType type) {
-            ActionBookingFerryRp _rp = new ActionBookingFerryRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                BookingInfo _info = new BookingInfo();
-                long? pBookingRid = 0;
-                if (pRt != null && pRt.pBookingFerryResult != null) {
-                    pBookingRid = pRt.pBookingFerryResult.wBookingRid;
-                }
-                _rp.wLst = _info.ActionBookingFerry(pRt, type, ref _ErrCode, ref _msg, ref pBookingRid);
-                _rp.wBookingId = pBookingRid.HasValue ? pBookingRid.Value : 0;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
-            return _rp;
-        }
-
-        public long? GetMaxRecieptNoFerry() {
-
-            long? _retCode = 0;
-            try {
-                BookingInfo _info = new BookingInfo();
-                _retCode = _info.GetMaxRecieptNoFerry();
-
-            } catch (Exception) {
-                return -1;
-            }
-            return _retCode;
         }
         #endregion
 
@@ -1556,30 +1581,13 @@ namespace CRM.Wcf.Services {
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public GetBookingPrivatePlaneLstRp GetBookingPrivatePlaneLst(GetBookingPrivatePlaneRt pRt) {
+        public GetBookingPrivatePlaneLstRp GetBookingPrivatePlaneLst(GetBookingPrivatePlaneLstRt pRt) {
             GetBookingPrivatePlaneLstRp _rp = new GetBookingPrivatePlaneLstRp();
             string _msg = String.Empty;
 
             try {
                 BookingInfo _info = new BookingInfo();
                 _rp.wLst = _info.GetBookingPrivatePlaneLst(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-        public GetBookingPrivatePlaneByBookingRIdRp GetBookingPrivatePlaneByBookingRId(GetBookingPrivatePlaneByBookingRIdRt pRt) {
-            GetBookingPrivatePlaneByBookingRIdRp _rp = new GetBookingPrivatePlaneByBookingRIdRp();
-            string _msg = String.Empty;
-
-            try {
-                BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetBookingPrivatePlaneByBookingRId(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
@@ -1728,18 +1736,17 @@ namespace CRM.Wcf.Services {
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public GetBookingTravelPackageRp GetBookingTravelPackage(GetBookingTravelPackageRt pRt) {
-            GetBookingTravelPackageRp _rp = new GetBookingTravelPackageRp();
-            string _msg = String.Empty;
+        public GetBookingTravelPackageByBookingRidRp GetBookingTravelPackageByBookingRid(GetBookingTravelPackageByBookingRidRt pRt) {
+            var _rp = new GetBookingTravelPackageByBookingRidRp();
+            string _msg = string.Empty;
 
             try {
-                BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetBookingTravelPackage(pRt, ref _msg).ToList();
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetBookingTravelPackageByBookingRid(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
 
@@ -1751,31 +1758,13 @@ namespace CRM.Wcf.Services {
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageRt pRt) {
+        public GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPackageLstRt pRt) {
             GetBookingTravelPackageLstRp _rp = new GetBookingTravelPackageLstRp();
             string _msg = String.Empty;
 
             try {
                 BookingInfo _info = new BookingInfo();
                 _rp.wLst = _info.GetBookingTravelPackageLst(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        public GetFerryDetailsByPackageIdRp GetFerryDetailsByPackageId(GetFerryDetailsByPackageIdRt pRt) {
-            GetFerryDetailsByPackageIdRp _rp = new GetFerryDetailsByPackageIdRp();
-            string _msg = String.Empty;
-
-            try {
-                BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetFerryDetailsByPackageId(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
@@ -1805,24 +1794,6 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetAirTicketDetailsByPackageIdRp GetAirTicketDetailsByPackageId(GetAirTicketDetailsByPackageIdRt pRt) {
-            GetAirTicketDetailsByPackageIdRp _rp = new GetAirTicketDetailsByPackageIdRp();
-            string _msg = String.Empty;
-
-            try {
-                BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetAirTicketDetailsByPackageId(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
         public GetHeliDetailsByPackageIdRp GetHeliDetailsByPackageId(GetHeliDetailsByPackageIdRt pRt) {
             GetHeliDetailsByPackageIdRp _rp = new GetHeliDetailsByPackageIdRp();
             string _msg = String.Empty;
@@ -1830,42 +1801,6 @@ namespace CRM.Wcf.Services {
             try {
                 BookingInfo _info = new BookingInfo();
                 _rp.wLst = _info.GetHeliDetailsByPackageId(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        public GetAddExpDetailsByPackageIdRp GetAddExpDetailsByPackageId(GetAddExpDetailsByPackageIdRt pRt) {
-            GetAddExpDetailsByPackageIdRp _rp = new GetAddExpDetailsByPackageIdRp();
-            string _msg = String.Empty;
-
-            try {
-                BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetAddExpDetailsByPackageId(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
-            return _rp;
-        }
-
-        public GetShowTicketBookingDetailsByPkgIdRp GetShowTicketBookingDetailsByPkgId(GetShowTicketBookingDetailsByPkgIdRt pRt) {
-            GetShowTicketBookingDetailsByPkgIdRp _rp = new GetShowTicketBookingDetailsByPkgIdRp();
-            string _msg = String.Empty;
-
-            try {
-                BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetShowTicketBookingDetailsByPkgId(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
@@ -1921,72 +1856,74 @@ namespace CRM.Wcf.Services {
         #endregion
 
         #region Additional Expenses
-        public GetAdditionalExpensesByRowIdRp GetAdditionalExpensesByRowId(GetAdditionalExpensesByRowIdRt pRt) {
-            var response = new GetAdditionalExpensesByRowIdRp();
-            string msg = string.Empty;
-
+        public ActionBookingAdditionalExpensesRp ActionBookingAdditionalExpenses(ActionBookingAdditionalExpensesRt pRt, long pBookingId, ActionType type) {
+            var _rp = new ActionBookingAdditionalExpensesRp();
+            long? bookingId = pBookingId;
+            string _msg = string.Empty;
+            int? _ErrCode = 0;
             try {
-                var info = new BookingInfo();
-                response.wLst = info.GetAdditionalExpensesByRowId(pRt, out msg).ToList();
-                response.wRecordCount = response.wLst.Count;
-                response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+                var _info = new BookingInfo();
+                _rp.wLst = _info.ActionBookingAdditionalExpenses(pRt, type, ref bookingId, ref _ErrCode, ref _msg).ToList();
+                _rp.wBookingId = bookingId.HasValue ? bookingId.Value : 0;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
             } catch (Exception e) {
-                response.msg = e.Message ?? "";
-                response.wLst = null;
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
             }
-
-            return response;
+            return _rp;
         }
 
-
-        public GetAdditionalExpensesByBookingIdRp GetAdditionalExpensesByBookingId(GetAdditionalExpensesByBookingIdRt pRt) {
-            GetAdditionalExpensesByBookingIdRp _rp = new GetAdditionalExpensesByBookingIdRp();
-            string _msg = String.Empty;
+        public GetAdditionalExpenseByBookingRefRidRp GetAdditionalExpenseByBookingRefRid(GetAdditionalExpenseByBookingRefRidRt pRt) {
+            var _rp = new GetAdditionalExpenseByBookingRefRidRp();
+            string _msg = string.Empty;
 
             try {
-                BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetAdditionalExpensesByBookingId(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetAdditionalExpenseByBookingRefRid(pRt, ref _msg).ToList();
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
 
             return _rp;
         }
 
-        /// <summary>
-        /// Get Addional Expense Detail.
-        /// </summary>
-        /// <param name="pRt"></param>
-        /// <returns></returns>
-        public GetAdditionalExpenseRp GetAdditionalExpense(GetAdditionalExpenseRt pRt) {
-            GetAdditionalExpenseRp _rp = new GetAdditionalExpenseRp();
-            string _msg = String.Empty;
+        public GetAdditionalExpenseByBookingRidRp GetAdditionalExpenseByBookingRid(GetAdditionalExpenseByBookingRidRt pRt) {
+            var _rp = new GetAdditionalExpenseByBookingRidRp();
+            string _msg = string.Empty;
 
             try {
-                BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetAdditionalExpense(pRt, ref _msg).ToList();
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetAdditionalExpenseByBookingRid(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
 
             return _rp;
         }
 
+        public GetAdditionalExpenseByTravelPkgRidRp GetAdditionalExpenseByTravelPkgRid(GetAdditionalExpenseByTravelPkgRidRt pRt) {
+            var _rp = new GetAdditionalExpenseByTravelPkgRidRp();
+            string _msg = string.Empty;
 
-        /// <summary>
-        /// Get Addional Expense List.
-        /// </summary>
-        /// <param name="pRt"></param>
-        /// <returns></returns>
-        public GetAdditionalExpenseLstRp GetAdditionalExpenseLst(GetAdditionalExpenseRt pRt) {
+            try {
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetAdditionalExpenseByTravelPkgRid(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAdditionalExpenseLstRp GetAdditionalExpenseLst(GetAdditionalExpenseLstRt pRt) {
             GetAdditionalExpenseLstRp _rp = new GetAdditionalExpenseLstRp();
             string _msg = String.Empty;
 
@@ -2003,25 +1940,6 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
-
-
-        public ActionBookingAdditionalExpensesRp ActionBookingAdditionalExpenses(ActionBookingAdditionalExpensesRt pRt, long pBookingId, ActionType type) {
-            ActionBookingAdditionalExpensesRp _rp = new ActionBookingAdditionalExpensesRp();
-            long? bookingId = pBookingId;
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.ActionBookingAdditionalExpenses(pRt, type, ref bookingId, ref _ErrCode, ref _msg).ToList();
-                _rp.wBookingId = bookingId.HasValue ? bookingId.Value : 0;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
-            return _rp;
-        }
-
         #endregion
 
         #region Room Additional Expenses
@@ -2206,7 +2124,7 @@ namespace CRM.Wcf.Services {
         /// </summary>
         /// <param name="pRt"></param>
         /// <returns></returns>
-        public GetCheckInServiceLstRp GetCheckInServiceLst(GetCheckInServiceRt pRt) {
+        public GetCheckInServiceLstRp GetCheckInServiceLst(GetCheckInServiceLstRt pRt) {
             GetCheckInServiceLstRp _rp = new GetCheckInServiceLstRp();
             string _msg = String.Empty;
             try {
@@ -2278,7 +2196,7 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaRt pRt) {
+        public GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaLstRt pRt) {
             GetBookingVisaLstRp _rp = new GetBookingVisaLstRp();
             string _msg = String.Empty;
             try {
@@ -2562,19 +2480,37 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetBookingAirTicketRp GetBookingAirTicket(GetBookingAirTicketRt pRt) {
-            GetBookingAirTicketRp _rp = new GetBookingAirTicketRp();
-            string _msg = String.Empty;
+        public GetBookingAirTicketByBookingRidRp GetBookingAirTicketByBookingRid(GetBookingAirTicketByBookingRidRt pRt) {
+            var _rp = new GetBookingAirTicketByBookingRidRp();
+            var _msg = string.Empty;
 
             try {
-                BookingInfo _info = new BookingInfo();
-                _rp.wLst = _info.GetBookingAirTicket(pRt, ref _msg).ToList();
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetBookingAirTicketByBookingRid(pRt, ref _msg).ToList();
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
+
+            return _rp;
+        }
+
+        public GetBookingAirTicketByTravelPkgRidRp GetBookingAirTicketByTravelPkgRid(GetBookingAirTicketByTravelPkgRidRt pRt) {
+            var _rp = new GetBookingAirTicketByTravelPkgRidRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetBookingAirTicketByTravelPkgRid(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
             return _rp;
         }
 
@@ -2788,7 +2724,7 @@ namespace CRM.Wcf.Services {
 
             return reponse;
         }
-        public GetPersonAuthRp GetPersonAuth(GetPersonRt pRt) {
+        public GetPersonAuthRp GetPersonAuth(GetPersonAuthRt pRt) {
             var reponse = new GetPersonAuthRp();
             string msg = string.Empty;
 
@@ -3291,6 +3227,34 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+        public GetAgentChipsByCage_CRMRp GetAgentChipsByCage_CRM(GetAgentChipsByCage_CRMRt pRt) {
+            GetAgentChipsByCage_CRMRp _rp = new GetAgentChipsByCage_CRMRp();
+            string _msg = String.Empty;
+            int? _errCode = 0;
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetAgentChipsByCage_CRM(pRt, ref _errCode, ref _msg);
+                _rp.ErrCode = _errCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+        public GetAgentHoldAmount_ByCurrCode_CRMRp GetAgentHoldAmount_ByCurrCode_CRM(GetAgentHoldAmount_ByCurrCode_CRMRt pRt) {
+            GetAgentHoldAmount_ByCurrCode_CRMRp _rp = new GetAgentHoldAmount_ByCurrCode_CRMRp();
+            string _msg = String.Empty;
+            int? _errCode = 0;
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetAgentHoldAmount_ByCurrCode_CRM(pRt, ref _errCode, ref _msg);
+                _rp.ErrCode = _errCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
 
         public GetCashTransferLst_UserControlRp GetCashTransferLst_UserControl(GetCashTransferLst_UserControlRt pRt) {
             GetCashTransferLst_UserControlRp _rp = new GetCashTransferLst_UserControlRp();
@@ -3319,6 +3283,38 @@ namespace CRM.Wcf.Services {
                 _rp.wLst = _info.GetCashTransferByBooking(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetCashTransferCageDtlRp GetCashTransferCageDtl(GetCashTransferCageDtlRt pRt) {
+            GetCashTransferCageDtlRp _rp = new GetCashTransferCageDtlRp();
+            string _msg = string.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetCashTransferCageDtl(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetCashTransferInAgentLstRp GetCashTransferInAgentLst() {
+            GetCashTransferInAgentLstRp _rp = new GetCashTransferInAgentLstRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetCashTransferInAgentLst(ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
@@ -3364,6 +3360,213 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
+        #endregion
+
+        #region 部門酒店訂房管理
+        public GetDeptRoomRequestHotelLstRp GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt) {
+            var _rp = new GetDeptRoomRequestHotelLstRp();
+            string _msg = string.Empty;
+
+            try {
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetDeptRoomRequestHotelLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetDeptRoomRequestSummaryLstRp GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt) {
+            GetDeptRoomRequestSummaryLstRp _rp = new GetDeptRoomRequestSummaryLstRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetDeptRoomRequestSummaryLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetDeptRequsetRoomRp SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt) {
+            var reponse = new SetDeptRequsetRoomRp();
+            string msg = string.Empty;
+            int? errCode = 0;
+            try {
+                var info = new BookingInfo();
+                reponse.wLst = info.SetDeptRequsetRoom(pRt, ref errCode, ref msg);
+                reponse.wRecordCount = reponse.wLst.Count;
+                reponse.ErrCode = errCode;
+                reponse.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+
+            } catch (Exception e) {
+                reponse.msg = (e.Message ?? "") + (msg ?? "");
+                reponse.wLst = null;
+            }
+
+            return reponse;
+        }
+
+        public SetDeptResponseRoomRp SetDeptResponseRoom(SetDeptResponseRoomRt pRt) {
+            var reponse = new SetDeptResponseRoomRp();
+            string msg = string.Empty;
+            int? errCode = 0;
+            try {
+                var info = new BookingInfo();
+                reponse.wLst = info.SetDeptResponseRoom(pRt, ref errCode, ref msg);
+                reponse.ErrCode = errCode;
+                reponse.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
+
+            } catch (Exception e) {
+                reponse.msg = (e.Message ?? "") + (msg ?? "");
+                reponse.wLst = null;
+            }
+
+            return reponse;
+        }
+
+        public GetDeptRequestRoomLstRp GetDeptRequestRoomLst(GetDeptRequestRoomLstRt pRt) {
+            var _rp = new GetDeptRequestRoomLstRp();
+
+            try {
+                var _msg = String.Empty;
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetDeptRequestRoomLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = e.Message;
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetDeptResponseRoomLstRp GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt) {
+            GetDeptResponseRoomLstRp _rp = new GetDeptResponseRoomLstRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetDeptResponseRoomLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt) {
+            GetRollingAndWinLossForThreeMonthRp _rp = new GetRollingAndWinLossForThreeMonthRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetRollingAndWinLossForThreeMonth(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt) {
+            GetDeptRoomCalendarSummaryRp _rp = new GetDeptRoomCalendarSummaryRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetDeptRoomCalendarSummary(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
+        public GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt) {
+            GetEventCalendarSummaryRp _rp = new GetEventCalendarSummaryRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetEventCalendarSummary(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt) {
+            GetAgentIdentityRp _rp = new GetAgentIdentityRp();
+            string _msg = String.Empty;
+
+            try {
+                BookingInfo _info = new BookingInfo();
+                _rp.wLst = _info.GetAgentIdentity(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt) {
+            var _rp = new GetDeptRequestRoomByRowIdRp();
+
+            try {
+                var _msg = String.Empty;
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetDeptRequestRoomByRowId(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = _ex.Message ?? "";
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetDeptReqRoomHotelDailyLstRp GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt) {
+            var _rp = new GetDeptReqRoomHotelDailyLstRp();
+
+            try {
+                var _msg = string.Empty;
+                var _info = new BookingInfo();
+                _rp.wLst = _info.GetDeptReqRoomHotelDailyLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = e.Message ?? "";
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
         #endregion
     }
 }

@@ -5,7 +5,7 @@
     [wOrderNo]           NVARCHAR (20)   NOT NULL,
     [wBookingLocation]   VARCHAR (20)    NOT NULL,
     [wUseBlackCardFlag]  CHAR (1)        NOT NULL,
-    [wPaymentMethod]     VARCHAR (10)    NOT NULL,
+    [wPaymentMethod]     VARCHAR (30)    NOT NULL,
     [wReceiptNo]         NVARCHAR (50)   CONSTRAINT [DF_eBookingHeli_wReceiptNo] DEFAULT ('') NOT NULL,
     [wRouteRid]          BIGINT          NOT NULL,
     [wDepartDt]          DATETIME2 (7)   NOT NULL,
@@ -30,6 +30,10 @@
     [wUnqualifiedRid]    BIGINT          CONSTRAINT [DF_eBookingHeli_wUnqualifiedRid] DEFAULT ((0)) NOT NULL,
     CONSTRAINT [PK_eBookingHeli] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
+
+
 
 
 
@@ -82,4 +86,9 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'LookUp Tabl
 
 GO
 EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Additional expenses for services: e.g. Handling fee for correction of tickets ', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eBookingHeli', @level2type = N'COLUMN', @level2name = N'wAdditionalExp';
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingHeli_01]
+    ON [dbo].[eBookingHeli]([wBookingRid] ASC);
 

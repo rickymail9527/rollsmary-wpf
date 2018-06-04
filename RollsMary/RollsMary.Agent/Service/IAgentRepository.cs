@@ -15,8 +15,8 @@ namespace RollsMary.Agent.Service {
         GetMonthlyInterestRp GetMonthlyInterest(GetMonthlyInterestRt pRt);
         Task<GetMonthlyInterestRp> GetMonthlyInterestAsync(GetMonthlyInterestRt pRt);
 
-        GetAgentCapitalRp GetAgentCapital(GetByAgentCodeIn pRt);
-        GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetByAgentCodeIn pRt);
+        GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt);
+        GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt);
         GetCapitalTranDtlRp GetCapitalTranDtl(GetCapitalTranDtlRt pRt);
         Task<GetAgentAccountTypeTranListRp> GetAgentAccountTypeTranList(GetAgentAccountTypeTranListRt pRt);
         Task<GetExpenseTotalAmountRp> GetExpenseTotalAmount(GetByAgentCodeIn pRt);
@@ -73,7 +73,7 @@ namespace RollsMary.Agent.Service {
         Task<GetAgentLst_ByRowIDRp> GetAgentLst_ByRowId(long RowID);
         Task<GetAgent_ByKeyRp> GetAgent_ByKey(long? RowID, string agentCode = null);
         Task<GetAgent_ByFollowRp> GetAgent_ByFollowAsync(GetAgent_ByFollowRt pRt);
-        Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, char pActionType);
+        Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, List<GetAgentAccountTypeTranV2LstResult> pAgentAccountTypeLogData, char pActionType);
 
         Task<GetNewAgentCodeListRp> GetNewAgentCodeList(GetNewAgentCodeListRt pRt);
         Task<GetAgentListRp> GetAgentList(GetAgentListRt pRt);
@@ -316,6 +316,33 @@ namespace RollsMary.Agent.Service {
 
         GetCustWinLossTranLogRp GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt);
 
+        Task<SetDocument_AgentRp> SetDocumentTmpAsync(SetDocument_AgentRt pSetDocumentRt, double imgSize);
 
+        SetDocument_AgentRp SetDocumentTmp(SetDocument_AgentRt pSetDocumentRt, double imgSize);
+
+        Task<GetDocumentByIdRp> GetDocumentByIdAsync(long pRowID);
+
+        Task<GetImagesWithoutThumbRp> GetImagesWithoutThumbAsync();
+
+        Task<GetAgentSummary_ExpTran_ByExpCategoryRp> GetAgentSummary_ExpTran_ByExpCategoryAsync(GetAgentSummary_ExpTran_ByExpCategoryRt pRt);
+
+        Task<GetAgentAccountTypeTranV2LstRp> GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt);
+
+        Task<GetIOUTran_ByGuidRp> GetIOUTran_ByGuidAsync(GetIOUTran_ByGuidRt pRt);
+
+        Task<GetAgentSummaryCredit_UpLvl_V3Rp> GetAgentSummaryCredit_UpLvl_V3Async(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt);
+
+        Task<GetIOUContractNoRp> GetIOUContractNoAsync(GetIOUContractNoRt pRt);
+
+        Task<GetSMSIntroduceFollowStaffTemplateTypeRp> GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt);
+
+        Task<GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp> GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt pRt);
+		
+		Task<ProcessAgentTypeImportRp> ProcessAgentTypeImportAsync(ProcessAgentTypeImportRt pRt);
+
+        Task<GetAgentTypeImportListRp> GetAgentTypeImportListAsync(GetAgentTypeImportListRt pRt);
+        Task<GetAgentTypeImportDtlRp> GetAgentTypeImportDtlAsync(GetAgentTypeImportDtlRt pRt);
+
+        GetCRMBookingSummaryForAgentRp GetCRMBookingSummaryForAgent(GetCRMBookingSummaryForAgentRt pRt);
     }
 }

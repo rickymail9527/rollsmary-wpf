@@ -90,9 +90,10 @@ namespace CRM.Master.ViewModel {
         #endregion
         public override void Preload() {
             __spvm.UcList1VM.SelectedValue = LoginInfo.wDept;
-            LoadData();
+            //LoadData();
             //RaisePropertyChanged("IsEnable");
             //RaisePropertyChanged("IsAddNew");
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
         public override void Set_ViewModel() {
@@ -124,7 +125,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = ' ',
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = 1,
-                    bPageSize = 999
+                    bPageSize = 999,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetTaskSheetTypeLstRp _u = _repository.GetTaskSheetTypeLst(_rt);
                 ObservableCollection<Option> _taskSheetTypeList = new ObservableCollection<Option>();
@@ -169,7 +171,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new EditTaskSheetTypeMessage() { wDepartmentCode = "", wCode = "", bActionType = ActionType.INSERT, pActionType = 'I' };
             CreatePopup(typeof(TaskSheetTypeDtlView), "", _param, true, ActionType.INSERT);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override bool Before_SearchCommand() {
@@ -179,7 +181,7 @@ namespace CRM.Master.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -232,7 +234,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = string.IsNullOrWhiteSpace(__spvm.UcList3VM.Key) ? ' ' : __spvm.UcList3VM.Key.ToCharArray()[0],
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = __UcPagerVM.PageNum,
-                    bPageSize = __UcPagerVM.PageSize
+                    bPageSize = __UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetTaskSheetTypeLstRp _u = await _repository.GetTaskSheetTypeLstAsync(_rt);
                 if (_u.msg == "OK") {
@@ -318,7 +321,7 @@ namespace CRM.Master.ViewModel {
         private async void DeleteTaskSheetType(ModelBase pParam) {
             if (pParam is EditTaskSheetTypeMessage) {
                 GetTaskSheetTypeLstResult _TaskSheetTypeResult = pParam.bData as GetTaskSheetTypeLstResult;
-                SetTaskSheetTypeRt _rt = new SetTaskSheetTypeRt();
+                SetTaskSheetTypeRt _rt = new SetTaskSheetTypeRt() { bIp = LoginInfo.wCurrentIp };
                 _rt.pLst = new SetTaskSheetTypeResult[] { new SetTaskSheetTypeResult { wDepartmentCode = _TaskSheetTypeResult.wDepartmentCode, wCode = _TaskSheetTypeResult.wCode } };
                 SetTaskSheetTypeRp _rtn = await _repository.SetTaskSheetTypeAsync(_rt, ActionType.DELETE);
                 if (_rtn.msg == "OK") {
@@ -395,11 +398,16 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }
-       
+
         #endregion
     }
 }

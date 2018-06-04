@@ -80,6 +80,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private char __wStatus;
         public char wStatus {
+
             get { return __wStatus; }
             set {
                 Set(() => wStatus, ref __wStatus, value);
@@ -93,6 +94,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private string _wFileType;
         private BitmapImage _wPhoto;
         private byte[] _wBytePhoto;
+        private string _wPhotoGuid;
         private string _wFileName;
         private string _wFileExt;
         private DateTime _wUpdDt;
@@ -205,6 +207,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _wBytePhoto; }
             set {
                 Set(() => wBytePhoto, ref _wBytePhoto, value);
+            }
+        }
+
+        public string wPhotoGuid {
+            get { return _wPhotoGuid; }
+            set {
+                Set(() => wPhotoGuid, ref _wPhotoGuid, value);
             }
         }
 
@@ -386,6 +395,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     wRefTable = __docResult.wRefTable,
                     wCategory = __docResult.wCategory,
                     wByteFile = wBytePhoto,
+                    pPhotoGuid = wPhotoGuid,
                     wFileExt = __docResult.wDocExt,
                     wFileName = __docResult.wDocName,
                     pAllByteFiles = __docResult.wRefTable == "mAgent" || __docResult.wRefTable == "mCustomer" ? wBytePhotoLst : null,
@@ -404,40 +414,44 @@ namespace RollsMary.Base.ViewModel.UserControls {
         }
 
         public bool SaveFile(string pRefRID, long? pUpdateUserRid = null) {
-            List<GetDocumentResult> photoLst = new List<GetDocumentResult>();
-            photoLst.Add(new GetDocumentResult() {
-                RowID = 0,
-                wCageCodeIn = LoginInfo.wCageCodeIn,
-                wCompNo = LoginInfo.wCompNo,
-                wRefTable = wRefTable,
-                wRefRID = Convert.ToInt64(pRefRID),
-                wStatus = 'A',
-                wType = wFileType,
-                wUpdDt = DateTime.UtcNow.AddHours(8),
-                wCategory = wCategory,
-                wDesc = "",
-                wDocExt = wFileExt,
-                wDocName = wFileName,
-                wUpdBy = pUpdateUserRid ?? 0,
-                wSysRemark = ""
-            });
+            if (NewPhoto) {
+                List<GetDocumentResult> photoLst = new List<GetDocumentResult>();
+                photoLst.Add(new GetDocumentResult() {
+                    RowID = 0,
+                    wCageCodeIn = LoginInfo.wCageCodeIn,
+                    wCompNo = LoginInfo.wCompNo,
+                    wRefTable = wRefTable,
+                    wRefRID = Convert.ToInt64(pRefRID),
+                    wStatus = 'A',
+                    wType = wFileType,
+                    wUpdDt = DateTime.UtcNow.AddHours(8),
+                    wCategory = wCategory,
+                    wDesc = "",
+                    wDocExt = wFileExt,
+                    wDocName = wFileName,
+                    wUpdBy = pUpdateUserRid ?? 0,
+                    wSysRemark = ""
+                });
 
-            SetDocumentRp _rtn = new SetDocumentRp();
-            SetDocumentRt rt = new SetDocumentRt() {
-                //bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT ? 'U' : 'D',
-                bActionType = 'I',
-                pDocumentModel = photoLst.ToArray(),
-                pByteFile = wBytePhoto,
-                bMainCompNo = LoginInfo.wCompMainNo
-            };
-            _rtn = __repository.SetDocument(rt);
-            if (_rtn.ErrCode == 0) {
-                if (IsAutoSave)
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                GetPhoto();
-                return true;
+                SetDocumentRp _rtn = new SetDocumentRp();
+                SetDocumentRt rt = new SetDocumentRt() {
+                    //bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT ? 'U' : 'D',
+                    bActionType = 'I',
+                    pDocumentModel = photoLst.ToArray(),
+                    pByteFile = wBytePhoto,
+                    bMainCompNo = LoginInfo.wCompMainNo
+                };
+                _rtn = __repository.SetDocument(rt);
+                if (_rtn.ErrCode == 0) {
+                    if (IsAutoSave)
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    GetPhoto();
+                    return true;
+                } else {
+                    ShowMessage(DialogType.Error, Lang.wPhoto + Lang.global_msgFail + "\n" + _rtn.msg);
+                    return false;
+                }
             } else {
-                ShowMessage(DialogType.Error, Lang.wPhoto + Lang.global_msgFail + "\n" + _rtn.msg);
                 return false;
             }
         }
@@ -446,7 +460,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             NewPhoto = false;
             wPhoto = null;
             GetDocumentByCategoryTypeRp rp = new GetDocumentByCategoryTypeRp();
-            rp = await __repository.GetDocumentByCategoryTypeAsync(new GetDocumentByCategoryTypeRt() { pRefRID = wRefRID, pCategory = wCategory, pType = wFileType });
+            rp = await __repository.GetDocumentByCategoryTypeAsync(new GetDocumentByCategoryTypeRt() { pRefRID = wRefRID, pCategory = wCategory, pType = wFileType, pSizeType = "M" });
             try {
                 if (rp.wByteFileLst != null && rp.wByteFileLst.Length > 0) {
                     wBytePhoto = rp.wByteFileLst[0];
@@ -496,6 +510,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     wStatus = __docResult.wStatus;
                     wFileName = __docResult.wDocName;
                     wFileExt = __docResult.wDocExt;
+                    wPhotoGuid = __docResult.wGuid;
                     DocImageErrorMsg = "";
                 } else {
                     __docResult = null;

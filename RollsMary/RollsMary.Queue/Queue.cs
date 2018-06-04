@@ -42,7 +42,7 @@ namespace RollsMary.Queue {
         private int __queProcsCallTime = 200000;
         private int __totalApiLogQueueDataCnt = 0;
         //eQueProcs原本只開一個線程的，但有部份Hold Send sms住左，以下wProcsType將啟動新線程
-        private string __queProcsNewThreadTypes = "CHIPINTGRP,IOUWARNSMS";
+        private string __queProcsNewThreadTypes = string.Empty;
         private string[] __quePpocsNewThreadTypeList = null;
 
         private bool __isSetMDTripSMSFinish = true;
@@ -86,10 +86,11 @@ namespace RollsMary.Queue {
             __isIncludeQueProcs = QueueUtil.GetAppConfigValue("IsIncludeQueProcs");
             __isIncludeQueProcs = (__isIncludeQueProcs ?? "").Trim();
             __isIncludeMDTripSMS = QueueUtil.GetAppConfigValue("IsIncludeMDTripSMS");
+            __queProcsNewThreadTypes = QueueUtil.GetAppConfigValue("QueProcsNewThreadTypes");
             LogUtil.Log(LogType.Trace, "Inclusive=" + __inclusiveKeyTypes);
             LogUtil.Log(LogType.Trace, "Exclusive=" + __exclusiveKeyTypes);
             LogUtil.Log(LogType.Trace, "IsIncludeQueProcs=" + __isIncludeQueProcs);
-            LogUtil.Log(LogType.Trace, "IsIncludeCRMSMS=" + __isIncludeMDTripSMS);
+            LogUtil.Log(LogType.Trace, "IsIncludeMDTripSMS=" + __isIncludeMDTripSMS);
             if (__isIncludeQueProcs == "Y") {
                 LogUtil.Log(LogType.Trace, (string.Format("***Is Include QueProcs***('{0}')", __isIncludeQueProcs)));
             } else {

@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows;
 using System.Windows.Input;
 
 namespace RollsMary.Master.ViewModel {
@@ -84,10 +85,17 @@ namespace RollsMary.Master.ViewModel {
 
             get { return (Team != null) ? Team.wDept.ToString() : "0"; }
             set {
+                IsMDGroupVis = Visibility.Collapsed;
+                IsOtherGroupVis = Visibility.Visible;
+                if (SysInfo.Department.Where(s => s.RowID == Convert.ToInt64(value)).Select(s => s.wCode).FirstOrDefault().Equals("DEVELOP")) {
+                    IsMDGroupVis = Visibility.Visible;
+                    IsOtherGroupVis = Visibility.Collapsed;
+                }
                 Team.wDept = Convert.ToInt64(value);
                 //DeptName = DepartmentLst.Options.Single(v => v.Key.Equals(value)).Title;
                 if (!value.Equals("0"))
                     DeptName = CRMDeptLst.Options.Single(v => v.Key.Equals(value)).Title;
+
                 RaisePropertyChanged("DeptRID");
 
                 MemberListData.ToList().ForEach(m => this.RemoveMember(m));
@@ -110,6 +118,18 @@ namespace RollsMary.Master.ViewModel {
                 Team.wStatus = value ? 'A' : 'S';
                 RaisePropertyChanged("IsTeamActivate");
             }
+        }
+
+        private Visibility _isMDGroupVis = Visibility.Collapsed;
+        public Visibility IsMDGroupVis {
+            get { return _isMDGroupVis; }
+            set { Set(() => IsMDGroupVis, ref _isMDGroupVis, value); }
+        }
+
+        private Visibility _isOtherGroupVis = Visibility.Visible;
+        public Visibility IsOtherGroupVis {
+            get { return _isOtherGroupVis; }
+            set { Set(() => IsOtherGroupVis, ref _isOtherGroupVis, value); }
         }
 
         private string __curDept;
@@ -162,6 +182,11 @@ namespace RollsMary.Master.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
                 return false;
 
+            } else if (SysInfo.Department.Where(s => s.RowID == Team.wDept).Select(s => s.wCode).FirstOrDefault().Equals("DEVELOP") && !MDTeamLst.Options.Any(s => s.Key == Team.wGroupID)) {
+                //Group ID is wrong.
+                Team.wGroupID = string.Empty;
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtTeam));
+                return false;
             } else if (Team.wSunPeopleID == null || string.IsNullOrEmpty(Team.wSunPeopleID.Trim())) {
                 //Group ID is missing
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtSunPeopleGrp));
@@ -206,7 +231,7 @@ namespace RollsMary.Master.ViewModel {
 
                 TeamMemberTransaction = new ObservableCollection<SetTeamMemberDTL>(tmp);
 
-                foreach (GetTeamMemberListResult Member in MemberListData) {                  
+                foreach (GetTeamMemberListResult Member in MemberListData) {
                     if (Member.RowID != 0) {
                         TeamMemberTransaction.Add(new SetTeamMemberDTL { wUsrRID = (long)Member.wUsrRID, wTeamRID = ParamIn.bRowID, RecordState = 'U', wStatus = 'A', RowID = Member.RowID ?? 0, wRole = Member.wRole });
                     } else
@@ -222,7 +247,8 @@ namespace RollsMary.Master.ViewModel {
                     wUpdBy = LoginInfo.wUserRid ?? 0,
                     wStatus = Team.wStatus,
                     wGroupID = Team.wGroupID,
-                    wSunPeopleID = Team.wSunPeopleID
+                    wSunPeopleID = Team.wSunPeopleID,
+                    wLocation = Team.wLocation,
                 });
 
                 rt.pLst = list.ToArray();
@@ -260,6 +286,8 @@ namespace RollsMary.Master.ViewModel {
                     var _tmpLst = (_u as GetNonTeamMemberListRp).wLst.Where(n => !TeamMemberTransaction.Where(d => d.RecordState == 'I').Select(m => m.wUsrRID).Contains(n.wUsrRID)).ToList();
                     NonMemberListData = new ObservableCollection<GetNonTeamMemberListResult>((_u as GetNonTeamMemberListRp).wLst);
                     ////Move that row between tables
+
+                    string _dept = NonMemberListData.Select(s => s.wDept).FirstOrDefault();
                 } else {
                     NonMemberListData = new ObservableCollection<GetNonTeamMemberListResult>();
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);

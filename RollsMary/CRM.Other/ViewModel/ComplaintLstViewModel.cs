@@ -7,12 +7,14 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace CRM.Other.ViewModel {
@@ -66,21 +68,16 @@ namespace CRM.Other.ViewModel {
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             //Set_CommandEnable(CommandLst.ResetCommand, true);            
 
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            // LoadData();
 
             base.Preload();
         }
 
         #region Command
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __refno = "";
-            __agentCodeIn = "";
-            __statusKey = "";
-            __complaintStatusKey = "";
-            LoadData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -92,18 +89,52 @@ namespace CRM.Other.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __refno = __spvm.wText1;
             __agentCodeIn = __spvm.UcAgentCodeVM.wAgentCodeIn;
+            __complainCompNoKey = __spvm.UcList4VM.Key;
+            __complainDeptCdKey = __spvm.UcList5VM.Key;
             __complaintStatusKey = __spvm.UcList2VM.Key;
-            __statusKey = __spvm.UcList3VM.Key;            
-            LoadData();
+            __statusKey = __spvm.UcList3VM.Key;
+            __UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
 
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = ComplaintLstData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.COMPLAINTLST };
             CreatePopup(typeof(ComplaintDtlView), "", _param, true, ActionType.INSERT);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+        }
+
+        public async override void Run_ExportCommand() {
+            try {
+                this.IsBusy = true;
+
+                var _rt = new GetRptComplaintRt {
+                    pRefNo = __spvm.wText1,
+                    pAgentCodeIn = __spvm.UcAgentCodeVM.wAgentCodeIn,
+                    pFromDate = __spvm.UcDateTimePeriod2VM.wFmDate,
+                    pToDate = __spvm.UcDateTimePeriod2VM.wToDate,
+                    pComplaintStatus = __spvm.UcList2VM.Key,
+                    pStatus = string.IsNullOrEmpty(__spvm.UcList3VM.Key) ? ' ' : Convert.ToChar(__spvm.UcList3VM.Key),
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+                var _rp = await Task.Factory.StartNew(() => __repository.GetRptComplaint(_rt));
+
+                if (_rp.msg == "OK") {
+                    if (_rp.pData == null || _rp.pData.Length == 0) {
+                        throw new CustomException(Lang.global_msgNoRecord);
+                    }
+                    Open_Files(_rp.pData, FunctionCd, ExportFileType.EXCEL, 0);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception e) {
+                this.ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
         }
         #endregion
 
@@ -153,7 +184,6 @@ namespace CRM.Other.ViewModel {
             get { return this.__CorpEventTypeLst; }
             set {
                 Set(() => CorpEventTypeLst, ref __CorpEventTypeLst, value);
-                RaisePropertyChanged("CorpEventTypeLst");
             }
         }
         private ObservableCollection<Option> __statusLst;
@@ -161,7 +191,6 @@ namespace CRM.Other.ViewModel {
             get { return __statusLst; }
             set {
                 Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
             }
         }
 
@@ -170,7 +199,21 @@ namespace CRM.Other.ViewModel {
             get { return this.__complaintstatusLst; }
             set {
                 Set(() => ComplaintStatusLst, ref __complaintstatusLst, value);
-                RaisePropertyChanged("ComplaintStatusLst");
+            }
+        }
+        private ObservableCollection<Option> __ComplainCompNoLst;
+        public ObservableCollection<Option> ComplainCompNoLst {
+            get { return this.__ComplainCompNoLst; }
+            set {
+                Set(() => ComplainCompNoLst, ref __ComplainCompNoLst, value);
+            }
+        }
+        private ObservableCollection<Option> __departmentLst;
+
+        public ObservableCollection<Option> DepartmentLst {
+            get { return this.__departmentLst; }
+            set {
+                Set(() => DepartmentLst, ref __departmentLst, value);
             }
         }
         #endregion
@@ -180,6 +223,8 @@ namespace CRM.Other.ViewModel {
         private string __agentCodeIn = "";
         private string __statusKey = "";
         private string __complaintStatusKey = "";
+        private string __complainCompNoKey = "";
+        private string __complainDeptCdKey = "";
 
         private async void LoadData() {
 
@@ -191,11 +236,14 @@ namespace CRM.Other.ViewModel {
                     pDateFrom = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wFmDate : null,
                     pDateTo = (__spvm.UcDateTimePeriod2VM != null) ? __spvm.UcDateTimePeriod2VM.wToDate : null,
                     pAgentCodeIn = (__agentCodeIn == null) ? "" : __agentCodeIn,
-                    pComplaintStatus = (__complaintStatusKey == null) ?  "" : __complaintStatusKey,
+                    pComplainCompNo = (__complainCompNoKey == null) ? "" : __complainCompNoKey,
+                    pComplainDeptCd = (__complainDeptCdKey == null) ? "" : __complainDeptCdKey,
+                    pComplaintStatus = (__complaintStatusKey == null) ? "" : __complaintStatusKey,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     pLangCd = LoginInfo.wUsrSysLang,
                     pPageSize = __UcPagerVM.PageSize,
-                    pPageNum = __UcPagerVM.PageNum
+                    pPageNum = __UcPagerVM.PageNum,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetComplaintLstRp _u = await __repository.GetComplaintLstAsync(_rt);
 
@@ -256,7 +304,7 @@ namespace CRM.Other.ViewModel {
                 string _scopeType = "STATE";
                 string _processType = "OTHER_COMPLAINT";
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType });
+                GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType, bIp = LoginInfo.wCurrentIp });
 
                 _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
                 if (_rp != null && _rp.wLst.Count() > 0) {
@@ -272,6 +320,29 @@ namespace CRM.Other.ViewModel {
                 IsBusy = false;
             }
         }
+        private void LoadCompany() {
+            ObservableCollection<Option> strList = new ObservableCollection<Option>();
+            strList.Add(new Option { Title = string.Empty, Key = "" });
+            if (SysInfo.UcCompany != null && SysInfo.UcCompany.Count > 0) {
+                foreach (UcCompanyModel result in SysInfo.UcCompany.ToList())
+                    if (result.wCageCodeIn != null) {
+                        if (LoginInfo.wUsrSysLang.ToLower().Equals("en-gb")) {
+                            strList.Add(new Option { Title = result.wEName, Key = result.wCompNo.ToString() });
+                        } else {
+                            strList.Add(new Option { Title = result.wCName, Key = result.wCompNo.ToString() });
+                        }
+                    }
+            }
+            ComplainCompNoLst = strList;
+
+        }
+        private void LoadDepartment() {
+            ObservableCollection<Option> List = new ObservableCollection<Option>();
+            List.Add(new Option { Title = string.Empty, Key = "" });
+            List.AddRange(new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDeptWithCode));
+            DepartmentLst = List;
+        }
+
         #endregion
 
         #region UC
@@ -285,6 +356,8 @@ namespace CRM.Other.ViewModel {
 
                     LoadStatus();
                     LoadComplaintStatus();
+                    LoadCompany();
+                    LoadDepartment();
 
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.Text1,
@@ -295,7 +368,8 @@ namespace CRM.Other.ViewModel {
                     });
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.DateTimePeriod2,
-                        pSeq = 2, pVisibility = true,
+                        pSeq = 2,
+                        pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
                         pDatePeriod_txtDatePeriod = Lang.wDate,
                         pDatePeriod_IsShowDateShift = false,
@@ -312,11 +386,35 @@ namespace CRM.Other.ViewModel {
                       });
 
                     __spvm.SearchPanelModel.Add(
+                      new SearchPanelModel {
+                          pControl = SearchControl.UcList4,
+                          pUcList_ItemListName = Lang.wComplainCompNo,
+                          pVisibility = true,
+                          pSeq = 4,
+                          pParentPanel = ParentPanel.NormalPanel,
+                          pUcList_ItemList = ComplainCompNoLst.ToList(),
+                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                          pUcList_ShowType = UcListShowType.ComboBox
+                      });
+
+                    __spvm.SearchPanelModel.Add(
+                      new SearchPanelModel {
+                          pControl = SearchControl.UcList5,
+                          pUcList_ItemListName = Lang.wComplainDeptCd,
+                          pVisibility = true,
+                          pSeq = 5,
+                          pParentPanel = ParentPanel.NormalPanel,
+                          pUcList_ItemList = DepartmentLst.ToList(),
+                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                          pUcList_ShowType = UcListShowType.ComboBox
+                      });
+
+                    __spvm.SearchPanelModel.Add(
                        new SearchPanelModel {
                            pControl = SearchControl.UcList2,
                            pUcList_ItemListName = Lang.wComplaintStatus,
                            pVisibility = true,
-                           pSeq = 4,
+                           pSeq = 6,
                            pParentPanel = ParentPanel.NormalPanel,
                            pUcList_ItemList = __complaintstatusLst.ToList(),
                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -328,7 +426,7 @@ namespace CRM.Other.ViewModel {
                          pControl = SearchControl.UcList3,
                          pUcList_ItemListName = Lang.wStatus,
                          pVisibility = true,
-                         pSeq = 5 ,
+                         pSeq = 7,
                          pParentPanel = ParentPanel.NormalPanel,
                          pUcList_ItemList = __statusLst.ToList(),
                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -348,11 +446,16 @@ namespace CRM.Other.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }
-       
+
         #endregion
 
     }

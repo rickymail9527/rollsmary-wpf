@@ -2,6 +2,7 @@
 CREATE PROCEDURE [spq].[GetPointsTradingLst]
     @pAgentCodeIn VARCHAR(14) ,
     @pTradingStatus VARCHAR(30) ,
+    @pTradingType VARCHAR(30) ,
     @pFromDate DATE ,
     @pToDate DATE ,
     @pLangCd VARCHAR(30) ,
@@ -42,11 +43,16 @@ AS
                                 pt.wUpdBy ,
                                 CASE WHEN @pLangCd = 'en-GB' THEN u.wName
                                      ELSE u.wCName
-                                END AS wUpdByName
+                                END AS wUpdByName,
+                                wOutstandAmt=pt.wTargetAmt-pt.wAmtDone,
+                                CASE WHEN @pLangCd = 'en-GB' THEN u_staff.wName
+                                     ELSE u_staff.wCName
+                                END AS wFollowStaffName 
                        FROM     dbo.ePointsTrading pt
                                 LEFT JOIN RollsMary.dbo.mAgent ag ON pt.wAgentCodeIn = ag.wAgentCodeIn
                                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = pt.wUpdBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_cb ON u_cb.RowID = pt.wCrtBy
+                                LEFT JOIN RollsMary.dbo.mUsr u_staff ON u_staff.RowID = pt.wFollowStaffRid
                                 LEFT JOIN CRM.dbo.mLookUp l_ptt ON l_ptt.wCode = pt.wTradingType
                                                               AND l_ptt.wType = 'POINTS_TRADING_TYPE'
                                                               AND l_ptt.wLangCd = @pLangCd
@@ -59,9 +65,13 @@ AS
                        WHERE    ( @pAgentCodeIn = ''
                                   OR pt.wAgentCodeIn = @pAgentCodeIn
                                 )
-                                AND ( @pTradingStatus = ''
+                                AND ( @pTradingStatus = '' OR @pTradingStatus IS NULL
                                       OR pt.wTradingStatus = @pTradingStatus
                                     )
+                                AND (
+                                      @pTradingType = '' OR @pTradingType IS NULL
+                                      OR pt.wTradingType = @pTradingType     
+                                     )
                                 AND pt.wRequestDt >= @pFromDate
                                 AND ( pt.wRequestDt < DATEADD(DAY, 1, @pToDate) )
                                 AND pt.wStatus = @pStatus
@@ -76,7 +86,7 @@ AS
                     cteCount c
             ORDER BY d.wUpdDt DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-	FETCH NEXT @pPageSize ROWS ONLY
-        OPTION  ( RECOMPILE );
+	---FETCH NEXT @pPageSize ROWS ONLY
+        --OPTION  ( RECOMPILE );
 
     END;

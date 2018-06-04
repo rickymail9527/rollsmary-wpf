@@ -68,7 +68,8 @@ namespace CRM.Master.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            LoadLookUpData();
+            //LoadLookUpData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -76,14 +77,8 @@ namespace CRM.Master.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __key1 = "";
-            __txt2 = "";
-            __txt3 = "";
-            __statusKey2 = " ";
-            LoadLookUpData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -96,6 +91,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             __key1 = __spvm.UcList1VM.Key;
             __txt2 = __spvm.wText2;
             __txt3 = __spvm.wText3;
@@ -110,9 +106,7 @@ namespace CRM.Master.ViewModel {
 
             CreatePopup(typeof(CRMLookUpDtlView), "", _param, true, ActionType.UPDATE);
 
-            LoadLookUpData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -176,6 +170,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetLookUpRt rt = new SetLookUpRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetLookUp(rt, ActionType.DELETE);
@@ -252,7 +247,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = string.IsNullOrWhiteSpace(__statusKey2) ? ' ' : __statusKey2.ToCharArray()[0],
                     bPageNum = _UcPagerVM.PageNum,
                     bPageSize = _UcPagerVM.PageSize,
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetLookUpRp _u = await _repository.GetLookUpAsync(_rt);
                 if (_u.msg == "OK") {
@@ -411,7 +407,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadLookUpData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadLookUpData();
+                    }
+
                     break;
             }
         }

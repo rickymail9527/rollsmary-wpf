@@ -67,6 +67,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     wCompNo = ((PopupAgentSummaryListModel)ParamIn).pCompNo;
                     wCageCodeIn = ((PopupAgentSummaryListModel)ParamIn).pCageCodeIn;
                     wCurrCode = ((PopupAgentSummaryListModel)ParamIn).pCurrCode;
+                    wToCurrCode = ((PopupAgentSummaryListModel)ParamIn).pToCurrCode;
                     wYear = ((PopupAgentSummaryListModel)ParamIn).pYear;
                     wMonth = ((PopupAgentSummaryListModel)ParamIn).pMonth;
                     wLocation = ((PopupAgentSummaryListModel)ParamIn).pLocation;
@@ -83,6 +84,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     wCompNo = _result.pCompNo;
                     wCageCodeIn = _result.pCageCodeIn;
                     wCurrCode = _result.pCurrCode;
+                    wToCurrCode = _result.pToCurrCode;
                     wYear = _result.pYear;
                     wMonth = _result.pMonth;
                     wLocation = _result.pLocation;
@@ -106,6 +108,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             GridViewColumn _Col_wCurDateTime = new GridViewColumn { Header = Lang.wCurDateTime, DisplayMemberBinding = new Binding("wCurDateTime") { StringFormat = ConstantString.STR_DATETIME } };
             GridViewColumn _Col_wTranType_Chip = new GridViewColumn { Header = Lang.wType, DisplayMemberBinding = new Binding("wTranType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipTranTypeLst.Options } };
             GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridViewColumn _Col_wToCurrCode = new GridViewColumn { Header = Lang.global_txtExchangeCurrCode, DisplayMemberBinding = new Binding("wToCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
             GridViewColumn _Col_wStoreType = new GridViewColumn { Header = Lang.txtBChipStoreType, DisplayMemberBinding = new Binding("wStoreType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipStoreTypeLst.Options_ALL } };
             GridViewColumn _Col_wCashChip = new GridViewColumn { Header = Lang.wCashChip_Tenk, DisplayMemberBinding = new Binding("wCashChip") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wGrpTotAmt_Cash = new GridViewColumn { Header = Lang.wCashChip_ToNew_Tenk, DisplayMemberBinding = new Binding("wGrpTotAmt_Cash") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -142,6 +145,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
             GridViewColumn _Col_wDayIssueInterest = new GridViewColumn { Header = Lang.txtIssueInterestDate, DisplayMemberBinding = new Binding("wDayIssueInterest") };
             GridViewColumn _Col_wMthInterestAmt = new GridViewColumn { Header = Lang.wMthInterestAmt, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wAmountRatedTo = new GridViewColumn { Header = Lang.wAmountRatedTo10K, DisplayMemberBinding = new Binding("wAmountRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wUpdDt = new GridViewColumn { Header = Lang.wUpdDt, DisplayMemberBinding = new Binding("wUpdDt") { StringFormat = ConstantString.STR_DATETIME } };
 
             DisplayView_Detail = new GridView();
@@ -253,6 +257,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     DisplayView_Detail.Columns.Add(_Col_wDayIssueInterest);
                     DisplayView_Detail.Columns.Add(_Col_wCurrCode);
                     DisplayView_Detail.Columns.Add(_Col_wMthInterestAmt);
+                    DisplayView_Detail.Columns.Add(_Col_wToCurrCode);
+                    DisplayView_Detail.Columns.Add(_Col_wAmountRatedTo);
                     DisplayView_Detail.Columns.Add(_Col_wRemark);
                     DisplayView_Detail.Columns.Add(_Col_wSysRemark);
                     DisplayView_Detail.Columns.Add(_Col_wUpdDt);
@@ -352,6 +358,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                             wCompNo = (int)((GetAgentSummary_MthInterestByCompResult)selectedDataSet).wCompNo;
                             wCurrCode = ((GetAgentSummary_MthInterestByCompResult)selectedDataSet).wCurrCode;
                             wCageCodeIn = ((GetAgentSummary_MthInterestByCompResult)selectedDataSet).wCageCodeIn;
+                            wToCurrCode = ((GetAgentSummary_MthInterestByCompResult)selectedDataSet).wToCurrCode;
                             InitDetailCol();
                             __UcPagerVM.PageNum = 1;
                             break;
@@ -557,6 +564,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         pCompNo = wCompNo == 0 ? (((PopupAgentSummaryListModel)ParamIn).pCompNo) : wCompNo,
                         pCageCodeIn = wCageCodeIn == "" ? (((PopupAgentSummaryListModel)ParamIn).pCageCodeIn) : wCageCodeIn,
                         pCurrCode = wCurrCode,
+                        pToCurrCode = wToCurrCode,
                         bPageNum = __UcPagerVM.PageNum,
                         bPageSize = __UcPagerVM.PageSize
                     });
@@ -690,6 +698,12 @@ namespace RollsMary.Agent.ViewModel.Popup {
         public string wCurrCode {
             get { return __wCurrCode; }
             set { Set(() => wCurrCode, ref __wCurrCode, value); }
+        }
+
+        private string __wToCurrCode;
+        public string wToCurrCode {
+            get { return __wToCurrCode; }
+            set { Set(() => wToCurrCode, ref __wToCurrCode, value); }
         }
 
         private string __wMType;

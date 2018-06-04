@@ -20,6 +20,17 @@
                 _wBal = value;
                 RaisePropertyChanged("wBal");
             }
-        }            
+        }
+        private decimal _wTotalCost;
+        public decimal wTotalCost {
+            get { return wUnitCost * wQty; }
+            set {
+                _wTotalCost = value;
+                RaisePropertyChanged("wTotalCost");
+            }
+        }
+
+        public string wHandleStatusName { get; set; }
+
     }
 }

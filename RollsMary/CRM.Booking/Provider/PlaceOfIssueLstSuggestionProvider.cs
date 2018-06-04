@@ -8,19 +8,18 @@ using WpfControls.Editors;
 namespace CRM.Booking.Provider {
 
     public class PlaceOfIssueLstSuggestionProvider : ISuggestionProvider {
-
-        public PlaceOfIssueLstSuggestionProvider() {
-            PlaceOfIssueLst = Helper.Utils.GetLookupList("ID_ISSUE_PLACE");
+        public static IEnumerable<Option> _placeOfIssueLst;
+        public void LoadData() {
+            _placeOfIssueLst = Helper.Utils.GetLookupList("ID_ISSUE_PLACE");
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
-            if (string.IsNullOrWhiteSpace(filter)) return PlaceOfIssueLst;
+            if (string.IsNullOrWhiteSpace(filter)) return _placeOfIssueLst;
 
-            return PlaceOfIssueLst
-                    .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
-                    .ToList();
+            return _placeOfIssueLst
+                    ?.Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0);
         }
 
-        public IEnumerable<Option> PlaceOfIssueLst { get; set; }
+
     }
 }

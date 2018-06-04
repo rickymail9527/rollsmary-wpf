@@ -14,6 +14,7 @@
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
             <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+            <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
         </ResourceDictionary>
     </local:BaseCore.Resources>
     <AdornerDecorator>
@@ -173,7 +174,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
-                                            Width="200"
+                                            Width="300"
                                             Text="{Binding wRemark}"
                                             TextWrapping="Wrap" />
                                     </DataTemplate>
@@ -185,7 +186,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
-                                            Width="200"
+                                            Width="300"
                                             Text="{Binding wResponseRemark}"
                                             TextWrapping="Wrap" />
                                     </DataTemplate>
@@ -200,13 +201,13 @@
                             <!--  代訂人電話  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wAssBookerTel}" Header="{x:Static lang:Lang.txtQueryAsstBookerTel}" />
                             <!--  建立日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.wCreateDate}" />
                             <!--  數量  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wNumberOfRoom}" Header="{x:Static lang:Lang.txtQueryNumberOfRoom}" />
                             <!--  經手人  -->
                             <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                             <!--  經手日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE},Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                         </GridView>
                     </b:ListViewEx.View>
                 </b:ListViewEx>

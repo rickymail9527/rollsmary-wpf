@@ -7,7 +7,7 @@
     [wOrderNo]         NVARCHAR (60)   NOT NULL,
     [wStartDt]         DATETIME2 (7)   NOT NULL,
     [wEndtDt]          DATETIME2 (7)   NOT NULL,
-    [wPaymentMethod]   VARCHAR (10)    NOT NULL,
+    [wPaymentMethod]   VARCHAR (30)    NOT NULL,
     [wPeriod]          NVARCHAR (50)   CONSTRAINT [DF_eBookingTour_wPeriod] DEFAULT ('') NOT NULL,
     [wExpenseAmt]      NUMERIC (18, 4) NOT NULL,
     [wTotalAmt]        NUMERIC (18, 4) NOT NULL,
@@ -35,4 +35,13 @@
 
 
 
+
+
+
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingTourGuide_01]
+    ON [dbo].[eBookingTourGuide]([wBookingRid] ASC);
 

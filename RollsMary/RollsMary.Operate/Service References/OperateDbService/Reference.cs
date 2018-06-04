@@ -8433,6 +8433,9 @@ namespace RollsMary.Operate.OperateDbService {
         private int pMonthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRoomIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8516,6 +8519,16 @@ namespace RollsMary.Operate.OperateDbService {
             }
             set {
                 this.pMonthField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRefNo {
+            get {
+                return this.pRefNoField;
+            }
+            set {
+                this.pRefNoField = value;
             }
         }
         

@@ -1,4 +1,5 @@
 ﻿using CRM.Booking.BookingService;
+using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Booking.View;
 
@@ -13,6 +14,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace CRM.Booking.ViewModel {
     /// <summary>
@@ -50,6 +52,11 @@ namespace CRM.Booking.ViewModel {
 
         private void __ucUpdatedbyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcUpdatedbyViewModel" + "_" + e.PropertyName);
+        }
+
+        private FerryRouteSuggestionProvider __ferryRouteSuggestionProvider;
+        public FerryRouteSuggestionProvider FerryRouteSuggestionProvider {
+            get { return __ferryRouteSuggestionProvider ?? (__ferryRouteSuggestionProvider = new FerryRouteSuggestionProvider()); }
         }
 
         private bool __isAddMode;
@@ -233,7 +240,9 @@ namespace CRM.Booking.ViewModel {
             base.Set_ViewModel();
         }
 
-        public override void Preload() {
+        public async override void Preload() {
+            await Task.Factory.StartNew(() => this.FerryRouteSuggestionProvider.LoadData());
+
             Set_CommandEnable(CommandLst.SearchCommand, false);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);
@@ -323,7 +332,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.msgServiceCounterError)));
                     return false;
                 } else if (string.IsNullOrEmpty(AllotmentsofFerryRecordResultData.wTicketTypeCode) || AllotmentsofFerryRecordResultData.wTicketTypeCode.Trim() == "") {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.wTicketType)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.txtFerryTicketType)));
                     return false;
                 } else if (string.IsNullOrEmpty(AllotmentsofFerryRecordResultData.wFerryClassCode) || AllotmentsofFerryRecordResultData.wFerryClassCode.Trim() == "") {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAllotmentsofFerryRecord, " " + Lang.wFerryClass)));
@@ -413,6 +422,7 @@ namespace CRM.Booking.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
+                rt.bIp = LoginInfo.wCurrentIp;
                 SetAllotmentsofFerryRecordRp _u = __repository.SetAllotmentsofFerryRecord(rt, ParamIn.bActionType);
                 if (_u.msg == "OK") {
                     Run_CloseCommand();
@@ -456,6 +466,7 @@ namespace CRM.Booking.ViewModel {
                 SetAllotmentsofFerryRecordRt rt = new SetAllotmentsofFerryRecordRt();
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
+                rt.bIp = LoginInfo.wCurrentIp;
                 __repository.SetAllotmentsofFerryRecord(rt, ActionType.DELETE);
                 if (__repository.SetAllotmentsofFerryRecord(rt, ActionType.DELETE).msg.Equals("OK")) {
                     base.Run_DelCommand();
@@ -518,7 +529,7 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRouteData() {
             ObservableCollection<Option> routeList = new ObservableCollection<Option>();
-            var response = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY" });
+            var response = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY", bIp = LoginInfo.wCurrentIp });
             routeList.Add(new Option { Title = string.Empty, Key = " " });
             if (response.msg.Equals("OK") && response.wRecordCount > 0) {
                 foreach (var item in response.wLst)
@@ -544,27 +555,15 @@ namespace CRM.Booking.ViewModel {
         }
 
 
-        public async void ShowRelatedBooking() {
+        public void ShowRelatedBooking() {
             //Messenger.Default.Send((ParamIn.bData as GetAllotmentsofFerryRecordResult).wRefNo, ViewModelCode.WORK_LOGBOOK);
             //船票訂務  RefNo like 'F%'
-            var request = new GetBookingFerryRt() {
-                pBookingRefRid = (long)(ParamIn.bData as GetAllotmentsofFerryRecordResult).wBookingRid,
-                bLangCd = LoginInfo.wUsrSysLang
-            };
-            var response = await this.bookingRepository.GetBookingFerryAsync(request);
-            this.TryShowRelatedView(response.msg, response.wLst?.FirstOrDefault(), response.wLst?.FirstOrDefault()?.wBookingRid, typeof(BookingFerryDtlView));
-        }
-
-        private void TryShowRelatedView(string msg, object data, long? rowId, Type viewType, object pageActionType = null) {
-            if (msg == "OK") {
-                if (data != null && rowId.HasValue && (rowId.Value == -1 || rowId.Value > 0)) {
-                    ModelBase _param = new ModelBase() { bData = data, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd, bRowID = rowId.Value, bPageActionType = pageActionType };
-                    CreatePopup(viewType, "", _param, true, _param.bActionType);
-                } else {
-                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                }
+            long? pBookingRid = (ParamIn.bData as GetAllotmentsofFerryRecordResult)?.wBookingRid;
+            if (pBookingRid > 0) {
+                ModelBase _param = new ModelBase() { bRowID = pBookingRid.Value, bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
+                CreatePopup(typeof(BookingFerryDtlView), "", _param, true, _param.bActionType);
             } else {
-                ShowMessage(DialogType.Information, msg);
+                ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
             }
         }
     }

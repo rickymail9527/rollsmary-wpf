@@ -15,6 +15,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace RollsMary.Others.ViewModel {
@@ -85,6 +86,8 @@ namespace RollsMary.Others.ViewModel {
         private bool __IsSendSMSEnable = true;
         public bool IsSendSMSEnable { get { return __IsSendSMSEnable; } set { Set(() => IsSendSMSEnable, ref __IsSendSMSEnable, value); } }
 
+
+
         private List<GetIOUWarnSMSResult> __IOUWarnSMSWorkingLst = new List<GetIOUWarnSMSResult>();
         private ObservableCollection<GetIOUWarnSMSResult> __IOUWarnSMSLst = new ObservableCollection<GetIOUWarnSMSResult>();
         public ObservableCollection<GetIOUWarnSMSResult> IOUWarnSMSLst { get { return __IOUWarnSMSLst; } set { Set(() => IOUWarnSMSLst, ref __IOUWarnSMSLst, value); } }
@@ -133,6 +136,34 @@ namespace RollsMary.Others.ViewModel {
                 return __ChkAllCommand;
             }
         }
+
+
+        private RelayCommand<object> __exportCommand;
+        public RelayCommand<object> ExportCommand
+        {
+            get
+            {
+                if (__exportCommand == null)
+                {
+                    __exportCommand = new RelayCommand<object>((pListView) => OnExportCommand(pListView));
+                }
+                return __exportCommand;
+            }
+        }
+
+        private RelayCommand<object> __exportAllCommand;
+        public RelayCommand<object> ExportAllCommand
+        {
+            get
+            {
+                if (__exportAllCommand == null)
+                {
+                    __exportAllCommand = new RelayCommand<object>((pListView) => OnExportAllCommand(pListView));
+                }
+                return __exportAllCommand;
+            }
+        }
+
         #endregion ICommands
 
         #region public functions
@@ -187,6 +218,7 @@ namespace RollsMary.Others.ViewModel {
         }
 
         public override void Run_SearchCommand() {
+            SearchStr_Org = _spvm.GetSearchStr();
             IsChkAll = false;
             LoadIOUWarnData();
             base.Run_SearchCommand();
@@ -249,7 +281,11 @@ namespace RollsMary.Others.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadIOUWarnDataByPage();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadIOUWarnDataByPage();
+                    }
                     break;
             }
         }
@@ -673,6 +709,75 @@ namespace RollsMary.Others.ViewModel {
                 }
             }
         }
+
+        private void OnExportCommand(object pListView)
+        {
+            if (pListView is ListView)
+            {
+                //Share.Helper.Report.ExportToExcel.Export<GetCurrencyRateResult>((pListView as ListView).ItemsSource.Cast<GetCurrencyRateResult>().ToList());
+                Share.Helper.Report.ExportToExcel.ExportFromListView<GetIOUWarnSMSResult>(pListView as ListView);
+            }
+        }
+
+        private void OnExportAllCommand(object pListView)
+        {
+            if (pListView is ListView)
+            {
+                ExportAll(pListView as ListView);
+            }
+        }
+
+        private async void ExportAll(ListView pListView)
+        {
+            try
+            {
+                IsBusy = true;
+
+                string _agentCodeIn = "";
+                int? _overDueDays = null;
+                if (_spvm.UcAgentCodeVM.wAgentCodeIn != null) _agentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
+                if (_spvm.wText3 != "") _overDueDays = Convert.ToInt16(_spvm.wText3);
+                GetIOUWarnSMSRt _rp = new GetIOUWarnSMSRt()
+                {
+                    pAgentCodeIn = _agentCodeIn,
+                    pShowSubLevel = _spvm.UcList1VM.SelectedItem.Key,
+                    pShowOverDue = _spvm.UcList2VM.SelectedItem.Key,
+                    pDate = _spvm.UcDateVM.wDate,
+                    pShowLineGrp = _spvm.wText1,
+                    pShowShareGrp = _spvm.wText2,
+                    pOverDueDays = _overDueDays,
+                    pLineGrp = LoginInfo.wLineGrp,
+                    pMType = __IOUType,
+                    bPageNum = 1,
+                    bPageSize = Int32.MaxValue
+                };
+
+                GetIOUWarnSMSRp _u = await _repository.GetIOUWarnSMS(_rp);
+
+                if (_u.msg == "OK")
+                {
+                    if (_u.wRecordCount > 0)
+                    {
+                        Share.Helper.Report.ExportToExcel.ExportFromListView<GetIOUWarnSMSResult>(pListView as ListView, _u.wLst);
+                    }
+                    else
+                    {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                }
+                else
+                {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
+
+
+
         #endregion private functions
     }
 

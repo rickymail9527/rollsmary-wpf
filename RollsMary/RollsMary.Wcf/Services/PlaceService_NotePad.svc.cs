@@ -8,6 +8,8 @@ using RollsMary.Data.Infos.Place;
 using RollsMary.Data.RequestModels.Base;
 using RollsMary.Data.RequestModels.Core;
 using RollsMary.Data.RequestModels.Place;
+using RollsMary.Share;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Wcf.ResponseModels.Base;
@@ -16,6 +18,7 @@ using RollsMary.Wcf.ResponseModels.Place;
 using System;
 using System.Collections.Generic;
 using System.Data.Linq;
+using System.Drawing;
 using System.Linq;
 using System.ServiceModel;
 
@@ -431,8 +434,27 @@ namespace RollsMary.Wcf.Services {
 
             try {
                 PlaceInfo _info = new PlaceInfo();
+                //SMSInfo _smsInfo = new SMSInfo();
                 _rp.wCustWinLossRowID = _info.SetCustWinLoss(pRt, ref _errCode, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+                //if (string.IsNullOrEmpty(_msg)) {
+                /*
+                SetTransferSMSRt smsRt = new SetTransferSMSRt();
+                smsRt.pRowID = _rp.wCustWinLossRowID;
+                smsRt.pAgentCodeIn = pRt.pData.wAgentCodeIn;
+                smsRt.pSMSType = SMSTemplateType.SMS_CUSTWINLOSS_OPEN;
+                smsRt.pPrevStatus = 'O';
+                smsRt.pIsAddCapital = false;
+                smsRt.pIsPreStatusAddCap = false;
+                smsRt.pCompNo = pRt.pData.wCompNo;
+                smsRt.pCurrCode = pRt.pData.wCurrCode;
+                smsRt.pCageCodeIn = pRt.pData.wCageCodeIn;
+                smsRt.wActionType = 'I';
+                _smsInfo.SetTransferSMS(smsRt, ref _msg);
+                */
+                //}
+
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
             }
@@ -805,6 +827,27 @@ namespace RollsMary.Wcf.Services {
         }
 
         /// <summary>
+        /// ipad圍數
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetCustWinLossIPadTableAmtRp GetCustWinLossIPadTableAmt(GetCustWinLossIPadTableAmtRt pRt) {
+            GetCustWinLossIPadTableAmtRp _rp = new GetCustWinLossIPadTableAmtRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetCustWinLossIPadTableAmt(pRt, ref _errCode, ref _msg);
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.ReturnRowID = -1;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        /// <summary>
         /// 版面: ipad場面平面圖->交接
         /// Remark:增加檯面數 wTableAmt_IPad 20171117
         /// </summary>
@@ -1050,6 +1093,177 @@ namespace RollsMary.Wcf.Services {
             } catch (Exception _ex) {
             }
         }
+
+        /// <summary>
+        /// ipad check network
+        /// </summary>
+        /// <returns></returns>
+        public string CheckNetwork() {
+            return "OK";
+        }
+
+        public GetVersionRp GetVersion(RollsMary.Data.RequestModels.Place.GetVersionRt pRt) {
+            GetVersionRp _rp = new GetVersionRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetVersion(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentQRCodeRp GetAgentQRCode(string wAgentCode, string wCName, string wMemberCardNo) {
+            GetAgentQRCodeRp _rtn = new GetAgentQRCodeRp();
+            string msg = string.Empty;
+            try {
+                if (wAgentCode == null) {
+                    wAgentCode = "";
+                }
+                if (wCName == null) {
+                    wCName = "";
+                }
+                if (wMemberCardNo == null) {
+                    wMemberCardNo = "";
+                }
+                var _str = wAgentCode + "|" + string.Empty + "|" + wCName + "|" + string.Empty + "|" + wMemberCardNo;
+                SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+                var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+                ImageConverter converter = new ImageConverter();
+                byte[] bytes = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
+                if (bytes != null && bytes.Length > 0) {
+                    _rtn.msg = "OK";
+                    _rtn.QRCode = bytes;
+                } else {
+                    _rtn.msg = "ERROR";
+                }
+            } catch (Exception) {
+                _rtn.msg = "ERROR";
+            }
+
+            return _rtn;
+        }
+
+        public GetRoleFunctionListRp GetRoleFunctionList(GetRoleFunctionListRt pRt) {
+            GetRoleFunctionListRp _rp = new GetRoleFunctionListRp();
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetRoleFunctionList(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        #region MD接觸
+        public ResponseModels.SetBaseRp SetProcessMDContactNotes(SetProcessMDContactNotesRt pRt) {
+            int? _ErrCode = 0;
+            string _msg = String.Empty;
+            ResponseModels.SetBaseRp _rtn = new ResponseModels.SetBaseRp();
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rtn.ReturnRowID = _info.SetProcessMDContactNotes(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rtn.ReturnRowID = -1;
+            }
+
+            return _rtn;
+        }
+
+        public GetRollTranInForPlaceByCageV2Rp GetRollTranInForPlaceByCageV2(GetRollTranInForPlaceByCageV2Rt pRt) {
+            GetRollTranInForPlaceByCageV2Rp _rp = new GetRollTranInForPlaceByCageV2Rp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetRollTranInForPlaceByCageV2(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentTypeRatioRp GetAgentTypeRatio(GetAgentTypeRatioRt pRt) {
+            GetAgentTypeRatioRp _rp = new GetAgentTypeRatioRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetAgentTypeRatio(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetMDContactNotesByRollTranNoRp GetMDContactNotesByRollTranNo(GetMDContactNotesByRollTranNoRt pRt) {
+            GetMDContactNotesByRollTranNoRp _rp = new GetMDContactNotesByRollTranNoRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetMDContactNotesByRollTranNo(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.wLst = null;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetAgent_ByKeyRp GetAgent_ByKey(GetAgentByKeyRt pRt) {
+            GetAgent_ByKeyRp _rp = new GetAgent_ByKeyRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wResult = _info.GetAgent_ByKey(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+            return _rp;
+        }
+
+        public GetMDContactNotesDtlLstRp GetMDContactNotesDtlLst(GetMDContactNotesDtlLstRt pRt) {
+            GetMDContactNotesDtlLstRp _rp = new GetMDContactNotesDtlLstRp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetMDContactNotesDtlLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        #endregion
 
     }
 }

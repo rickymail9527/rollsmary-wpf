@@ -1,8 +1,11 @@
-﻿using CRM.Data.Infos.Other;
+﻿using CRM.Data.Helpers;
+using CRM.Data.Infos.Other;
 using CRM.Data.RequestModels.Other;
 using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Other;
+using Newtonsoft.Json;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using System;
 using System.Linq;
 using System.ServiceModel;
@@ -24,8 +27,7 @@ namespace CRM.Wcf.Services {
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
@@ -43,15 +45,14 @@ namespace CRM.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.ErrCode = _ErrCode;
                 _rp.msg = _msg;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
 
             return _rp;
         }
-               
+
         #endregion
 
         #region 戶口跟進組別管理
@@ -66,8 +67,7 @@ namespace CRM.Wcf.Services {
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
@@ -84,8 +84,7 @@ namespace CRM.Wcf.Services {
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
@@ -102,8 +101,7 @@ namespace CRM.Wcf.Services {
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
 
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
@@ -121,8 +119,7 @@ namespace CRM.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.ErrCode = _ErrCode;
                 _rp.msg = _msg;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
@@ -140,14 +137,13 @@ namespace CRM.Wcf.Services {
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.ErrCode = _ErrCode;
                 _rp.msg = _msg;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
 
             return _rp;
-        }        
+        }
         #endregion
 
         #region 投訴管理
@@ -330,6 +326,28 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetRptAdviceRp GetRptAdvice(GetRptAdviceRt pRt) {
+            var response = new GetRptAdviceRp();
+            try {
+                string msg;
+                var info = new OtherInfo();
+                response.pData = info.GetRptAdvice(pRt, out msg);
+                response.msg = msg;
+            } catch (RequestException _re) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                if (string.IsNullOrWhiteSpace(_re.errorLog))
+                    _exParam += ",@ip=" + _re.errorLog;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "OtherService_GetRptAdvice", _re, _exParam);
+                response.msg = _re.Message;
+            } catch (Exception _ex) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "OtherService_GetRptAdvice", _ex, _exParam);
+                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+                response.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+            }
+            return response;
+        }
         #endregion
 
         #region 積分買賣管理
@@ -479,6 +497,29 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetRptPointsTradingRp GetRptPointsTrading(GetRptPointsTradingRt pRt) {
+            var response = new GetRptPointsTradingRp();
+            try {
+                string msg;
+                var info = new OtherInfo();
+                response.pData = info.GetRptPointsTrading(pRt, out msg);
+                response.msg = msg;
+            } catch (RequestException _re) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                if (string.IsNullOrWhiteSpace(_re.errorLog))
+                    _exParam += ",@ip=" + _re.errorLog;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "OtherService_GetRptPointsTrading", _re, _exParam);
+                response.msg = _re.Message;
+            } catch (Exception _ex) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "OtherService_GetRptPointsTrading", _ex, _exParam);
+                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+                response.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+            }
+            return response;
+        }
+
         #endregion
 
         #region Process List
@@ -530,6 +571,28 @@ namespace CRM.Wcf.Services {
                 _rp.wLst = null;
             }
             return _rp;
+        }
+
+        public GetRptComplaintRp GetRptComplaint(GetRptComplaintRt pRt) {
+            var response = new GetRptComplaintRp();
+            try {
+                string msg;
+                var info = new OtherInfo();
+                response.pData = info.GetRptComplaint(pRt, out msg);
+                response.msg = msg;
+            } catch (RequestException _re) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                if (string.IsNullOrWhiteSpace(_re.errorLog))
+                    _exParam += ",@ip=" + _re.errorLog;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "OtherService_GetRptComplaint", _re, _exParam);
+                response.msg = _re.Message;
+            } catch (Exception _ex) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "OtherService_GetRptComplaint", _ex, _exParam);
+                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+                response.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+            }
+            return response;
         }
         #endregion
 

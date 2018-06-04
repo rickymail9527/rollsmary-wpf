@@ -16,6 +16,10 @@ namespace RollsMary.Settlement.Model {
         [XmlElement]
         public string wFxRateDivide { get; set; }
         [XmlElement]
+        public string wFxRateDaily { get; set; }
+        [XmlElement]
+        public string wFxRateDivideDaily { get; set; }
+        [XmlElement]
         public string wToCurr { get; set; }
     }
 }

@@ -14,9 +14,10 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_AIRTICKETBOOKING.ToString(), Title = Lang.SMS_CRM_AIRTICKETBOOKING });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_AIRTICKETBOOKING_CANCEL.ToString(), Title = Lang.SMS_CRM_AIRTICKETBOOKING_CANCEL });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_AIRTICKETBOOKING_REMINDER.ToString(), Title = Lang.SMS_CRM_AIRTICKETBOOKING_REMINDER });
-            _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_AIRTICKETBOOKING_UPDATE.ToString(), Title = Lang.SMS_CRM_AIRTICKETBOOKING_UPDATE });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_AIRTICKETCLIENT.ToString(), Title = Lang.SMS_CRM_AIRTICKETBOOKING_UPDATE });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_AIRTICKETBOOKING_WAIT_REMINDER.ToString(), Title = Lang.SMS_CRM_AIRTICKETBOOKING_WAIT_REMINDER });
-            _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_AIRTICKETSTANDBY.ToString(), Title = Lang.SMS_CRM_AIRTICKETSTANDBY });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_AIRTICKETCLIENT_WAIT.ToString(), Title = Lang.SMS_CRM_AIRTICKETSTANDBY });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_AIRTICKETCLIENT_REFUND.ToString(), Title = Lang.SMS_CRM_AIRTICKETCLIENT_REFUND });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_CHECKINBOOKING.ToString(), Title = Lang.SMS_CRM_CHECKINBOOKING });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_CHECKINBOOKING_CANCEL.ToString(), Title = Lang.SMS_CRM_CHECKINBOOKING_CANCEL });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_CHECKINBOOKING_REMINDER.ToString(), Title = Lang.SMS_CRM_CHECKINBOOKING_REMINDER });
@@ -62,6 +63,8 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_TRAVELPACKAGEBOOKING_REMINDER.ToString(), Title = Lang.SMS_CRM_TRAVELPACKAGEBOOKING_REMINDER });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_VISABOOKING.ToString(), Title = Lang.SMS_CRM_VISABOOKING });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_VISABOOKING_REFUND.ToString(), Title = Lang.SMS_CRM_VISABOOKING_REFUND });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_INVENTORY_PURCHASE.ToString(), Title = Lang.SMS_CRM_INVENTORY_PURCHASE });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN.ToString(), Title = Lang.SMS_CRM_INV_CUSTWINLOSS_OPEN });
         }
 
         public static List<Option> Options {

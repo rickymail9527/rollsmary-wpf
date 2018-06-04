@@ -1,21 +1,19 @@
 ﻿using RollsMary.Place.PlaceService;
 using RollsMary.Share;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Model;
 using System;
 using System.Collections.Generic;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Place.Service {
     public class PlaceRepository : IPlaceRepository {
         private PlaceServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             PlaceServiceClient _client = new PlaceServiceClient(_certBaseBinding, ConnectionSet.PlaceEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<IPlaceService>.Configure(_client);
+            Utils.ConfigureCustomBinding<IPlaceService>(_client);
             return _client;
         }
 
@@ -1487,7 +1485,114 @@ namespace RollsMary.Place.Service {
             }
             return _rtn;
         }
+        public async Task<GetAgentTypeRatioRp> GetAgentTypeRatio(GetAgentTypeRatioRt pRt) {
+            GetAgentTypeRatioRp _rtn = new GetAgentTypeRatioRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentTypeRatioAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetAgent_ByKeyRp> GetAgent_ByKey(long? RowID, string agentCode = null) {
+            GetAgent_ByKeyRp _rtn = new GetAgent_ByKeyRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgent_ByKeyAsync(new GetAgentByKeyRt() { RowID = RowID, AgentCodeIn = agentCode, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<SetAgentRp> SetAgent(List<GetAgent_ByKeyResult> pCustomerData, List<GetUsrSMSTel_ByUserResult> pUsrSMSTelData, List<GetUsrSMSGroupSetResult> pUsrSMSGroupSetData, char pActionType) {
+            SetAgentRp _rtn = new SetAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetAgentAsync(new SetAgentRt() {
+                        bIsOperateNewDbFlow = LoginInfo.wIsOperateNewDbFlow,
+                        pAgentLstData = pCustomerData.ToArray(),
+                        pUsrSMSTelData = pUsrSMSTelData.ToArray(),
+                        pUsrSMSGroupSetData = pUsrSMSGroupSetData.ToArray(),
+                        bActionType = pActionType,
+                        bMainCompNo = LoginInfo.wCompMainNo
+                    });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetAgentAuthByCodeInRp> GetAgentAuthByCodeInAsync(GetAgentAuthByCodeInRt pRt) {
+            GetAgentAuthByCodeInRp _rtn = new GetAgentAuthByCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentAuthByCodeInAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetDocumentByGuidRp> GetDocumentByGuidAsync(GetDocumentByGuidRt pRt) {
+            GetDocumentByGuidRp _rtn = new GetDocumentByGuidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetDocumentByGuidAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentFollowMD_ByAgentCodeInRp> GetAgentFollowMD_ByAgentCodeInAsync(GetAgentFollowMD_ByAgentCodeInRt pRt) {
+            GetAgentFollowMD_ByAgentCodeInRp _rtn = new GetAgentFollowMD_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentFollowMD_ByAgentCodeInAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
 
 
+        public void Add_ErrorLog(Add_ErrorLogRt pRt) {
+
+            using (var _client = CreateClient()) {
+                try {
+
+                    _client.Add_ErrorLog(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+        }
+
+        public async Task<GetSMSCustWinLossTripRp> GetSMSCustWinLossTripAsync(GetSMSCustWinLossTripRt pRt) {
+            GetSMSCustWinLossTripRp _rtn = new GetSMSCustWinLossTripRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetSMSCustWinLossTripAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

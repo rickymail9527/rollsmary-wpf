@@ -289,7 +289,7 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
         #endregion
-        
+
         #region Process List
         public GetProcessLstRp GetProcessLst(GetProcessLstRt pRt) {
             GetProcessLstRp _rp = new GetProcessLstRp();
@@ -491,7 +491,7 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
-       
+
         public SetStockAdjustmentRp SetStockAdjustment(SetStockAdjustmentRt pRt) {
             SetStockAdjustmentRp _rp = new SetStockAdjustmentRp();
             string _msg = String.Empty;
@@ -544,7 +544,7 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
         #endregion
-        
+
         #region Stock Sales Management
         public GetStockSalesRp GetStockSales(GetStockSalesRt pRt) {
             GetStockSalesRp _rp = new GetStockSalesRp();
@@ -950,6 +950,22 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetStockInventoryTotalLstRp GetStockInventoryTotalLst(GetStockInventoryTotalLstRt pRt) {
+            GetStockInventoryTotalLstRp _rp = new GetStockInventoryTotalLstRp();
+            string _msg = String.Empty;
+            try {
+                InventoryInfo _info = new InventoryInfo();
+                _rp.wLst = _info.GetStockInventoryTotalLst(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
         public GetPurchaseDtlLstByItemRp GetPurchaseDtlLstByItem(GetPurchaseDtlLstByItemRt pRt) {
             GetPurchaseDtlLstByItemRp _rp = new GetPurchaseDtlLstByItemRp();
             string _msg = String.Empty;

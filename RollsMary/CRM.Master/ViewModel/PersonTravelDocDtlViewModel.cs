@@ -192,7 +192,7 @@ namespace CRM.Master.ViewModel {
                 PersonTravelResultData.wEName = _personTravelDocResult.wEName;
                 _oldPersonTravelDocResult.wCName = _personTravelDocResult.wCName;
                 _oldPersonTravelDocResult.wEName = _personTravelDocResult.wEName;
-
+                PersonTravelResultData.wRefRID = _personTravelDocResult.wRefRID;
             }
             IsImageAvailable = false;
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
@@ -254,6 +254,22 @@ namespace CRM.Master.ViewModel {
 
         #region SaveCommand
         public override bool Before_SaveCommand() {
+            //簽發地
+            if (SelectedIssueAt == null) {
+                if (!string.IsNullOrWhiteSpace(IssueAtName) && PersonTraveIssueAt != null && PersonTraveIssueAt.Count > 0) {
+                    if (PersonTraveIssueAt.Where(obj => obj.Title == IssueAtName).ToList().Count == 0) {
+                        IssueAtName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wIssueAt)));
+                        return false;
+                    } else {
+                        SelectedIssueAt = PersonTraveIssueAt.Where(dl => dl.Title == IssueAtName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(IssueAtName) && (PersonTraveIssueAt == null || PersonTraveIssueAt.Count == 0)) {
+                    IssueAtName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wIssueAt)));
+                    return false;
+                }
+            }
             if (!IsClientSettingInfo && PersonTravelResultData.wPersonRID.Equals(0)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wPersonTravelDoc, " " + Lang.wPerson)));
                 return false;
@@ -338,6 +354,7 @@ namespace CRM.Master.ViewModel {
                     rt.pLst = list.ToArray();
                     rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    rt.bIp = LoginInfo.wCurrentIp;
                     _repository.SetPersonTravelDoc(rt, ParamIn.bActionType);
                     Run_CloseCommand();
                 }
@@ -435,7 +452,10 @@ namespace CRM.Master.ViewModel {
                 pCName = null,
                 pRole = null,
                 pStatus = null,
-                pLangCd = LoginInfo.wUsrSysLang
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
 
             GetPersonRp personLst = await _repository.GetPersonAsync(temp);
@@ -572,7 +592,13 @@ namespace CRM.Master.ViewModel {
                 Set(() => AccountNo, ref __accountNo, value);
             }
         }
-
+        private string __issueAtName;
+        public string IssueAtName {
+            get { return this.__issueAtName; }
+            set {
+                Set(() => IssueAtName, ref __issueAtName, value);
+            }
+        }
         private void DeleteFileData() {
             try {
                 if (MessageBox.Show(Lang.msgAskConfirmDelFile, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
@@ -604,6 +630,7 @@ namespace CRM.Master.ViewModel {
                     rt.bUsrId = LoginInfo.wUserId;
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
                     rt.bActionType = 'D';
+                    rt.bIp = LoginInfo.wCurrentIp;
                     _repository.SetDocument(rt);
                 }
             } catch (Exception ex) {
@@ -612,10 +639,10 @@ namespace CRM.Master.ViewModel {
         }
 
         private void AddFileData() {
-            if (PersonTravelResultData.RowID <= 0) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.wPersonTravelDocFirstSave, string.Concat(Lang.wPersonTravelDoc, " " + Lang.wPerson)));
-                return;
-            }
+            //if (PersonTravelResultData.RowID <= 0) {
+            //    ShowMessage(DialogType.Caution, string.Format(Lang.wPersonTravelDocFirstSave, string.Concat(Lang.wPersonTravelDoc, " " + Lang.wPerson)));
+            //    return;
+            //}
             FilePath = "";
             __fileData = null;
             OpenFileDialog openFileDialog = new OpenFileDialog();
@@ -679,12 +706,12 @@ namespace CRM.Master.ViewModel {
                     ImageHeight = 100;
                     ImageWidth = 100;
                 }
-                PersonTravelResultData.wRefRID = 0;
+                //PersonTravelResultData.wRefRID = 0;
                 IsDirty = true;
                 string[] _exts = FilePath.Split('.');
                 if (_exts != null)
                     PersonTravelResultData.wDocExt = _exts[_exts.Length - 1];
-                SelectedImageList.Add(new ImageExtension(0, PersonTravelResultData.RowID, Image, _exts[_exts.Length - 1], __fileData, wDocName));
+                SelectedImageList.Add(new ImageExtension(0, PersonTravelResultData.RowID, Image, _exts[_exts.Length - 1], __fileData, wDocName, PersonTravelResultData.wRefRID));
             }
         }
         #endregion
@@ -695,7 +722,8 @@ namespace CRM.Master.ViewModel {
         public void LoadImage(long RowID) {
             GetDocumentByRowIDRt _rt = new GetDocumentByRowIDRt() {
                 pRowID = RowID,
-                pAgentCodeIn = PersonTravelResultData.wAgentCodeIn
+                pAgentCodeIn = PersonTravelResultData.wAgentCodeIn,
+                bIp = LoginInfo.wCurrentIp
             };
             GetDocumentByRowIDRp _u = _repository.GetDocumentByRowID(_rt);
             if (_u.msg == "OK") {
@@ -783,6 +811,7 @@ namespace CRM.Master.ViewModel {
                     rt.bUsrId = LoginInfo.wUserId;
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
                     rt.bActionType = 'D';
+                    rt.bIp = LoginInfo.wCurrentIp;
                     var rp = _repository.SetDocument(rt);
                     if (rp.msg.Equals("OK"))
                         SelectedImageList.Remove(param);

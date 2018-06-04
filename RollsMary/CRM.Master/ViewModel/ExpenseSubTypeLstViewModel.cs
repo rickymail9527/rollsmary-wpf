@@ -143,7 +143,8 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadExpenseSubtypeData();
+            //LoadExpenseSubtypeData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -165,7 +166,6 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadExpenseSubtypeData();
             base.Run_ResetCommand();
         }
         #endregion
@@ -179,6 +179,7 @@ namespace CRM.Master.ViewModel {
             SearchStr = __spvm.GetSearchStr();
 
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             //LoadExpenseSubtypeData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -189,9 +190,7 @@ namespace CRM.Master.ViewModel {
 
             CreatePopup(typeof(ExpenseSubtypeDtlView), "", _param, true, ActionType.UPDATE);
 
-            LoadExpenseSubtypeData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -248,11 +247,15 @@ namespace CRM.Master.ViewModel {
                         wStatus = 'A'
                     });
                 SetExpenseSubtypeRt rt = new SetExpenseSubtypeRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
-                _repository.SetExpenseSubtype(rt, ActionType.DELETE);
+                var _rp = _repository.SetExpenseSubtype(rt, ActionType.DELETE);
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "ExpenseSubtype ", ParamIn.bActionType.ToString(), _rp.msg));
+                }
             } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Contact Delete", ex.Message));
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "ExpenseSubtype Delete", ex.Message));
             } finally {
                 IsBusy = false;
             }
@@ -338,7 +341,8 @@ namespace CRM.Master.ViewModel {
                     pSort = SortedCustomQueryColumn,
                     pLangcd = LoginInfo.wUsrSysLang,
                     bPageNum = _UcPagerVM.PageNum,
-                    bPageSize = _UcPagerVM.PageSize
+                    bPageSize = _UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
 
                 GetExpenseSubtypeRp _u = await _repository.GetExpenseSubtypeAsync(_rt);
@@ -424,7 +428,8 @@ namespace CRM.Master.ViewModel {
                 pwStatus = 'A',
                 pwLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetExpenseTypeRp _u = _repository.GetExpenseType(_rt);
 
@@ -468,9 +473,7 @@ namespace CRM.Master.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                _UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -625,7 +628,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadExpenseSubtypeData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadExpenseSubtypeData();
+                    }
+
                     break;
             }
         }

@@ -1119,8 +1119,8 @@ namespace RollsMary.Data.Infos {
                     List<GetRollEnq_GrpResult> _rslt = null;
 
                     _spDbCtx.CommandTimeout = 600;
-                    _rslt = _spDbCtx.GetRollEnq_Grp(pAgentCodeIn, pCompStr, pStartDate, pEndDate, pYearMth,
-                                                    pRollingAmt, pShowLevel, pLineGrp, pRtnCur, pLocationGrp, null, null, null, null, pChipType)
+                    _rslt = _spDbCtx.GetRollEnq_Grp(pAgentCodeIn, pCompStr, "", pStartDate, pEndDate, pYearMth,
+                                                    pRollingAmt, pShowLevel, pLineGrp, pRtnCur, pLocationGrp, null, null, null, null, pChipType, "", "N")
                                                     .Where(w => pRecType == "" || w.wRecType == pRecType).ToList();
                     return _rslt;
                 } catch (Exception _ex) {
@@ -1141,7 +1141,7 @@ namespace RollsMary.Data.Infos {
                     _spDbCtx.CommandTimeout = 600;
                     List<GetRollEnqResult> _rslt = null;
 
-                    _rslt = _spDbCtx.GetRollEnq(pAgentCodeIn, pCompStr, pFromDate, pToDate, pYearMth, pRollingAmt, pLineGrp, pRtnCur, pLocationGrp, null, null, null, null, pChipType)
+                    _rslt = _spDbCtx.GetRollEnq(pAgentCodeIn, pCompStr, "", pFromDate, pToDate, pYearMth, pRollingAmt, pLineGrp, pRtnCur, pLocationGrp, null, null, null, null, pChipType, "N")
                         .Where(w => pRecType == "" || w.wRecType == pRecType).ToList();
 
                     return _rslt;
@@ -1310,11 +1310,35 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetRptCompWinLossRollingTranResult> GetRptCompWinLossRollingTran(string pLocation, int pCompNo, string pCageCodeIn, string pYearMth, string pCurrCode) {
+            try {
+                List<GetRptCompWinLossRollingTranResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
+                    _return = _spDbCtx.GetRptCompWinLossRollingTran(pCompNo, pCageCodeIn, pLocation, pYearMth, pCurrCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetRptCompWinLossTran_RollingResult> GetRptCompWinLossTran_Rolling(string pLocation, int pCompNo, string pYearMth, string pCurrCode) {
             try {
                 List<GetRptCompWinLossTran_RollingResult> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                     _return = _spDbCtx.GetRptCompWinLossTran_Rolling(pCompNo, pLocation, pYearMth, pCurrCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptPlaceDtlChangeResult> GetRptPlaceDtlChange(string pLocation, string pLocationGrp, int pCompNo, DateTime? pFromDate, DateTime? pToDate, string pAgentCodeIn, string pUsrID, string pUsrCName, char pStatus, string pCageCodeIn, string pLineGrp, string pPlayType, string pChipType) {
+            try {
+                List<GetRptPlaceDtlChangeResult> _return = null;
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
+                    _return = _spDbCtx.GetRptPlaceDtlChange(pLocation, pLocationGrp, pCompNo, pFromDate, pToDate, pAgentCodeIn, pUsrID, pUsrCName, pStatus, pCageCodeIn, pLineGrp, pPlayType, pChipType).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

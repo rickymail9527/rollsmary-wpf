@@ -9,10 +9,15 @@ namespace CRM.Data.RequestModels.Marketing {
         [DataMember]
         public string pCategoryCd { get; set; } = "";
         [DataMember]
-        public char pStatus { get; set; } = ' ';
+        public string pContactStatus { get; set; } = "";
         [DataMember]
         public DateTime? pFromDateTime { get; set; } = null;
         [DataMember]
         public DateTime? pToDateTime { get; set; } = null;
+        [DataMember]
+        public string pUpdBy { get; set; } = "";
+        [DataMember]
+        public string pAgentCodeIn { get; set; } = "";
+
     }
 }

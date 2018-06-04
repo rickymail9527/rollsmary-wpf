@@ -79,6 +79,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wAdviceRefNo}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAim}" Header="{x:Static lang:Lang.wSubject}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAdviceStatus, Converter={StaticResource AdviceStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />
@@ -92,6 +93,16 @@
                                             HorizontalContentAlignment="Center"
                                             IsChecked="{Binding wIsChecked}"
                                             IsEnabled="False" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtContent}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Width="200"
+                                            Text="{Binding wContent}"
+                                            TextWrapping="Wrap" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
-using System.Windows;
 using System.Windows.Data;
 
 namespace RollsMary.Share.Helper.Converters {
@@ -118,7 +117,7 @@ namespace RollsMary.Share.Helper.Converters {
                         _converCName = ((Share.Models.Option)(new StatusConverter().Convert(pSubValue, null, Share.Global.OptionLst.DoubleIdentityOptLst.Options, null))).Title;
                         break;
                     case "wAccountType":
-                        _converCName = ((Share.Models.Option)(new StatusConverter().Convert(pSubValue, null, Share.Global.OptionLst.AgentAccountTypeLst.Options, null))).Title;
+                        _converCName = ((Share.Models.Option)(new StatusConverter().Convert(pSubValue, null, Share.Global.OptionLst.AgentAccountTypeLst.Options_All, null))).Title;
                         break;
                     case "mAgent_wStatus":
                         _converCName = ((Share.Models.Option)(new StatusConverter().Convert(pSubValue, null, Share.Global.OptionLst.AgentStatusLst.Options, null))).Title;

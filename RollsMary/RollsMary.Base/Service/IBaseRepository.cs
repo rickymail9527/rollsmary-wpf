@@ -12,6 +12,9 @@ namespace RollsMary.Base.Service {
         GetAgentByAgentCodeUCRp GetAgentByAgentCodeUC(GetAgentByAgentCodeUCRt pGetAgentByAgentCodeUCRt);
 
         Task<GetAgentByAgentCodeUCRp> GetAgentByAgentCodeUCAsync(GetAgentByAgentCodeUCRt pGetAgentByAgentCodeUCRt);
+        GetAgentFurtherInfoByAgentCodeUCRp GetAgentFurtherInfoByAgentCodeUC(GetAgentFurtherInfoByAgentCodeUCRt pGetAgentFurtherInfoByAgentCodeUCRt);
+        Task<GetAgentFurtherInfoByAgentCodeUCRp> GetAgentFurtherInfoByAgentCodeUCAsync(GetAgentFurtherInfoByAgentCodeUCRt pGetAgentFurtherInfoByAgentCodeUCRt);
+
         GetTeamList_BaseRp GetTeamList_Base(GetTeamList_BaseRt pRt);
         Task<GetCustomerUCRp> GetCustomerUCAsync(GetCustomerUCRt pGetCustomerUCRy);
         GetTeamMemberList_BaseRp GetTeamMemberList_Base(GetTeamMemberList_BaseRt pRt);
@@ -83,7 +86,7 @@ namespace RollsMary.Base.Service {
 
         GetAgentLabelRp GetAgentLabel(GetByAgentCodeIn_Base pRt);
 
-        Task<GetAgentRemarkHistoryRp> GetAgentRemarkHistoryList(GetAgentRemarkHistoryRt pRt);
+        Task<GetAgentRemarkHistoryRp> GetAgentRemarkHistoryListAsync(GetAgentRemarkHistoryRt pRt);
 
         Task<GetFlowSetRp> GetFlowSetAsync(GetFlowSetRt pRt);
 
@@ -214,6 +217,7 @@ namespace RollsMary.Base.Service {
 
 
         Task<GetAgentFollowRp> GetAgentFollowAsync(GetAgentCRMBarByKeyRt pRt);
+        Task<GetAgentFollow_LeaderRp> GetAgentFollow_LeaderAsync(GetAgentCRMBarByKeyRt pRt);
         Task<GetAgentPerformanceRp> GetAgentPerformanceAsync(GetAgentCRMBarByKeyRt pRt);
         Task<GetAgentPerformance_RollingRp> GetAgentPerformance_RollingAsync(GetAgentCRMBarByKeyRt pRt);
 
@@ -237,6 +241,8 @@ namespace RollsMary.Base.Service {
 
         Task<GetAgentMeetUpDtlRp> GetAgentMeetUpDtlAsync(GetAgentCRMBarByKeyRt pRt);
 
+        Task<GetAgentMeetUpV2Rp> GetAgentMeetUpV2Async(GetAgentCRMBarByKeyRt pRt);
+
         Task<GetAgentPreferenceAndInterestRp> GetAgentPreferenceAndInterestAsync(GetAgentCRMBarByKeyRt pRt);
 
         Task<GetAgentShoppingRecordRp> GetAgentShoppingRecordAsync(GetAgentCRMBarByKeyRt pRt);
@@ -259,7 +265,7 @@ namespace RollsMary.Base.Service {
         Task<GetCalendarInfoRp> GetCalendarInfo(GetCalendarInfoRt pRt);
         Task<OnlyMsgRp_Base> SetCalendarInfo(SetCalendarInfoRt pRt);
 
-        Task<GetAgentSummaryPhotoRp> GetAgentSummaryPhoto(GetByRowIdRt_Base pRt);
+        Task<GetAgentSummaryPhotoRp> GetAgentSummaryPhoto(GetAgentSummaryPhotoRt pRt);
 
         GetFunctionSearchPanelRp GetFunctionSearchPanel(GetFunctionSearchPanelRt pRt);
 
@@ -284,5 +290,31 @@ namespace RollsMary.Base.Service {
 
         Task<GetMDBossPhoto_ByAgentCodeInRp> GetMDBossPhoto_ByAgentCodeIn(GetMDBossPhoto_ByAgentCodeInRt pRt);
 
+        Task<SUNCRM_GetAgentScheduleByDateRp> SUNCRM_GetAgentScheduleByDate(SUNCRM_GetAgentScheduleByDateRt pRt);
+        GetCheckIVRRp GetCheckIVR(GetCheckIVRRt pRt);
+
+        Task<SUNCRM_GetAgentActivityDateRp> SUNCRM_GetAgentActivityDateAsync(SUNCRM_GetAgentActivityDateRt pRt);
+        Task<GetAgentPreferenceAndInterestV2_MasterRp> GetAgentPreferenceAndInterestV2_MasterAsync();
+        GetAgentPreferenceAndInterestV2_MasterRp GetAgentPreferenceAndInterestV2_Master();
+
+        Task<GetAgentPreferenceAndInterestV2_DetailsRp> GetAgentPreferenceAndInterestV2_DetailsAsync(GetAgentCRMBarByKeyRt pRt);
+        GetAgentPreferenceAndInterestV2_DetailsRp GetAgentPreferenceAndInterestV2_Details(GetAgentCRMBarByKeyRt pRt);
+
+        Task<GetDocumentByGuidRp> GetDocumentByGuidAsync(GetDocumentByGuidRt pRt);
+
+        Task<GetMDAgentList_MDD_V2Rp> GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt);
+        Task<GetFollowTeamMember_ByAgentCodeInRp> GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt);
+
+
+        Task<GetIOUDialRp> GetIOUDialAsync(GetByRowIdRt_Base pRt);
+
+        Task<SetIOUDialRp> SetIOUDialAsync(SetIOUDialRt pRt);
+
+
+        Task<GetMD_AgentDataAnalysis_V2_Manage_MeetingRp> GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetMD_AgentDataAnalysis_V2_Manage_DinnerRp> GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(GetMD_AgentDataAnalysis_V2Rt rt);
+        Task<GetAgentPointExp_V2Rp> GetAgentPointExp_V2Async(GetAgentPointExp_V2Rt rt);
+		GetRollComboRp GetRollCombo(GetRollComboRt pRt);
+        Task<GetUsrSMSTel_ByAgentCodeInRp> GetUsrSMSTel_ByAgentCodeInAsync(GetUsrSMSRt pRt);
     }
 }

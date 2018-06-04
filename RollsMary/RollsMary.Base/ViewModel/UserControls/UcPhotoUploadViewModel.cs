@@ -1,6 +1,5 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using Microsoft.Win32;
-using RollsMary.Share.Global.Constants;
 using System;
 using System.IO;
 using System.Windows.Input;
@@ -132,22 +131,22 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 //System.Windows.Controls.Image _image = new System.Windows.Controls.Image();
                 // _image.Source = wPhoto;
 
-                if (isResize) {
-                    int _longSide = Math.Max(wPhoto.PixelHeight, wPhoto.PixelWidth);
-                    double _ratio = (_longSide >= ConstantString.IMAGERESOLUTION) ? (ConstantString.IMAGERESOLUTION / _longSide) : 1;
-                    wPhoto.DecodePixelHeight = (int)(wPhoto.PixelHeight * _ratio);
-                    wPhoto.DecodePixelWidth = (int)(wPhoto.PixelWidth * _ratio);
-                    //wPhoto.EndInit();
+                //if (isResize) {
+                //    int _longSide = Math.Max(wPhoto.PixelHeight, wPhoto.PixelWidth);
+                //    double _ratio = (_longSide >= ConstantString.IMAGERESOLUTION) ? (ConstantString.IMAGERESOLUTION / _longSide) : 1;
+                //    wPhoto.DecodePixelHeight = (int)(wPhoto.PixelHeight * _ratio);
+                //    wPhoto.DecodePixelWidth = (int)(wPhoto.PixelWidth * _ratio);
+                //    //wPhoto.EndInit();
 
-                    byte[] data;
-                    JpegBitmapEncoder encoder = new JpegBitmapEncoder();
-                    encoder.Frames.Add(BitmapFrame.Create(wPhoto));
-                    using (MemoryStream ms = new MemoryStream()) {
-                        encoder.Save(ms);
-                        data = ms.ToArray();
-                        wBytePhoto = data;
-                    }
-                }
+                //    byte[] data;
+                //    JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+                //    encoder.Frames.Add(BitmapFrame.Create(wPhoto));
+                //    using (MemoryStream ms = new MemoryStream()) {
+                //        encoder.Save(ms);
+                //        data = ms.ToArray();
+                //        wBytePhoto = data;
+                //    }
+                //}
                 //if (IsAutoSave) {
                 //    SaveFile();
                 //}

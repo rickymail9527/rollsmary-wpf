@@ -94,7 +94,8 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
-            LoadServiceCountData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadServiceCountData();
             base.Preload();
         }
         #endregion
@@ -106,7 +107,7 @@ namespace CRM.Master.ViewModel {
         }
         public override void Run_SearchCommand() {
             __txt1 = __spvm.wText1;
-
+            SearchStr_Org = __spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             //LoadServiceCountData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -114,12 +115,8 @@ namespace CRM.Master.ViewModel {
         #endregion
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __txt1 = "";
-            LoadServiceCountData();
-            base.Run_ResetCommand();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -164,7 +161,8 @@ namespace CRM.Master.ViewModel {
                     pDate = this.SearchPanelVM.UcDateVM.wDate.GetValueOrDefault(DateTime.Now.Date),
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = _UcPagerVM.PageNum,
-                    bPageSize = _UcPagerVM.PageSize
+                    bPageSize = _UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetServiceCounterLogLstRp _u = await __repository.GetServiceCounterLogLstAsync(_rt, LoginInfo.wUsrSysLang);
                 if (_u.msg == "OK") {
@@ -231,7 +229,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadServiceCountData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadServiceCountData();
+                    }
+
                     break;
             }
         }

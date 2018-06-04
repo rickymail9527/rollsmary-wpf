@@ -31,50 +31,6 @@ namespace CRM.Booking.ViewModel {
         private GetRoomAllotmentDailyRecordResult _oldRoomAllotmentDailyRecordResult;
         #endregion private properties
 
-        private ObservableCollection<Option> __statusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return this.__statusLst; }
-            set {
-                Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
-            }
-        }
-        private int __noOfRoomsLeft;
-        public int NoOfRoomsLeft {
-            get { return this.__noOfRoomsLeft; }
-            set {
-                Set(() => NoOfRoomsLeft, ref __noOfRoomsLeft, value);
-                RaisePropertyChanged("NoOfRoomsLeft");
-            }
-        }
-
-        private bool __isEnableEdit;
-        public bool IsEnableEdit {
-            get { return this.__isEnableEdit; }
-            set {
-                Set(() => IsEnableEdit, ref __isEnableEdit, value);
-                RaisePropertyChanged("IsEnableEdit");
-            }
-        }
-
-        private bool __isEnableRoom;
-        public bool IsEnableRoom {
-            get { return this.__isEnableRoom; }
-            set {
-                Set(() => IsEnableRoom, ref __isEnableRoom, value);
-                RaisePropertyChanged("IsEnableRoom");
-            }
-        }
-
-        private bool __wIsCustomized;
-        public bool wIsCustomized {
-            get { return this.__wIsCustomized; }
-            set {
-                Set(() => wIsCustomized, ref __wIsCustomized, value);
-                RaisePropertyChanged("wIsCustomized");
-            }
-        }
-
         private UcUpdatedbyViewModel __ucUpdatedbyVM;
         public UcUpdatedbyViewModel UcUpdatedbyVM {
             get {
@@ -87,26 +43,56 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void __ucUpdatedbyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            RaisePropertyChanged("UcUpdatedbyViewModel" + "_" + e.PropertyName);
+        private ObservableCollection<Option> __statusLst;
+        public ObservableCollection<Option> StatusLst {
+            get { return __statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
+        }
+
+        private int __noOfRoomsLeft;
+        public int NoOfRoomsLeft {
+            get { return __noOfRoomsLeft; }
+            set { Set(() => NoOfRoomsLeft, ref __noOfRoomsLeft, value); }
+        }
+
+        private bool __isEnableEdit;
+        public bool IsEnableEdit {
+            get { return __isEnableEdit; }
+            set { Set(() => IsEnableEdit, ref __isEnableEdit, value); }
+        }
+
+        private bool __isEnableRoom;
+        public bool IsEnableRoom {
+            get { return __isEnableRoom; }
+            set { Set(() => IsEnableRoom, ref __isEnableRoom, value); }
+        }
+
+        private bool __wIsCustomized;
+        public bool wIsCustomized {
+            get { return __wIsCustomized; }
+            set { Set(() => wIsCustomized, ref __wIsCustomized, value); }
         }
 
         private string __dailyAllotmentDate;
         public string dailyAllotmentDate {
-            get { return this.__dailyAllotmentDate; }
-            set {
-                Set(() => dailyAllotmentDate, ref __dailyAllotmentDate, value);
-                RaisePropertyChanged("dailyAllotmentDate");
-            }
+            get { return __dailyAllotmentDate; }
+            set { Set(() => dailyAllotmentDate, ref __dailyAllotmentDate, value); }
         }
 
         private GetRoomAllotmentDailyRecordResult _RoomAllotmentDailyRecordResult;
         public GetRoomAllotmentDailyRecordResult RoomAllotmentDailyRecordResult {
             get { return _RoomAllotmentDailyRecordResult; }
-            set {
-                Set(() => RoomAllotmentDailyRecordResult, ref _RoomAllotmentDailyRecordResult, value);
-                RaisePropertyChanged("RoomAllotmentDailyRecordResult");
-            }
+            set { Set(() => RoomAllotmentDailyRecordResult, ref _RoomAllotmentDailyRecordResult, value); }
+        }
+
+        private bool __isDetailEnable = true;
+        public bool IsDetailEnable {
+            get { return __isDetailEnable; }
+            set { Set(() => IsDetailEnable, ref __isDetailEnable, value); }
+        }
+
+        private void __ucUpdatedbyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            RaisePropertyChanged("UcUpdatedbyViewModel" + "_" + e.PropertyName);
         }
 
         public RoomAllotmentDailyRecordDtlViewModel(IBookingRepository pRepository) {
@@ -117,14 +103,8 @@ namespace CRM.Booking.ViewModel {
             FunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDDTL;
             ModuleTitle = "ROOMALLOTMENTDAILYRECORDDTL";
             TitleName = Lang.typeROOMALLOTMENTDAILYRECORDDTL_Core;
+
             base.Set_ViewModel();
-        }
-        private bool __isDetailEnable = true;
-        public bool IsDetailEnable {
-            get { return this.__isDetailEnable; }
-            set {
-                Set(() => IsDetailEnable, ref __isDetailEnable, value);
-            }
         }
 
         public override void Preload() {
@@ -227,6 +207,7 @@ namespace CRM.Booking.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
+                rt.bIp = LoginInfo.wCurrentIp;
                 await Task.Factory.StartNew(() => __repository.SetRoomAllotmentDailyRecord(rt, ParamIn.bActionType));
                 Run_CloseCommand();
             } catch (Exception ex) {
@@ -249,8 +230,6 @@ namespace CRM.Booking.ViewModel {
             return result;
         }
 
-
-        #region DeleteCommand
         public override void Run_DelCommand() {
             try {
                 GetRoomAllotmentDailyRecordResult result = _oldRoomAllotmentDailyRecordResult;
@@ -266,6 +245,7 @@ namespace CRM.Booking.ViewModel {
                 SetRoomAllotmentDailyRecordRt rt = new SetRoomAllotmentDailyRecordRt();
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
+                rt.bIp = LoginInfo.wCurrentIp;
                 __repository.SetRoomAllotmentDailyRecord(rt, ActionType.DELETE);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Hotel Room Delete", ex.Message));
@@ -274,8 +254,6 @@ namespace CRM.Booking.ViewModel {
             base.Run_DelCommand();
             base.Run_CloseCommand();
         }
-        #endregion
-
     }
 }
 

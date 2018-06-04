@@ -16,7 +16,7 @@ namespace CRM.Booking.Helper {
 
     public static class Utils {
 
-        public static List<string> GeTempUsedVoucherNo(ObservableCollection<SeteVoucherResult> VoucherLstData, ucAdditionalExpensesLstViewModel ucAdditionalExpensesLstVM) {
+        public static List<string> GeTempUsedVoucherNo(ObservableCollection<SeteVoucherResult> VoucherLstData, UcAdditionalExpensesLstViewModel ucAdditionalExpensesLstVM) {
             List<string> _usedVoucherNo = new List<string>();
             if (VoucherLstData != null && VoucherLstData.Count > 0) {
                 _usedVoucherNo = VoucherLstData.Where(x => x.RowID == 0).Select(x => x.wVoucherNo).ToList();
@@ -109,7 +109,7 @@ namespace CRM.Booking.Helper {
 
         public static ObservableCollection<SeteVoucherResult> LoadVoucherForDelete(long pBookingRid, IBookingRepository pRepository) {
             ObservableCollection<SeteVoucherResult> _voucherLstData = new ObservableCollection<SeteVoucherResult>();
-            GeteVoucherRp _eVoucherLst = pRepository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid });
+            GeteVoucherRp _eVoucherLst = pRepository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
             if (_eVoucherLst.wRecordCount > 0) {
                 SeteVoucherResult rt;
                 foreach (GeteVoucherResult item in _eVoucherLst.wLst.ToList()) {
@@ -127,22 +127,22 @@ namespace CRM.Booking.Helper {
             return _voucherLstData;
         }
 
-        public static void SetAdditionalExpensesDetailsForDelete(AdditionalExpensesDetails result, ref ActionBookingAdditionalExpensesRt ActionAdditionalExpensesResultData) {
-            ActionAdditionalExpensesResultData.pAdditionalExpenses.RowID = result.RowID;
-            if (!string.IsNullOrEmpty(result.wBookingStatus) && result.wBookingStatus == "C") {
-                ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus = "RF";
-            } else {
-                ActionAdditionalExpensesResultData.pAdditionalExpenses.wBookingStatus = "CL";
-            }
-            ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
-            ActionAdditionalExpensesResultData.pAdditionalExpenses.wStatus = 'T';
-            ActionAdditionalExpensesResultData.pAdditionalExpenses.wUpdDt = DateTime.Now;
-            ActionAdditionalExpensesResultData.pAdditionalExpenses.wIsUseBlackCard = result.wIsUseBlackCard;
+        public static void SetAdditionalExpensesDetailsForDelete(AdditionalExpensesDetails result, ref ActionBookingAdditionalExpensesRt actionAdditionalExpensesResult) {
+            actionAdditionalExpensesResult.pAdditionalExpenseResult = new GetAdditionalExpenseResult();
+            actionAdditionalExpensesResult.pAdditionalExpenseResult.RowID = result.RowID;
+            actionAdditionalExpensesResult.pAdditionalExpenseResult.wBookingRefRid = result.wBookingRefRid;
+            actionAdditionalExpensesResult.pAdditionalExpenseResult.wBookingStatus = result.wBookingStatus == "C" ? "RF" : "CL";
+            actionAdditionalExpensesResult.pAdditionalExpenseResult.wOldBookingStatus = result.wBookingStatus;
 
-            ActionAdditionalExpensesResultData.pBookingResult = new SetBookingResult();
-            ActionAdditionalExpensesResultData.pBookingResult.RowID = result.wBookingId;
-            ActionAdditionalExpensesResultData.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
-            ActionAdditionalExpensesResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+            actionAdditionalExpensesResult.pAdditionalExpenseResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
+            actionAdditionalExpensesResult.pAdditionalExpenseResult.wStatus = 'T';
+            actionAdditionalExpensesResult.pAdditionalExpenseResult.wUpdDt = DateTime.Now;
+            actionAdditionalExpensesResult.pAdditionalExpenseResult.wIsUseBlackCard = result.wIsUseBlackCard;
+
+            actionAdditionalExpensesResult.pBookingResult = new SetBookingResult();
+            actionAdditionalExpensesResult.pBookingResult.RowID = result.wBookingRefRid;
+            actionAdditionalExpensesResult.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
+            actionAdditionalExpensesResult.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
         }
 
         public static AdditionalExpenseServiceCounter SetAdditionalExpensesServiceCounter(UcStrCounterAndAccountViewModel pUcStrCounterAndAccountVM,

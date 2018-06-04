@@ -191,6 +191,7 @@ namespace CRM.Master.ViewModel {
                             wUpdBy = base.UpdateUserRid ?? 0
                         });
                     SetDepartmentTeamRt rt = new SetDepartmentTeamRt();
+                    rt.bIp = LoginInfo.wCurrentIp;
                     rt.pLst = list.ToArray();
                     rt.bActionType = 'D';
                     _repository.SetDepartmentTeam(rt, ActionType.DELETE);
@@ -228,7 +229,8 @@ namespace CRM.Master.ViewModel {
                     wStatus = string.IsNullOrEmpty(__spvm.UcList3VM.Key) ? "" : __spvm.UcList3VM.Key,
                     wRegion = "",
                     bPageNum = _UcPagerVM.PageNum,
-                    bPageSize = _UcPagerVM.PageSize
+                    bPageSize = _UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetDepartmentTeamRp _u = await _repository.GetDepartmentTeamAsync(_rt);
 
@@ -312,7 +314,7 @@ namespace CRM.Master.ViewModel {
             IsBusy = true;
             try {
                 ObservableCollection<Option> regionList = new ObservableCollection<Option>();
-                GetLookupByLangCdRp _u = _repository.GetLookupByLangCd(new GetCounterRt());
+                GetLookupByLangCdRp _u = _repository.GetLookupByLangCd(new GetCounterRt() { bIp = LoginInfo.wCurrentIp });
                 regionList.Add(new Option { Title = string.Empty, Key = " " });
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                     foreach (GetLookupByLangCdResult result in _u.wLst.Where(x => x.wType.Equals("REGION")))
@@ -417,7 +419,7 @@ namespace CRM.Master.ViewModel {
                     break;
             }
         }
-      
+
         #endregion
     }
 

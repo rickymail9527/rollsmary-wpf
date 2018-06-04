@@ -9,6 +9,7 @@ AS
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;      
 			  
         SELECT  a.RowID ,
+                a.wRefNo ,
                 a.wAim ,
                 a.wDate ,
                 a.wAgentCodeIn ,

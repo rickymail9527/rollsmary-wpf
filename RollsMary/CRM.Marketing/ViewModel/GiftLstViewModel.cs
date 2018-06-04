@@ -14,6 +14,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace CRM.Marketing.ViewModel {
@@ -67,21 +68,15 @@ namespace CRM.Marketing.ViewModel {
             //Set_CommandEnable(CommandLst.SearchCommand, true);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
 
-            LoadData();
-
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
         #region Command
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __GiftTypeKey = "";
-            __statusKey = "";
-            __reasonCd = "";
-            __receivedKey = ' ';
-            LoadData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -96,23 +91,56 @@ namespace CRM.Marketing.ViewModel {
             __serivceCouterKey = __spvm.UcList1VM.Key;
             __GiftTypeKey = __spvm.UcList2VM.Key;
             __deptCd = __spvm.UcList3VM.Key;
-            if (__spvm.UcDateVM.wDate != null)
-                __dateKey = __spvm.UcDateVM.wDate.Value.Date;
+            __fromDateKey = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null;
+            __toDateKey = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wToDate : null;
 
             __reasonCd = __spvm.UcList4VM.Key;
             __receivedKey = Convert.ToChar(__spvm.UcList5VM.Key);
             __statusKey = __spvm.UcList6VM.Key;
 
+            SearchStr_Org = __spvm.GetSearchStr();
+            __UcPagerVM.PageNum = 1;
 
-
-            LoadData();
             base.Run_SearchCommand();
+        }
+
+        public async override void Run_ExportCommand() {
+            try {
+                this.IsBusy = true;
+
+                var _rt = new GetRptGiftRt() {
+                    pAgentCodeIn = SearchPanelVM.UcAgentCodeVM.AgentData == null ? "" : SearchPanelVM.UcAgentCodeVM.AgentData.wAgentCodeIn,
+                    pReqCounterRid = string.IsNullOrEmpty(__spvm.UcList1VM.Key) ? 0 : Func.ConvertStringToInt64(__spvm.UcList1VM.Key),
+                    pType = __spvm.UcList2VM.Key,
+                    pDeptCd = __spvm.UcList3VM.Key,
+                    pDateFrom = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null,
+                    pDateTo = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wToDate : null,
+                    pReasonCd = __spvm.UcList4VM.Key,
+                    pIsReceived = Convert.ToChar(__spvm.UcList5VM.Key),
+                    pStatus = string.IsNullOrEmpty(__spvm.UcList6VM.Key) ? ' ' : Convert.ToChar(__spvm.UcList6VM.Key),
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+
+                };
+
+                var _rp = await Task.Factory.StartNew(() => this.__repository.GetRptGift(_rt));
+
+                if (_rp.msg == "OK" && _rp.pData?.Length > 0) {
+                    Open_Files(_rp.pData, FunctionCd, ExportFileType.EXCEL, 0);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception e) {
+                this.ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
         }
 
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = GiftLstData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.CRM_GIFTDTL };
             CreatePopup(typeof(GiftDtlView), "", _param, true, ActionType.UPDATE);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
 
@@ -225,7 +253,8 @@ namespace CRM.Marketing.ViewModel {
         private char __receivedKey = ' ';
         private string __serivceCouterKey = "";
         //private string __currencyKey = "";
-        private DateTime? __dateKey;
+        private DateTime? __fromDateKey;
+        private DateTime? __toDateKey;
 
         private async void LoadData() {
             IsBusy = true;
@@ -234,14 +263,17 @@ namespace CRM.Marketing.ViewModel {
                 GetGiftLstRt _rt = new GetGiftLstRt() {
                     pAgentCodeIn = SearchPanelVM.UcAgentCodeVM.AgentData == null ? "" : SearchPanelVM.UcAgentCodeVM.AgentData.wAgentCodeIn,
                     pReqCounterRid = string.IsNullOrEmpty(__serivceCouterKey) ? 0 : Func.ConvertStringToInt64(__serivceCouterKey),
+                    pType = __GiftTypeKey,
                     pDeptCd = __deptCd,
-                    pDate = __dateKey ?? Convert.ToDateTime("0001-01-01"),
+                    pDateFrom = __fromDateKey,
+                    pDateTo = __toDateKey,
                     pReasonCd = __reasonCd,
                     pIsReceived = __receivedKey,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageSize = UcPagerVM.PageSize,
-                    bPageNum = UcPagerVM.PageNum
+                    bPageNum = UcPagerVM.PageNum,
+                    bIp = LoginInfo.wCurrentIp
 
                 };
                 GetGiftLstRp _u = await __repository.GetGiftLstAsync(_rt);
@@ -469,12 +501,13 @@ namespace CRM.Marketing.ViewModel {
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
-                            pControl = SearchControl.Date,
+                            pControl = SearchControl.DateTimePeriod,
                             pSeq = 5,
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
-                            pDate_DateText = Lang.wDate,
-                            pDateIsShowDate = true
+                            pDatePeriod_txtDatePeriod = Lang.wDate,
+                            pDatePeriod_IsShowDateShift = false,
+                            pDatePeriod_IsShowTime = false
                         });
 
                     __spvm.SearchPanelModel.Add(
@@ -484,12 +517,12 @@ namespace CRM.Marketing.ViewModel {
                          pVisibility = true,
                          pParentPanel = ParentPanel.NormalPanel,
                          pUcList_ItemListName = Lang.txtGiftReason,
-                         pUcList_ItemList =  GiftReasonLst.ToList(),
+                         pUcList_ItemList = GiftReasonLst.ToList(),
                          pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                          pUcList_ShowType = UcListShowType.ComboBox
                      });
 
-                    
+
                     __spvm.SearchPanelModel.Add(
                    new SearchPanelModel {
                        pControl = SearchControl.UcList5,
@@ -527,7 +560,12 @@ namespace CRM.Marketing.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

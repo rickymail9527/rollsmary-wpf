@@ -45,14 +45,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public string wLang { get { return __wLang; } set { Set(() => wLang, ref __wLang, value); GetAgentLabel(); } }
 
         private string __wAgentCodeIn = "";
-        public string wAgentCodeIn { get { return __wAgentCodeIn; } set { Set(() => wAgentCodeIn, ref __wAgentCodeIn, value); GetAgentLabel(); } }
-
-
+        public string wAgentCodeIn {
+            get { return __wAgentCodeIn; }
+            set {
+                Set(() => wAgentCodeIn, ref __wAgentCodeIn, value);
+                GetAgentLabel();
+            }
+        }
 
         private ObservableCollection<GetAgentLabelResult> __AgentLabelList;
         public ObservableCollection<GetAgentLabelResult> AgentLabelList { get { return __AgentLabelList; } set { Set(() => AgentLabelList, ref __AgentLabelList, value); } }
-
-
 
         private async void GetAgentLabel() {
             if (!string.IsNullOrEmpty(wAgentCodeIn) && !string.IsNullOrEmpty(wType) && !string.IsNullOrEmpty(wLang)) {

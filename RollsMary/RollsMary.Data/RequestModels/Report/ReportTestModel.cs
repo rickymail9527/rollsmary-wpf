@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Xml.Linq;
 
 namespace RollsMary.Data.RequestModels.Report {
     public class ReportTestModel {
@@ -349,5 +350,45 @@ namespace RollsMary.Data.RequestModels.Report {
         public long pUpdateUserRid { get; set; }
         public string pCardCodeIn { get; set; }
         public string pExpType { get; set; }
+
+        public long pAgentFollowMovementRid { get; set; }
+        public long pExportPDFBy { get; set; }
+
+        public char? pOtherAgent { get; set; }
+
+        public int pRecordCnt { get; set; }
+
+        public DateTime? pCurDateFrom { get; set; }
+        public DateTime? pCurDateTo { get; set; }
+        public string pCompLocation { get; set; }
+        public string pBorrower { get; set; }
+        public string pChangedPromoDay  { get; set; }
+        public long? pUsrRid { get; set; }
+
+        public string pRole { get; set; }
+        public long? pTeamRID { get; set; }
+
+        public string pPrevpDeptRIDiew { get; set; }
+        public string pIsValid { get; set; }
+
+        public DateTime? pFromDT { get; set; }
+        public DateTime? pToDT { get; set; }
+
+        public string pIsMDOnly { get; set; }
+        public string pRollSource { get; set; }
+
+        public string pHavePoint { get; set; }
+
+        public string pCommLst { get; set; }
+
+        public string pGuid { get; set; }
+        public string pIDNo { get; set; }
+
+        public string pTeamName { get; set; }
+
+        public long pDeptRID { get; set; }
+        public string pDeptCode { get; set; }
+
+        public string pGroup { get; set; }
     }
 }

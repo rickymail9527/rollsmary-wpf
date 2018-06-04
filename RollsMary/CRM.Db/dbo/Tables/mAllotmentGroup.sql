@@ -9,8 +9,11 @@
     [wCrtBy]  BIGINT         NOT NULL,
     [wUpdDt]  DATETIME2 (7)  NOT NULL,
     [wUpdBy]  BIGINT         NOT NULL,
-    CONSTRAINT [PK_wAllotmentGroup] PRIMARY KEY CLUSTERED ([RowID] ASC) ON [PRIMARY]
+    [wDept]   NVARCHAR (20)  NULL,
+    CONSTRAINT [PK_wAllotmentGroup] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

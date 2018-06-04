@@ -1,18 +1,16 @@
-﻿using System;
+﻿using RollsMary.CreditControl.CreditControlService;
+using RollsMary.Share.Class;
+using RollsMary.Share.Global;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
-using RollsMary.Share.Global;
-using RollsMary.CreditControl.CreditControlService;
-using System.ServiceModel;
 
 namespace RollsMary.CreditControl.Service {
     public class CreditControlRepository : ICreditControlRepository {
         private CreditControlServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             CreditControlServiceClient _client = new CreditControlServiceClient(_certBaseBinding, ConnectionSet.CreditControlEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<CreditControlService.ICreditControlService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<ICreditControlService>(_client);
             return _client;
         }
 
@@ -542,7 +540,7 @@ namespace RollsMary.CreditControl.Service {
             return _rtn;
         }
 
-        public GetAgentCapitalRp GetAgentCapital(GetByAgentCodeIn pRt) {
+        public GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt) {
             GetAgentCapitalRp _rtn = new GetAgentCapitalRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1092,43 +1090,43 @@ namespace RollsMary.CreditControl.Service {
                 }
             }
             return _rtn;
-		}
+        }
 
-		public GetCreditControlFilterSetRp GetCreditControlFilterSet(GetCreditControlFilterSetRt pRt) {
-			GetCreditControlFilterSetRp _rtn = new GetCreditControlFilterSetRp();
-			using (var _client = CreateClient()) {
-				try {
-					_rtn = _client.GetCreditControlFilterSet(pRt);
-				} catch (Exception) {
-					throw;
-				}
-			}
-			return _rtn;
-		}
+        public GetCreditControlFilterSetRp GetCreditControlFilterSet(GetCreditControlFilterSetRt pRt) {
+            GetCreditControlFilterSetRp _rtn = new GetCreditControlFilterSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCreditControlFilterSet(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
 
-		public async Task<GetCreditControlAgentListByFilterSetRp> GetCreditControlAgentListByFilterSet(GetCreditControlAgentListByFilterSetRt pRt) {
-			GetCreditControlAgentListByFilterSetRp _rtn = new GetCreditControlAgentListByFilterSetRp();
-			using (var _client = CreateClient()) {
-				try {
-					_rtn = await _client.GetCreditControlAgentListByFilterSetAsync(pRt);
-				} catch (Exception) {
-					throw;
-				}
-			}
-			return _rtn;
-		}
+        public async Task<GetCreditControlAgentListByFilterSetRp> GetCreditControlAgentListByFilterSet(GetCreditControlAgentListByFilterSetRt pRt) {
+            GetCreditControlAgentListByFilterSetRp _rtn = new GetCreditControlAgentListByFilterSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCreditControlAgentListByFilterSetAsync(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
 
-		public GetCreditControlCreditSumRp GetCreditControlCreditSum(GetCreditControlCreditSumRt pRt) {
-			GetCreditControlCreditSumRp _rtn = new GetCreditControlCreditSumRp();
-			using (var _client = CreateClient()) {
-				try {
-					_rtn = _client.GetCreditControlCreditSum(pRt);
-				} catch (Exception) {
-					throw;
-				}
-			}
-			return _rtn;
-		}
+        public GetCreditControlCreditSumRp GetCreditControlCreditSum(GetCreditControlCreditSumRt pRt) {
+            GetCreditControlCreditSumRp _rtn = new GetCreditControlCreditSumRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCreditControlCreditSum(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
 
         public GetAgentSummary_MthInterestByCompRp GetAgentSummary_MthInterestByComp(GetAgentSummary_MthInterestByCompRt pRt) {
             GetAgentSummary_MthInterestByCompRp _rtn = new GetAgentSummary_MthInterestByCompRp();
@@ -1142,7 +1140,7 @@ namespace RollsMary.CreditControl.Service {
             return _rtn;
         }
 
-        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetByAgentCodeIn pRt) {
+        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt) {
             GetAgentCredit_AgentSummaryRp _rtn = new GetAgentCredit_AgentSummaryRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1253,5 +1251,54 @@ namespace RollsMary.CreditControl.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetLyncsonReportRp> GetLyncsonReport(GetLyncsonReportRt pRt) {
+            GetLyncsonReportRp _rtn = new GetLyncsonReportRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetLyncsonReportAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetLyncsonReportLstRp> GetLyncsonReportLst(GetLyncsonReportLstRt pRt) {
+            GetLyncsonReportLstRp _rtn = new GetLyncsonReportLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetLyncsonReportLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetLyncsonReportRp> SetLyncsonReport(SetLyncsonReportRt pSetLyncsonReportRt) {
+            SetLyncsonReportRp _rtn = new SetLyncsonReportRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetLyncsonReportAsync(pSetLyncsonReportRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<ActionLyncsonReportRp> ActionLyncsonReport(ActionLyncsonReportRt pActionLyncsonReportRt) {
+            ActionLyncsonReportRp _rtn = new ActionLyncsonReportRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.ActionLyncsonReportAsync(pActionLyncsonReportRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
     }
 }

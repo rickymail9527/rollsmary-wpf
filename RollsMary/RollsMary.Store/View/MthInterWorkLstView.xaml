@@ -14,6 +14,7 @@
         xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         mc:Ignorable="d ignore">
     <DockPanel>
         <DockPanel.Resources>
@@ -74,7 +75,22 @@
                                 <TextBlock Text="{x:Static lang:Lang.wMTotalRealPoint}" Style="{StaticResource LabelStyle}"/>
                                 <TextBlock x:Name="txtMTotalRealPoint" Text="{Binding wTotalRealPoint}" Style="{StaticResource LabelStyle}"/>
                             </StackPanel>
-
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3" Visibility="{Binding IsDeductBFExp,Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Text="{x:Static lang:Lang.wTotalChargeBFExp}" Style="{StaticResource LabelStyle}"/>
+                                <TextBlock x:Name="wTotalChargeBFExp" Text="{Binding wTotalChargeBFExp}" Style="{StaticResource LabelStyle}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3" Visibility="{Binding IsDeductBFExp,Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Text="{x:Static lang:Lang.wTotalRealBFExp}" Style="{StaticResource LabelStyle}"/>
+                                <TextBlock x:Name="wTotalRealBFExp" Text="{Binding wTotalRealBFExp}" Style="{StaticResource LabelStyle}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3" Visibility="{Binding IsDeductBFExp,Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Text="{x:Static lang:Lang.wTotalChargeBFExpCard}" Style="{StaticResource LabelStyle}"/>
+                                <TextBlock x:Name="wTotalChargeBFExpCard" Text="{Binding wTotalChargeBFExpCard}" Style="{StaticResource LabelStyle}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3" Visibility="{Binding IsDeductBFExp,Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Text="{x:Static lang:Lang.wTotalRealBFExpCard}" Style="{StaticResource LabelStyle}"/>
+                                <TextBlock x:Name="wTotalRealBFExpCard" Text="{Binding wTotalRealBFExpCard}" Style="{StaticResource LabelStyle}"/>
+                            </StackPanel>
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -90,8 +106,9 @@
                         <b:ListViewEx x:Name="lvMonthlyInterestPartialPoint" ItemsSource="{Binding MonthlyInterestWorkPartialPointList}" 
                           SelectedItem="{Binding MonthlyIntPar}" SelectionMode="Single" Visibility="{Binding VisMonthlyIntPar}"
                           ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Visible"
-                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" Tag="GetMonthlyInterestWorkPartialPointListResult"
-                          b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                          b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                          base:ListViewBehavior.HideColumns="{Binding HideColumns}">
                             <!--<i:Interaction.Triggers>
                         <i:EventTrigger EventName="SelectionChanged">
                             <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=MonthlyInterestPartialPoint}" />
@@ -173,6 +190,18 @@
                                             DisplayMemberBinding="{Binding wChargePenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wBPenaltyInterest}"
                                             DisplayMemberBinding="{Binding wRealPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wOrgBFExpAmount}"
+                                            DisplayMemberBinding="{Binding wBFExpAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wChargeBFExpAmount}"
+                                            DisplayMemberBinding="{Binding wChargeBFExpAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wRealBFExpAmount}"
+                                            DisplayMemberBinding="{Binding wRealBFExpAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wOrgBFExpCardAmount}"
+                                            DisplayMemberBinding="{Binding wBFExpCardAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wChargeBFExpCardAmount}"
+                                            DisplayMemberBinding="{Binding wChargeBFExpCardAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wRealBFExpCardAmount}"
+                                            DisplayMemberBinding="{Binding wRealBFExpCardAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wRealInterestAmt}"
                                             DisplayMemberBinding="{Binding wRealInterestAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wConfirmPenalty}">
@@ -184,7 +213,7 @@
                                                    Visibility="{Binding Path=wCanNotEditRecord,Converter={StaticResource BoolToVisibilityConverter}}"/>
                                                     </StackPanel>
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" >
-                                                        <b:TextBoxEx Margin="2,5,2,0" Name="nuInterest"  VerticalContentAlignment="Center" Width="70"
+                                                        <b:TextBoxEx Margin="2,5,2,0" Name="nuPenalty"  VerticalContentAlignment="Center" Width="70"
                                                              Text="{Binding wTConfrimPenalty, Converter={StaticResource Amount10kConvertor}, TargetNullValue='0', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinTextValue="0"
                                                              Visibility="{Binding Path=wCanEditRecord,Converter={StaticResource BoolToVisibilityConverter}}" />
                                                         <!--<TextBox HorizontalAlignment="Center" Margin="2,5,2,0"  VerticalContentAlignment="Center" Width="70" PreviewTextInput="NumberValidationTextBox"
@@ -235,7 +264,7 @@
                                                    Visibility="{Binding Path=wCanNotEditRecord,Converter={StaticResource BoolToVisibilityConverter}}"/>
                                                     </StackPanel>
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" >
-                                                        <b:TextBoxEx Margin="2,5,2,0" Name="nuInterest"  VerticalContentAlignment="Center" Width="70"
+                                                        <b:TextBoxEx Margin="2,5,2,0" Name="nuPoint"  VerticalContentAlignment="Center" Width="70"
                                                              Text="{Binding wTConfrimPoint, Converter={StaticResource Amount10kConvertor}, TargetNullValue='0', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinTextValue="0"
                                                              Visibility="{Binding Path=wCanEditRecord,Converter={StaticResource BoolToVisibilityConverter}}" >
                                                             <!--<TextBox Margin="2,5,2,0" Name="nuPoint" VerticalContentAlignment="Center" Width="70" PreviewTextInput="NumberValidationTextBox"
@@ -249,6 +278,54 @@
                                                             </i:Interaction.Triggers>
                                                             <!--sc:TextBoxMaskBehavior.Mask="Decimal"
                                                         sc:TextBoxMaskBehavior.MinimumValue="0" sc:TextBoxMaskBehavior.MaximumValue="{Binding wOrgInterestAmount,Converter={StaticResource Amount10kConvertor}}"-->
+                                                        </b:TextBoxEx>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wConfirmBFExpAmount}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" >
+                                                        <TextBlock Text="{Binding wConfirmBFExpAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Margin="2,5,2,0"
+                                                   Visibility="{Binding Path=wCanNotEditRecord,Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                    </StackPanel>
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" >
+                                                        <b:TextBoxEx Margin="2,5,2,0" Name="nuBFExp"  VerticalContentAlignment="Center" Width="70"
+                                                             Text="{Binding wTConfirmBFExpAmount, Converter={StaticResource Amount10kConvertor}, TargetNullValue='0', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinTextValue="0"
+                                                             Visibility="{Binding Path=wCanEditRecord,Converter={StaticResource BoolToVisibilityConverter}}" >
+                                                            <i:Interaction.Triggers>
+                                                                <i:EventTrigger EventName="LostFocus">
+                                                                    <i:InvokeCommandAction Command="{Binding DataContext.ComfirmLostFocus,RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type local:BaseCore}}}"
+                                                                                       CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type TextBox}}}"/>
+                                                                </i:EventTrigger>
+                                                            </i:Interaction.Triggers>
+                                                        </b:TextBoxEx>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wConfirmBFExpCardAmount}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" >
+                                                        <TextBlock Text="{Binding wConfirmBFExpCardAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Margin="2,5,2,0"
+                                                   Visibility="{Binding Path=wCanNotEditRecord,Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                    </StackPanel>
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" >
+                                                        <b:TextBoxEx Margin="2,5,2,0" Name="nuBFExpCard"  VerticalContentAlignment="Center" Width="70"
+                                                             Text="{Binding wTConfirmBFExpCardAmount, Converter={StaticResource Amount10kConvertor}, TargetNullValue='0', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinTextValue="0"
+                                                             Visibility="{Binding Path=wCanEditRecord,Converter={StaticResource BoolToVisibilityConverter}}" >
+                                                            <i:Interaction.Triggers>
+                                                                <i:EventTrigger EventName="LostFocus">
+                                                                    <i:InvokeCommandAction Command="{Binding DataContext.ComfirmLostFocus,RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type local:BaseCore}}}"
+                                                                                       CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type TextBox}}}"/>
+                                                                </i:EventTrigger>
+                                                            </i:Interaction.Triggers>
                                                         </b:TextBoxEx>
                                                     </StackPanel>
                                                 </StackPanel>
@@ -287,7 +364,7 @@
                         <b:ListViewEx x:Name="lvMonthlyInterest" ItemsSource="{Binding MonthlyInterestWorkList}" 
                           SelectedItem="{Binding MonthlyInt}" SelectionMode="Single" Visibility="{Binding VisMonthlyInt}"
                           ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Visible"
-                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" Tag="GetMonthlyInterestWorkListResult"
+                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                           b:AdornerBehaviour.Control="{StaticResource BusyCtrl1}">
                             <!--<i:Interaction.Triggers>
                             <i:EventTrigger EventName="SelectionChanged">

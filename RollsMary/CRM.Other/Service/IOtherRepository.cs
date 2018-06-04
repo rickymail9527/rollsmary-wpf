@@ -19,7 +19,8 @@ namespace CRM.Other.Service {
         Task<GetAdviceLstRp> GetAdviceLstAsync(GetAdviceLstRt pRt);
         Task<GetAdviceRp> GetAdviceAsync(GetAdviceRt pRt);
         SetAdviceRp SetAdvice(SetAdviceRt pRt, ActionType pType);
-	#endregion
+        GetRptAdviceRp GetRptAdvice(GetRptAdviceRt pRt);
+        #endregion
         //#region tasksheet
         //Task<GetTaskSheetRp> GetTaskSheetAsync(GetTaskSheetRt pRt);
         //GetTaskSheetRp GetTaskSheet(GetTaskSheetRt pRt);
@@ -28,14 +29,21 @@ namespace CRM.Other.Service {
         //#endregion
         #region 積分買賣管理
         Task<GetPointsTradingLstRp> GetPointsTradingLstAsync(GetPointsTradingLstRt pRt);
+        GetPointsTradingLstRp GetPointsTradingLst(GetPointsTradingLstRt pRt);
         Task<GetPointsTradingRp> GetPointsTradingAsync(GetPointsTradingRt pRt);
+        GetPointsTradingRp GetPointsTrading(GetPointsTradingRt pRt);
         SetPointsTradingRp SetPointsTrading(SetPointsTradingRt pRt, ActionType pType);
         Task<GetPointsTradingRemarksRp> GetPointsTradingRemarksAsync(GetPointsTradingRemarksRt pRt);
+        GetPointsTradingRemarksRp GetPointsTradingRemarks(GetPointsTradingRemarksRt pRt);
         Task<GetPointsTradingRemarksLstRp> GetPointsTradingRemarksLstAsync(GetPointsTradingRemarksLstRt pRt);
+        GetPointsTradingRemarksLstRp GetPointsTradingRemarksLst(GetPointsTradingRemarksLstRt pRt);
         Task<GetPointsTradingHistoryRp> GetPointsTradingHistoryAsync(GetPointsTradingHistoryRt pRt);
+        GetPointsTradingHistoryRp GetPointsTradingHistory(GetPointsTradingHistoryRt pRt);
         Task<GetPointsTradingHistoryLstRp> GetPointsTradingHistoryLstAsync(GetPointsTradingHistoryLstRt pRt);
+        GetPointsTradingHistoryLstRp GetPointsTradingHistoryLst(GetPointsTradingHistoryLstRt pRt);
         SetPointsTradingRemarksRp SetPointsTradingRemarks(SetPointsTradingRemarksRt pRt, ActionType pType);
         SetPointsTradingHistoryRp SetPointsTradingHistory(SetPointsTradingHistoryRt pRt, ActionType pType);
+        GetRptPointsTradingRp GetRptPointsTrading(GetRptPointsTradingRt pRt);
 
         #endregion
 
@@ -46,7 +54,7 @@ namespace CRM.Other.Service {
         #region Complaint
         GetCompByUserRp GetCompByUser(GetCompByUserRt pRt);
         GetCompByUserRidRp GetCompByUserRid(GetCompByUserRidRt pRt);
-
+        GetRptComplaintRp GetRptComplaint(GetRptComplaintRt pRt);
         #endregion
 
         #region Agent Auth List

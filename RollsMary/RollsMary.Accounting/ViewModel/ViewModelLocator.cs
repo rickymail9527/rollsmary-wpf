@@ -46,6 +46,22 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<ProfitAndLossViewModel>();
                 SimpleIoc.Default.Register<ProfitAndLossStandardViewModel>();
                 SimpleIoc.Default.Register<ActionVouDtlViewModel>();
+                SimpleIoc.Default.Register<MiscLstViewModel>();
+                SimpleIoc.Default.Register<MiscDtlViewModel>();
+                SimpleIoc.Default.Register<CompSalaryLstViewModel>();
+                SimpleIoc.Default.Register<CompSalaryDtlViewModel>();
+                SimpleIoc.Default.Register<IncomeLstViewModel>();
+                SimpleIoc.Default.Register<IncomeDtlViewModel>();
+                SimpleIoc.Default.Register<IncomeDividendLstViewModel>();
+                SimpleIoc.Default.Register<IncomeDividendDtlViewModel>();
+                SimpleIoc.Default.Register<SupportCompLstViewModel>();
+                SimpleIoc.Default.Register<SupportCompDtlViewModel>();
+                SimpleIoc.Default.Register<BonusRateSetLstViewModel>();
+                SimpleIoc.Default.Register<BonusRateSetDtlViewModel>();
+                SimpleIoc.Default.Register<ExpLstViewModel>();
+                SimpleIoc.Default.Register<ExpDtlViewModel>();
+                SimpleIoc.Default.Register<BonusAchievementRateSetLstViewModel>();
+                SimpleIoc.Default.Register<BonusAchievementRateSetDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<Accounting.Service.IAccountingRepository, Accounting.Service.AccountingRepository>();
                 SimpleIoc.Default.Register<ChartOfAccViewModel>();
@@ -65,6 +81,22 @@ namespace RollsMary.Accounting.ViewModel {
                 SimpleIoc.Default.Register<ProfitAndLossViewModel>();
                 SimpleIoc.Default.Register<ProfitAndLossStandardViewModel>();
                 SimpleIoc.Default.Register<ActionVouDtlViewModel>();
+                SimpleIoc.Default.Register<MiscLstViewModel>();
+                SimpleIoc.Default.Register<MiscDtlViewModel>();
+                SimpleIoc.Default.Register<CompSalaryLstViewModel>();
+                SimpleIoc.Default.Register<CompSalaryDtlViewModel>();
+                SimpleIoc.Default.Register<IncomeLstViewModel>();
+                SimpleIoc.Default.Register<IncomeDtlViewModel>();
+                SimpleIoc.Default.Register<IncomeDividendLstViewModel>();
+                SimpleIoc.Default.Register<IncomeDividendDtlViewModel>();
+                SimpleIoc.Default.Register<SupportCompLstViewModel>();
+                SimpleIoc.Default.Register<SupportCompDtlViewModel>();
+                SimpleIoc.Default.Register<BonusRateSetLstViewModel>();
+                SimpleIoc.Default.Register<BonusRateSetDtlViewModel>();
+                SimpleIoc.Default.Register<ExpLstViewModel>();
+                SimpleIoc.Default.Register<ExpDtlViewModel>();
+                SimpleIoc.Default.Register<BonusAchievementRateSetLstViewModel>();
+                SimpleIoc.Default.Register<BonusAchievementRateSetDtlViewModel>();
             }
         }
 
@@ -180,6 +212,113 @@ namespace RollsMary.Accounting.ViewModel {
             return _vm;
         }
 
+        public static MiscLstViewModel MiscLst(string pKey) {
+            string _key = Func.Get_RealKey<MiscLstViewModel>(pKey);
+            MiscLstViewModel _vm = ServiceLocator.Current.GetInstance<MiscLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static MiscDtlViewModel MiscDtl(string pKey) {
+            string _key = Func.Get_RealKey<MiscDtlViewModel>(pKey);
+            MiscDtlViewModel _vm = ServiceLocator.Current.GetInstance<MiscDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static CompSalaryLstViewModel CompSalaryLst(string pKey) {
+            string _key = Func.Get_RealKey<CompSalaryLstViewModel>(pKey);
+            CompSalaryLstViewModel _vm = ServiceLocator.Current.GetInstance<CompSalaryLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static CompSalaryDtlViewModel CompSalaryDtl(string pKey) {
+            string _key = Func.Get_RealKey<CompSalaryDtlViewModel>(pKey);
+            CompSalaryDtlViewModel _vm = ServiceLocator.Current.GetInstance<CompSalaryDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static IncomeLstViewModel IncomeLst(string pKey) {
+            string _key = Func.Get_RealKey<IncomeLstViewModel>(pKey);
+            IncomeLstViewModel _vm = ServiceLocator.Current.GetInstance<IncomeLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static IncomeDtlViewModel IncomeDtl(string pKey) {
+            string _key = Func.Get_RealKey<IncomeDtlViewModel>(pKey);
+            IncomeDtlViewModel _vm = ServiceLocator.Current.GetInstance<IncomeDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static IncomeDividendLstViewModel IncomeDividendLst(string pKey) {
+            string _key = Func.Get_RealKey<IncomeDividendLstViewModel>(pKey);
+            IncomeDividendLstViewModel _vm = ServiceLocator.Current.GetInstance<IncomeDividendLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static IncomeDividendDtlViewModel IncomeDividendDtl(string pKey) {
+            string _key = Func.Get_RealKey<IncomeDividendDtlViewModel>(pKey);
+            IncomeDividendDtlViewModel _vm = ServiceLocator.Current.GetInstance<IncomeDividendDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static SupportCompLstViewModel SupportCompLst(string pKey) {
+            string _key = Func.Get_RealKey<SupportCompLstViewModel>(pKey);
+            SupportCompLstViewModel _vm = ServiceLocator.Current.GetInstance<SupportCompLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static SupportCompDtlViewModel SupportCompDtl(string pKey) {
+            string _key = Func.Get_RealKey<SupportCompDtlViewModel>(pKey);
+            SupportCompDtlViewModel _vm = ServiceLocator.Current.GetInstance<SupportCompDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static BonusRateSetLstViewModel BonusRateSetLst(string pKey) {
+            string _key = Func.Get_RealKey<BonusRateSetLstViewModel>(pKey);
+            BonusRateSetLstViewModel _vm = ServiceLocator.Current.GetInstance<BonusRateSetLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static BonusRateSetDtlViewModel BonusRateSetDtl(string pKey) {
+            string _key = Func.Get_RealKey<BonusRateSetDtlViewModel>(pKey);
+            BonusRateSetDtlViewModel _vm = ServiceLocator.Current.GetInstance<BonusRateSetDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static BonusAchievementRateSetLstViewModel BonusAchievementRateSetLst(string pKey) {
+            string _key = Func.Get_RealKey<BonusAchievementRateSetLstViewModel>(pKey);
+            BonusAchievementRateSetLstViewModel _vm = ServiceLocator.Current.GetInstance<BonusAchievementRateSetLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static BonusAchievementRateSetDtlViewModel BonusAchievementRateSetDtl(string pKey) {
+            string _key = Func.Get_RealKey<BonusAchievementRateSetDtlViewModel>(pKey);
+            BonusAchievementRateSetDtlViewModel _vm = ServiceLocator.Current.GetInstance<BonusAchievementRateSetDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static ExpLstViewModel ExpLst(string pKey) {
+            string _key = Func.Get_RealKey<ExpLstViewModel>(pKey);
+            ExpLstViewModel _vm = ServiceLocator.Current.GetInstance<ExpLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static ExpDtlViewModel ExpDtl(string pKey) {
+            string _key = Func.Get_RealKey<ExpDtlViewModel>(pKey);
+            ExpDtlViewModel _vm = ServiceLocator.Current.GetInstance<ExpDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -202,6 +341,22 @@ namespace RollsMary.Accounting.ViewModel {
             SimpleIoc.Default.Unregister<ProfitAndLossViewModel>();
             SimpleIoc.Default.Unregister<ProfitAndLossStandardViewModel>();
             SimpleIoc.Default.Unregister<ActionVouDtlViewModel>();
+            SimpleIoc.Default.Unregister<MiscLstViewModel>();
+            SimpleIoc.Default.Unregister<MiscDtlViewModel>();
+            SimpleIoc.Default.Unregister<CompSalaryLstViewModel>();
+            SimpleIoc.Default.Unregister<CompSalaryDtlViewModel>();
+            SimpleIoc.Default.Unregister<IncomeLstViewModel>();
+            SimpleIoc.Default.Unregister<IncomeDtlViewModel>();
+            SimpleIoc.Default.Unregister<IncomeDividendLstViewModel>();
+            SimpleIoc.Default.Unregister<IncomeDividendDtlViewModel>();
+            SimpleIoc.Default.Unregister<SupportCompLstViewModel>();
+            SimpleIoc.Default.Unregister<SupportCompDtlViewModel>();
+            SimpleIoc.Default.Unregister<BonusRateSetLstViewModel>();
+            SimpleIoc.Default.Unregister<BonusRateSetDtlViewModel>();
+            SimpleIoc.Default.Unregister<ExpLstViewModel>();
+            SimpleIoc.Default.Unregister<ExpDtlViewModel>();
+            SimpleIoc.Default.Unregister<BonusAchievementRateSetLstViewModel>();
+            SimpleIoc.Default.Unregister<BonusAchievementRateSetDtlViewModel>();
         }
     }
 }

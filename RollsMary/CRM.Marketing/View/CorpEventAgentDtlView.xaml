@@ -55,7 +55,7 @@
 
         <AdornerDecorator>
             <DockPanel>
-                <DockPanel.Resources>                                                           
+                <DockPanel.Resources>
                     <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter" />
                 </DockPanel.Resources>
                 <StackPanel>
@@ -91,20 +91,26 @@
                                             IsEnabled="False"
                                             Style="{StaticResource TextBoxStyle}"
                                             Text="{Binding tbGuestInvited, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
-                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wGuestAttend}" />
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wConfirmGuestAttend}" />
+                                        <TextBox
+                                            Height="Auto"
+                                            IsEnabled="False"
+                                            Style="{StaticResource TextBoxStyle}"
+                                            Text="{Binding tbCfmGuestAttend, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRealGuestAttend}" />
                                         <TextBox
                                             Height="Auto"
                                             IsEnabled="False"
                                             Style="{StaticResource TextBoxStyle}"
                                             Text="{Binding tbGuestAttend, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal">
+                                    <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
                                         <TextBox
                                             HorizontalAlignment="Left"
                                             AcceptsReturn="True"
                                             Style="{StaticResource TextBoxMultiple}"
-                                            Text="{Binding CorpEventLstResultData.wRemark, Mode=TwoWay}"
+                                            Text="{Binding CorpEventAgentResultData.wRemark, Mode=TwoWay}"
                                             TextWrapping="Wrap"
                                             VerticalScrollBarVisibility="Visible" />
                                     </StackPanel>
@@ -130,7 +136,7 @@
                                     Height="31"
                                     FontWeight="Bold"
                                     Style="{StaticResource LabelStyle}"
-                                    Text="{x:Static lang:Lang.txtGuestInfo}"
+                                    Text="{x:Static lang:Lang.txtGuestAttendInfo}"
                                     TextAlignment="Left"
                                     Visibility="{Binding IsVisAddMode}" />
                                 <Button
@@ -171,9 +177,10 @@
                                         <GridViewColumn DisplayMemberBinding="{Binding wGuestName}" Header="{x:Static lang:Lang.wGuestName}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wGuestInvited, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wGuestInvited}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wGuestAttend}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCfmGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wConfirmGuestAttend}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wGuestAttend, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRealGuestAttend}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDate}" />                                        
+                                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDate}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByCName}" />
                                     </GridView>
                                 </b:ListViewEx.View>

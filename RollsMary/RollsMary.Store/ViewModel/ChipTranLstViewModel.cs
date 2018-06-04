@@ -171,13 +171,14 @@ namespace RollsMary.Store.ViewModel {
 
         public override bool Before_SearchCommand() {
             SearchStr = _spvm.GetSearchStr();
+
             __PageAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn;
 
             return base.Before_SearchCommand();
         }
 
         public override void Run_SearchCommand() {
-            //Set_Transfer(new Share.Models.TransferModel(), true);
+            SearchStr_Org = _spvm.GetSearchStr();
             _isSearch = false;
             UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
@@ -350,7 +351,13 @@ namespace RollsMary.Store.ViewModel {
             if (e.PropertyName == "PageNum"
                 || e.PropertyName == "PageSize"
                 || e.PropertyName == "SortParam") {
-                LoadData();
+
+                if (SearchStr_Org != _spvm.GetSearchStr()) {
+                    Run_Base_Command(CommandLst.SearchCommand);
+                } else {
+                    LoadData();
+                }
+
             }
         }
 

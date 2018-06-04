@@ -1,18 +1,16 @@
 ﻿using RollsMary.Accounting.AccountingService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
 using System.Collections.Generic;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Accounting.Service {
     public class AccountingRepository : IAccountingRepository {
         private AccountingServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             AccountingServiceClient _client = new AccountingServiceClient(_certBaseBinding, ConnectionSet.AccountingEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<AccountingService.IAccountingService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IAccountingService>(_client);
             return _client;
         }
         public async Task<GetGlDeptListRp> GetGlDeptListAsync(GetGlDeptListRt pRt) {
@@ -359,7 +357,7 @@ namespace RollsMary.Accounting.Service {
                 }
             }
             return _rtn;
-        } 
+        }
 
         public async Task<SetBaseRp> SetGlDept(SetGlDeptRt pRt) {
             SetBaseRp _rtn = new SetBaseRp();
@@ -437,5 +435,264 @@ namespace RollsMary.Accounting.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetAccountingMiscItemRp> GetAccountingMiscItemAsync(GetAccountingMiscItemRt pRt) {
+            GetAccountingMiscItemRp _rtn = new GetAccountingMiscItemRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingMiscItemAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAccountingMiscItemRp GetAccountingMiscItem(GetAccountingMiscItemRt pRt) {
+            GetAccountingMiscItemRp _rtn = new GetAccountingMiscItemRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingMiscItem(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetAccountingMiscLstRp> GetAccountingMiscLstAsync(GetAccountingMiscLstRt pRt) {
+            GetAccountingMiscLstRp _rtn = new GetAccountingMiscLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingMiscLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAccountingMiscLstByGrpRp> GetAccountingMiscLstByGrpAsync(GetAccountingMiscLstByGrpRt pRt) {
+            GetAccountingMiscLstByGrpRp _rtn = new GetAccountingMiscLstByGrpRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingMiscLstByGrpAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAccountingMiscLstByGrpRp GetAccountingMiscLstByGrp(GetAccountingMiscLstByGrpRt pRt) {
+            GetAccountingMiscLstByGrpRp _rtn = new GetAccountingMiscLstByGrpRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingMiscLstByGrp(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAccountingMiscLstRp GetAccountingMiscLst(GetAccountingMiscLstRt pRt) {
+            GetAccountingMiscLstRp _rtn = new GetAccountingMiscLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingMiscLst(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAccountingMiscRp GetAccountingMisc(GetAccountingMiscRt pRt) {
+            GetAccountingMiscRp _rtn = new GetAccountingMiscRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingMisc(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAccountingMiscRp> GetAccountingMiscAsync(GetAccountingMiscRt pRt) {
+            GetAccountingMiscRp _rtn = new GetAccountingMiscRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingMiscAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetAccountingMiscRp SetAccountingMisc(SetAccountingMiscRt SetAccountingMiscRt) {
+            SetAccountingMiscRp _rtn = new SetAccountingMiscRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetAccountingMisc(SetAccountingMiscRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAccountingIncomeItemRp> GetAccountingIncomeItemAsync(GetAccountingIncomeItemRt pRt) {
+            GetAccountingIncomeItemRp _rtn = new GetAccountingIncomeItemRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingIncomeItemAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public GetAccountingIncomeItemRp GetAccountingIncomeItem(GetAccountingIncomeItemRt pRt) {
+            GetAccountingIncomeItemRp _rtn = new GetAccountingIncomeItemRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingIncomeItem(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetAccountingIncomeLstRp> GetAccountingIncomeLstAsync(GetAccountingIncomeLstRt pRt) {
+            GetAccountingIncomeLstRp _rtn = new GetAccountingIncomeLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingIncomeLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAccountingIncomeLstRp GetAccountingIncomeLst(GetAccountingIncomeLstRt pRt) {
+            GetAccountingIncomeLstRp _rtn = new GetAccountingIncomeLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingIncomeLst(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetAccountingIncomeLstByGrpRp> GetAccountingIncomeLstByGrpAsync(GetAccountingIncomeLstByGrpRt pRt) {
+            GetAccountingIncomeLstByGrpRp _rtn = new GetAccountingIncomeLstByGrpRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingIncomeLstByGrpAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAccountingIncomeLstByGrpRp GetAccountingIncomeLstByGrp(GetAccountingIncomeLstByGrpRt pRt) {
+            GetAccountingIncomeLstByGrpRp _rtn = new GetAccountingIncomeLstByGrpRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingIncomeLstByGrp(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public GetAccountingIncomeRp GetAccountingIncome(GetAccountingIncomeRt pRt) {
+            GetAccountingIncomeRp _rtn = new GetAccountingIncomeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingIncome(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAccountingIncomeRp> GetAccountingIncomeAsync(GetAccountingIncomeRt pRt) {
+            GetAccountingIncomeRp _rtn = new GetAccountingIncomeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingIncomeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetAccountingIncomeRp SetAccountingIncome(SetAccountingIncomeRt SetAccountingIncomeRt) {
+            SetAccountingIncomeRp _rtn = new SetAccountingIncomeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetAccountingIncome(SetAccountingIncomeRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetAccountingConditionLstRp> GetAccountingConditionLstAsync(GetAccountingConditionLstRt pRt) {
+            GetAccountingConditionLstRp _rtn = new GetAccountingConditionLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingConditionLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAccountingConditionRp GetAccountingCondition(GetAccountingConditionRt pRt) {
+            GetAccountingConditionRp _rtn = new GetAccountingConditionRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAccountingCondition(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetAccountingConditionRp SetAccountingCondition(SetAccountingConditionRt SetAccountingConditionRt) {
+            SetAccountingConditionRp _rtn = new SetAccountingConditionRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetAccountingCondition(SetAccountingConditionRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAccountingAgentShareRp> GetAccountingAgentShareAsync(GetAccountingAgentShareRt pRt) {
+            GetAccountingAgentShareRp _rtn = new GetAccountingAgentShareRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAccountingAgentShareAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
     }
 }

@@ -45,15 +45,15 @@ namespace RollsMary.Web.Api_For_UO {
 
                     if (__valCollect["token"] is string) _token = __valCollect["token"].ToString();
 
-                    WriteApiLogRt _log = new WriteApiLogRt() {
-                        pCompNo = 99,
-                        pSrc = "UOCard",
-                        pTranType = "I",
-                        pApiName = Path.GetFileName(Request.Path).Replace(".aspx", ""),
-                        pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                        pPostData = _postData,
-                        pFailCnt = 0,
-                    };
+                    //WriteApiLogRt _log = new WriteApiLogRt() {
+                    //    pCompNo = 99,
+                    //    pSrc = "UOCard",
+                    //    pTranType = "I",
+                    //    pApiName = Path.GetFileName(Request.Path).Replace(".aspx", ""),
+                    //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+                    //    pPostData = _postData,
+                    //    pFailCnt = 0,
+                    //};
 
                     //Sync Once by PUSH API
                     //List<UOAPP_vwUsr> _usrLst = __wcf.GetUOAPP_vwUsr().ToList();
@@ -88,12 +88,12 @@ namespace RollsMary.Web.Api_For_UO {
                                                 )
                                             );
 
-                            _log.pResponse = __responseXml.ToString();
+                            //_log.pResponse = __responseXml.ToString();
 
 
                             //SysUtil.GetWebConfigValue("UOAppProtocol") + "://" + SysUtil.GetWebConfigValue("UOAppAddress");
 
-                            string _res = PostDataToRESTSimple(__UOAppAddress + "UserAuth/ClearUserInformation", "data=" + _log.pResponse);
+                            string _res = PostDataToRESTSimple(__UOAppAddress + "UserAuth/ClearUserInformation", "data=" + __responseXml.ToString());
                         } catch (Exception ex) {
                             _errorCode = 1;
                             _errorMsg = "Unhandled Exception: " + ex.Message;
@@ -107,15 +107,16 @@ namespace RollsMary.Web.Api_For_UO {
                         new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME))
                     );
 
-                    //__wcfSync.InserteAPILog(_log);
-                    _WebApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+                    ////__wcfSync.InserteAPILog(_log);
+                    //_WebApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+
                     //Log
-                    _logUtil.LogApi("RefreshUsr", __startCallDate, __valCollect, __responseXml);
+                    _logUtil.LogApi("API_UO_Other", "RefreshUsr", "RefreshUsr", __startCallDate, __valCollect, __responseXml);
                     Response.Write(__responseXml.ToString());
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("RefreshUsr", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_UO_Other", "RefreshUsr", "RefreshUsr", __startCallDate, __valCollect, string.Empty, ex);
                 }
             }
         }

@@ -750,7 +750,7 @@
                                         </ComboBox.SelectedValue>
                                     </ComboBox>
                                 </StackPanel>
-                                <StackPanel IsEnabled="{Binding IsEnabledAccountType}" Orientation="Horizontal">
+                                <StackPanel IsEnabled="{Binding IsEnabledAccountType}" Orientation="Horizontal" Visibility="Collapsed">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAccountType}" />
                                     <ComboBox
                                         x:Name="cbAgentType"

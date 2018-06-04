@@ -23,7 +23,6 @@ namespace RollsMary.Marketing.ViewModel {
 
         public MDAgentFollowPreviewViewModel(IMarketingRepository pRepository) {
             _repository = pRepository;
-
         }
 
         #region "getters and setters"
@@ -180,7 +179,6 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         #endregion "private function"
-
 
     }
 

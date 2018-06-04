@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Windows.Media.Imaging;
 
 namespace RollsMary.Place.PlaceService {
     public partial class GetRollTranInForPlaceByCageV2Result {
@@ -39,27 +38,6 @@ namespace RollsMary.Place.PlaceService {
             set { }
         }
 
-        private BitmapImage _wPhotoImage;
-        public BitmapImage wPhotoImage {
-            get {
-
-                return _wPhotoImage;
-            }
-            set {
-                _wPhotoImage = value;
-            }
-        }
-
-        private BitmapImage _wMDBossPhotoImage;
-        public BitmapImage wMDBossPhotoImage {
-            get {
-
-                return _wMDBossPhotoImage;
-            }
-            set {
-                _wMDBossPhotoImage = value;
-            }
-        }
 
 
         public string wPhotoStrokeColor {
@@ -106,6 +84,71 @@ namespace RollsMary.Place.PlaceService {
 
             }
         }
+
+        public string wOnSiteContactByColor {
+            get {
+                string _rtn = "Red";
+                if (wOnSiteContactBy != null) {
+                    if (wOnSiteContactBy != 0) {
+                        _rtn = "Green";
+                    }
+                }
+                return _rtn;
+            }
+            set { }
+        }
+
+        public string wFollowByColor {
+            get {
+                string _rtn = "Red";
+                if (wFollowBy != null) {
+                    if (wFollowBy != 0) {
+                        _rtn = "Green";
+                    }
+                }
+                return _rtn;
+            }
+            set { }
+        }
+
+        private string _wRowColor;
+        public string wRowColor {
+            get {
+
+                return _wRowColor;
+            }
+            set {
+                _wRowColor = value;
+            }
+        }
+
+        private string _GetCheckInInfo;
+        public string GetCheckInInfo {
+            get {
+
+                return _GetCheckInInfo;
+            }
+            set {
+                _GetCheckInInfo = value;
+            }
+        }
+
+
+
+        private List<GetCustWinLossTranByCompV2Result> _GetCustWinLossTranByCompV2Lst;
+        public List<GetCustWinLossTranByCompV2Result> GetCustWinLossTranByCompV2Lst {
+            get {
+
+                return _GetCustWinLossTranByCompV2Lst;
+            }
+            set {
+                _GetCustWinLossTranByCompV2Lst = value;
+
+            }
+        }
+
+
+
 
 
 

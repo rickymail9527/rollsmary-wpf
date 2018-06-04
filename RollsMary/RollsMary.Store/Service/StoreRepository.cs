@@ -1,17 +1,15 @@
-﻿using RollsMary.Share.Global;
+﻿using RollsMary.Share.Class;
+using RollsMary.Share.Global;
 using RollsMary.Store.StoreService;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Store.Service {
     public class StoreRepository : IStoreRepository {
         private StoreServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             StoreServiceClient _client = new StoreServiceClient(_certBaseBinding, ConnectionSet.StoreEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<StoreService.IStoreService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IStoreService>(_client);
             return _client;
         }
 
@@ -555,6 +553,29 @@ namespace RollsMary.Store.Service {
             using (var _client = CreateClient()) {
                 try {
                     return await _client.SetChipTranMappingAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+        }
+
+        public async Task<GetTelebetAgentWalletTranByRowIDRp> GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt) {
+            GetTelebetAgentWalletTranByRowIDRp _rtn = new GetTelebetAgentWalletTranByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetAgentWalletTranByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetProcessTelebetAgentWalletTranRp> SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.SetProcessTelebetAgentWalletTranAsync(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

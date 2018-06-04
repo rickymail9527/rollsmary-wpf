@@ -68,23 +68,28 @@ namespace CRM.Marketing.ViewModel {
             }
         }
 
-
-
         private bool __isEnable;
         public bool IsEnable {
             get { return __isEnable; }
             set {
                 Set(() => IsEnable, ref __isEnable, value);
-                RaisePropertyChanged("IsEnable");
             }
         }
 
+        private bool __isCfmGuestAttendEnable = true;
+        public bool IsCfmGuestAttendEnable {
+            get { return __isCfmGuestAttendEnable; }
+            set {
+                Set(() => IsCfmGuestAttendEnable, ref __isCfmGuestAttendEnable, value);
+            }
+        }
         private RollsMary.Base.ViewModel.UserControls.UcAgentViewModel _UcAgentVM;
         public RollsMary.Base.ViewModel.UserControls.UcAgentViewModel UcAgentVM {
             get {
                 //Load when using control
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM.IncludeTerminate = "I";
                 }
                 return _UcAgentVM;
             }
@@ -161,6 +166,10 @@ namespace CRM.Marketing.ViewModel {
 
                 Status = 'A';
             }
+            if ((ParamIn.bType != null) && ParamIn.bType != "ATTEND") {
+                CorpEventGuestResultData.wCfmGuestAttend = 0;
+                IsCfmGuestAttendEnable = false;
+            }
             UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
             CorpEventName = ParamIn.bRefNo;
             UcAgentVM.IsPopup = false;
@@ -207,7 +216,7 @@ namespace CRM.Marketing.ViewModel {
                 CorpEventGuestResultData.wUpdBy = (long)LoginInfo.wUserRid;
                 CorpEventGuestResultData.wRemark = CorpEventGuestResultData.wRemark ?? "";
 
-                SetCorpEventGuestRt _rt = new SetCorpEventGuestRt();
+                SetCorpEventGuestRt _rt = new SetCorpEventGuestRt() { bIp = LoginInfo.wCurrentIp };
                 GetCorpEventGuestResult[] _lst = new GetCorpEventGuestResult[1];
                 _lst[0] = CorpEventGuestResultData;
                 _rt.pLst = _lst;
@@ -233,7 +242,8 @@ namespace CRM.Marketing.ViewModel {
             try {
 
                 GetCorpEventGuestRt _rt = new GetCorpEventGuestRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetCorpEventGuestRp _u = await _repository.GetCorpEventGuestAsync(_rt);
                 if (_u.msg == "OK") {

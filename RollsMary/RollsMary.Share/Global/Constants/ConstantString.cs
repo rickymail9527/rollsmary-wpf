@@ -181,6 +181,7 @@ namespace RollsMary.Share.Global.Constants {
         public const string STR_RATE_FORMAT = "#,##0.######";
         public const string STR_NUM_FORMAT = "{0:#,###.####}";
         public const string STR_AMT_FORMAT = "#,##0.####";
+        public const string STR_AMT_FORMAT_SMSBillion = "#,##0.########";
         public const string STR_AMT_FORMAT_SMS = "{0:#,##0.####}";
         public const string STR_AMT_FORMAT_SHORT = "#,##0.##";//short
         public const string STR_AMT_FORMAT_TWO = "#,##0.00";//two digit
@@ -188,6 +189,7 @@ namespace RollsMary.Share.Global.Constants {
         public static readonly string STR_AMT_FORMAT10k = string.Format("#,##0.#### {0}", Lang.global_txt10k);
         public static readonly string STR_AMT_FORMAT10k_EXT = string.Format("#,##0.#### ({0})", Lang.global_txt10k);
         public static readonly string STR_AMT_FORMAT100M = string.Format("#,##0.#### {0}", Lang.txtHundredm);
+        public static readonly string STR_AMT_FORMAT10k_ONE = string.Format("#,##0.# {0}", Lang.global_txt10k);
 
 
         public static readonly string STR_PERCENT_FORMAT = string.Format("#,##0.####{0}", "\\%");
@@ -197,7 +199,7 @@ namespace RollsMary.Share.Global.Constants {
 
         public const string STR_AMT_FORMAT_ONE = "#,##0.#";//one digit										
         public const string STR_AMT_ZEROFOUR_FORMAT = "0.####";//顯示decimal 小數點后4位
-        public const string STR_AMT_FORMAT_THREE = "#.##0";//顯示decimal 小數點后三位
+        public const string STR_AMT_FORMAT_THREE = "#,##0.##0";//顯示decimal 小數點后三位
         public const string STR_AMT_FORMAT_Sep_10k = "#,###";//顯示decimal 小數點后三位
         public const string STR_AMT_FORMAT_Zero = "#,##0.0###";
         public const string STR_AMT_FORMAT_NoZero = "#,###.####";
@@ -224,7 +226,7 @@ namespace RollsMary.Share.Global.Constants {
 
         public const string STR_PRECENT_FORMAT = "N2";
 
-        public const double IMAGERESOLUTION = 700.0;
+        public const double IMAGERESOLUTION = 2000.0;
         public const double IMAGERESOLUTION_ACCOUNTING = 1200.0;
         /// <summary>
         /// 傳過去DetectFace的原圖大小(未取得DetectFace前的圖), 因為Wcf圖片過大會有Error

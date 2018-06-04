@@ -7,6 +7,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace CRM.Booking.ViewModel {
     public class BookingBase : ViewModelBase {
@@ -33,10 +34,7 @@ namespace CRM.Booking.ViewModel {
         private GridStatusHandler __passengerGridStatusHandler;
         public GridStatusHandler PassengerGridStatusHandler {
             get { return __passengerGridStatusHandler; }
-            set {
-                Set(() => PassengerGridStatusHandler, ref __passengerGridStatusHandler, value);
-                RaisePropertyChanged("PassengerGridStatusHandler");
-            }
+            set { Set(() => PassengerGridStatusHandler, ref __passengerGridStatusHandler, value); }
         }
 
         /// <summary>
@@ -45,10 +43,7 @@ namespace CRM.Booking.ViewModel {
         private GridStatusHandler __voucherGridStatusHandler;
         public GridStatusHandler VoucherGridStatusHandler {
             get { return __voucherGridStatusHandler; }
-            set {
-                Set(() => VoucherGridStatusHandler, ref __voucherGridStatusHandler, value);
-                RaisePropertyChanged("VoucherGridStatusHandler");
-            }
+            set { Set(() => VoucherGridStatusHandler, ref __voucherGridStatusHandler, value); }
         }
 
         /// <summary>
@@ -57,10 +52,7 @@ namespace CRM.Booking.ViewModel {
         private GridStatusHandler __additionalExpGridStatusHandler;
         public GridStatusHandler AdditionalExpGridStatusHandler {
             get { return __additionalExpGridStatusHandler; }
-            set {
-                Set(() => AdditionalExpGridStatusHandler, ref __additionalExpGridStatusHandler, value);
-                RaisePropertyChanged("AdditionalExpGridStatusHandler");
-            }
+            set { Set(() => AdditionalExpGridStatusHandler, ref __additionalExpGridStatusHandler, value); }
         }
 
         /// <summary>
@@ -69,10 +61,7 @@ namespace CRM.Booking.ViewModel {
         private GridStatusHandler __allotmentGridStatusHandler;
         public GridStatusHandler AllotmentGridStatusHandler {
             get { return __allotmentGridStatusHandler; }
-            set {
-                Set(() => AllotmentGridStatusHandler, ref __allotmentGridStatusHandler, value);
-                RaisePropertyChanged("AllotmentGridStatusHandler");
-            }
+            set { Set(() => AllotmentGridStatusHandler, ref __allotmentGridStatusHandler, value); }
         }
 
 
@@ -84,66 +73,47 @@ namespace CRM.Booking.ViewModel {
         private bool __isCollected;
         public bool IsCollected {
             get { return __isCollected; }
-            set {
-                Set(() => IsCollected, ref __isCollected, value);
-                RaisePropertyChanged("IsCollected");
-            }
+            set { Set(() => IsCollected, ref __isCollected, value); }
         }
 
         //use for hotel module
         private char __wHasStaffGetKey;
         public char wHasStaffGetKey {
             get { return __wHasStaffGetKey; }
-            set {
-                Set(() => wHasStaffGetKey, ref __wHasStaffGetKey, value);
-                RaisePropertyChanged("wHasStaffGetKey");
-            }
+            set { Set(() => wHasStaffGetKey, ref __wHasStaffGetKey, value); }
         }
 
         //use for hotel module
         private char __wHasClientGetKey;
         public char wHasClientGetKey {
             get { return __wHasClientGetKey; }
-            set {
-                Set(() => wHasClientGetKey, ref __wHasClientGetKey, value);
-                RaisePropertyChanged("wHasClientGetKey");
-            }
+            set { Set(() => wHasClientGetKey, ref __wHasClientGetKey, value); }
         }
 
         //use for hotel module
         private bool __IsCounterKeyVisible = true;
         public bool IsCounterKeyVisible {
             get { return __IsCounterKeyVisible; }
-            set {
-                Set(() => IsCounterKeyVisible, ref __IsCounterKeyVisible, value);
-                RaisePropertyChanged("IsCounterKeyVisible");
-            }
+            set { Set(() => IsCounterKeyVisible, ref __IsCounterKeyVisible, value); }
         }
 
         public bool __isChangeOrderVisible = true;
         public bool IsChangeOrderVisible {
             get { return __isChangeOrderVisible; }
-            set {
-                Set(() => IsChangeOrderVisible, ref __isChangeOrderVisible, value);
-                RaisePropertyChanged("IsChangeOrderVisible");
-            }
+            set { Set(() => IsChangeOrderVisible, ref __isChangeOrderVisible, value); }
         }
+
         //use for hotel request
         public bool __isRefundVisible = true;
         public bool IsRefundVisible {
             get { return __isRefundVisible; }
-            set {
-                Set(() => IsRefundVisible, ref __isRefundVisible, value);
-                RaisePropertyChanged("IsRefundVisible");
-            }
+            set { Set(() => IsRefundVisible, ref __isRefundVisible, value); }
         }
+
         private string __lockUnLock;
         public string LockUnLock {
             get { return __lockUnLock; }
-            set {
-                Set(() => LockUnLock, ref __lockUnLock, value);
-                RaisePropertyChanged("LockUnLock");
-            }
+            set { Set(() => LockUnLock, ref __lockUnLock, value); }
         }
 
         private string __bookingStatus;
@@ -152,17 +122,13 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => BookingStatus, ref __bookingStatus, value);
                 UpdateActionBarStausButtonHandler();
-                RaisePropertyChanged("BookingStatus");
             }
         }
 
         private string __parentBookingStatus;
         public string ParentBookingStatus {
             get { return __parentBookingStatus; }
-            set {
-                Set(() => ParentBookingStatus, ref __parentBookingStatus, value);
-                RaisePropertyChanged("ParentBookingStatus");
-            }
+            set { Set(() => ParentBookingStatus, ref __parentBookingStatus, value); }
         }
 
         /// <summary>
@@ -171,28 +137,36 @@ namespace CRM.Booking.ViewModel {
         private BookingType __typeOfBooking = BookingType.NONE;
         public BookingType TypeOfBooking {
             get { return __typeOfBooking; }
-            set {
-                Set(() => TypeOfBooking, ref __typeOfBooking, value);
-            }
+            set { Set(() => TypeOfBooking, ref __typeOfBooking, value); }
         }
 
         private BookingType __parentBookingType = BookingType.NONE;
         public BookingType ParentBookingType {
             get { return __parentBookingType; }
-            set {
-                Set(() => ParentBookingType, ref __parentBookingType, value);
-                RaisePropertyChanged("ParentBookingType");
-            }
+            set { Set(() => ParentBookingType, ref __parentBookingType, value); }
         }
 
+        // Copy Button
+        private Visibility __isShowCopy = Visibility.Hidden;
+        public Visibility IsShowCopy {
+            get { return __isShowCopy; }
+            private set { Set(() => IsShowCopy, ref __isShowCopy, value); }
+        }
         #endregion
+
+        protected void SetCopyButtonVisible() {
+            //暂时隐藏
+            if (LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == FunctionCd && item.wActionType == "COPY") && string.Compare(BookingStatus, "dl", true) != 0)
+                IsShowCopy = Visibility.Visible;
+            else
+                IsShowCopy = Visibility.Hidden;
+        }
 
         /// <summary>
         /// Function to show and hide Add, Edit and Delete grid buttons
         /// </summary>
         /// <param name="status"></param>
         public void UpdateGridVisibilityHandler(string status) {
-
             if (string.IsNullOrEmpty(status)) {
                 InProcessBookingStatusHandler();
             } else {
@@ -211,15 +185,12 @@ namespace CRM.Booking.ViewModel {
                 case "p":
                     // Added dynamic confirm payment button
                     if (TypeOfBooking != BookingType.PASSENGER) {
-
                         if (ParentBookingType != BookingType.AIRTICKET && ParentBookingType != BookingType.PRIVATEPLANE && ParentBookingType != BookingType.CHECKINSERVICE && ParentBookingType != BookingType.HELI) {
                             var uriSourceCP = new Uri(@"/RollsMary.Share;Component/Resources/images/payment_confirmation.png", UriKind.Relative);
                             ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCP);
                             LabelExt1 = Lang.Action_ConfirmPayment;
                             Ext1ActionType = "CONFIRMPAYMENT";
                             Set_CommandVisibilty(CommandLst.Ext1Command);
-
-
                         }
 
                         // Added dynamic cancel booking button
@@ -387,7 +358,7 @@ namespace CRM.Booking.ViewModel {
                         // Added dynamic confirm payment button
                         var uriSourceCCO = new Uri(@"/RollsMary.Share;Component/Resources/images/payment_confirmation.png", UriKind.Relative);
                         ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCCO);
-                        LabelExt1 = Lang.Action_ConfirmPayment;
+                        LabelExt1 = Lang.Action_Complete;
                         Ext1ActionType = "CONFIRMPAYMENT";
                         Set_CommandVisibilty(CommandLst.Ext1Command);
                     } else if (TypeOfBooking == BookingType.ROOM) {
@@ -513,10 +484,10 @@ namespace CRM.Booking.ViewModel {
                 case "rf":
                 case "r":// Refunded  
                     PassengerGridStatusHandler.AddVisibility = false;
+                    PassengerGridStatusHandler.DeleteVisibility = false;
                     AdditionalExpGridStatusHandler.AddVisibility = true;
                     AdditionalExpGridStatusHandler.DeleteVisibility = true;
                     AdditionalExpGridStatusHandler.EditVisibility = true;
-                    PassengerGridStatusHandler.DeleteVisibility = false;
                     break;
                 case "uq": // Unqualified
                     PassengerGridStatusHandler.EditVisibility = false;

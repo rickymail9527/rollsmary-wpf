@@ -97,13 +97,11 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="{x:Static lang:Lang.txtPointsRate}">
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtIsIncludeRewards}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                        <TextBox Name="tbDrinkRate" Width="100" Text="{Binding Path=wCompDrinkRate, Mode=TwoWay}">
-
-                                        </TextBox>
+                                        <TextBox Name="tbRewardsComm" Width="100" Text="{Binding Path=wCompRewardsCommRate, Mode=TwoWay}"/>
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>

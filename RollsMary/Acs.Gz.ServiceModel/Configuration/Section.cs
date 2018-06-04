@@ -1,10 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Configuration;
 
-namespace Acs.Gz.ServiceModel.Configuration
-{
+namespace Acs.Gz.ServiceModel.Configuration {
     /*
      * 
      *  Here a typical configuration:

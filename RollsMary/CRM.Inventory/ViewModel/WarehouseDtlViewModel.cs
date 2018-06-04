@@ -47,6 +47,13 @@ namespace CRM.Inventory.ViewModel {
                 Set(() => SelectedStatus, ref _SelectedStatus, value);
             }
         }
+        private string _departName;
+        public string DepartName {
+            get { return this._departName; }
+            set {
+                Set(() => DepartName, ref _departName, value);
+            }
+        }
 
         private ObservableCollection<Option> __StatusLst;
         public ObservableCollection<Option> StatusLst {
@@ -195,7 +202,8 @@ namespace CRM.Inventory.ViewModel {
             try {
 
                 GetWarehouseRt _rt = new GetWarehouseRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetWarehouseRp _u = _repository.GetWarehouse(_rt);
                 if (_u.msg == "OK") {
@@ -235,6 +243,22 @@ namespace CRM.Inventory.ViewModel {
 
         //#region SaveCommand
         public override bool Before_SaveCommand() {
+            //部門
+            if (SelectedDepart == null) {
+                if (!string.IsNullOrWhiteSpace(DepartName) && DepartmentLst != null && DepartmentLst.Count > 0) {
+                    if (DepartmentLst.Where(obj => obj.Title == DepartName).ToList().Count == 0) {
+                        DepartName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                        return false;
+                    } else {
+                        SelectedDepart = DepartmentLst.Where(dl => dl.Title == DepartName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(DepartName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                    DepartName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                    return false;
+                }
+            }
             if (string.IsNullOrEmpty(WarehouseResultData.wCName)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtChinsesName)));
                 return false;
@@ -290,6 +314,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = WarehouseResultData;
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetWarehouseRp _rp = _repository.SetWarehouse(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -347,9 +372,11 @@ namespace CRM.Inventory.ViewModel {
                     pDepartmentCode = SelectedDepartment,
                     pCounterRid = Func.ConvertStringToInt64(selectedServiceCounter),
                     pIsDefault = 'Y',
+                    pWarehouseRidXML = null,
                     pStatus = 'A',
                     pPageNum = 1,
-                    pPageSize = int.MaxValue
+                    pPageSize = int.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetWarehouseLstRp _u = _repository.GetWarehouseLst(_rt);
                 if (_u.msg == "OK") {

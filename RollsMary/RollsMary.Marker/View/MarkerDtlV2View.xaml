@@ -210,7 +210,7 @@
                                 <uc:UcDateView DataContext="{Binding UcDateVM_Cage}" IsEnabled="False"/>
                             </Border>
                         </Border>
-                        
+
                         <!--Row 6 結算日期-->
                         <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="7" Visibility="{Binding Vis_SPIOU,Converter={StaticResource BoolToVisibilityConverter}}">
                             <Border Style="{StaticResource BorderStyle_Label}">
@@ -611,13 +611,13 @@
                                                         </GridViewColumn.CellTemplate>
                                                     </GridViewColumn>
 
-                                                    <GridViewColumn Width="100" Header="">
+                                                    <!--<GridViewColumn Width="100" Header="">
                                                         <GridViewColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <CheckBox Content="{x:Static lang:Lang.txtBadDebt}" IsChecked="{Binding wBadDebt, Converter={StaticResource CheckBoxValConverter}}" IsEnabled="{Binding DataContext.IsEnableCreditDayRate, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
                                                             </DataTemplate>
                                                         </GridViewColumn.CellTemplate>
-                                                    </GridViewColumn>
+                                                    </GridViewColumn>-->
                                                 </GridView>
                                             </b:ListViewEx.View>
                                         </b:ListViewEx>
@@ -1214,18 +1214,7 @@
                             <GridViewColumn Width="150" Header="{x:Static lang:Lang.wBAmount_10k}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=local:BaseCore}}">
-                                                    <MouseBinding.CommandParameter>
-                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                            <Binding Source="PopCS_CA_ChipTranB" />
-                                                            <Binding Source="B" />
-                                                            <Binding />
-                                                        </MultiBinding>
-                                                    </MouseBinding.CommandParameter>
-                                                </MouseBinding>
-                                            </TextBlock.InputBindings>
+                                        <TextBlock Text="{Binding wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -1234,18 +1223,7 @@
                             <GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtHoldChipAmt10K}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=local:BaseCore}}">
-                                                    <MouseBinding.CommandParameter>
-                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                            <Binding Source="PopCS_CA_HoldChipAmt" />
-                                                            <Binding  Path="wCurrCode" />
-                                                            <Binding />
-                                                        </MultiBinding>
-                                                    </MouseBinding.CommandParameter>
-                                                </MouseBinding>
-                                            </TextBlock.InputBindings>
+                                        <TextBlock Text="{Binding wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -1254,18 +1232,7 @@
                             <GridViewColumn Width="150" Header="{x:Static lang:Lang.wIAmount_10k}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding wIAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=local:BaseCore}}">
-                                                    <MouseBinding.CommandParameter>
-                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                            <Binding Source="PopCS_CA_ChipTranI" />
-                                                            <Binding Source="I" />
-                                                            <Binding />
-                                                        </MultiBinding>
-                                                    </MouseBinding.CommandParameter>
-                                                </MouseBinding>
-                                            </TextBlock.InputBindings>
+                                        <TextBlock Text="{Binding wIAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -1351,7 +1318,9 @@
                 </StackPanel>
                 <StackPanel HorizontalAlignment="Left">
                     <Button  Command="{Binding CentroidPersonCheckCommand}" Content="{x:Static lang:Lang.global_txtCentroidPersonCheck}" 
-                         Width="140" Height="40" Style="{StaticResource ButtonStyle_Global}" HorizontalAlignment="Center" Visibility="{Binding Vis_Centroid,Converter={StaticResource BoolToVisibilityConverter}}"/>
+                         Width="140" Height="40" Style="{StaticResource ButtonStyle_Global}" HorizontalAlignment="Left" Visibility="{Binding Vis_Centroid,Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                    <uc:UcMarkerCallingListView DataContext="{Binding UcMarkerCallingListVM}" Margin="0,5,0,0"  />
                 </StackPanel>
             </StackPanel>
         </DockPanel>

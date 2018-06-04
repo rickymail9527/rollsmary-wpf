@@ -10,7 +10,7 @@
     [wTotalAmt]        NUMERIC (18, 4) NOT NULL,
     [wExpenseAmt]      NUMERIC (18, 4) NOT NULL,
     [wTotalCost]       NUMERIC (18, 4) NOT NULL,
-    [wPaymentMethod]   VARCHAR (4)     NOT NULL,
+    [wPaymentMethod]   VARCHAR (30)    NOT NULL,
     [wUseBlackCard]    CHAR (1)        NOT NULL,
     [wRemark]          NVARCHAR (500)  NOT NULL,
     [wStatus]          CHAR (1)        CONSTRAINT [DF_eBookingShow_wStatus] DEFAULT ('A') NOT NULL,
@@ -28,6 +28,8 @@
     [wUnqualifiedRid]  BIGINT          CONSTRAINT [DF_eBookingShow_wUnqualifiedRid] DEFAULT ((0)) NOT NULL,
     CONSTRAINT [PK_eBookingShow] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

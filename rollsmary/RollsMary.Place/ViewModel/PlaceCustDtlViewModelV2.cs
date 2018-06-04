@@ -26,10 +26,17 @@ namespace RollsMary.Place.ViewModel {
     public class PlaceCustDtlViewModelV2 : RollsMary.Base.ViewModel.ViewModelBase {
         public override void Cleanup() {
             base.Cleanup();
+
+            if (__OperateTypeCB != null) {
+                __OperateTypeCB.Cleanup();
+            }
             /*****一定要加***********************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PlaceCustDtlViewModelV2>(TypeKey);
             /************************************************/
         }
+
+        private string __GuidType = "CWL";
+        private string __Guid = "";
 
         #region private properties
 
@@ -46,6 +53,7 @@ namespace RollsMary.Place.ViewModel {
         private List<GetRemark_PLACEResult> __IpadCapitalRemarkChangeList = new List<GetRemark_PLACEResult>();
         private List<GetRemark_PLACEResult> __IpadLeaveRemarkChangeList = new List<GetRemark_PLACEResult>();
         private GetCustWinLossStaffResult __custWinLossStaffResult = new GetCustWinLossStaffResult();
+
         #endregion
 
         public override void Set_ViewModel() {
@@ -56,6 +64,7 @@ namespace RollsMary.Place.ViewModel {
 
         public PlaceCustDtlViewModelV2(Service.IPlaceRepository pRepository) {
             __repository = pRepository;
+            __crmBarV2_OnOff = (SysInfo.mSysTable.Where(x => x.wItemCode == "IS_CRM_BAR_V2" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y";
             RightBarClickCommand = new RelayCommand(OnRightBarClickCommand);
             TopBarClickCommand = new RelayCommand(OnTopBarClickCommand);
         }
@@ -343,6 +352,54 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private UcListV2ViewModel __OperateTypeCB;
+        public UcListV2ViewModel OperateTypeCB {
+            get {
+                if (__OperateTypeCB == null) {
+                    __OperateTypeCB = new UcListV2ViewModel() {
+                        ItemList = Share.Global.OptionLst.OperateTypeLst.OptionsV2,
+                        ShowType = UcListShowType.ComboCheckBox,
+                        ItemListName = Lang.global_txtOperateTypeV2,
+                        SelectionMode = System.Windows.Controls.SelectionMode.Multiple
+                    };
+
+                    // __ServiceChoiceCB.SelectedItem = __ServiceChoiceCB.ItemList[0];
+                }
+                if (__OperateTypeCB != null) {
+                    __OperateTypeCB.PropertyChanged -= __OperateTypeCB_PropertyChanged;
+                    __OperateTypeCB.PropertyChanged += __OperateTypeCB_PropertyChanged;
+                }
+
+                return __OperateTypeCB;
+
+            }
+            //set { Set(() => ServiceChoiceCB, ref __ServiceChoiceCB, value); }
+        }
+
+        private void __OperateTypeCB_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "SelectedItem":
+                    if (sender != null && sender is UcListV2ViewModel) {
+                        UcListV2ViewModel _m = (UcListV2ViewModel)sender;
+                        __OperateTypeCB.SelectItemStr = __OperateTypeCB.SelectItemStr + "\n" + _m.SelectedItem;
+                        if (CustWinLossData != null) {
+                            if (!__OperateTypeCB.ItemList.Where(x => x.IsSelected == false).Any()) {
+
+                                CustWinLossData.wOperateType = "ALLOP";
+
+                            } else {
+                                if (__OperateTypeCB.ItemList.Where(x => x.IsSelected == true).Any())
+                                    CustWinLossData.wOperateType = __OperateTypeCB.ItemList.Where(x => x.IsSelected == true).FirstOrDefault().Key;
+
+                            }
+                        }
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+
 
         private ObservableCollection<GetCustWinLossRemarkResult> __leaveRemarkDataList;
         public ObservableCollection<GetCustWinLossRemarkResult> LeaveRemarkDataList {
@@ -376,6 +433,18 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private ObservableCollection<GetSMSCustWinLossRemarkResult> __smsPreRemarkDataList;
+        public ObservableCollection<GetSMSCustWinLossRemarkResult> SMSPreRemarkDataList {
+            get {
+                if (__smsPreRemarkDataList == null)
+                    __smsPreRemarkDataList = new ObservableCollection<GetSMSCustWinLossRemarkResult>();
+                return __smsPreRemarkDataList;
+            }
+            set {
+                Set(() => SMSPreRemarkDataList, ref __smsPreRemarkDataList, value);
+            }
+        }
+
         private ObservableCollection<GetSMSCustWinLossRemarkResult> __smsRemarkDataList;
         public ObservableCollection<GetSMSCustWinLossRemarkResult> SMSRemarkDataList {
             get {
@@ -402,6 +471,18 @@ namespace RollsMary.Place.ViewModel {
         public ObservableCollection<GetCustWinLossStaffResult> FollowStaffLst {
             get { return __FollowStaffLst; }
             set { Set(() => FollowStaffLst, ref __FollowStaffLst, value); }
+        }
+
+        private ObservableCollection<GetSMSCustWinLossTripResult> __CustWinLossTripLst;
+        public ObservableCollection<GetSMSCustWinLossTripResult> CustWinLossTripLst {
+            get { return __CustWinLossTripLst; }
+            set { Set(() => CustWinLossTripLst, ref __CustWinLossTripLst, value); }
+        }
+
+        private List<Share.Models.SMS.SMSWinLossTripModel> __TripDataList;
+        public List<Share.Models.SMS.SMSWinLossTripModel> TripDataList {
+            get { return __TripDataList; }
+            set { Set(() => TripDataList, ref __TripDataList, value); }
         }
 
         private UcCRMTopBarViewModel _UcCRMTopBarVM;
@@ -486,13 +567,13 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private GetCustWinLoss_PLACEResult __OrgCustWinLossData;
-        public GetCustWinLoss_PLACEResult OrgCustWinLossData {
-            get { return __OrgCustWinLossData; }
-            set {
-                Set(() => OrgCustWinLossData, ref __OrgCustWinLossData, value);
-            }
-        }
+        //private GetCustWinLoss_PLACEResult __OrgCustWinLossData;
+        //public GetCustWinLoss_PLACEResult OrgCustWinLossData {
+        //    get { return __OrgCustWinLossData; }
+        //    set {
+        //        Set(() => OrgCustWinLossData, ref __OrgCustWinLossData, value);
+        //    }
+        //}
 
         private GetCustWinLoss_PLACEResult __CurrCustWinLossData;
         public GetCustWinLoss_PLACEResult CurrCustWinLossData {
@@ -660,6 +741,12 @@ namespace RollsMary.Place.ViewModel {
             set { Set(() => CapitalAmt, ref __capitalAmt, value); }
         }
 
+        private decimal __preCapitalAmt;
+        public decimal PreCapitalAmt {
+            get { return __preCapitalAmt; }
+            set { Set(() => PreCapitalAmt, ref __preCapitalAmt, value); }
+        }
+
         private decimal __capitalCashAmt;
         public decimal CapitalCashAmt {
             get { return __capitalCashAmt; }
@@ -673,11 +760,12 @@ namespace RollsMary.Place.ViewModel {
                 __seatNumberList.Add(new Option() { Key = "1", Title = "1" });
                 __seatNumberList.Add(new Option() { Key = "2", Title = "2" });
                 __seatNumberList.Add(new Option() { Key = "3", Title = "3" });
-                __seatNumberList.Add(new Option() { Key = "4", Title = "4" });
+                //__seatNumberList.Add(new Option() { Key = "4", Title = "4" });//20171212 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
                 __seatNumberList.Add(new Option() { Key = "5", Title = "5" });
                 __seatNumberList.Add(new Option() { Key = "6", Title = "6" });
                 __seatNumberList.Add(new Option() { Key = "7", Title = "7" });
                 __seatNumberList.Add(new Option() { Key = "8", Title = "8" });
+                __seatNumberList.Add(new Option() { Key = "9", Title = "9" });//20171212 場面V1,V2,PitPad和之後的新版pitpad也需移走4號位
 
                 return __seatNumberList;
             }
@@ -749,6 +837,9 @@ namespace RollsMary.Place.ViewModel {
                 CustWinLossData = ParamIn.bData.CastWithPropertyNames<GetCustWinLoss_PLACEResult>();
             }
 
+            __GuidType = "CWL";
+            __Guid = "";
+
             string _currCodeAvailable = LoginInfo.wCurrCodeAvailable;
             string _chipCodeAvailable = LoginInfo.wChipCodeAvailable;
             if (LoginInfo.wCompLocationGrp == "mac01") {
@@ -766,6 +857,12 @@ namespace RollsMary.Place.ViewModel {
             AllowCurrCode = string.IsNullOrEmpty(CustWinLossData.wCurrCode);
             AllowChipCode = string.IsNullOrEmpty(CustWinLossData.wChipCode);
 
+            decimal _capitalRemarkAmt = decimal.Zero;
+            decimal _leaveRemarkAmt = decimal.Zero;
+            decimal _capitalCashAmt = decimal.Zero;
+            GetCapitalLeaveAmt(ref _capitalRemarkAmt, ref _leaveRemarkAmt, ref _capitalCashAmt);
+            PreCapitalAmt = _capitalRemarkAmt;
+
             LoadData();
 
             GameCName = CustWinLossData.wGameCName;
@@ -779,11 +876,27 @@ namespace RollsMary.Place.ViewModel {
         #region private functions
 
         private void OnRightBarClickCommand() {
-            ShowCRMRightBar = !ShowCRMRightBar;
+            if (CheckCRMBar_Special_Right(__ucAgentVM.wAgentCodeIn)) {
+                if (!ShowCRMRightBar) {
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMRIGHTBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                } else {
+                    ShowCRMRightBar = !ShowCRMRightBar;
+                }
+            } else {
+                ShowCRMRightBar = !ShowCRMRightBar;
+            }
         }
 
         private void OnTopBarClickCommand() {
-            ShowCRMTopBar = !ShowCRMTopBar;
+            if (CheckCRMBar_Special_Right(__ucAgentVM.wAgentCodeIn)) {
+                if (!ShowCRMTopBar) {
+                    Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMTOPBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                } else {
+                    ShowCRMTopBar = !ShowCRMTopBar;
+                }
+            } else {
+                ShowCRMTopBar = !ShowCRMTopBar;
+            }
         }
 
         private void OnRightURLBarClickCommand() {
@@ -833,13 +946,28 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private void UpdateCRMBarAuthorized() {
+            if (Authorized == null) {
+                return;
+            }
+
+            UcCRMRightBarVM.UpdateAuthorized(Authorized);
+
+        }
+
         private void __ucAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "wAgentCodeIn") {
                 if (__ucAgentVM.wAgentCodeIn != null) {
                     //Load Agent Html Info
-
                     if (__crmBarV2_OnOff) {
-                        LoadAgentCRMBar();
+                        if (CheckCRMBar_Special_Right(__ucAgentVM.wAgentCodeIn)) {
+                            ShowCRMRightBar = false;
+                            ShowCRMTopBar = false;
+                            Check_ActionCodeProcess("VIEW", new ModelBase() { bPageActionType = "SHOWCRMTOPBAR" }, "CRMBAR_SPECIAL_RIGHT");
+                        } else {
+                            UpdateCRMBarAuthorized();
+                            LoadAgentCRMBar();
+                        }
                     } else { ReloadPlaceCustDtlHtml(__ucAgentVM.wAgentCodeIn); }
 
                     // load BPlayTranDtl
@@ -888,8 +1016,8 @@ namespace RollsMary.Place.ViewModel {
                 if ((_rp.msg == "" || _rp.msg == "OK") && _rp.wRecordCount > 0) {
                     CustWinLossData = _rp.wLst.FirstOrDefault();
                     PreCustWinLossData = _rp.wLst.FirstOrDefault().CastWithPropertyNames<CheckSMSCustWinLossModel>();
-                    OrgCustWinLossData = _rp.wLst.FirstOrDefault();//.CastWithPropertyNames<CheckQuickTranCustWinLossModel>();
-                    PrevStatus = CustWinLossData.wStatus ?? 'O';
+                    //OrgCustWinLossData = _rp.wLst.FirstOrDefault();//.CastWithPropertyNames<CheckQuickTranCustWinLossModel>();
+                    PrevStatus = CustWinLossData.wLastStatus ?? 'O';
                     UcDateVM_In.wDate = CustWinLossData.wStartTime;
                     UcDateVM_In.wTime = CustWinLossData.wStartTime;
                     UcDateVM_Out.wDate = CustWinLossData.wEndTime;
@@ -902,6 +1030,38 @@ namespace RollsMary.Place.ViewModel {
                     CapitalPrefix = (CustWinLossData.wOperateType == null) ? ""
                         : (CustWinLossData.wOperateType == "EXOP") ? EXPO_PREFIX
                         : (CustWinLossData.wOperateType == "OP") ? __opPrefixStr : "";
+
+                    if (CustWinLossData.wOperateType == "ALLOP") {
+                        foreach (var item in OperateTypeCB.ItemList) {
+                            item.IsSelected = true;
+                        }
+
+                    } else {
+                        foreach (var item in OperateTypeCB.ItemList) {
+                            item.IsSelected = false;
+                            if (CustWinLossData.wOperateType == item.Key) {
+                                item.IsSelected = true;
+
+
+                            }
+                        }
+                    }
+
+                    if (OperateTypeCB.ItemList.Where(x => x.IsSelected == true).Any()) {
+                        string str = string.Empty;
+
+                        foreach (var item in OperateTypeCB.ItemList.OrderBy(o => o.Key)) {
+                            if (item.IsSelected) {
+                                str = string.IsNullOrEmpty(str) ? ("" + item.Title) : ((str + "\n") + item.Title);
+                            }
+                        }
+
+                        OperateTypeCB.SelectItemStr = str;
+
+                    }
+
+                    if (CustWinLossData.wSeatID != null)
+                        SeatID = CustWinLossData.wSeatID.ToString();
 
                     GetCustWinLossRemarkRp _remarkRp = await __repository.GetCustWinLossRemark(CustWinLossData.RowID, 99999, 1);
 
@@ -922,10 +1082,10 @@ namespace RollsMary.Place.ViewModel {
                         }
                     }
 
-                    GetSMSCustWinLossRemarkRp _smsRemarkRp = await __repository.GetSMSCustWinLossRemark(CustWinLossData.RowID);
+                    GetSMSCustWinLossRemarkRp _smsRemarkRp = await __repository.GetSMSCustWinLossRemark(CustWinLossData.wLastRowID ?? CustWinLossData.RowID);
 
                     if (_smsRemarkRp.msg == "OK") {
-                        SMSRemarkDataList = new ObservableCollection<GetSMSCustWinLossRemarkResult>(_smsRemarkRp.wLst.ToList());
+                        SMSPreRemarkDataList = new ObservableCollection<GetSMSCustWinLossRemarkResult>(_smsRemarkRp.wLst.ToList());
                     }
 
                     UcCustomerVM.wIsEnabled = true;
@@ -939,6 +1099,43 @@ namespace RollsMary.Place.ViewModel {
                     if (_hasL || (!_hasL && string.IsNullOrEmpty(LeaveRemark)))
                         AllowLeaveRemark = false;
                     IsEnableFollow = true;
+
+                    GetSMSCustWinLossTripRp _TripRp = await __repository.GetSMSCustWinLossTripAsync(new GetSMSCustWinLossTripRt {
+                        pTableName = "eCustWinLossTran",
+                        pTableRid = CustWinLossData.wLastRowID ?? CustWinLossData.RowID
+                    });
+
+                    if ((_TripRp.msg == "" || _TripRp.msg == "OK") && _TripRp.wLst.Count() > 0) {
+                        CustWinLossTripLst = new ObservableCollection<GetSMSCustWinLossTripResult>(_TripRp.wLst.ToList());
+                        TripDataList = new List<Share.Models.SMS.SMSWinLossTripModel>();
+
+                        var _recWithMaxDT = CustWinLossTripLst.GroupBy(g => g.wRelateCustWLTranRID).Select(s => new { wRelateCustWLTranRID = s.Key, wEndTime = s.Max(g => g.wEndTime) }).ToList();
+
+                        foreach (var _rec in _recWithMaxDT) {
+                            foreach (var _wltx in CustWinLossTripLst) {
+                                if (_wltx.wRelateCustWLTranRID == _rec.wRelateCustWLTranRID && _wltx.wEndTime == _rec.wEndTime) {
+                                    TripDataList.Add(_wltx.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>());
+                                }
+                            }
+                        }
+
+                        foreach (Share.Models.SMS.SMSWinLossTripModel data in TripDataList) {
+                            GetSMSCustWinLossRemarkRp _smsRemarkTripRp = await __repository.GetSMSCustWinLossRemark(data.RowID ?? 0);
+                            string newCapitalStr = "";
+                            string newLeaveStr = "";
+                            if (_smsRemarkTripRp.wLst != null) {
+                                foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _smsRemarkTripRp.wLst.ToList()) {
+                                    if (custWinLossRemark.wIsAddCapital == 'Y') {
+                                        newCapitalStr += (string.IsNullOrEmpty(newCapitalStr) ? "" : " + ") + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                                    } else if (custWinLossRemark.wRemarkType == "LEAVE") {
+                                        newLeaveStr += (string.IsNullOrEmpty(newLeaveStr) ? "" : " + ") + ConventRemarkAction(custWinLossRemark.wAction) + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                                    }
+                                }
+                            }
+                            data.wCapitalRemark = newCapitalStr;
+                            data.wLeaveRemark = newLeaveStr;
+                        }
+                    }
                 } else {
                     CustWinLossData.wOccupiedTable = 'N';
                 }
@@ -949,6 +1146,24 @@ namespace RollsMary.Place.ViewModel {
             }
 
             LoadAgentTrip();
+        }
+
+        private void SetOperateType() {
+
+            if (CustWinLossData != null) {
+                if (!__OperateTypeCB.ItemList.Where(x => x.IsSelected == false).Any()) {
+
+                    CustWinLossData.wOperateType = "ALLOP";
+
+                } else {
+                    if (__OperateTypeCB.ItemList.Where(x => x.IsSelected == true).Any())
+                        CustWinLossData.wOperateType = __OperateTypeCB.ItemList.Where(x => x.IsSelected == true).FirstOrDefault().Key;
+
+                }
+
+            }
+
+
         }
 
         private async void LoadData() {
@@ -986,6 +1201,7 @@ namespace RollsMary.Place.ViewModel {
                             string _rollNum = (CustWinLossData.wRollTranNo == "-1") ? "" : CustWinLossData.wRollTranNo;
                             LoadCustomer(CustWinLossData.wAgentCodeIn, _rollNum, CustWinLossData.wCustName);
                         }
+                        __Guid = GenGuid(__GuidType);
                     } else {
                         TitleName = Lang.global_btnEdit;
                     }
@@ -998,8 +1214,7 @@ namespace RollsMary.Place.ViewModel {
                     UcDateVM_In.wTime = CustWinLossData.wStartTime;
                     UcDateVM_Out.wDate = CustWinLossData.wEndTime;
                     UcDateVM_Out.wTime = CustWinLossData.wEndTime;
-                    if (CustWinLossData.wSeatID != null)
-                        SeatID = CustWinLossData.wSeatID.ToString();
+
 
                     if (!string.IsNullOrEmpty(CustWinLossData.wAgentCodeIn)) {
                         UcAgentVM.wAgentCodeIn = CustWinLossData.wAgentCodeIn;
@@ -1144,7 +1359,7 @@ namespace RollsMary.Place.ViewModel {
                 __custWinLossData.wIpadStatus = 'C';
             }
 
-
+            SetOperateType();
 
             if (CustWinLossData.wStatus == 'C' && CustWinLossData.wDate == LoginInfo.wPlaceDate) {
                 isCheckCustWinLoss = SysInfo.GetLoginInfoSysParam("IS_CHECK_CUSTWINLOSS", "");
@@ -1219,12 +1434,33 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
+            if (!Check_AgentNickname(UcAgentVM.wAgentNickName)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+                return false;
+            }
+
+            if (CustWinLossData.wIsCertification == 'Y' && (string.IsNullOrEmpty(CustWinLossData.wIDNo) || string.IsNullOrEmpty(CustWinLossData.wIDType))) {
+                ShowMessage(DialogType.Error, Lang.msgIsCertification);
+                return false;
+            }
+
+            if (_capitalRemarkAmt <= 0) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissingCapitalAmt);
+                return false;
+            }
+
+            if (CustWinLossData.wStatus == 'C' && CustWinLossData.RowID == 0) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissingCustWinLossOpen);
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 
-
         private void OnSaveCommand() {
-            Before_SaveCommand();
+            if (!Before_SaveCommand()) {
+                return;
+            }
 
             if (CustWinLossData != null) {
                 if ((CustWinLossData.wStatus == 'C' && (CustWinLossData.wWinLoss == null || __UcDateVM_Out.wDate == null))
@@ -1253,6 +1489,7 @@ namespace RollsMary.Place.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            CustWinLossData.wGuid = __Guid;
             if (pParam.bActionType.HasFlag(ActionType.INSERT)) {
                 CustWinLossData.wCompNo = LoginInfo.wCompNo;
                 CustWinLossData.wCageCodeIn = LoginInfo.wCageCodeIn;
@@ -1262,6 +1499,7 @@ namespace RollsMary.Place.ViewModel {
                 CustWinLossData.wLeaveRemark = LeaveRemark;
                 CustWinLossData.wIpadCapitalRemark = CapitalPrefix + IpadCapitalRemark;
                 CustWinLossData.wIpadLeaveRemark = IpadLeaveRemark;
+                if (CustWinLossData.wIsCertification == '\0') CustWinLossData.wIsCertification = 'N';
 
             } else if (pParam.bActionType.HasFlag(ActionType.UPDATE)) {
                 CustWinLossData.wCapitalRemark = CapitalPrefix + CapitalRemark;
@@ -1302,6 +1540,16 @@ namespace RollsMary.Place.ViewModel {
                     UpdateCustWinLossRemark_CopyAll(pParam.bMsg);
                 }
             }
+
+            if (pFunctionCd == "CRMBAR_SPECIAL_RIGHT") {
+                if (pParam.bPageActionType.ToString() == "SHOWCRMRIGHTBAR") {
+                    ShowCRMRightBar = true;
+                } else if (pParam.bPageActionType.ToString() == "SHOWCRMTOPBAR") {
+                    ShowCRMTopBar = true;
+                }
+                UpdateCRMBarAuthorized();
+                LoadAgentCRMBar();
+            }
         }
 
         private async void SetCustWinLossData(char pSPActionType) {
@@ -1327,6 +1575,9 @@ namespace RollsMary.Place.ViewModel {
                     decimal.TryParse(_followValue, out _followCapitalAmt);
                 }
 
+
+                SetOperateType();
+
                 if ((!string.IsNullOrEmpty(CustWinLossData.wOperateType) || CustWinLossData.wIsOperateTran == 'Y' ||
                         !string.IsNullOrEmpty(CustWinLossData.wRefNoBPlay) || CustWinLossData.wCurrCode == "CNY") && IsSameFollower == "Y") {
                     if (pSPActionType == 'U') {
@@ -1345,7 +1596,7 @@ namespace RollsMary.Place.ViewModel {
                 }
                 bool _isPreStatusAddCap = false;
                 CustWinLossData.wUpdBy = this.UpdateUserRid;
-                CustWinLossData.wUpdDt = DateTime.UtcNow.AddHours(8);
+                //CustWinLossData.wUpdDt = DateTime.UtcNow.AddHours(8);
                 if (CustWinLossData.wIsShareGame != 'Y')
                     CustWinLossData.wIsShareGame = 'N';
                 if (CustWinLossData.wIsGambleTableUp != 'Y')
@@ -1387,6 +1638,8 @@ namespace RollsMary.Place.ViewModel {
 
                 bool _isAddCapital = false;
                 bool _isUpdateSMS = false;
+                bool _isUpdateSMSTrip = false;
+                bool _isSendTrip = false;
 
                 GetCustWinLossDataDiff();
 
@@ -1398,25 +1651,21 @@ namespace RollsMary.Place.ViewModel {
                 string[] PreCapitalLst = PreCustWinLossData.wCapitalRemark.Split('+');
                 string[] PostCapitalLst = PostCustWinLossData.wCapitalRemark.Split('+');
 
-                if (pSPActionType != 'I') {
-                    if (IsUpdateCapital() && PreCapitalLst.Count() != PostCapitalLst.Count()) {
-                        foreach (GetRemark_PLACEResult changeDate in __capitalRemarkChangeList) {
-                            if (changeDate.RecordState == "I" && changeDate.wIsAddCapital == 'Y') {
-                                _isAddCapital = true;
-                                if (CustWinLossData.wPotentialSMS == 'N')
-                                    CustWinLossData.wPotentialSMS = 'C';
-                                else if (CustWinLossData.wPotentialSMS == 'F')
-                                    CustWinLossData.wPotentialSMS = 'G';
-                                else if (CustWinLossData.wPotentialSMS == 'Y')
-                                    CustWinLossData.wPotentialSMS = 'P';
-                            }
-                        }
-                    } else if (IsUpdateCapital() || IsUpdateOpen()) {
-                        _isUpdateSMS = true;
-                        if (CustWinLossData.wPotentialSMS == 'C' || CustWinLossData.wPotentialSMS == 'G' || CustWinLossData.wPotentialSMS == 'P')
-                            _isPreStatusAddCap = true;
+                if (pSPActionType != 'I' && PreCustWinLossData.wOpenSMSStatus != 'N') {
+                    if (CapitalAmt > PreCapitalAmt) {
+
+                        _isAddCapital = true;
+                        if (CustWinLossData.wPotentialSMS == 'N')
+                            CustWinLossData.wPotentialSMS = 'C';
+                        else if (CustWinLossData.wPotentialSMS == 'F')
+                            CustWinLossData.wPotentialSMS = 'G';
+                        else if (CustWinLossData.wPotentialSMS == 'Y')
+                            CustWinLossData.wPotentialSMS = 'P';
                     }
                 }
+
+                CustWinLossData.wOpenSMSStatus = 'Y';
+
                 SetCustWinLossRp _rp = await __repository.SetCustWinLoss(CustWinLossData, pSPActionType);
                 string _CapitalRemarkTraceID = Func.GenTraceID() + "CapitalRemark";
                 string _LeaveRemarkTraceID = Func.GenTraceID() + "LeaveRemark";
@@ -1441,7 +1690,29 @@ namespace RollsMary.Place.ViewModel {
                         }
                     }
 
+                    if (pSPActionType != 'I' && PreCustWinLossData.wOpenSMSStatus != 'N') {
+
+                        GetSMSCustWinLossRemarkRp _smsRemarkRp = await __repository.GetSMSCustWinLossRemark(CustWinLossData.wLastRowID ?? CustWinLossData.RowID);
+
+                        if (_smsRemarkRp.msg == "OK") {
+                            SMSRemarkDataList = new ObservableCollection<GetSMSCustWinLossRemarkResult>(_smsRemarkRp.wLst.ToList());
+                        }
+
+                        bool _isUpdateCapital = IsUpdateCapital();
+                        if (_isUpdateCapital && CapitalAmt > PreCapitalAmt) {
+                            _isAddCapital = true;
+                        } else if ((_isUpdateCapital || IsUpdateOpen()) && ((CustWinLossData.RowID == CustWinLossData.wLastRowID ? CustWinLossData.wStatus : CustWinLossData.wLastStatus) != 'C' || PrevStatus != 'O')) {
+                            _isUpdateSMS = true;
+                            if (_isUpdateCapital && ((CustWinLossData.RowID == CustWinLossData.wLastRowID ? CustWinLossData.wStatus : CustWinLossData.wLastStatus) != 'C' || PrevStatus != 'O'))
+                                _isUpdateSMSTrip = true;
+                            if (CustWinLossData.wLastPotentialSMS == 'C' || CustWinLossData.wLastPotentialSMS == 'G' || CustWinLossData.wLastPotentialSMS == 'P')
+                                _isPreStatusAddCap = true;
+                        }
+                    }
+
                     string[] __compExcludeCompNo = __compExclude.Split(',').Select(x => x).ToArray();
+                    if (PreCustWinLossData.wOpenSMSStatus == 'N')
+                        pSPActionType = 'I';
 
                     if ((!string.IsNullOrEmpty(CustWinLossData.wOperateType) || CustWinLossData.wIsOperateTran == 'Y' ||
                         !string.IsNullOrEmpty(CustWinLossData.wRefNoBPlay) || CustWinLossData.wCurrCode == "CNY") && (IsCheckFollower == "Y" && !__compExcludeCompNo.Contains(CustWinLossData.wCompNo.ToString()))) {
@@ -1461,28 +1732,36 @@ namespace RollsMary.Place.ViewModel {
                     }
 
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    if ((pSPActionType == 'I' || CustWinLossData.wStatus == 'C' ||
+                    if ((pSPActionType == 'I' || (CustWinLossData.RowID == CustWinLossData.wLastRowID ? CustWinLossData.wStatus : CustWinLossData.wLastStatus) == 'C' ||
                         (pSPActionType == 'U' && (_isPotentialSMS || _isGamblersFollow)) ||
                         (pSPActionType == 'U' && _isAddCapital) ||
                         (pSPActionType == 'U' && _isUpdateSMS))
                         && pSPActionType != 'D') {
                         string _diffStr = "";
+                        string _diffStrTrip = "";
+                        //更正SMS 所以要已離場/ 不是本次加彩 有轉為isPotentialSMS/ 有更正內容 
                         if (PrevStatus == 'C' || (pSPActionType == 'U' && _isPotentialSMS && !_isAddCapital) || (pSPActionType == 'U' && _isUpdateSMS)) {
                             //GetCustWinLossDataDiff();
+                            if (IsUpdateDiffWithSMS_Trip() || (pSPActionType == 'U' && _isUpdateSMSTrip)) {
+                                _diffStrTrip = await GetCustWinLossSMSDiff_Trip(_isPotentialSMS, _isUpdateSMSTrip);
+                                _isSendTrip = true;
+                            }
                             if (IsUpdateDiffWithSMS() || (pSPActionType == 'U' && _isPotentialSMS && !_isAddCapital) || (pSPActionType == 'U' && _isUpdateSMS)) {
                                 _diffStr = await GetCustWinLossSMSDiff(_isPotentialSMS, _isUpdateSMS);
-                                ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr, _isAddCapital, _isPreStatusAddCap);
+                                ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr, _isAddCapital, _isPreStatusAddCap, _isSendTrip, _diffStrTrip);
                             }
                         } else {
                             //if (pSPActionType != 'U' || (pSPActionType == 'U' && IsUpdateDiffWithSMS())) //OP#9140, R#31577
-                            ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr, _isAddCapital, _isPreStatusAddCap);
+                            _isSendTrip = true;
+                            ProcessSMS(CustWinLossData, _rp.wCustWinLossRowID, pSPActionType, _diffStr, _isAddCapital, _isPreStatusAddCap, _isSendTrip, _diffStrTrip);
                         }
                     }
 
                     if ((CustWinLossData.wStatus == 'C' || pSPActionType != 'D') && IsCalAgentTypeV2 == "Y")
                         UpdateAgentTypeRatio();
                     SetQuickTranRequest(pSPActionType);
-                    Run_CloseCommand();
+                    //Run_CloseCommand();
+                    Run_CloseCommand(PopupResultType.Success);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
                 }
@@ -1497,26 +1776,26 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private void GetCustWinLossDataQuickTranDiff() {
-            __custWinLossDiffQuickTran = new List<VarianceModel>();
+        //private void GetCustWinLossDataQuickTranDiff() {
+        //    __custWinLossDiffQuickTran = new List<VarianceModel>();
 
-            PropertyInfo[] _type = OrgCustWinLossData.GetType().GetProperties(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+        //    PropertyInfo[] _type = OrgCustWinLossData.GetType().GetProperties(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
 
-            foreach (var _prop in _type) {
-                VarianceModel v = new VarianceModel();
-                v.Prop = _prop.Name;
-                v.valA = _prop.GetValue(OrgCustWinLossData, null);
-                v.valB = _prop.GetValue(CurrCustWinLossData, null);
+        //    foreach (var _prop in _type) {
+        //        VarianceModel v = new VarianceModel();
+        //        v.Prop = _prop.Name;
+        //        v.valA = _prop.GetValue(OrgCustWinLossData, null);
+        //        v.valB = _prop.GetValue(CurrCustWinLossData, null);
 
-                // skip following prop
-                if (v.Prop == "wUpdByCName" || v.Prop == "wUpdDt" || v.Prop == "wUsrId")
-                    v.IsDiff = false;
-                else
-                    v.IsDiff = !Equals(v.valA, v.valB);
+        //        // skip following prop
+        //        if (v.Prop == "wUpdByCName" || v.Prop == "wUpdDt" || v.Prop == "wUsrId")
+        //            v.IsDiff = false;
+        //        else
+        //            v.IsDiff = !Equals(v.valA, v.valB);
 
-                __custWinLossDiffQuickTran.Add(v);
-            }
-        }
+        //        __custWinLossDiffQuickTran.Add(v);
+        //    }
+        //}
 
         private void OnFollowStaffCommand() {
             PopFollowStaff();
@@ -1623,7 +1902,8 @@ namespace RollsMary.Place.ViewModel {
             return true;
         }
 
-        private async void ProcessSMS(GetCustWinLoss_PLACEResult pCustWinLossData, long pCustWinLossRowID, char pAction, string pSmsDiff, bool pIsAddCapital, bool _isPreStatusAddCap) {
+        private async void ProcessSMS(GetCustWinLoss_PLACEResult pCustWinLossData, long pCustWinLossRowID, char pAction, string pSmsDiff, bool pIsAddCapital, bool _isPreStatusAddCap,
+                            bool pIsSendTrip = false, string pSMSDiff_Trip = "") {
             try {
                 if (pCustWinLossData.wAgentCodeIn != "9500027293") {
                     List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
@@ -1644,7 +1924,57 @@ namespace RollsMary.Place.ViewModel {
 
                     _smsModel.pCustWinLossDiffStr = pSmsDiff;
                     smsModelList.Add(_smsModel);
+
+                    //場面玩家行程SMS(R#43084,OP#15883)
+                    bool _isEnbale_CustWinLoss_Gamblers_Trip = SysInfo.mSysTable.Where(m => m.wItemCode == "IS_ENABLE_CUSTWINLOSS_GAMBLERS_TRIP").Select(s => s.wValue).FirstOrDefault() == "Y";
+                    if (_isEnbale_CustWinLoss_Gamblers_Trip) {
+                        Share.Models.SMS.SetSMSModel _sms_GamblersModel = new Share.Models.SMS.SetSMSModel();
+                        _sms_GamblersModel.wAgentCodeIn = pCustWinLossData.wAgentCodeIn;
+                        _sms_GamblersModel.wCurrCode = pCustWinLossData.wCurrCode;
+                        _sms_GamblersModel.pRefNoBPlay = pCustWinLossData.wRefNoBPlay;
+                        _sms_GamblersModel.SMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP;//場面玩家行程SMS(R#43084,OP#15883)
+                        _sms_GamblersModel.MainCompNo = LoginInfo.wCompMainNo;
+                        _sms_GamblersModel.ActionType = pAction;
+                        _sms_GamblersModel.RowID = pCustWinLossRowID;
+                        _sms_GamblersModel.pUpdBy = base.UpdateUserRid ?? 0;
+                        _sms_GamblersModel.pRolling = CapitalAmt * 10000;
+                        _sms_GamblersModel.pPrevStatus = PrevStatus;
+                        _sms_GamblersModel.pIsAddCapital = pIsAddCapital;
+                        _sms_GamblersModel.pIsPreStatusAddCap = _isPreStatusAddCap;
+                        _sms_GamblersModel.pCustWinLossDiffStr = pSmsDiff;
+
+                        smsModelList.Add(_sms_GamblersModel);
+                    }
+
+                    GetSMSCustWinLossTripRp _rp = await __repository.GetSMSCustWinLossTripAsync(new GetSMSCustWinLossTripRt {
+                        pTableName = "eCustWinLossTran",
+                        pTableRid = pCustWinLossRowID
+                    });
+
+                    if ((_rp.msg == "" || _rp.msg == "OK") && _rp.wLst.Count() > 0 && pIsSendTrip) {
+
+                        Share.Models.SMS.SetSMSModel _sms_GamblersV2Model = new Share.Models.SMS.SetSMSModel();
+                        _sms_GamblersV2Model.wAgentCodeIn = pCustWinLossData.wAgentCodeIn;
+                        _sms_GamblersV2Model.wCurrCode = pCustWinLossData.wCurrCode;
+                        _sms_GamblersV2Model.pRefNoBPlay = pCustWinLossData.wRefNoBPlay;
+                        _sms_GamblersV2Model.SMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2;
+                        _sms_GamblersV2Model.MainCompNo = LoginInfo.wCompMainNo;
+                        _sms_GamblersV2Model.ActionType = pAction;
+                        _sms_GamblersV2Model.RowID = pCustWinLossRowID;
+                        _sms_GamblersV2Model.pUpdBy = base.UpdateUserRid ?? 0;
+                        _sms_GamblersV2Model.pRolling = CapitalAmt * 10000;
+                        _sms_GamblersV2Model.pPrevStatus = PrevStatus;
+                        _sms_GamblersV2Model.pIsAddCapital = pIsAddCapital;
+                        _sms_GamblersV2Model.pIsPreStatusAddCap = _isPreStatusAddCap;
+                        _sms_GamblersV2Model.pCustWinLossDiffStr = pSmsDiff;
+                        _sms_GamblersV2Model.pTripTableName = "eCustWinLossTran";
+                        _sms_GamblersV2Model.pCustWinLossDiffStr = pSMSDiff_Trip;
+
+                        smsModelList.Add(_sms_GamblersV2Model);
+                    }
+
                     BaseSetSMS(smsModelList);
+
                 }
             } finally { }
         }
@@ -1657,9 +1987,36 @@ namespace RollsMary.Place.ViewModel {
             return false;
         }
 
-        private bool IsUpdateCapital() {
+        private bool IsUpdateDiffWithSMS_Trip() {
+            if (__custWinLossDiff.Where(m => m.IsDiff == true && m.Prop == "wLeaveRemark").Count() > 0) return true;
+            if (__custWinLossDiff.Where(m => m.IsDiff == true && m.Prop == "wWinLoss").Count() > 0) return true;
             if (__custWinLossDiff.Where(m => m.IsDiff == true && m.Prop == "wCapitalRemark").Count() > 0) return true;
 
+            return false;
+        }
+
+        private bool IsUpdateCapital() {
+            //if (__custWinLossDiff.Where(m => m.IsDiff == true && m.Prop == "wCapitalRemark").Count() > 0) return true;
+
+            string wPreCapitalRemark = "";
+            string wPostCapitalRemark = "";
+            var _PreCustWinLossRemarkLst = SMSPreRemarkDataList.ToList();
+            var _CustWinLossRemarkLst = SMSRemarkDataList.ToList();
+            foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _PreCustWinLossRemarkLst.OrderBy(o => o.wAmtType).OrderBy(o => o.wAmt)) {
+                if (custWinLossRemark.wIsAddCapital == 'Y') {
+                    wPreCapitalRemark += (string.IsNullOrEmpty(wPreCapitalRemark) ? "" : " + ") + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                }
+            }
+
+            foreach (GetSMSCustWinLossRemarkResult changeDate in _CustWinLossRemarkLst.OrderBy(o => o.wAmtType).OrderBy(o => o.wAmt)) {
+                if (changeDate.wIsAddCapital == 'Y') {
+                    wPostCapitalRemark += (string.IsNullOrEmpty(wPostCapitalRemark) ? "" : " + ") + string.Format(ConstantString.STR_AMT_FORMAT_SMS, changeDate.wAmt) + ConventRemark(changeDate.wAmtType, changeDate.wRemarkType);
+                }
+            }
+
+            if (wPreCapitalRemark != wPostCapitalRemark) {
+                return true;
+            }
             return false;
         }
 
@@ -1710,7 +2067,7 @@ namespace RollsMary.Place.ViewModel {
                 var preUsrId = GetOrgValueByProp("wUsrId", false) as string;
 
                 if (preUpdDt != null)
-                    _returnStr += "修改時間: " + Func.ConvertDateFormat(((DateTime)preUpdDt), ConstantString.STR_DATEMINUTE, "Y") + Environment.NewLine;
+                    _returnStr += "上次修改時間: " + Func.ConvertDateFormat(((DateTime)preUpdDt), ConstantString.STR_DATEMINUTE, "Y") + Environment.NewLine;
 
                 if (!string.IsNullOrEmpty(preUpdByCName)) {
                     bool _displayUserIdOnly = SysInfo.mSysTable.Where(m => m.wItemCode == "SMS_DISPLAYUSERIDONLY").Select(s => s.wValue).FirstOrDefault() == "Y";
@@ -1718,6 +2075,8 @@ namespace RollsMary.Place.ViewModel {
 
                     _returnStr += "經手人: " + _displayName + Environment.NewLine;
                 }
+
+                //SetOperateType();
 
                 var wOperateType = GetOrgValueByProp("wOperateType") as string;
                 if (__custWinLossDiff.Where(m => m.Prop == "wOperateType" && m.IsDiff == true).Any()) {
@@ -1791,7 +2150,7 @@ namespace RollsMary.Place.ViewModel {
                         string wCapitalRemark = "";
                         string wLeaveRemark = "";
 
-                        var _CustWinLossRemarkLst = SMSRemarkDataList.ToList();
+                        var _CustWinLossRemarkLst = SMSPreRemarkDataList.ToList();
 
                         foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
                             if (custWinLossRemark.wIsAddCapital == 'Y') {
@@ -1809,9 +2168,10 @@ namespace RollsMary.Place.ViewModel {
                         else
                             _upDownDetail = "<wtxtLoss>";
 
-                        _rtn = _rtn + "\r\n(" + _seq + "<wtxtSeqE>" + ") " + "<wtxtCapital>" + "：" + wCapitalRemark + (string.IsNullOrEmpty(wCapitalRemark) ? "" : " " + wCurrCode);
-                        _rtn = _rtn + "\r\n         " + "<wtxtExitTable>" + "：" + wLeaveRemark + (string.IsNullOrEmpty(wLeaveRemark) ? "" : " " + wCurrCode);
-                        _rtn = _rtn + "\r\n      " + "<wtxtWinLoss>" + "：" + _upDownDetail + Func.FormatAmtWithBillionString(Func.GetValueByBase(wWinLoss), "HKG", ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " " + wCurrCode;
+                        //_rtn = _rtn + "\r\n(" + _seq + "<wtxtSeqE>" + ") " + "<wtxtCapital>" + "：" + wCapitalRemark + (string.IsNullOrEmpty(wCapitalRemark) ? "" : " " + wCurrCode);
+                        _rtn = _rtn + "\r\n<wtxtCapital>" + "：" + wCapitalRemark + (string.IsNullOrEmpty(wCapitalRemark) ? "" : " " + wCurrCode);
+                        _rtn = _rtn + "\r\n" + "<wtxtExitTable>" + "：" + wLeaveRemark + (string.IsNullOrEmpty(wLeaveRemark) ? "" : " " + wCurrCode);
+                        _rtn = _rtn + "\r\n" + "<wtxtWinLoss>" + "：" + _upDownDetail + Func.FormatAmtWithBillionString(Func.GetValueByBase(wWinLoss), "HKG", ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " " + wCurrCode;
 
                         _returnStr += _rtn + Environment.NewLine;
                     }
@@ -1820,7 +2180,7 @@ namespace RollsMary.Place.ViewModel {
                         var _rtn = "";
                         string wCapitalRemark = "";
 
-                        var _CustWinLossRemarkLst = SMSRemarkDataList.ToList();
+                        var _CustWinLossRemarkLst = SMSPreRemarkDataList.ToList();
 
                         foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
                             if (custWinLossRemark.wIsAddCapital == 'Y') {
@@ -1828,54 +2188,185 @@ namespace RollsMary.Place.ViewModel {
                             }
                         }
 
-                        _rtn = _rtn + "\r\n(" + _seq + "<wtxtSeqE>" + ") " + "<wtxtCapital>" + "：" + wCapitalRemark + (string.IsNullOrEmpty(wCapitalRemark) ? "" : " " + wCurrCode);
+                        //_rtn = _rtn + "\r\n(" + _seq + "<wtxtSeqE>" + ") " + "<wtxtCapital>" + "：" + wCapitalRemark + (string.IsNullOrEmpty(wCapitalRemark) ? "" : " " + wCurrCode);
+                        _rtn = _rtn + "\r\n<wtxtCapital>" + "：" + wCapitalRemark + (string.IsNullOrEmpty(wCapitalRemark) ? "" : " " + wCurrCode);
                         _returnStr += _rtn + Environment.NewLine;
                     }
                 }
 
-                var wSMSRemark = GetOrgValueByProp("wSMSRemark") as string;
-                if (wSMSRemark != null)
-                    _returnStr += "備註" + "：" + wSMSRemark + Environment.NewLine;
+                if (PrevStatus == 'C') {
+                    var wSMSRemark = GetOrgValueByProp("wSMSRemark") as string;
+                    if (wSMSRemark != null)
+                        _returnStr += "備註" + "：" + wSMSRemark + Environment.NewLine;
 
-                var wEndTime = GetOrgValueByProp("wEndTime");
-                if (wEndTime != null)
-                    _returnStr += "<wtxtExitTime>：" + Func.ConvertDateFormat(((DateTime)wEndTime), ConstantString.STR_DATEMINUTE, "Y") + Environment.NewLine;
+                    var wEndTime = GetOrgValueByProp("wEndTime");
+                    if (wEndTime != null)
+                        _returnStr += "<wtxtExitTime>：" + Func.ConvertDateFormat(((DateTime)wEndTime), ConstantString.STR_DATEMINUTE, "Y") + Environment.NewLine;
 
-                if (wEndTime != null && wStartTime != null) {
-                    wStartTime = GetOrgValueByProp("wStartTime", false);
-                    wEndTime = GetOrgValueByProp("wEndTime", false);
+                    if (wEndTime != null && wStartTime != null) {
+                        wStartTime = GetOrgValueByProp("wStartTime", false);
+                        wEndTime = GetOrgValueByProp("wEndTime", false);
 
-                    _returnStr += "<wtxtStayTime> : " + (((DateTime)wEndTime) - ((DateTime)wStartTime)).TotalHours.ToString(ConstantString.STR_AMT_FORMAT_ONE) + Environment.NewLine;
-                }
+                        _returnStr += "<wtxtStayTime> : " + (((DateTime)wEndTime) - ((DateTime)wStartTime)).TotalHours.ToString(ConstantString.STR_AMT_FORMAT_ONE) + Environment.NewLine;
+                    }
 
-                var _preWinLoss = PreCustWinLossData.wWinLoss ?? 0;
-                var _postWinLoss = PostCustWinLossData.wWinLoss ?? 0;
-                var _winLossDiff = _postWinLoss - _preWinLoss;
+                    var _preWinLoss = PreCustWinLossData.wWinLoss ?? 0;
+                    var _postWinLoss = PostCustWinLossData.wWinLoss ?? 0;
+                    var _winLossDiff = _postWinLoss - _preWinLoss;
 
-                if (_winLossDiff != 0 && _seq > 1) {
-                    var _postTtlWinLoss = _custWinLossRelatedRp.wLst.Select(m => m.wWinLoss).Sum() ?? 0;
-                    var _preTtlWinLoss = _postTtlWinLoss - _winLossDiff;
+                    if (_winLossDiff != 0 && _seq > 1) {
+                        var _postTtlWinLoss = _custWinLossRelatedRp.wLst.Select(m => m.wWinLoss).Sum() ?? 0;
+                        var _preTtlWinLoss = _postTtlWinLoss - _winLossDiff;
 
-                    string _upDown = "";
-                    if (_preTtlWinLoss > 0)
-                        _upDown = "<wtxtWin>";
-                    else if (_preTtlWinLoss == 0)
-                        _upDown = "<wtxtDraw>";
-                    else
-                        _upDown = "<wtxtLoss>";
+                        string _upDown = "";
+                        if (_preTtlWinLoss > 0)
+                            _upDown = "<wtxtWin>";
+                        else if (_preTtlWinLoss == 0)
+                            _upDown = "<wtxtDraw>";
+                        else
+                            _upDown = "<wtxtLoss>";
 
-                    var _val = _upDown + Func.FormatAmtWithBillionString(Func.GetValueByBase(_preTtlWinLoss), "HKG", ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "");
+                        var _val = _upDown + Func.FormatAmtWithBillionString(Func.GetValueByBase(_preTtlWinLoss), "HKG", ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "");
 
-                    _returnStr += "<wtxtTotExitTable>：" + _val + " " + wCurrCode + Environment.NewLine;
-                }
+                        _returnStr += "<wtxtTotExitTable>：" + _val + " " + wCurrCode + Environment.NewLine;
+                    }
 
-                var wRollingAmt = GetOrgValueByProp("wRollingAmt") as decimal?;
-                if (wRollingAmt != null) {
-                    _returnStr += "<wtxtRolling>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wRollingAmt), "HKG", ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode + Environment.NewLine;
+                    var wRollingAmt = GetOrgValueByProp("wRollingAmt") as decimal?;
+                    if (wRollingAmt != null) {
+                        _returnStr += "<wtxtRolling>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wRollingAmt), "HKG", ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode + Environment.NewLine;
+                    }
                 }
             }
 
             return _returnStr;
+        }
+
+        private async Task<string> GetCustWinLossSMSDiff_Trip(bool isPotentialSMS, bool isUpdateSMSTrip) {
+            var _returnStr = "";
+
+            if (__custWinLossDiff.Where(m => m.IsDiff == true).Count() > 0 && (PrevStatus == 'C' || isUpdateSMSTrip)) {
+                _returnStr += "----更正前內容----" + Environment.NewLine;
+
+                var preUpdDt = GetOrgValueByProp("wUpdDt", false) as DateTime?;
+                var preUpdByCName = GetOrgValueByProp("wUpdByCName", false) as string;
+                var preUsrId = GetOrgValueByProp("wUsrId", false) as string;
+
+                if (preUpdDt != null)
+                    _returnStr += "修改時間: " + Func.ConvertDateFormat(((DateTime)preUpdDt), ConstantString.STR_DATEMINUTE, "Y") + Environment.NewLine;
+
+                if (!string.IsNullOrEmpty(preUpdByCName)) {
+                    bool _displayUserIdOnly = SysInfo.mSysTable.Where(m => m.wItemCode == "SMS_DISPLAYUSERIDONLY").Select(s => s.wValue).FirstOrDefault() == "Y";
+                    string _displayName = _displayUserIdOnly == true ? preUsrId : (preUsrId + " " + preUpdByCName);
+
+                    _returnStr += "經手人: " + _displayName + Environment.NewLine;
+                }
+
+
+                var wCurrCode = GetOrgValueByProp("wCurrCode", false) as string;
+                var wWinLoss = (GetOrgValueByProp("wWinLoss", false) as decimal?) ?? 0;
+
+                string _cap = "";
+                string _leave = "";
+                int _idx = 1;
+
+                List<ClientDetailModel> _currList = new List<ClientDetailModel>();
+                //_currList = TripDataList.Select(s => new ClientDetailModel { wCurrCode = s.wCurrCode, wCapitalRemark = string.Empty, wLeaveRemark = string.Empty }).Distinct().ToList();
+                _currList = TripDataList.GroupBy(g => g.wCurrCode).Select(s => new ClientDetailModel { wCurrCode = s.Key, wCapitalRemark = string.Empty, wLeaveRemark = string.Empty }).ToList();
+
+                foreach (var _curr in _currList) {
+                    _curr.wCapitalRemark = string.Join(" + ", TripDataList.Where(m => m.wCurrCode == _curr.wCurrCode).Select(s => s.wCapitalRemark).Where(m => !string.IsNullOrEmpty(m)).ToList());
+                    _curr.wLeaveRemark = string.Join(" + ", TripDataList.Where(m => m.wCurrCode == _curr.wCurrCode).Select(s => s.wLeaveRemark).Where(m => !string.IsNullOrEmpty(m)).ToList());
+                }
+
+                foreach (var _curr in _currList) {
+                    _cap = _cap + (string.IsNullOrEmpty(_curr.wCapitalRemark) ? "" : _curr.wCurrCode + " : " + _curr.wCapitalRemark + (_idx == _currList.Count ? "" : "\r\n"));
+                    _leave = _leave + (string.IsNullOrEmpty(_curr.wLeaveRemark) ? "" : _curr.wCurrCode + " : " + _curr.wLeaveRemark + (_idx == _currList.Count ? "" : "\r\n"));
+
+                    _idx++;
+                }
+
+                if (wCapitalRemarkChange) {
+                    var _rtn = "";
+
+                    _rtn = "\r\n<wtxtCapital>" + "：" + _cap;
+
+                    _returnStr += _rtn + Environment.NewLine;
+                }
+
+                if (PrevStatus == 'C') {
+                    if (wLeaveRemarkChange) {
+                        var _rtn = "";
+
+                        _rtn = "\r\n" + "<wtxtExitTable>" + "：" + _leave;
+
+                        _returnStr += _rtn + Environment.NewLine;
+                    }
+                }
+
+                /*
+                if (PrevStatus == 'C') {
+                    if (wCapitalRemarkChange || wLeaveRemarkChange) {
+                        var _rtn = "";
+                        string wCapitalRemark = "";
+                        string wLeaveRemark = "";
+
+                        var _CustWinLossRemarkLst = SMSPreRemarkDataList.ToList();
+
+                        foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
+                            if (custWinLossRemark.wIsAddCapital == 'Y') {
+                                wCapitalRemark += (string.IsNullOrEmpty(wCapitalRemark) ? "" : " + ") + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                            } else if (custWinLossRemark.wRemarkType == "LEAVE") {
+                                wLeaveRemark += (string.IsNullOrEmpty(wLeaveRemark) ? "" : " + ") + ConventRemarkAction(custWinLossRemark.wAction) + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                            }
+                        }
+
+                        string _upDownDetail = "";
+                        if (wWinLoss > 0)
+                            _upDownDetail = "<wtxtWin>";
+                        else if (wWinLoss == 0)
+                            _upDownDetail = "<wtxtDraw>";
+                        else
+                            _upDownDetail = "<wtxtLoss>";
+
+                        //_rtn = _rtn + "\r\n(" + _seq + "<wtxtSeqE>" + ") " + "<wtxtCapital>" + "：" + wCapitalRemark + (string.IsNullOrEmpty(wCapitalRemark) ? "" : " " + wCurrCode);
+                        _rtn = _rtn + "\r\n<wtxtCapital>" + "：" + wCapitalRemark + (string.IsNullOrEmpty(wCapitalRemark) ? "" : " " + wCurrCode);
+                        _rtn = _rtn + "\r\n" + "<wtxtExitTable>" + "：" + wLeaveRemark + (string.IsNullOrEmpty(wLeaveRemark) ? "" : " " + wCurrCode);
+                        _rtn = _rtn + "\r\n" + "<wtxtWinLoss>" + "：" + _upDownDetail + Func.FormatAmtWithBillionString(Func.GetValueByBase(wWinLoss), "HKG", ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + " " + wCurrCode;
+
+                        _returnStr += _rtn + Environment.NewLine;
+                    }
+                }
+
+                if (PrevStatus == 'C') {
+                    var _preWinLoss = PreCustWinLossData.wWinLoss ?? 0;
+                    var _postWinLoss = PostCustWinLossData.wWinLoss ?? 0;
+                    var _winLossDiff = _postWinLoss - _preWinLoss;
+
+                    if (_winLossDiff != 0 && _seq > 1) {
+                        var _postTtlWinLoss = _custWinLossRelatedRp.wLst.Select(m => m.wWinLoss).Sum() ?? 0;
+                        var _preTtlWinLoss = _postTtlWinLoss - _winLossDiff;
+
+                        string _upDown = "";
+                        if (_preTtlWinLoss > 0)
+                            _upDown = "<wtxtWin>";
+                        else if (_preTtlWinLoss == 0)
+                            _upDown = "<wtxtDraw>";
+                        else
+                            _upDown = "<wtxtLoss>";
+
+                        var _val = _upDown + Func.FormatAmtWithBillionString(Func.GetValueByBase(_preTtlWinLoss), "HKG", ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "");
+
+                        _returnStr += "<wtxtTotExitTable>：" + _val + " " + wCurrCode + Environment.NewLine;
+                    }
+
+                    var wRollingAmt = GetOrgValueByProp("wRollingAmt") as decimal?;
+                    if (wRollingAmt != null) {
+                        _returnStr += "<wtxtRolling>：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wRollingAmt), "HKG", ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode + Environment.NewLine;
+                    }
+                }*/
+            }
+
+            return _returnStr + Environment.NewLine;
         }
 
         private string formatHKGAmtWithString(decimal pAmount) {
@@ -1923,6 +2414,9 @@ namespace RollsMary.Place.ViewModel {
                 CustWinLossData.wCustomerRid = UcCustomerVM.wCustomerRID;
                 CustWinLossData.wCustRemark = "";
                 CustWinLossData.wLikeRemark = "";
+                CustWinLossData.wIDNo = UcCustomerVM.wIDNo;
+                CustWinLossData.wIDType = UcCustomerVM.wIDType;
+                CustWinLossData.wIsCertification = UcCustomerVM.wIsCertification;
                 if (UcCustomerVM.wCustomerRID > 0)
                     LoadCustomer(UcAgentVM.wAgentCodeIn, CustWinLossData.wRollTranNo, UcCustomerVM.wCustCName);
             }

@@ -1692,5 +1692,189 @@ namespace RollsMary.Data.Infos.Master {
             }
         }
 
+        public List<GetTeamLst_ByUsrResult> GetTeamLst_ByUsr(GetTeamLst_ByUsrRt pRt, ref string pMsg) {
+            List<GetTeamLst_ByUsrResult> _rtnList = null;
+            try {
+
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetTeamLst_ByUsr(pRt.pUsrRID, pRt.pDeptRID, pRt.pInTeam).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamLst_ByUsr", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+
+        }
+
+        public List<GetTeamMemberLst_ByUsrResult> GetTeamMemberLst_ByUsr(GetTeamMemberLst_ByUsrRt pRt, ref string pMsg) {
+            List<GetTeamMemberLst_ByUsrResult> _rtnList = null;
+            try {
+
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetTeamMemberLst_ByUsr(pRt.pUsrRID, pRt.pDeptRID, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamMemberLst_ByUsr", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+
+        }
+
+        public List<SetTeamMember_ByUsrResult> SetTeamMember_ByUsr(SetTeamMember_ByUsrRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetTeamMember_ByUsrResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTeamLst_ByUsrResult>(pRt.pLst).InnerXml;
+
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetTeamMember_ByUsr(pXML, pRt.pUsrRID, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTeamMember_ByUsr", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetAgentCategoryLst_ByAgentCodeInResult> GetAgentCategoryLst_ByAgentCodeIn(GetAgentCategoryLst_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetAgentCategoryLst_ByAgentCodeInResult> _rtnList = null;
+            try {
+
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetAgentCategoryLst_ByAgentCodeIn(pRt.pType, pRt.pAgentCodeIn, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentCategoryLst_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<GetCompanyPublicIPResult> GetCompanyPublicIPLst(GetCompanyPublicIPRt pRt, ref string pMsg)
+        {
+            List<GetCompanyPublicIPResult> _rtnList = null;
+            try
+            {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString))
+                {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCompanyPublicIP(pRt.wRowID, pRt.wCompNo, pRt.wSitePublicIP, pRt.wStatus).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            }
+            catch (System.Exception _ex)
+            {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetCompanyPublicIPResult> SetCompanyPublicIPLst(SetCompanyPublicIPRt pRt, ref int? pErrCode, ref string pMsg)
+        {
+            List<SetCompanyPublicIPResult> _rtnLst = null;
+            try
+            {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString))
+                {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCompanyPublicIPResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetCompanyPublicIP(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode))
+                {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            }
+            catch (System.Exception _ex)
+            {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+
+        public List<GetCompanyCoverageLstResult> GetCompanyCoverageLst(GetCompanyCoverageLstRt pRt, ref string pMsg) {
+            List<GetCompanyCoverageLstResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCompanyCoverageLst(pRt.pCompNo, pRt.pName, pRt.pStatus, pRt.bLangCd , pRt.bPageNum , pRt.bPageSize).ToList();
+                }
+                pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCompanyCoverageResult> GetCompanyCoverage(GetCompanyCoverageRt pRt, ref string pMsg) {
+            var _rtn = new List<GetCompanyCoverageResult>();
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtn = _dc.GetCompanyCoverage(pRt.pRowID).ToList();
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+
+        public List<SetCompanyCoverageResult> SetCompanyCoverage(SetCompanyCoverageRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetCompanyCoverageResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCompanyCoverageResult>(pRt.pData).InnerXml;
+                 
+                    pXML = XElement.Parse(_pXMLStr);
+                   
+                    _rtnLst = _dc.SetCompanyCoverage(pXML,  pRt.bMainCompNo ,pRt.pTestMode , pRt.bNonceToken,'N', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

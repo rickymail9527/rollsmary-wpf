@@ -76,6 +76,12 @@ namespace RollsMary.Marker.ViewModel {
                 _UcCompAllStatusVM.Cleanup();
             }
 
+            if (__UcMarkerCallingListVM != null) {
+                __UcMarkerCallingListVM.Cleanup();
+            }
+
+
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<MarkerDtlV2ViewModel>(TypeKey);
@@ -279,9 +285,9 @@ namespace RollsMary.Marker.ViewModel {
             set { Set(() => SPIOUTranResult, ref __SPIOUTranResult, value); }
         }
 
-        private ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result> __AgentSummaryCredit;
+        private ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result> __AgentSummaryCredit;
 
-        public ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result> AgentSummaryCredit {
+        public ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result> AgentSummaryCredit {
             get { return __AgentSummaryCredit; }
             set {
                 Set(() => AgentSummaryCredit, ref __AgentSummaryCredit, value);
@@ -550,8 +556,11 @@ namespace RollsMary.Marker.ViewModel {
         private void _UcAmountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (IsEnabled) {
                 switch (e.PropertyName) {
+                    case "wSourceCurrCode":
                     case "wCurrCode":
+                        UcAmountVM_Hold.MonthRateHoldCurrCode = UcAmountVM.wCurrCode;
                         Cal_wHoldStoreRate();
+
 
                         if (AmountTrigger) {
                             AmountTrigger = false;
@@ -762,7 +771,10 @@ namespace RollsMary.Marker.ViewModel {
             set {
                 Set(() => wRateType, ref __wRateType, value);
                 UcAmountVM.IsMonthRate = (value == 'M');
-                //UcAmountVM_Hold.IsMonthRate = (value == 'M');
+                UcAmountVM_Hold.IsMonthRateHold = (value == 'M');
+
+                Cal_wHoldStoreRate();
+                UcAmountVM_Hold.wAmount = UcAmountVM.wAmount * wHoldStoreRate;
             }
         }
 
@@ -848,6 +860,9 @@ namespace RollsMary.Marker.ViewModel {
 
         private long __wTelebetRid;
         public long wTelebetRid { get { return __wTelebetRid; } set { Set(() => wTelebetRid, ref __wTelebetRid, value); } }
+
+        private long __wTelebetWalletRowID;
+        public long wTelebetWalletRowID { get { return __wTelebetWalletRowID; } set { Set(() => wTelebetWalletRowID, ref __wTelebetWalletRowID, value); } }
 
         private long __wTelebetSessionID;
         public long wTelebetSessionID { get { return __wTelebetSessionID; } set { Set(() => wTelebetSessionID, ref __wTelebetSessionID, value); } }
@@ -1062,6 +1077,16 @@ namespace RollsMary.Marker.ViewModel {
             set { Set(() => AgentLst, ref __AgentLst, value); }
         }
 
+        private UcMarkerCallingListViewModel __UcMarkerCallingListVM;
+
+        public UcMarkerCallingListViewModel UcMarkerCallingListVM {
+            get {
+                if (__UcMarkerCallingListVM == null) { __UcMarkerCallingListVM = new UcMarkerCallingListViewModel(); }
+                return __UcMarkerCallingListVM;
+            }
+            set { Set(() => UcMarkerCallingListVM, ref __UcMarkerCallingListVM, value); }
+        }
+
         private decimal __wMaxPenaltyAmount = 0;
 
         public decimal wMaxPenaltyAmount {
@@ -1200,7 +1225,15 @@ namespace RollsMary.Marker.ViewModel {
 
         public bool IsEnabled_IOUSource { get { return IsEnabled && PageMarkerType == MarkerType.IOU; } }
 
-        public bool IsRateTypeEnable { get { return IsEnabled && (!new string[] { "macau", "philippines", "manila" }.Contains(LoginInfo.wLocation)); } }
+        //public bool IsRateTypeEnable { get { return IsEnabled && (!new string[] { "macau", "philippines", "manila" }.Contains(LoginInfo.wLocation)); } }
+        public bool IsRateTypeEnable {
+            get {
+                bool IsContain = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault().Contains(LoginInfo.wLocation);
+
+                return IsEnabled && !IsContain;
+            }
+        }
+
 
         private bool __IsEnableCreditDayRate = false;
         public bool IsEnableCreditDayRate { get { return __IsEnableCreditDayRate; } set { Set(() => IsEnableCreditDayRate, ref __IsEnableCreditDayRate, value); } }
@@ -1233,6 +1266,7 @@ namespace RollsMary.Marker.ViewModel {
             } else {
                 switch (ParamIn.bFunctionCd) {
                     case "MARKERDTLV2":
+                    case "MARKERIVR":
                         PageMarkerType = MarkerType.IOU;
                         break;
 
@@ -1266,6 +1300,12 @@ namespace RollsMary.Marker.ViewModel {
                 UcAgentVM.wIsEnabled = false;
                 UcAgentVM_Rolling.wIsEnabled = false;
             }
+
+            //if (ParamIn.bFunctionCd == "MARKERIVR" && !string.IsNullOrEmpty(ParamIn.bAgentCodeIn)) {
+
+            //    //this.UcMarkerCallingListVM.CallingList = (ObservableCollection<IOUCallingListModel>)ParamIn.bData;
+            //    UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+            //}
 
             InitYearMth();
 
@@ -1361,6 +1401,14 @@ namespace RollsMary.Marker.ViewModel {
                     //UcAgentVM.wIsEnabled = false;
                 }
 
+                if (ParamIn.bFunctionCd == "MARKERIVR") {
+                    string[] _amt = ParamIn.bMsg.Split(';');
+                    UcAmountVM.wCurrCode = _amt[0];
+                    UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
+
+
+                }
+
                 if ((IOUTranResult == null && SPIOUTranResult == null) || IsPageActionNew) {
                     if (!IsPageActionNew) {
                         PageActionType = ActionType.INSERT;
@@ -1372,6 +1420,8 @@ namespace RollsMary.Marker.ViewModel {
                             switch (((MarkerModel)ParamIn).bFlowCd) {
                                 case "BPlay":
                                     wBPlayRefNo = ((MarkerModel)ParamIn).wBPlayRefNo;
+                                    wRateType = Convert.ToChar(((MarkerModel)ParamIn).wRateType);
+
                                     if (((MarkerModel)ParamIn).wHoldAmt > 0) {
                                         if (!string.IsNullOrEmpty(((MarkerModel)ParamIn).wRollSource)) {
                                             MarkerActionType = ((MarkerModel)ParamIn).wRollSource;
@@ -1385,6 +1435,16 @@ namespace RollsMary.Marker.ViewModel {
                                             }
                                         }
                                     }
+
+                                    if (wRateType == 'M') {
+                                        UcAmountVM.wSourceCurrCode = ((MarkerModel)ParamIn).wSourceCurrCode;
+                                        //OP#18294 直接跳入HOLD卡出M畫面
+                                        if (((MarkerModel)ParamIn).wCapitalType == "C") {
+                                            MarkerActionType = "HOLD_STORE";
+                                            UcAmountVM_Hold.wCurrCode = ((MarkerModel)ParamIn).wSourceCurrCode;
+                                        }
+                                    }
+
                                     break;
 
                                 case "Telebet":
@@ -1412,6 +1472,7 @@ namespace RollsMary.Marker.ViewModel {
                                             }
                                         }
                                     }
+
                                     break;
                                 case "Telebet_V2":
                                 case "TelebetB_V2":
@@ -1433,10 +1494,30 @@ namespace RollsMary.Marker.ViewModel {
                                         }
                                     }
                                     break;
+                                case "EasyBetWallet":
+                                    wBPlayRefNo = ((MarkerModel)ParamIn).wBPlayRefNo;
+                                    wTelebetWalletRowID = ((MarkerModel)ParamIn).wTelebetWalletRowID;
+
+                                    if (((MarkerModel)ParamIn).wHoldAmt > 0) {
+                                        if (!string.IsNullOrEmpty(((MarkerModel)ParamIn).wRollSource)) {
+                                            MarkerActionType = ((MarkerModel)ParamIn).wRollSource;
+
+                                            if (((MarkerModel)ParamIn).wRollSource == "HOLD_STORE") {
+                                                __SkipAmountTrigger = true;
+                                                UcAmountVM_Hold.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
+                                                UcAmountVM_Hold.wAmount = ((MarkerModel)ParamIn).wHoldAmt;
+                                            } else {
+                                                wTTLMaxIOUHoldAmt = ((MarkerModel)ParamIn).wHoldAmt;
+                                            }
+                                        }
+                                    }
+                                    break;
                             }
 
                             UcAmountVM.wAmount = ((MarkerModel)ParamIn).wAmount;
+
                             UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
+
 
                             UcCustomerVM.wCustomerRID = ((MarkerModel)ParamIn).wCustomerRID;
 
@@ -1465,8 +1546,6 @@ namespace RollsMary.Marker.ViewModel {
                             MarkerActionType = "HOLD_COMM";
                         } else if (IOUTranResult.wHoldStoreRate > 0) {
                             MarkerActionType = "HOLD_STORE";
-                            UcAmountVM_Hold.wAmount = IOUTranResult.wHoldStoreAmount ?? 0;
-                            UcAmountVM_Hold.wCurrCode = IOUTranResult.wHoldStoreCurrCode;
                         } else if (IOUTranResult.wMaxIOUHoldAmt > 0) {
                             MarkerActionType = "HOLD_MAXIOU";
                         } else {
@@ -1492,6 +1571,8 @@ namespace RollsMary.Marker.ViewModel {
                         //UcAmountVM.wCompNo = IOUTranResult.wCompNo;
                         UcAmountVM.wCageCodeIn = IOUTranResult.wCageCodeIn;
                         UcAmountVM.wCurrCode = IOUTranResult.wCurrCode;
+                        UcAmountVM.wSourceCurrCode = IOUTranResult.wSourceCurrCode;
+                        UcAmountVM.wSourceFxRate = IOUTranResult.wSourceFxRate ?? 0;
                         UcAmountVM.wFxRate = IOUTranResult.wFxRate ?? 1;
                         UcAmountVM.wAmount = IOUTranResult.wAmount ?? 0;
 
@@ -1500,6 +1581,15 @@ namespace RollsMary.Marker.ViewModel {
 
                         wHoldStoreRate = IOUTranResult.wHoldStoreRate;
                         wCreditAgentCodeIn = IOUTranResult.wCreditAgentCodeIn;
+
+                        if (IOUTranResult.wHoldStoreRate > 0) {
+                            if (wRateType == 'M') {
+                                UcAmountVM_Hold.MonthRateHoldCurrCode = UcAmountVM.wCurrCode;
+                                UcAmountVM_Hold.IsMonthRateHold = true;
+                            }
+                            UcAmountVM_Hold.wAmount = IOUTranResult.wHoldStoreAmount ?? 0;
+                            UcAmountVM_Hold.wCurrCode = IOUTranResult.wHoldStoreCurrCode;
+                        }
 
                         if (IOUTranResult.wHasIOUBonus == 'Y') {
                             __TxtIOUFreezeOrReturn = Lang.txtIOUReturn;
@@ -1592,6 +1682,18 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         private bool Before_Save() {
+            if (ParamIn is MarkerModel) {
+                if (((MarkerModel)ParamIn).bFlowCd != null) {
+                    if (((MarkerModel)ParamIn).bFlowCd == "Telebet" || ((MarkerModel)ParamIn).bFlowCd == "TelebetB"
+                    || ((MarkerModel)ParamIn).bFlowCd == "Telebet_V2" || ((MarkerModel)ParamIn).bFlowCd == "TelebetB_V2"
+                    || ((MarkerModel)ParamIn).bFlowCd == "EasyBet") {
+                        if (UcAmountVM.wCurrCode != ((MarkerModel)ParamIn).wCurrCode) {
+                            ShowMessage(DialogType.Caution, Lang.global_msgInputCurrCodeError);
+                            return false;
+                        }
+                    }
+                }
+            }
             if (!Validation()) return false;
 
             return true;
@@ -1662,6 +1764,11 @@ namespace RollsMary.Marker.ViewModel {
                         });
                     }
 
+                    decimal _MthRateToHKD = 1;
+                    if (UcAmountVM.IsMonthRate) {
+                        _MthRateToHKD = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wSourceCurrCode && q.wToCurrCode == "HKD").Select(x => x.wFxRate).FirstOrDefault() ?? 1;
+                    }
+
                     //Gen FROM Record
                     pTM.TransferDtl.Add(new TransferModelDtl() {
                         TranID = _TranID,
@@ -1678,6 +1785,7 @@ namespace RollsMary.Marker.ViewModel {
                         wAmount = item.wAmount,
                         wCurrCode = UcAmountVM.wCurrCode,
                         wFxRate = UcAmountVM.wFxRate,
+                        wFxRateToHKD = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceFxRate * _MthRateToHKD : UcAmountVM.wFxRate,
                         wRefNo = wRefNo,
                         wRemark = wRemark,
 
@@ -1707,7 +1815,11 @@ namespace RollsMary.Marker.ViewModel {
                             wSite = wSite,
                             wAmountForeign = UcAmountVM.wAmount,
                             wBetLocation = wBetLocation,
-                            wFxRateHKD = UcAmountVM.wFxRate
+                            wFxRateHKD = UcAmountVM.wFxRate,
+                            wSourceCurrCode = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceCurrCode : UcAmountVM.wCurrCode,
+                            wSourceFxRate = UcAmountVM.IsMonthRate ? UcAmountVM.wSourceFxRate : 1,
+                            wIOUDialRID = LoginInfo.wIOUCallingList_RowID
+
                         },
 
                         IOUSourceDtl = _IOUSourceDtl
@@ -1878,13 +1990,16 @@ namespace RollsMary.Marker.ViewModel {
                     }
                 }
 
-                // SCM V2 Update RefNo to TranDtl record
                 if (IsFlow) {
-                    if ((((MarkerModel)ParamIn).bFlowCd) == "Telebet_V2" || (((MarkerModel)ParamIn).bFlowCd) == "TelebetB_V2" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBet") {
+                    if ((((MarkerModel)ParamIn).bFlowCd) == "Telebet_V2" || (((MarkerModel)ParamIn).bFlowCd) == "TelebetB_V2" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBet" || (((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet") {
                         string _iouGuid = pTCM.TransferCentreResult.Any(x => x.wTransferType == "IOU") ? pTCM.pGUID : "";
                         string _HoldRefNo = pTCM.TransferCentreResult.Where(x => x.wTransferType == "CAPITAL").Select(p => p.wRefNo).FirstOrDefault() ?? "";
+                        if ((((MarkerModel)ParamIn).bFlowCd) == "EasyBetWallet") {
+                            UpdateTelebetAgentWalletTran(_iouGuid, _HoldRefNo);
+                        } else {
+                            UpdateTelebetTranDtl(_iouGuid, _HoldRefNo);
+                        }
 
-                        UpdateTelebetTranDtl(_iouGuid, _HoldRefNo);
                     }
                 }
 
@@ -2146,7 +2261,7 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         private async void LoadAgentCreditSummary(string pAgentCodeIn) {
-            Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Rp _rp = await GetAgentSummaryCredit_UpLvl_V2Async(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A' });
+            Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Rp _rp = await GetAgentSummaryCredit_UpLvl_V3Async(new Base.BaseService.GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A', pCurrCode = "HKD" });
 
             if (_rp.msg == "OK") {
                 MarkerCreditTabItem = new ObservableCollection<TabItem>();
@@ -2158,13 +2273,13 @@ namespace RollsMary.Marker.ViewModel {
                     MarkerCreditTabSelectedItem = MarkerCreditTabItem.FirstOrDefault();
                 }
 
-                AgentSummaryCredit = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result>(_rp.wLst.Where(q => q.wAgentLevel >= 2));
+                AgentSummaryCredit = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result>(_rp.wLst.Where(q => q.wAgentLevel >= 2));
 
                 //======================================================================
 
                 //AgentCreditLstResult = new ObservableCollection<AgentCreditModel>();
                 //if (_rp.wRecordCount > 0) {
-                //    Base.BaseService.GetAgentSummaryCredit_UpLvl_V2Result _agentCredit = _rp.wLst.Where(q => q.wAgentCodeIn == pAgentCodeIn).FirstOrDefault();
+                //    Base.BaseService.GetAgentSummaryCredit_UpLvl_V3Result _agentCredit = _rp.wLst.Where(q => q.wAgentCodeIn == pAgentCodeIn).FirstOrDefault();
                 //    if (_agentCredit != null) {
                 //        decimal _totCredit = _agentCredit.wCredit_Sum;
                 //        decimal _totDebit = _agentCredit.wRealOutstanding_Sum;
@@ -2340,17 +2455,26 @@ namespace RollsMary.Marker.ViewModel {
         private void Cal_wHoldStoreRate() {
             if (__SkipAmountTrigger) {
                 if (UcAmountVM.wAmount > 0 && UcAmountVM_Hold.wAmount > 0) {
-                    wHoldStoreRate = UcAmountVM_Hold.wAmount / UcAmountVM.wAmount;
+                    wHoldStoreRate = 1 / UcAmountVM.wAmount / UcAmountVM_Hold.wAmount;
                 } else {
                     wHoldStoreRate = 0;
                 }
             } else {
-                if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == UcAmountVM_Hold.wCurrCode).Count() > 0) {
+                if (SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wCurrCode).Count() > 0) {
                     if (wRateType == 'D') {
-                        wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == UcAmountVM_Hold.wCurrCode).FirstOrDefault().wFxRate ?? 1;
+                        wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wCurrCode).Select(x => x.wFxRateDivide).FirstOrDefault() ?? 1;
+
+                        //wHoldStoreRate = 1 / wHoldStoreRate;
                     } else {
-                        wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM.wCurrCode && q.wToCurrCode == UcAmountVM_Hold.wCurrCode).FirstOrDefault().wFxRate_Mth ?? 1;
+                        if (UcAmountVM_Hold.wCurrCode == UcAmountVM.wSourceCurrCode) {
+                            wHoldStoreRate = UcAmountVM.wSourceFxRate;
+                        } else {
+                            wHoldStoreRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == UcAmountVM_Hold.wCurrCode && q.wToCurrCode == UcAmountVM.wSourceCurrCode).Select(x => x.wFxRateDivide).FirstOrDefault() ?? 1;
+
+                            //wHoldStoreRate = 1 / wHoldStoreRate;
+                        }
                     }
+
                 } else {
                     wHoldStoreRate = 1;
                 }
@@ -2419,7 +2543,7 @@ namespace RollsMary.Marker.ViewModel {
             GridViewColumn _Col_wRefNo_Text = new GridViewColumn { Header = Lang.wRefNo, DisplayMemberBinding = new Binding("wRefNo") };
             GridViewColumn _Col_wDepositor = new GridViewColumn { Header = Lang.wDepositor, DisplayMemberBinding = new Binding("wDepositor") };
             GridViewColumn _Col_wUpdByCName = new GridViewColumn { Header = Lang.wUpdBy, DisplayMemberBinding = new Binding("wUpdByCName") };
-
+            GridViewColumn _Col_wToCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
             //集團
             GridViewColumn _Col_wBAmount = new GridViewColumn { Header = Lang.wBAmount_10k, DisplayMemberBinding = new Binding("wBAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wBChip_Win = new GridViewColumn { Header = Lang.global_txtChipWin, DisplayMemberBinding = new Binding("wBChip_Win") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -2431,11 +2555,12 @@ namespace RollsMary.Marker.ViewModel {
 
             GridViewColumn _Col_wCapitalAmt = new GridViewColumn { Header = Lang.txtShowShareCredit, DisplayMemberBinding = new Binding("wCapitalAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wForeignCapitalAmt = new GridViewColumn { Header = Lang.wForeignCapitalAmt, DisplayMemberBinding = new Binding("wForeignCapitalAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wCapitalAmtHKD = new GridViewColumn { Header = Lang.wCapitalAmtHKD, DisplayMemberBinding = new Binding("wCapitalAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wCapitalAmtHKD = new GridViewColumn { Header = Lang.wCapitalAmtHKD, DisplayMemberBinding = new Binding("wCapitalAmtRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCreditAmt = new GridViewColumn { Header = Lang.txtCreditAmt, DisplayMemberBinding = new Binding("wCreditAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCreditAmtHKD = new GridViewColumn { Header = Lang.wCreditAmtHKD, DisplayMemberBinding = new Binding("wCreditAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCashChip = new GridViewColumn { Header = Lang.wCashChip_Tenk, DisplayMemberBinding = new Binding("wCashChip") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-
+            GridViewColumn _Col_wCreditAmtRatedTo = new GridViewColumn { Header = Lang.wCreditAmtRatedTo, DisplayMemberBinding = new Binding("wCreditAmtRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wCapitalAmtRatedTo = new GridViewColumn { Header = Lang.txtCapitalAmtRatedTo10K, DisplayMemberBinding = new Binding("wCapitalAmtRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             //DateTime
             GridViewColumn _Col_wCurDateTime = new GridViewColumn { Header = Lang.wCurDateTime, DisplayMemberBinding = new Binding("wCurDateTime") { StringFormat = ConstantString.STR_DATETIME } };
             GridViewColumn _Col_wDate = new GridViewColumn { Header = Lang.global_txtInputDate, DisplayMemberBinding = new Binding("wDate") { StringFormat = ConstantString.STR_DATE } };
@@ -2452,13 +2577,17 @@ namespace RollsMary.Marker.ViewModel {
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wCapitalAmt);
                     _GridView.Columns.Add(_Col_wForeignCapitalAmt);
-                    _GridView.Columns.Add(_Col_wCapitalAmtHKD);
+                    _GridView.Columns.Add(_Col_wToCurrCode);
+                    _GridView.Columns.Add(_Col_wCapitalAmtRatedTo);
+
                     break;
 
                 case "CREDIT":
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wCreditAmt);
-                    _GridView.Columns.Add(_Col_wCreditAmtHKD);
+                    _GridView.Columns.Add(_Col_wToCurrCode);
+                    _GridView.Columns.Add(_Col_wCreditAmtRatedTo);
+                    //_GridView.Columns.Add(_Col_wCreditAmtHKD);
                     break;
 
                 case "PopCS_CA_ChipTranB":
@@ -2495,7 +2624,7 @@ namespace RollsMary.Marker.ViewModel {
 
                     #region PopCAPITAL
 
-                    GetAgentCapitalRp _Pop_wCapitalAmtData = __repository.GetAgentCapital(new GetByAgentCodeIn() { pAgentCodeIn = UcAgentVM.wAgentCodeIn });
+                    GetAgentCapitalRp _Pop_wCapitalAmtData = __repository.GetAgentCapital(new GetAgentCapitalRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn, pCurrCode = "HKD" });
                     if (_Pop_wCapitalAmtData.msg == "OK") {
                         if (_Pop_wCapitalAmtData.wRecordCount > 0) {
                             CreatePopup_List(new PopupListModel() {
@@ -2518,7 +2647,7 @@ namespace RollsMary.Marker.ViewModel {
 
                     #region PopCAPITAL
 
-                    GetAgentCredit_AgentSummaryRp _Pop_wCreditAmtData = __repository.GetAgentCredit_AgentSummary(new GetByAgentCodeIn() { pAgentCodeIn = UcAgentVM.wAgentCodeIn });
+                    GetAgentCredit_AgentSummaryRp _Pop_wCreditAmtData = __repository.GetAgentCredit_AgentSummary(new GetAgentCapitalRt() { pAgentCodeIn = UcAgentVM.wAgentCodeIn, pCurrCode = "HKD" });
                     if (_Pop_wCreditAmtData.msg == "OK") {
                         if (_Pop_wCreditAmtData.wRecordCount > 0) {
                             CreatePopup_List(new PopupListModel() {
@@ -2700,7 +2829,7 @@ namespace RollsMary.Marker.ViewModel {
                     bool _wIsDirectCreditAcc = false;
                     bool _Over = false;
 
-                    GetAgentSummaryCredit_UpLvl_V2Result _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault();
+                    GetAgentSummaryCredit_UpLvl_V3Result _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault();
                     _startAgentLv = _AgentSummaryCredit.wAgentLevel ?? 0;
                     wCreditAgentCodeIn = UcAgentVM.wAgentCodeIn;
                     wCreditAgentCode_Display = UcAgentVM.AgentData.wAgentCode_Display;
@@ -2860,7 +2989,7 @@ namespace RollsMary.Marker.ViewModel {
 
                                     //如果批額..轉為借上線-----> 直接授信
                                     //搵直接授信/ 如果無就第三層
-                                    GetAgentSummaryCredit_UpLvl_V2Result _tmpAgentSummaryCredit = null;
+                                    GetAgentSummaryCredit_UpLvl_V3Result _tmpAgentSummaryCredit = null;
 
                                     if (AgentSummaryCredit.Where(q => q.wIsDirectCreditAcc == 'Y' && q.wAgentLevel <= _AgentSummaryCredit.wAgentLevel).Count() > 0) {
                                         _tmpAgentSummaryCredit = AgentSummaryCredit.Where(q => q.wIsDirectCreditAcc == 'Y' && q.wAgentLevel <= _AgentSummaryCredit.wAgentLevel).OrderByDescending(o => o.wAgentLevel).FirstOrDefault();
@@ -3137,7 +3266,17 @@ namespace RollsMary.Marker.ViewModel {
                     if (_Over) {
                         ShowDialogMessage(Lang.msgOverCredit, DialogType.Warning);
                     }
+
+                    if (ParamIn.bFunctionCd == "MARKERIVR" && ParamIn.bAgentCodeIn == UcAgentVM.wAgentCodeIn && ParamIn.bData != null) {
+
+                        this.UcMarkerCallingListVM.CallingList = (ObservableCollection<IOUCallingListModel>)ParamIn.bData;
+
+                    } else {
+                        LoadCallingList();
+                    }
                 }
+
+
                 Cal_IOUSource();
                 UpdateCreditDay("");
             }
@@ -3191,7 +3330,7 @@ namespace RollsMary.Marker.ViewModel {
                     bool _wIsDirectCreditAcc = false;
                     bool _Over = false;
 
-                    GetAgentSummaryCredit_UpLvl_V2Result _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault();
+                    GetAgentSummaryCredit_UpLvl_V3Result _AgentSummaryCredit = AgentSummaryCredit.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).FirstOrDefault();
                     _startAgentLv = _AgentSummaryCredit.wAgentLevel ?? 0;
                     wCreditAgentCodeIn = UcAgentVM.wAgentCodeIn;
                     wCreditAgentCode_Display = UcAgentVM.AgentData.wAgentCode_Display;
@@ -3323,7 +3462,7 @@ namespace RollsMary.Marker.ViewModel {
 
                                     //如果批額..轉為借上線-----> 直接授信
                                     //搵直接授信/ 如果無就第三層
-                                    GetAgentSummaryCredit_UpLvl_V2Result _tmpAgentSummaryCredit = null;
+                                    GetAgentSummaryCredit_UpLvl_V3Result _tmpAgentSummaryCredit = null;
 
                                     if (AgentSummaryCredit.Where(q => q.wIsDirectCreditAcc == 'Y' && q.wAgentLevel <= _AgentSummaryCredit.wAgentLevel).Count() > 0) {
                                         _tmpAgentSummaryCredit = AgentSummaryCredit.Where(q => q.wIsDirectCreditAcc == 'Y' && q.wAgentLevel <= _AgentSummaryCredit.wAgentLevel).OrderByDescending(o => o.wAgentLevel).FirstOrDefault();
@@ -3449,7 +3588,7 @@ namespace RollsMary.Marker.ViewModel {
                                 _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
                             }
 
-                            _finalAmount = _TtlIOUAmount - IOUSplitLst.Sum(s => s.wAmount);
+                            _finalAmount = _TtlIOUAmount - IOUSplitLst_IOUSource.Sum(s => s.wAmount);
 
                             if (IOUSplitLst_IOUSource.Where(q => q.wAgentCodeIn == _wCreditAgentCodeIn && q.wIOUSource == _wIOUSource).Count() > 0) {
                                 IOUSplitModel _tmpIOUSplitLst = IOUSplitLst_IOUSource.Where(q => q.wAgentCodeIn == _wCreditAgentCodeIn && q.wIOUSource == _wIOUSource).FirstOrDefault();
@@ -3563,7 +3702,7 @@ namespace RollsMary.Marker.ViewModel {
                                 _wContractNo = IOUConTractNoResult.Where(q => q.wLvlAgentCodeIn == _wCreditAgentCodeIn).FirstOrDefault().wAgentIOUContractNo;
                             }
 
-                            _finalAmount = _TtlIOUAmount - IOUSplitLst.Sum(s => s.wAmount);
+                            _finalAmount = _TtlIOUAmount - IOUSplitLst_IOUSource.Sum(s => s.wAmount);
 
                             IOUSplitLst_IOUSource.Add(new IOUSplitModel() {
                                 wAgentCodeIn = _wCreditAgentCodeIn,
@@ -3627,12 +3766,13 @@ namespace RollsMary.Marker.ViewModel {
                     _IOUAmt = subitem.wAmount - IOUSplitLst_SubIOUSource.Where(q => q.RowID == _subrowid).Sum(s => s.wAmount);
                     if (_IOUAmt > 0) {
                         IOUSplitModel _insertitem = new IOUSplitModel() {
+                            RowID = _subrowid,
                             wRefRID = _rowid,
                             wAgentCodeIn = subitem.wAgentCodeIn,
                             wAgentCode_Display = subitem.wAgentCode_Display,
-                            wDisplayAmount = subitem.wAmount,
-                            wAmount = subitem.wAmount,
-                            wPendingAmount = subitem.wAmount,
+                            wDisplayAmount = _IOUAmt,
+                            wAmount = _IOUAmt,
+                            wPendingAmount = _IOUAmt,
                             wRollSource = subitem.wRollSource,
                             wIOUSource = subitem.wIOUSource,
                             wTranType = subitem.wTranType,
@@ -3849,8 +3989,8 @@ namespace RollsMary.Marker.ViewModel {
 
                             string _SearchAgentType = "AGENT";
 
-                            if (UcAgentVM.AgentData != null) {
-                                if (UcAgentVM.AgentData.wCapitalAmt > 0) {
+                            if (UcAgentVM.AgentFurtherData != null) {
+                                if (UcAgentVM.AgentFurtherData.wCapitalAmt > 0) {
                                     _SearchAgentType = "PARTICIPANT";
                                 }
                             }
@@ -3944,8 +4084,102 @@ namespace RollsMary.Marker.ViewModel {
                 SetTelebetTranDtlRp _setTranDtlRp = __repository.SetTelebetTranDtl(_tranDtldata, 'U');
             }
         }
-        #endregion private functions
+
+
+        private void LoadCallingList() {
+
+            UcMarkerCallingListVM.CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();
+            ObservableCollection<Base.Model.IOUCallingListModel> _CallingList = new ObservableCollection<Base.Model.IOUCallingListModel>();
+            if (LoginInfo.wIOUCallingList_RowID == 0) {
+
+                foreach (var item in IOUSplitLst) {
+                    _CallingList.Add(new Base.Model.IOUCallingListModel() {
+                        RowID = 0,
+                        wAgentCodeIn = item.wAgentCodeIn,
+                        wAgentCode_Display = item.wAgentCode_Display,
+                        wAgentCName = item.wAgentCName,
+                        wKey = "",
+                        wStatus = "",
+                        IsCalled = false,
+                        wCurrCode = UcAmountVM.wCurrCode,
+                        wAmount = UcAmountVM.wAmount,
+                        wGuid = ""
+
+                    });
+                }
+            }
+            if (IOUSplitLst.Where(x => x.wRollSource == "CIO").Any()) {
+
+                _CallingList.Add(new Base.Model.IOUCallingListModel() {
+                    RowID = 0,
+                    wAgentCodeIn = "",
+                    wAgentCode_Display = "CIO",
+                    wAgentCName = "CIO",
+                    wKey = "",
+                    wStatus = "",
+                    IsCalled = false,
+                    wCurrCode = UcAmountVM.wCurrCode,
+                    wAmount = UcAmountVM.wAmount,
+                    wGuid = ""
+
+                });
+            }
+
+            UcMarkerCallingListVM.CallingList = _CallingList;
+
+        }
+
+        /// <summary>
+        /// OP#17393 好E投錢包管理 
+        /// </summary>
+        /// <param name="pIOUGuid"></param>
+        /// <param name="pHoldRefNo"></param>
+        private void UpdateTelebetAgentWalletTran(string pIOUGuid, string pHoldRefNo) {
+            //
+            // wTelebetWalletRowID
+            //先用wTelebetWalletRowID Get  eTelebetAgentWalletTran, 然后 Update  wIOUGuid
+            //update  telb.eTelebetAgentWalletTran set wIOUGuid = pIOUGuid  where rowid = wTelebetWalletRowID
+            GetTelebetAgentWalletTranByRowIDRp _rp = __repository.GetTelebetAgentWalletTranByRowID(new GetTelebetAgentWalletTranByRowIDRt() { pRowID = wTelebetWalletRowID });
+            if (_rp.wLst.Count() > 0) {
+                List<GetTelebetAgentWalletTranByRowIDResult> _list = _rp.wLst.ToList();
+                _list.ForEach(r => {
+                    r.wIOUGuid = pIOUGuid;
+                    // r.wStatus = "C";2018-04-12 17:53  要加柴戶口才算完成
+                    r.RecordState = "U";
+                });
+                SetProcessTelebetAgentWalletTranRt _rt = new SetProcessTelebetAgentWalletTranRt() { pData = _list.ToArray() };
+                SetProcessTelebetAgentWalletTranRp _rtnRp = __repository.SetProcessTelebetAgentWalletTran(_rt);
+                if (_rtnRp.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rtnRp.msg);
+
+                } else {
+                    SendTelbAgentWalletSMS(UcAgentVM.wAgentCodeIn, _rp.wLst.Select(s => s.wGuid).FirstOrDefault());
+                }
+            }
+        }
+
+        private void SendTelbAgentWalletSMS(string pAgentCodeIn, string pGuid) {
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_TELB_AGENT_WALLET", "") == "Y") {
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                _smsModel.wAgentCodeIn = pAgentCodeIn;
+                _smsModel.SMSType = SMSTemplateType.SMS_TELB_AGENT_WALLET;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.pGuid = pGuid;
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
+            }
+
+        }
+
+
 
 
     }
+
+    #endregion private functions
 }
+

@@ -38,7 +38,7 @@ AS
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
 				-- PRINT [dbo].[fnGetAllFieldNameInTable]('eAdvice', '', 'Y', '', '', '')
-			RowID BIGINT, wAim NVARCHAR(200), wDate DATE, wAgentCodeIn VARCHAR(14), wReceivedBy BIGINT, wReceivedDeptCd VARCHAR(30), wType VARCHAR(30), wSubType VARCHAR(30), wIsHighPriority CHAR(1), wAdviceStatus VARCHAR(20), wContent NVARCHAR(2000), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT
+			RowID BIGINT, wAim NVARCHAR(200), wDate DATE, wAgentCodeIn VARCHAR(14), wReceivedBy BIGINT, wReceivedDeptCd VARCHAR(30), wType VARCHAR(30), wSubType VARCHAR(30), wIsHighPriority CHAR(1), wAdviceStatus VARCHAR(20), wContent NVARCHAR(2000), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT,wRefNo VARCHAR(30)
 		);
 	    
         BEGIN TRY		    
@@ -49,6 +49,10 @@ AS
 
             IF @pActionType = 'I'
                 BEGIN
+                    IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeAdviceRefNo') AND type = 'SO') BEGIN
+                                CREATE SEQUENCE seqeAdviceRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                            END
+
 				-- Set RowID by Sequence
                     UPDATE  #sDataSet_SetAdvice
                     SET     RowID = 0;
@@ -58,9 +62,10 @@ AS
                         BEGIN
                             EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
                                 @sRowID OUTPUT;
-					
+
                             UPDATE  #sDataSet_SetAdvice
-                            SET     RowID = @sRowID
+                            SET     RowID = @sRowID,
+                                    wRefNo = 'AD' + FORMAT(NEXT VALUE FOR dbo.seqeAdviceRefNo, '0000000')
                             WHERE   wRowNum = @sRuningIndex;
                             SET @sRuningIndex = @sRuningIndex + 1;
                         END;    		        
@@ -83,7 +88,8 @@ AS
                               wCrtDt ,
                               wCrtBy ,
                               wUpdDt ,
-                              wUpdBy 
+                              wUpdBy ,
+                              wRefNo
 							)
                             SELECT
 								-- PRINT [dbo].[fnGetAllFieldNameInTable]('eAdvice', '', 'N', '', 'Y', 's')
@@ -100,9 +106,10 @@ AS
                                     wContent = s.wContent ,
                                     wStatus = s.wStatus ,
                                     wCrtDt = dbo.fnUTC8Now() ,
-                                    wCrtBy = s.wCrtBy ,
+                                    wCrtBy = s.wUpdBy ,
                                     wUpdDt = dbo.fnUTC8Now() ,
-                                    wUpdBy = s.wUpdBy
+                                    wUpdBy = s.wUpdBy,
+                                    wRefNo=s.wRefNo
                             FROM    #sDataSet_SetAdvice s;
                 END;
             ELSE
@@ -124,7 +131,8 @@ AS
                                 --wCrtDt = tmp.wCrtDt ,
                                 --wCrtBy = tmp.wCrtBy ,
                                 wUpdDt = dbo.fnUTC8Now() ,
-                                wUpdBy = tmp.wUpdBy
+                                wUpdBy = tmp.wUpdBy,
+                                wRefNo=tmp.wRefNo
                         FROM    dbo.eAdvice AS d
                                 INNER JOIN #sDataSet_SetAdvice tmp ON d.RowID = tmp.RowID
                         WHERE   d.RowID = tmp.RowID;
@@ -137,6 +145,22 @@ AS
                             FROM    dbo.eAdvice d
                                     INNER JOIN #sDataSet_SetAdvice t ON d.RowID = t.RowID;
                         END;
+
+            -- 【Calendar】-->【Mary】
+            IF EXISTS (SELECT 1 FROM #sDataSet_SetAdvice WHERE ISNULL(RowID, 0) > 0) 
+            BEGIN
+                DECLARE c_Advice CURSOR FOR SELECT RowID FROM #sDataSet_SetAdvice WHERE ISNULL(RowID, 0) > 0;
+                OPEN c_Advice;
+                FETCH NEXT FROM c_Advice INTO @sRowID
+                WHILE @@fetch_status = 0
+                BEGIN
+                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eAdvice';
+
+                    FETCH NEXT FROM c_Advice INTO @sRowID;
+                END;
+                CLOSE c_Advice;
+                DEALLOCATE c_Advice;
+            END;
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

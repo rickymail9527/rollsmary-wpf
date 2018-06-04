@@ -9,528 +9,131 @@
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries />
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-            </ResourceDictionary>
-        </DockPanel.Resources>
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+        <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
+    </local:BaseCore.Resources>
 
-        <TextBlock
-            DockPanel.Dock="Top"
-            Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.txtFerryBooking}" />
-        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
-        <StackPanel DockPanel.Dock="Bottom">
-            <uc:UcPagerView
-                x:Name="pvBookingFerry"
-                HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}" />
-        </StackPanel>
-        <AdornerDecorator>
-            <DockPanel>
-                <b:ListViewEx
-                    x:Name="lvBookingFerry"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"
-                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                    b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
-                    b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
-                    b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
-                    b:GridViewSort.PagerObj="{Binding ElementName=lvBookingFerry}"
-                    ContextMenu="{StaticResource Template_ContextMenu_All}"
-                    ItemsSource="{Binding BookingFerryData}"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                    SelectionMode="Single"
-                    Tag="BookingFerryData">
-                    <b:ListViewEx.View>
-                        <GridView>
-                            <GridViewColumn Header="">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button
-                                                Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                            <Button
-                                                Command="{Binding Path=DataContext.removeBookingFerry, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                IsEnabled="False"
-                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
-                                            <Button
-                                                Command="{Binding Path=DataContext.sendSMS, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_SMS}" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  預訂編號  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryRefNo}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wRefNo}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  扣數日期  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryDebitDt}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  扣數櫃台  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryDebitServiceCounterName}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wDebitServiceCounterName}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  扣數戶口  -->
-                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtQueryAgentCode_Display}" />
-                            <!--  扣數戶口名稱  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryAgentCodeByName}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wAgentCodeByName}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  使用戶口  -->
-                            <GridViewColumn CellTemplate="{StaticResource Template_ReqAgentCodeIn}" Header="{x:Static lang:Lang.txtQueryReqAgentCode_Display}" />
-                            <!--  使用戶口名稱  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryReqAgentCodeByName}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wReqAgentCodeByName}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  代訂人  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryAsstBooker}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wAsstBooker}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  代訂人電話  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryAssBookerTel}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wAssBookerTel}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  單號/確認號  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryOrderNo}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wOrderNo}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  供應商  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryTravelAgencyRidByName}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wTravelAgencyRidByName}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  船票類型  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryTicketType}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wTicketType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_TYPE'}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  航線  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryRoute}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wRoute}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  航班時間  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryDepartDt}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wDepartDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  艙等  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryClassCd}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wClassCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_CLASS'}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  單價  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryUnitAmt}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wUnitAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  數量  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryQuantity}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wQuantity}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  總值  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryTotalAmt}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  付款方式  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryPaymentMethod}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE'}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  備註  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock
-                                            Width="200"
-                                            Text="{Binding wRemark}"
-                                            TextWrapping="Wrap">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  取票地點  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryTicCollPointByName}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wTicCollPointByName}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  已取票  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsCollected}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wIsCollected}" IsEnabled="False">
-                                            <CheckBox.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </CheckBox.InputBindings>
-                                        </CheckBox>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  消費按金  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryDepositAmt}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wDepositAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  要求部門  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryReqDepartment}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wReqDepartment, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  要求同事  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wReqUserRidByCName}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  跟進部門  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wDeptFollwedCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  跟進同事  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryStaffFollwedRidByCName}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wStaffFollwedRidByCName}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  經手人  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryUpdByCName}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wUpdByCName}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  經手日期  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryUpdDt}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  申請豁免  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryWaived}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wWaived, Converter={convert:BoolYNConverter}}" IsEnabled="False">
-                                            <CheckBox.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </CheckBox.InputBindings>
-                                        </CheckBox>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  狀態  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryBookingStatus}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_STATUS'}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  活動代碼  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryEventCodeByName}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding wEventCodeByName}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
-                                                    Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Gesture="LeftDoubleClick" />
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                        </GridView>
-                    </b:ListViewEx.View>
-                </b:ListViewEx>
-            </DockPanel>
-        </AdornerDecorator>
-    </DockPanel>
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.txtFerryBooking}" />
+            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
+            <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" />
+            <b:ListViewEx
+                x:Name="lvBookingFerry"
+                b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
+                b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
+                b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
+                b:GridViewSort.PagerObj="{Binding ElementName=lvBookingFerry}"
+                ContextMenu="{StaticResource Template_ContextMenu_All}"
+                ItemsSource="{Binding BookingFerryLst}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                SelectionMode="Single">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Command="{Binding Path=DataContext.EditBookingFerryCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        <Button
+                                            Command="{Binding Path=DataContext.RemoveBookingFerryCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            IsEnabled="False"
+                                            Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                        <Button Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_SMS}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--  預訂編號  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryRefNo}" DisplayMemberBinding="{Binding wRefNo}" />
+                        <!--  扣數日期  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryDebitDt}" DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                        <!--  扣數櫃台  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryDebitServiceCounterName}" DisplayMemberBinding="{Binding wDebitServiceCounterName}" />
+                        <!--  扣數戶口  -->
+                        <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtQueryAgentCode_Display}" />
+                        <!--  扣數戶口名稱  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryAgentCodeByName}" DisplayMemberBinding="{Binding wAgentCodeByName}" />
+                        <!--  使用戶口  -->
+                        <GridViewColumn CellTemplate="{StaticResource Template_ReqAgentCodeIn}" Header="{x:Static lang:Lang.txtQueryReqAgentCode_Display}" />
+                        <!--  使用戶口名稱  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryReqAgentCodeByName}" DisplayMemberBinding="{Binding wReqAgentCodeByName}" />
+                        <!--  代訂人  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryAsstBooker}" DisplayMemberBinding="{Binding wAsstBooker}" />
+                        <!--  代訂人電話  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryAssBookerTel}" DisplayMemberBinding="{Binding wAssBookerTel}" />
+                        <!--  單號/確認號  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryOrderNo}" DisplayMemberBinding="{Binding wOrderNo}" />
+                        <!--  供應商  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryTravelAgencyRidByName}" DisplayMemberBinding="{Binding wTravelAgencyRidByName}" />
+                        <!--  船票類型  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryTicketType}" DisplayMemberBinding="{Binding wTicketType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_TICKET_TYPE'}" />
+                        <!--  航線  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryRoute}" DisplayMemberBinding="{Binding wRoute}" />
+                        <!--  航班時間  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryDepartDt}" DisplayMemberBinding="{Binding wDepartDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}, Converter={StaticResource CRMInputDatetimeConverter}}" />
+                        <!--  艙等  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryClassCd}" DisplayMemberBinding="{Binding wClassCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_CLASS'}" />
+                        <!--  單價  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryUnitAmt}" DisplayMemberBinding="{Binding wUnitAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        <!--  數量  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryQuantity}" DisplayMemberBinding="{Binding wQuantity}" />
+                        <!--  總值  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryTotalAmt}" DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        <!--  付款方式  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryPaymentMethod}" DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PAYMENT_TYPE'}" />
+                        <!--  備註  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Width="300" TextWrapping="Wrap" Text="{Binding wRemark}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--  取票地點  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryTicCollPointByName}" DisplayMemberBinding="{Binding wTicCollPointByName}" />
+                        <!--  已取票  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsCollected}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsEnabled="False" IsChecked="{Binding wIsCollected}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--  消費按金  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryDepositAmt}" DisplayMemberBinding="{Binding wDepositAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        <!--  要求部門  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryReqDepartment}" DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" />
+                        <!--  要求同事  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryReqUserRidByCName}" DisplayMemberBinding="{Binding wReqUserRidByCName}" />
+                        <!--  跟進部門  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryDeptFollwedCd}" DisplayMemberBinding="{Binding wDeptFollwedCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" />
+                        <!--  跟進同事  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryStaffFollwedRidByCName}" DisplayMemberBinding="{Binding wStaffFollwedRidByCName}" />
+                        <!--  經手人  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryUpdByCName}" DisplayMemberBinding="{Binding wUpdByCName}" />
+                        <!--  經手日期  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryUpdDt}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}, Converter={StaticResource InputDatetimeConverter}}" />
+                        <!--  申請豁免  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryWaived}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox  IsEnabled="False" IsChecked="{Binding wWaived, Converter={convert:BoolYNConverter}}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--  狀態  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryBookingStatus}" DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='FERRY_STATUS'}" />
+                        <!--  活動代碼  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryEventCodeByName}" DisplayMemberBinding="{Binding wEventCodeByName}" />
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </DockPanel>
+    </AdornerDecorator>
 </local:BaseCore>

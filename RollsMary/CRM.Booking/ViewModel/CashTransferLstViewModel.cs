@@ -148,7 +148,8 @@ namespace CRM.Booking.ViewModel {
             Set_CommandEnable(CommandLst.DelCommand, false);
 
             GetFilterResult(true);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadData();
             base.Preload();
         }
 
@@ -159,23 +160,19 @@ namespace CRM.Booking.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
             CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
-            GetFilterResult(false);
-            LoadData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
+            __spvm?.Reset();
 
-            GetFilterResult(true);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
         public override void Run_SearchCommand() {
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __ucPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -194,7 +191,12 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }
@@ -210,7 +212,8 @@ namespace CRM.Booking.ViewModel {
                     pCashTransferStatus = __statusKey,
                     pLangCd = LoginInfo.wUsrSysLang,
                     pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize
+                    pPageSize = UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetCashTransferLstRp _u = await __repository.GetCashTransferLstAsync(_rt);
                 CashTransferLstData = new DataList<GetCashTransferLstResult>();
@@ -242,13 +245,13 @@ namespace CRM.Booking.ViewModel {
                             } else if (_sort.IndexOf("|wIsAuthorized|") == 0) {
                                 _lst = _lst.OrderBy(s => s.wIsAuthorized).ToList();
                             } else if (_sort.IndexOf("|wCurrCd_DESC|") == 0) {
-                                _lst = _lst.OrderByDescending(s => s.wCurrCd).ToList();
+                                _lst = _lst.OrderByDescending(s => s.wInCurrCd).ToList();
                             } else if (_sort.IndexOf("|wCurrCd|") == 0) {
-                                _lst = _lst.OrderBy(s => s.wCurrCd).ToList();
+                                _lst = _lst.OrderBy(s => s.wInCurrCd).ToList();
                             } else if (_sort.IndexOf("|wAmount_DESC|") == 0) {
-                                _lst = _lst.OrderByDescending(s => s.wAmount).ToList();
+                                _lst = _lst.OrderByDescending(s => s.wInAmount).ToList();
                             } else if (_sort.IndexOf("|wAmount|") == 0) {
-                                _lst = _lst.OrderBy(s => s.wAmount).ToList();
+                                _lst = _lst.OrderBy(s => s.wInAmount).ToList();
                             } else if (_sort.IndexOf("|wRemark_DESC|") == 0) {
                                 _lst = _lst.OrderByDescending(s => s.wRemark).ToList();
                             } else if (_sort.IndexOf("|wRemark|") == 0) {
@@ -297,7 +300,7 @@ namespace CRM.Booking.ViewModel {
                 bool _rtnResult = false;
                 GetCashTransferLstResult _result = pRecord;
                 BaseRepository _repository = new BaseRepository();
-                GetTransferAllTranRp _rp = await _repository.GetTransferAllTranAsync(new GetByGUIDRt() { pGuid = _result.wTransferGUID });
+                GetTransferAllTranRp _rp = await _repository.GetTransferAllTranAsync(new GetByGUIDRt() { pGuid = _result.wTransferGUID, bIp = LoginInfo.wCurrentIp });
 
                 if (_rp.wRecordCount > 0) {
                     _rtnResult = CreatePopup(typeof(PopupTransferAllTranView), "Pop_TransferAllTran", new ModelBase() { bData = new DataList<GetTransferAllTranResult>(_rp.wLst), bGuid = _result.wTransferGUID, bType = "CENTRE", bFunctionCd = FunctionCd }, true);
@@ -321,6 +324,7 @@ namespace CRM.Booking.ViewModel {
                         _rt.pType = "CENTRE";
                         _rt.pRemark = _rollbackRemark;
                         _rt.bNonceToken = __nonceGuid;
+                        _rt.bIp = LoginInfo.wCurrentIp;
 
                         SetCashTransferRp _u = await __repository.SetCashTransferAsync(_rt);
 
@@ -385,9 +389,16 @@ namespace CRM.Booking.ViewModel {
                 wInAgentCodeIn = pRecord.wInAgentCodeIn,
                 wOutAgentCodeIn = pRecord.wOutAgentCodeIn,
                 wIsAuthorized = pRecord.wIsAuthorized,
-                wCurrCd = pRecord.wCurrCd,
-                wCurrRate = pRecord.wCurrRate,
-                wAmount = pRecord.wAmount,
+                wInCurrCd = pRecord.wInCurrCd,
+                wInCurrRate = pRecord.wInCurrRate,
+                wInAmount = pRecord.wInAmount,
+                wOutCurrCd = pRecord.wOutCurrCd,
+                wOutCurrRate = pRecord.wOutCurrRate,
+                wOutAmount = pRecord.wOutAmount,
+                wIsAutoAdjust = pRecord.wIsAutoAdjust,
+                wTranDt = pRecord.wTranDt,
+                wRollexCompNo = pRecord.wRollexCompNo,
+                wDepositor = pRecord.wDepositor,
                 wRemark = pRecord.wRemark,
                 wStatus = pRecord.wStatus,
                 wCashTransferStatus = pRecord.wCashTransferStatus,

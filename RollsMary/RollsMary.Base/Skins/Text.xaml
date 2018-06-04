@@ -1,27 +1,26 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Brush.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
-    <!--PointsToPixels points*(96.0/72.0)-->
+    <!--  PointsToPixels points*(96.0/72.0)  -->
 
     <!--
-    Points   Pixels        Points   Pixels        Points   Pixels
-    10	      13.33        20	      26.66        30	      40
-    11	      14.66        21	      28
-    12	      16           22	      29.33
-    13	      17.33        23	      30.66
-    14	      18.66        24	      32
-    15	      20           25	      33.33
-    16	      21.33        26	      34.66
-    17	      22.66        27	      36
-    18	      24           28	      37.33
-    19	      25.33        29	      38.66
+        Points   Pixels        Points   Pixels        Points   Pixels
+        10	      13.33        20	      26.66        30	      40
+        11	      14.66        21	      28
+        12	      16           22	      29.33
+        13	      17.33        23	      30.66
+        14	      18.66        24	      32
+        15	      20           25	      33.33
+        16	      21.33        26	      34.66
+        17	      22.66        27	      36
+        18	      24           28	      37.33
+        19	      25.33        29	      38.66
     -->
 
-    <!--New-->
+    <!--  New  -->
 
     <Style x:Key="TextStyle_ModuleHeader" TargetType="TextBlock">
         <Setter Property="FontSize" Value="28" />
@@ -107,12 +106,12 @@
         <Setter Property="Background" Value="Transparent" />
     </Style>
 
-    <!--New-->
+    <!--  New  -->
 
     <Style x:Key="Header1Style" TargetType="TextBlock">
         <Setter Property="FontSize" Value="37.33" />
         <Setter Property="Margin" Value="0,5" />
-        <Setter Property="Padding" Value="5, 0" />
+        <Setter Property="Padding" Value="5,0" />
         <Setter Property="Foreground" Value="#0c6ed3" />
     </Style>
 
@@ -121,7 +120,10 @@
         <Setter Property="Foreground" Value="{StaticResource InformationActionBrush}" />
     </Style>
 
-    <Style x:Key="Header2WithLinkStyle" TargetType="TextBlock" BasedOn="{StaticResource Header2Style}">
+    <Style
+        x:Key="Header2WithLinkStyle"
+        BasedOn="{StaticResource Header2Style}"
+        TargetType="TextBlock">
         <Setter Property="Cursor" Value="Hand" />
     </Style>
 
@@ -187,7 +189,10 @@
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>-->
 
-    <Style x:Key="CheckBoxTextStyle" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+    <Style
+        x:Key="CheckBoxTextStyle"
+        BasedOn="{StaticResource {x:Type CheckBox}}"
+        TargetType="CheckBox">
         <Setter Property="FontSize" Value="16" />
         <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
         <Setter Property="VerticalAlignment" Value="Center" />
@@ -209,11 +214,11 @@
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="FontWeight" Value="Bold" />
     </Style>
-    <!--CRM Bar-->
+    <!--  CRM Bar  -->
     <Style x:Key="TextStyle_CRMBarXSmallLabel" TargetType="TextBlock">
         <Setter Property="FontSize" Value="11" />
         <Setter Property="Foreground" Value="#436a93" />
-        <!--CornflowerBlue-->
+        <!--  CornflowerBlue  -->
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="Margin" Value="5,0,0,0" />
@@ -240,7 +245,7 @@
     <Style x:Key="TextStyle_CRMBarNormalLabel2" TargetType="TextBlock">
         <Setter Property="FontSize" Value="14" />
         <Setter Property="Foreground" Value="#436a93" />
-        <!--CornflowerBlue-->
+        <!--  CornflowerBlue  -->
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="Margin" Value="5,0,0,0" />
@@ -429,7 +434,7 @@
         <Setter Property="Margin" Value="10,0,0,0" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
-    
+
     <Style x:Key="TextBoxMultiple" TargetType="TextBox">
         <Setter Property="FontSize" Value="16" />
         <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
@@ -462,7 +467,7 @@
 
     <Style x:Key="TextStyle_CRMAgent_Data" TargetType="TextBlock">
         <!--<Setter Property="Width" Value="80" />-->
-        
+
         <Setter Property="FontSize" Value="14" />
         <Setter Property="Foreground" Value="#525a66" />
         <Setter Property="VerticalAlignment" Value="Center" />
@@ -506,6 +511,18 @@
         <Setter Property="Foreground" Value="#525a66" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+
+    <Style x:Key="FontAwesome">
+        <Setter Property="TextElement.FontFamily" Value="/Resources/fontawesome-webfont.ttf#FontAwesome" />
+        <Setter Property="TextElement.FontSize" Value="14" />
+        <Setter Property="TextBlock.TextAlignment" Value="Center" />
+        <Setter Property="TextBlock.VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="TextStyle_ModuleHeader_MD" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Foreground" Value="#0C6ED3" />
     </Style>
 
 </ResourceDictionary>

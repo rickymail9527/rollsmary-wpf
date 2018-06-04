@@ -2,6 +2,11 @@
 
 namespace RollsMary.Marketing.MarketingService {
     public partial class GetMDAgentFollowMovementDtlResult {
+
+        public string wCheckingStatus { get; set; }
+        public string wCheckingRemark { get; set; }
+
+
         public long? wNewTeamRid_org { get; set; }
         public long? wNewUsrRid_org { get; set; }
         public long? wNewIsMainInCharge_org { get; set; }

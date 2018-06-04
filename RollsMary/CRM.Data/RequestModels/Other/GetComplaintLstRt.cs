@@ -13,6 +13,10 @@ namespace CRM.Data.RequestModels.Other {
         [DataMember]
         public string pAgentCodeIn { get; set; }
         [DataMember]
+        public string pComplainCompNo { get; set; }
+        [DataMember]
+        public string pComplainDeptCd { get; set; }
+        [DataMember]
         public string pComplaintStatus { get; set; }
         [DataMember]
         public char? pStatus { get; set; }

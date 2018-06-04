@@ -120,7 +120,7 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-
+            SearchStr_Org = _spvm.GetSearchStr();
             __ucPagerVM.PageNum = 1;
 
             base.Run_SearchCommand();
@@ -203,8 +203,6 @@ namespace RollsMary.Settlement.ViewModel {
 
         private DataList<GetGroupMarkerSettleDtlResult> __SelectedGroupMarkerSettleDtlData = null;
         public DataList<GetGroupMarkerSettleDtlResult> SelectedGroupMarkerSettleDtlData { get { return __SelectedGroupMarkerSettleDtlData; } set { Set(() => SelectedGroupMarkerSettleDtlData, ref __SelectedGroupMarkerSettleDtlData, value); } }
-
-        private bool IsReGenerate = false;
 
         #region Function
         private async void Load_Data() {
@@ -343,8 +341,12 @@ namespace RollsMary.Settlement.ViewModel {
 
         public void OnReGenerateCommand() {
 
-            Check_ActionCodeProcess("GENERATE", new ModelBase() { bFunctionCd = ViewModelCode.CAPITALTRANG_SETTLE });
+            if (SearchPanelVM.UcDateVM.wYearMth.Length != 6) { //yyyyMM
+                ShowMessage(DialogType.Caution, Lang.statusPlsSelect + Lang.txtYearMth);
+                return;
+            }
 
+            Check_ActionCodeProcess("GENERATE", new ModelBase() { bFunctionCd = ViewModelCode.CAPITALTRANG_SETTLE });
         }
 
         public async void ReGenerate() {
@@ -437,7 +439,11 @@ namespace RollsMary.Settlement.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    Load_Data();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        Load_Data();
+                    }
                     break;
             }
         }

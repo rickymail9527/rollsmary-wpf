@@ -17,9 +17,7 @@
         public int wConfirmQty {
             get { return _wConfirmQty; }
             set {
-                if ((wOrgQty - value) >= 0 || wOrgQty == 0) {
-                   _wConfirmQty = System.Math.Abs(value);
-                }              
+                _wConfirmQty = value;
                 RaisePropertyChanged("wConfirmQty");
             }
         }

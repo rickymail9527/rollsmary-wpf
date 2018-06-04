@@ -1,18 +1,20 @@
 ﻿using CRM.Inventory.InventoryService;
+using RollsMary.Base.Service;
 using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace CRM.Inventory.Service {
     public class InventoryRepository : IInventoryRepository {
         private InventoryServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            //WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
+            //_certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
+            //_certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             InventoryServiceClient _client = new InventoryServiceClient(_certBaseBinding, ConnectionSet.CRM_InventoryEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<InventoryService.IInventoryService>.Configure(_client);
+            //Acs.Gz.ServiceModel.Proxy<InventoryService.IInventoryService>.Configure(_client);
+            //InventoryServiceClient _client = new InventoryServiceClient(SysInfo.WCF_BINDING);
+            RollsMary.Share.Utils.ConfigureCustomBinding<IInventoryService>(_client);
             return _client;
         }
 
@@ -355,6 +357,18 @@ namespace CRM.Inventory.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetStockAdjustmentLstAsync(GetStockAdjustmentLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetStockAdjustmentLstRp GetStockAdjustmentLst(GetStockAdjustmentLstRt GetStockAdjustmentLstRt) {
+            GetStockAdjustmentLstRp _rtn = new GetStockAdjustmentLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetStockAdjustmentLst(GetStockAdjustmentLstRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -776,6 +790,19 @@ namespace CRM.Inventory.Service {
             }
             return _rtn;
         }
+
+        public GetStockInventoryTotalLstRp GetStockInventoryTotalLst(GetStockInventoryTotalLstRt GetStockInventoryTotalLstRt) {
+            GetStockInventoryTotalLstRp _rtn = new GetStockInventoryTotalLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetStockInventoryTotalLst(GetStockInventoryTotalLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public GetPurchaseDtlLstByItemRp GetPurchaseDtlLstByItem(GetPurchaseDtlLstByItemRt GetPurchaseDtlLstByItemRt) {
             GetPurchaseDtlLstByItemRp _rtn = new GetPurchaseDtlLstByItemRp();
             using (var _client = CreateClient()) {

@@ -1486,5 +1486,167 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetTeamLst_ByUsrRp GetTeamLst_ByUsr(GetTeamLst_ByUsrRt pRt) {
+            GetTeamLst_ByUsrRp _rp = new GetTeamLst_ByUsrRp();
+            string _msg = string.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetTeamLst_ByUsr(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetTeamMemberLst_ByUsrRp GetTeamMemberLst_ByUsr(GetTeamMemberLst_ByUsrRt pRt) {
+            GetTeamMemberLst_ByUsrRp _rp = new GetTeamMemberLst_ByUsrRp();
+            string _msg = string.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetTeamMemberLst_ByUsr(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetTeamMember_ByUsrRp SetTeamMember_ByUsr(SetTeamMember_ByUsrRt pRt) {
+            SetTeamMember_ByUsrRp _rp = new SetTeamMember_ByUsrRp();
+            string _msg = string.Empty;
+            int? _ErrCode = 0;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.SetTeamMember_ByUsr(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _ErrCode;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetAgentCategoryLst_ByAgentCodeInRp GetAgentCategoryLst_ByAgentCodeIn(GetAgentCategoryLst_ByAgentCodeInRt pRt) {
+            GetAgentCategoryLst_ByAgentCodeInRp _rp = new GetAgentCategoryLst_ByAgentCodeInRp();
+            string _msg = string.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetAgentCategoryLst_ByAgentCodeIn(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
+
+
+
+        public GetCompanyPublicIPRp GetCompanyPublicIP(GetCompanyPublicIPRt pRt)
+        {
+            GetCompanyPublicIPRp _rp = new GetCompanyPublicIPRp();
+            string _msg = String.Empty;
+
+            try
+            {
+                MasterInfo _info = new MasterInfo();
+                _rp.wData = _info.GetCompanyPublicIPLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wData.Count;
+            }
+            catch (Exception _ex)
+            {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
+        public SetCompanyPublicIPRp SetCompanyPublicIP(SetCompanyPublicIPRt pRt)
+        {
+            SetCompanyPublicIPRp _rp = new SetCompanyPublicIPRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try
+            {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.SetCompanyPublicIPLst(pRt, ref _ErrCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _ErrCode;
+                _rp.wRecordCount = _rp.wLst.Count;
+            }
+            catch (Exception _ex)
+            {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetCompanyCoverageRp GetCompanyCoverage(GetCompanyCoverageRt pRt) {
+            GetCompanyCoverageRp _rp = new GetCompanyCoverageRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetCompanyCoverage(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetCompanyCoverageRp SetCompanyCoverage(SetCompanyCoverageRt pRt) {
+            SetCompanyCoverageRp _rp = new SetCompanyCoverageRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.SetCompanyCoverage(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetCompanyCoverageLstRp GetCompanyCoverageLst(GetCompanyCoverageLstRt pRt) {
+            GetCompanyCoverageLstRp _rtn = new GetCompanyCoverageLstRp();
+            string pMsg = string.Empty;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rtn.wLst = _info.GetCompanyCoverageLst(pRt, ref pMsg);
+                _rtn.wRecordCount = _rtn.wLst.Count;
+                _rtn.msg = pMsg;
+            } catch (Exception _ex) {
+                _rtn.wLst = null;
+                _rtn.msg = (_ex.Message ?? "") + (pMsg ?? "");
+            }
+            return _rtn;
+        }
     }
 }

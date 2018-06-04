@@ -32,8 +32,18 @@
                 DataContext="{Binding UcPagerVM}" />
         </StackPanel>
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-            <StackPanel Visibility="{Binding VisSearchPanelVM}">
-                <local:SearchPanelView d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" DataContext="{Binding SearchPanelVM}" />
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Visibility="{Binding VisSearchPanelVM}">
+                    <local:SearchPanelView d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" DataContext="{Binding SearchPanelVM}" />
+                </StackPanel>
+                <Border BorderBrush="#FFBBBBBB" BorderThickness="1" CornerRadius="4" Margin="5,0" Visibility="{Binding VisFunctionKey}">
+                    <StackPanel Margin="10">
+                        <TextBlock Text="{x:Static lang:Lang.txtAction}" FontSize="18"/>
+                        <Button Command="{Binding ImportCommand}" Content="{x:Static lang:Lang.txtImportData}" Padding="5" Margin="0,0,0,0" MinWidth="80" />
+                        <Button Command="{Binding ExportSampleCommand}" Content="{x:Static lang:Lang.txtExportSample}" Padding="5" Margin="0,2,0,0" MinWidth="80" />
+                        <!--<Button Command="{Binding ExportCommand}" Content="{x:Static lang:Lang.btnExportShiftUsrLst}" Padding="5" Margin="0,3,0,0" MinWidth="80" />-->
+                    </StackPanel>
+                </Border>
             </StackPanel>
             <StackPanel
                 MinWidth="500"
@@ -49,7 +59,7 @@
                         FormatString="HH:mm"
                         Value="{Binding MDAgentFollowMovementData.wCreateDate, Mode=TwoWay}" />
                 </StackPanel>-->
-                <StackPanel Orientation="Horizontal">
+                <!--<StackPanel Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtStatus}" />
                     <ComboBox
                         x:Name="cbStatus"
@@ -84,7 +94,7 @@
                         ItemsSource="{x:Static opt:MDAgentFollowApproveStatusOptLst.Options}"
                         SelectedValue="{Binding MDAgentFollowMovementData.wApproveStatus}"
                         SelectedValuePath="Key" />
-                </StackPanel>
+                </StackPanel>-->
             </StackPanel>
         </StackPanel>
         <AdornerDecorator>
@@ -102,8 +112,8 @@
                     </i:EventTrigger>
                 </i:Interaction.Triggers>-->
                 <b:ListViewEx.View>
-                    <GridView>
-                        <GridViewColumn Header="{x:Static lang:Lang.global_btnAdd}">
+                   <GridView>
+                        <!--    <GridViewColumn Header="{x:Static lang:Lang.global_btnAdd}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button
@@ -113,9 +123,9 @@
                                         Style="{StaticResource ButtonStyle_ListView_Add}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                        </GridViewColumn>-->
 
-                        <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button
@@ -125,7 +135,7 @@
                                         Style="{StaticResource ButtonStyle_ListView_Del}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                        </GridViewColumn>-->
                         <GridViewColumn
                             b:GridViewSort.PropertyName="WAgentCode"
                             CellTemplate="{StaticResource Template_AgentCode}"
@@ -178,6 +188,14 @@
                                         ItemsSource="{x:Static opt:MDAgentFollowMainInChargeOptLst.Options}"
                                         SelectedValue="{Binding wIsMainInCharge}"
                                         SelectedValuePath="Key" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        
+                        <GridViewColumn Header="{x:Static lang:Lang.wRemark}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding wCheckingRemark}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

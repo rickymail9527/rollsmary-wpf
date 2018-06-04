@@ -82,6 +82,8 @@ namespace RollsMary.Core.Service {
 
         Task<GetIOURefNoRp> GetIOURefNo(GetIOURefNoRt pRt);
 
+        GetCRMBookingByBookingRefNoRp GetCRMBookingByBookingRefNo(GetCRMBookingByBookingRefNoRt pRt);
+
         Task<GetCustomerCountTelebetTranRp> GetCustomerCountTelebetTran(GetCustomerCountTelebetTranRt pRt);
 
         Task<GetTelebetV2TranCountRp> GetTelebetV2TranCount(GetTelebetV2TranCountRt pRt);

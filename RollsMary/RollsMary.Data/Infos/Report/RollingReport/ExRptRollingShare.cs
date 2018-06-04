@@ -23,6 +23,255 @@ namespace RollsMary.Data.Infos.Report.Rolling {
         }
 
         public byte[] ExportExcelReport() {
+            ReportInfo _info = new ReportInfo();
+            ///2018年1月1日開始合併澳門及馬尼拉股,統一變為集團股東
+            ///ON OFF FLAG ,  IS_ENABLE_COMPGROUP_ROLLINGSHARE="Y"時,用CompGroup
+            if (_info.GetIsEnableCompGroupRollingShare()) {
+                return CompGroupRollingShare_ExportExcelReport();
+            } else {
+                return MacauManilaRollingShare_ExportExcelReport();
+            }
+        }
+        /// <summary>
+        /// 2018年1月1日開始合併澳門及馬尼拉股,統一變為集團股東
+        /// </summary>
+        /// <returns></returns>
+        public byte[] CompGroupRollingShare_ExportExcelReport() {
+            int _sBase = 10000;
+
+            if (__valCollect["pDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pDate"].ToString());
+            if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
+
+            string _templatePath = __currDirectory + "ExcelTemplate\\AtRptRollingShare_CompGroupTemp.xlsx";
+            ReportInfo _info = new ReportInfo();
+            try {
+                List<GetRptRollingShareResult> _lst = new List<GetRptRollingShareResult>();
+
+                _lst = _info.GetRptRollingShare(pTDate, pLineGrp).ToList<GetRptRollingShareResult>();
+
+                __excel = ExcelFile.Load(_templatePath);
+                ExcelWorksheet _ws = __excel.Worksheets[0];
+                _ws.PrintOptions.Portrait = false;
+                //戶口開場資料查詢
+
+                _ws.Cells["A1"].Value = pTDate.Value.ToString(ConstantString.STR_DATE) + Lang.rRollingDesc;
+                _ws.Cells["K2"].Value = __compMainName;
+                _ws.Cells["M2"].Value = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE);
+
+                int _startRow = 7;
+                int _currRow = _startRow;
+
+
+                if (_lst.Count() > 0) {
+
+                    /*OP#14914
+                     集團股東
+                    1.合併澳門及馬尼拉股,統一變為集團股東
+                        (1) "澳門股東"由原來的港幣 1,000萬為一股,變為500萬一股(即原本一股, 變為兩股)
+                        (2)"馬尼拉股東"由原來的人民幣 500萬為一股轉為一股港幣500萬
+                        (3)sms查詢要加多一個類型: 集團股東 SMS_SHAREROLLING_COMPANYGROUP
+                        (4) 修改spa.DailyRollingSMS
+                        (5) 修改[spq].[GetRptRollingShare]
+                    */
+
+                    foreach (GetRptRollingShareResult item in _lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).OrderBy(q => q.wShareGrp)) { //.OrderBy(q => q.wDate)
+                        //2017-12-25 股東轉碼 報表 COLUMN A 度個雙重身份可以唔出...因為得返集團股東
+                        //if (item.wShareType == "MIX") {
+                        //    _ws.Cells["A" + _currRow].Value = "*";
+                        //}
+
+                        _ws.Cells["A" + _currRow].Value = item.wShareGrp;
+                        _ws.Cells["B" + _currRow].Value = item.wAgentNo;
+                        _ws.Cells["C" + _currRow].Value = item.wAgentCName;
+
+                        _ws.Cells["D" + _currRow].Value = (double)(item.wGroupDailyRolling ?? 0) / _sBase;
+                        _ws.Cells["D" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                        _ws.Cells["E" + _currRow].Value = (double)(item.wGroupMthRolling ?? 0) / _sBase;
+                        _ws.Cells["E" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+
+                        _ws.Cells["F" + _currRow].Value = item.wGroupMthMultiple;
+
+                        if (Convert.ToDouble(item.wGroupMthMultiple) == 0) {
+                            _ws.Cells["F" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
+                        } else if (Convert.ToDouble(item.wGroupMthMultiple) < 6) {
+                            _ws.Cells["F" + _currRow].Style.Font.Color = Color.Red;
+                        }
+                        _ws.Cells["G" + _currRow].Value = (double)(item.wGroupShare ?? 0) / _sBase;
+                        _ws.Cells["G" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                        _ws.Cells["H" + _currRow].Value = item.wGroupLstMthMultiple;
+                        if (Convert.ToDouble(item.wGroupLstMthMultiple) == 0) {
+                            _ws.Cells["H" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
+                        } else if (Convert.ToDouble(item.wGroupLstMthMultiple) < 6) {
+                            _ws.Cells["H" + _currRow].Style.Font.Color = Color.Red;
+                        }
+                        _ws.Cells["I" + _currRow].Value = item.wGroupLstMthRanking ?? 0;
+                        //if ((item.wManilaLstMthRanking ?? 0) > 100) {
+                        //    _ws.Cells["J" + _currRow].Style.Font.Color = Color.Red;
+                        //}
+                        _ws.Cells["J" + _currRow].Value = item.wGroupLstTwoMthMultiple;
+                        if (Convert.ToDouble(item.wGroupLstTwoMthMultiple) == 0) {
+                            _ws.Cells["J" + _currRow].Style.FillPattern.SetSolid(ColorTranslator.FromHtml("#F2DCDB"));
+                        } else if (Convert.ToDouble(item.wGroupLstTwoMthMultiple) < 6) {
+                            _ws.Cells["J" + _currRow].Style.Font.Color = Color.Red;
+                        }
+
+                        _ws.Cells["K" + _currRow].Value = item.wGroupLstTwoMthRanking ?? 0;
+
+                        ////OP#15915  股東轉碼報表加入欄位 20180307
+                        _ws.Cells["L" + _currRow].Value = item.wOrgDividendsRate;
+                        _ws.Cells["L" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["M" + _currRow].Value = item.wDividendsRate;
+                        _ws.Cells["M" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["N" + _currRow].Value = item.wExtraBonusRate;
+                        _ws.Cells["N" + _currRow].Style.NumberFormat = "##0.00%";
+
+
+                        _ws.Cells["O" + _currRow].Value = item.wRealDividendsRate;
+                        _ws.Cells["O" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["P" + _currRow].Value = item.wGroupLstYearMthMultiple;
+                        //if ((item.wManilaLstTwoMthRanking ?? 0) > 100) {
+                        //    _ws.Cells["L" + _currRow].Style.Font.Color = Color.Red;
+                        //}
+
+                        _currRow++;
+                    }
+
+                    _currRow++;
+                    _ws.Cells["C" + _currRow].Value = Lang.txtSum;
+                    _ws.Cells["C" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["C" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["C" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+                    _ws.Cells["D" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupDailyRolling) ?? 0) / _sBase;
+                    _ws.Cells["D" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                    _ws.Cells["D" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["D" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["D" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+                    _ws.Cells["E" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupMthRolling) ?? 0) / _sBase;
+                    _ws.Cells["E" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                    _ws.Cells["E" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["E" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["E" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+
+                    _ws.Cells["F" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["F" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["F" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+                    _ws.Cells["G" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp == "" && (q.wShareType == "MIX" || q.wShareType == "MACAU" || q.wShareType == "MANLIA")).Sum(q => q.wGroupShare) ?? 0) / _sBase;
+                    _ws.Cells["G" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                    _ws.Cells["G" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["G" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["G" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+
+                    //外線
+                    _currRow = _currRow + 2;
+                    _ws.Cells["A" + _currRow].Value = Lang.txtOtherLineGrp;
+                    _ws.Cells["A" + _currRow].Style.Font.Weight = ExcelFont.BoldWeight;
+                    _currRow++;
+                    _ws.Cells["A" + _currRow].Value = _ws.Cells["A" + 6].Value;
+                    _ws.Cells["B" + _currRow].Value = _ws.Cells["D" + 6].Value;
+                    _ws.Cells["C" + _currRow].Value = _ws.Cells["E" + 6].Value;
+
+                    _currRow++;
+
+                    foreach (GetRptRollingShareResult item in _lst.Where(q => q.wLineGrp != "" && q.wShareType == "OTHER").OrderBy(q => q.wShareGrp)) { //.OrderBy(q => q.wDate)
+
+                        _ws.Cells["A" + _currRow].Value = item.wShareGrp;
+
+                        _ws.Cells["B" + _currRow].Value = (double)(item.wMacauDailyRolling ?? 0) / _sBase;
+                        _ws.Cells["B" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                        _ws.Cells["C" + _currRow].Value = (double)(item.wMacauMthRolling ?? 0) / _sBase;
+                        _ws.Cells["C" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+
+                        _currRow++;
+                    }
+
+                    _currRow++;
+                    _ws.Cells["A" + _currRow].Value = Lang.txtSum;
+                    _ws.Cells["A" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["A" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["A" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+                    _ws.Cells["B" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp != "" && q.wShareType == "OTHER").Sum(q => q.wMacauDailyRolling) ?? 0) / _sBase;
+                    _ws.Cells["B" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                    _ws.Cells["B" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["B" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["B" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+                    _ws.Cells["C" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp != "" && q.wShareType == "OTHER").Sum(q => q.wMacauMthRolling) ?? 0) / _sBase;
+                    _ws.Cells["C" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                    _ws.Cells["C" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["C" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["C" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+
+                    //雜線
+                    _currRow = _currRow + 2;
+                    _ws.Cells["A" + _currRow].Value = Lang.txtOtherMixLineGrp;
+                    _ws.Cells["A" + _currRow].Style.Font.Weight = ExcelFont.BoldWeight;
+                    _currRow++;
+                    _ws.Cells["A" + _currRow].Value = _ws.Cells["A" + 6].Value;
+                    _ws.Cells["B" + _currRow].Value = _ws.Cells["D" + 6].Value;
+                    _ws.Cells["C" + _currRow].Value = _ws.Cells["E" + 6].Value;
+
+                    _currRow++;
+
+                    foreach (GetRptRollingShareResult item in _lst.Where(q => q.wLineGrp != "" && q.wShareType == "OTHERMIX").OrderBy(q => q.wShareGrp)) { //.OrderBy(q => q.wDate)
+
+                        _ws.Cells["A" + _currRow].Value = item.wShareGrp;
+
+                        _ws.Cells["B" + _currRow].Value = (double)(item.wMacauDailyRolling ?? 0) / _sBase;
+                        _ws.Cells["B" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                        _ws.Cells["C" + _currRow].Value = (double)(item.wMacauMthRolling ?? 0) / _sBase;
+                        _ws.Cells["C" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+
+                        _currRow++;
+                    }
+
+                    _currRow++;
+                    _ws.Cells["A" + _currRow].Value = Lang.txtSum;
+                    _ws.Cells["A" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["A" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["A" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+                    _ws.Cells["B" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp != "" && q.wShareType == "OTHERMIX").Sum(q => q.wMacauDailyRolling) ?? 0) / _sBase;
+                    _ws.Cells["B" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                    _ws.Cells["B" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["B" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["B" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+                    _ws.Cells["C" + _currRow].Value = (double)(_lst.Where(q => q.wLineGrp != "" && q.wShareType == "OTHERMIX").Sum(q => q.wMacauMthRolling) ?? 0) / _sBase;
+                    _ws.Cells["C" + _currRow].Style.NumberFormat = "#,##0;-#,##0";
+                    _ws.Cells["C" + _currRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                    _ws.Cells["C" + _currRow].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                    _ws.Cells["C" + _currRow].Style.FillPattern.SetSolid(Color.LightGray);
+
+
+                } else {
+                    _ws.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
+                }
+
+                return ExportExcelStream(__excel);
+            } catch (Exception ex) {
+                AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
+            }
+
+            return __streamArr;
+        }
+
+
+
+        /// <summary>
+        /// 2018年1月1日開始合併澳門及馬尼拉股,統一變為集團股東,  以下是未修改前的版本,
+        /// </summary>
+        /// <returns></returns>
+        public byte[] MacauManilaRollingShare_ExportExcelReport() {
             int _sBase = 10000;
 
             if (__valCollect["pDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pDate"].ToString());
@@ -96,7 +345,21 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         }
 
                         _ws.Cells["N" + _currRow].Value = item.wMacauLstTwoMthRanking ?? 0;
-                        _ws.Cells["O" + _currRow].Value = item.wMacauLstYearMthMultiple;
+
+                        ////OP#15915  股東轉碼報表加入欄位 20180307
+                        _ws.Cells["O" + _currRow].Value = item.wOrgDividendsRate;
+                        _ws.Cells["O" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["P" + _currRow].Value = item.wDividendsRate;
+                        _ws.Cells["P" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["Q" + _currRow].Value = item.wExtraBonusRate;
+                        _ws.Cells["Q" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["R" + _currRow].Value = item.wRealDividendsRate;
+                        _ws.Cells["R" + _currRow].Style.NumberFormat = "##0.00%";
+
+                        _ws.Cells["S" + _currRow].Value = item.wMacauLstYearMthMultiple;
                         //if ((item.wMacauLstTwoMthRanking ?? 0) > 100) {
                         //    _ws.Cells["N" + _currRow].Style.Font.Color = Color.Red;
                         //}

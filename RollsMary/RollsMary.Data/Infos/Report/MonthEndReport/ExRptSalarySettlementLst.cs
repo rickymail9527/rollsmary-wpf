@@ -138,13 +138,13 @@ namespace RollsMary.Data.Infos.Report {
 
 
                             //_sheet.Columns[40].InsertCopy(currCommCount, _sheet.Columns[40]);
-                            int _reCord = 41;
+                            int _reCord = 42;
                             for (int i = 0; i < currCommCount; i++) {
                                 _sheet.Cells[3, _reCord].Value = _sheet.Cells["AO4"].Value;
                                 _reCord += 1;
                             }
-                            int _iStartCol = 41;
-                            int _iCol = 40;
+                            int _iStartCol = 42;
+                            int _iCol = 41;
                             foreach (var _data in _dataCommLst.GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {
                                 _sheet.Cells[3, _iCol + 1].Value = Lang.txtCutoffTotal + "(" + _data.wCurrCode + ")";
                                 _iCol++;
@@ -192,39 +192,41 @@ namespace RollsMary.Data.Infos.Report {
                                 cr["L"].Value = _rec.wCI_Comm;
                                 //總佣金
                                 cr["M"].Value = _rec.wC_Comm + _rec.wMI_Comm + _rec.wS_Comm + _rec.wI_Comm + _rec.wCI_Comm;
-                                cr["N"].Value = _rec.wCurPointAmt_Share;
-                                cr["O"].Value = _rec.wCurPointAmt_NonShare;
-                                cr["P"].Value = _rec.wBonusPointAmt;
-                                cr["Q"].Value = _rec.wMthIntPointAmt;
-                                cr["R"].Value = _rec.wCurTotDrink;
-                                cr["S"].Value = _rec.wLineGrp + "線";
-                                cr["T"].Value = _rec.wBFPointAmt_Share;
-                                cr["U"].Value = _rec.wBFPointAmt_NonShare;
-                                cr["V"].Value = _rec.wBFDrink;
-                                cr["W"].Value = _rec.wUsedPointAmt_Share;
-                                cr["X"].Value = _rec.wUsedPointAmt_NonShare;
-                                cr["Y"].Value = _rec.wUsedBonusPointAmt;
-                                cr["Z"].Value = _rec.wUsedMthIntPointAmt;
+                                //禮遇金
+                                cr["N"].Value = _rec.wRewards_Comm;
+                                cr["O"].Value = _rec.wCurPointAmt_Share;
+                                cr["P"].Value = _rec.wCurPointAmt_NonShare;
+                                cr["Q"].Value = _rec.wBonusPointAmt;
+                                cr["R"].Value = _rec.wMthIntPointAmt;
+                                cr["S"].Value = _rec.wCurTotDrink;
+                                cr["T"].Value = _rec.wLineGrp + "線";
+                                cr["U"].Value = _rec.wBFPointAmt_Share;
+                                cr["V"].Value = _rec.wBFPointAmt_NonShare;
+                                cr["W"].Value = _rec.wBFDrink;
+                                cr["X"].Value = _rec.wUsedPointAmt_Share;
+                                cr["Y"].Value = _rec.wUsedPointAmt_NonShare;
+                                cr["Z"].Value = _rec.wUsedBonusPointAmt;
 
-                                cr["AA"].Value = _rec.wCurTotExp;
-                                cr["AB"].Value = _rec.wCurTotExp_Card;
-                                cr["AC"].Value = _rec.wDrinkRemain;
-                                cr["AD"].Value = _rec.wExpRemain;
-                                cr["AE"].Value = _rec.wBFExp;
-                                cr["AF"].Value = _rec.wBFExpDeduct;
-                                cr["AG"].Value = _rec.wDrinkToCash;
-                                cr["AH"].Value = _rec.wDrinkToCashPoint;
-                                cr["AI"].Value = _rec.wDrinkToCashComm;
-                                cr["AJ"].Value = _rec.wDrinkToCashRate;
-                                cr["AK"].Value = _rec.wBFPenalty;
-                                cr["AL"].Value = _rec.wPenaltyDeduct;
-                                cr["AM"].Value = _rec.wCurTotDrinkRemain_Share;
-                                cr["AN"].Value = _rec.wCurTotDrinkRemain_NonShare;
+                                cr["AA"].Value = _rec.wUsedMthIntPointAmt;
+                                cr["AB"].Value = _rec.wCurTotExp;
+                                cr["AC"].Value = _rec.wCurTotExp_Card;
+                                cr["AD"].Value = _rec.wDrinkRemain;
+                                cr["AE"].Value = _rec.wExpRemain;
+                                cr["AF"].Value = _rec.wBFExp;
+                                cr["AG"].Value = _rec.wBFExpDeduct;
+                                cr["AH"].Value = _rec.wDrinkToCash;
+                                cr["AI"].Value = _rec.wDrinkToCashPoint;
+                                cr["AJ"].Value = _rec.wDrinkToCashComm;
+                                cr["AK"].Value = _rec.wDrinkToCashRate;
+                                cr["AL"].Value = _rec.wBFPenalty;
+                                cr["AM"].Value = _rec.wPenaltyDeduct;
+                                cr["AN"].Value = _rec.wCurTotDrinkRemain_Share;
+                                cr["AO"].Value = _rec.wCurTotDrinkRemain_NonShare;
 
                                 if (_locationGrp == "mac01") {
-                                    _sheet.Columns["AO"].Hidden = true;
+                                    _sheet.Columns["AP"].Hidden = true;
                                 }
-                                cr["AO"].Value = (_rec.wCommissionCutoffHKD == null) ? "" : "Y";
+                                cr["AP"].Value = (_rec.wCommissionCutoffHKD == null) ? "" : "Y";
 
                                 for (int i = 0; i <= currCommCount - 1; i++) {
                                     foreach (var _data in _dataCommLst.GroupBy(p => new { p.wCurrCode }).Select(a => a.First())) {

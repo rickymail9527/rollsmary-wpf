@@ -1,5 +1,4 @@
-﻿
-CREATE PROCEDURE [spq].[GetStockSalesItemLstByItem]
+﻿CREATE PROCEDURE [spq].[GetStockSalesItemLstByItem]
     @pWarehouseRid BIGINT ,
     @pItemRid BIGINT ,
     @pAgentCodeIn VARCHAR(14) ,
@@ -7,12 +6,12 @@ CREATE PROCEDURE [spq].[GetStockSalesItemLstByItem]
 AS
     BEGIN
         SET NOCOUNT ON;	  	
-				
+                
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT; 
-			
-		----------result set-----------
-		/*
+            
+        ----------result set-----------
+        /*
         DECLARE @sResultSet TABLE
             (
               RowID BIGINT NOT NULL ,
@@ -23,6 +22,7 @@ AS
               wQty INT NOT NULL ,
               wRunningTotalQty INT NULL ,
               wCost NUMERIC NOT NULL ,
+              wUnitCost NUMERIC NOT NULL ,
               wCurrCode CHAR(3) NOT NULL ,
               wCurrRate NUMERIC NOT NULL ,
               wStatus CHAR(1) NOT NULL ,
@@ -31,11 +31,11 @@ AS
         SELECT  *
         FROM    @sResultSet;
         RETURN;
-		*/
-		---------end result set--------			        
+        */
+        ---------end result set--------			        
 
         DECLARE @sLastRowNum AS INT;
-	
+    
         SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
         SET @pQty = ISNULL(@pQty, 0);
 
@@ -45,8 +45,9 @@ AS
                 p.wLotNo ,
                 p.wBatchNo ,
                 si.wQty ,
-                SUM(si.wQty - si.wOnHoldQty) OVER ( ORDER BY p.wAgentCodeIn DESC, p.wUpdDt ASC ROWS UNBOUNDED PRECEDING ) AS wRunningTotalQty ,
-                p.wCost ,
+                wRunningTotalQty=SUM(CASE WHEN si.wQty<=0 THEN 0 ELSE si.wQty END) OVER ( ORDER BY p.wAgentCodeIn DESC, p.wUpdDt ASC ROWS UNBOUNDED PRECEDING ),
+                p.wCost ,--采购总成本
+                dtl.wUnitCost,--每个货品成本
                 p.wCurrCode ,
                 p.wCurrRate ,
                 si.wStatus ,
@@ -54,33 +55,30 @@ AS
         INTO    #sDataSet_GetStockSalesItemLstByItem
         FROM    dbo.eStockInventory si
                 LEFT JOIN dbo.ePurchase p ON p.RowID = si.wPurchaseRid
+                LEFT JOIN dbo.ePurchaseDtl dtl ON p.RowID=dtl.wPurchaseRid AND si.wItemRid=dtl.wItemRid
         WHERE   si.wWarehouseRid = @pWarehouseRid
                 AND si.wItemRid = @pItemRid
+                AND si.wStatus ='A'
                 AND ( p.wAgentCodeIn = @pAgentCodeIn		-- 只有客人預訂 / 一般銷售, 但採購Stock數是分開, 即街客不可拿取客人預訂D貨
                 --      OR @pAgentCodeIn = ''
                       );
-
-        --SELECT  *
-        --FROM    #sDataSet_GetStockSalesItemLstByItem;
-
+					  
         SELECT  ssi.RowID ,
                 ssi.wRowNum ,
                 ssi.wPurchaseRid ,
                 ssi.wLotNo ,
-				ssi.wBatchNo ,
+                ssi.wBatchNo ,
                 ssi.wQty ,
-                ssi.wRunningTotalQty ,
+                ssi.wRunningTotalQty,
                 ssi.wCost ,
+                ssi.wUnitCost,
                 ssi.wCurrCode ,
                 ssi.wCurrRate ,
                 ssi.wStatus ,
                 CAST('N' AS CHAR(1)) AS RecordState
         INTO    #sDataSet_GetStockSalesItemLstByItem_Result
         FROM    #sDataSet_GetStockSalesItemLstByItem ssi
-        WHERE   ssi.wRunningTotalQty < @pQty;
-
-        --SELECT  *
-        --FROM    #sDataSet_GetStockSalesItemLstByItem_Result;
+        WHERE   ssi.wRunningTotalQty < @pQty 
 
         SET @sLastRowNum = ISNULL(( SELECT  MAX(wRowNum)
                                     FROM    #sDataSet_GetStockSalesItemLstByItem_Result
@@ -95,23 +93,25 @@ AS
                           wRowNum ,
                           wPurchaseRid ,
                           wLotNo ,
-						  wBatchNo ,
+                          wBatchNo ,
                           wQty ,
                           wRunningTotalQty ,
                           wCost ,
+                          wUnitCost,
                           wCurrCode ,
                           wCurrRate ,
                           wStatus ,
                           RecordState
-			            )
+                        )
                         SELECT  ssi.RowID ,
                                 ssi.wRowNum ,
                                 ssi.wPurchaseRid ,
                                 ssi.wLotNo ,
-								ssi.wBatchNo ,
+                                ssi.wBatchNo ,
                                 ssi.wQty - ( ssi.wRunningTotalQty - @pQty ) AS wQty ,
                                 ssi.wRunningTotalQty ,
                                 ssi.wCost ,
+                                ssi.wUnitCost,
                                 ssi.wCurrCode ,
                                 ssi.wCurrRate ,
                                 ssi.wStatus ,
@@ -120,23 +120,21 @@ AS
                         WHERE   ssi.wRowNum = @sLastRowNum;
             END;
 
-        --SELECT  @sLastRowNum AS sLastRowNum;
-        --SELECT  *
-        --FROM    #sDataSet_GetStockSalesItemLstByItem_Result;
-
         SELECT  ssi.RowID ,
                 ssi.wRowNum ,
                 ssi.wPurchaseRid ,
                 ssi.wLotNo ,
-				ssi.wBatchNo ,
+                ssi.wBatchNo ,
                 ssi.wQty ,
                 ssi.wRunningTotalQty ,
                 ssi.wCost ,
+                ssi.wUnitCost,
                 ssi.wCurrCode ,
                 ssi.wCurrRate ,
                 ssi.wStatus ,
                 CAST('N' AS CHAR(1)) AS RecordState
-        FROM    #sDataSet_GetStockSalesItemLstByItem_Result ssi;
+        FROM    #sDataSet_GetStockSalesItemLstByItem_Result ssi
+        WHERE  ssi.wQty > 0; ---如果wQty<=0 则不需要读出来了，该批次号已经用完了
 
         IF OBJECT_ID('tempdb..#sDataSet_GetStockSalesItemLstByItem') IS NOT NULL
             DROP TABLE #sDataSet_GetStockSalesItemLstByItem;    

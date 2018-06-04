@@ -1,4 +1,6 @@
-﻿namespace CRM.Share.Model {
+﻿using System;
+
+namespace CRM.Share.Model {
 
     public class UcStrCounterAndAccountModel {
         public long pDebitCounterRid { get; set; }
@@ -38,5 +40,7 @@
         public long pStaffFollwedRid { get; set; }
 
         public decimal pDepositAmt { get; set; }
+
+        public DateTime? pDepositDebitDate { get; set; }
     }
 }

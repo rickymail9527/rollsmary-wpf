@@ -41,11 +41,12 @@ AS
                 b.wStaffTelephone ,
                 b.wOwnerAuthTelephone ,
                 b.wDepositAmt ,
-                b.wGiftReasonCd
+                b.wGiftReasonCd,
+                b.wDepositDebitDt, -- 按金扣數日期
+                b.wBookingStatus,
+                b.wCoordinator,
+                b.wIsUser,
+                b.wUser
         FROM    dbo.eBooking b
-        WHERE   ( @pBookingId = 0
-                  OR @pBookingId IS NULL
-                  OR @pBookingId = b.RowID
-                );
-
+        WHERE   @pBookingId = b.RowID
     END;

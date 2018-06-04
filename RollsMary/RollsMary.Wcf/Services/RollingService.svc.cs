@@ -1,9 +1,11 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Data;
+using RollsMary.Data.DataContext.RollingContext;
 using RollsMary.Data.Infos.Rolling;
 using RollsMary.Data.RequestModels.Rolling;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using RollsMary.Share.Models;
 using RollsMary.Wcf.Helpers;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.Rolling;
@@ -528,16 +530,18 @@ namespace RollsMary.Wcf.Services {
         public ERollTranRecordInsertXMLRp ERollTranRecordInsertXML(ERollTranRecordInsertXMLRt pRt) {
             int? _ErrCode = 0;
             string _msg = String.Empty;
+            string _agentMsg = String.Empty;
             ERollTranRecordInsertXMLRp _rp = new ERollTranRecordInsertXMLRp();
             long? wRollTranDtlRID = 0;
             long? wRollTranRID = 0;
 
             try {
                 RollingInfo _info = new RollingInfo();
-                _info.ERollTranRecordInsertXML(pRt, ref _ErrCode, ref _msg, ref wRollTranDtlRID, ref wRollTranRID);
+                _info.ERollTranRecordInsertXML(pRt, ref _ErrCode, ref _msg, ref wRollTranDtlRID, ref wRollTranRID, ref _agentMsg);
                 _rp.wRollTranDtlRID = wRollTranDtlRID;
                 _rp.wRollTranRID = wRollTranRID;
                 _rp.msg = _msg;
+                _rp.wAgentMsg = _agentMsg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wRollTranDtlRID = 0;
@@ -1116,19 +1120,20 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public string SetAgentExt(SetAgentExtRt pRt) {
-            string _rtn = String.Empty;
-
-            int? _ErrCode = 0;
-            string _msg = String.Empty;
-            long? _RecRowID = 0;
+        public GetSMSIntroduceFollowStaffTemplateTypeRp GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt) {
+            GetSMSIntroduceFollowStaffTemplateTypeRp _rp = new GetSMSIntroduceFollowStaffTemplateTypeRp();
+            string _msg = string.Empty;
             try {
                 RollingInfo _info = new RollingInfo();
-                _rtn = _info.SetAgentExt(pRt, ref _RecRowID, ref _ErrCode, ref _msg);
+                _rp.wLst = _info.GetSMSIntroduceFollowStaffTemplateType(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
             } catch (Exception _ex) {
-                _rtn = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
             }
-            return _rtn;
+            return _rp;
         }
+
     }
 }

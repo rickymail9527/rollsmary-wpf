@@ -1,21 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-
-using System.Collections.Specialized;
-using System.IO;
-using System.Xml;
-using System.Xml.Linq;
-using System.Globalization;
-using RollsMary.Share;
-using RollsMary.Web.Helpers;
+﻿using RollsMary.Data.DataContext.WebApiContext;
 using RollsMary.Data.RequestModels.WebApi;
-using RollsMary.Data.DataContext.WebApiContext;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using RollsMary.Web.Helpers;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
+using System.Web.UI.WebControls;
+using System.Xml.Linq;
 
 namespace RollsMary.Web.Api_For_CRM {
     public partial class ReloadAgentList : System.Web.UI.Page {
@@ -177,26 +170,28 @@ namespace RollsMary.Web.Api_For_CRM {
 
                     // Write Api Log
                     _util.HttpContextCurrentAppSet("gbFromUO", "Y");
+
                     Data.Infos.Base.BaseInfo _baseInfo = new Data.Infos.Base.BaseInfo();
-                    Data.RequestModels.Base.WriteApiLogRt _log = new Data.RequestModels.Base.WriteApiLogRt() {
-                        pCompNo = 98,
-                        pApiName = "ReloadAgentList",
-                        pSrc = "CRM",
-                        pPostData = _strAuthXML + _strAgentXML,
-                        pTranType = "I",
-                        pFailCnt = 0,
-                        pStatus = "O",
-                        pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                        pResponse = _res,
-                        pReferRID = null
-                    };
-                    _baseInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+                    //Data.RequestModels.Base.WriteApiLogRt _log = new Data.RequestModels.Base.WriteApiLogRt() {
+                    //    pCompNo = 98,
+                    //    pApiName = "ReloadAgentList",
+                    //    pSrc = "CRM",
+                    //    pPostData = _strAuthXML + _strAgentXML,
+                    //    pTranType = "I",
+                    //    pFailCnt = 0,
+                    //    pStatus = "O",
+                    //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+                    //    pResponse = _res,
+                    //    pReferRID = null
+                    //};
+                    //_baseInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+
                     //Log
-                    _logUtil.LogApi("ReloadAgentList", __startCallDate, __valCollect, _res);
+                    _logUtil.LogApi("API_CRM", "ReloadAgentList", "ReloadAgentList", __startCallDate, __valCollect, _res);
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("ReloadAgentList", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_CRM", "ReloadAgentList", "ReloadAgentList", __startCallDate, __valCollect, string.Empty, ex);
                 }
                 //}
                 //catch (Exception er) {

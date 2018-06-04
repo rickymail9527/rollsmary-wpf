@@ -100,7 +100,8 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadHotelRoomPriceData();
+            //LoadHotelRoomPriceData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -122,7 +123,6 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadHotelRoomPriceData();
             base.Run_ResetCommand();
         }
         #endregion
@@ -135,6 +135,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadHotelRoomPriceData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -144,9 +145,7 @@ namespace CRM.Master.ViewModel {
 
             ModelBase _param = new ModelBase() { bData = HotelRoomPriceResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ROOMSELLINGPRICEANDCOSTDTL };
             CreatePopup(typeof(RoomSellingPriceAndCostDtlView), "", _param, true, ActionType.INSERT);
-            LoadHotelRoomPriceData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -203,6 +202,7 @@ namespace CRM.Master.ViewModel {
                         wStatus = result.wStatus
                     });
                 SetHotelRoomPricingRt rt = new SetHotelRoomPricingRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetHotelRoomPricing(rt, ActionType.DELETE);
@@ -334,8 +334,8 @@ namespace CRM.Master.ViewModel {
                     pSort = SortedCustomQueryColumn,
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
-                    pwLangCd = LoginInfo.wUsrSysLang
-
+                    pwLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetHotelRoomPricingRp _u = await __repository.GetHotelRoomPricingAsync(_rt);
 
@@ -424,7 +424,7 @@ namespace CRM.Master.ViewModel {
             try {
                 DataList<Option> _hotelLst = new DataList<Option>();
                 List<MultipleSelection<long>> _counterLst = new List<MultipleSelection<long>>() { new MultipleSelection<long>() { SelectionItem = LoginInfo.wServiceCounterRid } };
-                GetAllotmentHotelRp _u = __repository.GetAllotmentHotel(new GetAllotmentHotelRt { pCounterRidXML = _counterLst.ToArray(), bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = int.MaxValue });
+                GetAllotmentHotelRp _u = __repository.GetAllotmentHotel(new GetAllotmentHotelRt { pCounterRidXML = _counterLst.ToArray(), bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
                 _hotelLst.Add(new Option { Title = string.Empty, Key = "0" });
 
                 if (_u.msg.Equals("OK") && _u.wLst.Count() > 0) {
@@ -447,7 +447,7 @@ namespace CRM.Master.ViewModel {
                 _roomLst.Add(new Option() { Title = string.Empty, Key = "0" });
 
                 if (__hotelRidKey != 0) {
-                    GetHotelRoomRp _u = __repository.GetHotelRoom(new GetHotelRoomRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = Int32.MaxValue });
+                    GetHotelRoomRp _u = __repository.GetHotelRoom(new GetHotelRoomRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bPageNum = 1, bPageSize = Int32.MaxValue, bIp = LoginInfo.wCurrentIp });
 
                     if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                         foreach (GetHotelRoom_MasterResult _result in _u.wLst.Where(q => q.wHotelRid == __hotelRidKey).ToList()) {
@@ -519,9 +519,7 @@ namespace CRM.Master.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                __UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -742,7 +740,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadHotelRoomPriceData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadHotelRoomPriceData();
+                    }
+
                     break;
             }
         }

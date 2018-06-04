@@ -17,7 +17,7 @@ AS
                                 END AS wName
                        FROM     dbo.ePassengerDetails pd
                                 LEFT JOIN mPerson p ON p.RowID = pd.wPersonRid
-                       WHERE    pd.wBookingRid = @pBookingRid
+                       WHERE    pd.wBookingRid = @pBookingRid AND pd.wStatus='A'
                      )
             SELECT  cis.RowId ,
                     cis.wBookingRid ,
@@ -33,7 +33,7 @@ AS
                     cis.wTicketCollectionRid ,
                     cis.wBookingDateRid ,
                     cis.wServiceCounterRid ,
-					cis.wArrivalTimeToG15nG16 ,
+                    cis.wArrivalTimeToG15nG16 ,
                     sc_ci.wCode AS wCheckInServiceCounterCode ,
                     sc_ci.wSMSName AS wCheckInServiceCounterName ,
                     cis.wOrderNo ,
@@ -46,6 +46,13 @@ AS
                     b.wDebitCustomerRid ,
                     b.wReqDepartment ,
                     b.wReqUserRid ,
+                    CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
+                                                                     ELSE u_req.wCName
+                                                                END
+                         ELSE CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
+                                   ELSE u_crt.wCName
+                              END
+                    END AS wReqByName ,
                     b.wAsstBooker ,
                     b.wAssBookerTel ,
                     b.wDebitDt ,
@@ -80,16 +87,22 @@ AS
                     CASE WHEN @pLangCd = 'en-gb' THEN u.wName
                          ELSE u.wCName
                     END AS wUpdByName ,
-                    STUFF(( SELECT  ',' + ctePD.wName
+                    STUFF(( SELECT  N'、' + ctePD.wName
                             FROM    ctePassengerData ctePD
                           FOR
                             XML PATH('')
                           ), 1, 1, '') AS wPassengerName ,
-                    scc.wTel AS wServiceCounterTel ,
+                    --scc.wTel AS wServiceCounterTel ,
+                    ( CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
+                                                                       ELSE ''
+                                                                  END
+                           ELSE scc.wTel
+                      END ) AS wServiceCounterTel ,
                     sc.wSMSName AS wServiceCounterName ,
                     etc.wTicCollPoint ,
                     etc.wCollDate ,
-                    mtc.wName AS wTicCollPointName
+                    mtc.wName AS wTicCollPointName ,
+                    mtc.wAddress AS wTicCollPointAddress
             FROM    dbo.eBookingCheckInService cis
                     LEFT JOIN CRM.dbo.eBooking b ON cis.wBookingRid = b.RowID
                     LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = b.wUpdBy
@@ -100,10 +113,11 @@ AS
                     LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
                                                             AND sc.wStatus = 'A'
                     LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
-                                                              AND scc.wContactType = 'CSSMS'
+                                                                    AND scc.wContactType = 'CSSMS'
                     LEFT JOIN CRM.dbo.mServiceCounter sc_ci ON sc_ci.RowID = cis.wServiceCounterRid
-                                                              AND sc_ci.wStatus = 'A'
+                                                               AND sc_ci.wStatus = 'A'
                     LEFT JOIN CRM.dbo.eTicketCollection etc ON etc.wBookingRid = cis.wBookingRid
                     LEFT JOIN CRM.dbo.mTicketCollectionPoint mtc ON mtc.wCode = etc.wTicCollPoint
+                    LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
             WHERE   b.RowID = @pBookingRid;
     END;

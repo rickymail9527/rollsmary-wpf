@@ -1,20 +1,18 @@
 ﻿using RollsMary.Master.MasterService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Master.Service {
     public class MasterRepository : IMasterRepository {
         private MasterServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             MasterServiceClient _client = new MasterServiceClient(_certBaseBinding, ConnectionSet.MasterEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<MasterService.IMasterService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IMasterService>(_client);
             return _client;
         }
 
@@ -979,6 +977,112 @@ namespace RollsMary.Master.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetUsrSMSTel_BySMSGrpAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTeamLst_ByUsrRp> GetTeamLst_ByUsrAsync(GetTeamLst_ByUsrRt pRt) {
+            GetTeamLst_ByUsrRp _rtn = new GetTeamLst_ByUsrRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTeamLst_ByUsrAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTeamMemberLst_ByUsrRp> GetTeamMemberLst_ByUsrAsync(GetTeamMemberLst_ByUsrRt pRt) {
+            GetTeamMemberLst_ByUsrRp _rtn = new GetTeamMemberLst_ByUsrRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTeamMemberLst_ByUsrAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetTeamMember_ByUsrRp> SetTeamMember_ByUsrAsync(SetTeamMember_ByUsrRt pRt) {
+            SetTeamMember_ByUsrRp _rtn = new SetTeamMember_ByUsrRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetTeamMember_ByUsrAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentCategoryLst_ByAgentCodeInRp> GetAgentCategoryLst_ByAgentCodeInAsync(GetAgentCategoryLst_ByAgentCodeInRt pRt) {
+            GetAgentCategoryLst_ByAgentCodeInRp _rtn = new GetAgentCategoryLst_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentCategoryLst_ByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCompanyPublicIPRp> GetCompanyPublicIPList(GetCompanyPublicIPRt pRt)
+        {
+            GetCompanyPublicIPRp _rtn = new GetCompanyPublicIPRp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    _rtn = await _client.GetCompanyPublicIPAsync(pRt);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public SetCompanyPublicIPRp SetCompanyPublicIPList(SetCompanyPublicIPRt pRt)
+        {
+            SetCompanyPublicIPRp _rtn = new SetCompanyPublicIPRp();
+            using (var _client = CreateClient())
+            {
+                try
+                {
+                    _rtn = _client.SetCompanyPublicIP(pRt);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<SetCompanyCoverageRp> SetCompanyCoverage(SetCompanyCoverageRt pRt) {
+            SetCompanyCoverageRp _rtn = new SetCompanyCoverageRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetCompanyCoverageAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCompanyCoverageLstRp> GetCompanyCoverageLst(GetCompanyCoverageLstRt pRt) {
+            GetCompanyCoverageLstRp _rtn = new GetCompanyCoverageLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCompanyCoverageLstAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

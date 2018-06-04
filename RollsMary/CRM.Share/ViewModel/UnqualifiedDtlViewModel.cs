@@ -42,14 +42,14 @@ namespace CRM.Share.ViewModel {
 
         #region private properties
 
-        private IShareRepository _repository;
+        private IShareRepository __repository;
 
         #endregion private properties
 
         #region constructor
 
         public UnqualifiedDtlViewModel(IShareRepository pRepository) {
-            _repository = pRepository;
+            __repository = pRepository;
         }
 
         #endregion constructor
@@ -141,6 +141,30 @@ namespace CRM.Share.ViewModel {
         }
 
         #endregion option list
+
+        #region AutoComplete TextBinding
+        private string __deptCdName;
+        public string DeptCdName {
+            get { return this.__deptCdName; }
+            set {
+                Set(() => DeptCdName, ref __deptCdName, value);
+            }
+        }
+        private string __serviceStrCounterName;
+        public string ServiceStrCounterName {
+            get { return this.__serviceStrCounterName; }
+            set {
+                Set(() => ServiceStrCounterName, ref __serviceStrCounterName, value);
+            }
+        }
+        private string __reasonName;
+        public string ReasonName {
+            get { return this.__reasonName; }
+            set {
+                Set(() => ReasonName, ref __reasonName, value);
+            }
+        }
+        #endregion
 
         #region UC
 
@@ -250,6 +274,8 @@ namespace CRM.Share.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+            if (!ValidateAutoComplete()) return false;
+
             if (string.IsNullOrWhiteSpace(UnqualifiedResultData.wDeptCd)) {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgDepartmentError)));
                 return false;
@@ -272,11 +298,63 @@ namespace CRM.Share.ViewModel {
             SetUnqualified();
             return base.Before_SaveCommand();
         }
-
+        private bool ValidateAutoComplete() {
+            //部門
+            if (SelectedDeptCd == null) {
+                if (!string.IsNullOrWhiteSpace(DeptCdName) && DepartmentLst != null && DepartmentLst.Count > 0) {
+                    if (DepartmentLst.Where(obj => (obj.Key.Trim() + " - " + obj.Title.Trim()) == DeptCdName).ToList().Count == 0) {
+                        DeptCdName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                        return false;
+                    } else {
+                        SelectedDeptCd = DepartmentLst.Where(obj => (obj.Key.Trim() + " - " + obj.Title.Trim()) == DeptCdName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(DeptCdName) && (DepartmentLst == null || DepartmentLst.Count == 0)) {
+                    DeptCdName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wDepartment)));
+                    return false;
+                }
+            }
+            //服務櫃檯
+            if (SelectedServiceStrCounter == null) {
+                Provider.ServiceCounterSuggestionProvider _serviceCounterLst = new Provider.ServiceCounterSuggestionProvider();
+                if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && _serviceCounterLst.ServiceCounterLst != null) {
+                    if (_serviceCounterLst.ServiceCounterLst.Where(obj => obj.Title == ServiceStrCounterName).ToList().Count == 0) {
+                        ServiceStrCounterName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
+                        return false;
+                    } else {
+                        SelectedServiceStrCounter = _serviceCounterLst.ServiceCounterLst.Where(dl => dl.Title == ServiceStrCounterName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ServiceStrCounterName) && (_serviceCounterLst.ServiceCounterLst == null)) {
+                    ServiceStrCounterName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.global_txtServiceCounter)));
+                    return false;
+                }
+            }
+            //原因
+            if (SelectedReason == null) {
+                if (!string.IsNullOrWhiteSpace(ReasonName) && UnqualifiedReasonLst != null && UnqualifiedReasonLst.Count > 0) {
+                    if (UnqualifiedReasonLst.Where(obj => obj.Title == ReasonName).ToList().Count == 0) {
+                        ReasonName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wReason)));
+                        return false;
+                    } else {
+                        SelectedReason = UnqualifiedReasonLst.Where(dl => dl.Title == ReasonName).FirstOrDefault();
+                    }
+                } else if (!string.IsNullOrWhiteSpace(ReasonName) && (UnqualifiedReasonLst == null || UnqualifiedReasonLst.Count == 0)) {
+                    ReasonName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wReason)));
+                    return false;
+                }
+            }
+            return true;
+        }
         public override void Run_SaveCommand() {
             try {
                 bool isNoError = SaveResults();
                 if (isNoError) {
+                    ParamIn.bData = UnqualifiedResultData;
                     Run_CloseCommand();
                 }
             } catch (Exception ex) {
@@ -295,9 +373,10 @@ namespace CRM.Share.ViewModel {
             IsBusy = true;
             try {
                 GetUnqualifiedRt _rt = new GetUnqualifiedRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
-                GetUnqualifiedRp _u = await _repository.GetUnqualifiedAsync(_rt);
+                GetUnqualifiedRp _u = await __repository.GetUnqualifiedAsync(_rt);
                 if (_u.msg == "OK") {
                     if (_u != null) {
                         UnqualifiedResultData = _u.result;
@@ -407,12 +486,12 @@ namespace CRM.Share.ViewModel {
 
                 SetUnqualifiedRt _rt = new SetUnqualifiedRt();
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
-
+                _rt.bIp = LoginInfo.wCurrentIp;
                 GetUnqualifiedResult[] _lst = new GetUnqualifiedResult[1];
                 _lst[0] = UnqualifiedResultData;
                 _rt.pLst = _lst;
                 _rt.bActionType = Utils.ParseActionType(ParamIn.bActionType);
-                SetUnqualifiedRp _rp = _repository.SetUnqualified(_rt);
+                SetUnqualifiedRp _rp = __repository.SetUnqualified(_rt);
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Unqualified Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
@@ -550,7 +629,7 @@ namespace CRM.Share.ViewModel {
                         break;
                     //表演門票預訂  RefNo like 'S%'
                     case "showticket":
-                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketInfoDtlView", rowId);
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketDtlView", rowId);
                         break;
                     //導遊預訂  RefNo like 'G%'
                     case "tour":
@@ -569,9 +648,8 @@ namespace CRM.Share.ViewModel {
                         this.TryShowRelatedView("CRM.Other.dll", "CRM.Other.View.ComplaintDtlView", rowId);
                         break;
                     //房間預訂
-                    case "ebookingroom": {
-                            this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", rowId);
-                        }
+                    case "ebookingroom":
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.RoomBookingDtlView", rowId);
                         break;
                     //酒店查詢
                     case "ehotelrequest":
@@ -617,9 +695,10 @@ namespace CRM.Share.ViewModel {
         private async Task<UnqualifiedRelatedBookingModel> LoadRelatedBooking(long refRowId) {
             var request = new GetBooking_ShareRt {
                 pBookingRid = refRowId,
-                bLangCd = LoginInfo.wUsrSysLang
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
-            var response = await Task.Factory.StartNew(() => this._repository.GetBooking(request));
+            var response = await Task.Factory.StartNew(() => this.__repository.GetBooking(request));
             if (response.msg == "OK") {
                 var item = response.wLst?.FirstOrDefault();
                 if (item != null) {
@@ -635,16 +714,17 @@ namespace CRM.Share.ViewModel {
         }
 
         private async Task<UnqualifiedRelatedBookingModel> LoadRelatedBookingRoom(long refRowId) {
-            var request = new GetRoomBookingRefNoByRid_ShareRt() {
+            var request = new GetRoomBookingRefNoForShareRt() {
                 pBookingRoomRid = refRowId,
-                bLangCd = LoginInfo.wUsrSysLang
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
-            var response = await Task.Factory.StartNew(() => this._repository.GetRoomBookingRefNoByRid(request));
+            var response = await Task.Factory.StartNew(() => this.__repository.GetRoomBookingRefNoForShare(request));
             if (response.msg == "OK") {
                 var item = response.wLst?.FirstOrDefault();
                 if (item != null) {
                     return new UnqualifiedRelatedBookingModel {
-                        RefRowId = item.RowID,
+                        RefRowId = item.wBookingRoomRid,
                         RefNo = item.wRefNo,
                         RefType = "ebookingroom"
                     };
@@ -654,17 +734,18 @@ namespace CRM.Share.ViewModel {
             return null;
         }
 
-        private async Task<UnqualifiedRelatedBookingModel> LoadRelatedHotelRequest(long refRowId) {
-            var request = new GetHotelRequestByRid_ShareRt {
-                pRowId = refRowId
+        private async Task<UnqualifiedRelatedBookingModel> LoadRelatedHotelRequest(long pHotelRequestRid) {
+            var request = new GetHotelRequestNoForShareRt {
+                pHotelRequestRid = pHotelRequestRid,
+                bIp = LoginInfo.wCurrentIp
             };
 
-            var response = await Task.Factory.StartNew(() => this._repository.GetHotelRequestByRid(request));
+            var response = await Task.Factory.StartNew(() => this.__repository.GetHotelRequestNoForShare(request));
             if (response.msg == "OK") {
                 var item = response.wLst?.FirstOrDefault();
                 if (item != null) {
                     return new UnqualifiedRelatedBookingModel {
-                        RefRowId = item.RowID,
+                        RefRowId = item.wHotelRequestRid,
                         RefNo = item.wRequestNo,
                         RefType = "eHotelRequest"
                     };

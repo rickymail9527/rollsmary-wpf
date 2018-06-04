@@ -18,8 +18,11 @@
     [wSvCtrCode]       NVARCHAR (15)   NULL,
     [wCurrCode]        VARCHAR (6)     NULL,
     [wInitialsTkt]     VARCHAR (20)    NULL,
+    [wTicketNum]       INT             NOT NULL,
     CONSTRAINT [PK_eAllotmentTicket] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 
