@@ -573,7 +573,43 @@ namespace RollsMary.Marketing.Helpers {
 
                         }
                         break;
+                    case MDChartGroupType.APPOINTDINNER:
+                        _summaryList = new Dictionary<string, List<GetMD_AgentDataAnalysisV2Result>>();
+                        _totalValue = _dataList.Sum(s => s.wGroupAgentCnt ?? 0);
 
+                        foreach (MDChartAppointDinner _item in Enum.GetValues(typeof(MDChartAppointDinner))) {
+                            _summaryList.Add(_item.ToString(), _dataList.Where(s => s.wGroupCode == _item.ToString()).ToList());
+                        }
+
+                        foreach (string Key in _summaryList.Keys) {
+                            if (_summaryList[Key] != null && _summaryList[Key].Count() > 0) {
+                                _percentValue = _summaryList[Key].Sum(s => s.wGroupAgentCnt ?? 0);
+                                _agentList = _summaryList[Key].Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                                _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
+
+                                switch ((MDChartAppointDinner)Enum.Parse(typeof(MDChartAppointDinner), Key)) {
+                                    case MDChartAppointDinner.FINISHED:
+                                        _pointName = Lang.Action_Complete;
+                                        break;
+                                    case MDChartAppointDinner.UNFINISHED:
+                                        _pointName = Lang.txtInComplete;
+                                        break;
+                                }
+
+                                _pieList.Add(new ChartPieModel() {
+                                    wPercent = (_totalValue == 0) ? 1 : _percentValue,
+                                    wPointName = _pointName,
+                                    wSubDesc = string.Format("{0:P0} " + Environment.NewLine + _pointName + "數: {1}",
+                                    (_totalValue == 0) ? 0 : _percentValue / _totalValue,
+                                    (_totalValue == 0) ? 1 : _percentValue
+                                    ),
+                                    wGroupTypeCode = MDChartGroupType.APPOINTDINNER.ToString() + Key,
+                                    wGroupAgentList = _agentList
+                                });
+                            }
+                        }
+
+                        break;
 
                     default:
                         switch (pPercentBy) {
@@ -660,15 +696,15 @@ namespace RollsMary.Marketing.Helpers {
                         if (!pIsBar2) {
                             _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
                                 wBarValue = s.wGroupOtherCnt ?? 0, //e.g.5團
-                                wBarDesc = string.Format("{0}團 ，{1}戶", s.wGroupOtherCnt, s.wGroupAgentCnt),  //e.g.5團 ，2戶
-                                wArgumentDesc = string.Format("{0}月", s.wGroupName) //1月
+                                wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupOtherCnt, Lang.wGroupOtherCnt, s.wGroupAgentCnt, Lang.wGroupAgentCnt),  //e.g.5團 ，2戶
+                                wArgumentDesc = string.Format("{0}{1}", s.wGroupName, Lang.global_txtMonth) //1月
                             }));
                         } else {
                             //bar2
                             _dataList.ForEach(s => _barDataList.Add(new ChartXYBarModel() {
                                 wBarValue = s.wGroupAgentCnt ?? 0, //e.g.5團
-                                wBarDesc = string.Format("{0}團 ，{1}戶", s.wGroupOtherCnt, s.wGroupAgentCnt),  //e.g.5團 ，2戶
-                                wArgumentDesc = string.Format("{0}月", s.wGroupName) //1月
+                                wBarDesc = string.Format("{0}{1} ，{2}{3}", s.wGroupOtherCnt, Lang.wGroupOtherCnt, s.wGroupAgentCnt, Lang.wGroupAgentCnt),  //e.g.5團 ，2戶
+                                wArgumentDesc = string.Format("{0}{1}", s.wGroupName, Lang.global_txtMonth) //1月
                             }));
                         }
 
@@ -1024,10 +1060,20 @@ namespace RollsMary.Marketing.Helpers {
                     List<ChartXYBarModel> barData_Paid = displayList.GroupBy(a => a.wFirstGroupCode).Select(g => new ChartXYBarModel {
                         //wBarValue = Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD )) == 0 ? replacezero : (Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD / 10000))),
                         wBarValue = Convert.ToInt32(g.Sum(x => x.wGroupOtherAmtHKD / tenthousand)),
-                        //wBarDesc = (Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD))/ tenthousand).ToString() + "/" + Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) / tenthousand).ToString(),
-                        //wBarDesc = (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬已還款" + Environment.NewLine + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
-                        wBarDesc = "已收佣金: " + (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬" + Environment.NewLine +
-                                    "未收佣金: " + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬",
+
+                        //wBarDesc = "已收佣金: " + (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬" + Environment.NewLine +
+                        //            "未收佣金: " + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬",
+
+                        wBarDesc = string.Format("{0}: {1}{2}" + Environment.NewLine + "{3}: {4}{5}",
+                Lang.txtReturnMCommission,
+                (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
+                Lang.txtThousand,
+                Lang.txtNotReturnMCommission,
+                ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##"),
+                Lang.txtThousand),
+
+
+
                         wArgumentDesc = g.First().wFirstGroupName,
                         wGroupTypeCode = "MDChartReturnMCommSet_Year" + g.First().wFirstGroupCode,
                         wGroupTypeCode2 = "MDChartReturnMCommSet_Year" + g.First().wFirstGroupCode,
@@ -1038,9 +1084,18 @@ namespace RollsMary.Marketing.Helpers {
                     List<ChartXYBarModel> barData_Debt = displayList.GroupBy(a => a.wFirstGroupCode).Select(g => new ChartXYBarModel {
                         //wBarValue = Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) == 0 ? replacezero : (Convert.ToInt32(g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / 10000),
                         wBarValue = Convert.ToInt32((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand),
-                        //wBarDesc = ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬未還款" + Environment.NewLine + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "/" + (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
-                        wBarDesc = "已收佣金: " + (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬" + Environment.NewLine +
-                                    "未收佣金: " + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬",
+
+                        //wBarDesc = "已收佣金: " + (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬" + Environment.NewLine +
+                        //            "未收佣金: " + ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") + "萬",
+
+                        wBarDesc = string.Format("{0}: {1}{2}" + Environment.NewLine + "{3}: {4}{5}",
+                Lang.txtReturnMCommission,
+                (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"),
+                Lang.txtThousand,
+                Lang.txtNotReturnMCommission,
+                ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##"),
+                Lang.txtThousand),
+
                         wArgumentDesc = g.First().wFirstGroupName,
                         wGroupTypeCode = "MDChartReturnMCommSet_Year_1" + g.First().wFirstGroupCode,
                         wGroupTypeCode2 = "MDChartReturnMCommSet_Year_1" + g.First().wFirstGroupCode,
@@ -1073,9 +1128,14 @@ namespace RollsMary.Marketing.Helpers {
                 foreach (GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioResult _item in _tmpDataList) {
                     _ratio = _item.wGroupAmtHKD == 0 ? 0 : (_item.wGroupOtherAmtHKD.Value / _item.wGroupAmtHKD.Value) * 100;
 
-                    _barDesc = string.Format("本月回M數: {0}萬\n本月總回M數: {1}萬\n本月回M率: {2}",
+                    _barDesc = string.Format("{0}: {1}{2}\n{3}: {4}{5}\n{6}: {7}",
+                        Lang.txtThisMonthReturnMCommission,
                         (_item.wGroupOtherAmtHKD.Value / tenthousand).ToString(ConstantString.STR_AMT_FORMAT_TWO),
+                         Lang.txtThousand,
+                         Lang.txtThisMonthTotalReturnMCommission,
                         (_item.wGroupAmtHKD.Value / tenthousand).ToString(ConstantString.STR_AMT_FORMAT_TWO),
+                        Lang.txtThousand,
+                        Lang.txtThisMonthTotalReturnMCommissionRate,
                         _ratio.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT)
                     );
                     _barDataList.Add(GetNewChartXYBar((int)_ratio, _barDesc, _item.wFirstGroupName + _item.wSecondGroupName, _item.wGroupType, _item.wGroupType + "_" + _item.wFirstGroupCode + _item.wSecondGroupCode, _item.wGroupAgentList));

@@ -689,24 +689,24 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rp.wSuccess = _errCode == 0 ? true : false;
                     _rp.wMessage = _msg;
 
-                    if (_rp.wSuccess == true && _rp.result.RowID != 0) {
-                        using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                            long? _pTripRid = 0;
+                    //if (_rp.wSuccess == true && _rp.result.RowID != 0) {
+                    //    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    //        long? _pTripRid = 0;
 
-                            List<GetSMSCustWinLossTripResult> _WLTripLst = _dc.GetSMSCustWinLossTrip(_rp.result.RowID, "eMDContactNotes", ref _pTripRid).ToList();
+                    //        List<GetSMSCustWinLossTripResult> _WLTripLst = _dc.GetSMSCustWinLossTrip(_rp.result.RowID, "eMDContactNotes", ref _pTripRid).ToList();
 
-                            if (_WLTripLst.Count > 0) {
-                                SetTransferSMSRt _smsRt = new SetTransferSMSRt() {
-                                    pSMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2,
-                                    pRowID = _rp.result.RowID,
-                                    pCompNo = 95,
-                                    pTripTableName = "eMDContactNotes"
-                                };
-                                string _smsResultMsg = "";
-                                _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
-                            }
-                        }
-                    }
+                    //        if (_WLTripLst.Count > 0) {
+                    //            SetTransferSMSRt _smsRt = new SetTransferSMSRt() {
+                    //                pSMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2,
+                    //                pRowID = _rp.result.RowID,
+                    //                pCompNo = 95,
+                    //                pTripTableName = "eMDContactNotes"
+                    //            };
+                    //            string _smsResultMsg = "";
+                    //            _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+                    //        }
+                    //    }
+                    //}
 
                 } catch (Exception _ex) {
                     _rp.wCode = 999;
@@ -1325,6 +1325,64 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        [HttpPost]
+        public JsonResult<GetManagementMonitorListV2Rp> GetManagementMonitorListV2(GetManagementMonitorListRt pRt) {
+            GetManagementMonitorListV2Rp _rp = new GetManagementMonitorListV2Rp();
+            _rp.wResult = new List<GetManagementMonitorListV2ResultModel>();
+
+            List<string> _typeLst = new List<string> { "DINNER", "MEETING", "ENTERTAIN" };
+
+            try {
+                List<GetManagementMonitorListV4Result> _result = new List<GetManagementMonitorListV4Result>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                    _result = _dc.GetManagementMonitorListV4(DateTime.UtcNow.AddHours(8), pRt.pUsrId).ToList(); // CHANGE the testing DateTime back to NOW
+                }
+
+                if (_result != null) {
+                    var _tmpLst = _result.GroupBy(g => new { g.wMDContactCategory, g.wReferRid, g.wAgentCodeIn }, g => g, (Key, Lst) => new { wKey = Key, wLst = Lst });
+
+                    foreach (var _item in _tmpLst) {
+                        GetManagementMonitorListV4Result _baseInfo = _item.wLst.Where(m => m.wTypePriority == _item.wLst.Min(i => i.wTypePriority)).FirstOrDefault();
+                        GetManagementMonitorListV2ResultModel _model = new GetManagementMonitorListV2ResultModel();
+
+                        _model = _baseInfo.CastWithPropertyNames<GetManagementMonitorListV2ResultModel>();
+
+                        _model.wCategoryList = new List<CategoryItemModel>();
+                        _model.wCategoryList = _item.wLst.Select(s => new CategoryItemModel { wCategory = s.wCategory, wSubCategory = s.wSubCategory }).ToList();
+
+                        if (_typeLst.Contains(_model.wType)) {
+                            _model.wTheme = _item.wLst.Where(m => m.wSorting == _item.wLst.Min(i => i.wSorting)).Select(s => s.wSubCategoryName).FirstOrDefault() ?? "";
+                        }
+
+                        _model.wAgentFollowList = new List<AgentFollowModel>();
+                        AgentFollowModel _follow = _item.wLst.Select(s => new AgentFollowModel {
+                            wDeptCode = s.wDeptCode,
+                            wGroupID = s.wGroupID,
+                            wTeamName = s.wTeamName,
+                            wTeamRid = s.wTeamRid,
+                            wUsrCName = s.wUsrCName,
+                            wUsrRid = s.wUsrRid
+                        }).FirstOrDefault();
+                        _model.wAgentFollowList.Add(_follow);
+
+                        _rp.wResult.Add(_model);
+                    }
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
         #endregion
 
         [HttpPost]
@@ -1350,6 +1408,75 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return Json(_rp);
         }
+
+        #region 指定飯局名單
+
+        [HttpPost]
+        public JsonResult<SetAppointDinnerRp> SetAppointDinner([FromBody] SetAppointDinnerRt pRt) {
+            string _msg = "";
+            int? _errCode = 0;
+
+            SetAppointDinnerRp _rp = new SetAppointDinnerRp();
+            _rp.wResult = new SetAppointDinnerResultModel();
+
+            List<SetAppointDinnerRt> _wLst = new List<SetAppointDinnerRt>();
+            _wLst.Add(pRt);
+
+            SUNMD_SetAppointDinnerResult _rtn = new SUNMD_SetAppointDinnerResult();
+
+            if (!ModelState.IsValid) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetAppointDinnerRt>(_wLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                        _rtn = _dc.SUNMD_SetAppointDinner(pXML, 'I', 95, "", ref _errCode, ref _msg).FirstOrDefault();
+                    }
+
+                    _rp.wResult.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
+                    _rp.wCode = _errCode ?? 0;
+                    _rp.wSuccess = _errCode == 0 ? true : false;
+                    _rp.wMessage = _msg;
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
+
+        [HttpPost]
+        public JsonResult<GetAppointDinnerRp> GetAppointDinner([FromBody] GetAppointDinnerRt pRt) {
+            var _rp = new GetAppointDinnerRp();
+
+            try {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                    SUNMD_GetAppointDinnerResult _result = _dc.SUNMD_GetAppointDinner(pRt.RowID).FirstOrDefault();
+                    if (_result != null) {
+                        _rp.wResult = new GetAppointDinnerResultModel();
+                        _rp.wResult = _result.CastWithPropertyNames<GetAppointDinnerResultModel>();
+                    }
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        #endregion
     }
 
 

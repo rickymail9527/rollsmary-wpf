@@ -1078,7 +1078,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 SetBaseRp _rtn = await __repository.SetProcessMDContactNotes(_rt);
                 if (_rtn.msg == "OK") {
 
-                    SendSMS(_rtn.ReturnRowID == 0 ? (_model.wMDContactRID ?? 0) : _rtn.ReturnRowID, _model);
+                    //SendSMS(_rtn.ReturnRowID == 0 ? (_model.wMDContactRID ?? 0) : _rtn.ReturnRowID, _model); //OP#19397不Trigger SMS
 
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     //PopupClose(true);
@@ -1153,6 +1153,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     _smsModel.SMSType = SMSTemplateType.SMS_AGENTTYPE;
                     _smsModel.MainCompNo = LoginInfo.wCompMainNo;
                     _smsModel.ActionType = 'I';
+                    _smsModel.RowID = AgentDtlResult.RowID;
 
                     Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
                     _smsTmp.wAgentCode = AgentDtlResult.wAgentCode;

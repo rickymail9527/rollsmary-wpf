@@ -172,10 +172,12 @@
     <Compile Include="ViewModel\MDAgentInfoDtlViewModel.cs" />
     <Compile Include="ViewModel\MDAgentInfoViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewModel.cs" />
+    <Compile Include="ViewModel\ReturnMCommisionSettingViewUsrModel.cs" />
     <Compile Include="ViewModel\RoleTargetDtlViewModel.cs" />
     <Compile Include="ViewModel\CRMContactTranLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartNotStandardViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartExcelPerformanceViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartAppointDinnerViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartReturnMCommSetViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartTeamMemberCompareViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcRoleTargetSettingViewModel.cs" />
@@ -184,6 +186,9 @@
     </Compile>
     <Compile Include="View\MDAgentInfoView.xaml.cs">
       <DependentUpon>MDAgentInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ReturnMCommisionSettingUsrView.xaml.cs">
+      <DependentUpon>ReturnMCommisionSettingUsrView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ReturnMCommisionSettingView.xaml.cs">
       <DependentUpon>ReturnMCommisionSettingView.xaml</DependentUpon>
@@ -270,6 +275,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcMDChartExcelPerformanceView.xaml.cs">
       <DependentUpon>UcMDChartExcelPerformanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartAppointDinnerView.xaml.cs">
+      <DependentUpon>UcMDChartAppointDinnerView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcMDChartReturnMCommSetView.xaml.cs">
       <DependentUpon>UcMDChartReturnMCommSetView.xaml</DependentUpon>
@@ -364,15 +372,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService10.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService101.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService102.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService104.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService11.xsd">
@@ -504,6 +503,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_AgentChangeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_AppointDinnerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_AppointmentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -603,6 +605,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentSpecialIdentityDataAnalysisRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetReturnMCommSetUsrRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetRoleTargetDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -642,6 +647,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTrip_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetUsrFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetUsr_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -661,6 +669,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetProcessEAgentMDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetReturnMCommSetUsrRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetRoleTargetSetRp.datasource">
@@ -690,6 +701,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\MDAgentInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ReturnMCommisionSettingUsrView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -762,6 +777,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\UcMDChartExcelPerformanceView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartAppointDinnerView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

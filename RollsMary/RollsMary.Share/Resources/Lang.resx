@@ -13146,9 +13146,6 @@
   <data name="typeCOMPANY_PROMOTION_Core" xml:space="preserve">
     <value>戶口推廣</value>
   </data>
-  <data name="typeCOMPANY_REPORT_Core" xml:space="preserve">
-    <value>報表</value>
-  </data>
   <data name="typeCOMPCREDITDASHBOARD_Core" xml:space="preserve">
     <value>集團信貸Dashboard</value>
   </data>
@@ -13247,10 +13244,7 @@
   </data>
   <data name="typeCOUNTER_Core1" xml:space="preserve">
     <value>服務櫃台資料管理</value>
-  </data>
-  <data name="typeCPY_REPORT_Core" xml:space="preserve">
-    <value>報表</value>
-  </data>
+  </data>  
   <data name="typeCREDITCONTROLLSTV2_Core" xml:space="preserve">
     <value>信貸監控V2</value>
   </data>
@@ -27406,7 +27400,13 @@
   <data name="typeLYNCSONCREDITRPTLST_Core" xml:space="preserve">
     <value>征信報告管理</value>
   </data>
-  <data name="btnGetAgentMDInfo" xml:space="preserve">
+  <data name="txtLineMarker" xml:space="preserve">
+    <value>全線已簽</value>
+  </data>
+  <data name="txtTotalOverdueMarker" xml:space="preserve">
+    <value>總過期M</value>
+  </data>
+    <data name="btnGetAgentMDInfo" xml:space="preserve">
     <value>獲取戶口背景資料</value>
   </data>
   <data name="msgAgentMDHasReportWithSameIDNo" xml:space="preserve">
@@ -27442,4 +27442,35 @@
   <data name="wNextFollowDateTime" xml:space="preserve">
     <value>下次需跟進日期</value>
   </data>
+  <data name="txtAppointDinner" xml:space="preserve">
+    <value>指定飯局</value>
+  </data>
+  <data name="txtAppointDinnerOverview" xml:space="preserve">
+    <value>指定飯局概況</value>
+  </data>
+  <data name="typeRETURNMCOMMISSIONSETTING_USR_Core" xml:space="preserve">
+    <value>員工回M佣金設定</value>
+  </data>
+  <data name="txtThousand" xml:space="preserve">
+    <value>萬</value>
+  </data>
+  <data name="txtReturnMCommission" xml:space="preserve">
+    <value>已收佣金</value>
+  </data>
+  <data name="txtNotReturnMCommission" xml:space="preserve">
+    <value>未收佣金</value>
+  </data>
+  <data name="txtThisMonthReturnMCommission" xml:space="preserve">
+    <value>本月回M數</value>
+  </data>
+   <data name="txtThisMonthTotalReturnMCommission" xml:space="preserve">
+    <value>本月總M數</value>
+  </data>
+ <data name="txtThisMonthTotalReturnMCommissionRate" xml:space="preserve">
+    <value>本月回M率</value>
+  </data>
+  <data name="txtSearchUsr" xml:space="preserve">
+    <value>員工搜尋</value>
+  </data>
 </root>
+

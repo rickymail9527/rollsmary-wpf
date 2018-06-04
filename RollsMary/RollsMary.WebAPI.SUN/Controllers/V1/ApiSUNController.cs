@@ -103,7 +103,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             freeze_marker_self = _m.wFreezeAmt ?? 0,
                             //   freeze_marker_sub = _m.wFreezeAmtUnderLine ?? 0,
                             rolling_instant_self = _m.wRoll_Instant ?? 0,
-                            rolling_instant_sub = _m.wRollDnLvl_Instant ?? 0
+                            rolling_instant_sub = _m.wRollDnLvl_Instant ?? 0,
+                            type = _m.wType //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
                         });
                     }
 
@@ -168,7 +169,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             currency_code = _m.wCurrCode,
                             currency_name = _m.wCurrCName,
                             amount = _m.wAmt ?? 0,
-                            date = _m.wDate
+                            date = _m.wDate,
+                            type = _m.wType//2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
                         });
                     }
 
@@ -946,9 +948,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             currency_code = _m.wCurrCode,
                             capital_deposit = _m.wSumCapital ?? 0,
                             deposit = _m.wSumChip ?? 0,
-                            rolling = _m.wSumRoll ?? 0,
+                            rolling = _m.wSumRoll ?? 0,                            
                             win_loss = _m.wSumWinLoss ?? 0,
-                            expense = _m.wExpense ?? 0
+                            expense = _m.wExpense ?? 0,
+                            type = _m.wType //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
                         });
                     }
 
@@ -1069,7 +1072,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                                             select new AgentNetPointInHKD() {
                                                                 agent_codein = g.Key.wAgentCodeIn,
                                                                 currency_code = "HKD",
-                                                                net_point = (g.Sum(s => s.wAmount_NonShare).Value + g.Sum(s => s.wAmount_Share).Value) / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode)
+                                                                net_point = (g.Sum(s => s.wAmount_NonShare).Value + g.Sum(s => s.wAmount_Share).Value) / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode),
+                                                                //20180516 OP#18500 API 1.15 GetAgentNetPointInHKD 加兩個return 1. 共用積分餘額 [share_point_remain] 2. 永利積分餘額 [nonshare_point_remain] [branch: GZ-LitterTask]
+                                                                nonshare_point_remain = g.Sum(s => s.wAmount_NonShare).Value / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode),
+                                                                share_point_remain = g.Sum(s => s.wAmount_Share).Value / GetFxRate(_getMthEndCurrList, g.Key.wCurrCode)
                                                             }).ToList();
                         if (_result != null && _result.Count() > 0) {
                             _list = (from o in _result
@@ -1077,7 +1083,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                      select new AgentNetPointInHKD() {
                                          agent_codein = g.Key,
                                          currency_code = "HKD",
-                                         net_point = Math.Round(g.Sum(s => s.net_point), 4)
+                                         net_point = Math.Round(g.Sum(s => s.net_point), 4),
+                                         //20180516 OP#18500 API 1.15 GetAgentNetPointInHKD 加兩個return 1. 共用積分餘額 [share_point_remain] 2. 永利積分餘額 [nonshare_point_remain] [branch: GZ-LitterTask]
+                                         nonshare_point_remain = Math.Round(g.Sum(s => s.nonshare_point_remain), 4),
+                                         share_point_remain = Math.Round(g.Sum(s => s.share_point_remain), 4)
                                      }).ToList();
 
                         }
@@ -1654,7 +1663,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             rolling = _m.wRollingAmount ?? 0,
                             cage_code_in_TT = _m.wCageCodeIn_TT,
                             cage_code_in = _m.wCageCodeIn,
-                            cage_name = _m.wCageCName
+                            cage_name = _m.wCageCName,
+                            type = _m.wType //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
                         });
                     }
 
@@ -2760,7 +2770,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             currency_code_TT = _m.wCurrCode_TT,
                             currency_code = _m.wCurrCode,
                             amount = _m.wAmount ?? 0,
-                            latest_transaction_datetime = _m.wLatest_Tran_DateTime
+                            latest_transaction_datetime = _m.wLatest_Tran_DateTime,
+                            type = _m.wType //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+
                         });
                     }
 
@@ -3073,7 +3085,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             month = _m.wMonth ?? 0,
                             currency_code_TT = _m.wCurrCode_TT,
                             currency_code = _m.wCurrCode,
-                            rolling = _m.wRoll ?? 0
+                            rolling = _m.wRoll ?? 0,
+                            type = _m.wType           //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
                         });
                     }
 
@@ -3326,7 +3339,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             customer_name = _m.wCustCName,
                             cage_code_in_TT = _m.wCageCodeIn_TT,
                             cage_code_in = _m.wCageCodeIn,
-                            cage_name = _m.wCageCName
+                            cage_name = _m.wCageCName,
+                            //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+                            type = _m.wType
                         });
                     }
                     if (!String.IsNullOrEmpty(_rp.currency_code))
