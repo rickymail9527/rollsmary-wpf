@@ -498,5 +498,12 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetUsrFilter")]
         GetUsrFilterRp GetUsrFilter(GetUsrFilterRt rt);
 
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSpecifyDinner")]
+        GetSpecifyDinnerRp GetSpecifyDinner(GetSpecifyDinnerRt pRt);
+
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSpecifyDinner")]
+        SetSpecifyDinnerRp SetSpecifyDinner(SetSpecifyDinnerRt pRt);
+
+
     }
 }

@@ -2297,6 +2297,9 @@ namespace RollsMary.Master.MasterService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2354,6 +2357,19 @@ namespace RollsMary.Master.MasterService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
             }
         }
         
@@ -8024,6 +8040,51 @@ namespace RollsMary.Master.MasterService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetCurrencyRateBatchRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Master")]
+    [System.SerializableAttribute()]
+    public partial class SetCurrencyRateBatchRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Master.MasterService.GetCurrencyRateResult[] pDataField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Master.MasterService.GetCurrencyRateResult[] pData {
+            get {
+                return this.pDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDataField, value) != true)) {
+                    this.pDataField = value;
+                    this.RaisePropertyChanged("pData");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetByRowIdRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
     [System.SerializableAttribute()]
     public partial class GetByRowIdRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -11715,6 +11776,26 @@ namespace RollsMary.Master.MasterService {
             }
             set {
                 this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetCurrencyRateBatchRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Master")]
+    [System.SerializableAttribute()]
+    public partial class SetCurrencyRateBatchRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wData {
+            get {
+                return this.wDataField;
+            }
+            set {
+                this.wDataField = value;
             }
         }
     }
@@ -21723,6 +21804,12 @@ namespace RollsMary.Master.MasterService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/SetCompanyCoverage", ReplyAction="http://tempuri.org/IMasterService/SetCompanyCoverageResponse")]
         System.Threading.Tasks.Task<RollsMary.Master.MasterService.SetCompanyCoverageRp> SetCompanyCoverageAsync(RollsMary.Master.MasterService.SetCompanyCoverageRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/SetCurrencyRateBatch", ReplyAction="http://tempuri.org/IMasterService/SetCurrencyRateBatchResponse")]
+        RollsMary.Master.MasterService.SetCurrencyRateBatchRp SetCurrencyRateBatch(RollsMary.Master.MasterService.SetCurrencyRateBatchRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/SetCurrencyRateBatch", ReplyAction="http://tempuri.org/IMasterService/SetCurrencyRateBatchResponse")]
+        System.Threading.Tasks.Task<RollsMary.Master.MasterService.SetCurrencyRateBatchRp> SetCurrencyRateBatchAsync(RollsMary.Master.MasterService.SetCurrencyRateBatchRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -22422,6 +22509,14 @@ namespace RollsMary.Master.MasterService {
         
         public System.Threading.Tasks.Task<RollsMary.Master.MasterService.SetCompanyCoverageRp> SetCompanyCoverageAsync(RollsMary.Master.MasterService.SetCompanyCoverageRt pRt) {
             return base.Channel.SetCompanyCoverageAsync(pRt);
+        }
+        
+        public RollsMary.Master.MasterService.SetCurrencyRateBatchRp SetCurrencyRateBatch(RollsMary.Master.MasterService.SetCurrencyRateBatchRt pRt) {
+            return base.Channel.SetCurrencyRateBatch(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Master.MasterService.SetCurrencyRateBatchRp> SetCurrencyRateBatchAsync(RollsMary.Master.MasterService.SetCurrencyRateBatchRt pRt) {
+            return base.Channel.SetCurrencyRateBatchAsync(pRt);
         }
     }
 }

@@ -45,6 +45,9 @@
         public const string UCMDTEAMLIST = "UCMDTEAMLIST";
         public const string UCMDTEAMMEMBERLIST = "UCMDTEAMMEMBERLIST";
         public const string AGENT_ECOMMUNICATION = "AGENT_ECOMMUNICATION";
+        public const string AGENT_FOLLOWHISTORY = "AGENT_FOLLOWHISTORY";
+        public const string UCAGENTAPPOINTDINNER = "UCAGENTAPPOINTDINNER";
+
         //Place
         public const string PLACE = "PLACE";
         public const string PLACE_CUST = "PLACE_CUST";
@@ -150,6 +153,7 @@
         public const string CUSTOMERDTL = "CUSTOMERDTL";
         public const string CUSTOMERLST = "CUSTOMERLST";
         public const string CURRENCY_RATE_LST = "CURRENCY_RATE_LST";
+        public const string CURRENCY_RATE_LST_BATCH = "CURRENCY_RATE_LST_BATCH";
         public const string CURRENCY_RATE_DTL = "CURRENCY_RATE_DTL";
         public const string CUSTOMERMERGERDTL = "CUSTOMERMERGERDTL";
 

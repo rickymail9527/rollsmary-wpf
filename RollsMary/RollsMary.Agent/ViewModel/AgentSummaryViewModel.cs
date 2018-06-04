@@ -279,6 +279,8 @@ namespace RollsMary.Agent.ViewModel {
             ShowAddressCommand = new RelayCommand(OnShowAddressCommand);
             Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
             ShowECommunicationCommand = new RelayCommand(OnShowECommunicationCommand);
+            ShowAgentFollowHistoryCommand = new RelayCommand(OnShowAgentFollowHistoryCommand);
+
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
         }
@@ -336,6 +338,9 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand Agent_SelectionChangedCommand { get; private set; }
 
         public RelayCommand ShowECommunicationCommand { get; private set; }
+
+        public RelayCommand ShowAgentFollowHistoryCommand { get; private set; }
+
 
         private ICommand __RemarkHisListCommand;
 
@@ -4131,24 +4136,19 @@ namespace RollsMary.Agent.ViewModel {
             AuthorizedModel _Authorized = __Authorized;
             __Authorized = null;
 
-           // SearchStr = "查數易 - 地址";
+            SearchStr = "查數易 - 數碼通訊";
             Check_ActionCodeProcess("VIEW", new ModelBase { bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION, bType = "ShoweCommunication" }, ViewModelCode.AGENT_ECOMMUNICATION, _Authorized);
-           // SearchStr = "";
-
-            //// GetAgentSummaryResult data = AgentSummaryData;
-            //CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView), "",
-            //        new ModelBase()
-            //        {
-            //            bRowID = AgentSummaryData.RowID,
-            //            // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
-            //            bAgentCodeIn = CreditControlAgent.wAgentCodeIn,
-            //            bData = AgentSummaryData,
-            //            bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION
-                    
-            //        },
-            //       true, ActionType.EDIT);
+            SearchStr = "";
         }
 
+        private void OnShowAgentFollowHistoryCommand() {
+            AuthorizedModel _Authorized = __Authorized;
+            __Authorized = null;
+
+            SearchStr = "查數易 - 歷史跟進人";
+            Check_ActionCodeProcess("VIEW", new ModelBase { bFunctionCd = ViewModelCode.AGENT_FOLLOWHISTORY, bType = "AGENT_FOLLOWHISTORY" }, ViewModelCode.AGENT_FOLLOWHISTORY, _Authorized);
+            SearchStr = "";
+        }
 
         private void Set_AgentRelation(Char pOtherAgent) {
             if (CreditControlAgent != null) {
@@ -4312,6 +4312,19 @@ namespace RollsMary.Agent.ViewModel {
                             },
                            true, ActionType.EDIT);
                     
+                    break;
+
+                case ViewModelCode.AGENT_FOLLOWHISTORY:
+                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_AgentFollowHistoryView), "",
+                           new ModelBase() {
+                               bRowID = AgentSummaryData.RowID,
+                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
+                                bAgentCodeIn = CreditControlAgent.wAgentCodeIn,
+                               bFunctionCd = ViewModelCode.AGENT_FOLLOWHISTORY
+
+                           },
+                          true, ActionType.EDIT);
+
                     break;
             }
         }

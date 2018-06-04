@@ -2377,6 +2377,8 @@ namespace RollsMary.Rolling.ViewModel {
                             __isSavePrintSlip = false;
                         }
 
+                        SendSMSAgentType();
+
                         SetAgentFollowForMDClientRp _afrp = await __repository.SetAgentFollowForMDClientAsync(new SetAgentFollowForMDClientRt() {
                             pAgentCodeIn = UcAgentVM.wAgentCodeIn,
                             pUpdBy = base.UpdateUserRid ?? 0
@@ -3500,6 +3502,78 @@ namespace RollsMary.Rolling.ViewModel {
             } finally {
 
             }
+        }
+
+        public void SendSMSAgentType() {
+            string _contentChangeStr = "";
+            _contentChangeStr += Environment.NewLine;
+            bool isSendSMS = false;
+
+            try {
+                SMSAgentUpdateChangeModel _org = new SMSAgentUpdateChangeModel {
+                    wAgentType = "",
+                    wMarketLevelType = "",
+                    wIsPatron = ' ',
+                    wNationality = UcNationVM.CountryDataLst.Where(m => m.wCountryCode == UcAgentVM.AgentData.wNationality).Select(s => s.wCName).FirstOrDefault() ?? "",
+                    wProvince = AgentExtResult.wProvinceDesc,
+                    wCity = AgentExtResult.wCityDesc,
+                    wNickName = "",
+                    wMDBossPhoto = "",
+                    wEmail = "",
+                    wQQ = "",
+                    wWeChat = "",
+                    wWhatsApp = "",
+                    wLINE = ""
+                };
+
+
+                SMSAgentUpdateChangeModel _new = new SMSAgentUpdateChangeModel {
+                    wAgentType = "",
+                    wMarketLevelType = "",
+                    wIsPatron = ' ',
+                    wNationality = UcNationVM.CountryDataLst.Where(m => m.wCountryCode == UcAgentVM.AgentData.wNationality).Select(s => s.wCName).FirstOrDefault() ?? "",
+                    wProvince = UcNationVM.wProvinceName,
+                    wCity = UcNationVM.wCityName,
+                    wNickName = "",
+                    wMDBossPhoto = "",
+                    wEmail = "",
+                    wQQ = "",
+                    wWeChat = "",
+                    wWhatsApp = "",
+                    wLINE = ""
+                };
+
+                _contentChangeStr += GetSMSAgentUpdateContentStr(_org, _new, ref isSendSMS);
+
+                if (isSendSMS) {
+                    List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+
+                    SetSMSModel _smsModel = new SetSMSModel();
+                    _smsModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                    _smsModel.SMSType = SMSTemplateType.SMS_AGENTTYPE;
+                    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                    _smsModel.ActionType = 'I';
+                    _smsModel.RowID = UcAgentVM.AgentData.RowID ?? 0;
+
+                    SMSAgentUpdateModel _smsTmp = new SMSAgentUpdateModel();
+                    _smsTmp.wAgentCode = UcAgentVM.wAgentCode;
+                    _smsTmp.wAgentCName = UcAgentVM.AgentData.wCName;
+                    _smsTmp.wAgentEName = UcAgentVM.AgentData.wEName;
+                    //_smsTmp.wType = AgentDtlResult.wType;
+                    _smsTmp.wChangedContent = _contentChangeStr;
+                    _smsTmp.wCageCName = LoginInfo.wCageCName;
+                    _smsTmp.wCageEName = LoginInfo.wCageEName;
+                    _smsTmp.wCurDateTime = DateTime.UtcNow.AddHours(8);
+                    _smsModel.pAgnetUpdateModel = _smsTmp;
+                    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+
+                    smsModelList.Add(_smsModel);
+                    BaseSetSMS(smsModelList);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+
         }
 
     }

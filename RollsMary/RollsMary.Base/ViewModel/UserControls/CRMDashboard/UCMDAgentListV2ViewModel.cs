@@ -27,6 +27,8 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private Service.BaseRepository __repository = new Service.BaseRepository();
         private bool isShowDetails = false;
         private static string DetailCol = "11,12,13,14,15,19,20,21,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46";
+        private bool isFirstLoad = true;
+        private ObservableCollection<GetMDAgentList_MDD_V2Result> FirstLoadAgentList = new ObservableCollection<GetMDAgentList_MDD_V2Result>();
 
         public UCMDAgentListV2ViewModel() {
 
@@ -144,6 +146,27 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
                 return __contactCommand;
             }
         }
+
+        private ICommand __AppointDinnerCommand;
+        public ICommand AppointDinnerCommand {
+            get {
+                if (__AppointDinnerCommand == null) {
+                    __AppointDinnerCommand = new RelayCommand<object>((param) => OnAppointDinnerCommand(param));
+                }
+                return __AppointDinnerCommand;
+            }
+        }
+
+        private ICommand __AddAppointDinnerCommand;
+        public ICommand AddAppointDinnerCommand {
+            get {
+                if (__AddAppointDinnerCommand == null) {
+                    __AddAppointDinnerCommand = new RelayCommand<object>((param) => AddAppointDinnerCommandAction());
+                }
+                return __AddAppointDinnerCommand;
+            }
+        }
+
 
         private RelayCommand<object> __ShowMDBossCommand;
 
@@ -367,6 +390,14 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
                         DataSetFilter(DataSet_AgentLst_FULL, true);
 
+
+                        if (isFirstLoad) {
+                            // FirstLoadAgentList = DataSet_AgentLst_FULL.Select(a => a.wAgentCodeIn).Aggregate((current, next) => current + "," + next) ?? string.Empty;
+                            // FirstLoadAgentList = string.Join(",", FirstLoadAgentList.Split(',').Distinct()).Trim(',');
+                            FirstLoadAgentList = DataSet_AgentLst_FULL;
+                            isFirstLoad = false;
+                        }
+
                     } else {
                         if (DataSet_AgentLst_FULL != null) {
                             DataSet_AgentLst_FULL.Clear();
@@ -520,6 +551,15 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             // CreatePopup_AgentContact(AgentResult.wAgentCodeIn);
             // OP#17308  Feature [市場部系統] 加入約會記錄頁面  Branch:MD-V2 20180326
             CreatePopup_ContactTranLstView(AgentResult.wAgentCodeIn);
+        }
+
+        private void OnAppointDinnerCommand(object pRecord) {
+            GetMDAgentList_MDD_V2Result AgentResult = (GetMDAgentList_MDD_V2Result)pRecord;
+            CreatePopup_AgentAppointDinnerView(AgentResult);
+        }
+
+        private void AddAppointDinnerCommandAction() {
+            CreatePopup_AgentAppointDinnerView();
         }
 
         public void SetViewSize(bool pIsShowChart) {
@@ -705,6 +745,13 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
         private void CreatePopup_ContactTranLstView(string agentCodeIn) {
             CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.CRMContactTranLstView", "MEMBERCARD_RTN", new ModelBase() { bAgentCodeIn = agentCodeIn }, true, ActionType.EDIT, true, false);
 
+        }
+
+        private void CreatePopup_AgentAppointDinnerView(GetMDAgentList_MDD_V2Result data = null) {
+            if (data != null)
+                CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.AgentAppointDinnerView", "MEMBERCARD_RTN", new ModelBase() { bData = FirstLoadAgentList, bAgentCodeIn = data.wAgentCodeIn }, true, ActionType.EDIT, true, false);
+            else
+                CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.AgentAppointDinnerView", "MEMBERCARD_RTN", new ModelBase() { bData = FirstLoadAgentList, bAgentCodeIn = null }, true, ActionType.INSERT, true, false);
         }
 
     }
