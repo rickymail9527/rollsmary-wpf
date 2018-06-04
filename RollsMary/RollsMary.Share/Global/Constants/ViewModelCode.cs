@@ -150,6 +150,7 @@
         public const string CUSTOMERDTL = "CUSTOMERDTL";
         public const string CUSTOMERLST = "CUSTOMERLST";
         public const string CURRENCY_RATE_LST = "CURRENCY_RATE_LST";
+        public const string CURRENCY_RATE_LST_BATCH = "CURRENCY_RATE_LST_BATCH";
         public const string CURRENCY_RATE_DTL = "CURRENCY_RATE_DTL";
         public const string CUSTOMERMERGERDTL = "CUSTOMERMERGERDTL";
 

@@ -1648,5 +1648,24 @@ namespace RollsMary.Wcf.Services {
             }
             return _rtn;
         }
+        public SetCurrencyRateBatchRp SetCurrencyRateBatch(SetCurrencyRateBatchRt pRt) {
+            SetCurrencyRateBatchRp _rp = new SetCurrencyRateBatchRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wData = _info.SetCurrencyRateBatch(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = -1;
+            }
+            return _rp;
+        }
+
+      
+
+
     }
 }

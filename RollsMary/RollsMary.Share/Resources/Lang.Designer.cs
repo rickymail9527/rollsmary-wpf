@@ -12076,6 +12076,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 離場時間不能早於開場時間.
+        /// </summary>
+        public static string msgEndTimeSmallerThanStartTime {
+            get {
+                return ResourceManager.GetString("msgEndTimeSmallerThanStartTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 金額必需大於 0.
         /// </summary>
         public static string msgErrAmountSmallerThanZero {
@@ -57835,6 +57844,15 @@ namespace RollsMary.Share.Resources {
         public static string typeCURRENCY_RATE_DTL_Core {
             get {
                 return ResourceManager.GetString("typeCURRENCY_RATE_DTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批量貨幣匯率管理.
+        /// </summary>
+        public static string typeCURRENCY_RATE_LST_Batch_Core {
+            get {
+                return ResourceManager.GetString("typeCURRENCY_RATE_LST_Batch_Core", resourceCulture);
             }
         }
         

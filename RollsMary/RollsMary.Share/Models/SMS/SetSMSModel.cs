@@ -93,5 +93,8 @@ namespace RollsMary.Share.Models.SMS {
         public SMSSpecialAgentCategoryModel pSMSSpecialAgentCategoryModel { get; set; }
 		
 		public string pTripTableName { get; set; }
+
+        public bool pResend { get; set; }
+
     }
 }
