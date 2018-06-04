@@ -6903,7 +6903,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 		
 		private string _wTeamGroupID;
 		
-		private int _numOfMember;
+		private int _wNumOfMember;
 		
 		public SUNMD_GetTeamListResult()
 		{
@@ -6973,18 +6973,18 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_numOfMember", DbType="Int NOT NULL")]
-		public int numOfMember
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNumOfMember", DbType="Int NOT NULL")]
+		public int wNumOfMember
 		{
 			get
 			{
-				return this._numOfMember;
+				return this._wNumOfMember;
 			}
 			set
 			{
-				if ((this._numOfMember != value))
+				if ((this._wNumOfMember != value))
 				{
-					this._numOfMember = value;
+					this._wNumOfMember = value;
 				}
 			}
 		}
