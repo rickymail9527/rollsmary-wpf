@@ -6655,4 +6655,20 @@
       <Column Name="wCreditAmtRatedTo" Type="System.Decimal" DbType="Decimal(37,10)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentFollowHistory" Method="GetAgentFollowHistory">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetAgentFollowHistoryResult">
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wStar" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentFollowUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wAgentFollowCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentFollowUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

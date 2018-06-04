@@ -27451,9 +27451,6 @@
   <data name="typeRETURNMCOMMISSIONSETTING_USR_Core" xml:space="preserve">
     <value>員工回M佣金設定</value>
   </data>
-  <data name="txtThousand" xml:space="preserve">
-    <value>萬</value>
-  </data>
   <data name="txtReturnMCommission" xml:space="preserve">
     <value>已收佣金</value>
   </data>
@@ -27472,5 +27469,83 @@
   <data name="txtSearchUsr" xml:space="preserve">
     <value>員工搜尋</value>
   </data>
+  <data name="txtAgentFollow_StaffID" xml:space="preserve">
+    <value>跟進同事員工號碼</value>
+  </data>
+  <data name="txtAgentFollow_StaffID" xml:space="preserve">
+    <value>跟進同事員工號碼</value>
+  </data>
+  <data name="txtUpdateDateTime" xml:space="preserve">
+    <value>更改日期/時間</value>
+  </data>
+  <data name="typeAGENT_FOLLOWHISTORY_Core" xml:space="preserve">
+    <value>歷史跟進人</value>
+  </data>
+  <data name="typeRAGENTFOLLOWHISTORYRPT_REPORT" xml:space="preserve">
+    <value>MD戶口歷史跟進人</value>
+  </data>
+  <data name="wAgentAlias" xml:space="preserve">
+    <value>戶口別名</value>
+  </data>
+  <data name="wDinnerTopic" xml:space="preserve">
+    <value>飯局主題</value>
+  </data>
+  <data name="wDinnerRemark" xml:space="preserve">
+    <value>飯局備注</value>
+  </data>
+  <data name="wRollingThisLastMonth" xml:space="preserve">
+    <value>轉碼 (本月 | 上月)</value>
+  </data>
+ <data name="txtTotalInterest" xml:space="preserve">
+    <value>總利息</value>
+  </data>
+  <data name="txtChangeAppointDinnerInfo" xml:space="preserve">
+    <value>修改指定飯局資料</value>
+  </data>
+  <data name="txtCreateAppointDinnerInfo" xml:space="preserve">
+    <value>新增指定飯局資料</value>
+  </data>
+  <data name="txtAppointDinnerInfo" xml:space="preserve">
+    <value>指定飯局資料</value>
+  </data>
+  <data name="txt_msgAgentNotInList" xml:space="preserve">
+    <value>AGENT不在列表中</value>
+  </data>
+ <data name="typeUCAGENTAPPOINTDINNER_Core" xml:space="preserve">
+    <value>修改指定飯局資料</value>
+  </data>
+  <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
+    <value>VIP跟進人員批量編輯</value>
+  </data>
+  <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
+    <value>VIP跟進人員批量管理</value>
+  </data>
+
+  <data name="txtNonCurMthReturnMCommission" xml:space="preserve">
+    <value>非當月已回M佣金</value>
+  </data>
+  <data name="txtCurMthReturnMCommission" xml:space="preserve">
+    <value>當月出M已回M佣金</value>
+  </data>
+  <data name="txtReturnM" xml:space="preserve">
+    <value>已回M數</value>
+  </data>
+  <data name="txtNotReturnM" xml:space="preserve">
+    <value>未回M數</value>
+  </data>
+  <data name="txtCurMonthTotalCommission" xml:space="preserve">
+    <value>當月總可得佣金</value>
+  </data>
+  <data name="txtCurMonthTotalReturnM" xml:space="preserve">
+    <value>當月總M數</value>
+  </data>
+  
 </root>
 
+  <data name="typeCURRENCY_RATE_LST_Batch_Core" xml:space="preserve">
+    <value>批量貨幣匯率管理</value>
+  </data>
+  <data name="msgEndTimeSmallerThanStartTime" xml:space="preserve">
+    <value>離場時間不能早於開場時間</value>
+  </data>
+</root>

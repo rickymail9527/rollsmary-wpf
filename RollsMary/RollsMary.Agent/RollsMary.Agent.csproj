@@ -202,6 +202,7 @@
     <Compile Include="ViewModel\AgentIdentityLstViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopUpAgent_AgentFollowHistoryViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopUpAgent_eCommunicationViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentContactListViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMarkerCalculatorViewModel.cs" />
@@ -258,6 +259,9 @@
     </Compile>
     <Compile Include="View\AgentExtView.xaml.cs">
       <DependentUpon>AgentExtView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopUpAgent_AgentFollowHistoryView.xaml.cs">
+      <DependentUpon>PopUpAgent_AgentFollowHistoryView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopUpAgent_eCommunicationView.xaml.cs">
       <DependentUpon>PopUpAgent_eCommunicationView.xaml</DependentUpon>
@@ -436,6 +440,10 @@
     <Compile Include="View\UserControls\UcTelInputView.xaml.cs">
       <DependentUpon>UcTelInputView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\Popup\PopUpAgent_AgentFollowHistoryView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\Popup\PopUpAgent_eCommunicationView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -723,30 +731,6 @@
     <None Include="Service References\AgentService\AgentService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\AgentService\AgentService1116.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1117.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1118.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1119.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1120.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1121.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1122.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AgentService\AgentService1123.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\AgentService\AgentService12.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -895,6 +879,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentFollowGroupDetailRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentFollowHistoryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentFollowRp.datasource">

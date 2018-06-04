@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace RollsMary.Master.Service {
     public interface IMasterRepository {
         Task<GetUserRp> GetUser(GetUserRt pRt);
-        Task<GetCurrencyRateRp> GetCurrencyRate(string pCurrCode, string pToCurrCode, DateTime? pDate, string pYearMth, string pType, string pIsDefault, int pPageSize, int pPageNum, string pSort);
+        Task<GetCurrencyRateRp> GetCurrencyRate(string pCurrCode, string pToCurrCode, DateTime? pDate, string pYearMth, string pType, string pIsDefault, int pPageSize, int pPageNum, string pSort, char pIsBatch = 'N');
 
         Task<SetCurrencyRateRp> SetCurrencyRate(GetCurrencyRateResult pData, ActionType pActionBitwise);
 
@@ -156,5 +156,9 @@ namespace RollsMary.Master.Service {
         Task<GetTeamMemberLst_ByUsrRp> GetTeamMemberLst_ByUsrAsync(GetTeamMemberLst_ByUsrRt pRt);
         Task<SetTeamMember_ByUsrRp> SetTeamMember_ByUsrAsync(SetTeamMember_ByUsrRt pRt);
         Task<GetAgentCategoryLst_ByAgentCodeInRp> GetAgentCategoryLst_ByAgentCodeInAsync(GetAgentCategoryLst_ByAgentCodeInRt pRt);
+        SetCurrencyRateBatchRp SetCurrencyRateBatch(SetCurrencyRateBatchRt pRt);
+
+      
+
     }
 }
