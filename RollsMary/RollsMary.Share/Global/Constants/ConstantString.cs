@@ -216,9 +216,9 @@ namespace RollsMary.Share.Global.Constants {
         public const string wSaltStaffCard = "RollexCardCode";
 
         //decimal
-        public const double FloatMax = 9999999999.9999;
+        public const double FloatMax = 999999999999999999.9999;
 
-        public const double FloatMin = -9999999999.9999;
+        public const double FloatMin = -999999999999999999.9999;
 
         //int
         public const string STR_DAY_FORMAT = "N1";
