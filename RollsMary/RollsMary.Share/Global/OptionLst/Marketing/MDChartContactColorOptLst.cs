@@ -42,8 +42,8 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
             __lstComplaintColor.Add(__lstColor[1]);
             __lstComplaintColor.Add(__lstColor[3]);
 
-            __lstReturnMCommSetColor.Add(__lstColor[9]);
             __lstReturnMCommSetColor.Add(__lstColor[8]);
+            __lstReturnMCommSetColor.Add(__lstColor[9]);
             __lstReturnMCommSetColor.Add(__lstColor[0]);
 
         }

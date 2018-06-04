@@ -24446,6 +24446,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 當月總可得佣金.
+        /// </summary>
+        public static string txtCurMonthTotalCommission {
+            get {
+                return ResourceManager.GetString("txtCurMonthTotalCommission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 當月總M數.
+        /// </summary>
+        public static string txtCurMonthTotalReturnM {
+            get {
+                return ResourceManager.GetString("txtCurMonthTotalReturnM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本月平均進場.
         /// </summary>
         public static string txtCurMthAvgInRollingAmt {
@@ -24523,6 +24541,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCurMthOverDue {
             get {
                 return ResourceManager.GetString("txtCurMthOverDue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 當月出M已回M佣金.
+        /// </summary>
+        public static string txtCurMthReturnMCommission {
+            get {
+                return ResourceManager.GetString("txtCurMthReturnMCommission", resourceCulture);
             }
         }
         
@@ -37087,6 +37114,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 非當月已回M佣金.
+        /// </summary>
+        public static string txtNonCurMthReturnMCommission {
+            get {
+                return ResourceManager.GetString("txtNonCurMthReturnMCommission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 雙重身份.
         /// </summary>
         public static string txtNonDoubleIdentity {
@@ -37398,6 +37434,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNotReturnIOUComm_10k {
             get {
                 return ResourceManager.GetString("txtNotReturnIOUComm_10k", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未回M數.
+        /// </summary>
+        public static string txtNotReturnM {
+            get {
+                return ResourceManager.GetString("txtNotReturnM", resourceCulture);
             }
         }
         
@@ -43502,6 +43547,15 @@ namespace RollsMary.Share.Resources {
         public static string txtReturnIOU {
             get {
                 return ResourceManager.GetString("txtReturnIOU", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已回M數.
+        /// </summary>
+        public static string txtReturnM {
+            get {
+                return ResourceManager.GetString("txtReturnM", resourceCulture);
             }
         }
         
