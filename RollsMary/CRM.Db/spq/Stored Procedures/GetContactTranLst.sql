@@ -5,6 +5,8 @@ CREATE PROCEDURE [spq].[GetContactTranLst]
     @pContactStatus VARCHAR(30),
     @pFromDt DATE,
     @pToDt DATE,
+    @pUpdBy NVARCHAR(50),
+    @pAgentCodeIn VARCHAR(14),
     @pLangCd VARCHAR(30),
     @pPageSize INT = 999,
     @pPageNum INT = 1
@@ -23,6 +25,8 @@ AS
         SET @pLangCd = ISNULL(NULLIF(@pLangCd, ''), 'zh-TW');
         SET @pPageSize = ISNULL(IIF(@pPageSize <= 0, NULL, @pPageSize), 100);
         SET @pPageNum = ISNULL(IIF(@pPageNum <= 0, NULL, @pPageNum), 1);
+        SET @pUpdBy = NULLIF(@pUpdBy, '');  
+        SET @pAgentCodeIn = NULLIF(@pAgentCodeIn, '');
 		
         WITH  tResult AS (
             SELECT
@@ -41,6 +45,8 @@ AS
             FROM dbo.eContactTran ct
             LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = ct.wUpdBy
             WHERE  ( @pDeptCd IS NULL OR ct.wDeptCd = @pDeptCd )
+                AND ( @pUpdBy IS NULL OR  (u.wCName like '%'+ @pUpdBy + '%') OR (u.wName like '%'+ @pUpdBy + '%') OR ( u.wUsrId like '%'+ @pUpdBy + '%'))
+                AND ( @pAgentCodeIn IS NULL OR @pAgentCodeIn IN(SELECT ctp.wAgentCodeIn FROM dbo.eContactTranParticipant ctp WHERE ctp.wContactTranRid = ct.RowID))
                 AND ( @pContactStatus IS NULL OR ct.wContactStatus = @pContactStatus )
                 AND (@pCategoryCd IS NULL OR ct.wCategoryCd like '%' +@pCategoryCd+ '%')
                 AND NOT (( CAST(ct.wDateFrom AS DATE) < @pFromDt AND CAST(ct.wDateTo AS DATE) < @pFromDt )

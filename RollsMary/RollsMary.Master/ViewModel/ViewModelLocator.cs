@@ -59,6 +59,9 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<TeamMemberByUsrLstViewModel>();
 				SimpleIoc.Default.Register<SpecialAgentCategoryLstViewModel>();
 				SimpleIoc.Default.Register<SpecialAgentCategoryDtlViewModel>();
+
+                SimpleIoc.Default.Register<CompanyDtlCompanyCoverageViewModel>();
+
             } else {
                 SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
                 SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
@@ -108,6 +111,9 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<TeamMemberByUsrLstViewModel>();
 				SimpleIoc.Default.Register<SpecialAgentCategoryLstViewModel>();
 				SimpleIoc.Default.Register<SpecialAgentCategoryDtlViewModel>();
+
+                SimpleIoc.Default.Register<CompanyDtlCompanyCoverageViewModel>();
+                
             }
 
         }
@@ -403,7 +409,16 @@ namespace RollsMary.Master.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
-		
+
+
+        public static CompanyDtlCompanyCoverageViewModel CompanyDtlCompanyCoverage(string pKey) {
+            string _key = Func.Get_RealKey<CompanyDtlCompanyCoverageViewModel>(pKey);
+            CompanyDtlCompanyCoverageViewModel _vm = ServiceLocator.Current.GetInstance<CompanyDtlCompanyCoverageViewModel>(_key);
+
+            return _vm;
+        }
+
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Master.Service.IMasterRepository>();
             SimpleIoc.Default.Unregister<AgentCategoryDtlViewModel>();
@@ -447,6 +462,8 @@ namespace RollsMary.Master.ViewModel {
             SimpleIoc.Default.Unregister<SpecialSMSWorkLstViewModel>();	
 			SimpleIoc.Default.Unregister<SpecialAgentCategoryDtlViewModel>();
 			SimpleIoc.Default.Register<SpecialAgentCategoryLstViewModel>();
+
+            SimpleIoc.Default.Unregister<CompanyDtlCompanyCoverageViewModel>();
         }
     }
 }

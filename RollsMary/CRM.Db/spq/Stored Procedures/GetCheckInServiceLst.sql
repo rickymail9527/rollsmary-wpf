@@ -15,7 +15,7 @@ CREATE PROCEDURE [spq].[GetCheckInServiceLst]
       @pArrivalTimeToG15nG16 AS DATETIME2 ,
       @pOrderNo AS VARCHAR(20) ,
       @pVIPRoom AS CHAR(1) ,
-      @pPaymentMethod VARCHAR(4) ,
+      @pPaymentMethod VARCHAR(30) ,
       @pBookingStatusXML XML ,
       @pSort VARCHAR(200) ,
       @pPageSize INT ,

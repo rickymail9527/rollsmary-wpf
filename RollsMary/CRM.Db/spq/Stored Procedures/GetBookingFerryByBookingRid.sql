@@ -9,7 +9,7 @@ AS
         SET NOCOUNT ON;
 
         SET @pBookingRid = ISNULL(@pBookingRid, 0);
-        SET @pLangCd = LOWER(ISNULL(@pLangCd, ''));
+		SET @pLangCd = LOWER(ISNULL(@pLangCd, 'en-GB'));
 
         SELECT
             bf.RowID ,

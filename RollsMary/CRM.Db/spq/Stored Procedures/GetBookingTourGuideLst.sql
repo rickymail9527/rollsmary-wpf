@@ -13,7 +13,7 @@
       @pStartDt AS DATETIME2 ,
       @pEndtDt AS DATETIME2 ,
       @pOrderNo AS VARCHAR(20) ,
-      @pPaymentMethod AS VARCHAR(10) ,
+      @pPaymentMethod AS VARCHAR(30) ,
       @pBookingStatusXML AS XML ,
       @pSort AS VARCHAR(200) ,
       @pLangCd AS VARCHAR(10) ,

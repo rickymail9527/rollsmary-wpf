@@ -13,7 +13,7 @@ CREATE PROCEDURE [spq].[GetBookingPickUpLst]
       @pOrderNo AS VARCHAR(20) ,
       @pApplyDt AS DATETIME2 ,
       @pServiceType AS VARCHAR(3) ,
-      @pPaymentMethod AS VARCHAR(10) ,
+      @pPaymentMethod AS VARCHAR(30) ,
       @pBookingStatusXML AS XML ,
       @pSort AS VARCHAR(200) ,
       @pLangCd AS VARCHAR(10) ,

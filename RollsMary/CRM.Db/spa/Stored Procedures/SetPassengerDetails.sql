@@ -24,6 +24,7 @@ AS
                 [wAirlineId] ,
                 [wDepartFlightNo] ,
                 [wTakeOffDt] ,
+                wTakeOffDtStr = FORMAT(wTakeOffDt, 'yyyy-MM-dd HH:mm:ss'),
                 [wDestination] ,
                 [wPrivatePlaneBookingId] ,
                 [wClientBookingId] ,

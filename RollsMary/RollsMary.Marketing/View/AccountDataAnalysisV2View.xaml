@@ -232,6 +232,10 @@
                             <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisReturnMCommSet, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <ucMkt:UcMDChartReturnMCommSetView DataContext="{Binding UcMDChartReturnMCommSetVM}" />
                             </StackPanel>
+
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAppointDinner, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartAppointDinnerView DataContext="{Binding UcMDChartAppointDinnerVM}" />
+                            </StackPanel>
                             
                         </StackPanel>
 

@@ -3,6 +3,7 @@
 CREATE PROCEDURE [spq].[GetRptPointsTrading]
     @pAgentCodeIn VARCHAR(14) ,
     @pTradingStatus VARCHAR(30) ,
+    @pTradingType VARCHAR(30),
     @pFromDate DATE ,
     @pToDate DATE ,
     @pLangCd VARCHAR(30) ,
@@ -45,6 +46,7 @@ AS
             LEFT JOIN CRM.dbo.mLookUp pts ON pts.wCode = pt.wTradingStatus AND pts.wType = 'POINTS_TRADING_STATUS' AND pts.wLangCd = @pLangCd
             WHERE (@pAgentCodeIn IS NULL OR @pAgentCodeIn = '' OR pt.wAgentCodeIn = @pAgentCodeIn )
                 AND ( @pTradingStatus IS NULL OR @pTradingStatus = '' OR pt.wTradingStatus = @pTradingStatus )
+                AND (@pTradingType IS NULL OR @pTradingType = ''OR pt.wTradingType = @pTradingType)
                 AND pt.wRequestDt >= @pFromDate
                 AND ( pt.wRequestDt < DATEADD(DAY, 1, @pToDate) )
                 AND (@pStatus IS NULL OR @pStatus ='' OR pt.wStatus = @pStatus)

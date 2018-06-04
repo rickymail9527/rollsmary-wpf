@@ -11,7 +11,7 @@ CREATE PROCEDURE [spq].[GetBookingLeadingLst]
       @pReqAgentCodeIn VARCHAR(14) ,
       @pTravelAgencyRid AS BIGINT ,
       @pOrderNo VARCHAR(20) ,
-      @pPaymentMethod VARCHAR(10) ,
+      @pPaymentMethod VARCHAR(30) ,
       @pBookingStatusXML AS XML ,
       @pSort VARCHAR(200) ,
       @pLangCd VARCHAR(10) = 'en-GB' ,

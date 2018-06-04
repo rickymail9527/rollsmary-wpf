@@ -101,7 +101,7 @@
                                 ArgumentDataMember="wArgumentDesc"
                                 ArgumentScaleType="Qualitative"
                                 BarWidth="0.75"
-                                LabelsVisibility="True"
+                                LabelsVisibility="False"
                                 ToolTipHintDataMember="wBarDesc"
                                 ToolTipPointPattern=" "
                                 ValueDataMember="wBarValue">
