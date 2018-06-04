@@ -4544,5 +4544,22 @@ namespace RollsMary.Data.Infos.Agent {
 
             return _result;
         }
+
+        public List<GetAgentFollowHistoryResult> GetAgentFollowHistory(GetAgentFollowHistoryRt pRt, ref string pMsg) {
+            List<GetAgentFollowHistoryResult> _rtnList = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentFollowHistory(pRt.pAgentCodeIn,pRt.pPageNum,pRt.pPageSize).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentFollowHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

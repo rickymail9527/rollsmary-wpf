@@ -118,6 +118,15 @@
                             DockPanel.Dock="Right"
                             Style="{StaticResource ButtonStyle_Filter_CRM}"
                             Visibility="{Binding VisSearchButton}" />
+                        
+                        <Button Command="{Binding DataContext.AddAppointDinnerCommand, Source={StaticResource ProxyElement}}" 
+                                CommandParameter="{Binding}"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ButtonStyle_ListView_AddNew}"
+                                ToolTip="{x:Static lang:Lang.txtCreateAppointDinnerInfo}"
+                                
+                                />
+                        
                     </DockPanel>
                 </Border>
                 <Border
@@ -149,6 +158,7 @@
                     <StackPanel>
 
                         <ContentControl Content="{StaticResource ProxyElement}" Visibility="Collapsed" />
+                        
                         <StackPanel HorizontalAlignment="Stretch" Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.wModifiedDate}" />
                             <TextBlock Text=" : " />
@@ -181,13 +191,10 @@
                                 <DataGridTemplateColumn>
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-
-
                                             <Button
                                                 Command="{Binding Path=DataContext.DialCommand, Source={StaticResource ProxyElement}}"
                                                 CommandParameter="{Binding}"
                                                 Style="{StaticResource ButtonStyle_ListView_Phone}" />
-
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
@@ -201,6 +208,20 @@
                                                 Command="{Binding Path=DataContext.ContactCommand, Source={StaticResource ProxyElement}}"
                                                 CommandParameter="{Binding}"
                                                 Style="{StaticResource ButtonStyle_ListView_Detail}" />
+
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+
+
+                                            <Button
+                                                Command="{Binding Path=DataContext.AppointDinnerCommand, Source={StaticResource ProxyElement}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_AppointDinner}" />
 
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
@@ -1127,6 +1148,7 @@
 
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
+
                                 <DataGridTextColumn Binding="{Binding wCurrTtlRollingTel, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtTelbRolling}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
@@ -1136,10 +1158,6 @@
 
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
-
-
-
-
 
                             </DataGrid.Columns>
 

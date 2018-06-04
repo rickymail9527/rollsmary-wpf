@@ -1438,7 +1438,7 @@ namespace RollsMary.Data.Infos.Marketing {
 
                         if (int.Parse(data_year) < DateTime.Now.Year) {
                             data.DeleteVisibility = System.Windows.Visibility.Collapsed;
-                        } else if (int.Parse(data_year) == DateTime.Now.Year && int.Parse(data_month) < DateTime.Now.Month) {
+                        } else if (int.Parse(data_year) == DateTime.Now.Year && int.Parse(data_month) <= DateTime.Now.Month) {
                             data.DeleteVisibility = System.Windows.Visibility.Collapsed;
                         } else
                             data.DeleteVisibility = System.Windows.Visibility.Visible;
@@ -1626,6 +1626,46 @@ namespace RollsMary.Data.Infos.Marketing {
         }
 
 
+        public List<GetSpecifyDinnerResult> GetSpecifyDinner(GetSpecifyDinnerRt pRt, ref string pMsg) {
+            List<GetSpecifyDinnerResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSpecifyDinner(pRt.pAgentCodeIn, null, null).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSpecifyDinner", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+       
+        public List<SetSpecifyDinnerResult> SetSpecifyDinner(SetSpecifyDinnerRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetSpecifyDinnerResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+
+                    string _pXMLStr = Transform.ToXML<GetSpecifyDinnerResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetSpecifyDinner(pXML, pRt.pData.FirstOrDefault().RecordState, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetSpecifyDinner", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
 
     }
 }

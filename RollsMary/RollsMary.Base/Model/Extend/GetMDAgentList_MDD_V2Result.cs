@@ -33,5 +33,15 @@ namespace RollsMary.Base.BaseService {
             }
             set { }
         }
+
+
+        public string wRollingAndLastRolling {
+            get {
+                return wCurrTtlRolling + " | " + wTtlRolling_last;
+            }
+            set { }
+        }
+
+
     }
 }

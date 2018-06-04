@@ -121,6 +121,9 @@ namespace RollsMary.Marketing.Service {
         SetReturnMCommSetUsrRp SetEReturnMCommSetUsr(SetReturnMCommSetUsrRt rt);
         Task<GetUsrFilterRp> GetUsrFilterAsync(GetUsrFilterRt rt);
 
+        Task<GetSpecifyDinnerRp> GetSpecifyDinnerAsync(GetSpecifyDinnerRt pRt);
+        SetSpecifyDinnerRp SetSpecifyDinner(SetSpecifyDinnerRt pRt);
+
 
 
     }
