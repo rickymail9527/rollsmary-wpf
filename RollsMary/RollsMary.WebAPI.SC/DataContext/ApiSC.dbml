@@ -582,4 +582,16 @@
       <Column Name="wEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SC_GetAgentTelLst" Method="SC_GetAgentTelLst">
+    <Parameter Name="pADAccount" Type="System.String" DbType="VarChar(40)" />
+    <ElementType Name="SC_GetAgentTelLstResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsMDBoss" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

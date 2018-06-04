@@ -1293,6 +1293,12 @@ namespace RollsMary.Data.Infos {
 
                 #endregion
 
+                #region MD戶口歷史跟進人
+                case "RAGENTFOLLOWHISTORYRPT":
+                    _rpt = new ExRptAgentFollowHistory(__valCollect);
+                    break;
+                #endregion
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

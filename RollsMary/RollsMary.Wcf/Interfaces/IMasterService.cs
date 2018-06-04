@@ -498,5 +498,12 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCompanyCoverage")]
         SetCompanyCoverageRp SetCompanyCoverage(SetCompanyCoverageRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCurrencyRateBatch")]
+        SetCurrencyRateBatchRp SetCurrencyRateBatch(SetCurrencyRateBatchRt pRt);
+
+      
+
     }
 }

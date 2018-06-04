@@ -368,7 +368,7 @@ namespace RollsMary.Share.Models.SMS {
                     return _rtn;
 
                 List<ClientDetailModel> _currList = new List<ClientDetailModel>();
-                _currList = wDataList.Select(s => new ClientDetailModel { wCurrCode = s.wCurrCode, wCapitalRemark = string.Empty, wLeaveRemark = string.Empty }).Distinct().ToList();
+                _currList = wDataList.GroupBy(g => g.wCurrCode).Select(s => new ClientDetailModel { wCurrCode = s.Key, wCapitalRemark = string.Empty, wLeaveRemark = string.Empty }).ToList();
 
                 foreach (var _curr in _currList) {
                     _curr.wCapitalRemark = string.Join(" + ", wDataList.Where(m => m.wCurrCode == _curr.wCurrCode).Select(s => s.wCapitalRemark).Where(m => !string.IsNullOrEmpty(m)).ToList());
@@ -588,6 +588,16 @@ namespace RollsMary.Share.Models.SMS {
             }
             set { wLastTripCapitalStr = value; }
         }
+
+        public string wLastTripRollingStr {
+            get {
+                if (wLastTripRid != 0)
+                    return "\r\n" + "上次行程轉碼：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastTripRolling), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
+                else
+                    return "";
+            }
+            set { wLastTripRollingStr = value; }
+        }
         public string wLastTripWinLossStr {
             get {
                 string _upDown = "";
@@ -607,7 +617,8 @@ namespace RollsMary.Share.Models.SMS {
         }
         public string wMaxRollingKeyStr {
             get {
-                return Func.FormatAmtWithBillionString(Func.GetValueByBase(wMaxRollingKey), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
+                var _link = string.Format("(crm://{0}?section=account_analysis)", wAgentCodeIn);
+                return "[" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wMaxRollingKey), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode + "]" + _link;
             }
             set { wMaxRollingKeyStr = value; }
         }
@@ -688,6 +699,7 @@ namespace RollsMary.Share.Models.SMS {
         public decimal wMaxRollingKey { get; set; }
         public decimal wLastTripCapital { get; set; }
         public decimal wLastTripWinLoss { get; set; }
+        public decimal wLastTripRolling { get; set; }
         public decimal wGiftAmount { get; set; }
         public decimal wLastGiftAmount { get; set; }
         public List<string> wMDContactNotesRemarkLst { get; set; }
