@@ -27352,4 +27352,7 @@
   <data name="typeCURRENCY_RATE_LST_Batch_Core" xml:space="preserve">
     <value>批量貨幣匯率管理</value>
   </data>
+  <data name="msgEndTimeSmallerThanStartTime" xml:space="preserve">
+    <value>離場時間不能早於開場時間</value>
+  </data>
 </root>

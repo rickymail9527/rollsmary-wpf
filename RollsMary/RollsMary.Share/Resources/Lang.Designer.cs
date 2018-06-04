@@ -12049,6 +12049,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 離場時間不能早於開場時間.
+        /// </summary>
+        public static string msgEndTimeSmallerThanStartTime {
+            get {
+                return ResourceManager.GetString("msgEndTimeSmallerThanStartTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 金額必需大於 0.
         /// </summary>
         public static string msgErrAmountSmallerThanZero {

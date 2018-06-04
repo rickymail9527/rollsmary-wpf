@@ -1393,6 +1393,11 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
+            if (CustWinLossData.wStatus == 'C' && __UcDateVM_Out.wDateTime < __UcDateVM_In.wDateTime) {
+                ShowMessage(DialogType.Error, Lang.msgEndTimeSmallerThanStartTime);
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 
