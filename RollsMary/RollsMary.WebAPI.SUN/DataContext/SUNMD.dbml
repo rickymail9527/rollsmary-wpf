@@ -543,7 +543,7 @@
       <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
       <Column Name="wDeptCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="wTeamGroupID" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="numOfMember" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wNumOfMember" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
   <Function Name="spq.GetSMSCustWinLossTrip" Method="GetSMSCustWinLossTrip">
