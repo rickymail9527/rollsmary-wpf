@@ -3851,7 +3851,7 @@ namespace CRM.Data.Infos.Booking {
                     }
 
                     _rtnList = _dc.GetHotelBookingRequest(pRt.pCrtDt, _reqCounterRidXML, pRt.pReqAgentCodeIn, pRt.pRegion, pRt.pIsRejected, pRt.pHotelRequest, pRt.pHotelRequestRid, pRt.pNumberOfRoom, pRt.pStartDate,
-                                                          pRt.pFromStartDate, pRt.pToStartDate, pRt.pCounterRid, pRt.pIsAgentHotel, _statusXML, pRt.pSort, pRt.bPageSize, pRt.pTaskType, pRt.bPageNum, pRt.bLangCd).ToList();
+                                                          pRt.pFromStartDate, pRt.pToStartDate, pRt.pCounterRid, pRt.pIsAgentHotel, _statusXML, pRt.pSort, pRt.pTaskType, pRt.bPageSize, pRt.bPageNum, pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
