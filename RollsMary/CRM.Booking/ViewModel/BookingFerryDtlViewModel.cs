@@ -677,6 +677,7 @@ namespace CRM.Booking.ViewModel {
             get { return __isVisPaymentMethod_GC; }
             set { Set(() => IsVisPaymentMethod_GC, ref __isVisPaymentMethod_GC, value); }
         }
+
         #endregion PROPERTY
 
         #region ICOMMAND
@@ -851,6 +852,7 @@ namespace CRM.Booking.ViewModel {
                     wDepartDt = DateTime.Now
                 };
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+
                 UcDebitDateVM.Status = _bookingStatus;
                 UcDebitDateVM.UcUpdatedbyVM.IsShow = true;
                 UcDebitDateVM.UcUpdatedbyVM.wUpdByCName = BookingFerryResult.wUpdByCName;
@@ -2598,6 +2600,9 @@ namespace CRM.Booking.ViewModel {
                 wCancelDt = BookingResult.wCancelDt,
                 wCancelReasonCd = string.Empty,
                 wOtherReason = string.Empty,
+                wCoordinator = UcStrCounterAndAccountVM.wCoordinator,
+                wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
+                wUser = UcStrCounterAndAccountVM.wUser
             };
 
             if (new[] { "CL", "UQ", "RF" }.Contains(pBookingStatus)) {
@@ -2822,7 +2827,11 @@ namespace CRM.Booking.ViewModel {
                 wStaffFollwedRid = UcStrCounterAndAccountVM.wStaffFollwedRid > 0 ? UcStrCounterAndAccountVM.wStaffFollwedRid : -1,
                 wAsstBookerEmail = UcStrCounterAndAccountVM.wAsstBookerEmail.IsNull(string.Empty),
                 wOwnerAuthTelephone = UcStrCounterAndAccountVM.wOwnerAuthTelephone.IsNull(string.Empty),
-                wDepositAmt = 0
+                wDepositAmt = 0,
+                wDepositDebitDt = DateTime.Now.Date,
+                wCoordinator = UcStrCounterAndAccountVM.wCoordinator,
+                wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
+                wUser = UcStrCounterAndAccountVM.wUser
             };
 
             actionBooking.pBookingFerryResult = new GetBookingFerryResult {
@@ -2876,6 +2885,9 @@ namespace CRM.Booking.ViewModel {
                     result.wReqUserRid,
                     result.wDebitCustomerRid,
                     result.wApprovalAgentCodeIn,
+                    result.wCoordinator,
+                    result.wIsUser,
+                    result.wUser,
                     result.wAsstBookerEmail,
                     result.wDeptFollwedCd,
                     result.wStaffFollwedRid,
@@ -2912,6 +2924,9 @@ namespace CRM.Booking.ViewModel {
                     BookingResult.wReqUserRid,
                     BookingResult.wDebitCustomerRid,
                     BookingResult.wApprovalAgentCodeIn,
+                    BookingResult.wCoordinator,
+                    BookingResult.wIsUser,
+                    BookingResult.wUser,
                     BookingResult.wAsstBookerEmail,
                     BookingResult.wDeptFollwedCd,
                     BookingResult.wStaffFollwedRid,
@@ -2954,6 +2969,9 @@ namespace CRM.Booking.ViewModel {
                     pBookingResult.wReqUserRid,
                     pBookingResult.wDebitCustomerRid,
                     pBookingResult.wApprovalAgentCodeIn,
+                    pBookingResult.wCoordinator,
+                    pBookingResult.wIsUser,
+                    pBookingResult.wUser,
                     pBookingResult.wAsstBookerEmail,
                     pBookingResult.wDeptFollwedCd,
                     pBookingResult.wStaffFollwedRid,
@@ -3211,6 +3229,12 @@ namespace CRM.Booking.ViewModel {
             } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wDebitAccount)));
                 return false;
+            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wCoordinator))) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wCoordinator)));
+                return false;
+            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser))) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wUser)));
+                return false;
             }
             //确认消费时要check確認戶主/授權人
             if (BookingFerryResult?.wBookingStatus == "C" && UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wType == "AGENT" && string.IsNullOrEmpty(UcStrCounterAndAccountVM.cmbOwnerText)) {
@@ -3337,6 +3361,9 @@ namespace CRM.Booking.ViewModel {
             BookingResult.wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone;
             BookingResult.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
             BookingResult.wDepositDebitDt = (DateTime)UcStrCounterAndAccountVM.wDepositDebitDate;
+            BookingResult.wCoordinator = UcStrCounterAndAccountVM.wCoordinator;
+            BookingResult.wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N';
+            BookingResult.wUser = UcStrCounterAndAccountVM.wUser;
         }
 
         private bool ValidateAutoComplete() {

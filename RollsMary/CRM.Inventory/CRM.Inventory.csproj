@@ -264,6 +264,9 @@
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.ActionInventoryStockSalesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.CheckIsStockEnoughResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetItemByKeyRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

@@ -49,6 +49,7 @@ namespace CRM.Inventory.ViewModel {
         private string __warehouseKey = "";
         private string __categoryKey = "";
         private string __agentCodeKey = "";
+        private string __guestCodeKey = "";
         private DateTime? __fromDate;
         private DateTime? __toDate;
         private string __purchaseStatusKey = "";
@@ -193,6 +194,7 @@ namespace CRM.Inventory.ViewModel {
             __warehouseKey = "";
             __categoryKey = "";
             __agentCodeKey = "";
+            __guestCodeKey = "";
             __fromDate = null;
             __toDate = null;
             __purchaseStatusKey = "";
@@ -207,6 +209,7 @@ namespace CRM.Inventory.ViewModel {
                 // __warehouseKey = __spvm.UcList2VM.Key;
                 __categoryKey = SearchPanelVM.UcList3VM.Key;
                 __agentCodeKey = Convert.ToString(string.IsNullOrEmpty(SearchPanelVM.UcAgentCodeVM.wAgentCodeIn) ? "" : SearchPanelVM.UcAgentCodeVM.wAgentCodeIn);
+                __guestCodeKey = Convert.ToString(string.IsNullOrEmpty(SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn) ? "" : SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn);
                 __fromDate = (SearchPanelVM.UcDateTimePeriodVM != null) ? SearchPanelVM.UcDateTimePeriodVM.wFmDate : null;
                 __toDate = (SearchPanelVM.UcDateTimePeriodVM != null) ? SearchPanelVM.UcDateTimePeriodVM.wToDate : null;
                 __purchaseStatusKey = SearchPanelVM.UcList4VM.Key;
@@ -362,6 +365,7 @@ namespace CRM.Inventory.ViewModel {
                 pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : Convert.ToInt64(__warehouseKey),
                 pCategoryRid = string.IsNullOrEmpty(__categoryKey) ? 0 : Convert.ToInt64(__categoryKey),
                 pAgentCodeIn = __agentCodeKey,
+                pGuestCodeIn = __guestCodeKey,
                 pFromDt = __fromDate,
                 pToDt = __toDate,
                 pPurchaseStatus = string.IsNullOrEmpty(__purchaseStatusKey) ? "" : __purchaseStatusKey,
@@ -564,18 +568,26 @@ namespace CRM.Inventory.ViewModel {
            });
             _spvm.SearchPanelModel.Add(
                new SearchPanelModel {
+                   pName = "pAgentCodeIn",
                    pControl = SearchControl.AgentCode,
                    _pAgentCode_Text = Lang.txtOrderAccount,
                    pSeq = 5,
                    pVisibility = true,
-                   pParentPanel = ParentPanel.NormalPanel
                });
+            _spvm.SearchPanelModel.Add(
+              new SearchPanelModel {
+                  pName = "pGuestCodeIn",
+                  pControl = SearchControl.AgentCode2,
+                  _pAgentCode_Text = Lang.txtGuestAccount,
+                  pSeq = 6,
+                  pVisibility = true,
+              });
             _spvm.SearchPanelModel.Add(
               new SearchPanelModel {
                   pControl = SearchControl.UcList3,
                   pUcList_ItemListName = Lang.txtItemCategory,
                   pVisibility = true,
-                  pSeq = 6,
+                  pSeq = 7,
                   pParentPanel = ParentPanel.NormalPanel,
                   pUcList_ItemList = CategoryLst?.ToList() ?? new List<Option>(),
                   pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -584,7 +596,7 @@ namespace CRM.Inventory.ViewModel {
             _spvm.SearchPanelModel.Add(
                 new SearchPanelModel {
                     pControl = SearchControl.DateTimePeriod,
-                    pSeq = 7,
+                    pSeq = 8,
                     pVisibility = true,
                     pParentPanel = ParentPanel.NormalPanel,
                     pDatePeriod_txtDatePeriod = Lang.wTime,
@@ -596,7 +608,7 @@ namespace CRM.Inventory.ViewModel {
                      pControl = SearchControl.UcList4,
                      pUcList_ItemListName = Lang.wPurchaseStatus,
                      pVisibility = true,
-                     pSeq = 8,
+                     pSeq = 9,
                      pParentPanel = ParentPanel.NormalPanel,
                      pUcList_ItemList = PurchaseStatusLst?.ToList() ?? new List<Option>(),
                      pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -608,12 +620,18 @@ namespace CRM.Inventory.ViewModel {
                      pControl = SearchControl.UcList5,
                      pUcList_ItemListName = Lang.wStatus,
                      pVisibility = true,
-                     pSeq = 9,
+                     pSeq = 10,
                      pParentPanel = ParentPanel.NormalPanel,
                      pUcList_ItemList = StatusLst?.ToList() ?? new List<Option>(),
                      pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                      pUcList_ShowType = UcListShowType.ComboBox
                  });
+
+            _spvm.UcAgentCodeVM.IsPopup = false;
+            _spvm.UcAgentCodeVM.IsShowAgentRemark = false;
+            _spvm.UcAgentCodeVM2.IsPopup = false;
+            _spvm.UcAgentCodeVM2.IsShowAgentRemark = false;
+
             return _spvm;
         }
 

@@ -4794,10 +4794,10 @@ namespace RollsMary.Data.Infos.SMS {
                                         string _smsReturnAirClassName = "";
 
                                         // Outbound Flight
-                                        GetSMSAirTicketBookingResult _OutboundFlight = _smsAirTicketDataList.OrderBy(q => q.wTakeOffDateTime).FirstOrDefault();
+                                        GetSMSAirTicketBookingResult _OutboundFlight = _smsAirTicketDataList.OrderBy(q => q.wLine).FirstOrDefault();
 
                                         // Return Flight
-                                        GetSMSAirTicketBookingResult _ReturnFlight = _smsAirTicketDataList.OrderByDescending(q => q.wTakeOffDateTime).FirstOrDefault();
+                                        GetSMSAirTicketBookingResult _ReturnFlight = _smsAirTicketDataList.OrderByDescending(q => q.wLine).FirstOrDefault();
 
                                         //_smsTripInfo = "<wtxtRoundTrip>";
 
@@ -5072,10 +5072,10 @@ namespace RollsMary.Data.Infos.SMS {
                                         string _smsReturnAirClassName = "";
 
                                         // Outbound Flight
-                                        GetSMSAirTicketStandbyResult _OutboundFlight = _smsAirTicketPassengerDataList.OrderBy(q => q.wTakeOffDateTime).FirstOrDefault();
+                                        GetSMSAirTicketStandbyResult _OutboundFlight = _smsAirTicketPassengerDataList.OrderBy(q => q.wLine).FirstOrDefault();
 
                                         // Return Flight
-                                        GetSMSAirTicketStandbyResult _ReturnFlight = _smsAirTicketPassengerDataList.OrderByDescending(q => q.wTakeOffDateTime).FirstOrDefault();
+                                        GetSMSAirTicketStandbyResult _ReturnFlight = _smsAirTicketPassengerDataList.OrderByDescending(q => q.wLine).FirstOrDefault();
 
                                         _smsTripInfo = "<wtxtRoundTrip>";
 
@@ -5596,10 +5596,10 @@ namespace RollsMary.Data.Infos.SMS {
 
                                         foreach (var _rec in _passengerLst) {
                                             // Outbound Flight
-                                            GetSMSAirTicketChangeResult _OutboundFlight = _smsAirTicketChangeDataList.Where(s => s.wPassengerBookingRid == _rec.group).OrderBy(q => q.wTakeOffDateTime).FirstOrDefault();
+                                            GetSMSAirTicketChangeResult _OutboundFlight = _smsAirTicketChangeDataList.Where(s => s.wPassengerBookingRid == _rec.group).OrderBy(q => q.wLine).FirstOrDefault();
 
                                             // Return Flight
-                                            GetSMSAirTicketChangeResult _ReturnFlight = _smsAirTicketChangeDataList.Where(s => s.wPassengerBookingRid == _rec.group).OrderByDescending(q => q.wTakeOffDateTime).FirstOrDefault();
+                                            GetSMSAirTicketChangeResult _ReturnFlight = _smsAirTicketChangeDataList.Where(s => s.wPassengerBookingRid == _rec.group).OrderByDescending(q => q.wLine).FirstOrDefault();
 
                                             _line += "\r\n<wtxtTrip>";
 

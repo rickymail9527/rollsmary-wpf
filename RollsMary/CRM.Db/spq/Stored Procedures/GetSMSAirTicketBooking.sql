@@ -113,6 +113,9 @@ AS
                     b.wCancelDt ,
                     b.wTravePkgRid ,
                     b.wReqAgentCodeIn ,
+                    b.wCoordinator,
+                    b.wUser,
+                    b.wIsUser,
                     CASE WHEN @pLangCd = 'en-gb' THEN a_r.wEName
                          ELSE a_r.wCName
                     END AS wReqAgentName ,

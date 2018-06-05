@@ -28,7 +28,6 @@ AS
                           AS ( SELECT   1 AS wSeqNo ,
                                         ecippi.wSeqNo AS wPassengerSeqNo ,
                                         ISNULL(ecippi.wCost, 0) AS wCost ,
-                                        ISNULL(wIsValidDateLessThanSixMnth, '') AS wIsLessThanHalfYear ,
                                         p.wAgentCodeIn wAccount , 
 			   -- CASE WHEN @pLangCd = 'en-gb' THEN ma.wEName ELSE ma.wCName END AS wAccountName,
                                         ma.wAgentCode_Display ,
@@ -39,19 +38,12 @@ AS
                                         ISNULL(ebat.wOrderNo, '') AS WOrderNo ,
                                         ecippi.RowID ,
                                         ecippi.wBookingRid ,
-                                        ecippi.wCheckInServiceBookingRid ,
-                                        ecippi.wAirTicketGroupBookingRid ,
-                                        ecippi.wAirTicketBookingRid ,
                                         ecippi.wClientTicketNo ,
-                                        ecippi.wAirlineId ,
                                         ecippi.wDepartFlightNo ,
                                         ecippi.wTakeOffDt ,
                                         ecippi.wDestination ,
-                                        ecippi.wPrivatePlaneBookingId ,
-                                        ecippi.wClientBookingId ,
                                         ecippi.wRequesterAcc ,
                                         ecippi.wPersonRid ,
-                                        ISNULL(ecippi.wPersonTravelDocRid, -1) AS wPersonTravelDocRid,
                                         ecippi.wRemark ,
                                         ecippi.wStatus ,
                                         ecippi.wCrtBy ,
@@ -59,8 +51,6 @@ AS
                                         ecippi.wUpdDt ,
                                         ecippi.wUpdBy ,
                                         ecippi.wType ,
-                                        ecippi.wIsValidDateLessThanSixMnth ,
-                                        ecippi.wRefRid ,
                                         ecippi.wApplicationType ,
                                         ecippi.wApplicationStatus ,
                                         ecippi.wAmount ,
@@ -89,8 +79,6 @@ AS
                                         ecippi.wChangeOrderCount ,
                                         ecippi.wIsWaiting ,
                                         ecippi.wRouteRid ,
-                                        ecippi.wOrderNo AS wCheckInServiceOrderNo ,
-                                        ecippi.wExpiryDt ,
                                         ( CASE WHEN PSDRT.wType = 'PASSENGER' THEN COALESCE(( PDPPRT.wCode + ', ' + CASE WHEN @pLangCd = 'en-gb' THEN PDPPRT.wEName
                                                                                                                          ELSE PDPPRT.wCName
                                                                                                                     END + ', ' + PDPPRT.wCity ), ' ')
@@ -270,7 +258,6 @@ AS
                               AS ( SELECT   1 AS wSeqNo ,
                                             ecippi.wSeqNo AS wPassengerSeqNo ,
                                             ISNULL(ecippi.wCost, 0) AS wCost ,
-                                            ISNULL(wIsValidDateLessThanSixMnth, 'N') AS wIsLessThanHalfYear ,
                                             p.wAgentCodeIn wAccount , 
 			   -- CASE WHEN @pLangCd = 'en-gb' THEN ma.wEName ELSE ma.wCName END AS wAccountName,
                                             ma.wAgentCode_Display ,
@@ -281,16 +268,10 @@ AS
                                             ISNULL(ebat.wOrderNo, '') AS WOrderNo ,
                                             ecippi.RowID ,
                                             ecippi.wBookingRid ,
-                                            ecippi.wCheckInServiceBookingRid ,
-                                            ecippi.wAirTicketGroupBookingRid ,
-                                            ecippi.wAirTicketBookingRid ,
                                             ecippi.wClientTicketNo ,
-                                            ecippi.wAirlineId ,
                                             ecippi.wDepartFlightNo ,
                                             ecippi.wTakeOffDt ,
                                             ecippi.wDestination ,
-                                            ecippi.wPrivatePlaneBookingId ,
-                                            ecippi.wClientBookingId ,
                                             ecippi.wRequesterAcc ,
                                             ecippi.wPersonRid ,
                                             ISNULL(eptdd.wPersonTravelDocRid, -1) AS wPersonTravelDocRid ,
@@ -301,8 +282,6 @@ AS
                                             ecippi.wUpdDt ,
                                             ecippi.wUpdBy ,
                                             ecippi.wType ,
-                                            ecippi.wIsValidDateLessThanSixMnth ,
-                                            ecippi.wRefRid ,
                                             ecippi.wApplicationType ,
                                             ecippi.wApplicationStatus ,
                                             ecippi.wAmount ,
@@ -331,8 +310,6 @@ AS
                                             ecippi.wChangeOrderCount ,
                                             ecippi.wIsWaiting ,
                                             ecippi.wRouteRid ,
-                                            ecippi.wOrderNo AS wCheckInServiceOrderNo ,
-                                            ecippi.wExpiryDt ,
                                             '' AS wDepartureAirport ,  -- departure airport
                                             '' AS wArrivalAirport ,  -- ArrivalAirport airport
                                             '' AS wAirportTravelClass , -- travel class
@@ -342,7 +319,7 @@ AS
                                    FROM     dbo.ePassengerDetails ecippi
                                             INNER JOIN dbo.eBooking eb ON eb.RowID = ecippi.wBookingRid
                                             LEFT JOIN dbo.ePassengerTravelDocDetail eptdd ON eptdd.wPassengerDetailsRid = ecippi.RowID
-                                            LEFT JOIN dbo.eBookingAirTicket ebat ON ebat.wBookingRid = ecippi.wAirTicketGroupBookingRid
+                                            LEFT JOIN dbo.eBookingAirTicket ebat ON ebat.wBookingRid = ecippi.wBookingRid
                                             LEFT JOIN dbo.mPerson p ON p.RowID = ecippi.wPersonRid
                                             LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ecippi.wRequesterAcc
                                             LEFT JOIN RollsMary.dbo.mAgent daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
@@ -396,16 +373,10 @@ AS
                                                 CAST('-1' AS VARCHAR(20)) AS WOrderNo ,
                                                 ecippi.RowID ,
                                                 ecippi.wBookingRid ,
-                                                ecippi.wCheckInServiceBookingRid ,
-                                                ecippi.wAirTicketGroupBookingRid ,
-                                                ecippi.wAirTicketBookingRid ,
                                                 ecippi.wClientTicketNo ,
-                                                ecippi.wAirlineId ,
                                                 ecippi.wDepartFlightNo ,
                                                 ecippi.wTakeOffDt ,
                                                 ecippi.wDestination ,
-                                                ecippi.wPrivatePlaneBookingId ,
-                                                ecippi.wClientBookingId ,
                                                 ecippi.wRequesterAcc ,
                                                 ecippi.wPersonRid ,
                                                 ecippi.wRemark ,
@@ -415,8 +386,6 @@ AS
                                                 ecippi.wUpdDt ,
                                                 ecippi.wUpdBy ,
                                                 ecippi.wType ,
-                                                ecippi.wIsValidDateLessThanSixMnth ,
-                                                ecippi.wRefRid ,
                                                 ecippi.wApplicationType ,
                                                 ecippi.wApplicationStatus ,
                                                 ecippi.wAmount ,
@@ -446,8 +415,6 @@ AS
                                                 ecippi.wChangeOrderCount ,
                                                 ecippi.wIsWaiting ,
                                                 ecippi.wRouteRid ,
-                                                ecippi.wOrderNo AS wCheckInServiceOrderNo ,
-                                                ecippi.wExpiryDt ,
                                                 '' AS wDepartureAirport ,  -- departure airport
                                                 '' AS wArrivalAirport ,  -- ArrivalAirport airport
                                                 '' AS wAirportTravelClass , -- travel class
@@ -495,7 +462,6 @@ AS
                                                 1 AS wSeqNo ,
                                                 ecippi.wSeqNo AS wPassengerSeqNo ,
                                                 ISNULL(ecippi.wCost, 0) AS wCost ,
-                                                ISNULL(wIsValidDateLessThanSixMnth, '') AS wIsLessThanHalfYear ,
                                                 p.wAgentCodeIn wAccount ,
                                                 CASE WHEN @pLangCd = 'en-gb' THEN ma.wEName
                                                      ELSE ma.wCName
@@ -507,19 +473,12 @@ AS
                                                 ISNULL(ebat.wOrderNo, '') AS WOrderNo ,
                                                 ecippi.RowID ,
                                                 ecippi.wBookingRid ,
-                                                ecippi.wCheckInServiceBookingRid ,
-                                                ecippi.wAirTicketGroupBookingRid ,
-                                                ecippi.wAirTicketBookingRid ,
                                                 ecippi.wClientTicketNo ,
-                                                ecippi.wAirlineId ,
                                                 ecippi.wDepartFlightNo ,
                                                 ecippi.wTakeOffDt ,
                                                 ecippi.wDestination ,
-                                                ecippi.wPrivatePlaneBookingId ,
-                                                ecippi.wClientBookingId ,
                                                 ecippi.wRequesterAcc ,
                                                 ecippi.wPersonRid ,
-                                                ISNULL(ecippi.wPersonTravelDocRid, -1) AS wPersonTravelDocRid ,
                                                 ecippi.wRemark ,
                                                 ecippi.wStatus ,
                                                 ecippi.wCrtBy ,
@@ -527,8 +486,6 @@ AS
                                                 ecippi.wUpdDt ,
                                                 ecippi.wUpdBy ,
                                                 ecippi.wType ,
-                                                ecippi.wIsValidDateLessThanSixMnth ,
-                                                ecippi.wRefRid ,
                                                 ecippi.wApplicationType ,
                                                 ecippi.wApplicationStatus ,
                                                 ecippi.wAmount ,
@@ -557,8 +514,6 @@ AS
                                                 ecippi.wChangeOrderCount ,
                                                 ecippi.wIsWaiting ,
                                                 ecippi.wRouteRid ,
-                                                ecippi.wOrderNo AS wCheckInServiceOrderNo ,
-                                                ecippi.wExpiryDt ,
                                                 '' AS wDepartureAirport ,  -- departure airport
                                                 '' AS wArrivalAirport ,  -- ArrivalAirport airport
                                                 '' AS wAirportTravelClass , -- travel class
@@ -569,9 +524,10 @@ AS
                                        FROM     dbo.ePassengerDetails ecippi
                                                 INNER JOIN dbo.eBooking eb ON eb.RowID = ecippi.wBookingRid
                                                 LEFT JOIN dbo.mPerson p ON p.RowID = ecippi.wPersonRid
-                                                LEFT JOIN dbo.eBookingAirTicket ebat ON ebat.wBookingRid = ecippi.wAirTicketGroupBookingRid
+                                                LEFT JOIN dbo.eBookingAirTicket ebat ON ebat.wBookingRid = ecippi.wBookingRid
                                                 LEFT JOIN RollsMary.dbo.mAgent ma ON ma.wAgentCodeIn = ecippi.wRequesterAcc
-                                                LEFT JOIN dbo.mPersonTravelDoc ptd ON ptd.RowID = ecippi.wPersonTravelDocRid
+                                                LEFT JOIN dbo.ePassengerTravelDocDetail AS ptdd ON ecippi.RowID = ptdd.wPassengerDetailsRid
+				                                LEFT JOIN dbo.mPersonTravelDoc AS ptd ON ptdd.wPersonTravelDocRid = ptd.RowID
                                                 ---LEFT JOIN dbo.mLookUp mluppr ON mluppr.wCode = p.wRole
                                                                                 --AND mluppr.wLangCd = @pLangCd
                                                                                 --AND mluppr.wType = 'PERSON_ROLE'
