@@ -27406,6 +27406,9 @@
   <data name="txtTotalOverdueMarker" xml:space="preserve">
     <value>總過期M</value>
   </data>
+  <data name="txtPosOutOfRange" xml:space="preserve">
+    <value>坐標超出範圍</value>
+  </data>
     <data name="btnGetAgentMDInfo" xml:space="preserve">
     <value>獲取戶口背景資料</value>
   </data>
