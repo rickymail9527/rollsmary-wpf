@@ -38,7 +38,7 @@
                                 <ComboBox Margin="0,0,10,0" DisplayMemberPath="Title" ItemsSource="{Binding QueryCaseLst}" SelectedValue="{Binding SelectedQueryCase, Mode=TwoWay}" SelectedValuePath="Key" />
                                 <!-- x 倍 -->
                                 <TextBox  Style="{StaticResource TextBoxStyle}" Text="{Binding wQueryValue, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" />
-                                <TextBlock Style="{StaticResource LabelStyle}"  Text="{x:Static lang:Lang.txtBonusRollingMulti}"  TextAlignment="Left"/>
+                                <TextBlock Style="{StaticResource LabelStyle}"  Text="{x:Static lang:Lang.txtPercentageSign}"  TextAlignment="Left"/>
                                 <!-- 比率% -->
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtBonusRate}" />
                                 <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wResultValue, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SEP_ZEROFOUR}}" />
