@@ -1191,6 +1191,20 @@
                         </Border>-->
 
                             <Border
+                                Grid.Row="2"
+                                Grid.Column="4"
+                                Style="{StaticResource BorderStyle_LeftTop}">
+                                <Border Style="{StaticResource BorderStyle_Label}">
+                                    <!--<TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.global_txtAddress}" />-->
+                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.typeAGENT_FOLLOWHISTORY_Core}">
+                                        <TextBlock.InputBindings>
+                                            <MouseBinding Command="{Binding ShowAgentFollowHistoryCommand}" MouseAction="LeftClick" />
+                                        </TextBlock.InputBindings>
+                                    </TextBlock>
+                                </Border>
+                            </Border>
+                            
+                            <Border
                                 Grid.Row="3"
                                 Grid.Column="4"
                                 Style="{StaticResource BorderStyle_LeftTop}">
@@ -1498,7 +1512,6 @@
                             <Border
                                 Grid.Row="2"
                                 Grid.Column="3"
-                                Grid.ColumnSpan="3"
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_OddRow}">
                                     <StackPanel Orientation="Horizontal">
@@ -1689,7 +1702,6 @@
                             <Border
                                 Grid.Row="5"
                                 Grid.Column="3"
-                                Grid.ColumnSpan="3"
                                 Style="{StaticResource BorderStyle_LeftTop}">
                                 <Border Style="{StaticResource BorderStyle_RightBottom}">
                                     <StackPanel Orientation="Horizontal">

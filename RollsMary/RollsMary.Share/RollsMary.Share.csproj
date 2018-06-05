@@ -919,6 +919,7 @@
     <Compile Include="Models\SMS\SMSTableRollModel.cs" />
     <Compile Include="Models\SMS\SMSWinLossModel.cs" />
     <Compile Include="Models\TransferModel.cs" />
+    <Compile Include="Models\VIPAgentFollowImportModel.cs" />
     <Compile Include="Models\vwCountryModel.cs" />
     <Compile Include="Models\mRoleModel.cs" />
     <Compile Include="Models\OptionItem.cs" />

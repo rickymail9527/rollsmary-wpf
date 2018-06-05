@@ -1011,6 +1011,11 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
+            if (CustWinLossData.wStatus == 'C' && __endUcDateVM.wDateTime < __startUcDateVM.wDateTime) {
+                ShowMessage(DialogType.Error, Lang.msgEndTimeSmallerThanStartTime);
+                return false;
+            }
+
             return base.Before_SaveCommand();
         }
 
@@ -2072,8 +2077,8 @@ namespace RollsMary.Place.ViewModel {
                 int _idx = 1;
 
                 List<ClientDetailModel> _currList = new List<ClientDetailModel>();
-                _currList = TripDataList.Select(s => new ClientDetailModel { wCurrCode = s.wCurrCode, wCapitalRemark = string.Empty, wLeaveRemark = string.Empty }).Distinct().ToList();
-
+                //_currList = TripDataList.Select(s => new ClientDetailModel { wCurrCode = s.wCurrCode, wCapitalRemark = string.Empty, wLeaveRemark = string.Empty }).Distinct().ToList();
+                _currList = TripDataList.GroupBy(g => g.wCurrCode).Select(s => new ClientDetailModel { wCurrCode = s.Key, wCapitalRemark = string.Empty, wLeaveRemark = string.Empty }).ToList();
                 foreach (var _curr in _currList) {
                     _curr.wCapitalRemark = string.Join(" + ", TripDataList.Where(m => m.wCurrCode == _curr.wCurrCode).Select(s => s.wCapitalRemark).Where(m => !string.IsNullOrEmpty(m)).ToList());
                     _curr.wLeaveRemark = string.Join(" + ", TripDataList.Where(m => m.wCurrCode == _curr.wCurrCode).Select(s => s.wLeaveRemark).Where(m => !string.IsNullOrEmpty(m)).ToList());

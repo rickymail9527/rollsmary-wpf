@@ -1,0 +1,17 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [spq].[GetCustomerRemark] (
+	@pCustomerRID BIGINT
+	) 
+AS
+BEGIN
+	SET NOCOUNT ON
+
+	SELECT wCustCName, wRemark 
+	FROM mCustomer 
+	WHERE RowID = @pCustomerRID
+	
+END
+GO

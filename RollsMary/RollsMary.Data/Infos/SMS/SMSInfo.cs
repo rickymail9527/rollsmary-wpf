@@ -2202,7 +2202,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
                                 _noUplevelFlow = false;
-
+                                _ForeignCustStatus.wResend = pRt.pResend;
 
                                 switch (pRt.pSMSType) {
                                     case SMSTemplateType.SMS_FOREIGN_OPEN:
@@ -2370,8 +2370,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 _WLTripHeader.wMDContactNotesRemarkLst = new List<string>();
 
                                 _WLTripHeader.wCustName = string.Join(",", _CustWinLossTripLst.Select(s => s.wCustName).Distinct().Where(m => !string.IsNullOrEmpty(m)).ToArray());
-                                _WLTripHeader.wCheckInCount_O = _CustWinLossTripLst.Count(m => m.wStatus == "O");
-                                _WLTripHeader.wCheckInCount_C = _CustWinLossTripLst.Count(m => m.wStatus == "C");
+                                //_WLTripHeader.wCheckInCount_O = _CustWinLossTripLst.Count(m => m.wStatus == "O");
+                                //_WLTripHeader.wCheckInCount_C = _CustWinLossTripLst.Count(m => m.wStatus == "C");
 
                                 foreach (var _item in _ExpCategoryTripLst) {
                                     if (_item.wDate != null && !_WLTripHeader.wTripExpTransLst.ContainsKey(_item.wDate))
@@ -2417,6 +2417,9 @@ namespace RollsMary.Data.Infos.SMS {
                                         }
                                     }
                                 }
+
+                                _WLTripHeader.wCheckInCount_O = _WLTripHeader.wDataList.Count(m => m.wStatus == "O");
+                                _WLTripHeader.wCheckInCount_C = _WLTripHeader.wDataList.Count(m => m.wStatus == "C");
 
                                 //_WLTripHeader.wDataList = _CustWinLossTripLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>()).ToList();
                                 foreach (SMSWinLossTripModel data in _WLTripHeader.wDataList) {
