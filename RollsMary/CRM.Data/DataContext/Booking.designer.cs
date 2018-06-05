@@ -32,12 +32,6 @@ namespace CRM.Data.DataContext.BookingDataContext
     partial void OnCreated();
     #endregion
 		
-		public BookingDataContext() : 
-				base(global::CRM.Data.Properties.Settings.Default.CRMConnectionString1, mappingSource)
-		{
-			OnCreated();
-		}
-		
 		public BookingDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
