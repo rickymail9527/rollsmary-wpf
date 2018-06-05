@@ -13,6 +13,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string pAgentCodeIn { get; set; }
         [JsonProperty(PropertyName = "yearmth")]
         public string pYearMth { get; set; }
+        [JsonProperty(PropertyName = "type")]
+        public string pType { get; set; } //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
     }
 
 
