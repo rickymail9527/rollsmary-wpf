@@ -112,6 +112,7 @@
     <Compile Include="Global\Constants\ViewModelCode.cs" />
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\ErrorCode.cs" />
+    <Compile Include="Global\IconFontFamilyExtension.cs" />
     <Compile Include="Global\OptionLst\ActiveStatusForMLookUpLst.cs" />
     <Compile Include="Global\OptionLst\AgentAccountTypeLstV2.cs" />
     <Compile Include="Global\OptionLst\AgentHabitTypeLst.cs" />
@@ -1202,6 +1203,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+    <Resource Include="Resources\Fonts\fonticon.ttf" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\IOU_Korea.PNG" />

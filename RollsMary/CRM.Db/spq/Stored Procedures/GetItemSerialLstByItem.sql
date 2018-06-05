@@ -39,7 +39,7 @@ AS
                                 LEFT JOIN dbo.mItem i ON i.RowID = is_t.wItemRid
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = is_t.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = is_t.wUpdBy
-                       WHERE    ( i.RowID = @pItemRid )
+                       WHERE    i.RowID = @pItemRid
                                 AND ( is_t.wPurchaseRid = @pPurchaseRid
                                       OR @pPurchaseRid = 0
                                     )

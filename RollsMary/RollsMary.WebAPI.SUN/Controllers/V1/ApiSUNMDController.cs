@@ -752,6 +752,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 _rp.wResult.wCategory.Add(new Models.AgentDatingCategoryModel() { wCategoryCd = arrCategoryCd[i], wCategoryName = arrCategoryName[i] });
                             }
                         }
+                        if (!string.IsNullOrEmpty(_result.wSubCategoryCd)) {
+                            string[] arrSubCategoryCd = _result.wSubCategoryCd.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                            string[] arrSubCategoryName = _result.wSubCategoryName.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                            _rp.wResult.wSubCategory = new List<Models.AgentDatingSubCategoryModel>();
+
+                            int _length = Math.Min(arrSubCategoryCd.Length, arrSubCategoryName.Length);
+                            for (int i = 0; i < _length; i++) {
+                                _rp.wResult.wSubCategory.Add(new Models.AgentDatingSubCategoryModel() { wSubCategoryCd = arrSubCategoryCd[i], wSubCategoryName = arrSubCategoryName[i] });
+                            }
+                        }
 
                         if (_ts_result.Any()) {
                             _rp.wResult.wTaskSheetLst = new List<AgentDatingTaskSheetModel>();
@@ -842,6 +852,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_t.wCategory?.Count > 0) {
                     _t.wCategoryCd = string.Join(",", _t.wCategory.Select(obj => obj.wCategoryCd));
                     _t.wCategory = null;
+                }
+            }
+            foreach (var _t in _wHeaderLst) {
+                if (_t.wSubCategory?.Count > 0) {
+                    _t.wSubCategoryCd = string.Join(",", _t.wSubCategory.Select(obj => obj.wSubCategoryCd));
+                    _t.wSubCategory = null;
                 }
             }
 
@@ -1386,6 +1402,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #endregion
 
+        // 3.1
         [HttpPost]
         public JsonResult<GetTeamListRp> GetTeamList() {
             var _rp = new GetTeamListRp();

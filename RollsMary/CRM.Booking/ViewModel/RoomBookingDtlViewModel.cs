@@ -1129,6 +1129,8 @@ namespace CRM.Booking.ViewModel {
                         RoomBookingDetailsResultData.wNoteRemark = tempActionRoomBookingData.pSetRoomBookingDetailsResult.wNoteRemark;
                         RoomBookingDetailsResultData.wIsConnectedRoom = tempActionRoomBookingData.pSetRoomBookingDetailsResult.wIsConnectedRoom;
                     }
+
+                    __IsCheckAvailability = true;
                 }
                 ParamIn.bActionType = ActionType.INSERT;
             }
@@ -1792,6 +1794,7 @@ namespace CRM.Booking.ViewModel {
                             BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker,
                             BookingResultData.wAssBookerTel, BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment,
                             BookingResultData.wReqUserRid, BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
+                            BookingResultData.wCoordinator, BookingResultData.wIsUser, BookingResultData.wUser,
                             BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
                             BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wBookingType == "ROOM" ? BookingResultData.wDepositDebitDt : DateTime.Today);
                     UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
@@ -2649,7 +2652,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void AmountCalculations() {
-            if (!IsInitState) {
+            if (!IsInitState || (ParamIn.bType == "COPY" && IsInitState)) {//COPY 时 要添加相应的 入住记录
                 if (__IsCheckAvailability) {
                     if (__selectedHotelRid > 0) {
                         IsBusy = true;
@@ -2772,6 +2775,12 @@ namespace CRM.Booking.ViewModel {
                 return false;
             } else if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wReqStrCounter)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wStrCntRequestedForBooking)));
+                return false;
+            } else if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wCoordinator)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wCoordinator)));
+                return false;
+            } else if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wUser)));
                 return false;
             }
             //确认消费时要check確認戶主/授權人
@@ -3274,10 +3283,9 @@ namespace CRM.Booking.ViewModel {
             ActionRoomBookingDetailsRt tempactionRoomBooking = new ActionRoomBookingDetailsRt() { bIp = LoginInfo.wCurrentIp };
             tempactionRoomBooking.pBookingResult = GetBookingResultRecord();
             tempactionRoomBooking.pSetRoomBookingDetailsResult = LoadRoomBookingDetailsResult();
-            Before_CloseCommand();
             base.Run_CloseCommand();
 
-            ModelBase _param = new ModelBase() { bData = tempactionRoomBooking, bActionType = ActionType.COPY, bFunctionCd = ViewModelCode.BOOKINGCHECKINLST, bRowID = ParamIn.bRowID };
+            ModelBase _param = new ModelBase() { bData = tempactionRoomBooking, bActionType = ActionType.COPY, bFunctionCd = ViewModelCode.BOOKINGCHECKINLST, bRowID = ParamIn.bRowID, bType = "COPY" };
             CreatePopup(typeof(RoomBookingDtlView), string.Empty, _param, true, _param.bActionType);
         }
 
@@ -3617,6 +3625,9 @@ namespace CRM.Booking.ViewModel {
             _setBookingResult.wTravePkgRid = (string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) || !UcTravelPackageVM.IsUseTravelPackage) ? 0 : Convert.ToInt64(UcTravelPackageVM.wTravePkgRid);
             _setBookingResult.wEventCodeRid = ((UcTravelPackageVM.wEventCodeRid) == 0) ? 0 : UcTravelPackageVM.wEventCodeRid;
             _setBookingResult.wUseTravelPkg = ((UcTravelPackageVM.IsUseTravelPackage)) ? 'Y' : 'N';
+            _setBookingResult.wCoordinator = UcStrCounterAndAccountVM.wCoordinator;
+            _setBookingResult.wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N';
+            _setBookingResult.wUser = UcStrCounterAndAccountVM.wUser;
 
             if (Status == "RF" || Status == "UQ" || Status == "CL") {
                 _setBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault(0);
@@ -3695,6 +3706,7 @@ namespace CRM.Booking.ViewModel {
                         BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker,
                         BookingResultData.wAssBookerTel, BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment,
                         BookingResultData.wReqUserRid, BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
+                        BookingResultData.wCoordinator, BookingResultData.wIsUser, BookingResultData.wUser,
                         BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
                         BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
                 UcStrCounterAndAccountVM.SetOldObject();
@@ -4027,6 +4039,9 @@ namespace CRM.Booking.ViewModel {
             AdditionalExpensesDtl.pAdditionalExpensesServiceCounter.wOwnerAuthTelephone = UcStrCounterAndAccountVM.wOwnerAuthTelephone;
             AdditionalExpensesDtl.pAdditionalExpensesServiceCounter.wAsstBookerEmail = UcStrCounterAndAccountVM.wAsstBookerEmail;
             AdditionalExpensesDtl.pAdditionalExpensesServiceCounter.wEventCodeRid = UcTravelPackageVM.wEventCodeRid;
+            AdditionalExpensesDtl.pAdditionalExpensesServiceCounter.wCoordinator = UcStrCounterAndAccountVM.wCoordinator;
+            AdditionalExpensesDtl.pAdditionalExpensesServiceCounter.wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N';
+            AdditionalExpensesDtl.pAdditionalExpensesServiceCounter.wUser = UcStrCounterAndAccountVM.wUser;
         }
 
         private SetBookingResult SetBookingDetailsFromAdditionalExpensesServiceCounter(AdditionalExpenseServiceCounter pAdditionalExpensesServiceCounter) {

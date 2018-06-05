@@ -65,13 +65,9 @@
                 <StackPanel
                     Margin="0,0,0,5"
                     DockPanel.Dock="Top"
-                    IsEnabled="False"
                     Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtDateAndTime}" />
-                    <DatePicker
-                        IsEnabled="{Binding IsEnableTranDt}"
-                        SelectedDate="{Binding ComplaintResultData.wTranDt, Mode=TwoWay, Converter={StaticResource DateConverterKey}}"
-                        Style="{StaticResource DatePickerStyle}" />
+                    <DatePicker SelectedDate="{Binding ComplaintResultData.wTranDt, Mode=TwoWay, Converter={StaticResource DateConverterKey}}" Style="{StaticResource DatePickerStyle}" />
                 </StackPanel>
                 <StackPanel
                     Margin="0,0,0,5"

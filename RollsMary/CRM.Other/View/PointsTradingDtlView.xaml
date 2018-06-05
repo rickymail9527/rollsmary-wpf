@@ -156,6 +156,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}" CellTemplate="{StaticResource Template_AgentCodeIn_Display}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wTradingType}" DisplayMemberBinding="{Binding wTradingType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='POINTS_TRADING_TYPE'}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wTargetDiscount}" DisplayMemberBinding="{Binding wDiscountRatio, StringFormat={x:Static const:ConstantString.STR_AMT_ZEROFOUR_FORMAT}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtPointTrading}" DisplayMemberBinding="{Binding wPoint, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_NoZero}}"/>
