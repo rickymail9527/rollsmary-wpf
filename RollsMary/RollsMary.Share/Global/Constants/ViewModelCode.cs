@@ -618,6 +618,7 @@
         public const string OPERATESHIFTUSERDTL = "OPERATESHIFTUSERDTL";
         public const string OPERATECUSTOMERLST = "OPERATECUSTOMERLST";
         public const string OPERATECUSTOMERDTL = "OPERATECUSTOMERDTL";
+        public const string POPUPOPERATETABLEHIS = "POPUPOPERATETABLEHIS";
 
         //demo op sms
         public const string POPUPOPSMSDEMO = "POPUPOPSMSDEMO";

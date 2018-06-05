@@ -13244,7 +13244,7 @@
   </data>
   <data name="typeCOUNTER_Core1" xml:space="preserve">
     <value>服務櫃台資料管理</value>
-  </data>  
+  </data>
   <data name="typeCREDITCONTROLLSTV2_Core" xml:space="preserve">
     <value>信貸監控V2</value>
   </data>
@@ -27406,7 +27406,7 @@
   <data name="txtTotalOverdueMarker" xml:space="preserve">
     <value>總過期M</value>
   </data>
-    <data name="btnGetAgentMDInfo" xml:space="preserve">
+  <data name="btnGetAgentMDInfo" xml:space="preserve">
     <value>獲取戶口背景資料</value>
   </data>
   <data name="msgAgentMDHasReportWithSameIDNo" xml:space="preserve">
@@ -27463,14 +27463,28 @@
   <data name="txtThisMonthReturnMCommission" xml:space="preserve">
     <value>本月回M數</value>
   </data>
-   <data name="txtThisMonthTotalReturnMCommission" xml:space="preserve">
+  <data name="txtThisMonthTotalReturnMCommission" xml:space="preserve">
     <value>本月總M數</value>
   </data>
- <data name="txtThisMonthTotalReturnMCommissionRate" xml:space="preserve">
+  <data name="txtThisMonthTotalReturnMCommissionRate" xml:space="preserve">
     <value>本月回M率</value>
   </data>
   <data name="txtSearchUsr" xml:space="preserve">
     <value>員工搜尋</value>
   </data>
+  <data name="txtOperateTableHis" xml:space="preserve">
+    <value>報數</value>
+  </data>
+  <data name="txtOperate_TableAmt" xml:space="preserve">
+    <value>枱面數</value>
+  </data>
+  <data name="txtOperate_TableLimit" xml:space="preserve">
+    <value>檯紅</value>
+  </data>
+  <data name="txtOperate_TableName" xml:space="preserve">
+    <value>檯號</value>
+  </data>
+  <data name="typePOPUPOPERATETABLEHIS_Core" xml:space="preserve">
+    <value>報數</value>
+  </data>
 </root>
-

@@ -24,6 +24,7 @@
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <uc:UcBusyCtrl x:Key="BusyCtrlOperateTableHis" />
         <converter:AmountConvertor x:Key="AmountConvertor" />
         <converter:AverageValue10KNoLangConverter x:Key="AverageValue10KNoLangConverter" />
         <converter:SumValue10KNoLangConverter x:Key="SumValue10KNoLangConverter" />
@@ -2324,6 +2325,98 @@
 
                                 </Grid>
                             </StackPanel>
+                            <Rectangle
+                                Height="1"
+                                Margin="0,10"
+                                Fill="#CCCCCC" />
+
+                            <!--  報數  -->
+                            <StackPanel Visibility="{Binding VisSettle}">
+                                <Border Style="{StaticResource BorderStyle_Header}">
+                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{Binding txtOperateTableHis}" />
+                                </Border>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="200" />
+                                        <ColumnDefinition Width="200" />
+                                        <ColumnDefinition Width="200" />
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+
+                                    <!--  Row 0  -->
+                                    <Border
+                                        Grid.Row="0"
+                                        Grid.Column="0"
+                                        Style="{StaticResource BorderStyle_LeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtOperateTableHis}" />
+                                        </Border>
+                                    </Border>
+
+                                    <Border
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Style="{StaticResource BorderStyle_LeftTop}">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <Button
+                                                x:Name="btnAddOperateTableHis"
+                                                Command="{Binding AddOperateTableHisCommand}"
+                                                Content="{x:Static lang:Lang.global_btnAdd}"
+                                                IsEnabled="{Binding IsEnableAddOperateTableHis}"
+                                                Style="{StaticResource ButtonStyle_InHeader}" />
+                                        </Border>
+                                    </Border>
+
+                                    <!--  Row 1  -->
+                                    <AdornerDecorator
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        Grid.ColumnSpan="4">
+                                        <sc:ListViewEx
+                                            x:Name="dgOperateTableHis"
+                                            VerticalAlignment="Stretch"
+                                            ItemsSource="{Binding OperateTableHisLst}"
+                                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                            b:AdornerBehaviour.ShowAdorner="{Binding IsBusyCtrlOperateTableHis}"
+                                            b:AdornerBehaviour.Control="{StaticResource BusyCtrlOperateTableHis}"
+                                            Tag="GetOperateTableHisListResult">
+                                            <sc:ListViewEx.View>
+                                                <GridView>
+                                                    <GridViewColumn>
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Margin="3" Orientation="Horizontal">
+                                                                    <Button
+                                                                        x:Name="btnEditHis"
+                                                                        MinWidth="24"
+                                                                        Command="{Binding DataContext.EditOperateTableHisCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                        CommandParameter="{Binding}"
+                                                                        Style="{StaticResource ButtonStyle_ListView_Edit}"
+                                                                        ToolTip="{x:Static lang:Lang.global_btnEdit}" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wTableName}" Header="{x:Static lang:Lang.txtOperate_TableName}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wTableLimit}" Header="{x:Static lang:Lang.txtOperate_TableLimit}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wTableAmt}" Header="{x:Static lang:Lang.txtOperate_TableAmt}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}" Header="{x:Static lang:Lang.wWinLossAmt}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}" Header="{x:Static lang:Lang.wRolling_10K}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ActiveStatusLst.Options}}" Header="{x:Static lang:Lang.txtStatus}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtUpdt}" />
+                                                </GridView>
+                                            </sc:ListViewEx.View>
+                                        </sc:ListViewEx>
+                                    </AdornerDecorator>
+                                </Grid>
+                            </StackPanel>
+
                             <Rectangle
                                 Height="1"
                                 Margin="0,10"
