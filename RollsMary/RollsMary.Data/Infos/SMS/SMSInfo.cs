@@ -273,6 +273,7 @@ namespace RollsMary.Data.Infos.SMS {
                         RecipientType _smsRecipientType = new RecipientType();
                         string _smsEbolaKey = "";
                         GetAgent_ByKeyResult _agent = new GetAgent_ByKeyResult();
+                        GetAgentCreateAndFollowUserResult _agentCreateInfo = new GetAgentCreateAndFollowUserResult();
                         bool _noUplevelFlow = true;
                         object _smsDataObj = new object();
                         string _smsType = pRt.pSMSType.ToString();
@@ -1595,6 +1596,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 #region SMS_WELCOME_UPAGENT_NOTICE
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_WELCOME.ToString()) {
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+
+                                _agentCreateInfo = _dc.GetAgentCreateAndFollowUser(pRt.pAgentCodeIn).FirstOrDefault();
                                 SMSAgentWelcomeUpNoticeModel _smsAG = new SMSAgentWelcomeUpNoticeModel();
                                 List<GetCompanyLineGrpResult> _compLineGrp = _dc.GetCompanyLineGrp().ToList();
 
@@ -1605,6 +1608,12 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsAG.wCompCName = _compLineGrp.Where(m => m.wCompNo == _agent.wCompNo && (string.IsNullOrEmpty(m.wLineGrp) || m.wLineGrp == _agent.wLineGrp) && string.IsNullOrEmpty(m.wExpireYearMth) && m.wHaveCounter == 1).OrderByDescending(o => o.wLineGrp).Select(s => s.wLineGrpCompCName).FirstOrDefault() ?? "";
                                 _smsAG.wCompEName = _compLineGrp.Where(m => m.wCompNo == _agent.wCompNo && (string.IsNullOrEmpty(m.wLineGrp) || m.wLineGrp == _agent.wLineGrp) && string.IsNullOrEmpty(m.wExpireYearMth) && m.wHaveCounter == 1).OrderByDescending(o => o.wLineGrp).Select(s => s.wLineGrpCompEName).FirstOrDefault() ?? "";
                                 _smsAG.wSex = _agent.wSex;
+
+                                if (_agentCreateInfo != null) {
+                                    _smsAG.wCreateAccUser = _agentCreateInfo.wCreateBy;
+                                    _smsAG.wFollowByUser = _agentCreateInfo.wFollowBy;
+                                }
+
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "UPAGENT";
                                 _smsEbolaTemplateType = TemplateType.SMS_WELCOME_UPAGENT_NOTICE;

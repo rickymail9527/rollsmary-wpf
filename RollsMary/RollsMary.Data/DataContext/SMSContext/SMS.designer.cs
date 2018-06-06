@@ -644,6 +644,13 @@ namespace RollsMary.Data.DataContext.SMSContext
 			pTripRid = ((System.Nullable<long>)(result.GetParameterValue(2)));
 			return ((ISingleResult<GetSMSCustWinLossTripResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentCreateAndFollowUser")]
+		public ISingleResult<GetAgentCreateAndFollowUserResult> GetAgentCreateAndFollowUser([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetAgentCreateAndFollowUserResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class CheckGetTelFromCRMResult
@@ -36959,6 +36966,86 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wRelateCustWLTranRID != value))
 				{
 					this._wRelateCustWLTranRID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentCreateAndFollowUserResult
+	{
+		
+		private string _wCreateBy;
+		
+		private string _wCreateByCName;
+		
+		private string _wFollowBy;
+		
+		private string _wFollowByCName;
+		
+		public GetAgentCreateAndFollowUserResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateBy", DbType="VarChar(15)")]
+		public string wCreateBy
+		{
+			get
+			{
+				return this._wCreateBy;
+			}
+			set
+			{
+				if ((this._wCreateBy != value))
+				{
+					this._wCreateBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateByCName", DbType="NVarChar(30)")]
+		public string wCreateByCName
+		{
+			get
+			{
+				return this._wCreateByCName;
+			}
+			set
+			{
+				if ((this._wCreateByCName != value))
+				{
+					this._wCreateByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowBy", DbType="VarChar(15)")]
+		public string wFollowBy
+		{
+			get
+			{
+				return this._wFollowBy;
+			}
+			set
+			{
+				if ((this._wFollowBy != value))
+				{
+					this._wFollowBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowByCName", DbType="NVarChar(30)")]
+		public string wFollowByCName
+		{
+			get
+			{
+				return this._wFollowByCName;
+			}
+			set
+			{
+				if ((this._wFollowByCName != value))
+				{
+					this._wFollowByCName = value;
 				}
 			}
 		}

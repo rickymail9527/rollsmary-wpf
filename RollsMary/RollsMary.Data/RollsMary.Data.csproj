@@ -1643,6 +1643,7 @@
     <Compile Include="RequestModels\Agent\GetExpenseDtl_EXPRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpenseDtl_BFRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpenseDtl_CurrMTHRt.cs" />
+    <Compile Include="RequestModels\Agent\GetFollowUserByUsrIdRt.cs" />
     <Compile Include="RequestModels\Agent\GetGroupMarkerSetRt.cs" />
     <Compile Include="RequestModels\Agent\GetIOUContractNoRt.cs" />
     <Compile Include="RequestModels\Agent\GetIOUTran_ByGuidRt.cs" />

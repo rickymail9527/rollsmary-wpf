@@ -1663,6 +1663,15 @@ namespace RollsMary.Agent.ViewModel {
             //}
         }
 
+        private string _FollowByUsrCName = "";
+
+        public string FollowByUsrCName {
+            get { return _FollowByUsrCName; }
+            set {
+                Set(() => FollowByUsrCName, ref _FollowByUsrCName, value);
+            }
+        }
+
         public bool VisRemarkHis {
             get { return PageActionType != ActionType.INSERT; }
         }
@@ -2128,6 +2137,11 @@ namespace RollsMary.Agent.ViewModel {
                     _adminActionCommand = new RelayCommand(CheckAdminAction);
                 return _adminActionCommand;
             }
+        }
+
+        private RelayCommand<object> __checkEnCommand;
+        public RelayCommand<object> CheckEnCommand {
+            get { return __checkEnCommand ?? (__checkEnCommand = new RelayCommand<object>(OnCheckEnData)); }
         }
         #endregion ICommand
 
@@ -3328,6 +3342,7 @@ namespace RollsMary.Agent.ViewModel {
 
 
                         LoadAgentRelateInfo(AgentExtResult.wAgentCodeIn_CompRelate);
+                        LoadFollowByUsrName(AgentExtResult.wFollowByUsrID);
                         UcNationVM.StartAddressList = new AddressList {
                             CountryCode = AgentNation,
                             ProvinceCode = AgentExtResult.wProvinceCode,
@@ -4925,6 +4940,35 @@ namespace RollsMary.Agent.ViewModel {
             //}
         }
 
+        private void OnCheckEnData(object obj) {
+            TextBox _txtBox = obj as TextBox;
+            string _labelName = string.Empty;
+            if (_txtBox.Name == "tbFollowByUsrID")
+                _labelName = Lang.txtStaffFollowLst;
+            if (!String.IsNullOrEmpty(_txtBox.Text)) {
+                Regex _reg = new Regex("[\u4e00-\u9fa5]");
+                if (_reg.IsMatch(_txtBox.Text)) {
+                    ShowMessage(DialogType.Caution, String.Format("{0}{1}", _labelName, Lang.txtMsgInvalidLangInput));
+                    _txtBox.Text = string.Empty;
+                } else {
+                    LoadFollowByUsrName(_txtBox.Text);
+                }
+            }
+        }
+
+        private async void LoadFollowByUsrName(string pUsrId) {
+            if (!string.IsNullOrEmpty(pUsrId)) {
+                GetFollowUserByUsrIdRp _rp = await _repository.GetFollowUserByUsrId(new GetFollowUserByUsrIdRt() { pUsrId = pUsrId });
+
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst.Any()) {
+                        FollowByUsrCName = _rp.wLst.Select(s => s.wCName).FirstOrDefault() ?? "";
+                    } else {
+                        FollowByUsrCName = "";
+                    }
+                }
+            }
+        }
         #endregion Function
     }
 }
