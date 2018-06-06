@@ -23711,7 +23711,28 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Nullable<int> wGroupOtherCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGroupThirdAgentListField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wGroupThirdAmtHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wGroupThirdCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGroupTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wReturnCurMthAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wReturnCurMthCommField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wReturnNonCurMthAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wReturnNonCurMthCommField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSecondGroupCodeField;
@@ -23721,6 +23742,12 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wSeqNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotIOUAmtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotRTNAmtField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -23837,6 +23864,45 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGroupThirdAgentList {
+            get {
+                return this.wGroupThirdAgentListField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGroupThirdAgentListField, value) != true)) {
+                    this.wGroupThirdAgentListField = value;
+                    this.RaisePropertyChanged("wGroupThirdAgentList");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wGroupThirdAmtHKD {
+            get {
+                return this.wGroupThirdAmtHKDField;
+            }
+            set {
+                if ((this.wGroupThirdAmtHKDField.Equals(value) != true)) {
+                    this.wGroupThirdAmtHKDField = value;
+                    this.RaisePropertyChanged("wGroupThirdAmtHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wGroupThirdCnt {
+            get {
+                return this.wGroupThirdCntField;
+            }
+            set {
+                if ((this.wGroupThirdCntField.Equals(value) != true)) {
+                    this.wGroupThirdCntField = value;
+                    this.RaisePropertyChanged("wGroupThirdCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wGroupType {
             get {
                 return this.wGroupTypeField;
@@ -23845,6 +23911,58 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wGroupTypeField, value) != true)) {
                     this.wGroupTypeField = value;
                     this.RaisePropertyChanged("wGroupType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wReturnCurMthAmt {
+            get {
+                return this.wReturnCurMthAmtField;
+            }
+            set {
+                if ((this.wReturnCurMthAmtField.Equals(value) != true)) {
+                    this.wReturnCurMthAmtField = value;
+                    this.RaisePropertyChanged("wReturnCurMthAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wReturnCurMthComm {
+            get {
+                return this.wReturnCurMthCommField;
+            }
+            set {
+                if ((this.wReturnCurMthCommField.Equals(value) != true)) {
+                    this.wReturnCurMthCommField = value;
+                    this.RaisePropertyChanged("wReturnCurMthComm");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wReturnNonCurMthAmt {
+            get {
+                return this.wReturnNonCurMthAmtField;
+            }
+            set {
+                if ((this.wReturnNonCurMthAmtField.Equals(value) != true)) {
+                    this.wReturnNonCurMthAmtField = value;
+                    this.RaisePropertyChanged("wReturnNonCurMthAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wReturnNonCurMthComm {
+            get {
+                return this.wReturnNonCurMthCommField;
+            }
+            set {
+                if ((this.wReturnNonCurMthCommField.Equals(value) != true)) {
+                    this.wReturnNonCurMthCommField = value;
+                    this.RaisePropertyChanged("wReturnNonCurMthComm");
                 }
             }
         }
@@ -23884,6 +24002,32 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wSeqNoField.Equals(value) != true)) {
                     this.wSeqNoField = value;
                     this.RaisePropertyChanged("wSeqNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotIOUAmt {
+            get {
+                return this.wTotIOUAmtField;
+            }
+            set {
+                if ((this.wTotIOUAmtField.Equals(value) != true)) {
+                    this.wTotIOUAmtField = value;
+                    this.RaisePropertyChanged("wTotIOUAmt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotRTNAmt {
+            get {
+                return this.wTotRTNAmtField;
+            }
+            set {
+                if ((this.wTotRTNAmtField.Equals(value) != true)) {
+                    this.wTotRTNAmtField = value;
+                    this.RaisePropertyChanged("wTotRTNAmt");
                 }
             }
         }
