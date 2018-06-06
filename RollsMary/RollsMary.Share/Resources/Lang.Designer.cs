@@ -24870,6 +24870,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 當年出M已回M佣金.
+        /// </summary>
+        public static string txtCurYearReturnMCommission {
+            get {
+                return ResourceManager.GetString("txtCurYearReturnMCommission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 當年總可得佣金.
+        /// </summary>
+        public static string txtCurYearTotalCommission {
+            get {
+                return ResourceManager.GetString("txtCurYearTotalCommission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 當年總M數.
+        /// </summary>
+        public static string txtCurYearTotalReturnM {
+            get {
+                return ResourceManager.GetString("txtCurYearTotalReturnM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本年總轉碼.
         /// </summary>
         public static string txtCurYearTotalRolling {
@@ -37119,6 +37146,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNonCurMthReturnMCommission {
             get {
                 return ResourceManager.GetString("txtNonCurMthReturnMCommission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 非當年已回M佣金.
+        /// </summary>
+        public static string txtNonCurYearReturnMCommission {
+            get {
+                return ResourceManager.GetString("txtNonCurYearReturnMCommission", resourceCulture);
             }
         }
         

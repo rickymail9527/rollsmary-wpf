@@ -1073,17 +1073,13 @@ namespace RollsMary.Marketing.Helpers {
                              Environment.NewLine +
                               "{18}: {19}" + Lang.global_txt10k, //當月總M數: 10,716.38萬
 
-                        Lang.txtNonCurMthReturnMCommission, (g.Sum(x => x.wReturnNonCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnNonCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 非當月已回M佣金
-                        Lang.txtCurMthReturnMCommission, (g.Sum(x => x.wReturnCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 當月出M已回M佣金
+                        Lang.txtNonCurYearReturnMCommission, (g.Sum(x => x.wReturnNonCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnNonCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 非當月已回M佣金
+                        Lang.txtCurYearReturnMCommission, (g.Sum(x => x.wReturnCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 當月出M已回M佣金
                         Lang.txtNotReturnMCommission, ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##") , Lang.txtNotReturnM , ((g.Sum(x => x.wTotIOUAmt) - g.Sum(x => x.wTotRTNAmt)) / tenthousand).GetValueOrDefault().ToString("0.##"),  //未收佣金
                         Lang.txtReturnMCommission, (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##") , Lang.txtReturnM , ((g.Sum(x => x.wTotRTNAmt)) / tenthousand).GetValueOrDefault().ToString("0.##"),  //已收佣金
-                        Lang.txtCurMonthTotalCommission, (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), //當月總可得佣金
-                        Lang.txtCurMonthTotalReturnM, (g.Sum(x => x.wTotIOUAmt) / tenthousand).GetValueOrDefault().ToString("0.##") //當月總M數
+                        Lang.txtCurYearTotalCommission, (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), //當月總可得佣金
+                        Lang.txtCurYearTotalReturnM, (g.Sum(x => x.wTotIOUAmt) / tenthousand).GetValueOrDefault().ToString("0.##") //當月總M數
                         ),
-
-
-                       
-
                         wArgumentDesc = g.First().wFirstGroupName,
                         // wArgumentDesc = "",
                         wGroupTypeCode = "MDChartReturnMCommSet_Year_0" + g.First().wFirstGroupCode,
@@ -1095,7 +1091,7 @@ namespace RollsMary.Marketing.Helpers {
 
                     //已還錢
                     List<ChartXYBarModel> barData_Paid = displayList.GroupBy(a => a.wFirstGroupCode).Select(g => new ChartXYBarModel {
-                        wBarValue = Convert.ToInt32((g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand),
+                        wBarValue = Convert.ToInt32((g.Sum(x => x.wGroupOtherAmtHKD) - g.Sum(x => x.wGroupThirdAmtHKD)) / tenthousand),
                         wBarDesc = string.Format(
                             "{0}: {1}" + Lang.global_txt10k + " ({2}: {3}" + Lang.global_txt10k + ")" +  //非當月已回M佣金: xx萬 (已回M數: xx萬)
                             Environment.NewLine +
@@ -1109,12 +1105,12 @@ namespace RollsMary.Marketing.Helpers {
                              Environment.NewLine +
                               "{18}: {19}" + Lang.global_txt10k, //當月總M數: 10,716.38萬
 
-                     Lang.txtNonCurMthReturnMCommission, (g.Sum(x => x.wReturnNonCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnNonCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 非當月已回M佣金
-                        Lang.txtCurMthReturnMCommission, (g.Sum(x => x.wReturnCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 當月出M已回M佣金
+                     Lang.txtNonCurYearReturnMCommission, (g.Sum(x => x.wReturnNonCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnNonCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 非當月已回M佣金
+                        Lang.txtCurYearReturnMCommission, (g.Sum(x => x.wReturnCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 當月出M已回M佣金
                         Lang.txtNotReturnMCommission, ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtNotReturnM, ((g.Sum(x => x.wTotIOUAmt) - g.Sum(x => x.wTotRTNAmt)) / tenthousand).GetValueOrDefault().ToString("0.##"),  //未收佣金
                         Lang.txtReturnMCommission, (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, ((g.Sum(x => x.wTotRTNAmt)) / tenthousand).GetValueOrDefault().ToString("0.##"),  //已收佣金
-                        Lang.txtCurMonthTotalCommission, (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), //當月總可得佣金
-                        Lang.txtCurMonthTotalReturnM, (g.Sum(x => x.wTotIOUAmt) / tenthousand).GetValueOrDefault().ToString("0.##") //當月總M數
+                        Lang.txtCurYearTotalCommission, (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), //當月總可得佣金
+                        Lang.txtCurYearTotalReturnM, (g.Sum(x => x.wTotIOUAmt) / tenthousand).GetValueOrDefault().ToString("0.##") //當月總M數
                         ),
                         wArgumentDesc = g.First().wFirstGroupName,
                         // wArgumentDesc = "",
@@ -1124,9 +1120,10 @@ namespace RollsMary.Marketing.Helpers {
                         }
                     ).ToList();
 
-                    //未還款
-                    List<ChartXYBarModel> barData_Debt = displayList.GroupBy(a => a.wFirstGroupCode).Select(g => new ChartXYBarModel {
-                        wBarValue = Convert.ToInt32((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand),
+                    //總回M佣金
+                    List<ChartXYBarModel> barData_Total = displayList.GroupBy(a => a.wFirstGroupCode).Select(g => new ChartXYBarModel {
+                       wBarValue = Convert.ToInt32((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD) - g.Sum(x => x.wGroupThirdAmtHKD)) / tenthousand),
+                       // wBarValue = Convert.ToInt32((g.Sum(x => x.wGroupAmtHKD)) / tenthousand),
                         wBarDesc = string.Format(
                             "{0}: {1}" + Lang.global_txt10k + " ({2}: {3}" + Lang.global_txt10k + ")" +  //非當月已回M佣金: xx萬 (已回M數: xx萬)
                             Environment.NewLine +
@@ -1140,12 +1137,12 @@ namespace RollsMary.Marketing.Helpers {
                              Environment.NewLine +
                               "{18}: {19}" + Lang.global_txt10k, //當月總M數: 10,716.38萬
 
-                          Lang.txtNonCurMthReturnMCommission, (g.Sum(x => x.wReturnNonCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnNonCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 非當月已回M佣金
-                        Lang.txtCurMthReturnMCommission, (g.Sum(x => x.wReturnCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 當月出M已回M佣金
+                        Lang.txtNonCurYearReturnMCommission, (g.Sum(x => x.wReturnNonCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnNonCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 非當月已回M佣金
+                        Lang.txtCurYearReturnMCommission, (g.Sum(x => x.wReturnCurMthComm) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, (g.Sum(x => x.wReturnCurMthAmt) / tenthousand).GetValueOrDefault().ToString("0.##"), // 當月出M已回M佣金
                         Lang.txtNotReturnMCommission, ((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtNotReturnM, ((g.Sum(x => x.wTotIOUAmt) - g.Sum(x => x.wTotRTNAmt)) / tenthousand).GetValueOrDefault().ToString("0.##"),  //未收佣金
                         Lang.txtReturnMCommission, (g.Sum(x => x.wGroupOtherAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), Lang.txtReturnM, ((g.Sum(x => x.wTotRTNAmt)) / tenthousand).GetValueOrDefault().ToString("0.##"),  //已收佣金
-                        Lang.txtCurMonthTotalCommission, (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), //當月總可得佣金
-                        Lang.txtCurMonthTotalReturnM, (g.Sum(x => x.wTotIOUAmt) / tenthousand).GetValueOrDefault().ToString("0.##") //當月總M數
+                        Lang.txtCurYearTotalCommission, (g.Sum(x => x.wGroupAmtHKD) / tenthousand).GetValueOrDefault().ToString("0.##"), //當月總可得佣金
+                        Lang.txtCurYearTotalReturnM, (g.Sum(x => x.wTotIOUAmt) / tenthousand).GetValueOrDefault().ToString("0.##") //當月總M數
                         ),
                         wArgumentDesc = g.First().wFirstGroupName,
                         // wArgumentDesc = "",
@@ -1158,10 +1155,12 @@ namespace RollsMary.Marketing.Helpers {
                     for (int i = 0; i < barData_Paid.Count; i++) {
                         ChartXYBarModel data = barData_ThisMonthPaid[i];
                         _barDataList.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2, data.wGroupAgentList));
-                         data = barData_Paid[i];
+                        data = barData_Paid[i];
                         _barDataList.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2, data.wGroupAgentList));
-                        data = barData_Debt[i];
+                        data = barData_Total[i];
                         _barDataList.Add(GetNewChartXYBar(data.wBarValue, data.wBarDesc, data.wArgumentDesc, data.wGroupTypeCode, data.wGroupTypeCode2, data.wGroupAgentList));
+
+
                     }
 
 

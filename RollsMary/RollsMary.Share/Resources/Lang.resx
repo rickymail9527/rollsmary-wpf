@@ -27467,5 +27467,19 @@
   <data name="txtCurMonthTotalReturnM" xml:space="preserve">
     <value>當月總M數</value>
   </data>
+
+  <data name="txtNonCurYearReturnMCommission" xml:space="preserve">
+    <value>非當年已回M佣金</value>
+  </data>
+  <data name="txtCurYearReturnMCommission" xml:space="preserve">
+    <value>當年出M已回M佣金</value>
+  </data>
+  <data name="txtCurYearTotalCommission" xml:space="preserve">
+    <value>當年總可得佣金</value>
+  </data>
+  <data name="txtCurYearTotalReturnM" xml:space="preserve">
+    <value>當年總M數</value>
+  </data>
   
+
 </root>

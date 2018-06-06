@@ -125,7 +125,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                         ChartWidth = 500,
                         AxisXTitle = "",
                         AxisYTitle = "(%)",
-                        ColorOptList = MDChartContactColorOptLst.OptionsReturnMCommSetColor,
+                        ColorOptList = MDChartContactColorOptLst.OptionsReturnMCommSetColor_CurrentMonth,
                         HorizontalBar = true
 
                     };
@@ -269,7 +269,6 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
             //已還款當月
             List<ChartXYBarModel> barData_ThisMonthPaid = ResultList.Where(a => a.wFirstGroupCode == year).Select(g => new ChartXYBarModel {
-                // wBarValue = Convert.ToInt32(g.wGroupAmtHKD) == 0 ? replacezero : Convert.ToInt32(g.wGroupAmtHKD / 10000),
                 wBarValue = Convert.ToInt32((g.wGroupThirdAmtHKD) / tenthousand),
                 wBarDesc = string.Format(
                     "{0}: {1}" + Lang.global_txt10k + " ({2}: {3}" + Lang.global_txt10k + ")" +  //非當月已回M佣金: xx萬 (已回M數: xx萬)
@@ -301,8 +300,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
             //已還款
             List<ChartXYBarModel> barData_Paid = ResultList.Where(a => a.wFirstGroupCode == year).Select(g => new ChartXYBarModel {
-                // wBarValue = Convert.ToInt32(g.wGroupAmtHKD) == 0 ? replacezero : Convert.ToInt32(g.wGroupAmtHKD / 10000),
-                wBarValue = Convert.ToInt32((g.wGroupOtherAmtHKD) / tenthousand),
+                wBarValue = Convert.ToInt32(((g.wGroupOtherAmtHKD) - (g.wGroupThirdAmtHKD) )/ tenthousand),
                 wBarDesc = string.Format(
                     "{0}: {1}" + Lang.global_txt10k + " ({2}: {3}" + Lang.global_txt10k + ")" +  //非當月已回M佣金: xx萬 (已回M數: xx萬)
                     Environment.NewLine +
@@ -331,10 +329,10 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             }
             ).ToList();
 
-            //未還款
+            //總回M佣金
             List<ChartXYBarModel> barData_Debt = ResultList.Where(a => a.wFirstGroupCode == year).Select(g => new ChartXYBarModel {
-                //wBarValue = (Convert.ToInt32(g.wGroupAmtHKD / 10000) - Convert.ToInt32(g.wGroupOtherAmtHKD / 10000)) == 0 ? replacezero : (Convert.ToInt32(g.wGroupAmtHKD / 10000) - Convert.ToInt32(g.wGroupOtherAmtHKD / 10000)),
-                wBarValue = Convert.ToInt32((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand),
+                wBarValue = Convert.ToInt32((g.wGroupAmtHKD - g.wGroupOtherAmtHKD - g.wGroupThirdAmtHKD) / tenthousand),
+               // wBarValue = Convert.ToInt32((g.wGroupAmtHKD) / tenthousand),
                 wBarDesc = string.Format(
                     "{0}: {1}" + Lang.global_txt10k + " ({2}: {3}" + Lang.global_txt10k + ")" +  //非當月已回M佣金: xx萬 (已回M數: xx萬)
                     Environment.NewLine +
