@@ -27380,13 +27380,13 @@
     <value>送客戶口</value>
   </data>
   <data name="wCoordinator" xml:space="preserve">
-    <value>安排人</value>
+    <value>要求客人</value>
   </data>
   <data name="wIsUser" xml:space="preserve">
     <value>是否本人使用</value>
   </data>
   <data name="wUser" xml:space="preserve">
-    <value>使用人</value>
+    <value>領取人</value>
   </data>
   <data name="txtStaffReqID" xml:space="preserve">
     <value>要求同事ID</value>
