@@ -69316,7 +69316,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 安排人.
+        ///   Looks up a localized string similar to 要求客人.
         /// </summary>
         public static string wCoordinator {
             get {
@@ -81682,7 +81682,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 使用人.
+        ///   Looks up a localized string similar to 領取人.
         /// </summary>
         public static string wUser {
             get {
