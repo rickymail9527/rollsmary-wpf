@@ -5385,7 +5385,7 @@ namespace RollsMary.Data.Infos.Tests {
                 string _rtnMsg = "";
                 ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetRptAgentMDContactNoteResult> _rtnList = __info.GetRptAgentMDContactNoteResult(rt.pYearMth, Convert.ToInt64(rt.pPrevpDeptRIDiew), rt.pTeamRID.GetValueOrDefault(), rt.pIsValid).ToList();
+                List<GetRptAgentMDContactNoteResult> _rtnList = __info.GetRptAgentMDContactNote(rt.pYearMth, Convert.ToInt64(rt.pPrevpDeptRIDiew), rt.pTeamRID.GetValueOrDefault(), rt.pIsValid).ToList();
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
@@ -5741,6 +5741,21 @@ namespace RollsMary.Data.Infos.Tests {
                 ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetRptAgentFollowHistoryResult> _rtnList = __info.GetRptAgentFollowHistory(rt.pAgentCodeIn, rt.pYearMth).ToList();
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetRptMDContactTranList() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptMDContactTranList").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetRptMDContactTranListResult> _rtnList = __info.GetRptMDContactTranList(rt.pUsrID ?? 0, rt.pYearMth, rt.pLineGrp, rt.pRole, rt.pTeamRID ?? 0).ToList();
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
             }

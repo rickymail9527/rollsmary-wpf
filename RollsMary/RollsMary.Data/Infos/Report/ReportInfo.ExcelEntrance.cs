@@ -1092,7 +1092,7 @@ namespace RollsMary.Data.Infos {
 
                 //股東盈虧報表
                 case "RSHAREHOLDERPROFITANDLOSSREPORT":
-                    _rpt = new ExRptShareholderProfitAndLossReport(__valCollect);                    
+                    _rpt = new ExRptShareholderProfitAndLossReport(__valCollect);
                     break;
 
                 //各線轉碼報表
@@ -1298,6 +1298,14 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAgentFollowHistory(__valCollect);
                     break;
                 #endregion
+
+                #region MD約會/接觸報表
+                case "RMDCONTACTTRANLSTRPT":
+                    _rpt = new ExRptMDContactTranList(__valCollect);
+                    break;
+                #endregion
+
+
 
                 default:
                     //PrintTest("Error Param");

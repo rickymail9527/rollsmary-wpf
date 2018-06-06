@@ -27448,6 +27448,18 @@
   <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
     <value>VIP跟進人員批量管理</value>
   </data>
+  <data name="typeRMDCONTACTTRANLSTRPT_REPORT" xml:space="preserve">
+    <value>MD飯局/約會/應酬報表</value>
+  </data>
+  <data name="txtCRMStatusINPROGRESS" xml:space="preserve">
+    <value>進行中</value>
+  </data>
+  <data name="txtCRMStatusPENDING" xml:space="preserve">
+    <value>未開始</value>
+  </data>
+  <data name="txtCRMStatusFINISHED" xml:space="preserve">
+    <value>已完結</value>
+  </data>
 
   <data name="txtNonCurMthReturnMCommission" xml:space="preserve">
     <value>非當月已回M佣金</value>

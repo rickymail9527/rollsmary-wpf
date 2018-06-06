@@ -24293,6 +24293,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 已完結.
+        /// </summary>
+        public static string txtCRMStatusFINISHED {
+            get {
+                return ResourceManager.GetString("txtCRMStatusFINISHED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 進行中.
+        /// </summary>
+        public static string txtCRMStatusINPROGRESS {
+            get {
+                return ResourceManager.GetString("txtCRMStatusINPROGRESS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未開始.
+        /// </summary>
+        public static string txtCRMStatusPENDING {
+            get {
+                return ResourceManager.GetString("txtCRMStatusPENDING", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 中止.
         /// </summary>
         public static string txtCRMSuspend {
@@ -62587,6 +62614,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRMDCONTACTNOTESRPT_Report {
             get {
                 return ResourceManager.GetString("typeRMDCONTACTNOTESRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD飯局/約會/應酬報表.
+        /// </summary>
+        public static string typeRMDCONTACTTRANLSTRPT_REPORT {
+            get {
+                return ResourceManager.GetString("typeRMDCONTACTTRANLSTRPT_REPORT", resourceCulture);
             }
         }
         
