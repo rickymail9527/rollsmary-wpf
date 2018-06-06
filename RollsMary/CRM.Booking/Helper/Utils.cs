@@ -143,6 +143,7 @@ namespace CRM.Booking.Helper {
             actionAdditionalExpensesResult.pBookingResult.RowID = result.wBookingRefRid;
             actionAdditionalExpensesResult.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
             actionAdditionalExpensesResult.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+            actionAdditionalExpensesResult.pBookingResult.wBookingStatus = "DL";
         }
 
         public static AdditionalExpenseServiceCounter SetAdditionalExpensesServiceCounter(UcStrCounterAndAccountViewModel pUcStrCounterAndAccountVM,

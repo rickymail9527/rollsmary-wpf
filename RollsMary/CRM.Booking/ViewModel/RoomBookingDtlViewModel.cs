@@ -2598,15 +2598,17 @@ namespace CRM.Booking.ViewModel {
             RoomBookingDetailsResultData.wRoomNo = RoomNumber;//用来check 更改时间后 房号是否重复 
             ModelBase _param = new ModelBase() { bRowID = RoomBookingDetailsResultData.RowID, bMsg = UcStrCounterAndAccountVM.wDepositDebitDate.ToString() + ',' + BookingResultData.wDepositAmt, bData = RoomBookingDetailsResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.CHANGECHECKINDATEDTL };
             CreatePopup(typeof(ChangeCheckinDateDtlView), "", _param, true, ActionType.INSERT);
+
+            var _roomBooking = _param?.bData as GetRoomBookingDetailsResult;
             //數據改變了則重新load
-            if (_param != null && _param.bData != null && _param.bData as GetRoomBookingDetailsResult != RoomBookingDetailsResultData) {
-                LoadDataAfterChangeCheckIn(_param.bData as GetRoomBookingDetailsResult);
+            if (_roomBooking != null && _roomBooking != RoomBookingDetailsResultData) {
+                LoadDataAfterChangeCheckIn(_roomBooking);
                 __smsType = _param.bRefNo;
                 await LoadBookingData(true);
-            }
-            //更改動作: 每次都要做更改作都要生成一個新的取房密碼
-            RoomBookingDetailsResultData.wGetKeyPasscode = (_param.bData as GetRoomBookingDetailsResult).wGetKeyPasscode;
 
+                //更改動作: 每次都要做更改作都要生成一個新的取房密碼
+                RoomBookingDetailsResultData.wGetKeyPasscode = (_roomBooking).wGetKeyPasscode;
+            }
         }
 
         private async void AdditionalDetailsCmd() {
