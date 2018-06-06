@@ -457,11 +457,11 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => UcMDChartContactVM, ref _UcMDChartContactVM, value); }
         }
 
-        private UCMDAgentListV2ViewModel _UCMDAgentListVM;
-        public UCMDAgentListV2ViewModel UCMDAgentListVM {
+        private UCMDAgentListV3ViewModel _UCMDAgentListVM;
+        public UCMDAgentListV3ViewModel UCMDAgentListVM {
             get {
                 if (_UCMDAgentListVM == null) {
-                    _UCMDAgentListVM = new UCMDAgentListV2ViewModel() {
+                    _UCMDAgentListVM = new UCMDAgentListV3ViewModel() {
                         VisSearchPanel = System.Windows.Visibility.Visible
                     };
                     _UCMDAgentListVM.PropertyChanged += UCMDAgentListVM_PropertyChanged;
@@ -469,6 +469,7 @@ namespace RollsMary.Marketing.ViewModel {
                 return _UCMDAgentListVM;
             }
         }
+
 
         private UcMDChartLocationViewModel _UcMDChartLocationVM;
         public UcMDChartLocationViewModel UcMDChartLocationVM {
