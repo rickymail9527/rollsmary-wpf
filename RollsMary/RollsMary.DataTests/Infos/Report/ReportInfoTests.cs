@@ -5385,7 +5385,7 @@ namespace RollsMary.Data.Infos.Tests {
                 string _rtnMsg = "";
                 ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetRptAgentMDContactNoteResult> _rtnList = __info.GetRptAgentMDContactNoteResult(rt.pYearMth, Convert.ToInt64(rt.pPrevpDeptRIDiew), rt.pTeamRID.GetValueOrDefault(), rt.pIsValid).ToList();
+                List<GetRptAgentMDContactNoteResult> _rtnList = __info.GetRptAgentMDContactNote(rt.pYearMth, Convert.ToInt64(rt.pPrevpDeptRIDiew), rt.pTeamRID.GetValueOrDefault(), rt.pIsValid).ToList();
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
