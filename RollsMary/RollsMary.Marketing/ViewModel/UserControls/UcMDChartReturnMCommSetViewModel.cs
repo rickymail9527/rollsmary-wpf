@@ -331,7 +331,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
 
             //總回M佣金
             List<ChartXYBarModel> barData_Debt = ResultList.Where(a => a.wFirstGroupCode == year).Select(g => new ChartXYBarModel {
-                wBarValue = Convert.ToInt32((g.wGroupAmtHKD - g.wGroupOtherAmtHKD - g.wGroupThirdAmtHKD) / tenthousand),
+                wBarValue = Convert.ToInt32((g.wGroupAmtHKD - g.wGroupOtherAmtHKD) / tenthousand),
                // wBarValue = Convert.ToInt32((g.wGroupAmtHKD) / tenthousand),
                 wBarDesc = string.Format(
                     "{0}: {1}" + Lang.global_txt10k + " ({2}: {3}" + Lang.global_txt10k + ")" +  //非當月已回M佣金: xx萬 (已回M數: xx萬)
