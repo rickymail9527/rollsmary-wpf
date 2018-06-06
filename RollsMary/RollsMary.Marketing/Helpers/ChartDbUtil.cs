@@ -1122,7 +1122,7 @@ namespace RollsMary.Marketing.Helpers {
 
                     //總回M佣金
                     List<ChartXYBarModel> barData_Total = displayList.GroupBy(a => a.wFirstGroupCode).Select(g => new ChartXYBarModel {
-                       wBarValue = Convert.ToInt32((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD) - g.Sum(x => x.wGroupThirdAmtHKD)) / tenthousand),
+                       wBarValue = Convert.ToInt32((g.Sum(x => x.wGroupAmtHKD) - g.Sum(x => x.wGroupOtherAmtHKD)) / tenthousand),
                        // wBarValue = Convert.ToInt32((g.Sum(x => x.wGroupAmtHKD)) / tenthousand),
                         wBarDesc = string.Format(
                             "{0}: {1}" + Lang.global_txt10k + " ({2}: {3}" + Lang.global_txt10k + ")" +  //非當月已回M佣金: xx萬 (已回M數: xx萬)
