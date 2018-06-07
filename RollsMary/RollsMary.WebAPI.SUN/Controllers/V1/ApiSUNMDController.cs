@@ -1497,9 +1497,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         [HttpPost]
-        public JsonResult<GetCurActiveRollTranV2Rp> GetCurActiveRollTranV2(string pData) {
+        public JsonResult<GetCurActiveRollTranV2Rp> GetCurActiveRollTranV2(GetCurActiveRollTranV2Rt pRt) {
 
-            GetCurActiveRollTranV2Rt _rt = JsonConvert.DeserializeObject<GetCurActiveRollTranV2Rt>(pData);
+
             GetCurActiveRollTranV2Rp _rp = new GetCurActiveRollTranV2Rp();
 
             try {
@@ -1507,7 +1507,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 List<SUNMD_GetCurActiveRollTranV2Result> _lst = new List<SUNMD_GetCurActiveRollTranV2Result>();
 
                 using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                    _lst = _dc.SUNMD_GetCurActiveRollTranV2(_rt.pAgentCodeIn, _rt.pLatitude, _rt.pLongitude).ToList();
+                    _lst = _dc.SUNMD_GetCurActiveRollTranV2(pRt.pAgentCodeIn, pRt.pLatitude, pRt.pLongitude).ToList();
                 }
                 if (_lst.Any()) {
                     _lst.ForEach(e => _rp.wLst.Add(e.CastWithPropertyNames<GetCurActiveRollTranDataModel>()));

@@ -1063,6 +1063,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "wOnSiteLongitude")]
         public string wOnSiteLongitude { get; set; }
 
+        [JsonProperty(PropertyName = "wAuthIdentity")]
+        public string wAuthIdentity { get; set; }
+
+        [JsonProperty(PropertyName = "wAuthNickname")]
+        public string wAuthNickname { get; set; }
+
     }
 
 
