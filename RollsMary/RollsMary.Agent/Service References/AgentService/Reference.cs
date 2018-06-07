@@ -48116,10 +48116,16 @@ namespace RollsMary.Agent.AgentService {
         private string wAgentFollowUsrIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentFollowYearMthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentTeamNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStarField;
@@ -48190,6 +48196,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentFollowYearMth {
+            get {
+                return this.wAgentFollowYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentFollowYearMthField, value) != true)) {
+                    this.wAgentFollowYearMthField = value;
+                    this.RaisePropertyChanged("wAgentFollowYearMth");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wAgentName {
             get {
                 return this.wAgentNameField;
@@ -48211,6 +48230,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wAgentTeamNameField, value) != true)) {
                     this.wAgentTeamNameField = value;
                     this.RaisePropertyChanged("wAgentTeamName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wRecordCount {
+            get {
+                return this.wRecordCountField;
+            }
+            set {
+                if ((this.wRecordCountField.Equals(value) != true)) {
+                    this.wRecordCountField = value;
+                    this.RaisePropertyChanged("wRecordCount");
                 }
             }
         }

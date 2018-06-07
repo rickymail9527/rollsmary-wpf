@@ -443,8 +443,8 @@
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMRightBarAgentPerformanceViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMRightBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMTopBarViewModel.cs" />
-    <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentListV3ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentListV2ViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentListV3ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentTripListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDNewAssignListViewModel.cs" />

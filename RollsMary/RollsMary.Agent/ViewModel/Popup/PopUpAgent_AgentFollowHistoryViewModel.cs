@@ -106,27 +106,25 @@ namespace RollsMary.Agent.ViewModel.Popup
 
         private async void LoadData()
         {
-            GetAgentFollowHistoryRt _rt = new GetAgentFollowHistoryRt() {
-                pAgentCodeIn = _AgentCodeIn,
-                pPageNum = _UcPagerVM.PageNum,
-                pPageSize = _UcPagerVM.PageSize
-        };
+            if (!string.IsNullOrEmpty(_AgentCodeIn)) {
+                GetAgentFollowHistoryRt _rt = new GetAgentFollowHistoryRt() {
+                    pAgentCodeIn = _AgentCodeIn,
+                    pPageNum = _UcPagerVM.PageNum,
+                    pPageSize = _UcPagerVM.PageSize
+                };
 
-            GetAgentFollowHistoryRp _rp = await __repository.GetAgentFollowHistoryAsync(_rt);
+                GetAgentFollowHistoryRp _rp = await __repository.GetAgentFollowHistoryAsync(_rt);
 
-            if (_rp != null)
-            {
-                if (_rp.msg == "OK" && _rp.wLst != null)
-                {
-                    AgentFollowHistoryData = _rp.wLst.ToList();
-                    _UcPagerVM.RecordCount = _rp.wRecordCount ?? 0;
-                }
-                else
-                {
-                    _UcPagerVM.RecordCount = 0;
-                    AgentFollowHistoryData = new List<GetAgentFollowHistoryResult>();
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                if (_rp != null) {
+                    if (_rp.msg == "OK" && _rp.wLst != null) {
+                        AgentFollowHistoryData = _rp.wLst.ToList();
+                        _UcPagerVM.RecordCount = _rp.wRecordCount ?? 0;
+                    } else {
+                        _UcPagerVM.RecordCount = 0;
+                        AgentFollowHistoryData = new List<GetAgentFollowHistoryResult>();
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
 
+                    }
                 }
             }
         }
@@ -135,6 +133,7 @@ namespace RollsMary.Agent.ViewModel.Popup
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
+                    if(!string.IsNullOrEmpty(_AgentCodeIn))
                         LoadData();
                     break;
             }

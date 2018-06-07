@@ -17053,6 +17053,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 跟進週期.
+        /// </summary>
+        public static string txtAgentFollowYearMth {
+            get {
+                return ResourceManager.GetString("txtAgentFollowYearMth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0}戶口號為：{1}.
         /// </summary>
         public static string txtAgentFormat {

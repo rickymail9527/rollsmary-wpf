@@ -27492,6 +27492,8 @@
   <data name="txtCurYearTotalReturnM" xml:space="preserve">
     <value>當年總M數</value>
   </data>
-  
+  <data name="txtAgentFollowYearMth" xml:space="preserve">
+    <value>跟進週期</value>
+  </data>
 
 </root>
