@@ -504,8 +504,7 @@ namespace CRM.Master.ViewModel {
                             wCrtDt = DateTime.Now,
                             wCrtBy = base.UpdateUserRid ?? 0,
                             wUpdBy = base.UpdateUserRid ?? 0,
-                            wUpdDt = DateTime.Now,
-                            wDepartment = result.wDepartment
+                            wUpdDt = DateTime.Now
                         },
                         pAllotmentHotelDtlResults = new SetAllotmentHotelDtlResult[0]
                     },

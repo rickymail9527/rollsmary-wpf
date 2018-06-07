@@ -1758,7 +1758,10 @@ namespace CRM.Booking.ViewModel {
                     wDepositDebitDt = UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today,
                     wDepositDebitDate = UcStrCounterAndAccountVM.wDepositDebitDate?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE) ?? DateTime.Today.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATE),
                     wGiftReasonCd = SelectedGiftReasonCd,
-                    wBookingStatus = BookingPickUpResultData.wBookingStatus
+                    wBookingStatus = BookingPickUpResultData.wBookingStatus,
+                    wCoordinator = UcStrCounterAndAccountVM.wCoordinator,
+                    wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
+                    wUser = UcStrCounterAndAccountVM.wUser
                 };
 
                 actionBooking.pBookingPickUpResult = LoadBookingPickUpResult(pUpdBy);
@@ -2107,6 +2110,12 @@ namespace CRM.Booking.ViewModel {
             } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wDebitAccount)));
                 return false;
+            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wCoordinator))) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wCoordinator)));
+                return false;
+            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser))) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wUser)));
+                return false;
             }
             //确认消费时要check確認戶主/授權人
             if (BookingPickUpResultData?.wBookingStatus == "C" && UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wType == "AGENT" && string.IsNullOrEmpty(UcStrCounterAndAccountVM.cmbOwnerText)) {
@@ -2407,7 +2416,11 @@ namespace CRM.Booking.ViewModel {
                 wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail,
                 wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone,
                 wDepositAmt = 0,
-                wRefNo = ""
+                wDepositDebitDt = DateTime.Now.Date,
+                wRefNo = "",
+                wCoordinator = UcStrCounterAndAccountVM.wCoordinator,
+                wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
+                wUser = UcStrCounterAndAccountVM.wUser
             };
 
             actionBooking.pBookingPickUpResult = new GetBookingPickUpResult() {
@@ -2637,6 +2650,7 @@ namespace CRM.Booking.ViewModel {
                     BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker, BookingResultData.wAssBookerTel,
                     BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
                     BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
+                    BookingResultData.wCoordinator, BookingResultData.wIsUser, BookingResultData.wUser,
                     BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
                     BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt, BookingResultData.wDepositDebitDt);
 
@@ -2698,6 +2712,7 @@ namespace CRM.Booking.ViewModel {
                 pObjTravelPackage.pBookingResult.wReqCustomerRid, pObjTravelPackage.pBookingResult.wReqDepartment,
                 pObjTravelPackage.pBookingResult.wReqUserRid,
                 pObjTravelPackage.pBookingResult.wDebitCustomerRid, pObjTravelPackage.pBookingResult.wApprovalAgentCodeIn,
+                pObjTravelPackage.pBookingResult.wCoordinator, pObjTravelPackage.pBookingResult.wIsUser, pObjTravelPackage.pBookingResult.wUser,
                 pObjTravelPackage.pBookingResult.wAsstBookerEmail, pObjTravelPackage.pBookingResult.wDeptFollwedCd, pObjTravelPackage.pBookingResult.wStaffFollwedRid, pObjTravelPackage.pBookingResult.wStaffTelephone, pObjTravelPackage.pBookingResult.wOwnerAuthTelephone);
 
             UCDebitDateVM.wDebitDate = pObjTravelPackage.pBookingResult.wDebitDt;
@@ -3196,6 +3211,9 @@ namespace CRM.Booking.ViewModel {
             BookingResultData.wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone;
             BookingResultData.wDepositAmt = UcStrCounterAndAccountVM.wDepositAmt;
             BookingResultData.wDepositDebitDt = (DateTime)UcStrCounterAndAccountVM.wDepositDebitDate;
+            BookingResultData.wCoordinator = UcStrCounterAndAccountVM.wCoordinator;
+            BookingResultData.wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N';
+            BookingResultData.wUser = UcStrCounterAndAccountVM.wUser;
         }
 
         private SetBookingResult SetBookingDetailsFromAdditionalExpensesServiceCounter(AdditionalExpenseServiceCounter pAdditionalExpensesServiceCounter) {

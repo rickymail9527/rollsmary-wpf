@@ -173,7 +173,7 @@ AS
                     CREATE TABLE #sSalesDtlList
                     (
                         RowID BIGINT,
-                        wRemark NVARCHAR(100)
+                        wRemark NVARCHAR(500)
                     );
                     
                     WITH cteDtl AS 

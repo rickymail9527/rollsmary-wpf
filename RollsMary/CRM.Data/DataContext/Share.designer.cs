@@ -477,13 +477,6 @@ namespace CRM.Data.DataContext.ShareContext
 			return ((ISingleResult<GetTaskSheetUsrLstResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsers_ByDept")]
-		public ISingleResult<GetUsers_ByDeptResult> GetUsers_ByDept([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pDept, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDept, pStatus, pLangCd);
-			return ((ISingleResult<GetUsers_ByDeptResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSSendToSunPeople")]
 		public ISingleResult<GetSMSSendToSunPeopleResult> GetSMSSendToSunPeople([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pReqAgentCodeIn)
 		{
@@ -559,6 +552,13 @@ namespace CRM.Data.DataContext.ShareContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBookingRid, pBookingRoomRid);
 			return ((ISingleResult<GetRoomBookingRefNoForShareResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsers_ByDept")]
+		public ISingleResult<GetUsers_ByDeptResult> GetUsers_ByDept([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pDept, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDept, pStatus, pLangCd);
+			return ((ISingleResult<GetUsers_ByDeptResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -15970,140 +15970,6 @@ namespace CRM.Data.DataContext.ShareContext
 		}
 	}
 	
-	public partial class GetUsers_ByDeptResult
-	{
-		
-		private long _RowID;
-		
-		private string _wDept;
-		
-		private string _wCName;
-		
-		private string _wPrivateTel;
-		
-		private string _ChName;
-		
-		private string _Ename;
-		
-		private string _wStatus;
-		
-		public GetUsers_ByDeptResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDept", DbType="VarChar(15)")]
-		public string wDept
-		{
-			get
-			{
-				return this._wDept;
-			}
-			set
-			{
-				if ((this._wDept != value))
-				{
-					this._wDept = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(40)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPrivateTel", DbType="VarChar(8000) NOT NULL", CanBeNull=false)]
-		public string wPrivateTel
-		{
-			get
-			{
-				return this._wPrivateTel;
-			}
-			set
-			{
-				if ((this._wPrivateTel != value))
-				{
-					this._wPrivateTel = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChName", DbType="NVarChar(30)")]
-		public string ChName
-		{
-			get
-			{
-				return this._ChName;
-			}
-			set
-			{
-				if ((this._ChName != value))
-				{
-					this._ChName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Ename", DbType="NVarChar(40)")]
-		public string Ename
-		{
-			get
-			{
-				return this._Ename;
-			}
-			set
-			{
-				if ((this._Ename != value))
-				{
-					this._Ename = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(10)")]
-		public string wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetSMSSendToSunPeopleResult
 	{
 		
@@ -18455,6 +18321,158 @@ namespace CRM.Data.DataContext.ShareContext
 				if ((this._wRefNo != value))
 				{
 					this._wRefNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetUsers_ByDeptResult
+	{
+		
+		private long _RowID;
+		
+		private string _wDept;
+		
+		private string _wCName;
+		
+		private string _wPrivateTel;
+		
+		private string _ChName;
+		
+		private string _Ename;
+		
+		private string _wStatus;
+		
+		private string _wUsrId;
+		
+		public GetUsers_ByDeptResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDept", DbType="VarChar(15)")]
+		public string wDept
+		{
+			get
+			{
+				return this._wDept;
+			}
+			set
+			{
+				if ((this._wDept != value))
+				{
+					this._wDept = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(40)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPrivateTel", DbType="VarChar(8000) NOT NULL", CanBeNull=false)]
+		public string wPrivateTel
+		{
+			get
+			{
+				return this._wPrivateTel;
+			}
+			set
+			{
+				if ((this._wPrivateTel != value))
+				{
+					this._wPrivateTel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ChName", DbType="NVarChar(30)")]
+		public string ChName
+		{
+			get
+			{
+				return this._ChName;
+			}
+			set
+			{
+				if ((this._ChName != value))
+				{
+					this._ChName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Ename", DbType="NVarChar(40)")]
+		public string Ename
+		{
+			get
+			{
+				return this._Ename;
+			}
+			set
+			{
+				if ((this._Ename != value))
+				{
+					this._Ename = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(10)")]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrId", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wUsrId
+		{
+			get
+			{
+				return this._wUsrId;
+			}
+			set
+			{
+				if ((this._wUsrId != value))
+				{
+					this._wUsrId = value;
 				}
 			}
 		}

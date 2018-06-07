@@ -1640,7 +1640,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
         [Test()]
         public void GetBookingAirTicketByBookingRidTest() {
-            //GetBookingAirTicketByTravelPkgRid
+
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetBookingAirTicketByBookingRid").ToList();
             int iTestCaseSeqNo = 0;
 
@@ -2493,6 +2493,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
                 _rt.pTicketCollectionResult.RowID = _rtnTicketCollection[0].RowID;
                 _rt.pTicketCollectionResult.wBookingRid = iBookingRID ?? 0;
+                _rt.pBookingShowResult.wOldBookingStatus = _rt.pBookingShowResult.wBookingStatus;
 
                 _rt.pBookingShowResult.wRemark = "After UnitTest update";
 
@@ -2505,9 +2506,9 @@ namespace CRM.Data.Infos.Booking.Tests {
                     Assert.Fail(sMessage);
                 }
 
+                _rt.pBookingResult.wBookingStatus = "DL";
                 _rt.pShowTicketPriceLstResult = new List<GetShowTicketPriceByBookingShowIdResult>();
                 _rt.pTicketCollectionResult = new SetTicketCollectionResult();
-                _rt.pBookingShowResult = new GetBookingShowResult();
                 _rt.pVoucherResult = new List<SeteVoucherResult>();
 
 
@@ -4113,7 +4114,7 @@ namespace CRM.Data.Infos.Booking.Tests {
 
 
                 //Check if key field is NULL. 
-                if (_rtnList[0].RowID == 0 || _rtnList[0].wBookingRid == 0 || _rtnList[0].wRestaurantRid == 0 || _rtnList[0].wBookingStatus == null) {
+                if (_rtnList[0].RowID == 0 || _rtnList[0].wBookingRid == 0 || (_rtnList[0].wRestaurantRid == 0 && (_rtnList[0].wBookingStatus == "C" || _rtnList[0].wBookingStatus == "RF")) || _rtnList[0].wBookingStatus == null) {
                     sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingRestaurantLst] is null.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -4927,6 +4928,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 _rt.pBookingResult.RowID = iBookingRID ?? 0;
                 _rt.pBookingTravelPackageResult.RowID = _rtnListBookingTravelPackage[0].RowID;
                 _rt.pBookingTravelPackageResult.wRemark = "After UnitTest update";
+                _rt.pBookingTravelPackageResult.wOldBookingStatus = _rt.pBookingTravelPackageResult.wOldBookingStatus == null ? _rt.pBookingTravelPackageResult.wBookingStatus : _rt.pBookingTravelPackageResult.wOldBookingStatus;
 
                 _rtnList = __info.ActionBookingTravelPackage(_rt, ActionType.UPDATE, ref iBookingRID, ref iTravelPackageRowID, ref iErrorCode, ref _rtnMsg);
                 if (iErrorCode != 0) {
@@ -4988,10 +4990,10 @@ namespace CRM.Data.Infos.Booking.Tests {
                 _rt.pAdditionalExpenseResult.wBookingRid = iBookingRowID ?? 0;
 
                 // To get RowID from eAdditionalExpense for updating and deleting 
-                var _rtAdditionalExpenseByBooking = new GetAdditionalExpenseByBookingRidRt();
-                _rtAdditionalExpenseByBooking.pBookingRid = iBookingRowID ?? 0;
+                var _rtAdditionalExpenseByBooking = new GetAdditionalExpenseByBookingRefRidRt();
+                _rtAdditionalExpenseByBooking.pBookingRefRid = iBookingRowID ?? 0; 
 
-                List<GetAdditionalExpenseByBookingRidResult> _rtnListAdditionalExpense = __info.GetAdditionalExpenseByBookingRid(_rtAdditionalExpenseByBooking, ref _rtnMsg);
+                List<GetAdditionalExpenseByBookingRefRidResult> _rtnListAdditionalExpense = __info.GetAdditionalExpenseByBookingRefRid(_rtAdditionalExpenseByBooking, ref _rtnMsg);
                 if (_rtnListAdditionalExpense.Count == 0) {
 
                     sMessage = "Additional Expense cannot be found";

@@ -27367,6 +27367,30 @@
   <data name="SMS_CRM_INV_CUSTWINLOSS_OPEN" xml:space="preserve">
     <value>入場存貨提示</value>
   </data>
+  <data name="action_VOID_type" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="action_CANCLE_type" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="txtBorrowGoods" xml:space="preserve">
+    <value>借貨</value>
+  </data>
+  <data name="txtGuestAccount" xml:space="preserve">
+    <value>送客戶口</value>
+  </data>
+  <data name="wCoordinator" xml:space="preserve">
+    <value>要求客人</value>
+  </data>
+  <data name="wIsUser" xml:space="preserve">
+    <value>是否本人使用</value>
+  </data>
+  <data name="wUser" xml:space="preserve">
+    <value>領取人</value>
+  </data>
+  <data name="txtStaffReqID" xml:space="preserve">
+    <value>要求同事ID</value>
+  </data>
   <data name="typeRETURNMCOMMSETRPT_Report" xml:space="preserve">
     <value>回M佣金報表</value>
   </data>
@@ -27405,6 +27429,9 @@
   </data>
   <data name="txtTotalOverdueMarker" xml:space="preserve">
     <value>總過期M</value>
+  </data>
+  <data name="txtPosOutOfRange" xml:space="preserve">
+    <value>坐標超出範圍</value>
   </data>
     <data name="btnGetAgentMDInfo" xml:space="preserve">
     <value>獲取戶口背景資料</value>
@@ -27463,7 +27490,7 @@
    <data name="txtThisMonthTotalReturnMCommission" xml:space="preserve">
     <value>本月總M數</value>
   </data>
- <data name="txtThisMonthTotalReturnMCommissionRate" xml:space="preserve">
+  <data name="txtThisMonthTotalReturnMCommissionRate" xml:space="preserve">
     <value>本月回M率</value>
   </data>
   <data name="txtSearchUsr" xml:space="preserve">
@@ -27496,7 +27523,7 @@
   <data name="wRollingThisLastMonth" xml:space="preserve">
     <value>轉碼 (本月 | 上月)</value>
   </data>
- <data name="txtTotalInterest" xml:space="preserve">
+  <data name="txtTotalInterest" xml:space="preserve">
     <value>總利息</value>
   </data>
   <data name="txtChangeAppointDinnerInfo" xml:space="preserve">
@@ -27520,7 +27547,6 @@
   <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
     <value>VIP跟進人員批量管理</value>
   </data>
-
   <data name="txtNonCurMthReturnMCommission" xml:space="preserve">
     <value>非當月已回M佣金</value>
   </data>
@@ -27544,5 +27570,11 @@
   </data>
   <data name="msgEndTimeSmallerThanStartTime" xml:space="preserve">
     <value>離場時間不能早於開場時間</value>
+  </data>
+  <data name="txtSMSAgentCode" xml:space="preserve">
+    <value>戶口：</value>
+  </data>
+  <data name="typeUCVOUCHERLST_Core" xml:space="preserve">
+    <value>消費券管理</value>
   </data>
 </root>

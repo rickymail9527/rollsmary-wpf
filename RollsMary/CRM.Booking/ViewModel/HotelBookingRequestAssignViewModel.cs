@@ -607,6 +607,7 @@ namespace CRM.Booking.ViewModel {
                          result.wAgentCodeIn, result.wDebitAgentCodeIn, result.wAsstBooker, result.wAssBookerTel,
                          result.wReqCustomerRid.GetValueOrDefault(), result.wReqDepartment, result.wReqUserRid.GetValueOrDefault(),
                          result.wDebitCustomerRid.GetValueOrDefault(), result.wApprovalAgentCodeIn,
+                         result.wCoordinator, result.wIsUser, result.wUser,
                          result.wAsstBookerEmail, result.wDeptFollwedCd, result.wStaffFollwedRid, result.wStaffTelephone, result.wOwnerAuthTelephone);
                 UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                 UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
@@ -1170,6 +1171,9 @@ namespace CRM.Booking.ViewModel {
                     result.wOwnerAuthTelephone = UcStrCounterAndAccountVM.wOwnerAuthTelephone;
                     result.wIsAgentHotel = IsAgentHotel ? 'Y' : 'N';
                     result.wApprovalAgentCodeIn = UcStrCounterAndAccountVM.wOwnerCode;
+                    result.wCoordinator = UcStrCounterAndAccountVM.wCoordinator;
+                    result.wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N';
+                    result.wUser = UcStrCounterAndAccountVM.wUser;
                     //选择可分配房间不为0的酒店
                     result.wHotelCodeSCV = string.Join(",", lvData.Where(item => item.AssignedQty > 0).Select(item => item.wHotelCode));
 

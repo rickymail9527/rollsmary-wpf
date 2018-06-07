@@ -2599,6 +2599,9 @@ namespace CRM.Other.OtherService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTradingStatusField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTradingTypeField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
             get {
@@ -2676,6 +2679,16 @@ namespace CRM.Other.OtherService {
             }
             set {
                 this.pTradingStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTradingType {
+            get {
+                return this.pTradingTypeField;
+            }
+            set {
+                this.pTradingTypeField = value;
             }
         }
     }
@@ -3855,6 +3868,9 @@ namespace CRM.Other.OtherService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTradingStatusField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pTradingTypeField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pAgentCodeIn {
             get {
@@ -3932,6 +3948,16 @@ namespace CRM.Other.OtherService {
             }
             set {
                 this.pTradingStatusField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pTradingType {
+            get {
+                return this.pTradingTypeField;
+            }
+            set {
+                this.pTradingTypeField = value;
             }
         }
     }
@@ -6893,7 +6919,7 @@ namespace CRM.Other.OtherService {
         private string wFollowStaffNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wOutstandAmtField;
+        private System.Nullable<decimal> wOutstandAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPointsTypeField;
@@ -7052,7 +7078,7 @@ namespace CRM.Other.OtherService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wOutstandAmt {
+        public System.Nullable<decimal> wOutstandAmt {
             get {
                 return this.wOutstandAmtField;
             }
@@ -7626,6 +7652,9 @@ namespace CRM.Other.OtherService {
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCrtByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7714,6 +7743,19 @@ namespace CRM.Other.OtherService {
                 if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
                     this.wAgentCodeInField = value;
                     this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Display {
+            get {
+                return this.wAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
+                    this.wAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wAgentCode_Display");
                 }
             }
         }

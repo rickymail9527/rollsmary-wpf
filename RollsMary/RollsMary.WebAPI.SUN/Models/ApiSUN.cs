@@ -13,6 +13,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string pAgentCodeIn { get; set; }
         [JsonProperty(PropertyName = "yearmth")]
         public string pYearMth { get; set; }
+        [JsonProperty(PropertyName = "type")]
+        public string pType { get; set; } //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
     }
 
 
@@ -124,6 +126,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal amount { get; set; }
         //2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
         public string type { get; set; }
+        //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
+        public string roll_type { get; set; }
     }
     // 1.5 Agent Card Balance  (戶口結餘)
     public class AgentCardBalLst : WsMsg {
@@ -1374,6 +1378,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string cage_code_in_TT { get; set; }
         public string cage_code_in { get; set; }
         public string cage_name { get; set; }
+        public string roll_type { get; set; }  //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
     }
     // 9.3  Get Sub Agent IOU Summary (下線管理-貸款概覽/營運概覽/海外概覽)
     public class IOUSummaryLst : WsMsg {

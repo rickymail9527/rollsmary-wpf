@@ -541,6 +541,7 @@ namespace CRM.Booking.ViewModel {
                 CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
                     bPageActionType = SMSTemplateType.SMS_CRM_ADDITIONALEXPENSESBOOKING,
                     bRowID = result.wBookingRefRid,
+                    bMsg = result.wRoomBookingRid.ToString(),
                     bRefNo = "SMS_CRM_ADDITIONALEXPENSESBOOKING"
                 }, true);
             } catch (Exception ex) {
