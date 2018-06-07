@@ -52,5 +52,15 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/EditMessage")]
         EditMessageRp EditMessage(EditMessageRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetChatFiles")]
+        GetChatFilesRp GetChatFiles(GetChatFilesRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetChatFiles")]
+        SetChatFilesRp SetChatFiles(SetChatFilesRt pRt);
     }
 }

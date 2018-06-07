@@ -913,12 +913,12 @@ namespace CRM.Booking.ViewModel {
                         if (_response.msg == "OK") {
                             _isSaved = true;
                             ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
-                            if (_response.RoomBookingRid > 0) {
+                            if (HotelChangeDateCheckInByBookingRoomIdResultData.wRoomBookingRid > 0) {
                                 GetRoomBookingDetailsRp _u = await Task.Factory.StartNew(() => __repository.GetRoomBookingDetails(new GetRoomBookingDetailsRt() {
                                     bPageNum = 1,
                                     bPageSize = 999,
                                     bLangCd = LoginInfo.wUsrSysLang,
-                                    pRoomBookingRID = _response.RoomBookingRid,
+                                    pRoomBookingRID = HotelChangeDateCheckInByBookingRoomIdResultData.wRoomBookingRid,
                                     bIp = LoginInfo.wCurrentIp
                                 }));
                                 if (_u.msg == "OK") {

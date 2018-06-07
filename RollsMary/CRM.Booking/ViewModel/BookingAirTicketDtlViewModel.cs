@@ -956,7 +956,11 @@ namespace CRM.Booking.ViewModel {
                 UcDebitDateVM.IsCancelDebitVisible = false;
                 UcDebitDateVM.IsCancelVisible = false;
 
-                this.UpdatePassengerStatus(BookingAirTicketResult.wBookingStatus);
+                //this.UpdatePassengerStatus(BookingAirTicketResult.wBookingStatus);
+                var _confirmPassengerLst = this.__oldPassengerLst?.Where(item => item.wStatus == "A" && item.wPassengerBookingStatus == "C").Select(item => item.RowID).ToList();
+
+                if (_confirmPassengerLst?.Count > 0)
+                    PassengerLst.Where(item => _confirmPassengerLst.Contains(item.RowID))?.Foreach(item => item.wPassengerBookingStatus = BookingAirTicketResult.wBookingStatus);
             }
         }
 

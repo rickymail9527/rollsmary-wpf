@@ -22,7 +22,7 @@ namespace CRM.Data.DataContext.IMChatDataContext
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="OpenFire")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="CRM_IM")]
 	public partial class IM_ServerDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -33,12 +33,12 @@ namespace CRM.Data.DataContext.IMChatDataContext
     partial void InsertofMessageArchive(ofMessageArchive instance);
     partial void UpdateofMessageArchive(ofMessageArchive instance);
     partial void DeleteofMessageArchive(ofMessageArchive instance);
-    partial void InsertofUserReadMessage(ofUserReadMessage instance);
-    partial void UpdateofUserReadMessage(ofUserReadMessage instance);
-    partial void DeleteofUserReadMessage(ofUserReadMessage instance);
     partial void InsertofConversation(ofConversation instance);
     partial void UpdateofConversation(ofConversation instance);
     partial void DeleteofConversation(ofConversation instance);
+    partial void InsertofUserReadMessage(ofUserReadMessage instance);
+    partial void UpdateofUserReadMessage(ofUserReadMessage instance);
+    partial void DeleteofUserReadMessage(ofUserReadMessage instance);
     #endregion
 		
 		public IM_ServerDataContext() : 
@@ -79,14 +79,6 @@ namespace CRM.Data.DataContext.IMChatDataContext
 			}
 		}
 		
-		public System.Data.Linq.Table<ofUserReadMessage> ofUserReadMessages
-		{
-			get
-			{
-				return this.GetTable<ofUserReadMessage>();
-			}
-		}
-		
 		public System.Data.Linq.Table<ofConParticipant> ofConParticipants
 		{
 			get
@@ -100,6 +92,14 @@ namespace CRM.Data.DataContext.IMChatDataContext
 			get
 			{
 				return this.GetTable<ofConversation>();
+			}
+		}
+		
+		public System.Data.Linq.Table<ofUserReadMessage> ofUserReadMessages
+		{
+			get
+			{
+				return this.GetTable<ofUserReadMessage>();
 			}
 		}
 	}
@@ -333,140 +333,6 @@ namespace CRM.Data.DataContext.IMChatDataContext
 					this._body = value;
 					this.SendPropertyChanged("body");
 					this.OnbodyChanged();
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.ofUserReadMessage")]
-	public partial class ofUserReadMessage : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private long _rowID;
-		
-		private long _userID;
-		
-		private long _requestRID;
-		
-		private long _messageID;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnrowIDChanging(long value);
-    partial void OnrowIDChanged();
-    partial void OnuserIDChanging(long value);
-    partial void OnuserIDChanged();
-    partial void OnrequestRIDChanging(long value);
-    partial void OnrequestRIDChanged();
-    partial void OnmessageIDChanging(long value);
-    partial void OnmessageIDChanged();
-    #endregion
-		
-		public ofUserReadMessage()
-		{
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_rowID", AutoSync=AutoSync.OnInsert, DbType="BigInt NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public long rowID
-		{
-			get
-			{
-				return this._rowID;
-			}
-			set
-			{
-				if ((this._rowID != value))
-				{
-					this.OnrowIDChanging(value);
-					this.SendPropertyChanging();
-					this._rowID = value;
-					this.SendPropertyChanged("rowID");
-					this.OnrowIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_userID", DbType="BigInt NOT NULL")]
-		public long userID
-		{
-			get
-			{
-				return this._userID;
-			}
-			set
-			{
-				if ((this._userID != value))
-				{
-					this.OnuserIDChanging(value);
-					this.SendPropertyChanging();
-					this._userID = value;
-					this.SendPropertyChanged("userID");
-					this.OnuserIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_requestRID", DbType="BigInt NOT NULL")]
-		public long requestRID
-		{
-			get
-			{
-				return this._requestRID;
-			}
-			set
-			{
-				if ((this._requestRID != value))
-				{
-					this.OnrequestRIDChanging(value);
-					this.SendPropertyChanging();
-					this._requestRID = value;
-					this.SendPropertyChanged("requestRID");
-					this.OnrequestRIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_messageID", DbType="BigInt NOT NULL")]
-		public long messageID
-		{
-			get
-			{
-				return this._messageID;
-			}
-			set
-			{
-				if ((this._messageID != value))
-				{
-					this.OnmessageIDChanging(value);
-					this.SendPropertyChanging();
-					this._messageID = value;
-					this.SendPropertyChanged("messageID");
-					this.OnmessageIDChanged();
 				}
 			}
 		}
@@ -766,6 +632,164 @@ namespace CRM.Data.DataContext.IMChatDataContext
 					this._messageCount = value;
 					this.SendPropertyChanged("messageCount");
 					this.OnmessageCountChanged();
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.ofUserReadMessage")]
+	public partial class ofUserReadMessage : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private long _rowID;
+		
+		private long _userID;
+		
+		private long _requestRID;
+		
+		private long _messageID;
+		
+		private string _dept;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnrowIDChanging(long value);
+    partial void OnrowIDChanged();
+    partial void OnuserIDChanging(long value);
+    partial void OnuserIDChanged();
+    partial void OnrequestRIDChanging(long value);
+    partial void OnrequestRIDChanged();
+    partial void OnmessageIDChanging(long value);
+    partial void OnmessageIDChanged();
+    partial void OndeptChanging(string value);
+    partial void OndeptChanged();
+    #endregion
+		
+		public ofUserReadMessage()
+		{
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_rowID", AutoSync=AutoSync.OnInsert, DbType="BigInt NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public long rowID
+		{
+			get
+			{
+				return this._rowID;
+			}
+			set
+			{
+				if ((this._rowID != value))
+				{
+					this.OnrowIDChanging(value);
+					this.SendPropertyChanging();
+					this._rowID = value;
+					this.SendPropertyChanged("rowID");
+					this.OnrowIDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_userID", DbType="BigInt NOT NULL")]
+		public long userID
+		{
+			get
+			{
+				return this._userID;
+			}
+			set
+			{
+				if ((this._userID != value))
+				{
+					this.OnuserIDChanging(value);
+					this.SendPropertyChanging();
+					this._userID = value;
+					this.SendPropertyChanged("userID");
+					this.OnuserIDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_requestRID", DbType="BigInt NOT NULL")]
+		public long requestRID
+		{
+			get
+			{
+				return this._requestRID;
+			}
+			set
+			{
+				if ((this._requestRID != value))
+				{
+					this.OnrequestRIDChanging(value);
+					this.SendPropertyChanging();
+					this._requestRID = value;
+					this.SendPropertyChanged("requestRID");
+					this.OnrequestRIDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_messageID", DbType="BigInt NOT NULL")]
+		public long messageID
+		{
+			get
+			{
+				return this._messageID;
+			}
+			set
+			{
+				if ((this._messageID != value))
+				{
+					this.OnmessageIDChanging(value);
+					this.SendPropertyChanging();
+					this._messageID = value;
+					this.SendPropertyChanged("messageID");
+					this.OnmessageIDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_dept", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string dept
+		{
+			get
+			{
+				return this._dept;
+			}
+			set
+			{
+				if ((this._dept != value))
+				{
+					this.OndeptChanging(value);
+					this.SendPropertyChanging();
+					this._dept = value;
+					this.SendPropertyChanged("dept");
+					this.OndeptChanged();
 				}
 			}
 		}

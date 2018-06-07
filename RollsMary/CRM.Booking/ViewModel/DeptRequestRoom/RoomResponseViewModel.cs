@@ -389,6 +389,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 IMChatNickName = name + ": ";
                 IMChatDept = dept;
                 IMChatMessage = msg.body;
+
+                if (msg.stanza != null && msg.stanza.Contains("jabber:x:data")) {
+                    IMChatMessage += RollsMary.Share.IM.Resources.Lang.txtPhoto_IM;
+                }
             }
             //IMChatNickName = "test";
         }
