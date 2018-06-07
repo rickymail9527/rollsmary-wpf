@@ -48152,6 +48152,9 @@ namespace RollsMary.Agent.AgentService {
         private string wAgentFollowUsrIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentFollowYearMthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -48224,6 +48227,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wAgentFollowUsrIdField, value) != true)) {
                     this.wAgentFollowUsrIdField = value;
                     this.RaisePropertyChanged("wAgentFollowUsrId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentFollowYearMth {
+            get {
+                return this.wAgentFollowYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentFollowYearMthField, value) != true)) {
+                    this.wAgentFollowYearMthField = value;
+                    this.RaisePropertyChanged("wAgentFollowYearMth");
                 }
             }
         }

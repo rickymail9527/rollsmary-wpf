@@ -27547,6 +27547,19 @@
   <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
     <value>VIP跟進人員批量管理</value>
   </data>
+  <data name="typeRMDCONTACTTRANLSTRPT_REPORT" xml:space="preserve">
+    <value>MD飯局/約會/應酬報表</value>
+  </data>
+  <data name="txtCRMStatusINPROGRESS" xml:space="preserve">
+    <value>進行中</value>
+  </data>
+  <data name="txtCRMStatusPENDING" xml:space="preserve">
+    <value>未開始</value>
+  </data>
+  <data name="txtCRMStatusFINISHED" xml:space="preserve">
+    <value>已完結</value>
+  </data>
+
   <data name="txtNonCurMthReturnMCommission" xml:space="preserve">
     <value>非當月已回M佣金</value>
   </data>
@@ -27592,4 +27605,21 @@
   <data name="typePOPUPOPERATETABLEHIS_Core" xml:space="preserve">
     <value>報數</value>
   </data>
+
+  <data name="txtNonCurYearReturnMCommission" xml:space="preserve">
+    <value>非當年已回M佣金</value>
+  </data>
+  <data name="txtCurYearReturnMCommission" xml:space="preserve">
+    <value>當年出M已回M佣金</value>
+  </data>
+  <data name="txtCurYearTotalCommission" xml:space="preserve">
+    <value>當年總可得佣金</value>
+  </data>
+  <data name="txtCurYearTotalReturnM" xml:space="preserve">
+    <value>當年總M數</value>
+  </data>
+  <data name="txtAgentFollowYearMth" xml:space="preserve">
+    <value>跟進週期</value>
+  </data>
+
 </root>

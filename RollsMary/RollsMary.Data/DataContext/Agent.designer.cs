@@ -87287,6 +87287,8 @@ namespace RollsMary.Data.DataContext.AgentContext
 		
 		private System.DateTime _wAgentFollowUpdDt;
 		
+		private string _wAgentFollowYearMth;
+		
 		private System.Nullable<int> _wRecordCount;
 		
 		public GetAgentFollowHistoryResult()
@@ -87325,7 +87327,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(15)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="NVarChar(10)")]
 		public string wType
 		{
 			get
@@ -87389,7 +87391,7 @@ namespace RollsMary.Data.DataContext.AgentContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowCName", DbType="NVarChar(40)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowCName", DbType="NVarChar(30)")]
 		public string wAgentFollowCName
 		{
 			get
@@ -87417,6 +87419,22 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wAgentFollowUpdDt != value))
 				{
 					this._wAgentFollowUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowYearMth", DbType="VarChar(6)")]
+		public string wAgentFollowYearMth
+		{
+			get
+			{
+				return this._wAgentFollowYearMth;
+			}
+			set
+			{
+				if ((this._wAgentFollowYearMth != value))
+				{
+					this._wAgentFollowYearMth = value;
 				}
 			}
 		}
