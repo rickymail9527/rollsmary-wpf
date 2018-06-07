@@ -735,6 +735,8 @@
     <Compile Include="ResponseModels\Marketing\SetReturnMCommSetUsrRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetEReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Master\SetCurrencyRateBatchRp.cs" />
+    <Compile Include="ResponseModels\OperateDb\GetOperateTableHisListRp.cs" />
+    <Compile Include="ResponseModels\OperateDb\GetOperateTableHis_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentQRCodeRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossIPadTableAmtRp.cs" />
     <Compile Include="ResponseModels\Place\GetVersionRp.cs" />

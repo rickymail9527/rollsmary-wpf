@@ -414,6 +414,7 @@
     <Compile Include="Extend\Master\GetTeamTargetSetResult.cs" />
     <Compile Include="Extend\OperateDb\GetDocumentByCategoryTypeResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateCustPhotoByDocumentResult.cs" />
+    <Compile Include="Extend\OperateDb\GetOperateTableHis_ByRowIDResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranLstResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranSectionTempResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranDtl_ByCustomerListResult.cs" />
@@ -2135,8 +2136,10 @@
     <Compile Include="RequestModels\OpCentralDb\WriteOperateTranLogRt.cs" />
     <Compile Include="RequestModels\OperateDb\ActionOperateRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetCustomerMappingLstRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetOperateTableHisListRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetCustomerMappingRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetCustomerMappingByCustRIDRt.cs" />
+    <Compile Include="RequestModels\OperateDb\SetOperateTableHisRt.cs" />
     <Compile Include="RequestModels\Place\Add_ErrorLogRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentAuthByCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentByKeyRt.cs" />

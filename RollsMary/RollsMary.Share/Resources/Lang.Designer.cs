@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -38041,6 +38041,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 枱面數.
+        /// </summary>
+        public static string txtOperate_TableAmt {
+            get {
+                return ResourceManager.GetString("txtOperate_TableAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 檯紅.
+        /// </summary>
+        public static string txtOperate_TableLimit {
+            get {
+                return ResourceManager.GetString("txtOperate_TableLimit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 檯號.
+        /// </summary>
+        public static string txtOperate_TableName {
+            get {
+                return ResourceManager.GetString("txtOperate_TableName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 營運戶口.
         /// </summary>
         public static string txtOperateAccount {
@@ -38235,6 +38262,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOperateSimilarCustDtl {
             get {
                 return ResourceManager.GetString("txtOperateSimilarCustDtl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 報數.
+        /// </summary>
+        public static string txtOperateTableHis {
+            get {
+                return ResourceManager.GetString("txtOperateTableHis", resourceCulture);
             }
         }
         
@@ -61579,6 +61615,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOPUPOPERATESMSPREVIEW_Core {
             get {
                 return ResourceManager.GetString("typePOPUPOPERATESMSPREVIEW_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 報數.
+        /// </summary>
+        public static string typePOPUPOPERATETABLEHIS_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPOPERATETABLEHIS_Core", resourceCulture);
             }
         }
         
