@@ -637,19 +637,19 @@ namespace RollsMary.Data.DataContext.SMSContext
 			return ((ISingleResult<GetSMSCustWinLossResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentCreateAndFollowUser")]
+		public ISingleResult<GetAgentCreateAndFollowUserResult> GetAgentCreateAndFollowUser([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetAgentCreateAndFollowUserResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSCustWinLossTrip")]
 		public ISingleResult<GetSMSCustWinLossTripResult> GetSMSCustWinLossTrip([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pTableName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pTripRid)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTableRid, pTableName, pTripRid);
 			pTripRid = ((System.Nullable<long>)(result.GetParameterValue(2)));
 			return ((ISingleResult<GetSMSCustWinLossTripResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentCreateAndFollowUser")]
-		public ISingleResult<GetAgentCreateAndFollowUserResult> GetAgentCreateAndFollowUser([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<GetAgentCreateAndFollowUserResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -35883,6 +35883,86 @@ namespace RollsMary.Data.DataContext.SMSContext
 		}
 	}
 	
+	public partial class GetAgentCreateAndFollowUserResult
+	{
+		
+		private string _wCreateBy;
+		
+		private string _wCreateByCName;
+		
+		private string _wFollowBy;
+		
+		private string _wFollowByCName;
+		
+		public GetAgentCreateAndFollowUserResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateBy", DbType="VarChar(15)")]
+		public string wCreateBy
+		{
+			get
+			{
+				return this._wCreateBy;
+			}
+			set
+			{
+				if ((this._wCreateBy != value))
+				{
+					this._wCreateBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateByCName", DbType="NVarChar(30)")]
+		public string wCreateByCName
+		{
+			get
+			{
+				return this._wCreateByCName;
+			}
+			set
+			{
+				if ((this._wCreateByCName != value))
+				{
+					this._wCreateByCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowBy", DbType="VarChar(15)")]
+		public string wFollowBy
+		{
+			get
+			{
+				return this._wFollowBy;
+			}
+			set
+			{
+				if ((this._wFollowBy != value))
+				{
+					this._wFollowBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowByCName", DbType="NVarChar(30)")]
+		public string wFollowByCName
+		{
+			get
+			{
+				return this._wFollowByCName;
+			}
+			set
+			{
+				if ((this._wFollowByCName != value))
+				{
+					this._wFollowByCName = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetSMSCustWinLossTripResult
 	{
 		
@@ -35946,6 +36026,8 @@ namespace RollsMary.Data.DataContext.SMSContext
 		
 		private System.Nullable<System.DateTime> _wRealEndTime;
 		
+		private System.Nullable<decimal> _wThisWinLoss;
+		
 		private System.Nullable<decimal> _wWinLoss;
 		
 		private System.Nullable<decimal> _wRolling;
@@ -36005,6 +36087,8 @@ namespace RollsMary.Data.DataContext.SMSContext
 		private string _wOnSiteRemark;
 		
 		private System.Nullable<long> _wRelateCustWLTranRID;
+		
+		private string _wLikeRemark;
 		
 		public GetSMSCustWinLossTripResult()
 		{
@@ -36490,6 +36574,22 @@ namespace RollsMary.Data.DataContext.SMSContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wThisWinLoss", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wThisWinLoss
+		{
+			get
+			{
+				return this._wThisWinLoss;
+			}
+			set
+			{
+				if ((this._wThisWinLoss != value))
+				{
+					this._wThisWinLoss = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLoss", DbType="Decimal(18,4)")]
 		public System.Nullable<decimal> wWinLoss
 		{
@@ -36969,83 +37069,19 @@ namespace RollsMary.Data.DataContext.SMSContext
 				}
 			}
 		}
-	}
-	
-	public partial class GetAgentCreateAndFollowUserResult
-	{
 		
-		private string _wCreateBy;
-		
-		private string _wCreateByCName;
-		
-		private string _wFollowBy;
-		
-		private string _wFollowByCName;
-		
-		public GetAgentCreateAndFollowUserResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateBy", DbType="VarChar(15)")]
-		public string wCreateBy
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLikeRemark", DbType="NVarChar(200)")]
+		public string wLikeRemark
 		{
 			get
 			{
-				return this._wCreateBy;
+				return this._wLikeRemark;
 			}
 			set
 			{
-				if ((this._wCreateBy != value))
+				if ((this._wLikeRemark != value))
 				{
-					this._wCreateBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateByCName", DbType="NVarChar(30)")]
-		public string wCreateByCName
-		{
-			get
-			{
-				return this._wCreateByCName;
-			}
-			set
-			{
-				if ((this._wCreateByCName != value))
-				{
-					this._wCreateByCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowBy", DbType="VarChar(15)")]
-		public string wFollowBy
-		{
-			get
-			{
-				return this._wFollowBy;
-			}
-			set
-			{
-				if ((this._wFollowBy != value))
-				{
-					this._wFollowBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowByCName", DbType="NVarChar(30)")]
-		public string wFollowByCName
-		{
-			get
-			{
-				return this._wFollowByCName;
-			}
-			set
-			{
-				if ((this._wFollowByCName != value))
-				{
-					this._wFollowByCName = value;
+					this._wLikeRemark = value;
 				}
 			}
 		}
