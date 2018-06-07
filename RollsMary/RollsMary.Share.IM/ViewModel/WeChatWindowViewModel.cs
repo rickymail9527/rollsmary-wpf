@@ -56,13 +56,13 @@ namespace RollsMary.Share.IM.ViewModel {
             }
         }
 
-        public string __loginInfo_UserId;
-        public string LoginInfo_UserId {
-            get { return __loginInfo_UserId; }
-            set {
-                SetValue(ref __loginInfo_UserId, value);
-            }
-        }
+        //public string __loginInfo_UserId;
+        //public string LoginInfo_UserId {
+        //    get { return __loginInfo_UserId; }
+        //    set {
+        //        SetValue(ref __loginInfo_UserId, value);
+        //    }
+        //}
 
         public FlowDocument __inputDocument;
         public FlowDocument InputDocument {
@@ -352,7 +352,7 @@ namespace RollsMary.Share.IM.ViewModel {
                     DeptName = user.Dept,
                     DeptColor = DeptLst.GetDeptColor(user.Dept),
                     UserName = user.Name,
-                    BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString(user.UserID == LoginInfo_UserId ? "#FFBEE2F8" : "#FFFFFF")),
+                    BgColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString(user.UserID == LoginInfo.wUserId ? "#FFBEE2F8" : "#FFFFFF")),
                     MessageDateTime = stamp
                 };
                 this.MessageLst.Add(msg);

@@ -439,7 +439,8 @@
                     Background="{StaticResource SendButton.Background}"
                     Content="{x:Static lang:Lang.global_btnUploadImage}"
                     Foreground="White"
-                    Style="{StaticResource StandardButtonStyle}">
+                    Style="{StaticResource StandardButtonStyle}"
+                    Visibility="Collapsed">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <i:CallMethodAction MethodName="UploadImage" TargetObject="{Binding}" />
