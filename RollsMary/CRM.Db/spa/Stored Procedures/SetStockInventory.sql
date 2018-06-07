@@ -32,7 +32,7 @@ AS
                 *
         INTO    #sDataSet_SetStockInventory
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-	WITH (
+    WITH (
          RowID BIGINT, wWarehouseRid BIGINT, wPurchaseRid BIGINT, wItemRid BIGINT, wQty INT, wOnHoldQty INT, wOriQty INT, RecordState VARCHAR(1));        
         BEGIN TRY	                
             --SELECT  *
@@ -42,12 +42,12 @@ AS
                 BEGIN
                     BEGIN TRAN;
                 END;
-        		
+                
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetStockInventory
                         WHERE   RecordState = 'I' )
                 BEGIN
-					-- Set RowID by Sequence
+                    -- Set RowID by Sequence
                     UPDATE  #sDataSet_SetStockInventory
                     SET     RowID = 0
                     WHERE   RecordState = 'I';
@@ -95,7 +95,7 @@ AS
                             FROM    #sDataSet_SetStockInventory
                             WHERE   RecordState = 'I';
                 END;
-			
+            
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetStockInventory
                         WHERE   RecordState = 'U' )
@@ -135,7 +135,7 @@ AS
                         COMMIT;
                 END;
 
-			-- Return RowID List            
+            -- Return RowID List            
             --SELECT  RowID
             --FROM    #sDataSet_SetStockInventory;	
         END TRY
@@ -148,11 +148,11 @@ AS
                 @sErrMessageLog NVARCHAR(4000);
         
             SET @sErrorNum = ERROR_NUMBER();
-			SET @pErrCode = ERROR_NUMBER();
+            SET @pErrCode = ERROR_NUMBER();
             SET @sCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @sProcedureName = OBJECT_NAME(@@PROCID);
-		
+        
             IF ISNULL(@pErrCode, 0) = 0
                 BEGIN
                     SET @pErrCode = 70001;

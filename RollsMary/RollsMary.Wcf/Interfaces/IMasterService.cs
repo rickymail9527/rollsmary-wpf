@@ -455,6 +455,26 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTeamLst_ByUsr")]
+        GetTeamLst_ByUsrRp GetTeamLst_ByUsr(GetTeamLst_ByUsrRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTeamMemberLst_ByUsr")]
+        GetTeamMemberLst_ByUsrRp GetTeamMemberLst_ByUsr(GetTeamMemberLst_ByUsrRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTeamMember_ByUsr")]
+        SetTeamMember_ByUsrRp SetTeamMember_ByUsr(SetTeamMember_ByUsrRt pRt);
+		
+		[OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCategoryLst_ByAgentCodeIn")]
+        GetAgentCategoryLst_ByAgentCodeInRp GetAgentCategoryLst_ByAgentCodeIn(GetAgentCategoryLst_ByAgentCodeInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCompanyPublicIP")]
         GetCompanyPublicIPRp GetCompanyPublicIP(GetCompanyPublicIPRt pRt);
 
@@ -463,6 +483,27 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetCompanyPublicIP")]
         SetCompanyPublicIPRp SetCompanyPublicIP(SetCompanyPublicIPRt pRt);
 
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCompanyCoverage")]
+        GetCompanyCoverageRp GetCompanyCoverage(GetCompanyCoverageRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCompanyCoverageLst")]
+        GetCompanyCoverageLstRp GetCompanyCoverageLst(GetCompanyCoverageLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCompanyCoverage")]
+        SetCompanyCoverageRp SetCompanyCoverage(SetCompanyCoverageRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCurrencyRateBatch")]
+        SetCurrencyRateBatchRp SetCurrencyRateBatch(SetCurrencyRateBatchRt pRt);
+
+      
 
     }
 }

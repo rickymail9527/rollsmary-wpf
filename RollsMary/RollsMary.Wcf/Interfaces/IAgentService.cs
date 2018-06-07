@@ -390,12 +390,12 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCapital")]
-        GetAgentCapitalRp GetAgentCapital(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt);
+        GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentCredit_AgentSummary")]
-        GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt);
+        GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -1052,6 +1052,76 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossTranLog")]
         GetCustWinLossTranLogRp GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentById")]
+        GetDocumentByIdRp GetDocumentById(long pRowID);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetImagesWithoutThumb")]
+        GetImagesWithoutThumbRp GetImagesWithoutThumb();
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummary_ExpTran_ByExpCategory")]
+        GetAgentSummary_ExpTran_ByExpCategoryRp GetAgentSummary_ExpTran_ByExpCategory(GetAgentSummary_ExpTran_ByExpCategoryRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAccountTypeTranV2Lst")]
+        GetAgentAccountTypeTranV2LstRp GetAgentAccountTypeTranV2Lst(GetAgentAccountTypeTranV2LstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIOUTran_ByGuid")]
+        GetIOUTran_ByGuidRp GetIOUTran_ByGuid(GetIOUTran_ByGuidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummaryCredit_UpLvl_V3")]
+        GetAgentSummaryCredit_UpLvl_V3Rp GetAgentSummaryCredit_UpLvl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIOUContractNo")]
+        GetIOUContractNoRp GetIOUContractNo(GetIOUContractNoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSIntroduceFollowStaffTemplateType")]
+        GetSMSIntroduceFollowStaffTemplateTypeRp GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowDtl_SMS_WELCOME_LVL4TO9")]
+        GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ProcessAgentTypeImport")]
+        ProcessAgentTypeImportRp ProcessAgentTypeImport(ProcessAgentTypeImportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentTypeImportList")]
+        GetAgentTypeImportListRp GetAgentTypeImportList(GetAgentTypeImportListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentTypeImportDtl")]
+        GetAgentTypeImportDtlRp GetAgentTypeImportDtl(GetAgentTypeImportDtlRt pRt);
+
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCRMBookingSummaryForAgent")]
+        GetCRMBookingSummaryForAgentRp GetCRMBookingSummaryForAgent(GetCRMBookingSummaryForAgentRt pRt);
+
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowHistory")]
+        GetAgentFollowHistoryRp GetAgentFollowHistory(GetAgentFollowHistoryRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetFollowUserByUsrId")]
+        GetFollowUserByUsrIdRp GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt);
 
     }
 }

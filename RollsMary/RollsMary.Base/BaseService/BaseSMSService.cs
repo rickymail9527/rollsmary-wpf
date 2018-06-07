@@ -89,7 +89,7 @@ namespace RollsMary.Base.ViewModel {
 
             return _u;
         }
-		
+
         public void BaseSetSMSCRM(List<Share.Models.SMS.SetSMSModel> _SMSModelList, bool _IsShowPopUp = false) {
             Task.Run(async () => {
                 await Task.Delay(1);
@@ -194,6 +194,196 @@ namespace RollsMary.Base.ViewModel {
             return _smsResultList;
 
         }
-		
+
+        public string GetSMSAgentUpdateContentStr(Share.Models.SMS.SMSAgentUpdateChangeModel _org, Share.Models.SMS.SMSAgentUpdateChangeModel _new, ref bool _isSendSMS) {
+            string _fromValue = string.Empty;
+            string _toValue = string.Empty;
+            string _agentphoto = string.Empty;
+            string _mdbossphoto = string.Empty;
+
+            string _email = string.Empty;
+            string _qq = string.Empty;
+            string _wechat = string.Empty;
+            string _whatsapp = string.Empty;
+            string _line = string.Empty;
+
+            string _location = string.Empty;
+
+            List<string> _locationLst = new List<string>();
+            List<string> _photoLst = new List<string>();
+            List<string> _contactLst = new List<string>();
+
+            string _contentChangeStr = "";
+            //_contentChangeStr += Environment.NewLine;
+
+            if (_org.wAgentType != _new.wAgentType) {
+                _contentChangeStr += "<wtxtIdentity>： " + "<wtxtAgentType_" + _org.wAgentType + ">" +
+                    " -> " + "<wtxtAgentType_" + _new.wAgentType + ">" + Environment.NewLine;
+                _isSendSMS = true;
+            }
+
+            if (_org.wMarketLevelType != _new.wMarketLevelType) {
+                _contentChangeStr += "<wtxtMarketLevelType>： " + (_org.wMarketLevelType != "STAR" ? "<wtxtNo>" : "<wtxtYes>") +
+                    " -> " + (_new.wMarketLevelType != "STAR" ? "<wtxtNo>" : "<wtxtYes>") + Environment.NewLine;
+                _isSendSMS = true;
+            }
+
+            if (_org.wIsPatron != _new.wIsPatron) {
+                _contentChangeStr += "<wtxtAgentPatron>： " + (_org.wIsPatron == 'Y' ? "<wtxtYes>" : "<wtxtNo>") +
+                    " -> " + (_new.wIsPatron == 'Y' ? "<wtxtYes>" : "<wtxtNo>") + Environment.NewLine;
+                _isSendSMS = true;
+            }
+
+            if (_org.wNickName != _new.wNickName) {
+                _fromValue = _org.wNickName;
+                _toValue = _new.wNickName;
+                _contentChangeStr += "<wtxtAgentNickName> ： " + _fromValue + " -> " + _toValue + Environment.NewLine;
+                _isSendSMS = true;
+            }
+
+            if (_org.wAgentPhoto != _new.wAgentPhoto) {
+                _agentphoto = "<wtxtAgentPhotoUpdated>" + Environment.NewLine;
+                _isSendSMS = true;
+
+                _photoLst.Add(_agentphoto);
+            }
+
+            if (_org.wMDBossPhoto != _new.wMDBossPhoto) {
+                _mdbossphoto = "<wtxtMDBossPhotoUpdated>" + Environment.NewLine;
+                _isSendSMS = true;
+
+                _photoLst.Add(_mdbossphoto);
+            }
+
+            if (_photoLst.Count > 0) {
+                _contentChangeStr += "<wtxtPhoto>： " + Environment.NewLine;
+
+                for (var _i = 0; _i < _photoLst.Count; _i++) {
+                    _contentChangeStr += "\t " + _photoLst[_i];
+                }
+            }
+
+            if (_org.wNationality != _new.wNationality) {
+                _fromValue = _org.wNationality;
+                _toValue = _new.wNationality;
+
+                _location = "<wtxtAgentNationality> ： " + _fromValue + " -> " + _toValue + Environment.NewLine;
+                _isSendSMS = true;
+
+                _locationLst.Add(_location);
+            }
+
+            if (_org.wProvince != _new.wProvince) {
+                _fromValue = _org.wProvince;
+                _toValue = _new.wProvince; // AgentExtByAgentCodeIn.wProvinceDesc;
+
+                _location = "<wtxtAgentProvince> ： " + _fromValue + " -> " + _toValue + Environment.NewLine;
+                _isSendSMS = true;
+
+                _locationLst.Add(_location);
+            }
+            if (_org.wCity != _new.wCity) {
+                _fromValue = _org.wCity;
+                _toValue = _new.wCity; // AgentExtByAgentCodeIn.wCityDesc;
+
+                _location = "<wtxtAgentCity> ： " + _fromValue + " -> " + _toValue + Environment.NewLine;
+                _isSendSMS = true;
+
+                _locationLst.Add(_location);
+            }
+
+            if (_locationLst.Count > 0) {
+                _contentChangeStr += "<wtxtLocation>： " + Environment.NewLine;
+
+                for (var _i = 0; _i < _locationLst.Count; _i++) {
+                    _contentChangeStr += "\t " + _locationLst[_i];
+                }
+            }
+
+            if (_org.wEmail != _new.wEmail) {
+                if (string.IsNullOrEmpty(_org.wEmail)) {
+                    _fromValue = "<wtxtEmpty>";
+                    _toValue = "<wtxtEmail>";
+
+                    _email = _fromValue + " -> " + _toValue + Environment.NewLine;
+                } else {
+                    _email += "<wtxtEmail> ： <wtxtUpdated>" + Environment.NewLine;
+                }
+
+                _contactLst.Add(_email);
+
+                _isSendSMS = true;
+            }
+
+            if (_org.wQQ != _new.wQQ) {
+                if (string.IsNullOrEmpty(_org.wQQ)) {
+                    _fromValue = "<wtxtEmpty>";
+                    _toValue = "<wtxtQQ>";
+
+                    _qq = _fromValue + " -> " + _toValue + Environment.NewLine;
+                } else {
+                    _qq += "<wtxtQQ> ： <wtxtUpdated>" + Environment.NewLine;
+                }
+
+                _contactLst.Add(_qq);
+
+                _isSendSMS = true;
+            }
+
+            if (_org.wWeChat != _new.wWeChat) {
+                if (string.IsNullOrEmpty(_org.wWeChat)) {
+                    _fromValue = "<wtxtEmpty>";
+                    _toValue = "<wtxtWeChat>";
+
+                    _wechat = _fromValue + " -> " + _toValue + Environment.NewLine;
+                } else {
+                    _wechat += "<wtxtWeChat> ： <wtxtUpdated>" + Environment.NewLine;
+                }
+
+                _contactLst.Add(_wechat);
+
+                _isSendSMS = true;
+            }
+
+            if (_org.wWhatsApp != _new.wWhatsApp) {
+                if (string.IsNullOrEmpty(_org.wWhatsApp)) {
+                    _fromValue = "<wtxtEmpty>";
+                    _toValue = "<wtxtWhatsApp>";
+
+                    _whatsapp = _fromValue + " -> " + _toValue + Environment.NewLine;
+                } else {
+                    _whatsapp += "<wtxtWhatsApp> ： <wtxtUpdated>" + Environment.NewLine;
+                }
+
+                _contactLst.Add(_whatsapp);
+
+                _isSendSMS = true;
+            }
+
+            if (_org.wLINE != _new.wLINE) {
+                if (string.IsNullOrEmpty(_org.wLINE)) {
+                    _fromValue = "<wtxtEmpty>";
+                    _toValue = "<wtxtLINE>";
+
+                    _line = _fromValue + " -> " + _toValue + Environment.NewLine;
+                } else {
+                    _line += "<wtxtLINE> ： <wtxtUpdated>" + Environment.NewLine;
+                }
+
+                _contactLst.Add(_line);
+
+                _isSendSMS = true;
+            }
+
+            if (_contactLst.Count > 0) {
+                _contentChangeStr += "<wtxtDigitalContact>： " + Environment.NewLine;
+
+                for (var _i = 0; _i < _contactLst.Count; _i++) {
+                    _contentChangeStr += "\t " + _contactLst[_i];
+                }
+            }
+
+            return _contentChangeStr;
+        }
     }
 }

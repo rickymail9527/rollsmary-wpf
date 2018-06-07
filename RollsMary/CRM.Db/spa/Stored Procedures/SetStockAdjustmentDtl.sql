@@ -41,16 +41,25 @@ AS
 	WITH (
          RowID BIGINT, wStockAdjustmentRid BIGINT, wTotalCostHKD NUMERIC(18,4), wItemRid BIGINT, wItemQty INT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
         BEGIN TRY	            
-            IF NOT EXISTS ( SELECT  1
+           
+		   /* IF NOT EXISTS ( SELECT  1
                             FROM    dbo.ePurchase p
                                     INNER JOIN dbo.ePurchaseDtl pd ON p.RowID = pd.wPurchaseRid
-                                                              AND p.wPurchaseStatus = 'COMPLETE'
+                                                                      AND p.wPurchaseStatus = 'COMPLETE'
                                     INNER JOIN #sDataSet_SetStockAdjustmentDtl ds ON ds.wItemRid = pd.wItemRid
                                     INNER JOIN dbo.eStockAdjustment sa ON sa.wWarehouseRid = p.wInWarehouseRid
-                                                              AND sa.RowID = ds.wStockAdjustmentRid )
+                                                                          AND sa.RowID = ds.wStockAdjustmentRid )*/
+            IF NOT EXISTS ( SELECT  1
+                            FROM    dbo.eStockAdjustment sa
+                                    INNER JOIN #sDataSet_SetStockAdjustmentDtl ds ON ds.wStockAdjustmentRid = sa.RowID
+                                    INNER JOIN dbo.eStockInventory si ON si.wWarehouseRid = sa.wWarehouseRid
+                                                                         AND si.wItemRid = ds.wItemRid )
+            AND EXISTS(SELECT 1
+                           FROM #sDataSet_SetStockAdjustmentDtl ds WHERE RecordState='I' OR RecordState ='U')--状态在OPEN 可以改变仓库，仓库改变,需要T旧仓库的记录， 如果新的仓库没有I\U货存调整产品记录则不需要check 
                 BEGIN
 			  ;
-                    THROW 50001, 'No Item purchased to this Warehouse', 1;
+                    SET @pErrMsg=dbo.fnGetErrorMsg('2001','zh-TW');
+                    THROW 50001, @pErrMsg, 1;
                 END;
 			     
             IF @sBeginTranCount = 0
@@ -76,8 +85,7 @@ AS
                                         WHERE   RecordState = 'I'
                                                 AND wRowNum = @sRuningIndex )
                                 BEGIN
-                                    EXEC spq.GetRowID @pMainCompNo,
-                                        @sThisTableName, @sRowID OUTPUT;
+                                    EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
                                     UPDATE  #sDataSet_SetStockAdjustmentDtl
                                     SET     RowID = @sRowID
                                     WHERE   wRowNum = @sRuningIndex;
@@ -180,9 +188,7 @@ AS
                         ROLLBACK;
 
                     -- Write Log
-                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo,
-                        @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT,
-                        @sErrMessageLog OUTPUT;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
                 END;
             ELSE
                 THROW;             			

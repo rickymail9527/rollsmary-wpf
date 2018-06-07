@@ -54,5 +54,15 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public string pSort { get; set; }
+        [DataMember]
+        public string pFromDebitDate { get; set; }
+
+        [DataMember]
+        public string pToDebitDate { get; set; }
+        [DataMember]
+        public string pStartDate { get; set; }
+
+        [DataMember]
+        public string pEndtDate { get; set; }
     }
 }

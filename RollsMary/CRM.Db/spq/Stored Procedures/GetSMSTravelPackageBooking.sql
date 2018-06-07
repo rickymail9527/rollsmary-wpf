@@ -11,13 +11,17 @@ AS
 
         SET @pLangCd = LOWER(@pLangCd);
 
-        SELECT  tp.RowID ,
+        SELECT  CAST(( CASE WHEN sc.wCode IN ( 'CR', 'FY-MFM' ) THEN 'SUNTRAVEL'
+                            ELSE 'SUNGROUP'
+                       END ) AS VARCHAR(30)) AS wHeaderType ,				--"碼頭服務部" 及 "中央訂務部"  --> 顯示 「太陽旅遊溫馨提示：」 ---> SUNTRAVEL  = CR, FY-MFM, AP-MFM (Not Sure)      tp.RowID ,
                 tp.wBookingRid ,
                 tp.wStartDt ,
                 tp.wEndDt ,
                 tp.wDeptCd ,
                 tp.wDestCd ,
                 tp.wPkgTypeCd ,
+                tp.wTravelPkgTypeRid ,
+                tpt.wName AS wTravelPackageName ,
                 tp.wPaymentMethod ,
                 tp.wCurrCode ,
                 tp.wExpAmt ,
@@ -26,7 +30,7 @@ AS
                 tp.wRemark ,
                 tp.wBookingStatus ,
                 tp.wReceiptNo ,
-                tp.wSeqNo ,            
+                tp.wSeqNo ,
                 tp.wStatus ,
                 tp.wTravelAgencyRid ,
                 b.wBookingType ,
@@ -39,6 +43,13 @@ AS
                 b.wDebitCustomerRid ,
                 b.wReqDepartment ,
                 b.wReqUserRid ,
+                CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
+                                                                 ELSE u_req.wCName
+                                                            END
+                     ELSE CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
+                               ELSE u_crt.wCName
+                          END
+                END AS wReqByName ,
                 b.wAsstBooker ,
                 b.wAssBookerTel ,
                 b.wDebitDt ,
@@ -50,6 +61,9 @@ AS
                 b.wTravePkgRid ,
                 b.wCrtDt ,
                 b.wCrtBy ,
+                b.wCoordinator,
+                b.wUser,
+                b.wIsUser,
                 CASE WHEN @pLangCd = 'en-gb' THEN a_r.wEName
                      ELSE a_r.wCName
                 END AS wReqAgentName ,
@@ -72,7 +86,12 @@ AS
                 CASE WHEN @pLangCd = 'en-gb' THEN u.wName
                      ELSE u.wCName
                 END AS wUpdByName ,
-                scc.wTel AS wServiceCounterTel ,
+                --scc.wTel AS wServiceCounterTel ,
+                ( CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
+                                                                   ELSE ''
+                                                              END
+                       ELSE scc.wTel
+                  END ) AS wServiceCounterTel ,
                 sc_debit.wSMSName AS wServiceCounterName
         FROM    dbo.eBookingTravelPackage tp
                 INNER JOIN CRM.dbo.eBooking b ON tp.wBookingRid = b.RowID
@@ -84,7 +103,10 @@ AS
                 LEFT JOIN CRM.dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
                                                         AND sc.wStatus = 'A'
                 LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
-                                                              AND scc.wContactType = 'CSSMS'
+                                                                AND scc.wContactType = 'CSSMS'
                 LEFT JOIN CRM.dbo.mServiceCounter sc_debit ON sc_debit.RowID = b.wDebitCounterRid
-        WHERE   b.RowID = @pBookingRid;
+                LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
+                LEFT JOIN CRM.dbo.mTravelPackageType tpt ON tpt.RowID = tp.wTravelPkgTypeRid
+        WHERE   tp.wPkgTypeCd = 'PACKAGE'
+                AND b.RowID = @pBookingRid;
     END;

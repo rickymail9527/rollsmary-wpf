@@ -1,6 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
+using RollsMary.Base.Provider;
 using RollsMary.Base.Service;
 using RollsMary.Base.SystemClass;
 using RollsMary.Share.Global;
@@ -195,6 +196,18 @@ namespace RollsMary.Base.ViewModel {
         }
 
         public string ConfigFuncfionCd = "";
+
+        private bool _IsFilterEnabled = true;
+        public bool IsFilterEnabled {
+            get { return _IsFilterEnabled; }
+            set { Set(() => IsFilterEnabled, ref _IsFilterEnabled, value); }
+        }
+
+        private Visibility _VisFilterBtn = Visibility.Collapsed;
+        public Visibility VisFilterBtn {
+            get { return _VisFilterBtn; }
+            set { Set(() => VisFilterBtn, ref _VisFilterBtn, value); }
+        }
 
         private Visibility _VisAdv = Visibility.Collapsed;
         public Visibility VisAdv {
@@ -451,6 +464,9 @@ namespace RollsMary.Base.ViewModel {
             RaisePropertyChanged("NVisUcIntRange12");
             RaisePropertyChanged("NVisUcIntRange13");
             RaisePropertyChanged("NVisCustomerID");
+            RaisePropertyChanged("NViswAutoCompleteTB1");
+            RaisePropertyChanged("NViswAutoCompleteTB2");
+            RaisePropertyChanged("NViswAutoCompleteTB3");
 
             //AViswCheckBox1
             RaisePropertyChanged("AViswCheckBox1");
@@ -533,6 +549,9 @@ namespace RollsMary.Base.ViewModel {
             RaisePropertyChanged("SeqUcCustomerID");
             RaisePropertyChanged("SeqUcDepartment");
             RaisePropertyChanged("SeqUcPhotoUpload");
+            RaisePropertyChanged("SeqwAutoCompleteTB1");
+            RaisePropertyChanged("SeqwAutoCompleteTB2");
+            RaisePropertyChanged("SeqwAutoCompleteTB3");
         }
 
         private void Set_VisAdv() {
@@ -1700,9 +1719,24 @@ namespace RollsMary.Base.ViewModel {
                     case SearchControl.UcPhotoUpload:
                         AddShortItem(UcPhotoUploadVM.wTitle, UcPhotoUploadVM.wFilePath);
                         break;
+                    case SearchControl.AutoCompleteTextBox1:
+                        if ((SelectedAutoCompleteTB1?.Key ?? "0") != "0") {
+                            AddShortItem(wAutoCompleteTB1, SelectedAutoCompleteTB1?.Title);
+                        }
+                        break;
+                    case SearchControl.AutoCompleteTextBox2:
+                        if ((SelectedAutoCompleteTB2?.Key ?? "0") != "0") {
+                            AddShortItem(wAutoCompleteTB2, SelectedAutoCompleteTB2?.Title);
+                        }
+                        break;
+                    case SearchControl.AutoCompleteTextBox3:
+                        if ((SelectedAutoCompleteTB3?.Key ?? "0") != "0") {
+                            AddShortItem(wAutoCompleteTB3, SelectedAutoCompleteTB3?.Title);
+                        }
+                        break;
                     //case SearchControl.UcPhotoUpload:
                     //    AddShortItem(UcPhotoUploadVM);
-                    //    break;
+                    //    break;                   
                     default:
                         break;
                 }
@@ -2265,7 +2299,9 @@ namespace RollsMary.Base.ViewModel {
                 //Load when using control
                 if (_UcAgentCodeVM == null && SearchPanelModel.Where(q => q.pControl == SearchControl.AgentCode).Any()) {
                     _UcAgentCodeVM = new UserControls.UcAgentViewModel(__ParentFunctionCd);
+                    _UcAgentCodeVM.IncludeTerminate = "I";
                     _UcAgentCodeVM.wAgentCodeText = Get_Record(SearchControl.AgentCode).pAgentCode_Text;
+                    _UcAgentCodeVM.IncludeTerminate = "I";
                 }
                 return _UcAgentCodeVM;
             }
@@ -2300,6 +2336,7 @@ namespace RollsMary.Base.ViewModel {
                 if (_UcAgentCodeVM2 == null && SearchPanelModel.Where(q => q.pControl == SearchControl.AgentCode2).Any()) {
                     _UcAgentCodeVM2 = new UserControls.UcAgentViewModel(__ParentFunctionCd);
                     _UcAgentCodeVM2.wAgentCodeText = Get_Record(SearchControl.AgentCode2).pAgentCode_Text;
+                    _UcAgentCodeVM2.IncludeTerminate = "I";
                 }
                 return _UcAgentCodeVM2;
             }
@@ -5058,6 +5095,94 @@ namespace RollsMary.Base.ViewModel {
 
         #endregion
 
+        #region AutoCompleteTextBox1
+        public Visibility AViswAutoCompleteTB1 {
+            get { return Get_Vis(SearchControl.AutoCompleteTextBox1, ParentPanel.AdvPanel); }
+        }
+        public Visibility AViswAutoCompleteTB2 {
+            get { return Get_Vis(SearchControl.AutoCompleteTextBox2, ParentPanel.AdvPanel); }
+        }
+        public Visibility AViswAutoCompleteTB3 {
+            get { return Get_Vis(SearchControl.AutoCompleteTextBox3, ParentPanel.AdvPanel); }
+        }
+
+        public Visibility NViswAutoCompleteTB1 {
+            get { return Get_Vis(SearchControl.AutoCompleteTextBox1, ParentPanel.NormalPanel); }
+        }
+
+        public Visibility NViswAutoCompleteTB2 {
+            get { return Get_Vis(SearchControl.AutoCompleteTextBox2, ParentPanel.NormalPanel); }
+        }
+        public Visibility NViswAutoCompleteTB3 {
+            get { return Get_Vis(SearchControl.AutoCompleteTextBox3, ParentPanel.NormalPanel); }
+        }
+
+        private Option __selectedAutoCompleteTB1;
+        public Option SelectedAutoCompleteTB1 {
+            get { return __selectedAutoCompleteTB1; }
+            set { Set(() => SelectedAutoCompleteTB1, ref __selectedAutoCompleteTB1, value); }
+        }
+
+        private Option __selectedAutoCompleteTB2;
+        public Option SelectedAutoCompleteTB2 {
+            get { return __selectedAutoCompleteTB2; }
+            set { Set(() => SelectedAutoCompleteTB2, ref __selectedAutoCompleteTB2, value); }
+        }
+        private Option __selectedAutoCompleteTB3;
+        public Option SelectedAutoCompleteTB3 {
+            get { return __selectedAutoCompleteTB3; }
+            set { Set(() => SelectedAutoCompleteTB3, ref __selectedAutoCompleteTB3, value); }
+        }
+
+
+        public string wAutoCompleteTB1 {
+            get { return Get_Record(SearchControl.AutoCompleteTextBox1).pAutoComplete_Text; }
+        }
+        public string wAutoCompleteTB2 {
+            get { return Get_Record(SearchControl.AutoCompleteTextBox2).pAutoComplete_Text; }
+        }
+        public string wAutoCompleteTB3 {
+            get { return Get_Record(SearchControl.AutoCompleteTextBox3).pAutoComplete_Text; }
+        }
+
+
+        private AutoCompleteProvider _autoCompleteProvider1;
+        public AutoCompleteProvider AutoCompleteProvider1 {
+            get {
+                var _pProvider = Get_Record(SearchControl.AutoCompleteTextBox1).pAutoCompleteProvider;
+                return _autoCompleteProvider1 = new AutoCompleteProvider(_pProvider);
+            }
+        }
+
+        private AutoCompleteProvider _autoCompleteProvider2;
+        public AutoCompleteProvider AutoCompleteProvider2 {
+            get {
+                var _pProvider = Get_Record(SearchControl.AutoCompleteTextBox2).pAutoCompleteProvider;
+                return _autoCompleteProvider2 = new AutoCompleteProvider(_pProvider);
+            }
+        }
+
+        private AutoCompleteProvider _autoCompleteProvider3;
+        public AutoCompleteProvider AutoCompleteProvider3 {
+            get {
+                var _pProvider = Get_Record(SearchControl.AutoCompleteTextBox3).pAutoCompleteProvider;
+                return _autoCompleteProvider3 = new AutoCompleteProvider(_pProvider);
+            }
+        }
+
+        public int SeqwAutoCompleteTB1 {
+            get { return Get_Seq(SearchControl.AutoCompleteTextBox1); }
+        }
+        public int SeqwAutoCompleteTB2 {
+            get { return Get_Seq(SearchControl.AutoCompleteTextBox2); }
+        }
+
+        public int SeqwAutoCompleteTB3 {
+            get { return Get_Seq(SearchControl.AutoCompleteTextBox3); }
+        }
+
+        #endregion
+
         public void Reset() {
             Set_VisSearchPanel(Visibility.Visible);
             wLocation = "";
@@ -5252,6 +5377,15 @@ namespace RollsMary.Base.ViewModel {
             }
             if (_UcIntRangeVM13 != null) {
                 _UcIntRangeVM13.Reset();
+            }
+            if (SelectedAutoCompleteTB1 != null) {
+                SelectedAutoCompleteTB1 = new Option { Title = string.Empty, Key = "0" };
+            }
+            if (SelectedAutoCompleteTB2 != null) {
+                SelectedAutoCompleteTB2 = new Option { Title = string.Empty, Key = "0" };
+            }
+            if (SelectedAutoCompleteTB3 != null) {
+                SelectedAutoCompleteTB3 = new Option { Title = string.Empty, Key = "0" };
             }
         }
 

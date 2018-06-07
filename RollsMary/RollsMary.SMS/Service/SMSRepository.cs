@@ -1,19 +1,17 @@
-﻿using System;
-using System.Threading.Tasks;
+﻿using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using RollsMary.SMS.SMSService;
-using System.ServiceModel;
+using System;
+using System.Threading.Tasks;
 
 namespace RollsMary.SMS.Service {
 
     public class SMSRepository : ISMSRepository {
 
         private SMSServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             SMSServiceClient _client = new SMSServiceClient(_certBaseBinding, ConnectionSet.SMSEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<SMSService.ISMSService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<ISMSService>(_client);
             return _client;
         }
 
@@ -25,8 +23,7 @@ namespace RollsMary.SMS.Service {
                         pName = pName
                     };
                     _rtn = _client.GetLastRowDataWithName(_rt);
-                }
-                catch (Exception) {
+                } catch (Exception) {
                     throw;
                 }
             }
@@ -42,8 +39,7 @@ namespace RollsMary.SMS.Service {
                         pRowID = pRowID
                     };
                     _rtn = _client.GetDataWithStoredProcedure(_rt);
-                }
-                catch (Exception) {
+                } catch (Exception) {
                     throw;
                 }
             }
@@ -55,8 +51,7 @@ namespace RollsMary.SMS.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.SetProcessSMSAsync(pRt);
-                }
-                catch (Exception ex) {
+                } catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -68,8 +63,7 @@ namespace RollsMary.SMS.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetTransferSMS(pRt);
-                }
-                catch (Exception e) {
+                } catch (Exception e) {
                     throw;
                 }
             }

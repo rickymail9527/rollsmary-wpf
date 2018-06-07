@@ -80,17 +80,18 @@ namespace RollsMary.Web.Api_For_UO {
                     if (__valCollect["drinkGrp"] is string) int.TryParse(__valCollect["drinkGrp"].ToString(), out __drinkGrp);
                     if (__valCollect["expType"] is string) __expType = __valCollect["expType"].ToString();
                     if (__valCollect["currency"] is string) __currCode = __valCollect["currency"].ToString();
-                    WriteApiLogRt _log = new WriteApiLogRt() {
-                        pCompNo = 99,
-                        pSrc = "BTM",
-                        pPostData = _postData,
-                        pTranType = "I",
-                        pFailCnt = 0,
-                        pStatus = "O",
-                        pApiName = __apiName,
-                        pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
 
-                    };
+                    //WriteApiLogRt _log = new WriteApiLogRt() {
+                    //    pCompNo = 99,
+                    //    pSrc = "BTM",
+                    //    pPostData = _postData,
+                    //    pTranType = "I",
+                    //    pFailCnt = 0,
+                    //    pStatus = "O",
+                    //    pApiName = __apiName,
+                    //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+
+                    //};
 
                     if (SysUtil.IsApiLicense_Ok(__systemId, __licenseKey) || true) {
 
@@ -126,18 +127,19 @@ namespace RollsMary.Web.Api_For_UO {
                                         );
                     }
 
-                    _log.pResponse = __responseXml.ToString();
+                    //_log.pResponse = __responseXml.ToString();
                     //__wcfSync.InserteAPILog(_log);
                     //__wcf.WriteApiLog(98, _log.wApiName, _log.wQueryStr, _log.wPostData, _log.wTranType, _log.wSrc, _log.wResponse, _log.wReferRID);
 
-                    _webApiInfo.WriteApiLog(_log, ref _errCode_wcf, ref _errMsg_wcf);
+                    //_webApiInfo.WriteApiLog(_log, ref _errCode_wcf, ref _errMsg_wcf);
+
                     //Log
-                    _logUtil.LogApi("BTMCard", __startCallDate, __valCollect, __responseXml);
+                    _logUtil.LogApi("API_UO_Other", "BTMCard", __apiName, __startCallDate, __valCollect, __responseXml);
                     Response.Write(__responseXml.ToString());
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("BTMCard", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_UO_Other", "BTMCard", __apiName, __startCallDate, __valCollect, string.Empty, ex);
                 }
             }
         }

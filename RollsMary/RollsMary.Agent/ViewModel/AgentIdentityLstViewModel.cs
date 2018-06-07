@@ -214,6 +214,7 @@ namespace RollsMary.Agent.ViewModel {
             AgentIdentityLstData.Remove(pItem);
 
             if (pItem.RowID > 0) {
+                pItem.RecordState = "D";
                 DelAgentIdentityLstData.Add(pItem);
             }
         }
@@ -221,7 +222,7 @@ namespace RollsMary.Agent.ViewModel {
         private void OnTypeSelectionChanged(GetAgentIdentityLstResult selection) {
             var _item = DelAgentIdentityLstData.Where(m => m.wType == selection.wType).FirstOrDefault();
 
-            if (_item != null && !__selecting) {
+            if (_item != null && !__selecting && AgentIdentityLstData != null && AgentIdentityLstData.Where(r => r == selection).Count() > 0) {
                 __selecting = true;
                 AgentIdentityLstData.Remove(selection);
                 AgentIdentityLstData.Add(_item);
@@ -234,14 +235,19 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnDeptSelectionChanged(GetAgentIdentityLstResult selection) {
             var _rid = Share.Global.OptionLst.DepartmentLst.Options.Where(m => m.Key == selection.wDept).Select(s => s.KeyID).First();
+            var _type = "AG_ID_" + selection.wDept;
+
             selection.wDeptRid = _rid != null ? (long)_rid : 0;
-            selection.AgentIdentityOptLst = Func.Get_ValueSourceLineGrp("AG_ID_" + selection.wDept, false);
+            selection.AgentIdentityOptLst = Func.Get_ValueSourceLineGrp(_type.Length > 15 ? _type.Substring(0, 15) : _type, false);
         }
 
         private async void Save_Data() {
             try {
                 IsBusy = true;
+
+
                 DataList<GetAgentIdentityLstResult> UpdateData = AgentIdentityLstData.GetChange();
+
                 foreach (var item in UpdateData) {
                     item.wUpdBy = UpdateUserRid ?? 0;
                 }

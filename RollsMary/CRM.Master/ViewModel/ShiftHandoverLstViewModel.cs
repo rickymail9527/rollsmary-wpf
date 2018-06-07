@@ -200,7 +200,8 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadShiftHandoverData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadShiftHandoverData();
             base.Preload();
         }
         #endregion
@@ -231,7 +232,7 @@ namespace CRM.Master.ViewModel {
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
                     bLangCd = LoginInfo.wUsrSysLang,
-
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetShiftHandoverRp _u = await __repository.GetShiftHandoverAsync(_rt);
                 if (_u.msg == "OK") {
@@ -296,7 +297,7 @@ namespace CRM.Master.ViewModel {
                 DataList<Option> _shiftLst = new DataList<Option>();
                 _shiftLst.Add(new Option { Title = string.Empty, Key = "0" });
                 if (!string.IsNullOrEmpty(__departmentKey)) {
-                    GetShiftPeriodByDepartmentRp _u = __repository.GetShiftPeriodByDepartment(new GetShiftPeriodByDepartmentRt { pwDepartment = __departmentKey });
+                    GetShiftPeriodByDepartmentRp _u = __repository.GetShiftPeriodByDepartment(new GetShiftPeriodByDepartmentRt { pwDepartment = __departmentKey, bIp = LoginInfo.wCurrentIp });
 
                     if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                         foreach (GetShiftPeriodByDepartmentResult _result in _u.wLst)
@@ -367,8 +368,7 @@ namespace CRM.Master.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                LoadShiftHandoverData();
+                Run_Base_Command(CommandLst.SearchCommand);
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -415,6 +415,7 @@ namespace CRM.Master.ViewModel {
         }
         public override void Run_SearchCommand() {
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadShiftHandoverData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -425,8 +426,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = ShiftHandoverResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.SHIFTHANDOVERDTL };
             CreatePopup(typeof(ShiftHandoverDtlView), "", _param, true, ActionType.UPDATE);
-            LoadShiftHandoverData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
         #endregion
 
@@ -467,6 +467,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetShiftHandoverDetailsRt rt = new SetShiftHandoverDetailsRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -503,7 +504,7 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadShiftHandoverData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -625,7 +626,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadShiftHandoverData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadShiftHandoverData();
+                    }
+
                     break;
             }
         }

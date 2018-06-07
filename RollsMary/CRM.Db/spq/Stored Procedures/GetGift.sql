@@ -14,7 +14,8 @@ AS
                 g_t.wRefTableName ,
                 g_t.wRefTableRid ,
                 g_t.wOriActionType ,
-                g_t.wReqCounterRid ,
+                g_t.wDebitCounterRid, -- 扣數櫃台
+                g_t.wReqCounterRid , -- 要求櫃台
                 g_t.wCompNo ,
                 g_t.wCageCodeIn ,
                 g_t.wReqDeptCd ,
@@ -50,17 +51,14 @@ AS
                 ss.wRefNo AS wStockSalesRefNo ,
                 wItemCName = i.wCName ,
                 wItemQty = ssd.wQty ,
-                wItemTotalPriceHKD = ssd.wTotalPriceHKD
-        FROM    dbo.eGift g_t
-                LEFT JOIN dbo.eStockSales ss ON ss.RowID = g_t.wRefTableRid
-                                                AND g_t.wRefTableName = 'eStockSales'
-                LEFT JOIN dbo.eBooking b ON b.RowID = g_t.wRefTableRid
-                                            AND g_t.wRefTableName = 'eBooking'
-                LEFT JOIN RollsMary.dbo.mAgent a_ss ON ss.wDebitAgentCodeIn = a_ss.wAgentCodeIn
-                                                       AND a_ss.wStatus = 'A'
-                LEFT JOIN RollsMary.dbo.mAgent a_booking_recipient ON a_booking_recipient.wAgentCodeIn = b.wApprovalAgentCodeIn
-                                                                      AND a_booking_recipient.wStatus = 'A'
-                LEFT JOIN dbo.eStockSalesDtl ssd ON g_t.wRefTableRid = ssd.RowID
-                LEFT JOIN dbo.mItem i ON ssd.wItemRid = i.RowID
-        WHERE   @pRowID = g_t.RowID;                                                 
+                wItemTotalPriceHKD = ssd.wTotalPriceHKD,
+                g_t.wCost 
+        FROM dbo.eGift g_t
+        LEFT JOIN dbo.eStockSales ss ON ss.RowID = g_t.wRefTableRid AND g_t.wRefTableName = 'eStockSales'
+        LEFT JOIN dbo.eBooking b ON b.RowID = g_t.wRefTableRid AND g_t.wRefTableName = 'eBooking'
+        LEFT JOIN RollsMary.dbo.mAgent a_ss ON ss.wDebitAgentCodeIn = a_ss.wAgentCodeIn
+        LEFT JOIN RollsMary.dbo.mAgent a_booking_recipient ON a_booking_recipient.wAgentCodeIn = b.wApprovalAgentCodeIn
+        LEFT JOIN dbo.eStockSalesDtl ssd ON g_t.wRefTableRid = ssd.RowID
+        LEFT JOIN dbo.mItem i ON ssd.wItemRid = i.RowID
+        WHERE @pRowID = g_t.RowID;                                                 
     END;

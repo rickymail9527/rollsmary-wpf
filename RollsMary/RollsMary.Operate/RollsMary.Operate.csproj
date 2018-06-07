@@ -85,6 +85,7 @@
     <Compile Include="Model\Extend\GetOperateCompLstResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranCompLstResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranDtlPhotoLstResult.cs" />
+    <Compile Include="Model\Extend\GetCustomerMappingByCustRIDResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranDtl_ByCustomerListResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranDtlResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranDtl_ByCustomerRIDResult.cs" />
@@ -406,6 +407,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="app.config" />
     <None Include="Properties\DataSources\RollsMary.Base.BaseService.OnlyMsgRp.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -461,27 +463,6 @@
     <None Include="Service References\OperateDbService\OperateDbService9.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\OperateDbService\OperateDbService91.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OperateDbService\OperateDbService915.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OperateDbService\OperateDbService916.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OperateDbService\OperateDbService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OperateDbService\OperateDbService93.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OperateDbService\OperateDbService94.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\OperateDbService\OperateDbService96.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.ActionOperateRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -498,6 +479,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetCustomerFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetCustomerMappingByCustRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetCustomerMappingLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetCustomerRp.datasource">
@@ -655,11 +642,6 @@
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.SetProcessOperatingApprovalRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="App.config">
-      <SubType>Designer</SubType>
     </None>
   </ItemGroup>
   <ItemGroup>

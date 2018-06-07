@@ -11,11 +11,9 @@ namespace RollsMary.Base.Service {
     public class BaseRepository : IBaseRepository {
 
         private BaseServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             BaseServiceClient _client = new BaseServiceClient(_certBaseBinding, ConnectionSet.BaseEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<BaseService.IBaseService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IBaseService>(_client);
             return _client;
         }
 
@@ -1150,6 +1148,20 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public async Task<GetAgentSummaryCredit_UpLvl_V3Rp> GetAgentSummaryCredit_UpLvl_V3Async(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt) {
+            GetAgentSummaryCredit_UpLvl_V3Rp _rtn = new GetAgentSummaryCredit_UpLvl_V3Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
+                    _rtn = await _client.GetAgentSummaryCredit_UpLvl_V3Async(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+
         public GetAgentSummaryCredit_UpLvl_Dtl_V2Rp GetAgentSummaryCredit_UpLvl_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt) {
             GetAgentSummaryCredit_UpLvl_Dtl_V2Rp _rtn = new GetAgentSummaryCredit_UpLvl_Dtl_V2Rp();
             using (var _client = CreateClient()) {
@@ -1163,12 +1175,38 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public GetAgentSummaryCredit_UpLvl_Dtl_V3Rp GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt) {
+            GetAgentSummaryCredit_UpLvl_Dtl_V3Rp _rtn = new GetAgentSummaryCredit_UpLvl_Dtl_V3Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
+                    _rtn = _client.GetAgentSummaryCredit_UpLvl_Dtl_V3(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
         public GetAgentSummaryCredit_Dtl_V2Rp GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt) {
             GetAgentSummaryCredit_Dtl_V2Rp _rtn = new GetAgentSummaryCredit_Dtl_V2Rp();
             using (var _client = CreateClient()) {
                 try {
                     pRt.bUserLineGrp = LoginInfo.wLineGrp;
                     _rtn = _client.GetAgentSummaryCredit_Dtl_V2(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAgentSummaryCredit_Dtl_V3Rp GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt) {
+            GetAgentSummaryCredit_Dtl_V3Rp _rtn = new GetAgentSummaryCredit_Dtl_V3Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
+                    _rtn = _client.GetAgentSummaryCredit_Dtl_V3(pRt);
                 } catch (Exception) {
                     throw;
                 }
@@ -1467,6 +1505,20 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+
+        public async Task<GetAgentFollow_LeaderRp> GetAgentFollow_LeaderAsync(GetAgentCRMBarByKeyRt pRt) {
+            GetAgentFollow_LeaderRp _rtn = new GetAgentFollow_LeaderRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentFollow_LeaderAsync(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+
         public async Task<GetAgentType_tagsRp> GetAgentType_tagsAsync(GetAgentCRMBarByKeyRt pRt) {
             GetAgentType_tagsRp _rtn = new GetAgentType_tagsRp();
             using (var _client = CreateClient()) {
@@ -1697,6 +1749,18 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
+        public async Task<GetAgentMeetUpV2Rp> GetAgentMeetUpV2Async(GetAgentCRMBarByKeyRt pRt) {
+            GetAgentMeetUpV2Rp _rtn = new GetAgentMeetUpV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentMeetUpV2Async(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetAgentPreferenceAndInterestRp> GetAgentPreferenceAndInterestAsync(GetAgentCRMBarByKeyRt pRt) {
             GetAgentPreferenceAndInterestRp _rtn = new GetAgentPreferenceAndInterestRp();
             using (var _client = CreateClient()) {
@@ -1867,12 +1931,22 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public async Task<GetAgentSummaryPhotoRp> GetAgentSummaryPhoto(GetByRowIdRt_Base pRt) {
+        public async Task<GetAgentSummaryPhotoRp> GetAgentSummaryPhoto(GetAgentSummaryPhotoRt pRt) {
             GetAgentSummaryPhotoRp _rtn = new GetAgentSummaryPhotoRp();
             using (var _client = CreateClient()) {
                 try {
                     pRt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rtn = await _client.GetAgentSummaryPhotoAsync(pRt);
+                    if (_rtn.wLst != null) {
+                        byte[][] _wByteFileLst = new byte[_rtn.wLst.Count()][];
+                        int i = 0;
+                        foreach (GetAgentSummaryPhotoResult wResult in _rtn.wLst) {
+                            Binary bin = wResult.wFileData;
+                            _wByteFileLst[i] = bin.ToArray();
+                            i++;
+                        }
+                        _rtn.wByteFileLst = _wByteFileLst;
+                    }
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -2155,6 +2229,137 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+        public async Task<GetDocumentByGuidRp> GetDocumentByGuidAsync(GetDocumentByGuidRt pRt) {
+            GetDocumentByGuidRp _rtn = new GetDocumentByGuidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetDocumentByGuidAsync(pRt);
+                } catch (Exception ex) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
 
+        public async Task<GetMDAgentList_MDD_V2Rp> GetMDAgentList_MDD_V2(GetMDAgentSearchRt pRt) {
+            GetMDAgentList_MDD_V2Rp _rp = new GetMDAgentList_MDD_V2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetMDAgentList_MDD_V2Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetFollowTeamMember_ByAgentCodeInRp> GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt) {
+            GetFollowTeamMember_ByAgentCodeInRp _rtn = new GetFollowTeamMember_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetFollowTeamMember_ByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetIOUDialRp> GetIOUDialAsync(GetByRowIdRt_Base pRt) {
+            GetIOUDialRp _rtn = new GetIOUDialRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetIOUDialAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetIOUDialDtlRp> GetIOUDialDtlAsync(GetByRowIdRt_Base pRt) {
+            GetIOUDialDtlRp _rtn = new GetIOUDialDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetIOUDialDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetIOUDialRp> SetIOUDialAsync(SetIOUDialRt pRt) {
+            SetIOUDialRp _rtn = new SetIOUDialRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetIOUDialAsync(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_MeetingRp> GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_MeetingRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_MeetingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_MeetingAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_DinnerRp> GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_DinnerRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_DinnerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_DinnerAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentPointExp_V2Rp> GetAgentPointExp_V2Async(GetAgentPointExp_V2Rt rt) {
+            GetAgentPointExp_V2Rp _rtn = new GetAgentPointExp_V2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentPointExp_V2Async(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetRollComboRp GetRollCombo(GetRollComboRt pRt) {
+            GetRollComboRp _rtn = new GetRollComboRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetRollCombo(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetUsrSMSTel_ByAgentCodeInRp> GetUsrSMSTel_ByAgentCodeInAsync(GetUsrSMSRt pRt) {
+            GetUsrSMSTel_ByAgentCodeInRp _rtn = new GetUsrSMSTel_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetUsrSMSTel_ByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

@@ -68,14 +68,14 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                 if (__valCollect["drinkGrp"] is string) int.TryParse(__valCollect["drinkGrp"].ToString(), out __drinkGrp);
                 if (__valCollect["expType"] is string) __expType = __valCollect["expType"].ToString();
 
-                WriteApiLogRt _log = new WriteApiLogRt() {
-                    pSrc = "UOApps",
-                    pTranType = "I",
-                    pApiName = __apiName,
-                    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                    pPostData = _postData,
-                    pFailCnt = 0,
-                };
+                //WriteApiLogRt _log = new WriteApiLogRt() {
+                //    pSrc = "UOApps",
+                //    pTranType = "I",
+                //    pApiName = __apiName,
+                //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+                //    pPostData = _postData,
+                //    pFailCnt = 0,
+                //};
 
                 if (SysUtil.IsApiLicense_Ok(__systemId, __licenseKey) || true) {
                     _util.HttpContextCurrentAppSet("gbFromUO", "Y");
@@ -145,18 +145,19 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                                     new XElement("Datetime", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME))
                                     );
                 }
-
+                /* Remark by Mark 2018-01-30
                 _log.pResponse = __responseXml.ToString();
                 //__wcfSync.InserteAPILog(_log);
                 _log.pCompNo = 98;
                 _webApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+                */
                 //Log
-                _logUtil.LogApi("AgentSummary", __startCallDate, __valCollect, __responseXml);
+                _logUtil.LogApi("API_UO", "AgentSummary", __apiName, __startCallDate, __valCollect, __responseXml);
                 Response.Write(__responseXml.ToString());
             } catch (Exception ex) {
                 string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                 Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                _logUtil.LogApi("AgentSummary", __startCallDate, __valCollect, string.Empty, ex);
+                _logUtil.LogApi("API_UO", "AgentSummary", __apiName, __startCallDate, __valCollect, string.Empty, ex);
             }
         }
 
@@ -529,12 +530,13 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
 
         private void GetVwTableHeader() {
             var _result = _webApiInfo.GetTable(new GetTableRt() { pStatus = "O", pPageNumber = 1, pPageSize = int.MaxValue }, ref __errMsg).OrderBy(q => q.RowID);
-
+            //OP#16290 [UO API] 貴賓廳返回地區 2018-02-07
             List<clsTableGroupByCompRoom> _q = (from tbl in _result
-                                                group tbl by new { tbl.wCompNo, tbl.wCompCName } into grp
+                                                group tbl by new { tbl.wCompNo, tbl.wCompCName, tbl.wCity } into grp
                                                 select new clsTableGroupByCompRoom() {
                                                     wCompNo = grp.Key.wCompNo,
                                                     wCompCName = grp.Key.wCompCName,
+                                                    wCity = grp.Key.wCity,
                                                     wTotalRoom = grp.Select(q => q.wRoomCName).Distinct().Count()
                                                 }).ToList();
 
@@ -553,7 +555,8 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                                 from p in _q
                                 select new XElement("Data",
                                         new XElement("CompNo", p.wCompNo),
-                                        new XElement("CompCName", p.wCompCName),
+                                        new XElement("CompCName", p.wCompCName),//OP#16290 2018-02-07
+                                        new XElement("City", p.wCity),
                                         new XElement("TotalRoom", p.wTotalRoom),
                                         new XElement("TotalTable", p.wTotalTable),
                                         new XElement("IdleRoom", p.wIdleRoom),
@@ -565,6 +568,9 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
         private void GetVwTableDetail() {
             var _result = _webApiInfo.GetTable(new GetTableRt() { pCompNo = __compNo, pPageNumber = 1, pPageSize = int.MaxValue }, ref __errMsg).Where(q => q.wStatus == 'O').OrderBy(q => q.RowID);
             var _comp = _webApiInfo.GetCompany_ByCompNo(new CompNoAndAgentCodeInRt() { pCompNo = __compNo }, ref __errMsg).FirstOrDefault();
+            if (_comp == null) {
+                _comp = new Data.DataContext.WebApiContext.GetCompany_ByCompNoResult() { };
+            }
             var _q = from tbl in _result
                      group tbl by new { tbl.wRoomCName } into grp
                      select new clsVIPRoom() {
@@ -582,6 +588,7 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                                         new XElement("Data",
                                         new XElement("CompNo", __compNo),
                                         new XElement("CompCName", _comp.wCName),
+                                        new XElement("City", _comp.wCity),//OP#16290  [UO API] 貴賓廳返回地區 2018-02-07
                                         from q in _q
                                         select new XElement("RoomData",
                                             new XElement("RoomId", q.wRoomCName),

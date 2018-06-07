@@ -18,6 +18,7 @@ namespace RollsMary.Base.ViewModel {
         /// Special handle "ALLPASS_INCODE" for more than one function code in one page. when set view model
         /// </summary>
         public string FunctionCd = "";
+        public string SearchStr_Org = "FirstSearch";   //For UcPager Check Search value 
         public string SearchStr = "";   //For Keep User eUserEnquiryLog
         public string TransferGuid = ""; //Client Guid for Check duplicate Transaction
 

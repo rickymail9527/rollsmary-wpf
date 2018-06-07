@@ -14,45 +14,39 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:ucShare="clr-namespace:CRM.Share.View.UserControls;assembly=CRM.Share"
     Width="1200"
-    MaxWidth="1200"
-    Padding="10">
+    MaxWidth="1200">
+    <local:BaseCore.Resources>
+        <ResourceDictionary>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
+            <providers:RegionSuggestionProvider x:Key="RegionSuggestionProvider" />
+            <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+            <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+            <DataTemplate x:Key="AutoTemplate">
+                <Grid>
+                    <TextBlock Text="{Binding Path=Title}" />
+                </Grid>
+            </DataTemplate>
+            <Style x:Key="LabelStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                <Setter Property="Padding" Value="5" />
+                <Setter Property="TextAlignment" Value="Right" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Width" Value="160" />
+            </Style>
+        </ResourceDictionary>
+    </local:BaseCore.Resources>
 
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries />
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <providers:HotelSuggestionProvider x:Key="HotelSuggestionProvider" />
-                <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
-                <providers:RegionSuggestionProvider x:Key="RegionSuggestionProvider" />
-                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-                <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-                <DataTemplate x:Key="AutoTemplate">
-                    <Grid>
-                        <TextBlock Text="{Binding Path=Title}" />
-                    </Grid>
-                </DataTemplate>
-            </ResourceDictionary>
-        </DockPanel.Resources>
-        <DockPanel Margin="0,0,10,0" DockPanel.Dock="Top">
-            <StackPanel Margin="0,0,10,0">
-                <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.wHotelRequest}" />
-            </StackPanel>
-        </DockPanel>
-        <AdornerDecorator>
+    <AdornerDecorator>
+        <Border
+            Padding="10"
+            b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+            b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <DockPanel>
-                <DockPanel.Resources>
-                    <Style x:Key="LabelStyle" TargetType="TextBlock">
-                        <Setter Property="FontSize" Value="16" />
-                        <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
-                        <Setter Property="Padding" Value="5" />
-                        <Setter Property="TextAlignment" Value="Right" />
-                        <Setter Property="TextWrapping" Value="Wrap" />
-                        <Setter Property="VerticalAlignment" Value="Center" />
-                        <Setter Property="Width" Value="160" />
-                    </Style>
-                </DockPanel.Resources>
-                <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                <TextBlock Padding="0,0,20,0" DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.wHotelRequest}" />
+                <DockPanel>
                     <StackPanel Margin="0,10,0,0" DockPanel.Dock="Top">
                         <DockPanel>
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -190,7 +184,7 @@
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wSelectRoom}" />
                                     <CheckBox
                                         Margin="5,0,200,0"
-                                        Command="{Binding isSelectRoomChange}"
+                                        Command="{Binding IsSelectRoomChange}"
                                         CommandParameter="{Binding}"
                                         IsChecked="{Binding IsSelectRoom}"
                                         Style="{StaticResource CheckBoxTextStyle}" />
@@ -208,7 +202,7 @@
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAcceptAgentHotel}" />
                                     <CheckBox
                                         Margin="5,0,200,0"
-                                        Command="{Binding isAgentHotelChange}"
+                                        Command="{Binding IsAgentHotelChange}"
                                         CommandParameter="{Binding}"
                                         IsChecked="{Binding IsAgentHotel}"
                                         Style="{StaticResource CheckBoxTextStyle}" />
@@ -297,7 +291,7 @@
                                                     ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                     MaxLength="50"
                                                     ParamIn="{Binding Region}"
-                                                    Provider="{StaticResource ResourceKey=HotelSuggestionProvider}"
+                                                    Provider="{Binding HotelSuggestionProvider, Mode=OneWay, IsAsync=True}"
                                                     Text="{Binding HotelText, Mode=TwoWay}">
                                                     <editors:AutoCompleteTextBox.SelectedItem>
                                                         <Binding
@@ -356,7 +350,7 @@
                                                                                     <StackPanel Width="20" Orientation="Horizontal">
                                                                                         <CheckBox
                                                                                             Margin="1,0,0,0"
-                                                                                            Command="{Binding Path=DataContext.isSelect, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TabControl}}}"
+                                                                                            Command="{Binding Path=DataContext.IsSelect, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TabControl}}}"
                                                                                             CommandParameter="{Binding}"
                                                                                             IsChecked="{Binding wIsSelected}" />
                                                                                     </StackPanel>
@@ -387,7 +381,7 @@
                                                         Height="28"
                                                         Margin="4,0,4,0"
                                                         VerticalAlignment="Center"
-                                                        Command="{Binding Path=okCommand}"
+                                                        Command="{Binding Path=OKCommand}"
                                                         Content="Add &gt;&gt;"
                                                         Style="{StaticResource ButtonStyle_Default}"
                                                         Visibility="{Binding IsVisibleCnt}" />
@@ -527,6 +521,6 @@
                     </DockPanel>
                 </DockPanel>
             </DockPanel>
-        </AdornerDecorator>
-    </DockPanel>
+        </Border>
+    </AdornerDecorator>
 </local:BaseCore>

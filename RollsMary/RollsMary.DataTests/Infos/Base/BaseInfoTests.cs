@@ -6,6 +6,7 @@ using RollsMary.Data.RequestModels.Base;
 using RollsMary.Data.RequestModels.CRMBar;
 using RollsMary.UnitTest.Models;
 using System.Collections.Generic;
+using System.Data;
 using System.Diagnostics;
 using System.Linq;
 
@@ -52,6 +53,24 @@ namespace RollsMary.Data.Infos.Base.Tests {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 GetAgentByAgentCode_UserControlResult _rtnList = __info.GetAgentByAgentCodeUC(JsonConvert.DeserializeObject<GetAgentByAgentCodeUCRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetAgentFurtherInfoByAgentCodeUCTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentFurtherInfoByAgentCodeUC").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                GetAgentFurtherInfoByAgentCode_UserControlResult _rtnList = __info.GetAgentFurtherInfoByAgentCodeUC(JsonConvert.DeserializeObject<GetAgentFurtherInfoByAgentCodeUCRt>(_t.wInputJson), ref _rtnMsg);
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
@@ -396,6 +415,24 @@ namespace RollsMary.Data.Infos.Base.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
         }
 
+        [Test()]
+        public void GetFunctionSearchPanelTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetFunctionSearchPanel").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetFunctionSearchPanelResult> _rtnList = __info.GetFunctionSearchPanel(JsonConvert.DeserializeObject<GetFunctionSearchPanelRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
         //[Test()]
         //public void SetTransferCentreTest() {
         //    Assert.Fail();
@@ -556,12 +593,12 @@ namespace RollsMary.Data.Infos.Base.Tests {
 
         [Test()]
         public void GetFlowSetTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMUserByUsrId").ToList();
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetFlowSet").ToList();
 
             foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetMUserByUsrIdResult> _rtnList = __info.GetMUserByUsrId(JsonConvert.DeserializeObject<GetMUserByUsrIdRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetFlowSetResult> _rtnList = __info.GetFlowSet(JsonConvert.DeserializeObject<GetFlowSetRt>(_t.wInputJson), ref _rtnMsg);
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
@@ -571,10 +608,12 @@ namespace RollsMary.Data.Infos.Base.Tests {
         }
 
         //[Test()]
-        //public void GetFlowDataTest() {
+        //public void GetFlowDataTest()
+        //{
         //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetFlowData").ToList();
 
-        //    foreach (TestCaseModel _t in _tcl) {
+        //    foreach (TestCaseModel _t in _tcl)
+        //    {
         //        string _rtnMsg = "";
         //        Stopwatch _sw = Stopwatch.StartNew();
         //        DataTable _rtnList = __info.GetFlowData(JsonConvert.DeserializeObject<GetFlowDataRt>(_t.wInputJson), ref _rtnMsg);
@@ -586,6 +625,8 @@ namespace RollsMary.Data.Infos.Base.Tests {
         //    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
         //}
 
+
+     
         //[Test()]
         //public void Check_ContainsTest() {
         //    Assert.Fail();
@@ -1141,6 +1182,27 @@ namespace RollsMary.Data.Infos.Base.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
         }
 
+
+        [Test()]
+        public void GetAgentSummaryCredit_UpLvl_V3Test()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentSummaryCredit_UpLvl_V3").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetAgentSummaryCredit_UpLvl_V3Result> _rtnList = __info.GetAgentSummaryCredit_UpLvl_V3(JsonConvert.DeserializeObject<GetAgentSummaryCredit_UpLvl_Dtl_V3Rt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
         [Test()]
         public void GetAgentSummaryCredit_UpLvl_Dtl_V2Test() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentSummaryCredit_UpLvl_Dtl_V2").ToList();
@@ -1150,6 +1212,25 @@ namespace RollsMary.Data.Infos.Base.Tests {
 
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetAgentSummaryCredit_UpLvl_Dtl_V2Result> _rtnList = __info.GetAgentSummaryCredit_UpLvl_Dtl_V2(JsonConvert.DeserializeObject<GetAgentSummaryCredit_UpLvl_Dtl_V2Rt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+        [Test()]
+        public void GetAgentSummaryCredit_UpLvl_Dtl_V3Test()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentSummaryCredit_UpLvl_Dtl_V3").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetAgentSummaryCredit_UpLvl_Dtl_V3Result> _rtnList = __info.GetAgentSummaryCredit_UpLvl_Dtl_V3(JsonConvert.DeserializeObject<GetAgentSummaryCredit_UpLvl_Dtl_V3Rt>(_t.wInputJson), ref _rtnMsg);
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
@@ -1174,6 +1255,27 @@ namespace RollsMary.Data.Infos.Base.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
         }
+
+        [Test()]
+        public void GetAgentSummaryCredit_Dtl_V3Test()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentSummaryCredit_Dtl_V3").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetAgentSummaryCredit_Dtl_V3Result> _rtnList = __info.GetAgentSummaryCredit_Dtl_V3(JsonConvert.DeserializeObject<GetAgentSummaryCredit_UpLvl_Dtl_V3Rt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
 
         [Test()]
         public void GetAgentSummaryCredit_FreezeDtlTest() {
@@ -1422,6 +1524,84 @@ namespace RollsMary.Data.Infos.Base.Tests {
         }
 
         [Test()]
+        public void GetAgentSummaryPhotoTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentSummaryPhoto").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetAgentSummaryPhotoResult> _rtnList = __info.GetAgentSummaryPhoto(JsonConvert.DeserializeObject<GetAgentSummaryPhotoRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+        [Test()]
+        public void GetCalendarInfoByDateTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCalendarInfoByDate").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetCalendarInfoByDateResult> _rtnList = __info.GetCalendarInfoByDate(JsonConvert.DeserializeObject<GetCalendarInfoByDateRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+        [Test()]
+        public void GetCalendarInfoListTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCalendarInfoList").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetCalendarInfoListResult> _rtnList = __info.GetCalendarInfoList(JsonConvert.DeserializeObject<GetCalendarInfoListRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+        [Test()]
+        public void GetCalendarInfoTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCalendarInfo").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetCalendarInfoResult> _rtnList = __info.GetCalendarInfo(JsonConvert.DeserializeObject<GetCalendarInfoRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+        [Test()]
         public void GetAgentProfileTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentProfile").ToList();
 
@@ -1430,6 +1610,479 @@ namespace RollsMary.Data.Infos.Base.Tests {
 
                 Stopwatch _sw = Stopwatch.StartNew();
                 SUNCRM_GetAgentProfileResult _rtnList = __info.GetAgentProfile(JsonConvert.DeserializeObject<GetAgentCRMBarByKeyRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+        [Test()]
+        public void GetMD_AgentDataAnalysis_BaseTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMD_AgentDataAnalysis").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetMD_AgentDataAnalysisResult> _rtnList = __info.GetMD_AgentDataAnalysis_Base(JsonConvert.DeserializeObject<GetMD_AgentDataAnalysis_BaseRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+
+        }
+
+
+        [Test()]
+        public void GetMDAgentList_MDDTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMDAgentList_MDD").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetMDAgentList_MDDResult> _rtnList = __info.GetMDAgentList_MDD(JsonConvert.DeserializeObject<GetMDAgentSearchRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+
+        [Test()]
+        public void GetMDAgentNewAssignList_MDDTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMDAgentNewAssignList_MDD").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetMDAgentNewAssignList_MDDResult> _rtnList = __info.GetMDAgentNewAssignList_MDD(JsonConvert.DeserializeObject<GetMDAgentSearchRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+        [Test()]
+        public void GetMDAgentTransferList_MDDTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMDAgentTransferList_MDD").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetMDAgentTransferList_MDDResult> _rtnList = __info.GetMDAgentTransferList_MDD(JsonConvert.DeserializeObject<GetMDAgentSearchRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+        [Test()]
+        public void GetAgentTripListByRollInTime_MDDTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentTripListByRollInTime").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetAgentTripListByRollInTimeResult> _rtnList = __info.GetAgentTripListByRollInTime(JsonConvert.DeserializeObject<GetAgentTripListByRollInTimeRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+        [Test()]
+        public void GetMDAgentTripList_MonthSchedule_MDDTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMDAgentTripList_MonthSchedule_MDD").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetMDAgentTripList_MonthSchedule_MDDResult> _rtnList = __info.GetMDAgentTripList_MonthSchedule_MDD(JsonConvert.DeserializeObject<GetMDAgentTripList_MonthSchedule_MDDRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+        [Test()]
+        public void GetMDAgentTripList_Month_MDDTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMDAgentTripList_Month_MDD").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetMDAgentTripList_Month_MDDResult> _rtnList = __info.GetMDAgentTripList_Month_MDD(JsonConvert.DeserializeObject<GetMDAgentTripList_Month_MDDRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+        [Test()]
+        public void GetTeamMemberList_MDDGetMDAgentTripDtlList_Month_MDDTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMDAgentTripDtlList_Month_MDD").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetMDAgentTripDtlList_Month_MDDResult> _rtnList = __info.GetMDAgentTripDtlList_Month_MDD(JsonConvert.DeserializeObject<GetMDAgentTripDtlList_Month_MDDRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+        [Test()]
+        public void GetDocumentLstByRefRIDTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMDAgentTripDtlList_Month_MDD").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetDocumentLstByRefRIDResult> _rtnList = __info.GetDocumentLstByRefRID(JsonConvert.DeserializeObject<GetDocumentLstByRefRIDRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+        [Test()]
+        public void GetMDTeamAnalysisTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMDTeamAnalysis").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetMDTeamAnalysisResult> _rtnList = __info.GetMDTeamAnalysis(JsonConvert.DeserializeObject<GetMDTeamAnalysisRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+        [Test()]
+        public void GetMDTeamAnalysiGetMDTeamContactTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMDTeamContact").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetMDTeamContactResult> _rtnList = __info.GetMDTeamContact(JsonConvert.DeserializeObject<GetMDTeamContactRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+        [Test()]
+        public void GetMDBossPhoto_ByAgentCodeInTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMDBossPhoto_ByAgentCodeIn").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetMDBossPhoto_ByAgentCodeInResult> _rtnList = __info.GetMDBossPhoto_ByAgentCodeIn(JsonConvert.DeserializeObject<GetMDBossPhoto_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+        [Test()]
+        public void GetCheckIVRTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetCheckIVR").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetCheckIVRResult> _rtnList = __info.GetCheckIVR(JsonConvert.DeserializeObject<GetCheckIVRRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+        [Test()]
+        public void GetDocumentByGuidTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetDocumentByGuid").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetDocumentByGuidResult> _rtnList = __info.GetDocumentByGuid(JsonConvert.DeserializeObject<GetDocumentByGuidRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+        [Test()]
+        public void GetMDAgentList_MDD_V2Test()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMDAgentList_MDD_V2").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetMDAgentList_MDD_V2Result> _rtnList = __info.GetMDAgentList_MDD_V2(JsonConvert.DeserializeObject<GetMDAgentSearchRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+        [Test()]
+        public void GetFollowTeamMember_ByAgentCodeInTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetFollowTeamMember_ByAgentCodeIn").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetFollowTeamMember_ByAgentCodeInResult> _rtnList = __info.GetFollowTeamMember_ByAgentCodeIn(JsonConvert.DeserializeObject<GetFollowTeamMember_ByAgentCodeInRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+        [Test()]
+        public void GetIOUDialTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetIOUDial").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetIOUDialResult> _rtnList = __info.GetIOUDial(JsonConvert.DeserializeObject<GetByRowIdRt_Base>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+        [Test()]
+        public void GetIOUDialDtlTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetIOUDialDtl").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetIOUDialDtlResult> _rtnList = __info.GetIOUDialDtl(JsonConvert.DeserializeObject<GetByRowIdRt_Base>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+        [Test()]
+        public void GetMD_AgentDataAnalysis_V2_Manage_DinnerTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMD_AgentDataAnalysis_V2_Manage_Dinner").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetMD_AgentDataAnalysis_V2_Manage_DinnerResult> _rtnList = __info.GetMD_AgentDataAnalysis_V2_Manage_Dinner(JsonConvert.DeserializeObject<GetMD_AgentDataAnalysis_V2Rt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+        [Test()]
+        public void GetMD_AgentDataAnalysis_V2_Manage_MeetingTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetMD_AgentDataAnalysis_V2_Manage_Meeting").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetMD_AgentDataAnalysis_V2_Manage_MeetingResult> _rtnList = __info.GetMD_AgentDataAnalysis_V2_Manage_Meeting(JsonConvert.DeserializeObject<GetMD_AgentDataAnalysis_V2Rt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+        [Test()]
+        public void GetAgentPointExp_V2Test()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentPointExp_V2").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+                int? _rtnErrCode = -1;
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetAgentPointExp_V2Result> _rtnList = __info.GetAgentPointExp_V2(JsonConvert.DeserializeObject<GetAgentPointExp_V2Rt>(_t.wInputJson), ref _rtnErrCode, ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+        [Test()]
+        public void GetRollComboTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRollCombo").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetRollComboResult> _rtnList = __info.GetRollCombo(JsonConvert.DeserializeObject<GetRollComboRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+        [Test()]
+        public void GetUsrSMSTel_ByAgentCodeInTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetUsrSMSTel_ByAgentCodeIn").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetUsrSMSTel_ByAgentCodeInResult> _rtnList = __info.GetUsrSMSTel_ByAgentCodeIn(JsonConvert.DeserializeObject<GetUsrSMSRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)"); Assert.Fail();
+        }
+
+
+        [Test()]
+        public void GetTeamMemberList_MDDTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTeamMemberList_MDD").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetTeamMemberList_MDDResult> _rtnList = __info.GetTeamMemberList_MDD(JsonConvert.DeserializeObject<GetTeamMemberList_MDDRt>(_t.wInputJson), ref _rtnMsg);
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));

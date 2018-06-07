@@ -23,7 +23,7 @@ namespace CRM.Agent.AgentService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Agent.AgentService.ActionAccountRelationshipsAnalysisSubRt pResultField;
+        private CRM.Agent.AgentService.ActionAccountRelationshipsAnalysisSubResult pResultField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -36,7 +36,7 @@ namespace CRM.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Agent.AgentService.ActionAccountRelationshipsAnalysisSubRt pResult {
+        public CRM.Agent.AgentService.ActionAccountRelationshipsAnalysisSubResult pResult {
             get {
                 return this.pResultField;
             }
@@ -60,9 +60,9 @@ namespace CRM.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ActionAccountRelationshipsAnalysisSubRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Agent")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ActionAccountRelationshipsAnalysisSubResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
-    public partial class ActionAccountRelationshipsAnalysisSubRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class ActionAccountRelationshipsAnalysisSubResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -142,54 +142,54 @@ namespace CRM.Agent.AgentService {
     public partial class GetDownlineSettingsRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pwAgentCodeInField;
+        private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int pwForDownlineField;
+        private int pForDownlineField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pwLangCdField;
+        private string pLangCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pwUplineSettingTypeField;
+        private string pUplineSettingTypeField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pwAgentCodeIn {
+        public string pAgentCodeIn {
             get {
-                return this.pwAgentCodeInField;
+                return this.pAgentCodeInField;
             }
             set {
-                this.pwAgentCodeInField = value;
+                this.pAgentCodeInField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int pwForDownline {
+        public int pForDownline {
             get {
-                return this.pwForDownlineField;
+                return this.pForDownlineField;
             }
             set {
-                this.pwForDownlineField = value;
+                this.pForDownlineField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pwLangCd {
+        public string pLangCd {
             get {
-                return this.pwLangCdField;
+                return this.pLangCdField;
             }
             set {
-                this.pwLangCdField = value;
+                this.pLangCdField = value;
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pwUplineSettingType {
+        public string pUplineSettingType {
             get {
-                return this.pwUplineSettingTypeField;
+                return this.pUplineSettingTypeField;
             }
             set {
-                this.pwUplineSettingTypeField = value;
+                this.pUplineSettingTypeField = value;
             }
         }
     }

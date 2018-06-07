@@ -81,7 +81,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 var _Task_WLInfo = Task.Run(() => _info.GetRptMDWinLossInfo(pAgentCodeIn, pShowSubLevel).ToList());
                 var _Task_Credit = Task.Run(() => _info.GetAgentCredit_AgentCodeIn(pAgentCodeIn, pLineGrp, "MD").ToList());
-                var _Task_MDDtl = Task.Run(() => _info.GetRptMDWinLossMthDtl(pAgentCodeIn, pShowSubLevel).ToList());
+                var _Task_MDDtl = Task.Run(() => _info.GetRptMDWinLossMthDtl(pAgentCodeIn, pShowSubLevel, "").ToList());
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start DB");
                 Task.WaitAll(_Task_WLInfo, _Task_Credit, _Task_MDDtl);
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check END DB");

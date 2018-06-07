@@ -1,30 +1,17 @@
-﻿using System;
+﻿using RollsMary.Data.DataContext.WebApiContext;
+using RollsMary.Data.RequestModels.WebApi;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
+using RollsMary.Share.Resources;
+using RollsMary.Web.Helpers;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-
 using System.Collections.Specialized;
 using System.IO;
-using System.Xml;
-using System.Xml.Linq;
-using System.Globalization;
-using RollsMary.Share;
-using Newtonsoft.Json;
-using RollsMary.Share.Resources;
-using RollsMary.Data.RequestModels.Agent;
-using RollsMary.Data.DataContext.CoreContext;
-using RollsMary.Web.Helpers;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Web.Models;
-using AcsFabric.Data.Helper;
-using RollsMary.Data.RequestModels.WebApi;
-using RollsMary.Data.DataContext.WebApiContext;
-using RollsMary.Data.RequestModels;
+using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using RollsMary.Share.Helper;
+using System.Xml.Linq;
 
 namespace RollsMary.Web.Api_For_UO {
     public partial class VerifyActionCode : System.Web.UI.Page {
@@ -53,15 +40,15 @@ namespace RollsMary.Web.Api_For_UO {
                         __valCollect = SysUtil.Decrpt_And_Convert(Request.RawUrl, false);
 
                     if (__valCollect["actCode"] is string) _actCode = __valCollect["actCode"].ToString();
-                    WriteApiLogRt _log = new WriteApiLogRt() {
-                        pCompNo = 99,
-                        pSrc = "UOApps",
-                        pTranType = "I",
-                        pApiName = "VerifyActionCode",
-                        pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
-                        pPostData = _postData,
-                        pFailCnt = 0,
-                    };
+                    //WriteApiLogRt _log = new WriteApiLogRt() {
+                    //    pCompNo = 99,
+                    //    pSrc = "UOApps",
+                    //    pTranType = "I",
+                    //    pApiName = "VerifyActionCode",
+                    //    pQueryStr = SysUtil.Decrpt_And_ConvertToString(Request.RawUrl, false),
+                    //    pPostData = _postData,
+                    //    pFailCnt = 0,
+                    //};
 
                     if (!string.IsNullOrEmpty(_actCode)) {
                         string _plainActionCode = AES_decrypt(_actCode);
@@ -86,17 +73,18 @@ namespace RollsMary.Web.Api_For_UO {
                                             )
                                         );
 
-                        _log.pResponse = __responseXml.ToString();
+                        //_log.pResponse = __responseXml.ToString();
+
                         //Log
-                        _logUtil.LogApi("VerifyActionCode", __startCallDate, __valCollect, __responseXml);
+                        _logUtil.LogApi("API_UO_Other", "VerifyActionCode", "VerifyActionCode", __startCallDate, __valCollect, __responseXml);
                         Response.Write(__responseXml.ToString());
                     }
 
-                    _WebApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
+                    //_WebApiInfo.WriteApiLog(_log, ref __errCode, ref __errMsg);
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("VerifyActionCode", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_UO_Other", "VerifyActionCode", "VerifyActionCode", __startCallDate, __valCollect, string.Empty, ex);
                 }
             }
 

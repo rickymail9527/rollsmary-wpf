@@ -2844,6 +2844,26 @@ namespace RollsMary.Core.CoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCRMBookingByBookingRefNoRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetCRMBookingByBookingRefNoRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pBookingRefNoField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pBookingRefNo {
+            get {
+                return this.pBookingRefNoField;
+            }
+            set {
+                this.pBookingRefNoField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCRMLookUpRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Core")]
     [System.SerializableAttribute()]
     public partial class GetCRMLookUpRt : RollsMary.Base.BaseService.BaseListRt {
@@ -7119,6 +7139,9 @@ namespace RollsMary.Core.CoreService {
         private string wActionCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7406,6 +7429,19 @@ namespace RollsMary.Core.CoreService {
                 if ((object.ReferenceEquals(this.wActionCodeField, value) != true)) {
                     this.wActionCodeField = value;
                     this.RaisePropertyChanged("wActionCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCName {
+            get {
+                return this.wCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
+                    this.wCNameField = value;
+                    this.RaisePropertyChanged("wCName");
                 }
             }
         }
@@ -13087,6 +13123,9 @@ namespace RollsMary.Core.CoreService {
         private string wRollComboENameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wShowTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -13225,6 +13264,19 @@ namespace RollsMary.Core.CoreService {
                 if ((object.ReferenceEquals(this.wRollComboENameField, value) != true)) {
                     this.wRollComboENameField = value;
                     this.RaisePropertyChanged("wRollComboEName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleCurrCodeField, value) != true)) {
+                    this.wSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("wSettleCurrCode");
                 }
             }
         }
@@ -13653,6 +13705,87 @@ namespace RollsMary.Core.CoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCRMBookingByBookingRefNoRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
+    [System.SerializableAttribute()]
+    public partial class GetCRMBookingByBookingRefNoRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Core.CoreService.GetCRMBookingByBookingRefNoResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Core.CoreService.GetCRMBookingByBookingRefNoResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCRMBookingByBookingRefNoResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.CoreContext")]
+    [System.SerializableAttribute()]
+    public partial class GetCRMBookingByBookingRefNoResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wBookingRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBookingTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wBookingRid {
+            get {
+                return this.wBookingRidField;
+            }
+            set {
+                if ((this.wBookingRidField.Equals(value) != true)) {
+                    this.wBookingRidField = value;
+                    this.RaisePropertyChanged("wBookingRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBookingType {
+            get {
+                return this.wBookingTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBookingTypeField, value) != true)) {
+                    this.wBookingTypeField = value;
+                    this.RaisePropertyChanged("wBookingType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditControlAppointmentNoticeRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Core")]
     [System.SerializableAttribute()]
     public partial class GetCreditControlAppointmentNoticeRp : RollsMary.Base.BaseService.BaseListRp {
@@ -13966,6 +14099,9 @@ namespace RollsMary.Core.CoreService {
         private System.DateTime wCreateDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDeptCode_CRMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDescrField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14041,6 +14177,19 @@ namespace RollsMary.Core.CoreService {
                 if ((this.wCreateDateField.Equals(value) != true)) {
                     this.wCreateDateField = value;
                     this.RaisePropertyChanged("wCreateDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDeptCode_CRM {
+            get {
+                return this.wDeptCode_CRMField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDeptCode_CRMField, value) != true)) {
+                    this.wDeptCode_CRMField = value;
+                    this.RaisePropertyChanged("wDeptCode_CRM");
                 }
             }
         }
@@ -15633,6 +15782,12 @@ namespace RollsMary.Core.CoreService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetIOURefNo", ReplyAction="http://tempuri.org/ICoreService/GetIOURefNoResponse")]
         System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetIOURefNoRp> GetIOURefNoAsync(RollsMary.Core.CoreService.GetIOURefNoRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetCRMBookingByBookingRefNo", ReplyAction="http://tempuri.org/ICoreService/GetCRMBookingByBookingRefNoResponse")]
+        RollsMary.Core.CoreService.GetCRMBookingByBookingRefNoRp GetCRMBookingByBookingRefNo(RollsMary.Core.CoreService.GetCRMBookingByBookingRefNoRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetCRMBookingByBookingRefNo", ReplyAction="http://tempuri.org/ICoreService/GetCRMBookingByBookingRefNoResponse")]
+        System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetCRMBookingByBookingRefNoRp> GetCRMBookingByBookingRefNoAsync(RollsMary.Core.CoreService.GetCRMBookingByBookingRefNoRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICoreService/GetCreditControlAppointmentNotice", ReplyAction="http://tempuri.org/ICoreService/GetCreditControlAppointmentNoticeResponse")]
         RollsMary.Core.CoreService.GetCreditControlAppointmentNoticeRp GetCreditControlAppointmentNotice();
         
@@ -16035,6 +16190,14 @@ namespace RollsMary.Core.CoreService {
         
         public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetIOURefNoRp> GetIOURefNoAsync(RollsMary.Core.CoreService.GetIOURefNoRt pRt) {
             return base.Channel.GetIOURefNoAsync(pRt);
+        }
+        
+        public RollsMary.Core.CoreService.GetCRMBookingByBookingRefNoRp GetCRMBookingByBookingRefNo(RollsMary.Core.CoreService.GetCRMBookingByBookingRefNoRt pRt) {
+            return base.Channel.GetCRMBookingByBookingRefNo(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Core.CoreService.GetCRMBookingByBookingRefNoRp> GetCRMBookingByBookingRefNoAsync(RollsMary.Core.CoreService.GetCRMBookingByBookingRefNoRt pRt) {
+            return base.Channel.GetCRMBookingByBookingRefNoAsync(pRt);
         }
         
         public RollsMary.Core.CoreService.GetCreditControlAppointmentNoticeRp GetCreditControlAppointmentNotice() {

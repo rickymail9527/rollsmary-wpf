@@ -1,98 +1,72 @@
-﻿<local:BaseCore x:Class="CRM.Other.View.PointsTradingLstView"
-                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-                xmlns:ignore="http://www.ignore.com"
-                xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-                xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
-                xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
-                xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-                xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-                xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
-                xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-                xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-                xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-                xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share" 
-                
-                mc:Ignorable="d ignore">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml"/>
-                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/ListView_Template.xaml"/>
-                </ResourceDictionary.MergedDictionaries>
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <Style x:Key="flatButton" TargetType="Button">
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="Button">
-                                <Border Background="{TemplateBinding Background}">
-                                    <ContentPresenter />
-                                </Border>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                    <Setter Property="Background" Value="Transparent" />
-                    <Setter Property="Foreground" Value="Blue" />
-                    <Setter Property="Cursor" Value="Hand" />
-                </Style>
-            </ResourceDictionary>
-        </DockPanel.Resources>
+﻿<local:BaseCore 
+    x:Class="CRM.Other.View.PointsTradingLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"                
+    mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <ResourceDictionary>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter"/>
+            <convert:CRMLookupConverter x:Key="CRMLookupConverterKey"/>
+        </ResourceDictionary>
+    </local:BaseCore.Resources>
 
-        <!-- Page Title Name -->
-        <TextBlock  DockPanel.Dock="Top" Text="{x:Static lang:Lang.typePOINTSTRADINGLST_Core}"  Style="{StaticResource TextStyle_ModuleHeader}"/>
-
-        <!-- To bind Status list to DropDown field -->
-        <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" />
-        <StackPanel DockPanel.Dock="Bottom">
-            <uc:UcPagerView x:Name="pv" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
-        </StackPanel>
-
-        <!-- To load Booking Passenger data in Grid format using User Control -->
-        <AdornerDecorator>
-            <DockPanel>
-                <DockPanel.Resources>                                     
-                    <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter"/>
-                    <convert:CRMLookupConverter x:Key="CRMLookupConverterKey"/>                                       
-                </DockPanel.Resources>
-                <b:ListViewEx x:Name="lvList"  ItemsSource="{Binding PointsTradingLstData}"
-                              SelectionMode="Single" Tag="CorpEventLstData"                           
-                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
-                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                              b:GridViewSort.DataSort="True"
-                              b:GridViewSort.PagerObj="{Binding ElementName=lvLst}"
-                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
-                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                              VerticalAlignment="Stretch" HorizontalAlignment="Left">
-                    <b:ListViewEx.View>
-                        <GridView>
-                            <GridViewColumn Header="">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <GridViewColumn Header="{x:Static lang:Lang.wRequestDt}" DisplayMemberBinding="{Binding wRequestDt,  StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wTargetExpiryDate}" DisplayMemberBinding="{Binding wTargetExpiryDate,  StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wTargetAmt}" DisplayMemberBinding="{Binding wTargetAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wAmtDone}" DisplayMemberBinding="{Binding wAmtDone, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>                                                      
-                            <GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}" CellTemplate="{StaticResource Template_AgentCodeIn_Display}"/>                           
-                            <GridViewColumn Header="{x:Static lang:Lang.wPointsType}" DisplayMemberBinding="{Binding wPointsType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='POINTS_TYPE'}"/>                     
-                            <GridViewColumn Header="{x:Static lang:Lang.wTradingType}" DisplayMemberBinding="{Binding wTradingType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='POINTS_TRADING_TYPE'}"/>                            
-                            <GridViewColumn Header="{x:Static lang:Lang.wTargetDiscount}" DisplayMemberBinding="{Binding wTargetDiscountRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wFollowStaff}" DisplayMemberBinding="{Binding wCrtByCName}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wTradingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='POINTS_TRADING_STATUS'}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByName}"/>
-                        </GridView>
-                    </b:ListViewEx.View>
-                </b:ListViewEx>
-            </DockPanel>
-        </AdornerDecorator>
-    </DockPanel>
+    <!-- To load Booking Passenger data in Grid format using User Control -->
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+            <!-- Page Title Name -->
+            <TextBlock  DockPanel.Dock="Top" Text="{x:Static lang:Lang.typePOINTSTRADINGLST_Core}"  Style="{StaticResource TextStyle_ModuleHeader}"/>
+            <!-- To bind Status list to DropDown field -->
+            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" />
+            <StackPanel DockPanel.Dock="Bottom">
+                <uc:UcPagerView x:Name="pv" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+            </StackPanel>
+            <b:ListViewEx 
+                x:Name="lvList"  ItemsSource="{Binding PointsTradingLst}"
+                SelectionMode="Single" Tag="CorpEventLstData"                           
+                ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                b:GridViewSort.DataSort="True"
+                b:GridViewSort.PagerObj="{Binding ElementName=lvLst}"                             
+                VerticalAlignment="Stretch" HorizontalAlignment="Left">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wRequestDt}" DisplayMemberBinding="{Binding wRequestDt,  StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wTargetExpiryDate}" DisplayMemberBinding="{Binding wTargetExpiryDate,  StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wTargetAmt}" DisplayMemberBinding="{Binding wTargetAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wAmtDone}" DisplayMemberBinding="{Binding wAmtDone, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtOutstandAmt}" DisplayMemberBinding="{Binding wOutstandAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}" CellTemplate="{StaticResource Template_AgentCodeIn_Display}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wPointsType}" DisplayMemberBinding="{Binding wPointsType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='POINTS_TYPE'}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wTradingType}" DisplayMemberBinding="{Binding wTradingType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='POINTS_TRADING_TYPE'}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wTargetDiscount}" DisplayMemberBinding="{Binding wTargetDiscountRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wFollowStaff}" DisplayMemberBinding="{Binding wFollowStaffName}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wTradingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='POINTS_TRADING_STATUS'}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByName}"/>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </DockPanel>
+    </AdornerDecorator>
 </local:BaseCore>

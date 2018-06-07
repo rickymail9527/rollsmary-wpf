@@ -1,10 +1,13 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Core.CoreService;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using RollsMary.Share.IM.Helper;
+using RollsMary.Share.IM.Service;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -43,6 +46,7 @@ namespace RollsMary.Core.ViewModel {
 
         //private Service.CoreRepository _repository = new Service.CoreRepository();
         private string __enableRegisterCore = "";
+        private string __telSysPrefixCode = "";
 
         private bool __autoUpdateOn = true;
 
@@ -55,6 +59,8 @@ namespace RollsMary.Core.ViewModel {
             SysInfo.STR_ENDPOINT = App.GetWebConfigValue("EndPointAddress");
             SysInfo.CRM_STR_ENDPOINT = App.GetWebConfigValue("CRM_EndPointAddress");
             SysInfo.OP_STR_ENDPOINT = App.GetWebConfigValue("OP_EndPointAddress");
+
+            SysInfo.USE_HTTPS = App.GetWebConfigValue("UseHttps") == "true";
 
             __updateClientFolder = App.GetWebConfigValue("UpdateClientFolder");
 
@@ -104,7 +110,7 @@ namespace RollsMary.Core.ViewModel {
                 GetLoginInfo(-1, "", -1, "", "", DateTime.MinValue, "", 0, false, LoginInfo.wIsOffline);
                 GetDeviceIdentityMapping();
                 GetCreditDaySet();
-            } catch (Exception) {
+            } catch (Exception ex) {
                 IsBusy = false;
                 txtErrMsg = Lang.global_msgConnectTimeOut;
                 VisErrLogin = Visibility.Visible;
@@ -423,7 +429,7 @@ namespace RollsMary.Core.ViewModel {
             get { return __ciscoTelExtIn; }
             set {
                 Set(() => CiscoTelExtIn, ref __ciscoTelExtIn, value);
-                LoginInfo.TelExt = value;
+                LoginInfo.TelExt = (string.IsNullOrEmpty(value) ? value : __telSysPrefixCode + value);
             }
         }
 
@@ -441,7 +447,7 @@ namespace RollsMary.Core.ViewModel {
                 }
 
                 if (_extOut > 0)
-                    LoginInfo.wExt = _extOut;
+                    LoginInfo.wExt = int.Parse(__telSysPrefixCode + _extOut.ToString());
             }
         }
 
@@ -608,6 +614,9 @@ namespace RollsMary.Core.ViewModel {
             DomainID = Environment.UserName;
 
             LoginInfo.wMachineName = Environment.MachineName;
+            try {
+                LoginInfo.wCurrentIp = Utils.GetLocalIPAddress();
+            } catch { }
             if (!string.IsNullOrEmpty(DomainName) && !string.IsNullOrEmpty(DomainID)) {
                 wUserID = DomainID;
                 isVisUserIDTips = Visibility.Collapsed;
@@ -703,6 +712,9 @@ namespace RollsMary.Core.ViewModel {
                     LoginRp _rtn = await __repository.ProcessLogin(_rt);
                     if (_rtn.ProcessLogin != null) {
                         if (_rtn.ProcessLogin.wSuccess.ToString() == "Y") {
+                            var xmpp = XMPPChatService.GetSingleton();
+                            xmpp.Login(wUserID, XMPPHelper.LoginKey);
+
                             VisErrLogin = Visibility.Collapsed;
                             LoginInfo.wCageCodeIn = wCageCodeIn;
                             LoginInfo.wCageMainCodeIn = wCageCodeIn;
@@ -806,6 +818,7 @@ namespace RollsMary.Core.ViewModel {
                 LoginInfo.wIsMultCurrCode = "Y";
             GetLoginInfoRp _rtn = __repository.GetLoginInfo(_rt);
             if (_rtn.mLoginInfo != null) {
+                LoginInfo.wCName = _rtn.mLoginInfo.wCName;
                 LoginInfo.wUserId = _rtn.mLoginInfo.wUserId;
                 LoginInfo.wCageCName = _rtn.mLoginInfo.wCageCName;
                 LoginInfo.wCageCode = _rtn.mLoginInfo.wCageCode;
@@ -899,6 +912,7 @@ namespace RollsMary.Core.ViewModel {
                 GetDepartment();
                 GetRollCombo(pCompNo);
                 GetFunctionSort();
+                GetTelSysysPrefixCode();
                 LoginInfo.wIsCounter = wIsCounter;
                 if (LoginInfo.wIsCounter && string.IsNullOrEmpty(LoginInfo.wDevice)) {
                     Process.Start(AppDomain.CurrentDomain.BaseDirectory + "/RollsMary.Monitor.exe");
@@ -997,6 +1011,16 @@ namespace RollsMary.Core.ViewModel {
                 __enableRegisterCore = SysInfo.mSysTable.Where(s => s.wItemCode == "ACCESS_CODE").FirstOrDefault().wValue;
         }
 
+        private void GetTelSysysPrefixCode() {
+            if (SysInfo.mSysTable.Where(s => s.wItemCode == "CISCO_CLICK_TO_CALL_URL" && wCompNo == LoginInfo.wCompMainNo).Any()) {
+                __telSysPrefixCode = SysInfo.mSysTable.Where(s => s.wItemCode == "CISCO_CLICK_TO_CALL_URL" && s.wCompNo == LoginInfo.wCompMainNo).Select(s => s.wLocationGrp).FirstOrDefault() ?? "";
+                __telSysPrefixCode = __telSysPrefixCode.Replace("[PREFIX]", "").Trim();
+            }
+            // assign one more time (Add __telSysPrefixCode to LoginInfo.wExt & LoginInfo.wTelExt)            
+            CiscoTelExtIn = CiscoTelExtIn;
+            CiscoTelExtOut = CiscoTelExtOut;
+        }
+
         private async void GetDeviceIdentityMapping() {
             NetworkInterface[] nics = NetworkInterface.GetAllNetworkInterfaces();
             string _deviceID = string.Empty;
@@ -1050,7 +1074,7 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void GetCurrList_All() {
-            GetCurrListRp _rp = __repository.GetCurrList(new GetCurrListRt() {
+            GetCurrListToCurrRp _rp = __repository.GetCurrListToCurr(new GetCurrListRt() {
                 pCurrCode = "",
                 pLineGrp = "",
                 pToCurrCode = "",

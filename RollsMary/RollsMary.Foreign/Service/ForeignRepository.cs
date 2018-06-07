@@ -1,21 +1,17 @@
 ﻿using RollsMary.Foreign.ForeignService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.ServiceModel;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace RollsMary.Foreign.Service {
     public class ForeignRepository : IForeignRepository {
         private ForeignServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             ForeignServiceClient _client = new ForeignServiceClient(_certBaseBinding, ConnectionSet.ForeignEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<ForeignService.IForeignService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IForeignService>(_client);
             return _client;
         }
 
@@ -25,8 +21,7 @@ namespace RollsMary.Foreign.Service {
                 using (var _client = CreateClient()) {
                     _rtn = await _client.GetForeignTourLstAsync(pRt);
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw _ex;
             }
             return _rtn;
@@ -38,8 +33,7 @@ namespace RollsMary.Foreign.Service {
                 using (var _client = CreateClient()) {
                     _rtn = await _client.GetForeignTourByRowIdAsync(pRt);
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw _ex;
             }
             return _rtn;
@@ -51,8 +45,7 @@ namespace RollsMary.Foreign.Service {
                 using (var _client = CreateClient()) {
                     _rtn = await _client.GetForeignTourDtlByRIDAsync(pRt);
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw _ex;
             }
             return _rtn;
@@ -64,8 +57,7 @@ namespace RollsMary.Foreign.Service {
                 using (var _client = CreateClient()) {
                     _rtn = await _client.GetForeignTourDtlByTourRIDAsync(pRt);
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw _ex;
             }
             return _rtn;
@@ -77,8 +69,7 @@ namespace RollsMary.Foreign.Service {
                 using (var _client = CreateClient()) {
                     _rtn = await _client.GetForeignGameSiteListAsync();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw _ex;
             }
             return _rtn;
@@ -90,8 +81,7 @@ namespace RollsMary.Foreign.Service {
                 using (var _client = CreateClient()) {
                     _rtn = await _client.SetForeignTourAsync(pRt);
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw _ex;
             }
             return _rtn;
@@ -103,8 +93,7 @@ namespace RollsMary.Foreign.Service {
                 using (var _client = CreateClient()) {
                     _rtn = await _client.SetForeignTourDtlAsync(pRt);
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw _ex;
             }
             return _rtn;
@@ -122,8 +111,7 @@ namespace RollsMary.Foreign.Service {
                             bPageSize = pPageSize
                         });
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw _ex;
             }
             return _rtn;
@@ -135,8 +123,7 @@ namespace RollsMary.Foreign.Service {
                 using (var _client = CreateClient()) {
                     _rtn = await _client.GetForeignGameSite_ByRowIDAsync(new GetByRowIdRt() { RowID = pRowId ?? 0 });
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw _ex;
             }
             return _rtn;
@@ -148,8 +135,7 @@ namespace RollsMary.Foreign.Service {
                 using (var _client = CreateClient()) {
                     _rtn = await _client.GetForeignGameSiteDtl_ByGameSiteRowIDAsync(new GetByRowIdRt() { RowID = pRowId ?? 0 });
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw _ex;
             }
             return _rtn;
@@ -161,8 +147,7 @@ namespace RollsMary.Foreign.Service {
                 using (var _client = CreateClient()) {
                     _rtn = await _client.GetForeignGameSiteDtl_ByRowIDAsync(new GetByRowIdRt() { RowID = pRowId ?? 0 });
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw _ex;
             }
             return _rtn;
@@ -178,8 +163,7 @@ namespace RollsMary.Foreign.Service {
                         bMainCompNo = LoginInfo.wCompMainNo
                     });
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw _ex;
             }
             return _rtn;
@@ -195,8 +179,7 @@ namespace RollsMary.Foreign.Service {
                         bMainCompNo = LoginInfo.wCompMainNo
                     });
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw _ex;
             }
             return _rtn;

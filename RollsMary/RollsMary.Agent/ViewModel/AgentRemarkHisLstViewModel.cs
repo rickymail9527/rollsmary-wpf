@@ -137,6 +137,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public override void Run_SearchCommand() {
             //LoadData();
+            SearchStr_Org = _spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -241,7 +242,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             // Core View
-            if (pActionType == "SEARCH") {
+            if (pActionType == "SEARCH") {                
                 LoadData();
             } else {
                 CreatePageAgentRemarkHisDtl(pParam);
@@ -256,6 +257,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void PreloadData() {
+            SearchStr_Org = _spvm.GetSearchStr();
             Check_ActionCodeProcess("SEARCH", new EditAgentRemarkHisMessage() { bActionType = ActionType.SEARCH });
         }
 
@@ -264,7 +266,11 @@ namespace RollsMary.Agent.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
                     break;
 
             }

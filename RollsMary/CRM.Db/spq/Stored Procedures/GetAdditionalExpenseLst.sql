@@ -1,5 +1,4 @@
-﻿
-CREATE PROCEDURE [spq].[GetAdditionalExpenseLst]
+﻿CREATE PROCEDURE [spq].[GetAdditionalExpenseLst]
     (
       @pOrderNo AS VARCHAR(30) ,
       @pFromDebitDt AS DATETIME2 ,
@@ -116,6 +115,7 @@ AS
                                 ae.RowID ,
                                 ae.wBookingRid ,
                                 ae.wBookingRefRid ,
+                                ae.wRoomBookingRid,
                                 CASE WHEN @pLangCd = 'en-gb' THEN daAgent.wEName
                                      ELSE daAgent.wCName
                                 END AS wAgentCodeByName ,
@@ -127,7 +127,7 @@ AS
                                 END AS wEventCodeByName ,
                                 b.wRefNo AS wParentRefNo
                        FROM     dbo.eAdditionalExpense ae
-                                INNER JOIN dbo.eBooking eb ON eb.RowID = ae.wBookingRefRid
+                                INNER JOIN dbo.eBooking eb ON eb.RowID = ae.wBookingRefRid AND ae.wStatus = 'A'
                                 LEFT JOIN dbo.eBooking b ON b.RowID = ae.wBookingRid
                                 INNER JOIN dbo.mServiceCounter sc ON sc.RowID = eb.wDebitCounterRid
                                 INNER JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn

@@ -2,6 +2,7 @@
 using CRM.Master.Service;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -279,8 +280,8 @@ namespace CRM.Master.ViewModel {
                     pAgentCodeIn = __UcAgentVM.wAgentCodeIn,
                     pCName = "",
                     bPageSize = 999,
-                    bPageNum = 1
-
+                    bPageNum = 1,
+                    bIp = LoginInfo.wCurrentIp
                 };
 
                 GetPersonAuthByAgentCodeInRp _u = await _repository.GetPersonAuthByAgentCodeInAsync(_rt);

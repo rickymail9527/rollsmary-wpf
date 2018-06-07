@@ -33,6 +33,8 @@ namespace RollsMary.Marketing.ViewModel {
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<TeamAnalysisViewModel>(TypeKey);
         }
 
+        private List<GetMD_AgentSpecialIdentityDataAnalysisResult> __GetMD_AgentSpecialIdentityDataAnalysisList;
+
         private SearchPanelViewModel _spvm;
         public SearchPanelViewModel SearchPanelVM {
             get {
@@ -77,6 +79,16 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private UcChartXYStackedVerticalViewModel _UcChartXYBarSpecialIdentityVM;
+        public UcChartXYStackedVerticalViewModel UcChartXYBarSpecialIdentityVM {
+            get {
+                return _UcChartXYBarSpecialIdentityVM;
+            }
+            set {
+                Set(() => UcChartXYBarSpecialIdentityVM, ref _UcChartXYBarSpecialIdentityVM, value);
+            }
+        }
+
         private List<UcChartXYStackedVerticalViewModel> _UcChartXYBarTeamMembersVMList;
         public List<UcChartXYStackedVerticalViewModel> UcChartXYBarTeamMembersVMList {
             get {
@@ -94,8 +106,8 @@ namespace RollsMary.Marketing.ViewModel {
                     _UcChartPieLocationVM = new UcChartPieViewModel() {
                         ChartTitle = Lang.txtLocation,
                         ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsLocationColor,
-                        ChartWidth = 430,
-                        ChartHeight = 430,
+                        // ChartWidth = 430,
+                        // ChartHeight = 430,
                         ChartSweepDirection = System.Windows.Media.SweepDirection.Counterclockwise
                     };
                 }
@@ -119,6 +131,12 @@ namespace RollsMary.Marketing.ViewModel {
         public bool IsTeamMembersBusy {
             get { return _isTeamMembersBusy; }
             set { Set(() => IsTeamMembersBusy, ref _isTeamMembersBusy, value); }
+        }
+
+        private bool _IsSpecialIdentityBusy = false;
+        public bool IsSpecialIdentityBusy {
+            get { return _IsSpecialIdentityBusy; }
+            set { Set(() => IsSpecialIdentityBusy, ref _IsSpecialIdentityBusy, value); }
         }
 
         private IMarketingRepository __repository;
@@ -150,6 +168,7 @@ namespace RollsMary.Marketing.ViewModel {
             LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.TeamMember);
             LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.Team);
             LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.Location);
+            LoadChartDataFromDb(MDChartTeamAnalsyisGroupType.SpecialIdentity);
         }
 
         private async void LoadChartDataFromDb(MDChartTeamAnalsyisGroupType pGroupType) {
@@ -164,6 +183,9 @@ namespace RollsMary.Marketing.ViewModel {
                     case MDChartTeamAnalsyisGroupType.TeamMember:
                         IsTeamMembersBusy = true;
                         break;
+                    case MDChartTeamAnalsyisGroupType.SpecialIdentity:
+                        IsSpecialIdentityBusy = true;
+                        break;
                 };
 
                 if (pGroupType == MDChartTeamAnalsyisGroupType.TeamMember) {
@@ -176,6 +198,16 @@ namespace RollsMary.Marketing.ViewModel {
 
                     if (_rp.msg == "OK") {
                         LoadCharXYBarData(new List<GetMD_AgentLocationDataAnalysisDtlResult>(_rp.wLst), pGroupType);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                    }
+                }
+                if (pGroupType == MDChartTeamAnalsyisGroupType.SpecialIdentity) {
+
+                    GetMD_AgentSpecialIdentityDataAnalysisRp _rp = await __repository.GetMD_AgentSpecialIdentityDataAnalysisAsync();
+
+                    if (_rp.msg == "OK") {
+                        LoadCharXYBarData(new List<GetMD_AgentSpecialIdentityDataAnalysisResult>(_rp.wLst), pGroupType);
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                     }
@@ -206,6 +238,9 @@ namespace RollsMary.Marketing.ViewModel {
                         break;
                     case MDChartTeamAnalsyisGroupType.TeamMember:
                         IsTeamMembersBusy = false;
+                        break;
+                    case MDChartTeamAnalsyisGroupType.SpecialIdentity:
+                        IsSpecialIdentityBusy = false;
                         break;
                 };
             }
@@ -240,6 +275,20 @@ namespace RollsMary.Marketing.ViewModel {
                 if (pDataList is List<GetMD_AgentLocationDataAnalysisResult>)
                     _dataList = pDataList as List<GetMD_AgentLocationDataAnalysisResult>;
                 UcChartXYBarTeamVM.BarDataList = ChartDbUtil.GetXYBarDataList(_dataList);
+            } else if (pGroupType == MDChartTeamAnalsyisGroupType.SpecialIdentity) {
+                List<GetMD_AgentSpecialIdentityDataAnalysisResult> _dataList = new List<GetMD_AgentSpecialIdentityDataAnalysisResult>();
+                if (pDataList is List<GetMD_AgentSpecialIdentityDataAnalysisResult>)
+                    _dataList = pDataList as List<GetMD_AgentSpecialIdentityDataAnalysisResult>;
+
+                UcChartXYBarSpecialIdentityVM = new UcChartXYStackedVerticalViewModel() {
+                    ChartTitle = Lang.txtMDChartSpecialIdentity,
+                    ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsSpecialIdentityColor,
+                    AxisXTitle = null,
+                    ChartHeight = 430,
+                    ChartWidth = 1720,
+                    TotalMargin = new System.Windows.Thickness(0, 48, 0, 0)
+                };
+                UcChartXYBarSpecialIdentityVM.BarDataList = ChartDbUtil.GetXYBarDataList(_dataList);
             } else if (pGroupType == MDChartTeamAnalsyisGroupType.TeamMember) {
                 List<GetMD_AgentLocationDataAnalysisDtlResult> _dataList = new List<GetMD_AgentLocationDataAnalysisDtlResult>();
                 List<UcChartXYStackedVerticalViewModel> _teamMembersVMList = new List<UcChartXYStackedVerticalViewModel>();
@@ -250,7 +299,7 @@ namespace RollsMary.Marketing.ViewModel {
                         string _locationName = SysInfo.mLookup.Where(s => s.wType == "COUNTRY" && s.wCode == _location).Select(s => s.wTitle).FirstOrDefault();
                         UcChartXYStackedVerticalViewModel _ucChartXYBarTeamMembersVM = new UcChartXYStackedVerticalViewModel() {
                             ChartTitle = Lang.txtMDChartTeamMembers + "(" + _locationName + ")",
-                            ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsTeamColor,
+                            ColorOptList = MDChartTeamAnalysisColorOptLst.OptionsColor,
                             AxisXTitle = null,
                             ChartHeight = 430,
                             ChartWidth = 1720,
@@ -263,5 +312,18 @@ namespace RollsMary.Marketing.ViewModel {
                 UcChartXYBarTeamMembersVMList = _teamMembersVMList;
             }
         }
+
+        //private List<Share.Models.Option> GetBarSpecialIdentityColor(List<GetMD_AgentSpecialIdentityDataAnalysisResult> _dataList) {
+        //    List<Share.Models.Option> _Lst = new List<Share.Models.Option>();
+        //    int _idx = 1;
+
+        //    foreach (var _item in _dataList) {
+        //        _Lst.Add(new Share.Models.Option() { Key = _idx.ToString(), Title = _item.wBackGroundColorA, Color = (SolidColorBrush)(new BrushConverter().ConvertFrom(_item.wBackGroundColorA)), wDescr = _item.wBackGroundColorA });
+
+        //        _idx++;
+        //    }
+
+        //    return _Lst;
+        //}
     }
 }

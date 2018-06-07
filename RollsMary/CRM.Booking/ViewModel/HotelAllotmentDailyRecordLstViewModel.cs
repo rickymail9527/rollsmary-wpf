@@ -67,7 +67,9 @@ namespace CRM.Booking.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            LoadHotelAllotmentDailyRecordData();
+
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadHotelAllotmentDailyRecordData();
             base.Preload();
         }
 
@@ -160,6 +162,7 @@ namespace CRM.Booking.ViewModel {
                 SetRoomAllotmentDailyRecordRt rt = new SetRoomAllotmentDailyRecordRt();
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
+                rt.bIp = LoginInfo.wCurrentIp;
                 __repository.SetRoomAllotmentDailyRecord(rt, ActionType.DELETE);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Hotel Room Delete", ex.Message));
@@ -213,7 +216,8 @@ namespace CRM.Booking.ViewModel {
                     bPageNum = 1,//__UcPagerVM.PageNum,
                     bPageSize = 999,//__UcPagerVM.PageSize
                     bLangCd = LoginInfo.wUsrSysLang,
-                    pwLangCd = LoginInfo.wUsrSysLang
+                    pwLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetHotelAllotmentDailyRecordRp _u = await __repository.GetHotelAllotmentDailyRecordAsync(_rt);
                 if (_u.msg == "OK") {

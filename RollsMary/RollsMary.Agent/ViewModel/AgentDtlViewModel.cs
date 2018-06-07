@@ -215,6 +215,17 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
+            if (string.IsNullOrEmpty(AgentDtlResult.wAccountType)) {
+                ShowMessage(DialogType.Error, Lang.statusPlsSelect + Lang.wAccountType);
+                return false;
+            }
+
+            // Check wAuthIdentity
+            if (AgentDtlResult.wType == "AUTH" && string.IsNullOrEmpty(AgentDtlResult.wAuthIdentity)) {
+                ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing + " - " + Lang.wAuthIdentity);
+                return false;
+            }
+
             // 鉅星新戶口格式
             if (
                  (IsNewFormatAgentCodeLineGrpVList != null) && IsNew &&
@@ -271,11 +282,6 @@ namespace RollsMary.Agent.ViewModel {
                     return false;
                 }
 
-                // Check wAuthIdentity
-                if (string.IsNullOrEmpty(AgentDtlResult.wAuthIdentity)) {
-                    ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing + " - " + Lang.wAuthIdentity);
-                    return false;
-                }
 
                 // Old ver.
                 //if (_level >= 3) {
@@ -386,7 +392,8 @@ namespace RollsMary.Agent.ViewModel {
                         !__TelData[i].SMS_GRP_PROMO.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_PROMO) ||
                         !__TelData[i].SMS_GRP_ROLLING.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_ROLLING) ||
                         !__TelData[i].SMS_GRP_STORE.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_STORE) ||
-                        !__TelData[i].SMS_GRP_TELEBET.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_TELEBET)
+                        !__TelData[i].SMS_GRP_TELEBET.Equals((UcTelVM.TelData[i] as SMSTelModel).SMS_GRP_TELEBET) ||
+                        !__TelData[i].wCountryCode.Equals((UcTelVM.TelData[i] as SMSTelModel).wCountryCode)
                         ) {
                         __IsAuthNeeded = true;
                         break;
@@ -466,6 +473,17 @@ namespace RollsMary.Agent.ViewModel {
 
             if (!Check_AgentNickname(AgentDtlResult.wNickName)) {
                 ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
+                return false;
+            }
+
+            GetAgent_ByKeyResult _oldAgent = __orgAgent as GetAgent_ByKeyResult;
+            if (!string.IsNullOrEmpty(_oldAgent.wNationality) && string.IsNullOrEmpty(AgentDtlResult.wNationality)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Nationality_Error);
+                return false;
+            }
+
+            if (AgentDtlResult.wNationality == "CHN" && !string.IsNullOrEmpty(AgentExtResult_ORG.wProvinceCode) && string.IsNullOrEmpty(UcNationVM.EnteredProvince.wCountryCode)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Province_Error);
                 return false;
             }
 
@@ -1244,6 +1262,28 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private List<Option> __agentAccountTypeLst;
+        public List<Option> AgentAccountTypeLst {
+            //OP#12731 - 代理,玩家及股東級別
+            //20180130 - 將不會上Live因此Comment
+            //get { return __agentAccountTypeLst; }
+            //set {
+            //    Set(() => AgentAccountTypeLst, ref __agentAccountTypeLst, value);
+            //}
+            get {
+                return Share.Global.OptionLst.AgentAccountTypeLst.Options_All.ToList();
+            }
+        }
+
+        private string __wAccountType_Org;
+
+        public string wAccountType_Org {
+            get { return __wAccountType_Org; }
+            set {
+                Set(() => wAccountType_Org, ref __wAccountType_Org, value);
+            }
+        }
+
         //OverseasTimesOthers
         private string _overseasTimesOthers = null;
 
@@ -1623,6 +1663,15 @@ namespace RollsMary.Agent.ViewModel {
             //}
         }
 
+        private string _FollowByUsrCName = "";
+
+        public string FollowByUsrCName {
+            get { return _FollowByUsrCName; }
+            set {
+                Set(() => FollowByUsrCName, ref _FollowByUsrCName, value);
+            }
+        }
+
         public bool VisRemarkHis {
             get { return PageActionType != ActionType.INSERT; }
         }
@@ -1662,6 +1711,21 @@ namespace RollsMary.Agent.ViewModel {
             set {
                 Set(() => IsSendSMS, ref _sendSMS, value);
             }
+        }
+
+        private bool _isShareAgent = false;
+        public bool IsShareAgent {
+            get { return _isShareAgent; }
+            set {
+                Set(() => IsShareAgent, ref _isShareAgent, value);
+            }
+        }
+
+        public bool IsEnableAccountType {
+            //OP#12731 - 代理,玩家及股東級別
+            //20180130 - 將不會上Live因此Comment
+            //get { return LoginInfo.RoleFunctionList.Any(r => r.wActionType == "ACCTYPE" && r.wFunctionCd == "AGENTDTL"); }
+            get { return true; }
         }
 
         #region ICommand
@@ -1871,6 +1935,18 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        public RelayCommand _agentType_Agent_SelectionChangedCommand = null;
+
+        public RelayCommand AgentType_Agent_SelectionChangedCommand {
+            get {
+                if (_agentType_Agent_SelectionChangedCommand == null) {
+                    _agentType_Agent_SelectionChangedCommand = new RelayCommand(
+                       () => this.OnAgentType_Agent_SelectionChangedCommand());
+                }
+                return _agentType_Agent_SelectionChangedCommand;
+            }
+        }
+
         private ICommand _newAuthorizeCommand;
 
         public ICommand NewAuthorizeCommand {
@@ -2062,6 +2138,11 @@ namespace RollsMary.Agent.ViewModel {
                 return _adminActionCommand;
             }
         }
+
+        private RelayCommand<object> __checkEnCommand;
+        public RelayCommand<object> CheckEnCommand {
+            get { return __checkEnCommand ?? (__checkEnCommand = new RelayCommand<object>(OnCheckEnData)); }
+        }
         #endregion ICommand
 
         #region Function
@@ -2070,6 +2151,8 @@ namespace RollsMary.Agent.ViewModel {
             SendWelcomeSMS();
 
             SendSMSToUpLvAgent();
+
+            SendSMSToLvl4To9();
         }
 
         public override void Run_AddCommand() {
@@ -2131,6 +2214,37 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        private async void SendIntroduceFollowStaffSMS(string pAgentCodeIn) {
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_INTRODUCE_FOLLOWSTAFF", "") == "Y") {
+                GetSMSIntroduceFollowStaffTemplateTypeRp _rp = await _repository.GetSMSIntroduceFollowStaffTemplateType(new GetSMSIntroduceFollowStaffTemplateTypeRt() {
+                    pAgentCodeIn = pAgentCodeIn
+                });
+                if (_rp.msg == "OK") {
+                    GetSMSIntroduceFollowStaffTemplateTypeResult _result = new GetSMSIntroduceFollowStaffTemplateTypeResult();
+                    if (_rp.wLst.Count() > 0) {
+                        _result = _rp.wLst.FirstOrDefault();
+                    }
+
+                    if (_result.wIsNeedSend == "Y") {
+                        List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+
+                        SetSMSModel _smsModel = new SetSMSModel();
+                        _smsModel.wAgentCodeIn = pAgentCodeIn;
+                        _smsModel.SMSType = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF;
+                        _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                        _smsModel.ActionType = 'I';
+                        _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                        _smsModel.pResult = _result.wTemplateType;
+                        smsModelList.Add(_smsModel);
+                        BaseSetSMS(smsModelList);
+                    }
+
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                }
+            }
+        }
+
         private void SendSMSToUpLvAgent() {
             if ((AgentDtlResult != null && !String.IsNullOrWhiteSpace(AgentDtlResult.wAgentCodeIn)) && IsSendSMS == true) {
                 List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
@@ -2143,6 +2257,33 @@ namespace RollsMary.Agent.ViewModel {
                 _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
                 smsModelList.Add(_smsModel);
                 BaseSetSMS(smsModelList);
+            }
+        }
+
+        private async void SendSMSToLvl4To9() {//2018-03-14 R#45510，OP#16177,新開戶及新會籍SMS,新開戶代理及股東下線（4-9層）,注意：上線需要有VIP同事跟進才發
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_WELCOME_LVL4TO9", "") == "Y") {
+                if ((AgentDtlResult != null && !String.IsNullOrWhiteSpace(AgentDtlResult.wAgentCodeIn) && AgentDtlResult.wAgentLevel >= 4 && AgentDtlResult.wAgentLevel <= 9) && IsSendSMS == true) {
+                    GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp _rp = await _repository.GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(new GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt() {
+                        pAgentCodeIn = AgentDtlResult.wAgentCodeIn
+                    });
+                    if (_rp.msg == "OK") {
+                        if (_rp.wLst.Count() > 0) {
+                            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                            _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                            _smsModel.SMSType = SMSTemplateType.SMS_WELCOME_LVL4TO9;
+                            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                            _smsModel.ActionType = 'I';
+                            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                            smsModelList.Add(_smsModel);
+                            BaseSetSMS(smsModelList);
+                        }
+
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                    }
+                }
             }
         }
 
@@ -2541,35 +2682,45 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnAddTelCommand() {
-            UcTelInputVM.AddData(new GetUsrSMSTel_ByAgentCodeInResult() { wDialCode = "86", wType = AgentDtlResult.wType, wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wSMSGrp = "TEL_GRP_TEL" });
+            UcTelInputVM.AddData(new GetUsrSMSTel_ByAgentCodeInResult() { wDialCode = "86", wCountryCode = "CHN", wType = AgentDtlResult.wType, wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wSMSGrp = "TEL_GRP_TEL" });
         }
 
         private void OnAddSMSTelCommand() {
-            UcTelVM.AddCommand(new SMSTelModel() { wDialCode = "86" });
+            UcTelVM.AddCommand(new SMSTelModel() { wDialCode = "86", wCountryCode = "CHN" });
         }
 
         private void OnChangeIVRPwdCommand() {
-            bool rtnResult = false;
-            rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
-                IVRType = IVRType.RESET_PWD,
-                pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
-                pType = AgentDtlResult.wType
-            });
-            if (rtnResult)
-                base.Run_CloseCommand(PopupResultType.Success);
+            //bool rtnResult = false;
+            //rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+            //    IVRType = IVRType.RESET_PWD,
+            //    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+            //    pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
+            //    pType = AgentDtlResult.wType
+            //});
+            //if (rtnResult)
+            //    base.Run_CloseCommand(PopupResultType.Success);
+            try {
+                Check_ActionCodeProcess("CLICK_RESET", new ModelBase(), ViewModelCode.IVR);
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
         }
 
-        private void OnResetIVRPwdAuthCommand() {
-            bool rtnResult = false;
-            rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
-                IVRType = IVRType.FIRST_SET_PWD,
-                pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
-                pType = AgentDtlResult.wType
-            });
-            if (rtnResult)
-                base.Run_CloseCommand(PopupResultType.Success);
+        private void OnResetIVRPwdAuthCommand() {//CLICK_FIRST_SET
+            //bool rtnResult = false;
+            //rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+            //    IVRType = IVRType.FIRST_SET_PWD,
+            //    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+            //    pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
+            //    pType = AgentDtlResult.wType
+            //});
+            //if (rtnResult)
+            //    base.Run_CloseCommand(PopupResultType.Success);
+            try {
+                Check_ActionCodeProcess("CLICK_FIRST_SET", new ModelBase(), ViewModelCode.IVR);
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
         }
 
         private void OnCreateBTMCardCommand() {
@@ -2757,6 +2908,7 @@ namespace RollsMary.Agent.ViewModel {
                     wAgentLevel = __thisLv,
                     wRelateAgentCodeIn = "",
                     wAccountType = "1",
+                    //wAccountType = "G01",
                     wStoreLock = 'N',
                     wStoreNegative = 'N',
                     wStoreNoInt = "N",
@@ -2832,6 +2984,9 @@ namespace RollsMary.Agent.ViewModel {
                 }
 
                 AgentDtlResult.wEliteMember = "";
+                //OP#12731 - 代理,玩家及股東級別
+                //20180130 - 將不會上Live因此Comment
+                //AgentAccountTypeLst = Share.Global.OptionLst.AgentAccountTypeLst.GamblersOptions;
                 LoadLookup();
 
                 IsNewFormatAgentCodeLineGrpVList = new ObservableCollection<mSysTableModel>(SysInfo.mSysTable.Where(x => x.wItemCode == "CHK_AGENTCODE_V" && x.wValue == "Y"));
@@ -2857,7 +3012,8 @@ namespace RollsMary.Agent.ViewModel {
                         SMS_GRP_PROMO = model.SMS_GRP_PROMO,
                         SMS_GRP_ROLLING = model.SMS_GRP_ROLLING,
                         SMS_GRP_STORE = model.SMS_GRP_STORE,
-                        SMS_GRP_TELEBET = model.SMS_GRP_TELEBET
+                        SMS_GRP_TELEBET = model.SMS_GRP_TELEBET,
+                        wCountryCode = model.wCountryCode
                     });
 
                 UsrSMSGroupSet = new DataList<GetUsrSMSGroupSetResult>();
@@ -2881,6 +3037,8 @@ namespace RollsMary.Agent.ViewModel {
                 //load agent
                 LoadAgent(param.RowId, param.UpLvlAgentCodeIn);
             }
+
+
         }
 
         private void AgentDtlResult_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -2994,7 +3152,7 @@ namespace RollsMary.Agent.ViewModel {
                 foreach (var item in UsrSMSTel_ByUser) {
                     var _DisplayData = UsrSMSTel_ByUser_Display.Where(q => q.wTel == item.wTel);
                     if (!_DisplayData.Any()) {
-                        UsrSMSTel_ByUser_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode });
+                        UsrSMSTel_ByUser_Display.Add(new SMSTelModel() { wTel = item.wTel, wDialCode = item.wDialCode, wCountryCode = item.wCountryCode });
                     }
 
                     PropertyInfo _propInfo = typeof(SMSTelModel).GetProperty(item.wSMSGrp);
@@ -3016,7 +3174,8 @@ namespace RollsMary.Agent.ViewModel {
                         SMS_GRP_PROMO = model.SMS_GRP_PROMO,
                         SMS_GRP_ROLLING = model.SMS_GRP_ROLLING,
                         SMS_GRP_STORE = model.SMS_GRP_STORE,
-                        SMS_GRP_TELEBET = model.SMS_GRP_TELEBET
+                        SMS_GRP_TELEBET = model.SMS_GRP_TELEBET,
+                        wCountryCode = model.wCountryCode
                     });
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
@@ -3086,6 +3245,7 @@ namespace RollsMary.Agent.ViewModel {
                         __isModified = false;
                         AgentDtlResult = _rp.wResult;
                         __orgStatus = _rp.wResult.wStatus;
+                        __wAccountType_Org = _rp.wResult.wAccountType;
                         Share.Utils.CopyClassProperties(_rp.wResult, ref __orgAgent);
                         Share.Utils.CopyClassProperties(_rp.wResult, ref __orgAgent2);
                         this.CheckAgentAppForm(AgentDtlResult.wAgentCodeIn);
@@ -3124,6 +3284,7 @@ namespace RollsMary.Agent.ViewModel {
                             LoadAgentRemarkHis(AgentDtlResult.wAgentCodeIn);
                             LoadAgentJunket(AgentDtlResult.wAgentCodeIn);
                             LoadAgentJunketSales(AgentDtlResult.wAgentCodeIn);
+                            LoadAgentCapital(AgentDtlResult.wAgentCodeIn);
                         }
 
                         // up level agent;
@@ -3147,6 +3308,7 @@ namespace RollsMary.Agent.ViewModel {
                         LoadUsrSMSTel_ByUser(AgentDtlResult.wAgentCodeIn);
                         LoadUsrSMSTel_ByAgentCodeIn(AgentDtlResult.wAgentCodeIn);
                         LoadCRMAgentSMSPreference(AgentDtlResult.wAgentCodeIn);
+                        LoadAgentAccountTypeLst();
 
                         LoadLookup();
                         RaisePropertyChanged("btnGenWebPWContent");
@@ -3180,6 +3342,7 @@ namespace RollsMary.Agent.ViewModel {
 
 
                         LoadAgentRelateInfo(AgentExtResult.wAgentCodeIn_CompRelate);
+                        LoadFollowByUsrName(AgentExtResult.wFollowByUsrID);
                         UcNationVM.StartAddressList = new AddressList {
                             CountryCode = AgentNation,
                             ProvinceCode = AgentExtResult.wProvinceCode,
@@ -3229,8 +3392,24 @@ namespace RollsMary.Agent.ViewModel {
                     VisAgentRelate = Visibility.Visible;
                 }
             }
+        }
+
+        private void LoadAgentCapital(string wAgentCodeIn) {
+            if (wAgentCodeIn != string.Empty) {
+                GetAgentCapitalRp _rp = _repository.GetAgentCapital(new GetAgentCapitalRt {
+                    pAgentCodeIn = wAgentCodeIn,
+                    pCurrCode = "HKD"
 
 
+                });
+                if (_rp.wLst != null && _rp.wLst.Count() > 0 && _rp.wLst.Sum(r => r.wCapitalAmtRatedTo) > 0) {
+                    IsShareAgent = true;
+                } else {
+                    IsShareAgent = false;
+                }
+            } else {
+                IsShareAgent = false;
+            }
         }
 
 
@@ -3720,11 +3899,28 @@ namespace RollsMary.Agent.ViewModel {
                         //    AgentDtlResult.wTelOther = _othersTelStr;
                     }
 
+                    GetAgentAccountTypeTranV2LstResult _agentAccountType = new GetAgentAccountTypeTranV2LstResult {
+                        RowID = 0,
+                        wDate = DateTime.UtcNow.AddHours(8),
+                        wAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                        wAccountTypeFm = __wAccountType_Org == null ? string.Empty : __wAccountType_Org,
+                        wAccountTypeTo = AgentDtlResult.wAccountType,
+                        wUpdBy = base.UpdateUserRid ?? 0,
+                        wUpdDt = DateTime.UtcNow.AddHours(8),
+                        wKeyAmt = 0,
+                        wStatus = '-',
+                        wCheckInCount = 0,
+                        wRollingAmt = 0,
+                        wCapitalAmt = 0,
+                        wIsManual = 'Y'
+                    };
+
                     var _rtn = await _repository.SetAgent(
                          new List<GetAgent_ByKeyResult>() { AgentDtlResult },
                          //new List<GetUsrSMSTel_ByUserResult>(UsrSMSTel_ByUser.GetChange()),
                          _usrSMSTelChangeList,
                          new List<GetUsrSMSGroupSetResult>(UsrSMSGroupSet.GetChange()),
+                         new List<GetAgentAccountTypeTranV2LstResult>() { _agentAccountType },
                          ((EditAgentMessage)ParamIn).pActionType);
                     if (_rtn.msg == "OK") {
                         //if (AgentDtlResult.wType == "AGENT") {
@@ -3882,6 +4078,8 @@ namespace RollsMary.Agent.ViewModel {
 
                             SendSMSToUpLvAgent();
 
+                            SendSMSToLvl4To9();
+
                             //Insert new agent exclude V line and ZU Share Group Agent
                             SendAgentWebPasswordTelebet(AgentDtlResult.wLineGrp, AgentDtlResult.wShareGrp);
 
@@ -3903,7 +4101,7 @@ namespace RollsMary.Agent.ViewModel {
                                    },
                                    true, ActionType.EDIT, true, false);
                             }
-                        } else if (PageActionType == ActionType.EDIT && _rtn.wResult != null && __orgAgent != null && LoginInfo.wLineGrp == "" && AgentDtlResult.wAuthIdentity != "MDBOSS") {
+                        } else if ((PageActionType == ActionType.EDIT || PageActionType == ActionType.UPDATE) && _rtn.wResult != null && __orgAgent != null && LoginInfo.wLineGrp == "" && AgentDtlResult.wAuthIdentity != "MDBOSS") {
                             GetAgent_ByKeyResult _newAgent = _rtn.wResult;
                             GetAgent_ByKeyResult _oldAgent = __orgAgent as GetAgent_ByKeyResult;
                             string _contentChangeStr = "";
@@ -4094,6 +4292,7 @@ namespace RollsMary.Agent.ViewModel {
                                 BaseSetSMS(smsModelList);
                             }
 
+                            SendSMSAgentType(_oldAgent, _newAgent);
 
                             // 戶口跟進人變動
                             if (__orgStatus != AgentDtlResult.wStatus) {
@@ -4106,18 +4305,22 @@ namespace RollsMary.Agent.ViewModel {
                                     pSmsType = "SMS_AGENT_FOLLOW_UPD",
                                     pReferRid = 0,
                                     pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-                                    pDepartment = "",
+                                    pDepartment = "DEVELOP",
                                     pIsMainInCharge = "N"
                                 });
 
                                 if (rp.msg == "OK") {
                                     foreach (var s in rp.wLst) {
-                                        _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
-                                        _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
+                                        if (!_ADAccounts.ContainsKey(s.wUsrRid)) {
+                                            _agentFollow += "<wtxtMDFollow>:" + s.wTeamName + "-" + s.wCName + Environment.NewLine;
+                                            _ADAccounts.Add(s.wUsrRid, s.wADAccount ?? "");
+                                        }
+
                                     }
 
                                     if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') { // 不活躍復甦
                                         _type = Lang.txtSMSAGENTFOLLOWUPD_ACT;
+                                        SendIntroduceFollowStaffSMS(AgentDtlResult.wAgentCodeIn);//2018-03-23 R#45990,R#16177,Feature 新開戶及新會籍SMS 介紹助理部分
                                     } else if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I') { // 剔除
                                         _type = Lang.txtSMSAGENTFOLLOWUPD_DEL;
                                     }
@@ -4131,9 +4334,9 @@ namespace RollsMary.Agent.ViewModel {
                                     };
 
                                     //_smsfollowUpdLst.Add(_smsfollowUpd);
-
-                                    SendAgentFollowUpdSMS(_smsfollowUpd);
-
+                                    if (_ADAccounts.Count > 0) {
+                                        SendAgentFollowUpdSMS(_smsfollowUpd);
+                                    }
                                 }
                             }
 
@@ -4159,6 +4362,78 @@ namespace RollsMary.Agent.ViewModel {
                 //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.txtMDBoss);
                 //}
             }
+        }
+
+        public void SendSMSAgentType(GetAgent_ByKeyResult _orgAgent, GetAgent_ByKeyResult _newAgent) {
+            string _contentChangeStr = "";
+            _contentChangeStr += Environment.NewLine;
+            bool isSendSMS = false;
+
+            try {
+                SMSAgentUpdateChangeModel _org = new SMSAgentUpdateChangeModel {
+                    wAgentType = _orgAgent.wAgentType,
+                    wMarketLevelType = AgentExtResult_ORG.wMarketLevelType,
+                    wIsPatron = AgentExtResult_ORG.wIsPatron,
+                    wNationality = _countryList.Where(q => q.wCountryCode == _orgAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _orgAgent.wNationality).FirstOrDefault().wCName : "",
+                    wProvince = AgentExtResult_ORG.wProvinceDesc,
+                    wCity = AgentExtResult_ORG.wCityDesc,
+                    wNickName = _orgAgent.wNickName ?? "",
+                    wMDBossPhoto = "",
+                    wEmail = _orgAgent.wEmail,
+                    wQQ = _orgAgent.wQQ,
+                    wWeChat = _orgAgent.wWeChat,
+                    wWhatsApp = _orgAgent.wWhatsapp,
+                    wLINE = _orgAgent.wLine
+                };
+
+
+                SMSAgentUpdateChangeModel _new = new SMSAgentUpdateChangeModel {
+                    wAgentType = _newAgent.wAgentType,
+                    wMarketLevelType = AgentExtResult.wMarketLevelType,
+                    wIsPatron = AgentExtResult.wIsPatron,
+                    wNationality = _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _newAgent.wNationality).FirstOrDefault().wCName : "",
+                    wProvince = _newAgent.wProvinceDesc ?? "",
+                    wCity = _newAgent.wCityDesc ?? "",
+                    wNickName = _newAgent.wNickName ?? "",
+                    wMDBossPhoto = "",
+                    wEmail = _newAgent.wEmail,
+                    wQQ = _newAgent.wQQ,
+                    wWeChat = _newAgent.wWeChat,
+                    wWhatsApp = _newAgent.wWhatsapp,
+                    wLINE = _newAgent.wLine
+                };
+
+                _contentChangeStr += GetSMSAgentUpdateContentStr(_org, _new, ref isSendSMS);
+
+                if (isSendSMS) {
+                    List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+
+                    SetSMSModel _smsModel = new SetSMSModel();
+                    _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
+                    _smsModel.SMSType = SMSTemplateType.SMS_AGENTTYPE;
+                    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                    _smsModel.ActionType = 'I';
+                    _smsModel.RowID = AgentDtlResult.RowID;
+
+                    SMSAgentUpdateModel _smsTmp = new SMSAgentUpdateModel();
+                    _smsTmp.wAgentCode = AgentDtlResult.wAgentCode;
+                    _smsTmp.wAgentCName = AgentDtlResult.wCName;
+                    _smsTmp.wAgentEName = AgentDtlResult.wEName;
+                    //_smsTmp.wType = AgentDtlResult.wType;
+                    _smsTmp.wChangedContent = _contentChangeStr;
+                    _smsTmp.wCageCName = LoginInfo.wCageCName;
+                    _smsTmp.wCageEName = LoginInfo.wCageEName;
+                    _smsTmp.wCurDateTime = AgentDtlResult.wUpdDt ?? DateTime.UtcNow.AddHours(8);
+                    _smsModel.pAgnetUpdateModel = _smsTmp;
+                    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+
+                    smsModelList.Add(_smsModel);
+                    BaseSetSMS(smsModelList);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+
         }
 
         private void SendAgentWebPasswordTelebet(string pLineGrp, string pShareGrp) {
@@ -4321,6 +4596,28 @@ namespace RollsMary.Agent.ViewModel {
                     strExtend = string.Format("pReport={0}&pAgentCodeIn={1}", "RACCAPPFORM", AgentDtlResult.wAgentCodeIn);
                 }
                 Call_ActiveReport(strExtend, base.FunctionCd, Lang.txtPrintAppForm);
+            } else if (pFunctionCd == ViewModelCode.IVR) {
+                if (pActionType == "CLICK_RESET") {
+                    bool rtnResult = false;
+                    rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ChnageIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                        IVRType = IVRType.RESET_PWD,
+                        pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                        pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
+                        pType = AgentDtlResult.wType
+                    });
+                    if (rtnResult)
+                        base.Run_CloseCommand(PopupResultType.Success);
+                } else if (pActionType == "CLICK_FIRST_SET") {
+                    bool rtnResult = false;
+                    rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                        IVRType = IVRType.FIRST_SET_PWD,
+                        pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                        pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
+                        pType = AgentDtlResult.wType
+                    });
+                    if (rtnResult)
+                        base.Run_CloseCommand(PopupResultType.Success);
+                }
             }
             //else if (pParam is EditAgentMessage) {
             //    Messenger.Default.Send<FunctionMessage>(new FunctionMessage() {
@@ -4335,14 +4632,15 @@ namespace RollsMary.Agent.ViewModel {
 
         private void Cal_UsrSMSTel_ByUser() {
             var _GroupQuery = from p in UcTelVM.TelData
-                              group p by new { p.wDialCode, p.wTel } into g
+                              group p by new { p.wDialCode, p.wTel, p.wCountryCode } into g
                               select new {
                                   wDialCode = g.Key.wDialCode,
-                                  wTel = g.Key.wTel
+                                  wTel = g.Key.wTel,
+                                  wCountryCode = g.Key.wCountryCode
                               };
 
             foreach (var item in UsrSMSTel_ByUser.ToList()) {
-                if (!_GroupQuery.Where(q => q.wDialCode == item.wDialCode && q.wTel == item.wTel).Any()) {
+                if (!_GroupQuery.Where(q => q.wDialCode == item.wDialCode && q.wTel == item.wTel && q.wCountryCode == item.wCountryCode).Any()) {
                     UsrSMSTel_ByUser.Remove(item);
                 }
             }
@@ -4351,20 +4649,21 @@ namespace RollsMary.Agent.ViewModel {
 
             PropertyInfo _propInfo_wDialCode = typeof(SMSTelModel).GetProperty("wDialCode");
             PropertyInfo _propInfo_wTel = typeof(SMSTelModel).GetProperty("wTel");
+            PropertyInfo _propInfo_wCountryCode = typeof(SMSTelModel).GetProperty("wCountryCode");
 
             foreach (var item in UcTelVM.TelData) {
                 string _wDialCode = _propInfo_wDialCode.GetValue(item);
                 string _wTel = _propInfo_wTel.GetValue(item);
-
+                string _wCountryCode = _propInfo_wCountryCode.GetValue(item);
                 foreach (var prop in _properties.Where(q => q.Name.Contains("SMS_GRP_"))) {
-                    var _query = UsrSMSTel_ByUser.Where(q => q.wDialCode == _wDialCode && q.wTel == _wTel && q.wSMSGrp == prop.Name);
+                    var _query = UsrSMSTel_ByUser.Where(q => q.wDialCode == _wDialCode && q.wTel == _wTel && q.wSMSGrp == prop.Name && q.wCountryCode == _wCountryCode);
                     char _itemvalue = prop.GetValue(item);
                     if (_query.Any()) {
                         if (_itemvalue == 'T') {
                             UsrSMSTel_ByUser.Remove(_query.FirstOrDefault());
                         }
                     } else if (_itemvalue == 'A') {
-                        UsrSMSTel_ByUser.Add(new GetUsrSMSTel_ByUserResult() { wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wDialCode = _wDialCode, wTel = _wTel, wSMSGrp = prop.Name, wType = AgentDtlResult.wType });
+                        UsrSMSTel_ByUser.Add(new GetUsrSMSTel_ByUserResult() { wAgentCodeIn = AgentDtlResult.wAgentCodeIn, wDialCode = _wDialCode, wTel = _wTel, wSMSGrp = prop.Name, wType = AgentDtlResult.wType, wCountryCode = _wCountryCode });
                     }
                 }
             }
@@ -4619,6 +4918,57 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private void OnAgentType_Agent_SelectionChangedCommand() {
+            //OP#12731 - 代理,玩家及股東級別
+            //20180130 - 將不會上Live因此Comment
+            //if (AgentAccountTypeLst != null && AgentAccountTypeLst.Count() > 0 && !IsShareAgent) {
+            //    LoadAgentAccountTypeLst();
+            //}
+        }
+
+        private void LoadAgentAccountTypeLst() {
+            //OP#12731 - 代理,玩家及股東級別
+            //20180130 - 將不會上Live因此Comment
+            //if (IsShareAgent) {
+            //    AgentAccountTypeLst = Share.Global.OptionLst.AgentAccountTypeLst.ShareOptions;
+            //} else {
+            //    AgentAccountTypeLst = AgentDtlResult.wAgentType == "AGENT" ? Share.Global.OptionLst.AgentAccountTypeLst.AgentOptions : Share.Global.OptionLst.AgentAccountTypeLst.GamblersOptions;
+            //}
+
+            //if (!AgentAccountTypeLst.Any(x => x.Key == AgentDtlResult.wAccountType)) {
+            //    AgentDtlResult.wAccountType = string.Empty;
+            //}
+        }
+
+        private void OnCheckEnData(object obj) {
+            TextBox _txtBox = obj as TextBox;
+            string _labelName = string.Empty;
+            if (_txtBox.Name == "tbFollowByUsrID")
+                _labelName = Lang.txtStaffFollowLst;
+            if (!String.IsNullOrEmpty(_txtBox.Text)) {
+                Regex _reg = new Regex("[\u4e00-\u9fa5]");
+                if (_reg.IsMatch(_txtBox.Text)) {
+                    ShowMessage(DialogType.Caution, String.Format("{0}{1}", _labelName, Lang.txtMsgInvalidLangInput));
+                    _txtBox.Text = string.Empty;
+                } else {
+                    LoadFollowByUsrName(_txtBox.Text);
+                }
+            }
+        }
+
+        private async void LoadFollowByUsrName(string pUsrId) {
+            if (!string.IsNullOrEmpty(pUsrId)) {
+                GetFollowUserByUsrIdRp _rp = await _repository.GetFollowUserByUsrId(new GetFollowUserByUsrIdRt() { pUsrId = pUsrId });
+
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst.Any()) {
+                        FollowByUsrCName = _rp.wLst.Select(s => s.wCName).FirstOrDefault() ?? "";
+                    } else {
+                        FollowByUsrCName = "";
+                    }
+                }
+            }
+        }
         #endregion Function
     }
 }

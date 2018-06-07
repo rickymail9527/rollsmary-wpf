@@ -17,5 +17,19 @@ namespace RollsMary.Share.Helper.Converters {
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {
             throw new NotImplementedException();
         }
+
+    }
+
+    public class TeamTargetTypeRatioToVisibilityConverter : IValueConverter {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
+            if (value != null && !string.IsNullOrEmpty(value.ToString()) && TeamTargetTypeLst.Options.Where(s => s.Key == value.ToString()).Select(s => s.wDescr).FirstOrDefault() == TeamTargetTypeUnit.Ratio.ToString())
+                return true;
+
+            return false;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {
+            throw new NotImplementedException();
+        }
     }
 }

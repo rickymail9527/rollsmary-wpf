@@ -42,7 +42,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private void BindingLangList() {
             txtPointsExpirationDate.Text = __PointLangList.Where(w => w.wFieldName == "txtPointsExpirationDate").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtCycle.Text = __PointLangList.Where(w => w.wFieldName == "txtCycle").Select(s => s.wValue).FirstOrDefault() ?? "";
-            txtAustralia.Text = __PointLangList.Where(w => w.wFieldName == "txtAustralia").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtExpirationDate.Text = __PointLangList.Where(w => w.wFieldName == "txtExpirationDate").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtBalance.Text = __PointLangList.Where(w => w.wFieldName == "txtBalance").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtUniversal.Text = __PointLangList.Where(w => w.wFieldName == "txtUniversal").Select(s => s.wValue).FirstOrDefault() ?? "";

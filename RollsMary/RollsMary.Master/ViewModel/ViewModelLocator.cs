@@ -43,17 +43,20 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<CompWinLossCompLstViewModel>();
                 SimpleIoc.Default.Register<TeamMemberDtlViewModel>();
                 SimpleIoc.Default.Register<TeamMemberLstViewModel>();
-
                 SimpleIoc.Default.Register<GiftLstViewModel>();
-
                 SimpleIoc.Default.Register<TeamTargetSettingViewModel>();
                 SimpleIoc.Default.Register<SpecialSMSLstViewModel>();
                 SimpleIoc.Default.Register<SpecialSMSEditViewModel>();
                 SimpleIoc.Default.Register<SpecialSMSWorkLstViewModel>();
-
                 SimpleIoc.Default.Register<CompanyPublicIPViewModel>();
-        
+                SimpleIoc.Default.Register<TeamMemberByUsrDtlViewModel>();
+                SimpleIoc.Default.Register<TeamMemberByUsrLstViewModel>();
+				SimpleIoc.Default.Register<SpecialAgentCategoryLstViewModel>();
+				SimpleIoc.Default.Register<SpecialAgentCategoryDtlViewModel>();
 
+                SimpleIoc.Default.Register<CompanyDtlCompanyCoverageViewModel>();
+
+                SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
             } else {
                 SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
                 SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
@@ -88,16 +91,20 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<CompWinLossCompLstViewModel>();
                 SimpleIoc.Default.Register<TeamMemberDtlViewModel>();
                 SimpleIoc.Default.Register<TeamMemberLstViewModel>();
-
                 SimpleIoc.Default.Register<GiftLstViewModel>();
-
                 SimpleIoc.Default.Register<TeamTargetSettingViewModel>();
                 SimpleIoc.Default.Register<SpecialSMSLstViewModel>();
                 SimpleIoc.Default.Register<SpecialSMSEditViewModel>();
                 SimpleIoc.Default.Register<SpecialSMSWorkLstViewModel>();
-
                 SimpleIoc.Default.Register<CompanyPublicIPViewModel>();
-    
+                SimpleIoc.Default.Register<TeamMemberByUsrDtlViewModel>();
+                SimpleIoc.Default.Register<TeamMemberByUsrLstViewModel>();
+				SimpleIoc.Default.Register<SpecialAgentCategoryLstViewModel>();
+				SimpleIoc.Default.Register<SpecialAgentCategoryDtlViewModel>();
+
+                SimpleIoc.Default.Register<CompanyDtlCompanyCoverageViewModel>();
+                
+                SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
             }
 
         }
@@ -202,7 +209,8 @@ namespace RollsMary.Master.ViewModel {
         }
 
         public static RoleFunctionItemViewModel RoleFunctionItem(string pKey) {
-            string _key = Func.Get_RealKey<RoleActionItemViewModel>(pKey);
+            //string _key = Func.Get_RealKey<RoleActionItemViewModel>(pKey);
+            string _key = Func.Get_RealKey<RoleFunctionItemViewModel>(pKey); //fix bug 20180228
             RoleFunctionItemViewModel _vm = ServiceLocator.Current.GetInstance<RoleFunctionItemViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
@@ -365,6 +373,52 @@ namespace RollsMary.Master.ViewModel {
             return _vm;
         }
 
+        public static TeamMemberByUsrDtlViewModel TeamMemberByUsrDtl(string pKey) {
+            string _key = Func.Get_RealKey<TeamMemberByUsrDtlViewModel>(pKey);
+            TeamMemberByUsrDtlViewModel _vm = ServiceLocator.Current.GetInstance<TeamMemberByUsrDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static TeamMemberByUsrLstViewModel TeamMemberByUsrLst(string pKey) {
+            string _key = Func.Get_RealKey<TeamMemberByUsrLstViewModel>(pKey);
+            TeamMemberByUsrLstViewModel _vm = ServiceLocator.Current.GetInstance<TeamMemberByUsrLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+		
+		public static SpecialAgentCategoryLstViewModel SpecialAgentCategoryLst(string pKey) {
+            string _key = Func.Get_RealKey<SpecialAgentCategoryLstViewModel>(pKey);
+            SpecialAgentCategoryLstViewModel _vm = ServiceLocator.Current.GetInstance<SpecialAgentCategoryLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+	
+        public static SpecialAgentCategoryDtlViewModel SpecialAgentCategoryDtl(string pKey) {
+            string _key = Func.Get_RealKey<SpecialAgentCategoryDtlViewModel>(pKey);
+            SpecialAgentCategoryDtlViewModel _vm = ServiceLocator.Current.GetInstance<SpecialAgentCategoryDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+        public static CompanyDtlCompanyCoverageViewModel CompanyDtlCompanyCoverage(string pKey) {
+            string _key = Func.Get_RealKey<CompanyDtlCompanyCoverageViewModel>(pKey);
+            CompanyDtlCompanyCoverageViewModel _vm = ServiceLocator.Current.GetInstance<CompanyDtlCompanyCoverageViewModel>(_key);
+
+            return _vm;
+        }
+
+
+
+        public static CurrencyRateLstBatchViewModel CurrencyRateLstBatch(string pKey) {
+            string _key = Func.Get_RealKey<CurrencyRateLstBatchViewModel>(pKey);
+            CurrencyRateLstBatchViewModel _vm = ServiceLocator.Current.GetInstance<CurrencyRateLstBatchViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Master.Service.IMasterRepository>();
             SimpleIoc.Default.Unregister<AgentCategoryDtlViewModel>();
@@ -399,13 +453,17 @@ namespace RollsMary.Master.ViewModel {
             SimpleIoc.Default.Unregister<CompWinLossCompLstViewModel>();
             SimpleIoc.Default.Unregister<TeamMemberDtlViewModel>();
             SimpleIoc.Default.Unregister<TeamMemberLstViewModel>();
-
             SimpleIoc.Default.Unregister<GiftLstViewModel>();
-
             SimpleIoc.Default.Unregister<TeamTargetSettingViewModel>();
             SimpleIoc.Default.Unregister<SpecialSMSLstViewModel>();
             SimpleIoc.Default.Unregister<SpecialSMSEditViewModel>();
-            SimpleIoc.Default.Unregister<SpecialSMSWorkLstViewModel>();
+            SimpleIoc.Default.Unregister<SpecialSMSWorkLstViewModel>();	
+			SimpleIoc.Default.Unregister<SpecialAgentCategoryDtlViewModel>();
+			SimpleIoc.Default.Register<SpecialAgentCategoryLstViewModel>();
+
+            SimpleIoc.Default.Unregister<CompanyDtlCompanyCoverageViewModel>();
+            SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
+
         }
     }
 }

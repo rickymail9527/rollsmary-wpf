@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="ApiSCDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="WebSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString1" Provider="System.Data.SqlClient" />
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SC.DataContext.ApiSCDataContext" ContextNamespace="RollsMary.WebAPI.SC.DataContext.ApiSCDataContext" Class="ApiSCDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.SC_GetAgentIVR" Method="SC_GetAgentIVR">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="SC_GetAgentIVRResult">
@@ -496,5 +496,102 @@
     <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
     <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.GetCompPerformanceInfo" Method="GetCompPerformanceInfo">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetCompPerformanceInfoResult">
+      <Column Name="wRowNum" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollTableCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollTableAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollTablePercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wRoll_CCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRoll_CAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRoll_CPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wDailyInPlaceTimeCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDailyInPlaceTimeAmt" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wDailyInPlaceTimePercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wAvgWorkingHourCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAvgWorkingHourAmt" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wAvgWorkingHourPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wAgentCntCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCntAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCntPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wRollTranCntCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollTranCntAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollTranCntPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wWinLossCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wWinLossAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLossPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wRollCNYCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollCNYAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollCNYPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wAgentCntCNYCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCntCNYAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCntCNYPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wRollTranCntCNYCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollTranCntCNYAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollTranCntCNYPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wBookingCntCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wBookingCntAmt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wBookingCntPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCompPerformanceInfoOverview" Method="GetCompPerformanceInfoOverview">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetCompPerformanceInfoOverviewResult">
+      <Column Name="wRowNum" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLossRatio" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wRollingLastMth" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRollingPercent" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="wTargetAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SC_SetExpTran" Method="SC_SetExpTran">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRefSysId" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pVoucherNo" Type="System.String" DbType="NVarChar(800)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pDebitDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pExpenseDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pExpType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pUnit" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPrice" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pAmount" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pAmountActual_CRM" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="pExpCategory" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pExpGroup" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pOperateion" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pRefundRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAcsId_In" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pErrCode_In" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg_In" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SC_SetExpTranResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wYear" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="wMonth" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wPeriod" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="wStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SC_GetAgentTelLst" Method="SC_GetAgentTelLst">
+    <Parameter Name="pADAccount" Type="System.String" DbType="VarChar(40)" />
+    <ElementType Name="SC_GetAgentTelLstResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsMDBoss" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
   </Function>
 </Database>

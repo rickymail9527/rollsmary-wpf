@@ -4,28 +4,13 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
-    xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
-    xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
-    xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
-    xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
-    xmlns:ignore="http://www.ignore.com"
-    xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-    xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    xmlns:cduc="clr-namespace:RollsMary.Agent.View.CRMDashboard"
-    xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
-    xmlns:ucChart="clr-namespace:RollsMary.Base.View.UserControls.Chart;assembly=RollsMary.Base"
-    d:DesignHeight="2000"
-    d:DesignWidth="2000"
-    mc:Ignorable="d ignore">
+    xmlns:ucChart="clr-namespace:RollsMary.Base.View.UserControls.Chart;assembly=RollsMary.Base">
     <base:BaseCore.Resources>
 
         <uc:UcBusyCtrl x:Key="BusyCtrl1" />
@@ -40,14 +25,17 @@
             TargetType="ListBoxItem">
             <Setter Property="Width" Value="200" />
         </Style>
-
+        <Style
+                x:Key="ListBoxItemStyle_Currency"
+                BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                TargetType="ListBoxItem">
+            <Setter Property="Width" Value="80" />
+        </Style>
     </base:BaseCore.Resources>
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
                 <ResourceDictionary.MergedDictionaries>
-                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
-                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Buttons.xaml" />
                     <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Agent/CRMCreditSummaryTemplates.xaml" />
                 </ResourceDictionary.MergedDictionaries>
             </ResourceDictionary>
@@ -89,8 +77,19 @@
                                 <StackPanel Orientation="Horizontal" Margin="10">
                                     <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtIOUExpireDate}"/>
                                     <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text=" : "/>
-                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wCreditExpiryDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"  Width="250"/>
-                                    
+                                    <TextBlock Text="{Binding wCreditExpiryDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"  Width="250">
+                                        <TextBlock.Style>
+                                            <Style BasedOn="{StaticResource TextStyle_CRMAgent_Data}" TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding wIsExpireDate}" Value="True">
+                                                        <Setter Property="Foreground" Value="Red"></Setter>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                                
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+
                                 </StackPanel>
 
                             </StackPanel>
@@ -132,7 +131,7 @@
                                     </Button>-->
 
                                     </StackPanel>
-
+                                    
                                     <!--<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                 <base:SearchPanelV2View  DataContext="{Binding SearchPanelCreditVM}" HorizontalAlignment="Center" />
 
@@ -169,7 +168,20 @@
                             </StackPanel>-->
 
                             <!--Group Grid-->
-                            <b:ListViewEx x:Name="lvAgentCreditGroupList" ItemsSource="{Binding AgentSummaryCredit_Summary_UpLv_V2}" Tag="AgentSummaryCredit_Summary_UpLv_V2" SelectedItem="{Binding SelectedAgentSummaryCredit_UpLvl_V2}"
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Label}" Text="{x:Static lang:Lang.txtDisplayCurrency}"/>
+                                <b:ListBoxEx
+                                    DisplayMemberPath="Title"
+                                    ItemContainerStyle="{StaticResource ListBoxItemStyle_Currency}"
+                                    ItemsSource="{x:Static opt:CurrCodeLst.OptionsCurrencyConvert}"
+                                    SelectedValue="{Binding SelectedCurrency}"
+                                    SelectedValuePath="Key"
+                                    Style="{StaticResource ListBoxStyle}"
+                                    />
+                            </StackPanel>
+                            
+                            <b:ListViewEx x:Name="lvAgentCreditGroupList" ItemsSource="{Binding AgentSummaryCredit_Summary_UpLv_V3}" Tag="AgentSummaryCredit_Summary_UpLv_V3" SelectedItem="{Binding SelectedAgentSummaryCredit_UpLvl_V3}"
                                           ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}">
                                 <!--<i:Interaction.Triggers>
                                 <i:EventTrigger EventName="SelectionChanged">
@@ -335,7 +347,7 @@
                             </b:ListViewEx>
 
                             <StackPanel Margin="0,10,0,0">
-                                <ContentPresenter ContentTemplate="{StaticResource CRMAgentSummaryCredit_DetailTemplate}"  Content="{Binding SelectedAgentSummaryCredit_UpLvl_V2}"/>
+                                <ContentPresenter ContentTemplate="{StaticResource CRMAgentSummaryCredit_DetailTemplate}"  Content="{Binding SelectedAgentSummaryCredit_UpLvl_V3}"/>
                             </StackPanel>
 
 

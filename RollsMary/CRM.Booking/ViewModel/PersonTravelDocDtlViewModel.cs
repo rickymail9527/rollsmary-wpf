@@ -216,7 +216,7 @@ namespace CRM.Booking.ViewModel {
                          wPersonRID = PersonTravelResultData.wPersonRID,
                          wIDType = PersonTravelResultData.wIDType,
                          wIDNo = PersonTravelResultData.wIDNo,
-                         wRefRID = PersonTravelResultData.wRefRID,
+                         wRefRID = 0,
                          wIssueAt = PersonTravelResultData.wIssueAt,
                          wEnglishPinyin = string.IsNullOrEmpty(PersonTravelResultData.wEnglishPinyin) ? string.Empty : PersonTravelResultData.wEnglishPinyin,
                          wExpiryDate = wExpiryDate,
@@ -224,13 +224,14 @@ namespace CRM.Booking.ViewModel {
                          wStatus = PersonTravelResultData.wStatus,
                          //wUpdBy = (long)LoginInfo.wUserRid,
                          wUpdBy = base.UpdateUserRid ?? 0,
-                         wUpdDt = DateTime.Now,
+                         wUpdDt = RollsMary.Share.Utils.Now,
                      });
 
                 SetPersonTravelDocRt rt = new SetPersonTravelDocRt();
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
+                rt.bIp = LoginInfo.wCurrentIp;
                 __repository.SetPersonTravelDoc(rt, ParamIn.bActionType);
                 Run_CloseCommand(true);
             } catch (Exception ex) {
@@ -254,10 +255,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void SaveImageData(ref long? pRefId, GetPersonTravelDocListResult getPersonTravelDocResult) {
-            if (getPersonTravelDocResult.wRefRID > 0) {
-                pRefId = getPersonTravelDocResult.wRefRID;
-                return;
-            }
+
             PersonTravelResultData.wFileData = __fileData == null ? null : new System.Data.Linq.Binary(__fileData);
             PersonTravelResultData.wDocExt = FilePath == null ? null : FilePath.Substring(FilePath.IndexOf('.') + 1);
             try {
@@ -282,7 +280,7 @@ namespace CRM.Booking.ViewModel {
                                          wSysRemark = "Test",
                                          //wUpdBy = (long)LoginInfo.wUserRid,
                                          wUpdBy = base.UpdateUserRid ?? 0,
-                                         wUpdDt = DateTime.Now,
+                                         wUpdDt = RollsMary.Share.Utils.Now,
                                      });
 
                             var request = new SetDocumentRt();
@@ -291,14 +289,10 @@ namespace CRM.Booking.ViewModel {
                             request.bUsrId = LoginInfo.wUserId;
                             request.bMainCompNo = LoginInfo.wCompMainNo;
                             request.bActionType = 'I';
+                            request.bIp = LoginInfo.wCurrentIp;
 
                             var response = __repository.SetDocument(request);
-                            pRefId = 0;
-                            //if (response.msg == "OK") {
-                            //    if (response.wRecordCount > 0 && response.wLst != null && response.wLst.Length > 0) {
-                            //        pRefId = response.wLst[0].RowID;
-                            //    }
-                            //}
+
                         }
                     }
 
@@ -335,11 +329,12 @@ namespace CRM.Booking.ViewModel {
         private async void LoadPerson() {
             ObservableCollection<Option> personTravePersons = new ObservableCollection<Option>();
             var request = new GetPersonRt {
-                pwAgentCodeIn = null,
-                pwCName = null,
-                pwRole = null,
-                pwStatus = null,
-                pwLangCd = LoginInfo.wUsrSysLang
+                pAgentCodeIn = null,
+                pCName = null,
+                pRole = null,
+                pStatus = null,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
 
             var response = await __repository.GetPersonAsync(request);
@@ -470,12 +465,13 @@ namespace CRM.Booking.ViewModel {
                         wCategory = "Customer",
                         wStatus = 'T',
                         wUpdBy = base.UpdateUserRid ?? 0,
-                        wUpdDt = DateTime.Now,
+                        wUpdDt = RollsMary.Share.Utils.Now,
                     });
                     rt.pDocumentModel = GetDocumentResultList.ToArray();
                     rt.bUsrId = LoginInfo.wUserId;
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
                     rt.bActionType = 'D';
+                    rt.bIp = LoginInfo.wCurrentIp;
                     var rp = __repository.SetDocument(rt);
                     if (rp.msg.Equals("OK"))
                         SelectedImageList.Remove(param);
@@ -582,7 +578,8 @@ namespace CRM.Booking.ViewModel {
         public void LoadImage(long RefID) {
             var request = new GetDocumentByRowIDRt() {
                 pRowID = RefID,
-                pAgentCodeIn = PersonTravelResultData.wAgentCodeIn
+                pAgentCodeIn = PersonTravelResultData.wAgentCodeIn,
+                bIp = LoginInfo.wCurrentIp
             };
 
             var response = __repository.GetDocumentByRowID(request);

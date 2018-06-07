@@ -35,7 +35,7 @@ AS
                                 pd.wClientTicketNo
                        FROM     dbo.ePassengerDetails pd
                                 LEFT JOIN mPerson p ON p.RowID = pd.wPersonRid
-                       WHERE    pd.wBookingRid = @pBookingRid
+                       WHERE    pd.wBookingRid = @pBookingRid AND pd.wStatus='A'
                      ),
                 cteAdditionExpensesData
                   AS ( SELECT   ae.wCurrcode ,
@@ -96,6 +96,13 @@ AS
                     b.wDebitCustomerRid ,
                     b.wReqDepartment ,
                     b.wReqUserRid ,
+                    CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
+                                                                     ELSE u_req.wCName
+                                                                END
+                         ELSE CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
+                                   ELSE u_crt.wCName
+                              END
+                    END AS wReqByName ,
                     b.wAsstBooker ,
                     b.wAssBookerTel ,
                     b.wDebitDt ,
@@ -106,6 +113,9 @@ AS
                     b.wCancelDt ,
                     b.wTravePkgRid ,
                     b.wReqAgentCodeIn ,
+                    b.wCoordinator,
+                    b.wUser,
+                    b.wIsUser,
                     CASE WHEN @pLangCd = 'en-gb' THEN a_r.wEName
                          ELSE a_r.wCName
                     END AS wReqAgentName ,
@@ -145,12 +155,15 @@ AS
                     ae_cancel.wExpAmt AS wCancelHandlingFee ,
                     ae_change.wExpAmt AS wChangeHandlingFee ,
                     ae_wait.wExpAmt AS wWaitHandlingFee ,
-                    scc.wTel AS wServiceCounterTel ,
+                    ( CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
+                                                                       ELSE ''
+                                                                  END
+                           ELSE scc.wTel
+                      END ) AS wServiceCounterTel ,
                     sc.wSMSName AS wServiceCounterName
             FROM    dbo.eBookingAirTicket bat
                     LEFT JOIN CRM.dbo.eBooking b ON bat.wBookingRid = b.RowID
-                    INNER JOIN CRM.dbo.eAirTicketRouteDtl atrd ON bat.RowID = atrd.wTypeRid
-                                                                  AND atrd.wType = 'AIRTICKET'
+                    INNER JOIN CRM.dbo.eAirTicketRouteDtl atrd ON bat.RowID = atrd.wTypeRid AND atrd.wType = 'AIRTICKET' AND atrd.wStatus = 'A'
 					--LEFT JOIN mAirport a_dep ON a_dep.RowID = atrd.wDepartureAirport
 					--LEFT JOIN mAirport a_arr ON a_arr.RowID = atrd.wArrivalAirport
                     LEFT JOIN mAirport a_dep ON a_dep.RowID = atrd.wDepartureAirportRid
@@ -160,6 +173,7 @@ AS
                     LEFT JOIN CRM.dbo.mTicketCollectionPoint tcp ON tcp.wCode = tc.wTicCollPoint
                     LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = b.wUpdBy
                     LEFT JOIN RollsMary.dbo.mUsr u_crt ON u_crt.RowID = b.wCrtBy
+                    LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
                     LEFT JOIN RollsMary.dbo.mAgent a_r ON a_r.wAgentCodeIn = b.wReqAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_d ON a_d.wAgentCodeIn = b.wDebitAgentCodeIn
                     LEFT JOIN RollsMary.dbo.mAgent a_a ON a_a.wAgentCodeIn = b.wApprovalAgentCodeIn
@@ -168,10 +182,10 @@ AS
                     LEFT JOIN CRM.dbo.mServiceCounterContact scc ON scc.wSeriverCounterRid = sc.RowID
                                                                     AND scc.wContactType = 'CSSMS'
                     LEFT JOIN cteAdditionExpensesData ae_cancel ON ae_cancel.wExpenseSubtype = @sCancelTicketFeeRid
-                                                                    AND ae_cancel.wBookingRid = @pBookingRid
+                                                                   AND ae_cancel.wBookingRid = @pBookingRid
                     LEFT JOIN cteAdditionExpensesData ae_change ON ae_change.wExpenseSubtype = @sChangeTicketFeeRid
-                                                                    AND ae_change.wBookingRid = @pBookingRid
+                                                                   AND ae_change.wBookingRid = @pBookingRid
                     LEFT JOIN cteAdditionExpensesData ae_wait ON ae_wait.wExpenseSubtype = @sWaitTicketFeeRid
-                                                                   AND ae_wait.wBookingRid = @pBookingRid
+                                                                 AND ae_wait.wBookingRid = @pBookingRid
             WHERE   b.RowID = @pBookingRid;
     END;

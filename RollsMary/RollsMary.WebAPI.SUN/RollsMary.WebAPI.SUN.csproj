@@ -114,70 +114,6 @@
       <LastGenOutput>SUN.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </Content>
-    <None Include="Service References\ReportService\ReportService.wsdl" />
-    <None Include="Service References\ReportService\ReportService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService10.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService11.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService6.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService7.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ReportService\ReportService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GenAccessTokenRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GetActiveRptRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GetCompNameList_ByCompNoListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GetExcelExportRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GetParamListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GetReportAccountingOptLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GetReportGrpListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.GetReportListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ReportService\RollsMary.WebAPI.SUN.ReportService.OPDB_GetReportOperateCompOptLst_REPORTRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -188,13 +124,6 @@
   <ItemGroup>
     <Content Include="Global.asax" />
     <Content Include="Project_Readme.html" />
-    <None Include="Service References\ReportService\ReportService.disco" />
-    <None Include="Service References\ReportService\configuration91.svcinfo" />
-    <None Include="Service References\ReportService\configuration.svcinfo" />
-    <None Include="Service References\ReportService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -270,13 +199,6 @@
     <Compile Include="Models\RequestModels\SUN_ShareRollingRankRt.cs" />
     <Compile Include="NamespaceHttpControllerSelector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Service References\ReportService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
-    <Compile Include="Service\AcsUtils.cs" />
-    <Compile Include="Service\ReportRepository.cs" />
     <Compile Include="SystemClass\WebApiLogHandler.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -319,7 +241,7 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadataStorage Include="Service References\ReportService\" />
+    <Folder Include="Service\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

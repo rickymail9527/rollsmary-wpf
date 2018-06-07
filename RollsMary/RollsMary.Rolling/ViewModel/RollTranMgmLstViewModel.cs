@@ -143,6 +143,17 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private List<CurrencyModel> _SettleCurrCodeList;
+        public List<CurrencyModel> SettleCurrCodeList {
+            get {
+                return _SettleCurrCodeList;
+            }
+
+            set {
+                Set(() => SettleCurrCodeList, ref _SettleCurrCodeList, value);
+            }
+        }
+
         private ObservableCollection<RollSourceModel> _IOUSourceOptList = new ObservableCollection<RollSourceModel>(RollSource.Options_RollSource_All);
         public ObservableCollection<RollSourceModel> IOUSourceOptList {
             get { return _IOUSourceOptList; }
@@ -156,6 +167,10 @@ namespace RollsMary.Rolling.ViewModel {
                 Set(() => wRollSource, ref _wRollSource, value);
             }
         }
+
+        private string __HideColumns = "";
+
+        public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
 
         private string _wIOURef = "";
         public string wIOURef {
@@ -191,6 +206,12 @@ namespace RollsMary.Rolling.ViewModel {
         private Visibility __PanelNormVisibility = Visibility.Visible;
         public Visibility PanelNormVisibility { get { return __PanelNormVisibility; } set { Set(() => PanelNormVisibility, ref __PanelNormVisibility, value); } }
 
+        private Visibility _VisSettleCurrCode = Visibility.Collapsed;
+        public Visibility VisSettleCurrCode {
+            get { return _VisSettleCurrCode; }
+            set { Set(() => VisSettleCurrCode, ref _VisSettleCurrCode, value); }
+        }
+
         protected bool __IsRollTranBusy;
         public bool IsRollTranBusy { get { return __IsRollTranBusy; } set { Set(() => IsRollTranBusy, ref __IsRollTranBusy, value); } }
 
@@ -220,6 +241,7 @@ namespace RollsMary.Rolling.ViewModel {
             }
             set {
                 Set(() => wRollCombo, ref _wRollCombo, value);
+                RaisePropertyChanged("SettleCurrCodeList");
             }
         }
 
@@ -256,6 +278,10 @@ namespace RollsMary.Rolling.ViewModel {
             LoadCurrencyAndChip();
 
             PanelPlayTypeVisibility = SysInfo.IsAllSelectRollModeComp() ? Visibility.Visible : Visibility.Collapsed;
+            string _enableSettleCurrCode = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N";
+            string[] _enableSettleCurrCodeList = string.IsNullOrEmpty(_enableSettleCurrCode) ? new string[] { } : _enableSettleCurrCode.Split(',');
+            VisSettleCurrCode = !_enableSettleCurrCodeList.Any(x => x == LoginInfo.wLocation.ToString()) ? Visibility.Visible : Visibility.Collapsed;
+            HideColumns = VisSettleCurrCode == Visibility.Visible ? "" : "6";
             //PanelRollChipOptVisibility = SysInfo.IsManilaComp() ? Visibility.Visible : Visibility.Collapsed;
             //ChipCodeEnabled = SysInfo.IsManilaComp() ? false : true;
             //CurrCodeEnabled = SysInfo.IsManilaComp() ? false : true;
@@ -278,6 +304,8 @@ namespace RollsMary.Rolling.ViewModel {
             }
             PrintQRCode = _allowQRScan == "Y";
 
+            SettleCurrCodeList = SysInfo.CurrencyList;
+
             base.Preload();
         }
 
@@ -296,6 +324,7 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         public override void Run_SearchCommand() {
+            SearchStr_Org = _spvm.GetSearchStr();
             //LoadData();
             __ucPagerVM.PageNum = 1;
             base.Run_SearchCommand();
@@ -404,6 +433,15 @@ namespace RollsMary.Rolling.ViewModel {
                 var values = value.Split('|');
                 SelectedRollTranDtl.wChipCode = values[0];
                 SelectedRollTranDtl.wCurrCode = values[1];
+
+                //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+
+                if (SysInfo.RollCombo != null && !string.IsNullOrEmpty(wRollCombo)) {
+                    string[] wSettleCurrCodeList = SysInfo.RollCombo.Where(r => r.wRollCombo == wRollCombo).FirstOrDefault().wSettleCurrCode.Split(',');
+                    SettleCurrCodeList = SysInfo.CurrencyList.Where(x => wSettleCurrCodeList.Contains(x.wCurrCode)).ToList();
+                    RaisePropertyChanged("SettleCurrCodeList");
+                }
+
             }
         }
 
@@ -502,7 +540,11 @@ namespace RollsMary.Rolling.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
                     break;
             }
         }
@@ -589,6 +631,7 @@ namespace RollsMary.Rolling.ViewModel {
                 _data.wUpdDt = DateTime.UtcNow.AddHours(8);
                 _data.wIOURefNo = wIOURef;
                 _data.wRollSource = wRollSource;
+                _data.wSettleCurrCode = VisSettleCurrCode == Visibility.Visible ? _data.wSettleCurrCode : _data.wCurrCode;
 
                 string _rtn = await _repository.SetRollingTranDtlUpd(new List<GetRollTranDtlForUpdateResult>() { _data });
                 if (_rtn == "OK") {

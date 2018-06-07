@@ -67,7 +67,8 @@ namespace CRM.Agent.ViewModel {
             //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            LoadAlterationOfShareData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadAlterationOfShareData();
             base.Preload();
         }
 
@@ -75,11 +76,8 @@ namespace CRM.Agent.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            LoadAlterationOfShareData();
-            //Run_Base_Command(CommandLst.SearchCommand);
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -91,6 +89,7 @@ namespace CRM.Agent.ViewModel {
         }
 
         public override void Run_SearchCommand() {
+            SearchStr_Org = __spvm.GetSearchStr();
             LoadAlterationOfShareData();
             base.Run_SearchCommand();
         }
@@ -98,8 +97,7 @@ namespace CRM.Agent.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = AlterationOfShareResult, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ALTERATIONOFSHAREDTL };
             CreatePopup(typeof(AlterationOfShareDtlView), "", _param, true, ActionType.UPDATE);
-            LoadAlterationOfShareData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -156,7 +154,7 @@ namespace CRM.Agent.ViewModel {
                         wUpdBy = (long)LoginInfo.wUserRid,
                         wStatus = 'T',
                     });
-                SetAlterationOfShareRt rt = new SetAlterationOfShareRt();
+                SetAlterationOfShareRt rt = new SetAlterationOfShareRt() { bIp = LoginInfo.wCurrentIp };
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetAlterationOfShare(rt, ActionType.DELETE);
@@ -212,7 +210,8 @@ namespace CRM.Agent.ViewModel {
                     pStatus = Convert.ToChar(string.IsNullOrEmpty(__spvm.UcList1VM.Key) ? "" : __spvm.UcList1VM.Key),
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
-                    bLangCd = LoginInfo.wUsrSysLang
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetAlterationOfShareRp _u = __repository.GetAlterationOfShare(_rt);
 
@@ -332,11 +331,16 @@ namespace CRM.Agent.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadAlterationOfShareData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+
+                        LoadAlterationOfShareData();
+                    }
                     break;
             }
         }
-        
+
 
         private void LoadStatus() {
             IsBusy = true;

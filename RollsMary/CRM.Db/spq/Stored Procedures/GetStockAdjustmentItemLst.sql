@@ -16,12 +16,13 @@ AS
 
         WITH    ctePurchaseDtl
                   AS ( SELECT   pd.wPurchaseRid ,
-                                pd.wUnitCost * pd.wCurrRate AS wUnitCostHKD
+                                MAX(pd.wUnitCost * pd.wCurrRate) AS wUnitCostHKD
                        FROM     dbo.ePurchaseDtl pd
                                 INNER JOIN dbo.eStockAdjustmentDtl sad ON sad.wItemRid = pd.wItemRid
                                 INNER JOIN dbo.eStockAdjustmentItem sai ON sai.wStockAdjustmentDtlRid = sad.RowID
                                                                            AND sai.wPurchaseRid = pd.wPurchaseRid
                        WHERE    sad.RowID = @pStockAdjustmentDtlRid
+                       GROUP BY pd.wPurchaseRid
                      ),
                 cteData
                   AS ( SELECT   sai_t.RowID ,

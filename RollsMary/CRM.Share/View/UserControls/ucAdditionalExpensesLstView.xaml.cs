@@ -5,9 +5,9 @@ namespace CRM.Share.View.UserControls {
     /// <summary>
     /// Interaction logic for ucAdditionalExpensesLstView.xaml
     /// </summary>
-    public partial class ucAdditionalExpensesLstView : BaseCore {
+    public partial class UcAdditionalExpensesLstView : BaseCore {
 
-        public ucAdditionalExpensesLstView() {
+        public UcAdditionalExpensesLstView() {
             InitializeComponent();
         }
     }

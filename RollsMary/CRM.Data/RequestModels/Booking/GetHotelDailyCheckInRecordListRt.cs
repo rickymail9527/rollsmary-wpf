@@ -41,6 +41,10 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public string pLangCd { get; set; }
+        [DataMember]
+        public string pRoomStartDt { get; set; }
+        [DataMember]
+        public string pRoomEndDt { get; set; }
     }
 
 }

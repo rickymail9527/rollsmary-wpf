@@ -269,12 +269,16 @@ namespace CRM.Master.ViewModel {
                      });
 
                 SetHotelRoomRt rt = new SetHotelRoomRt();
-
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
-                __repository.SetHotelRoom(rt, ParamIn.bActionType);
-                Run_CloseCommand();
+                var _rp = __repository.SetHotelRoom(rt, ParamIn.bActionType);
+                if (_rp?.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel Room Name Setting", ParamIn.bActionType.ToString(), _rp.msg));
+                } else {
+                    Run_CloseCommand();
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel Room Name Setting", ParamIn.bActionType.ToString(), ex.Message));
             } finally {
@@ -309,6 +313,7 @@ namespace CRM.Master.ViewModel {
                         wStatus = 'T',
                     });
                 SetHotelRoomRt rt = new SetHotelRoomRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 __repository.SetHotelRoom(rt, ActionType.DELETE);
@@ -352,7 +357,8 @@ namespace CRM.Master.ViewModel {
                 pStatus = 'A',
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = 1,
-                bPageSize = 999
+                bPageSize = 999,
+                bIp = LoginInfo.wCurrentIp
             };
             GetHotelRp _rp = await __repository.GetHotelAsync(_rt);
 

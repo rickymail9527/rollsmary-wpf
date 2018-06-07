@@ -1,6 +1,7 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
 using CRM.Master.View;
+using CRM.Share.Global.OptionLst;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -75,7 +76,8 @@ namespace CRM.Master.ViewModel {
             Set_CommandEnable(CommandLst.SaveCommand, false);
 
             GetFilterResult(true);
-            LoadAirportData();
+            //LoadAirportData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -101,12 +103,9 @@ namespace CRM.Master.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
+            __spvm?.Reset();
 
-            GetFilterResult(true);
-            LoadAirportData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -116,6 +115,7 @@ namespace CRM.Master.ViewModel {
             SearchStr = __spvm.GetSearchStr();
 
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadAirportData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -124,9 +124,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = AirportData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.AIRPORTDTL };
             CreatePopup(typeof(AirportDtlView), "", _param, true, ActionType.UPDATE);
-            LoadAirportData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -180,15 +178,24 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetAirportRt rt = new SetAirportRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
-                __repository.SetAirport(rt, ActionType.DELETE);
+                var _rp = __repository.SetAirport(rt, ActionType.DELETE);
+                if (_rp?.msg == "OK") {
+                    //机场更新 static AirportList 要重新Load 更新 AirportList
+                    AirportLst.ClearAirportLst();
+                    ShowMessage(DialogType.Information, string.Format("{0} - {1}", "Airport Delete", Lang.global_msgDelSuccess));
+                    LoadAirportData();
+                } else {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Airport Delete", _rp?.msg));
+                }
+
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Airport Delete", ex.Message));
             } finally {
                 IsBusy = false;
             }
-            LoadAirportData();
         }
 
 
@@ -230,7 +237,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = __statusKey,
                     pLangcd = LoginInfo.wUsrSysLang,
                     bPageNum = __UcPagerVM.PageNum,
-                    bPageSize = __UcPagerVM.PageSize
+                    bPageSize = __UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetAirportRp _u = await __repository.GetAirportAsync(_rt);
 
@@ -405,7 +413,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadAirportData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadAirportData();
+                    }
+
                     break;
             }
         }

@@ -3,33 +3,19 @@ using RollsMary.Share.Helper;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Xml.Linq;
-using RollsMary.Share.Global.OptionLst;
 
 namespace RollsMary.WebAPI.SUN.Models {
 
 
 
-    public class GetAgentSummaryRt
-    {
+    public class GetAgentSummaryRt {
         [JsonProperty(PropertyName = "agent_codein")]
         public string pAgentCodeIn { get; set; }
         [JsonProperty(PropertyName = "yearmth")]
         public string pYearMth { get; set; }
+        [JsonProperty(PropertyName = "type")]
+        public string pType { get; set; } //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -108,6 +94,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         // public decimal freeze_marker_sub { get; set; }
         public decimal rolling_instant_self { get; set; }
         public decimal rolling_instant_sub { get; set; }
+
+        //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+        public string type { get; set; }
     }
 
     //1.3   Get Agent Rolling Detail (戶口概況- 轉碼明細) 
@@ -135,6 +124,10 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string currency_code { get; set; }
         public string currency_name { get; set; }
         public decimal amount { get; set; }
+        //2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+        public string type { get; set; }
+        //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
+        public string roll_type { get; set; }
     }
     // 1.5 Agent Card Balance  (戶口結餘)
     public class AgentCardBalLst : WsMsg {
@@ -199,6 +192,7 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class AgentExpenseDetail {
         public DateTime? process_time { get; set; }
         public string customer_Name { get; set; }
+        public string exp_type { get; set; }
 
         public string company_no_TT { get; set; }
         public int? company_no { get; set; }
@@ -282,7 +276,7 @@ namespace RollsMary.WebAPI.SUN.Models {
     }
     public class AgentBFSummaryExp {
         public string period { get; set; }
-
+        public string exp_type { get; set; }
         public string company_no_TT { get; set; }
         public int? company_no { get; set; }
         public string company_name { get; set; }
@@ -386,6 +380,14 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal rolling { get; set; }
         public decimal win_loss { get; set; }
         public decimal expense { get; set; }
+        // 還原 20180313 API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示
+        ////API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224
+        //public decimal shareNetPoint { get; set; }
+        ////API(OP#11788) 積分消費分拆卡消費和加入八折邏輯顯示 20180224
+        //public decimal nonShareNetPoint { get; set; }
+
+        //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+        public string type { get; set; }
     }
 
     // 1.14   Get Agent Marker In HKD (戶口總貸款-折算成HKD)
@@ -422,6 +424,10 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string agent_codein { get; set; }
         public string currency_code { get; set; }
         public decimal net_point { get; set; }
+
+        //20180516 OP#18500 API 1.15 GetAgentNetPointInHKD 加兩個return 1. 共用積分餘額 [share_point_remain] 2. 永利積分餘額 [nonshare_point_remain] [branch: GZ-LitterTask]
+        public decimal share_point_remain { get; set; }
+        public decimal nonshare_point_remain { get; set; }
     }
     // 1.16  Get CHIPI Detail (存單明細)
     public class CHIPIDtlLst : WsMsg {
@@ -656,6 +662,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string cage_code_in_TT { get; set; }
         public string cage_code_in { get; set; }
         public string cage_name { get; set; }
+        //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+        public string type { get; set; }
     }
 
 
@@ -1092,6 +1100,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string agent_name { get; set; }
         public string currency_code_TT { get; set; }
         public string currency_code { get; set; }
+        //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+        public string type { get; set; }
         public decimal amount { get; set; }
         public DateTime? latest_transaction_datetime { get; set; }
     }
@@ -1229,6 +1239,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public int month { get; set; }
         public string currency_code_TT { get; set; }
         public string currency_code { get; set; }
+        //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+        public string type { get; set; }
         public decimal rolling { get; set; }
     }
 
@@ -1355,6 +1367,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string agent_name { get; set; }
         public string currency_code_TT { get; set; }
         public string currency_code { get; set; }
+        //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
+        public string type { get; set; }
+
         public decimal rolling { get; set; }
         public decimal win_loss { get; set; }
         public DateTime? checkin_time { get; set; }
@@ -1363,6 +1378,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string cage_code_in_TT { get; set; }
         public string cage_code_in { get; set; }
         public string cage_name { get; set; }
+        public string roll_type { get; set; }  //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
     }
     // 9.3  Get Sub Agent IOU Summary (下線管理-貸款概覽/營運概覽/海外概覽)
     public class IOUSummaryLst : WsMsg {

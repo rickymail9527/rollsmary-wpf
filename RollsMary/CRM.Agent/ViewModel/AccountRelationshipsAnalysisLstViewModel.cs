@@ -5,6 +5,7 @@ using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -42,7 +43,8 @@ namespace CRM.Agent.ViewModel {
             __repository = pRepository;
         }
         public override void Preload() {
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadData();
             base.Preload();
         }
 
@@ -110,11 +112,8 @@ namespace CRM.Agent.ViewModel {
 
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-                __spvm.UcDateVM.wDate = null;
-            }
-            LoadData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -139,7 +138,11 @@ namespace CRM.Agent.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
                     break;
             }
         }
@@ -199,6 +202,7 @@ namespace CRM.Agent.ViewModel {
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
             LoadData();
             base.Run_SearchCommand();
         }
@@ -233,6 +237,8 @@ namespace CRM.Agent.ViewModel {
                 GetAccountRelationshipAnalysisLstRt _rt = new GetAccountRelationshipAnalysisLstRt() {
                     bPageNum = __UcPagerVM.PageNum,
                     bPageSize = __UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
+
                 };
 
                 if (__spvm.UcAgentCodeVM.AgentData != null) {

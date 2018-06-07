@@ -1,8 +1,6 @@
-﻿using CRM.Other.Helper;
-using CRM.Other.OtherService;
+﻿using CRM.Other.OtherService;
 using CRM.Other.Service;
 using CRM.Other.View;
-using CRM.Share.Global;
 using CRM.Share.ShareService;
 using CRM.Share.ViewModel.UserControls;
 using GalaSoft.MvvmLight.Command;
@@ -108,7 +106,7 @@ namespace CRM.Other.ViewModel {
         private UcTaskSheetLstViewModel __ucTaskSheetLstViewModel;
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
             get {
-                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(new Share.Service.ShareRepository()));
+                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel());
             }
         }
 
@@ -193,6 +191,7 @@ namespace CRM.Other.ViewModel {
                 }
                 if (string.IsNullOrEmpty(ComplaintResultData.wReceivedLocation) && __selectedReceivedStaff != null) {
                     CRM.Other.OtherService.GetCompByUserRidRt _rt = new CRM.Other.OtherService.GetCompByUserRidRt();
+                    _rt.bIp = LoginInfo.wCurrentIp;
                     _rt.pUserRid = __selectedReceivedStaff.RowID;
                     _rt.pLangCd = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? "en-us" : LoginInfo.wUsrSysLang;
                     CRM.Other.OtherService.GetCompByUserRidRp _rp = _repository.GetCompByUserRid(_rt);
@@ -260,7 +259,7 @@ namespace CRM.Other.ViewModel {
                 Set(() => wReceivedDepartment, ref __wReceivedDepartment, value);
                 if (!IsUpdate) {
                     if (!string.IsNullOrEmpty(__wReceivedDepartment)) {
-                        var tempReceivedMUsersLists = Common.GetUsers_ByDept(__wReceivedDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wReceivedDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                        var tempReceivedMUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wReceivedDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wReceivedDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
                         if (tempReceivedMUsersLists != null && tempReceivedMUsersLists.Count > 0) {
                             ReceivedStaffLst = tempReceivedMUsersLists;
                             __tmpReceivedStaffLst = ReceivedStaffLst.Select(s => s).ToList();
@@ -273,7 +272,7 @@ namespace CRM.Other.ViewModel {
                     }
                 }
                 if (!string.IsNullOrEmpty(__wReceivedDepartment)) {
-                    var pReceivedMUsersLists = Common.GetUsers_ByDept(__wReceivedDepartment, "ACTIVE", LoginInfo.wUsrSysLang);  //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wReceivedDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                    var pReceivedMUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wReceivedDepartment, "ACTIVE", LoginInfo.wUsrSysLang);  //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wReceivedDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
                     if (pReceivedMUsersLists != null && pReceivedMUsersLists.Count() > 0) {
                         ReceivedStaffLst = pReceivedMUsersLists;
                         __tmpReceivedStaffLst = ReceivedStaffLst.Select(s => s).ToList();
@@ -361,6 +360,7 @@ namespace CRM.Other.ViewModel {
                 }
                 if (string.IsNullOrEmpty(ComplaintResultData.wComplainLocation) && __selectedComplainStaff != null) {
                     CRM.Other.OtherService.GetCompByUserRidRt _rt = new CRM.Other.OtherService.GetCompByUserRidRt();
+                    _rt.bIp = LoginInfo.wCurrentIp;
                     _rt.pUserRid = __selectedComplainStaff.RowID;
                     _rt.pLangCd = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? "en-us" : LoginInfo.wUsrSysLang;
                     CRM.Other.OtherService.GetCompByUserRidRp _rp = _repository.GetCompByUserRid(_rt);
@@ -411,7 +411,7 @@ namespace CRM.Other.ViewModel {
                 Set(() => wComplainDepartment, ref __wComplainDepartment, value);
                 if (!IsUpdate) {
                     if (!string.IsNullOrEmpty(__wComplainDepartment)) {
-                        var tempComplainMUsersLists = Common.GetUsers_ByDept(__wComplainDepartment, "ACTIVE", LoginInfo.wUsrSysLang);//_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wComplainDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                        var tempComplainMUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wComplainDepartment, "ACTIVE", LoginInfo.wUsrSysLang);//_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wComplainDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
                         if (tempComplainMUsersLists != null && tempComplainMUsersLists.Count() > 0) {
                             ComplainStaffLst = tempComplainMUsersLists;
                             __tmpComplainStaffLst = ComplainStaffLst.Select(s => s).ToList();
@@ -424,7 +424,7 @@ namespace CRM.Other.ViewModel {
                     }
                 }
                 if (!string.IsNullOrEmpty(__wComplainDepartment)) {
-                    var pComplainMUsersLists = Common.GetUsers_ByDept(__wComplainDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wComplainDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
+                    var pComplainMUsersLists = CRM.Share.Global.OptionLst.UserLst.GetUsers_ByDept(__wComplainDepartment, "ACTIVE", LoginInfo.wUsrSysLang); //_repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wComplainDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang });
                     if (pComplainMUsersLists != null && pComplainMUsersLists.Count() > 0) {
                         ComplainStaffLst = pComplainMUsersLists;
                         __tmpComplainStaffLst = ComplainStaffLst.Select(s => s).ToList();
@@ -580,6 +580,7 @@ namespace CRM.Other.ViewModel {
                 //Load when using control
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM.IncludeTerminate = "I";
                     _UcAgentVM.PropertyChanged += _UcAgentVM_PropertyChanged;
                 }
                 return _UcAgentVM;
@@ -594,11 +595,12 @@ namespace CRM.Other.ViewModel {
                 if (_UcAgentVM.AgentData != null) {
                     GetAgentAuthList_ByAgentCodeRp _rp = _repository.GetAgentAuthList_ByAgentCode(new GetAgentAuthList_ByAgentCodeRt() {
                         pAgentCode = _UcAgentVM.AgentData.wAgentCode_Old,
-                        bLangCd = LoginInfo.wUsrSysLang
+                        bLangCd = LoginInfo.wUsrSysLang,
+                        bIp = LoginInfo.wCurrentIp
                     });
                     if (_rp != null && _rp.wRecordCount > 0 && _rp.wLst.Count() > 0) {
                         GetAgentAuthList_ByAgentCode_OtherResult _rtn = _rp.wLst.Where(q => q.wAuthIdentity.ToUpper() == "OWNER").FirstOrDefault();
-                        if (_rp.wRecordCount > 0) {
+                        if (_rp.wRecordCount > 0 && _rtn != null) {
                             ComplaintResultData.wComplainantName = _rtn.wCName;
                             ComplaintResultData.wComplainantNickname = _rtn.wNickName;
                             ComplaintResultData.wComplainantTitle = Lang.global_AuthIdentityOWNER;
@@ -662,10 +664,6 @@ namespace CRM.Other.ViewModel {
         }
 
         public override void Preload() {
-            //Convert GetComplaint_MasterResult to GetComplaintResult, which come from worklog
-            if (ParamIn.bActionType == ActionType.UPDATE && ParamIn.bPageActionType?.Equals("WorkLogLst") == true)
-                ParamIn.bData = Utils.CopyTo<object, GetComplaintResult>(ParamIn.bData);
-
             Set_CommandEnable(CommandLst.SearchCommand, false);
             //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);
@@ -704,6 +702,7 @@ namespace CRM.Other.ViewModel {
                 }
                 SelectedStatus = 'A';
                 ComplaintResultData.wContent = "";
+                ComplaintResultData.wIntroduction = "";
                 ComplaintResultData.wTranDt = DateTime.UtcNow.AddHours(8);
                 ComplaintResultData.wComplainantNickname = "";
 
@@ -730,7 +729,8 @@ namespace CRM.Other.ViewModel {
             try {
 
                 GetComplaintRt _rt = new GetComplaintRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetComplaintRp _u = _repository.GetComplaint(_rt);
                 if (_u.msg == "OK") {
@@ -870,6 +870,12 @@ namespace CRM.Other.ViewModel {
             } else if (string.IsNullOrEmpty(ComplaintResultData.wComplainLocation)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wComplainLocation)));
                 return false;
+            } else if (string.IsNullOrWhiteSpace(ComplaintResultData.wIntroduction)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wIntro));
+                return false;
+            } else if (ComplaintResultData.wTranDt == DateTime.MinValue) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtDateAndTime));
+                return false;
             }
             return base.Before_SaveCommand();
         }
@@ -966,6 +972,7 @@ namespace CRM.Other.ViewModel {
                 SetComplaintRt _rt = new SetComplaintRt();
                 GetComplaintResult[] _lst = new GetComplaintResult[1];
                 _lst[0] = ComplaintResultData;
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = _lst;
                 SetComplaintRp _rp = _repository.SetComplaint(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {
@@ -998,7 +1005,8 @@ namespace CRM.Other.ViewModel {
                             pStatus = ' ',
                             pLangCd = LoginInfo.wUsrSysLang,
                             pPageSize = 99999,
-                            pPageNum = 1
+                            pPageNum = 1,
+                            bIp = LoginInfo.wCurrentIp
                         };
                         GetComplaintFollowLstRp _u = await _repository.GetComplaintFollowLstAsync(_rt);
                         if (_u.msg == "OK") {
@@ -1046,7 +1054,7 @@ namespace CRM.Other.ViewModel {
                 string _processType = "OTHER_COMPLAINT";
 
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetProcessLstRp _rp = _repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType });
+                GetProcessLstRp _rp = _repository.GetProcessLst(new GetProcessLstRt() { pScopeType = _scopeType, pProcessType = _processType, bIp = LoginInfo.wCurrentIp });
 
                 // add current status
                 //_lst.Add(new Option { Title = RollsMary.Share.Utils.GetLangByKey(_processType + "_" + SelectedComplaintStatus), Key = SelectedComplaintStatus });

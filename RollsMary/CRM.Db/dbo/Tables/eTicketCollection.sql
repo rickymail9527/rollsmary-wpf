@@ -18,3 +18,10 @@
 
 
 
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eTicketCollection_01]
+    ON [dbo].[eTicketCollection]([wBookingRid] ASC);
+

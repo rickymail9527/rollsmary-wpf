@@ -7,8 +7,11 @@
     [wCrtDt]           DATETIME2 (7) NOT NULL,
     [wUpdBy]           BIGINT        NOT NULL,
     [wUpdDt]           DATETIME2 (7) NOT NULL,
-    CONSTRAINT [PK_eCashTransferDtl] PRIMARY KEY CLUSTERED ([RowID] ASC)
+    CONSTRAINT [PK_eCashTransferDtl] PRIMARY KEY CLUSTERED ([RowID] ASC),
+    CONSTRAINT [FK_eCashTransferDtl_eCashTransfer] FOREIGN KEY ([wCashTransferRid]) REFERENCES [dbo].[eCashTransfer] ([RowID])
 );
+
+
 
 
 

@@ -268,8 +268,8 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <!--跟進日期-->
-                                <GridViewColumn Header="{x:Static lang:Lang.txtFollowDate}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
+                                <!--跟進日期  2018-05-23 OP#18517-->
+                                <GridViewColumn Header="{x:Static lang:Lang.wLatestContactDT}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
                                 <!--狀態-->
                                 <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                     <GridViewColumn.CellTemplate>
@@ -378,8 +378,8 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <!--跟進日期-->
-                                <GridViewColumn Header="{x:Static lang:Lang.txtFollowDate}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
+                                <!--跟進日期 2018-05-23 OP#18517-->
+                                <GridViewColumn Header="{x:Static lang:Lang.wLatestContactDT}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
                                 <!--狀態-->
                                 <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                     <GridViewColumn.CellTemplate>
@@ -488,8 +488,8 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <!--跟進日期-->
-                                <GridViewColumn Header="{x:Static lang:Lang.txtFollowDate}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
+                                <!--跟進日期 2018-05-23 OP#18517-->
+                                <GridViewColumn Header="{x:Static lang:Lang.wLatestContactDT}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
                                 <!--狀態-->
                                 <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                     <GridViewColumn.CellTemplate>
@@ -598,8 +598,8 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <!--跟進日期-->
-                                <GridViewColumn Header="{x:Static lang:Lang.txtFollowDate}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
+                                <!--跟進日期 2018-05-23  OP#18517 -->
+                                <GridViewColumn Header="{x:Static lang:Lang.wLatestContactDT}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
                                 <!--狀態-->
                                 <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                     <GridViewColumn.CellTemplate>
@@ -708,8 +708,8 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <!--跟進日期-->
-                                <GridViewColumn Header="{x:Static lang:Lang.txtFollowDate}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
+                                <!--跟進日期 2018-05-23  OP#18517-->
+                                <GridViewColumn Header="{x:Static lang:Lang.wLatestContactDT}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
                                 <!--狀態-->
                                 <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                     <GridViewColumn.CellTemplate>
@@ -818,8 +818,8 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <!--跟進日期-->
-                                <GridViewColumn Header="{x:Static lang:Lang.txtFollowDate}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
+                                <!--跟進日期 2018-05-23  OP#18517-->
+                                <GridViewColumn Header="{x:Static lang:Lang.wLatestContactDT}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
                                 <!--狀態-->
                                 <GridViewColumn Header="{x:Static lang:Lang.wStatus}">
                                     <GridViewColumn.CellTemplate>

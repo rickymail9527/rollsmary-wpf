@@ -249,5 +249,40 @@ namespace RollsMary.Data.DataContext.ReportContext {
             set {; }
         }
 
+        [DataMember]
+        public string wCambodia_HKDStr {
+            get {
+                if (wIsCardExp == 'Y' && wCambodia_HKD != 0) {
+                    return (wCambodia_HKD ?? 0).ToString(_formatString) + " *";
+                } else {
+                    return (wCambodia_HKD ?? 0).ToString(_formatString);
+                }
+            }
+            set {; }
+        }
+
+        [DataMember]
+        public string wCambodia_CNYStr {
+            get {
+                if (wIsCardExp == 'Y' && wCambodia_CNY != 0) {
+                    return (wCambodia_CNY ?? 0).ToString(_formatString) + " *";
+                } else {
+                    return (wCambodia_CNY ?? 0).ToString(_formatString);
+                }
+            }
+            set {; }
+        }
+
+        [DataMember]
+        public string wCambodia_USDStr {
+            get {
+                if (wIsCardExp == 'Y' && wCambodia_USD != 0) {
+                    return (wCambodia_USD ?? 0).ToString(_formatString) + " *";
+                } else {
+                    return (wCambodia_USD ?? 0).ToString(_formatString);
+                }
+            }
+            set {; }
+        }
     }
 }

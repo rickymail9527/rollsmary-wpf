@@ -1,4 +1,5 @@
-﻿using CRM.Share.Service;
+﻿using CRM.Share.Provider;
+using CRM.Share.Service;
 using CRM.Share.ShareService;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -6,7 +7,9 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace CRM.Share.ViewModel.UserControls {
 
@@ -26,142 +29,114 @@ namespace CRM.Share.ViewModel.UserControls {
             FunctionCd = ViewModelCode.UCTRAVELPACKAGE;
             ModuleTitle = "Uc Travel Package";
             IsEnable = true;
-            //LoadTravelPackageLst();
-            base.Set_ViewModel();
         }
 
         #region "getters and setters"
 
-        private bool __isIntState = true;
-
-        public bool IsInitState {
-            get { return __isIntState; }
-            set { Set(() => IsInitState, ref __isIntState, value); }
-        }
-
         private bool __isTravelPackageVisible;
-
         public bool IsTravelPackageVisible {
             get { return __isTravelPackageVisible; }
-            set {
-                Set(() => IsTravelPackageVisible, ref __isTravelPackageVisible, value);
-            }
+            set { Set(() => IsTravelPackageVisible, ref __isTravelPackageVisible, value); }
         }
 
         private long __wEventCodeRid;
-
         public long wEventCodeRid {
-            get { return this.__wEventCodeRid; }
-            set {
-                Set(() => wEventCodeRid, ref __wEventCodeRid, value);
-            }
+            get { return __wEventCodeRid; }
+            set { Set(() => wEventCodeRid, ref __wEventCodeRid, value); }
         }
 
-        private List<Option> __eventCodeLst;
-
-        public List<Option> EventCodeLst {
-            get { return this.__eventCodeLst; }
-            set {
-                Set(() => EventCodeLst, ref __eventCodeLst, value);
-            }
+        private ObservableCollection<Option> __eventCodeLst;
+        public ObservableCollection<Option> EventCodeLst {
+            get { return __eventCodeLst; }
+            set { Set(() => EventCodeLst, ref __eventCodeLst, value); }
         }
 
         private bool __isEnable;
         public bool IsEnable {
-            get { return this.__isEnable; }
-            set {
-                Set(() => IsEnable, ref __isEnable, value);
-            }
+            get { return __isEnable; }
+            set { Set(() => IsEnable, ref __isEnable, value); }
         }
 
         private bool __isUseTravelPackage;
-
         public bool IsUseTravelPackage {
-            get { return this.__isUseTravelPackage; }
-            set {
-                Set(() => IsUseTravelPackage, ref __isUseTravelPackage, value);
-            }
+            get { return __isUseTravelPackage; }
+            set { Set(() => IsUseTravelPackage, ref __isUseTravelPackage, value); }
         }
 
         private string __wTravePkgRid;
-
         public string wTravePkgRid {
-            get { return this.__wTravePkgRid; }
+            get { return __wTravePkgRid; }
             set {
                 Set(() => wTravePkgRid, ref __wTravePkgRid, value);
                 if ((!string.IsNullOrWhiteSpace(value) ? Convert.ToInt64(value) : 0) > 0)
                     IsUseTravelPackage = true;
-                //IsUseTravelPackage = (!string.IsNullOrWhiteSpace(value) ? Convert.ToInt64(value) : 0) > 0;
             }
         }
 
         private List<Option> __travelPackageLst;
-
         public List<Option> TravelPackageLst {
             get { return __travelPackageLst; }
-            set {
-                Set(() => TravelPackageLst, ref __travelPackageLst, value);
-            }
+            set { Set(() => TravelPackageLst, ref __travelPackageLst, value); }
         }
 
         private string __eventCodeText;
-
         public string EventCodeText {
             get { return __eventCodeText; }
-            set {
-                Set(() => EventCodeText, ref __eventCodeText, value);
-            }
+            set { Set(() => EventCodeText, ref __eventCodeText, value); }
         }
 
         private Option __selectedEventCode;
-
         public Option SelectedEventCode {
-            get { return this.__selectedEventCode; }
+            get { return __selectedEventCode; }
             set {
                 Set(() => SelectedEventCode, ref __selectedEventCode, value);
                 wEventCodeRid = value != null ? Convert.ToInt64(value.Key) : 0;
             }
         }
 
+        private EventCodeSuggestionProvider __eventCodeSuggestionProvider;
+        public EventCodeSuggestionProvider EventCodeSuggestionProvider {
+            get { return __eventCodeSuggestionProvider ?? (__eventCodeSuggestionProvider = new EventCodeSuggestionProvider()); }
+        }
         #endregion "getters and setters"
-
-        #region private methods
-
-        private void LoadTravelPackageLst() {
-            List<Option> _travelPackageLst = new List<Option>();
-            GetTravelPackageList_ShareRt _rt = new GetTravelPackageList_ShareRt() {
-                pStatus = 'P'
-            };
-            GetTravelPackageList_ShareRp _u = __repository.GetTravelPackageList(_rt);
-            if (_u != null && _u.wLst != null && _u.wLst.Length > 0) {
-                _travelPackageLst.Add(new Option { Title = string.Empty, Key = " " });
-                foreach (GetTravelPackageListResult result in _u.wLst) {
-                    _travelPackageLst.Add(new Option { Title = result.wRefNo, Key = result.RowID.ToString() });
-                }
-            }
-            TravelPackageLst = _travelPackageLst;
-        }
-
-        private async void LoadEventCode() {
-            List<Option> _eventCodeLst = new List<Option>();
-            _eventCodeLst.Add(new Option { Title = string.Empty, Key = " " });
-            GetEventCodeList_ShareRp _rp = await __repository.GetEventCodeListAsync(new GetEventCodeList_ShareRt() { pStatus = string.Empty, pLangCd = LoginInfo.wUsrSysLang });
-            if (_rp.msg.Equals("OK") && _rp.wRecordCount > 0 && _rp.wLst.Count() > 0) {
-                foreach (GetEventCodeListResult result in _rp.wLst.Where(item => item.wStatus == 'A'))
-                    _eventCodeLst.Add(new Option { Title = result.wEventCode + " - " + result.Name, Key = result.RowID.ToString() });
-            }
-            EventCodeLst = _eventCodeLst;
-
-            this.SelectedEventCode = this.EventCodeLst?.FirstOrDefault(item => item.Key == this.wEventCodeRid.ToString());
-        }
-
-        #endregion private methods
 
         public UcTravelPackageViewModel() {
             __repository = new ShareRepository();
             IsEnable = true;
-            LoadTravelPackageLst();
-            LoadEventCode();
+
+            this.LoadData();
+        }
+
+        private async void LoadData() {
+            List<Option> _travelPackageLst = null;
+            ObservableCollection<Option> _eventCodeLst = null;
+
+            await Task.Factory.StartNew(() => {
+                Parallel.Invoke(
+                    () => _travelPackageLst = LoadTravelPackageLst(),
+                    () => _eventCodeLst = LoadEventCode(),
+                    () => this.EventCodeSuggestionProvider.LoadData());
+            });
+
+            TravelPackageLst = _travelPackageLst;
+            EventCodeLst = _eventCodeLst;
+            this.SelectedEventCode = this.EventCodeLst?.FirstOrDefault(item => item.Key == this.wEventCodeRid.ToString());
+        }
+
+        private List<Option> LoadTravelPackageLst() {
+            List<Option> _travelPackageLst = new List<Option>();
+            var _rt = new GetTravelPackageList_ShareRt() { pStatus = 'P', bIp = LoginInfo.wCurrentIp };
+            var _rp = __repository.GetTravelPackageList(_rt);
+            if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
+                _travelPackageLst.Add(new Option { Title = string.Empty, Key = " " });
+                _travelPackageLst.AddRange(_rp.wLst.Select(result => new Option { Title = result.wRefNo, Key = result.RowID.ToString() }));
+            }
+
+            return _travelPackageLst;
+        }
+
+        private ObservableCollection<Option> LoadEventCode() {
+            return CRM.Share.Global.OptionLst.EventCodeLst.GetEvenCodeLst(isIncludeTerminate: true);
         }
     }
 }

@@ -942,7 +942,8 @@ namespace RollsMary.Share.Global.Constants {
         BPLAY,
         FLOOR_PLAN,
         IOU,
-        ROVE
+        ROVE,
+        AgentMD
     }
 
     [Flags]
@@ -1288,7 +1289,8 @@ namespace RollsMary.Share.Global.Constants {
         FIRST_SET_PWD,
         RESET_PWD,
         CHECKING_PWD,
-        CALL_AGENT
+        CALL_AGENT,
+        CALL_AGENT_IOU
     }
 
     public enum IVRProcessType {
@@ -1622,6 +1624,11 @@ namespace RollsMary.Share.Global.Constants {
         NewCreditAgentCnt,
 
         /// <summary>
+        /// 借貸-> 新增批額使用狀況
+        /// </summary>
+        NewCreditAgentUsage,
+
+        /// <summary>
         /// 本月戶口接觸
         /// </summary>
         ContactAgentCnt,
@@ -1689,7 +1696,194 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 戶口結構-> 玩家有批額戶
         /// </summary>
-        GamblersCredit
+        GamblersCredit,
+
+        /// <summary>
+        /// 戶口結構V2-> 戶口主結構(總結)
+        /// </summary>
+        AccountMainStructureV2_Summary,
+
+        /// <summary>
+        /// 戶口結構V2-> 戶口主結構-有效
+        /// </summary>
+        AccountMainStructureV2_Active,
+
+        /// <summary>
+        /// 戶口結構V2-> 戶口主結構-不活躍
+        /// </summary>
+        AccountMainStructureV2_Inactive,
+
+        /// <summary>
+        /// 戶口變動V2
+        /// </summary>
+        AgentChange,
+
+        /// <summary>
+        /// 本月開工地區分佈
+        /// </summary>
+        LocationSummary,
+
+        /// <summary>
+        /// 澳門/菲律賓/韓國/越南/海外+開工概況
+        /// </summary>
+        Location,
+
+        /// <summary>
+        /// 澳門開工概況, 會轉做Location
+        /// </summary>
+        LocationMacau,
+
+        /// <summary>
+        /// 菲律賓開工概況, 會轉做Location
+        /// </summary>
+        LocationPhilippines,
+
+        /// <summary>
+        /// 韓國開工概況, 會轉做Location
+        /// </summary>
+        LocationKorea,
+
+        /// <summary>
+        /// 澳洲開工概況, 會轉做Location
+        /// </summary>
+        LocationAustralia,
+
+        /// <summary>
+        /// 越南開工概況, 會轉做Location
+        /// </summary>
+        LocationVietnam,
+
+        /// <summary>
+        /// 柬埔寨開工概況, 會轉做Location
+        /// </summary>
+        LocationCambodia,
+
+        /// <summary>
+        /// 海外開工概況, 會轉做Location
+        /// </summary>
+        LocationForeign,
+
+        /// <summary>
+        /// 入場天數分佈
+        /// </summary>
+        NoOfDays,
+        /// <summary>
+        /// 開工概況
+        /// </summary>
+        WorkingStatus,
+        /// <summary>
+        /// 開工
+        /// </summary>
+        WorkingStatusActive,
+        /// <summary>
+        /// 未開工
+        /// </summary>
+        WorkingStatusInactive,
+        /// <summary>
+        /// 產品分佈
+        /// </summary>
+        TotalRolling,
+        /// 營運產品分佈
+        /// </summary>
+        TotalRollingOperate,
+        /// 人民幣產品分佈
+        /// </summary>
+        TotalRollingCNY,
+        /// 現金產品分佈
+        /// </summary>
+        TotalRollingCash,
+        /// 借貸產品分佈
+        /// </summary>
+        TotalRollingMarker,
+        /// 電投產品分佈
+        /// </summary>
+        TotalRollingTelebet,
+        /// 新批額
+        /// </summary>
+        New_Credit,
+        /// <summary>
+        /// 戶口入場天數走勢
+        /// </summary>
+        DaysTrend,
+        /// 預約
+        /// </summary>
+        Appointment,
+        /// 收帳率週期
+        /// </summary>
+        IOURtnRatio,
+        /// <summary>
+        /// 約會
+        /// </summary>
+        Dating,
+        /// <summary>
+        /// 飯局
+        /// </summary>
+        Dinner,
+        /// <summary>
+        /// 組別比較
+        /// </summary>
+        TeamCompare,
+        /// <summary>
+        /// 組別比較(Ratio)
+        /// </summary>
+        TeamCompareRatio,
+        /// <summary>
+        /// 組別結構
+        /// </summary>
+        TeamStructure,
+        MemberSpread,
+        /// <summary>
+        /// 組員比較
+        /// </summary>
+        TeamMemberCompare,
+        /// <summary>
+        /// 業績優異接觸
+        /// </summary>
+        ExcelPerfContact,
+        /// <summary>
+        /// 業績優異接觸 - DINNER
+        /// </summary>
+        ExcelPerfContact_DINNER,
+        /// <summary>
+        /// 業績優異接觸 - MEETING
+        /// </summary>
+        ExcelPerfContact_MEETING,
+        /// <summary>
+        /// 不達標約見
+        /// </summary>
+        NotStandardContact,
+        /// <summary>
+        /// 不達標約見 - MEETING
+        /// </summary>
+        NotStandardContact_MEETING,
+        /// <summary>
+        /// 不達標約見 - ENTERTAIN
+        /// </summary>
+        NotStandardContact_ENTERTAIN,
+        /// <summary>
+        /// 業績優異接觸 (概況)
+        /// </summary>
+        ExcelPerfContactSummary,
+        /// <summary>
+        /// 不達標約見 (概況)
+        /// </summary>
+        NotStandardContactSummary,
+        /// <summary>
+        /// 未收回M佣金 (年)
+        /// </summary>
+        ReturnMCommSet_Year,
+        /// <summary>
+        /// 未收回M佣金 (月)
+        /// </summary>
+        ReturnMCommSet_Month,
+        /// <summary>
+        /// 本月回M率
+        /// </summary>
+        ReturnMCommSet_IOURTNRatio,
+        /// <summary>
+        /// 指定飯局
+        /// </summary>
+        APPOINTDINNER
     }
 
     /// <summary>
@@ -1697,7 +1891,7 @@ namespace RollsMary.Share.Global.Constants {
     /// </summary>
     public enum MDChartGroupPercentBy {
         GroupAgentCnt,
-        GroupAmt
+        GroupAmt,
     }
 
     /// <summary>
@@ -1939,7 +2133,267 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 45.目標預約戶比例
         /// </summary>
-        TargetBookingAgentRatio
+        TargetBookingAgentRatio,
+        GroupTotalRolling,
+        /// <summary>
+        /// 47.總批M戶口
+        /// </summary>
+        TotalMarkerAgentCnt,
+        /// <summary>
+        /// 48.A+B數戶口
+        /// </summary>
+        TotalRolling_AandBAgentCnt,
+        /// <summary>
+        /// 49.好e投戶口
+        /// </summary>
+        TotalRolling_TelebetCnt,
+        /// <summary>
+        /// 50.集團總轉碼戶口
+        /// </summary>
+        GroupTotalRollingCnt,
+        /// <summary>
+        /// 51.營運轉碼戶口
+        /// </summary>
+        TotalRollingOperateCnt,
+
+        /// <summary>
+        /// 52.人民幣轉碼戶口
+        /// </summary>
+        TotalRollingCNYCnt,
+        /// <summary>
+        /// 51.好e投轉碼
+        /// </summary>
+        TotalRolling_Telebet,
+        /// <summary>
+        /// 52.電投戶口
+        /// </summary>
+        Product_Rolling_TelCnt,
+        /// <summary>
+        /// 53.電投轉碼
+        /// </summary>
+        Product_Rolling_Tel,
+        /// <summary>
+        /// 54.澳門
+        /// </summary
+        Area_MacauCnt,
+        /// <summary>
+        /// 55.韓國
+        /// </summary>
+        Area_KoreaCnt,
+        /// <summary>
+        /// 56.澳洲
+        /// </summary>
+        Area_AustraliaCnt,
+        /// <summary>
+        /// 57.菲律賓
+        /// </summary>
+        Area_PhilippinesCnt,
+        /// <summary>
+        /// 58.越南
+        /// </summary>
+        Area_VietnamCnt,
+        /// <summary>
+        /// 59.目標集團總轉碼數戶口
+        /// </summary>
+        TargetRollingAgentCnt,
+        /// <summary>
+        /// 60.目標總批M戶口
+        /// </summary>
+        TargetMarkerAgentCnt,
+        /// <summary>
+        /// 61.目標營運戶口
+        /// </summary>
+        TargetOperateAgentCnt,
+        /// <summary>
+        /// 62.目標人民幣戶口
+        /// </summary>
+        TargetCNYAgentCnt,
+        /// <summary>
+        /// 63.目標A+B數戶口
+        /// </summary>
+        TargetAandBAgentCnt,
+        /// <summary>
+        /// 64.目標電投戶口
+        /// </summary>
+        TargetTotalRollingTelAgentCnt,
+        /// <summary>
+        /// 65.目標好e投戶口
+        /// </summary>
+        TargetTotalTelebetAgentCnt,
+        /// <summary>
+        /// 66.目標集團總轉碼
+        /// </summary>
+        TargetTotalRolling,
+        /// <summary>
+        /// 67.目標電投轉碼
+        /// </summary>
+        TargetTotalRollingTel,
+        /// <summary>
+        /// 68.目標好e投轉碼
+        /// </summary>
+        TargetTotalRollingTelebet,
+        /// <summary>
+        /// 69.目標澳門
+        /// </summary>
+        TargetAreaMacau,
+        /// <summary>
+        /// 70.目標菲律賓
+        /// </summary>
+        TargetAreaPhilippines,
+        /// <summary>
+        /// 71.目標韓國
+        /// </summary>
+        TargetAreaKorea,
+        /// <summary>
+        /// 72.目標越南
+        /// </summary>
+        TargetAreaVietnam,
+        /// <summary>
+        /// 73.目標澳洲
+        /// </summary>
+        TargetAreaAustralia,
+        /// <summary>
+        /// 有效
+        /// </summary>
+        ActiveCnt,
+        /// <summary>
+        /// 壞帳
+        /// </summary>
+        BlackListCnt,
+        /// <summary>
+        /// 不活躍
+        /// </summary>
+        InactiveCnt,
+        /// <summary>
+        /// 流失戶口
+        /// </summary>
+        FlowAgentCnt,
+        /// <summary>
+        /// 電投
+        /// </summary>
+        TotalRollingTel,
+        /// <summary>
+        /// 有入場未接觸
+        /// </summary>
+        InPlaceNoContactAgentCnt,
+        /// <summary>
+        /// 有開工戶口
+        /// </summary>
+        Active,
+        /// <summary>
+        /// 未開工戶口
+        /// </summary>
+        Inactive,
+        /// <summary>
+        /// 回M額
+        /// </summary>
+        TotalReturnMarker,
+        /// <summary>
+        /// 未用額
+        /// </summary>
+        TotalPendingreditAmtHKD,
+        /// <summary>
+        /// 地區
+        /// </summary>
+        KPI_AREA,
+        /// <summary>
+        /// 產品
+        /// </summary>
+        KPI_PRODUCT,
+        /// <summary>
+        /// 比例
+        /// </summary>
+        KPI_ONDUTY,
+        /// <summary>
+        /// 場次
+        /// </summary>
+        KPI_INPLACE,
+        /// <summary>
+        /// 批額
+        /// </summary>
+        KPI_CREDIT,
+        /// <summary>
+        /// 工作總分
+        /// </summary>
+        KPI_TOTAL,
+        /// <summary>
+        /// 新批額
+        /// </summary>
+        KPI_NEW_MARKER_AGENT,
+        /// <summary>
+        /// Bouns
+        /// </summary>
+        KPI_BOUNS,
+        /// <summary>
+        /// 預約比例
+        /// </summary>
+        KPI_BOOKING_AGENT_RATIO,
+        /// <summary>
+        /// KPI_POINT_LEVEL
+        /// </summary>
+        KPI_POINT_LEVEL,
+        /// <summary>
+        /// 經理數
+        /// </summary>
+        ManagerCnt,
+        /// <summary>
+        /// 總組別數
+        /// </summary>
+        TeamCnt,
+        /// <summary>
+        /// 代理組
+        /// </summary>
+        AgentGroup,
+        /// <summary>
+        /// 代理-戶口/組
+        /// </summary>
+        AgentGroupWithAgentCnt,
+        /// <summary>
+        /// 代理-組員/組
+        /// </summary>
+        AgentGroupWithMemberCnt,
+        /// <summary>
+        /// 代理-新增戶口
+        /// </summary>
+        AgentGroupNewAgentCnt,
+        /// <summary>
+        /// 代理-流失戶口
+        /// </summary>
+        AgentGroupFlowAgentCnt,
+        /// <summary>
+        /// 玩家組
+        /// </summary>
+        PlayerGroup,
+        /// <summary>
+        /// 玩家-戶口/組
+        /// </summary>
+        PlayerGroupWithAgentCnt,
+        /// <summary>
+        /// 玩家-組員/組
+        /// </summary>
+        PlayerGroupWithMemberCnt,
+        /// <summary>
+        /// 玩家-新增戶口
+        /// </summary>
+        PlayerGroupNewAgentCnt,
+        /// <summary>
+        /// 玩家-流失戶口
+        /// </summary>
+        PlayerGroupFlowAgentCnt,
+
+        ValidInPlaceContactCnt,
+        InvalidInPlaceContactCnt,
+        TotalDinnerCnt,
+        TotalDatingCnt,
+        TotalEntertainCnt,
+        /// <summary>
+        /// 業績優異接觸
+        /// </summary>
+        ExcelPerfContact,
+        /// <summary>
+        /// 不達標約見
+        /// </summary>
+        NotStandardContact
     }
 
     /// <summary>
@@ -1980,7 +2434,8 @@ namespace RollsMary.Share.Global.Constants {
     public enum MDChartTeamAnalsyisGroupType {
         Team,
         TeamMember,
-        Location
+        Location,
+        SpecialIdentity
     }
 
     /// <summary>
@@ -1991,5 +2446,68 @@ namespace RollsMary.Share.Global.Constants {
         Ratio,
         Person
     }
+
+    public enum MDChartAccounStructureSummaryType {
+        Active,
+        BlackList,
+        Inactive
+    }
+
+    public enum MDChartLocationSummaryType {
+        Macau,
+        Philippines,
+        Korea,
+        Australia,
+        Vietnam,
+        Cambodia,
+        Foreign,
+        None
+    }
+    public enum MDChartWorkingStatusType {
+        Active,
+        Inactive
+    }
+
+    public enum MDChartProductSpreadType {
+        Operate,
+        CNY,
+        //Cash,
+        //Marker,
+        Telebet
+    }
+    public enum MDChartNewCreditType {
+        NoCredit,
+        YesCredit,
+        NewCreditAgent
+    }
+    public enum MDChartAppiontmentType {
+        Valid,
+        InValid
+    }
+    public enum MDRoleTargetCategory {
+        KPI_ITEM_RATIO,
+        KPI_TARGET,
+        BOOKING_AGENT_RATIO,
+        CASH_ROLLING_RATIO,
+        CNY_ROLLING_RATIO,
+        CREDIT_ROLLING_RATIO,
+        FOREIGN_ROLLING_RATIO,
+        GROUP_TTL_ROLLING_RATIO,
+        MARKER_RTN_RATIO,
+        OPERATE_ROLLING_RATIO,
+        OVERSEA_ROLLING_RATIO,
+        RETENTION_RATIO,
+        AGENTLOSS_RATIO,
+        DINMEETINCOMP_RATIO,
+        CREDITUSAGE_RATIO,
+        NONFOLLOWBKING_RATIO,
+        ACTAGINFOCOMP_RATIO
+    }
+
+    public enum MDChartAppointDinner {
+        FINISHED,
+        UNFINISHED
+    }
+
     #endregion "Marketing"
 }

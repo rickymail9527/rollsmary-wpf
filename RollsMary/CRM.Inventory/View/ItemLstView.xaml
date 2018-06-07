@@ -16,104 +16,75 @@
     xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     mc:Ignorable="d ignore">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries>
-                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
-                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/ListView_Template.xaml" />
-                </ResourceDictionary.MergedDictionaries>
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <Style x:Key="flatButton" TargetType="Button">
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="Button">
-                                <Border Background="{TemplateBinding Background}">
-                                    <ContentPresenter />
-                                </Border>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                    <Setter Property="Background" Value="Transparent" />
-                    <Setter Property="Foreground" Value="Blue" />
-                    <Setter Property="Cursor" Value="Hand" />
-                </Style>
-                <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter" />
-            </ResourceDictionary>
-        </DockPanel.Resources>
-
-        <!--  Page Title Name  -->
-        <TextBlock
-            DockPanel.Dock="Top"
-            Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.typeITEMLST_Core}" />
-
-        <!--  To bind Status list to DropDown field  -->
-        <local:SearchPanelView
-            d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True,
-                                             Type=design:SearchPanelViewModel}"
-            DataContext="{Binding SearchPanelVM}"
-            DockPanel.Dock="Top" />
-        <StackPanel DockPanel.Dock="Bottom">
+    <local:BaseCore.Resources>
+        <ResourceDictionary>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <convert:CRMCommonStatusConverter x:Key="CommonStatusConverter" />
+        </ResourceDictionary>
+    </local:BaseCore.Resources>
+    
+    <!--  To load Booking Passenger data in Grid format using User Control  -->
+    <AdornerDecorator>
+            <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <!--  Page Title Name  -->
+            <TextBlock
+                DockPanel.Dock="Top"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.typeITEMLST_Core}" />
+            <!--  To bind Status list to DropDown field  -->
+            <local:SearchPanelView
+                d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True,
+                Type=design:SearchPanelViewModel}"
+                DataContext="{Binding SearchPanelVM}"
+                DockPanel.Dock="Top" />
             <uc:UcPagerView
                 x:Name="pv"
                 HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}" />
-        </StackPanel>
-
-        <!--  To load Booking Passenger data in Grid format using User Control  -->
-        <AdornerDecorator>
-            <DockPanel>
-                <b:ListViewEx
-                    x:Name="lvList"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Stretch"
-                    ContextMenu="{StaticResource Template_ContextMenu_All}"
-                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                    b:GridViewSort.DataSort="True"
-                    b:GridViewSort.PagerObj="{Binding ElementName=lvLst}"
-                    ItemsSource="{Binding ItemLstData}"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                    SelectionMode="Single"
-                    Tag="TagLstData">
-                    <b:ListViewEx.View>
-                        <GridView>
-                            <GridViewColumn Header="">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button
-                                                Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.txtChinsesName}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wEName}" Header="{x:Static lang:Lang.txtEnglishName}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wCategoryName}" Header="{x:Static lang:Lang.txtCategory}" />
-                            <GridViewColumn Header="{x:Static lang:Lang.wIsSerialItem}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                                            <CheckBox IsChecked="{Binding wIsChecked}" IsEnabled="False" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.wCurrCode}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wSellingPrice}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wBarcode}" Header="{x:Static lang:Lang.wBarcode}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCrtDt}" />
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDate}" />
-                        </GridView>
-                    </b:ListViewEx.View>
+                DataContext="{Binding UcPagerVM}"
+                DockPanel.Dock="Bottom"/>    
+            <b:ListViewEx
+                x:Name="lvList"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Stretch"
+                ContextMenu="{StaticResource Template_ContextMenu_All}"                    
+                b:GridViewSort.DataSort="True"
+                b:GridViewSort.PagerObj="{Binding ElementName=lvLst}"
+                ItemsSource="{Binding ItemLst}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                SelectionMode="Single"
+                Tag="TagLstData">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button
+                                        Command="{Binding Path=DataContext.editGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.txtChinsesName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wEName}" Header="{x:Static lang:Lang.txtEnglishName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCategoryName}" Header="{x:Static lang:Lang.txtCategory}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.wIsSerialItem}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding wIsChecked}" IsEnabled="False" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode}" Header="{x:Static lang:Lang.wCurrCode}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wSellingPrice}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wBarcode}" Header="{x:Static lang:Lang.wBarcode}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCrtDt}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDate}" />
+                    </GridView>
+                </b:ListViewEx.View>
                 </b:ListViewEx>
             </DockPanel>
         </AdornerDecorator>
-    </DockPanel>
 </local:BaseCore>

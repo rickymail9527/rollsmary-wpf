@@ -230,6 +230,7 @@ namespace CRM.Other.ViewModel {
                 //Load when using control
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM.IncludeTerminate = "I";
                 }
                 return _UcAgentVM;
             }
@@ -240,7 +241,7 @@ namespace CRM.Other.ViewModel {
         }
         public UcTaskSheetLstViewModel UcTaskSheetLstViewModel {
             get {
-                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel(new Share.Service.ShareRepository()));
+                return __ucTaskSheetLstViewModel ?? (__ucTaskSheetLstViewModel = new UcTaskSheetLstViewModel());
             }
         }
 
@@ -287,6 +288,7 @@ namespace CRM.Other.ViewModel {
                     AdviceRid = (ParamIn.bData as GetAdviceLstResult).RowID;
                 }
                 AdviceResultData.wAim = "";
+                AdviceResultData.wRefNo = "";
                 AdviceResultData.wStatus = 'A';
                 AdviceResultData.wAgentCodeIn = "";
                 AdviceResultData.wContent = "";
@@ -321,7 +323,8 @@ namespace CRM.Other.ViewModel {
             try {
 
                 GetAdviceRt _rt = new GetAdviceRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetAdviceRp _u = await _repository.GetAdviceAsync(_rt);
                 if (_u.msg == "OK") {
@@ -430,6 +433,7 @@ namespace CRM.Other.ViewModel {
 
                 SetAdviceRt _rt = new SetAdviceRt();
                 GetAdviceResult[] _lst = new GetAdviceResult[1];
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _lst[0] = AdviceResultData;
                 _rt.pLst = _lst;
                 SetAdviceRp _rp = _repository.SetAdvice(_rt, ParamIn.bActionType);

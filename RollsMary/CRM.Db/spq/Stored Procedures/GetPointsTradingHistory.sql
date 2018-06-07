@@ -1,5 +1,4 @@
-﻿CREATE PROCEDURE [spq].[GetPointsTradingHistory]
-    @pRowID BIGINT
+﻿CREATE PROCEDURE [spq].[GetPointsTradingHistory] @pRowID BIGINT
 AS
     BEGIN
         SET NOCOUNT ON;
@@ -10,7 +9,7 @@ AS
         SELECT  pth.RowID ,
                 pth.wPointsTradingRid ,
                 pth.wAgentCodeIn ,
-				pth.wPointsType,
+                pth.wPointsType ,
                 pth.wTradingType ,
                 pth.wDiscountRatio ,
                 pth.wPoint ,
@@ -24,7 +23,9 @@ AS
                 pth.wCrtDt ,
                 pth.wCrtBy ,
                 pth.wUpdDt ,
-                pth.wUpdBy
+                pth.wUpdBy,
+                pth.wPaymentTime,
+                pth.wDelReason  
         FROM    dbo.ePointsTradingHistory pth
-        WHERE   pth.RowID = @pRowID
+        WHERE   pth.RowID = @pRowID;
     END;

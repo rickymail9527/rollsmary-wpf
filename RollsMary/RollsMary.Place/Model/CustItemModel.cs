@@ -249,7 +249,8 @@ namespace RollsMary.Place.Model {
         public int wSeatLeft {
             get {
                 int _displaySeatID = (wSeatID ?? 0) == 0 ? wDisplayID : (int)wSeatID;
-                return (int)((_displaySeatID > 0 && _displaySeatID <= 9 ? SeatLocationDict[(int)_displaySeatID].X : 0) * wMultiplyValue) + wLeft;
+                //Fix 平面圖的Bug: 只係Load到星際, 其他場都load唔到  佢地表示底圖都set唔到 2018-02-11 11:24
+                return (int)((_displaySeatID > 0 && _displaySeatID <= 9 && SeatLocationDict.ContainsKey(_displaySeatID) ? SeatLocationDict[(int)_displaySeatID].X : 0) * wMultiplyValue) + wLeft;
             }
         }
 
@@ -260,7 +261,8 @@ namespace RollsMary.Place.Model {
         public int wSeatTop {
             get {
                 int _displaySeatID = (wSeatID ?? 0) == 0 ? wDisplayID : (int)wSeatID;
-                return (int)((_displaySeatID > 0 && _displaySeatID <= 9 ? SeatLocationDict[(int)_displaySeatID].Y : 0) * wMultiplyValue) + wTop;
+                //Fix 平面圖的Bug: 只係Load到星際, 其他場都load唔到  佢地表示底圖都set唔到 2018-02-11 11:24     
+                return (int)((_displaySeatID > 0 && _displaySeatID <= 9 && SeatLocationDict.ContainsKey(_displaySeatID) ? SeatLocationDict[(int)_displaySeatID].Y : 0) * wMultiplyValue) + wTop;
             }
         }
 
@@ -501,7 +503,7 @@ namespace RollsMary.Place.Model {
         }
 
         public string wAgentTypeStr {
-            get { return AgentAccountTypeLst.Options.Where(w => w.Key == wAccountType).Select(s => s.Title).FirstOrDefault() ?? ""; }
+            get { return AgentAccountTypeLst.Options_All.Where(w => w.Key == wAccountType).Select(s => s.Title).FirstOrDefault() ?? ""; }
         }
 
         private char __wStoreLock = '\0';

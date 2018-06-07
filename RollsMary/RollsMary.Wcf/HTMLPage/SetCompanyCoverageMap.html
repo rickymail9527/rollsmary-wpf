@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="x-ua-compatible" content="IE=edge">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no" />
+    <style type="text/css">
+        body, html {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            font-family: "微软雅黑";
+            overflow: hidden;
+            margin: 10, 10,10,10
+        }
+
+        #allmap {
+            height: 70%;
+            width: 100%;
+            padding: 5px 5px 5px 5px;
+        }
+
+        #control {
+            width: 100%;
+        }
+
+        #err_msg {
+            color: red;
+        }
+    </style>
+
+    <!-- Bootstrap core CSS -->
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
+    <script type="text/javascript" src="http://api.map.baidu.com/api?v=2.0&ak=Qq3M0YvMubHv2aRN4xCajN01WjPezUtx"></script>
+
+    <title></title>
+</head>
+<body>
+    <div id="loadingpanel" class="loadingfa"> <i class="fas fa-spinner fa-pulse fa-5x"></i> </div>
+    <div id="allmap"></div>
+    <div style="margin-top:10px">
+        <div class="mb-3">
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"> 經度</span>
+
+                </div>
+                <input type="number" class="form-control" id="inputlng">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">緯度</span>
+                </div>
+                <input type="number" class="form-control" id="inputlat">
+
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">覆蓋半徑</span>
+                </div>
+                <input type="number" class="form-control" id="inputradius">
+            </div>
+        </div>
+
+        <div id="control">
+            <a href="#" id="btnSetLocation" onclick="btnSetLocationClick();" class="btn btn-primary my-2">設定位置</a>
+        </div>
+    </div>
+    <div id="err_msg"></div>
+</body>
+</html>
+<script type="text/javascript">
+    // 百度地图API功能
+    var map = new BMap.Map("allmap");
+
+    map.enableScrollWheelZoom();
+
+    var inputlng = getParameterByName('lng');
+    var inputlat = getParameterByName('lat');
+    var inputradius = getParameterByName('radius');
+    var circle;
+
+
+    map.addEventListener("click", function (e) {
+        if (circle == null)
+            SetCircle(e.point.lng, e.point.lat, 500);
+        else
+            SetCircle(e.point.lng, e.point.lat, document.getElementById('inputradius').value);
+    });
+
+    map.addEventListener("tilesloaded", function (e) {
+
+        document.getElementById("loadingpanel").style.display = "none";
+    });
+
+
+    if (inputlng != null && inputlat != null && inputradius != null) {
+        map.centerAndZoom(new BMap.Point(inputlng, inputlat), 15);
+        var point = new BMap.Point(inputlng, inputlat)
+        circle = new BMap.Circle(point, inputradius, { strokeColor: "blue", strokeWeight: 2, strokeOpacity: 0.5 }); //创建圆
+
+
+        map.addOverlay(circle);
+        circle.enableEditing();
+
+        circle.addEventListener('lineupdate', UpdateCircleInfo);
+
+    }
+    else
+        map.centerAndZoom(new BMap.Point(113.550759, 22.189064), 15);
+
+
+    function SetCircle(lng, lat, radius) {
+
+        if (isNaN(lng) || lng > 180 || lng < -180) {
+            document.getElementById('err_msg').innerHTML = "緯度必須為-180 至180 之內的數字";
+            return false;
+        }
+
+        if (isNaN(lat) || lat > 90 || lat < -90) {
+            document.getElementById('err_msg').innerHTML = "經度必須為-90 至90 之內的數字";
+            return false;
+
+        }
+
+        if (isNaN(radius) || radius <= 0) {
+            document.getElementById('err_msg').innerHTML = "覆蓋半徑必須為大於0的數字";
+            return false;
+        }
+
+        if (circle == null) {
+            var point = new BMap.Point(lng, lat)
+            circle = new BMap.Circle(point, radius, { strokeColor: "blue", strokeWeight: 2, strokeOpacity: 0.5 }); //创建圆
+
+            map.addOverlay(circle);
+            circle.enableEditing();
+            circle.addEventListener('lineupdate', UpdateCircleInfo);
+        }
+        else {
+            circle.disableEditing();
+            var newpoint = new BMap.Point(lng, lat);
+            circle.setCenter(newpoint);
+            circle.setRadius(radius);
+            circle.enableEditing();
+            circle.addEventListener('lineupdate', UpdateCircleInfo);
+        }
+
+
+        document.getElementById('err_msg').innerHTML = "";
+        return true;
+    }
+    var bSetting = false;
+    function UpdateCircleInfo() {
+
+
+        document.getElementById("inputlng").value = circle.getCenter().lng.toFixed(4).toString();
+        document.getElementById("inputlat").value = circle.getCenter().lat.toFixed(4).toString();
+        document.getElementById("inputradius").value = circle.getRadius().toFixed(4).toString();
+        if ('UpdateCompanyCoverage' in window.external)
+            window.external.UpdateCompanyCoverage(document.getElementById('inputlng').value, document.getElementById('inputlat').value, document.getElementById('inputradius').value);
+
+        //document.getElementById("radius").innerHTML="Radius = " + circle.getRadius().toString();
+        //document.getElementById("point").innerHTML="lng = " + circle.getCenter().lng.toString() + " , lat = " + circle.getCenter().lat.toString() ;
+    }
+
+    function getParameterByName(name, url) {
+        if (!url) url = window.location.href;
+        name = name.replace(/[\[\]]/g, "\\$&");
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+            results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, " "));
+    }
+
+    function btnSetLocationClick() {
+        var lng = document.getElementById('inputlng').value;
+        var lat = document.getElementById('inputlat').value;
+        var radius = document.getElementById('inputradius').value;
+
+        if (SetCircle(lng, lat, radius))
+            map.centerAndZoom(new BMap.Point(lng, lat), map.getZoom());
+    }
+</script>
+

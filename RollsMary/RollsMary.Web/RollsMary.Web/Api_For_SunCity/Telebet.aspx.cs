@@ -141,6 +141,7 @@ namespace RollsMary.Web.Api_For_SunCity {
         Int64 __rid = -1;
         string __filterStr = string.Empty;
         string __platform = string.Empty;
+        string __isVoiceCall = string.Empty;
 
         protected void Page_Load(object sender, EventArgs e) {
             DateTime __startCallDate = DateTime.Now;
@@ -286,6 +287,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                     if (__valCollect["isTelbPremiumAcc"] is string) __isTelbPremiumAcc = __valCollect["isTelbPremiumAcc"].ToString();
                     if (__valCollect["upLvlCustomerRid"] is string) Int64.TryParse(__valCollect["upLvlCustomerRid"].ToString(), out __upLvlCustomerRid);
                     if (__valCollect["Platform"] is string) __platform = __valCollect["Platform"].ToString();
+
+                    if (__valCollect["isVoiceCall"] is string) __isVoiceCall = __valCollect["isVoiceCall"].ToString();
 
                     //InitSysInfo.Instance.Init();
 
@@ -440,15 +443,16 @@ namespace RollsMary.Web.Api_For_SunCity {
                                         );
                     }
 
-                    //Log
-                    _logUtil.LogApi("Telebet", __startCallDate, __valCollect, __responseXml);
+                    //Log                    
+                    _logUtil.LogApi("API_SC", "Telebet", __apiName, __startCallDate, __valCollect, __responseXml);
+
                     //_log.wResponse = __responseXml.ToString();
                     Response.Write(__responseXml.ToString());
                     //__wcf.WriteApiLog(99, _log.wApiName, _log.wQueryStr, _log.wPostData, _log.wTranType, _log.wSrc, _log.wResponse, _log.wReferRID);
                 } catch (Exception ex) {
                     string _responseStr = "[Err]" + ex.Message + "\r\n" + ex.StackTrace + "\r\n";
                     Response.Write(string.Format("{0}\t{1}\r\n{2}\r\n\r\n", DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME), "", _responseStr));
-                    _logUtil.LogApi("Telebet", __startCallDate, __valCollect, string.Empty, ex);
+                    _logUtil.LogApi("API_SC", "Telebet", __apiName, __startCallDate, __valCollect, "", ex);
                 }
             }
         }
@@ -635,7 +639,9 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                 (p.wCompNo == 41) ? "G" :
                                                 (p.wCompNo == 39) ? "H" :
                                                 (p.wCompNo == 43) ? "I" :
-                                                "")
+                                                (p.wCompNo == 52) ? "J" :
+                                                ""),
+                                                new XElement("isVoiceCall", p.wIsVoiceCall)
                                             )
                                             )
                                     );
@@ -1183,6 +1189,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                             , pTelbNotifyAgent = ""
                                                             , pRemark = ""
                                                             , pIsAddCapital = ""
+                                                            , pIsVoiceCall = __isVoiceCall
                                                         },
                                                         ref __returnRid,
                                                         ref __errMsg);
@@ -1915,7 +1922,7 @@ namespace RollsMary.Web.Api_For_SunCity {
             List<GetUsrSMSTel_ByUser_WebApiResult> _newSMSTelByUserLst = new List<GetUsrSMSTel_ByUser_WebApiResult>();
             GetCustomer_ByRowID_WebApiResult _cust = new GetCustomer_ByRowID_WebApiResult();
             __resultCode = "0001";
-            string[] _platformLst = { "SCM", "SCDN" };
+            string[] _platformLst = { "SCM", "SCDN", "SCPP" };
             if (string.IsNullOrEmpty(__platform))
                 __platform = "SCM";
 
@@ -2028,7 +2035,11 @@ namespace RollsMary.Web.Api_For_SunCity {
                         _newSMSTelByUser.wDialCode = _telList[0];
                         _newSMSTelByUser.wTel = _telList[1];
                         _newSMSTelByUser.wSMSGrp = "SMS_GRP_TELEBET";
-
+                        /************************
+                         R#41019, OP#14874 Bug 戶口電話區號更改 
+                         這個參數要重新傳入 2017-12-20
+                        **********************************/
+                        _newSMSTelByUser.wCountryCode = "";//要傳的參數
                         _newSMSTelByUserLst.Add(_newSMSTelByUser);
                     }
 
@@ -2084,6 +2095,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                     new XElement("result",
                                 new XElement("resultCode", __resultCode),
                                 new XElement("msg", __errMsg),
+                                new XElement("custRid", _cust.RowID),
                                 new XElement("custId", _cust.wTelbCustomerID),
                                 new XElement("dateTime", DateTime.UtcNow.AddHours(8).ToString("yyyy-MM-dd HH:mm:ss"))
                                 );
@@ -2113,8 +2125,10 @@ namespace RollsMary.Web.Api_For_SunCity {
                 }
 
                 if (_checkSuccess) {
-                    if (_cust.wTelbSMS != __custTelSms) {
-                        _telSMSHasUpdate = true;
+                    if (!string.IsNullOrEmpty(__custTelSms)) {
+                        if (_cust.wTelbSMS != __custTelSms) {
+                            _telSMSHasUpdate = true;
+                        }
                     }
 
                     _cust.wTelbSMS = string.IsNullOrEmpty(__custTelSms) ? _cust.wTelbSMS : __custTelSms;
@@ -2160,7 +2174,11 @@ namespace RollsMary.Web.Api_For_SunCity {
                             _newSMSTelByUser.wDialCode = _telList[0];
                             _newSMSTelByUser.wTel = _telList[1];
                             _newSMSTelByUser.wSMSGrp = "SMS_GRP_TELEBET";
-
+                            /************************
+                             R#41019, OP#14874 Bug 戶口電話區號更改 
+                            這個參數要重新傳入 2017-12-20
+                            **********************************/
+                            _newSMSTelByUser.wCountryCode = "";//要傳的參數
                             _SMSTelByUserLst.Add(_newSMSTelByUser);
                         }
                         //Delete Old record.
@@ -2193,6 +2211,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                     new XElement("result",
                                 new XElement("resultCode", __resultCode),
                                 new XElement("msg", __errMsg),
+                                new XElement("custRid", _cust.RowID),
                                 new XElement("custId", _cust.wTelbCustomerID),
                                 new XElement("dateTime", DateTime.UtcNow.AddHours(8).ToString("yyyy-MM-dd HH:mm:ss"))
                                 );
@@ -2833,6 +2852,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                 (_result.wCompNo == 41) ? "G" :
                                                 (_result.wCompNo == 39) ? "H" :
                                                 (_result.wCompNo == 43) ? "I" :
+                                                (_result.wCompNo == 52) ? "J" :
                                                 ""),
                                     new XElement("reserveRollingRowId", _result.RowID),
                                     new XElement("wAgentCodeIn", _result.wAgentCodeIn),
@@ -2843,7 +2863,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                                     new XElement("wRolling", _result.wRolling),
                                     new XElement("wTelSMS", _result.wTelSMS),
                                     new XElement("wCurrCode", _result.wCurrCode),
-                                    new XElement("rollingDatetime", _result.wActivationDt)
+                                    new XElement("rollingDatetime", _result.wActivationDt),
+                                    new XElement("isVoiceCall", _result.wIsVoiceCall)
                                     );
                     } else {
                         __responseXml =
@@ -2890,6 +2911,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                         (p.wCompNo == 41) ? "G" :
                                                         (p.wCompNo == 39) ? "H" :
                                                         (p.wCompNo == 43) ? "I" :
+                                                        (p.wCompNo == 52) ? "J" :
                                                         ""),
                                                     new XElement("reserveRollingRowId", p.RowID),
                                                     new XElement("wAgentCodeIn", p.wAgentCodeIn),
@@ -2900,7 +2922,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                     new XElement("wRolling", p.wRolling),
                                                     new XElement("wTelSMS", p.wTelSMS),
                                                     new XElement("wCurrCode", p.wCurrCode),
-                                                    new XElement("rollingDatetime", p.wActivationDt)
+                                                    new XElement("rollingDatetime", p.wActivationDt),
+                                                    new XElement("isVoiceCall", p.wIsVoiceCall)
                                                     )
                                          )
 
@@ -3001,12 +3024,12 @@ namespace RollsMary.Web.Api_For_SunCity {
 
         private void GetAgentDetails() {
             try {
-                GetAgentByAgentCodeResult _agent = new GetAgentByAgentCodeResult();
+                GetAgentByAgentCode_WebApiResult _agent = new GetAgentByAgentCode_WebApiResult();
                 if (string.IsNullOrEmpty(__agentLoginID)) {
                     __resultCode = "1000";
                     __errMsg = "Invalid Input.";
                 } else {
-                    _agent = _webApiInfo.GetAgentByAgentCode(
+                    _agent = _webApiInfo.GetAgentByAgentCode_WebApi(
                                             new GetAgentByAgentCodeRt {
                                                 pLineGrp = "",
                                                 pAgentCode = __agentLoginID,
@@ -3042,6 +3065,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                     new XElement("wAgentCode_Old", _agent.wAgentCode_Old),
                                     new XElement("wCName", _agent.wCName),
                                     new XElement("wEName", _agent.wEName),
+                                    new XElement("nationality", _agent.wNationality),
                                     new XElement("dateTime", DateTime.UtcNow.AddHours(8).ToString("yyyy-MM-dd HH:mm:ss"))
                                     );
 
@@ -3375,8 +3399,8 @@ namespace RollsMary.Web.Api_For_SunCity {
         private string TelBetAgentLogin(string pAgentLoginID, string pAgentLoginPW, string pLoginUserType) {
             string _rtnCode = "999";
             if (pLoginUserType == "CAGE") {
-                string _sysValue = StaticSysInfo.mSysTable.Where(q => q.wType == "SYS" && q.wItemCode == "SCM_AGENTSITE_LOGIN_GROUP").Select(s => s.wValue).FirstOrDefault() ?? "";
-                string[] _allowGrp = _sysValue.Split(',');
+                //string _sysValue = StaticSysInfo.mSysTable.Where(q => q.wType == "SYS" && q.wItemCode == "SCM_AGENTSITE_LOGIN_GROUP").Select(s => s.wValue).FirstOrDefault() ?? "";
+                //string[] _allowGrp = _sysValue.Split(',');
 
                 List<GetMUser_WebApiResult> _lst = _webApiInfo.GetMUserByUsrId(
                                             new GetMUser_WebApiRt() {
@@ -3386,7 +3410,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                                             },
                                             ref __errMsg
                                         );
-                GetMUser_WebApiResult _usr = _lst.Where(q => q.wUsrId.ToUpper() == pAgentLoginID && _allowGrp.Contains(q.wRoleCd)).FirstOrDefault();
+                //GetMUser_WebApiResult _usr = _lst.Where(q => q.wUsrId.ToUpper() == pAgentLoginID && _allowGrp.Contains(q.wRoleCd)).FirstOrDefault();
+                GetMUser_WebApiResult _usr = _lst.Where(q => q.wUsrId.ToUpper() == pAgentLoginID).FirstOrDefault();
 
                 if (_usr == null) {
                     _rtnCode = "5004";  //User not found.

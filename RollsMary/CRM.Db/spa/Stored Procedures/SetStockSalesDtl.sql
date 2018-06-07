@@ -18,7 +18,8 @@ AS
 
 		-- dbml
 		--declare @sRtnList table (
-		--	RowID bigint not null
+		--	RowID bigint not null,
+        --	TempRowID bigint not null
 		--)
 		--Select * from @sRtnList
 		--return
@@ -29,7 +30,7 @@ AS
             @sRecCount INT = 0 ,
             @sRuningIndex INT = 1 ,
             @sRowID BIGINT = 0 ,
-            @sNow DATETIME2 = dbo.fnUTC8Now() ,            
+            @sNow DATETIME2 = dbo.fnUTC8Now() ,
             @sCompNo INT ,
             @sCageCodeIn VARCHAR(14);
 
@@ -48,8 +49,21 @@ AS
         INTO    #sDataSet_SetStockSalesDtl
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
-			 RowID BIGINT, wStockSalesRid BIGINT, wItemRid BIGINT, wTotalCostHKD NUMERIC(18,4), wTotalPriceHKD NUMERIC(18,4), 
-			 wQty INT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+			 RowID BIGINT, 
+             wStockSalesRid BIGINT, 
+             wItemRid BIGINT, 
+             wTotalCostHKD NUMERIC(18,4), 
+             wTotalPriceHKD NUMERIC(18,4), 
+             wUnitPriceHKD NUMERIC(18, 4),
+			 wQty INT, 
+             wStatus CHAR(1), 
+             wCrtDt DATETIME2, 
+             wCrtBy BIGINT, 
+             wUpdDt DATETIME2, 
+             wUpdBy BIGINT, 
+             RecordState VARCHAR(1),
+             TempRowID BIGINT
+             );        
 		 
         BEGIN TRY	                
             IF @sBeginTranCount = 0
@@ -95,6 +109,7 @@ AS
                               wItemRid ,
                               wTotalCostHKD ,
                               wTotalPriceHKD ,
+                              wUnitPriceHKD ,
                               wQty ,
                               wStatus ,
                               wCrtDt ,
@@ -107,6 +122,7 @@ AS
                                     wItemRid ,
                                     wTotalCostHKD ,
                                     wTotalPriceHKD ,
+                                    wUnitPriceHKD ,
                                     wQty ,
                                     wStatus ,
                                     @sNow ,
@@ -127,6 +143,7 @@ AS
                             wItemRid = tmp.wItemRid ,
                             wTotalCostHKD = tmp.wTotalCostHKD ,
                             wTotalPriceHKD = tmp.wTotalPriceHKD ,
+                            wUnitPriceHKD = tmp.wUnitPriceHKD ,
                             wQty = tmp.wQty ,
                             wStatus = tmp.wStatus ,
                             wUpdDt = @sNow ,
@@ -159,7 +176,7 @@ AS
                 END;
 
 			-- Return RowID List            
-            SELECT  RowID
+            SELECT  RowID,TempRowID
             FROM    #sDataSet_SetStockSalesDtl;	
         END TRY
         BEGIN CATCH

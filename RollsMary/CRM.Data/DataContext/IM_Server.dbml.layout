@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.625" name="IM_Server">
+  <DataContextMoniker Name="/IM_ServerDataContext" />
+  <nestedChildShapes>
+    <classShape Id="557747bc-0fee-49ac-af07-a99440ce185e" absoluteBounds="5, 3.125, 2, 2.4612756347656251">
+      <DataClassMoniker Name="/IM_ServerDataContext/ofMessageArchive" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ce15d7b8-a592-4fa8-b9c7-bcb60ed0b28d" absoluteBounds="5.015, 3.585, 1.9700000000000002, 1.901275634765625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="339424ff-5781-4fce-941e-910f40df8a4f" absoluteBounds="5.5, 6.875, 2, 1.5373050944010416">
+      <DataClassMoniker Name="/IM_ServerDataContext/ofUserReadMessage" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6ed25dfd-8da6-4a8f-989b-eb369c1ad7b3" absoluteBounds="5.515, 7.335, 1.9700000000000002, 0.97730509440104174" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6072a27f-e8c4-4d38-83a3-eb22b6b1a82c" absoluteBounds="3, 0.5, 2, 1.9068933105468751">
+      <DataClassMoniker Name="/IM_ServerDataContext/ofConParticipant" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d6673760-1f37-43fe-a132-b0a8d0efa840" absoluteBounds="3.015, 0.96, 1.9700000000000002, 1.346893310546875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="66f452f0-8a30-4759-9785-161263639b42" absoluteBounds="5.375, 0.5, 2, 1.9068933105468751">
+      <DataClassMoniker Name="/IM_ServerDataContext/ofConversation" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3b067549-d218-4f1d-a431-e6902d9febef" absoluteBounds="5.39, 0.96, 1.9700000000000002, 1.346893310546875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

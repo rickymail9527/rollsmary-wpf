@@ -246,7 +246,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             PhotoItemList = null;
             try {
                 GetAgentSummaryPhotoRp rp = new GetAgentSummaryPhotoRp();
-                rp = await __repository.GetAgentSummaryPhoto(new GetByRowIdRt_Base() { RowID = wRefRID ?? 0 });
+                rp = await __repository.GetAgentSummaryPhoto(new GetAgentSummaryPhotoRt() { RowID = wRefRID ?? 0, pSizeType = "M" });
 
                 List<PhotoItem> _PhotoItemList = new List<PhotoItem>();
                 //Add ID
@@ -267,6 +267,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 PhotoItem _PhotoItem = new PhotoItem();
                 _PhotoItem = _PhotoItemList.Where(x => x.wType.Equals("ID")).FirstOrDefault();
                 curPhotoItem = _PhotoItem;
+
+                SetActiveBtn("ID");
 
 
 
@@ -354,6 +356,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     wByteFile = _rt.wFileData.ToArray(),
                     wFileExt = _rt.wDocExt,
                     wFileName = _rt.wDocName,
+                    pPhotoGuid = _rt.wGuid,
                     pAllByteFiles = null,
                     wDocumentByCategoryTypeLst = null,
                     pIsShowAddCommand = false,
@@ -375,7 +378,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
             ActiveBtnSIGNATURE = false;
             ActiveBtnAPPLICATION = false;
 
-            curPhotoItem = PhotoItemList.Where(x => x.wType.Equals(pType)).FirstOrDefault();
+            if (PhotoItemList != null) {
+                curPhotoItem = PhotoItemList.Where(x => x.wType.Equals(pType)).FirstOrDefault();
+            }
 
             switch (pType.ToString()) {
                 case "ID":

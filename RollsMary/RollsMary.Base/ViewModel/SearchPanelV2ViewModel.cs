@@ -159,12 +159,17 @@ namespace RollsMary.Base.ViewModel {
         }
 
         public void ClearControl() {
-            List<string> _filterLst = FilterControl.Select(s => s.wFieldName).ToList();
-            foreach (string _fieldName in _filterLst) {
-                if (FilterControl.Where(q => q.wFieldName == _fieldName).Count() > 0) {
-                    FilterControl.Remove(FilterControl.Where(q => q.wFieldName == _fieldName).FirstOrDefault());
+            try {
+                List<string> _filterLst = FilterControl.Select(s => s.wFieldName).ToList();
+                foreach (string _fieldName in _filterLst) {
+                    if (FilterControl.Where(q => q.wFieldName == _fieldName).Count() > 0) {
+                        FilterControl.Remove(FilterControl.Where(q => q.wFieldName == _fieldName).FirstOrDefault());
+                    }
                 }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, _ex.Message);
             }
+
             RaisePropertyChanged("PendingControlLst");
         }
         /// <summary>
@@ -212,6 +217,7 @@ namespace RollsMary.Base.ViewModel {
                             _recNode.Attributes.Append(_attribute);
                         }
                     }
+
                     _rootNode.AppendChild(_recNode);
                 }
                 System.Diagnostics.Debug.WriteLine(_xdoc.InnerXml);

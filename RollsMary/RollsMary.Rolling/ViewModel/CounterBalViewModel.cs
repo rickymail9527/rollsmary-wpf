@@ -338,7 +338,11 @@ namespace RollsMary.Rolling.ViewModel {
             get { return _TotalAppsAmt; }
             set { Set(() => TotalAppsAmt, ref _TotalAppsAmt, value); }
         }
-
+        private decimal _TotalBookingAmt;
+        public decimal TotalBookingAmt {
+            get { return _TotalBookingAmt; }
+            set { Set(() => TotalBookingAmt, ref _TotalBookingAmt, value); }
+        }
         //本更存卡數
         private decimal? _ChipTranBShiftAmount;
         public decimal? ChipTranBShiftAmount {
@@ -1126,7 +1130,7 @@ namespace RollsMary.Rolling.ViewModel {
             if (ParamIn is ModelBase) {
                 ModelBase _ParamIn = ParamIn as ModelBase;
                 if (_ParamIn != null) {
-                    _spvm.UcList2VM.ItemList = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_B : Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_A;
+                    _spvm.UcList2VM.ItemList = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_B_CounterBal : Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_A;
                     //這裡的bAgentCodeIn暫時當公司名稱用，bRefNo當籌碼代號用
                     _spvm.UcCompanyVM.wCompNo = _spvm.UcCompanyVM.CompanyResult.Where(p => p.wCName == ParamIn.bAgentCodeIn).FirstOrDefault() == null ? LoginInfo.wCompNo : _spvm.UcCompanyVM.CompanyResult.Where(p => p.wCName == ParamIn.bAgentCodeIn).FirstOrDefault().wCompNo;
                     if (_spvm.UcList2VM.ItemList.Where(p => p.Key == ParamIn.bRefNo).FirstOrDefault() != null) {

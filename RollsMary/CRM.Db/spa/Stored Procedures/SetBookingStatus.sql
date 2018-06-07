@@ -179,6 +179,12 @@ AS
                             HTB.wSeqNo = @roomCancelled
                     FROM    dbo.eBookingHotel HTB
                     WHERE   RowID = @pHotelBookingRid;
+
+                    UPDATE EB
+                    SET    EB.wBookingStatus=HTB.wBookingStatus
+                    FROM   dbo.eBooking EB
+                           INNER JOIN dbo.eBookingHotel HTB ON EB.RowID=HTB.wBookingRid
+                    WHERE  HTB.RowID = @pHotelBookingRid;
 	
                 END;
 

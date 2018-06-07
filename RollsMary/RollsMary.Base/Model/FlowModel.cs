@@ -77,6 +77,7 @@ namespace RollsMary.Base.Model {
 
         public string pBPlayRollSource { get; set; }
 
+        public char pRateType { get; set; }
 
         //CustExtRoll
         //CustExternalRoll - RowID
@@ -99,6 +100,11 @@ namespace RollsMary.Base.Model {
         //PropsChip 
         //ePropsChipTran - RowID
         public long pPropsChipRowID { get; set; }
+
+        public string pSourceCurrCode { get; set; }
+
+        //eTelebetAgentWalletTran RowID
+        public long pTelebetWalletRowID { get; set; }
 
     }
 }

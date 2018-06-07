@@ -36,8 +36,8 @@ AS
                 ecis.wOrderNo ,
                 etc.wTicCollPoint ,
                 mt.wName AS wTicketCollection ,
-                CASE WHEN etc.wIsCollected = 'True' THEN 'Yes'
-                     ELSE 'No'
+                CASE WHEN etc.wIsCollected = 'True' THEN 'Y'
+                     ELSE 'N'
                 END AS wIsCollected ,
                 wTotalAmt ,
                 eb.wReqDepartment ,

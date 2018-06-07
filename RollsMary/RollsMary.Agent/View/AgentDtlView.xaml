@@ -771,8 +771,9 @@
                                         x:Name="cbAgentType"
                                         MinWidth="120"
                                         DisplayMemberPath="Title"
-                                        ItemsSource="{x:Static opt:AgentAccountTypeLst.Options}"
-                                        SelectedItem="{Binding Path=AgentDtlResult.wAccountType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True, Converter={StaticResource StatusConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options}}"
+                                        IsEnabled="{Binding IsEnableAccountType}"
+                                        ItemsSource="{Binding AgentAccountTypeLst}"
+                                        SelectedValue="{Binding Path=AgentDtlResult.wAccountType, Mode=TwoWay, NotifyOnValidationError=True, ValidatesOnExceptions=True}"
                                         SelectedValuePath="Key" />
                                 </StackPanel>
                             </StackPanel>
@@ -1261,6 +1262,31 @@
                                             ValidatesOnExceptions="True" />
                                     </TextBox.Text>
                                 </TextBox>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtStaffFollowLst}" />
+                                <TextBox
+                                    x:Name="tbFollowByUsrID"
+                                    MaxLength="15"
+                                    Style="{StaticResource TextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="AgentExtResult.wFollowByUsrID"
+                                            ValidatesOnExceptions="True" />
+                                    </TextBox.Text>
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.CheckEnCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" CommandParameter="{Binding ElementName=tbFollowByUsrID}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{Binding FollowByUsrCName}" />
                             </StackPanel>
 
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">

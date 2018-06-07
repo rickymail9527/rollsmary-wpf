@@ -14,6 +14,8 @@
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -21,7 +23,7 @@
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
-    <DefineConstants>TRACE;DEBUG;CODE_ANALYSIS</DefineConstants>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <RunCodeAnalysis>true</RunCodeAnalysis>
@@ -101,10 +103,17 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
@@ -126,11 +135,15 @@
   <ItemGroup>
     <Compile Include="Helpers\ChartDbDemoRepository.cs" />
     <Compile Include="Helpers\ChartDbUtil.cs" />
+    <Compile Include="Model\BarChartModel.cs" />
+    <Compile Include="Model\Extend\GetRoleTargetDtlResult.cs" />
+    <Compile Include="Model\MDPopupModel.cs" />
     <Compile Include="Model\CalendarSelectedMessage.cs" />
     <Compile Include="Model\Extend\GetMDAgentFollowMovementDtlResult.cs" />
     <Compile Include="Model\Extend\GetMD_AgentDataAnalysisResult.cs" />
     <Compile Include="Model\Extend\GetTrip_ByRowIDResult.cs" />
     <Compile Include="Model\Extend\GetTripListResult.cs" />
+    <Compile Include="Model\GetMD_AgentDataAnalysisV2Result.cs" />
     <Compile Include="Model\MthCalendarSelectedMessage.cs" />
     <Compile Include="Model\MonthlyReportModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
@@ -153,18 +166,86 @@
     </Compile>
     <Compile Include="Service\IMarketingRepository.cs" />
     <Compile Include="Service\MarketingRepository.cs" />
+    <Compile Include="ViewModel\AccountDataAnalysisViewV2Model.cs" />
     <Compile Include="ViewModel\AccountDataAnalysisViewModel.cs" />
     <Compile Include="ViewModel\AgentMDLstViewModel.cs" />
+    <Compile Include="ViewModel\AgentAppointDinnerViewModel.cs" />
+    <Compile Include="ViewModel\MDAgentInfoDtlViewModel.cs" />
+    <Compile Include="ViewModel\MDAgentInfoViewModel.cs" />
+    <Compile Include="ViewModel\MDVIPAgentFollowActionDtlViewModel.cs" />
+    <Compile Include="ViewModel\MDVIPAgentFollowActionViewModel.cs" />
+    <Compile Include="ViewModel\ReturnMCommisionSettingViewModel.cs" />
+    <Compile Include="ViewModel\ReturnMCommisionSettingViewUsrModel.cs" />
+    <Compile Include="ViewModel\RoleTargetDtlViewModel.cs" />
+    <Compile Include="ViewModel\CRMContactTranLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartNotStandardViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartExcelPerformanceViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartAppointDinnerViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartReturnMCommSetViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartTeamMemberCompareViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcRoleTargetSettingViewModel.cs" />
+    <Compile Include="View\AgentAppointDinner.xaml.cs">
+      <DependentUpon>AgentAppointDinner.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MDAgentInfoDtlView.xaml.cs">
+      <DependentUpon>MDAgentInfoDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MDAgentInfoView.xaml.cs">
+      <DependentUpon>MDAgentInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MDVIPAgentFollowActionDtlView.xaml.cs">
+      <DependentUpon>MDVIPAgentFollowActionDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MDVIPAgentFollowActionView.xaml.cs">
+      <DependentUpon>MDVIPAgentFollowActionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ReturnMCommisionSettingUsrView.xaml.cs">
+      <DependentUpon>ReturnMCommisionSettingUsrView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ReturnMCommisionSettingView.xaml.cs">
+      <DependentUpon>ReturnMCommisionSettingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoleTargetDtlView.xaml.cs">
+      <DependentUpon>RoleTargetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoleTargetLstView.xaml.cs">
+      <DependentUpon>RoleTargetLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="ViewModel\MDAgentFollowMovementDtlViewModel.cs" />
     <Compile Include="ViewModel\MDWinLossViewModel.cs" />
     <Compile Include="ViewModel\MonthlyReportViewModel.cs" />
     <Compile Include="ViewModel\MDAgentFollowPreviewViewModel.cs" />
+    <Compile Include="ViewModel\RoleTargetLstViewModel.cs" />
     <Compile Include="ViewModel\TeamAnalysisViewModel.cs" />
     <Compile Include="ViewModel\TripDtlRelateViewModel.cs" />
     <Compile Include="ViewModel\TripDtlViewModel.cs" />
     <Compile Include="ViewModel\MDAgentFollowMovementViewModel.cs" />
     <Compile Include="ViewModel\TripLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartAccountStructureViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartAchieveViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartAgentChangeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartAppointmentViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartContactViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartCreditViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartDatingViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartDiningViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartIOURtnRatioViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartLocationViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartMarkerViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartMemberSpreadViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartNoOfDaysViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartPlaceInViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartProductViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartRatioViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartTeamCompareViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartTopInfoV2ViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDChartTeamGroupStructureViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDTeamListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcMDTeamMemberListViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\AccountDataAnalysisV2View.xaml.cs">
+      <DependentUpon>AccountDataAnalysisV2View.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\AccountDataAnalysisView.xaml.cs">
       <DependentUpon>AccountDataAnalysisView.xaml</DependentUpon>
     </Compile>
@@ -195,14 +276,101 @@
     <Compile Include="View\MDAgentFollowMovementView.xaml.cs">
       <DependentUpon>MDAgentFollowMovementView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\CRMContactTranLstView.xaml.cs">
+      <DependentUpon>CRMContactTranLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\TripLstView.xaml.cs">
       <DependentUpon>TripLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartNotStandardView.xaml.cs">
+      <DependentUpon>UcMDChartNotStandardView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartExcelPerformanceView.xaml.cs">
+      <DependentUpon>UcMDChartExcelPerformanceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartAppointDinnerView.xaml.cs">
+      <DependentUpon>UcMDChartAppointDinnerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartReturnMCommSetView.xaml.cs">
+      <DependentUpon>UcMDChartReturnMCommSetView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartTeamMemberCompareView.xaml.cs">
+      <DependentUpon>UcMDChartTeamMemberCompareView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcRoleTargetSettingView.xaml.cs">
+      <DependentUpon>UcRoleTargetSettingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartAccountStructureView.xaml.cs">
+      <DependentUpon>UcMDChartAccountStructureView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartAchieveView.xaml.cs">
+      <DependentUpon>UcMDChartAchieveView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartAgentChangeView.xaml.cs">
+      <DependentUpon>UcMDChartAgentChangeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartAppointmentView.xaml.cs">
+      <DependentUpon>UcMDChartAppointmentView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartContactView.xaml.cs">
+      <DependentUpon>UcMDChartContactView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartCreditView.xaml.cs">
+      <DependentUpon>UcMDChartCreditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartDatingView.xaml.cs">
+      <DependentUpon>UcMDChartDatingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartDiningView.xaml.cs">
+      <DependentUpon>UcMDChartDiningView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartIOURtnRatioView.xaml.cs">
+      <DependentUpon>UcMDChartIOURtnRatioView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartLocationView.xaml.cs">
+      <DependentUpon>UcMDChartLocationView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartMarkerView.xaml.cs">
+      <DependentUpon>UcMDChartMarkerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartMemberSpreadView.xaml.cs">
+      <DependentUpon>UcMDChartMemberSpreadView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartNoOfDaysView.xaml.cs">
+      <DependentUpon>UcMDChartNoOfDaysView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartPlaceInView.xaml.cs">
+      <DependentUpon>UcMDChartPlaceInView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartProductView.xaml.cs">
+      <DependentUpon>UcMDChartProductView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartRatioView.xaml.cs">
+      <DependentUpon>UcMDChartRatioView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartTeamCompareView.xaml.cs">
+      <DependentUpon>UcMDChartTeamCompareView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartTopInfoV2View.xaml.cs">
+      <DependentUpon>UcMDChartTopInfoV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDChartTeamGroupStructureView.xaml.cs">
+      <DependentUpon>UcMDChartTeamGroupStructureView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDTeamListView.xaml.cs">
+      <DependentUpon>UcMDTeamListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcMDTeamMemberListView.xaml.cs">
+      <DependentUpon>UcMDTeamMemberListView.xaml</DependentUpon>
     </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <None Include="app.config" />
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -215,7 +383,52 @@
     <None Include="Service References\MarketingService\MarketingService1.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarketingService\MarketingService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarketingService\MarketingService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService21.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService210.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService211.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService22.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService23.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService24.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService25.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService26.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService27.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService28.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService29.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService3.xsd">
@@ -245,13 +458,49 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetActiveRptRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetAgentLangRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetAgentMDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetAgentMDTelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetAgentTypeIdentityLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetAgent_ByKeyRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetAgent_MDMonthlyReportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetCalendarInfoList_ByTripRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetCRMContactTranLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetDocumentByRefRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentLastRecordRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDCompInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEAgentMDOtherInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetEReturnMCommSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetExcelExportRp.datasource">
@@ -263,10 +512,25 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementDtl_ImportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovementRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentFollowMovement_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDTeamContactByTeamRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDTeamContactRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDTeamList_MDD_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDTeamMemberList_MDD_V2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDWinLossInfoRp.datasource">
@@ -278,6 +542,105 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysisRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_AccountStructureRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_AchieveRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_AgentChangeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_AppointDinnerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_AppointmentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_ContactRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_CreditRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_LocationRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_AccountStructureRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_AgentChangeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_ContactRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_DinnerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_IOURtnRatioRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_MeetingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_TeamGroupRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_Top_KPIRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Manage_Top_UserInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_MarkerCommRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_MarkerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_NoOfDaysRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_PlaceInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_ProductRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_TeamCompareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Top_AchieveRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Top_AgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Top_ContactRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Top_KPIRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Top_KPI_V2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Top_MarkerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Top_PlaceInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentDataAnalysis_V2_Top_UserInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentLocationDataAnalysisDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -287,6 +650,21 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentRollingAndWinLossRankRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMD_AgentSpecialIdentityDataAnalysisRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetReturnMCommSetUsrRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetRoleTargetDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetRoleTargetLst_ByHeaderRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetSpecifyDinnerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamListByUsrIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -294,6 +672,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamMemberList_MarketingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamMemberList_MDDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTeamRolling_MDMonthlyReportRp.datasource">
@@ -317,10 +698,37 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetTrip_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetUsrFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetUsr_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetAgentMDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetDocument_MarketingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetEReturnMCommSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetLinkEAgentMDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetProcessEAgentMDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetReturnMCommSetUsrRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetRoleTargetSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetSpecifyDinnerRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
   </ItemGroup>
@@ -342,6 +750,46 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\AgentAppointDinner.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MDAgentInfoDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MDAgentInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MDVIPAgentFollowActionDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MDVIPAgentFollowActionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ReturnMCommisionSettingUsrView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ReturnMCommisionSettingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\RoleTargetDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RoleTargetLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AccountDataAnalysisV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\AccountDataAnalysisView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -382,7 +830,119 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\CRMContactTranLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\TripLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartNotStandardView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartExcelPerformanceView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartAppointDinnerView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartReturnMCommSetView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartTeamMemberCompareView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcRoleTargetSettingView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartAccountStructureView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartAchieveView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartAgentChangeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartAppointmentView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartContactView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartCreditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartDatingView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartDiningView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartIOURtnRatioView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartLocationView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartMarkerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartMemberSpreadView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartNoOfDaysView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartPlaceInView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartProductView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartRatioView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartTeamCompareView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartTopInfoV2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcMDChartTeamGroupStructureView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcMDTeamListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcMDTeamMemberListView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -410,6 +970,13 @@
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- <Import Project="..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets" Condition="Exists('..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" /> -->
+  <!-- <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild"> -->
+  <!-- <PropertyGroup> -->
+  <!-- <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText> -->
+  <!-- </PropertyGroup> -->
+  <!-- <Error Condition="!Exists('..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets'))" /> -->
+  <!-- </Target> -->
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

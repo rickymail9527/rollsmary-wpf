@@ -1,0 +1,17 @@
+[spq].[GetTelebetTranLst_Telebet] 
+
+UPDATE util.mUnitTest SET wInputJson=N'{"pCustCName":"","pTelbCustomerID":"","pLocation":"","pCompNo":0,"pCageCodeIn":"","pSessionID":0,"pFmDate":null,"pToDate":null,"pAgentCodeIn":"","pSysStage":" ","pStatus":"","pPageNum":1,"pPageSize":20,"pSort":"|wCurDateTime_DESC|"}' WHERE wFunctionName='GetTelebetTranLst_Telebet'
+
+INSERT INTO dbo.mFunctionSort
+        ( wFunctionCd ,
+          wDataType ,
+          wDefaultSort ,
+          wAvailableSort
+        )
+VALUES  ( 'TELEBETTRANLST' , -- wFunctionCd - varchar(40)
+          'TelebetTranDtlLstResult' , -- wDataType - varchar(50)
+          '|wCurDateTime_DESC|' , -- wDefaultSort - varchar(500)
+          '|wCurDateTime_DESC|wDate_DESC|wAgentCode_Display_DESC|wTelbCustomerID_DESC|wRatio_DESC|wSessionID_DESC|wUpdDt_DESC|'  -- wAvailableSort - varchar(500)
+        )
+
+		

@@ -32,15 +32,18 @@ AS
                                 END AS wCategoryName ,
                                 RIGHT(p.wLotNo, LEN(p.wLotNo) - 7) AS wLotNo ,
                                 ISNULL(p.wBatchNo, '') AS wBatchNo ,
+                                ISNULL(p.wAgentCodeIn, '') AS wAgentCodeIn ,
                                 si_t.wQty ,
                                 si_t.wOnHoldQty ,
                                 si_t.wOriQty ,
                                 si_t.wStatus ,
                                 si_t.wCrtDt ,
                                 si_t.wUpdDt ,
+                                wUnitCost =pdtl.wUnitCost * pdtl.wCurrRate,
                                 'N' AS RecordState
                        FROM     dbo.eStockInventory si_t
                                 LEFT JOIN dbo.ePurchase p ON si_t.wPurchaseRid = p.RowID
+                                LEFT JOIN dbo.ePurchaseDtl pdtl ON pdtl.wPurchaseRid = si_t.wPurchaseRid AND pdtl.wItemRid = si_t.wItemRid
                                 LEFT JOIN mItem i ON i.RowID = si_t.wItemRid
                                 LEFT JOIN dbo.mItemCategory ic ON ic.RowID = i.wCategoryRid
                        WHERE    ( @pWarehouseRid = 0

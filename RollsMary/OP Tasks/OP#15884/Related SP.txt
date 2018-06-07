@@ -1,0 +1,2 @@
+[spq].[GetRollTranDtlByTranV2]
+[spq].[GetCustWinLossTranByCompV2]

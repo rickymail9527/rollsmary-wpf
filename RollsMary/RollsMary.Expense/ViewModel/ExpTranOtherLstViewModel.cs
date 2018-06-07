@@ -259,6 +259,7 @@ namespace RollsMary.Expense.ViewModel {
 
         public override void Run_SearchCommand() {
             //LoadData();
+            SearchStr_Org = _spvm.GetSearchStr();
             _UcPagerVM1.PageNum = 1;
             //LoadRtnData();
             _UcPagerVM.PageNum = 1;
@@ -908,7 +909,11 @@ namespace RollsMary.Expense.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadRtnData();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadRtnData();
+                    }
                     break;
             }
         }
@@ -917,7 +922,11 @@ namespace RollsMary.Expense.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadData();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
                     break;
             }
         }

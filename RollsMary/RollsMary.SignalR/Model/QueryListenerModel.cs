@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNet.SignalR;
-using RollsMary.Share.Global;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 using RollsMary.SignalR.Constants;
+using RollsMary.SignalR.Helper;
 using RollsMary.SignalR.Hubs;
 using System;
 using System.Collections.Generic;
@@ -156,11 +158,11 @@ namespace RollsMary.SignalR.Model {
 
         public void RebindDependency() {
             //the connection string to your database
-
             if (!CheckUserPermissions()) {
                 EventLog.WriteEntry("RollsMarySignalRService", "SignalR Check User Permissions Failed", EventLogEntryType.Error);
                 //return;  //first we need to check that the current user has the proper permissions, otherwise display the error
             }
+
             bool _sqlDependencyResult = false;
             while (!_sqlDependencyResult) {
                 try {
@@ -270,6 +272,9 @@ namespace RollsMary.SignalR.Model {
                                             if (_model.wType.ToUpper() == "ROLLSMARY") {
                                                 _context.Clients.Group(_compNo.ToString()).pushRollsMaryVersion(_model.wVersion, _model.wForceUpdate);
                                             }
+                                            if (_model.wType.ToUpper() == "PITPAD") {
+                                                _context.Clients.Group(_compNo.ToString()).pushPitPadVersion(_model.wVersion, _model.wForceUpdate);
+                                            }
                                         }
                                     }
                                 } else if (__queryName == QueryName.CurrencyPeriod) {
@@ -364,28 +369,65 @@ namespace RollsMary.SignalR.Model {
                                         }
                                     }
                                 } else if (__queryName == QueryName.QuickTranRequest.ToString()) {
+                                    //ipad quicktran
                                     List<DataAnalyseCountModel> _dataList = _tbl.DataTableToList<DataAnalyseCountModel>();
                                     if (_dataList.Count() > 0) {
                                         List<QuickTranRequestChangeModel> _modelList = _tbl.DataTableToList<QuickTranRequestChangeModel>().ToList();
-                                        Dictionary<int, List<QuickTranRequestChangeModel>> _modelDict = new Dictionary<int, List<QuickTranRequestChangeModel>>();
-                                        foreach (QuickTranRequestChangeModel item in _modelList) {
-                                            if (_modelDict.ContainsKey(item.wCompNo)) {
-                                                _modelDict[item.wCompNo].Add(item);
-                                            } else {
-                                                _modelDict.Add(item.wCompNo, new List<QuickTranRequestChangeModel>() { item });
+                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+                                        var connectedDeviceID = RollsMaryHub.ConnectedDeviceID;
+                                        List<string> lsNoLogin = new List<string>();
+                                        List<string> lsLogin = new List<string>();
+                                        foreach (var item in _modelList) {
+                                            if (item.wAction == "REQUEST") {
+                                                if (connectedDeviceID.Contains(item.wToDeviceUID)) {
+                                                    _context.Clients.Group("IPAD_" + item.wToDeviceUID).pushQuickTranRequest(item, "request");
+                                                    if (!lsLogin.Contains(item.wFromDeviceUID)) {
+                                                        lsLogin.Add(item.wFromDeviceUID);
+                                                    }
+                                                } else {
+                                                    if (!lsNoLogin.Contains(item.wFromDeviceUID)) {
+                                                        lsNoLogin.Add(item.wFromDeviceUID);
+                                                    }
+                                                }
+                                            } else if (item.wAction == "CONFIRM") {
+                                                _context.Clients.Group("IPAD_" + item.wFromDeviceUID).pushQuickTranRequest(item, "confirm");
+                                                _context.Clients.Group("IPAD_" + item.wToDeviceUID).pushQuickTranRequest(item, "confirm");
+                                            } else if (item.wAction == "CANCEL") {
+                                                _context.Clients.Group("IPAD_" + item.wFromDeviceUID).pushQuickTranRequest(item, "canceled");
+                                                _context.Clients.Group("IPAD_" + item.wToDeviceUID).pushQuickTranRequest(item, "beingCancel");
+                                            } else if (item.wAction == "UPDATE") {
+                                                _context.Clients.Group(item.wCompNo.ToString()).pushUpdateRowIDLst(__queryName, null);
                                             }
                                         }
 
-                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
-                                        foreach (var item in _modelDict) {
-                                            List<QuickTranRequestChangeModel> _modelLst = item.Value;
-                                            List<long> _rowIDLst = new List<long>();
-                                            _rowIDLst.AddRange(_modelLst.Select(s => s.RowID).ToList());
-                                            _context.Clients.Group(item.Key.ToString()).pushUpdateRowIDLst(__queryName, _rowIDLst);
-
+                                        foreach (var item in lsNoLogin.Except(lsLogin)) {
+                                            _context.Clients.Group("IPAD_" + item).pushQuickTranRequest(_modelList.Where(x => x.wFromDeviceUID == item).FirstOrDefault(), "noLogin");
                                         }
                                     }
+                                } else if (__queryName == QueryName.CRM_AllotmentHotelDaily) {
+                                    var _message = string.Empty;
+                                    var _lst = _tbl.DataTableToList<CRM.AllotmentHotelDailyChangeModel>();
+
+                                    if (_lst?.Count > 0)
+                                        _message = JsonConvert.SerializeObject(_lst.Select(item => item.wDate).Distinct(), Formatting.None, new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd" });
+
+                                    if (!string.IsNullOrWhiteSpace(_message)) {
+                                        var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
+                                        _context.Clients.All.PushCRMDataChanged(__queryName, _message);
+                                    }
+                                } else if (__queryName == QueryName.CRM_DeptRespRoom) {
+                                    var _message = string.Empty;
+                                    var _lst = _tbl.DataTableToList<CRM.DeptRespRoomChangeModel>();
+
+                                    if (_lst?.Count(item => item != null) > 0)
+                                        _message = JsonConvert.SerializeObject(_lst.Where(item => item != null).Distinct(), Formatting.None, new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd" });
+
+                                    if (!string.IsNullOrWhiteSpace(_message)) {
+                                        var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
+                                        _context.Clients.All.PushCRMDataChanged(__queryName, _message);
+                                    }
                                 }
+
                                 DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
                                 Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
                                 LastValue = _latestUpdateTime;

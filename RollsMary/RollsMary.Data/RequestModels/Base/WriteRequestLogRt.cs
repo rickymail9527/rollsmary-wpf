@@ -25,5 +25,9 @@ namespace RollsMary.Data.RequestModels.Base {
         public long pDataLength { get; set; }
         [DataMember]
         public TimeSpan pTimeSpent { get; set; }
+        public string pTraceID { get; set; }
+        public string pIP { get; set; }
+        public DateTime pClientRtDt { get; set; }
+
     }
 }

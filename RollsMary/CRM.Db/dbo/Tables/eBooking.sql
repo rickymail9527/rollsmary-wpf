@@ -36,8 +36,21 @@
     [wGiftReasonCd]        VARCHAR (30)     CONSTRAINT [DF_eBooking_wGiftReasonCd] DEFAULT ('') NOT NULL,
     [wUseTravelPkg]        CHAR (1)         DEFAULT ('N') NULL,
     [wHasDeposit]          CHAR (1)         DEFAULT ('N') NOT NULL,
+    [wDepositDebitDt]      DATETIME2 (7)    NOT NULL,
+    [wBookingStatus]       VARCHAR (10)     CONSTRAINT [DF__eBooking__wBooki__0EBAA187] DEFAULT ('') NOT NULL,
+    [wCoordinator]         NVARCHAR (50)    DEFAULT ('') NOT NULL,
+    [wUser]                NVARCHAR (50)    DEFAULT ('') NOT NULL,
+    [wIsUser]              CHAR (1)         DEFAULT ('N') NOT NULL,
     CONSTRAINT [PK_eBooking] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
+
+
+
+
+
+
 
 
 
@@ -96,4 +109,14 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'是否選�
 
 GO
 EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'是否set過按金', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eBooking', @level2type = N'COLUMN', @level2name = N'wHasDeposit';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'按金日期', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eBooking', @level2type = N'COLUMN', @level2name = N'wDepositDebitDt';
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBooking_05]
+    ON [dbo].[eBooking]([wTravePkgRid] ASC)
+    INCLUDE([RowID]);
 

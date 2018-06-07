@@ -10,7 +10,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
         static SettleInstantTypeLst() {
             __lst.Add(new Option() { Key = "I", Title = Lang.wSettleTypeI });
-            //__lst.Add(new Option() { Key = "MI", Title = Lang.wSettleTypeMI });
+            __lst.Add(new Option() { Key = "MI", Title = Lang.txtMonSettle });
         }
 
         public static List<Option> Options {

@@ -28,11 +28,11 @@ namespace CRM.Inventory.ViewModel {
                 SimpleIoc.Default.Register<ItemCategoryLstViewModel>();
                 SimpleIoc.Default.Register<ItemCategoryDtlViewModel>();
                 SimpleIoc.Default.Register<PurchaseLstViewModel>();
-                SimpleIoc.Default.Register<PurchaseDtlViewModel>();                
+                SimpleIoc.Default.Register<PurchaseDtlViewModel>();
                 SimpleIoc.Default.Register<PurchaseItemDtlViewModel>();
                 SimpleIoc.Default.Register<PurchaseConfirmQtyDtlViewModel>();
                 SimpleIoc.Default.Register<PurchaseItemSerialDtlViewModel>();
-                SimpleIoc.Default.Register<PurchaseItemSerialLstViewModel>();                
+                SimpleIoc.Default.Register<PurchaseItemSerialLstViewModel>();
                 SimpleIoc.Default.Register<StockAdjustmentLstViewModel>();
                 SimpleIoc.Default.Register<StockAdjustmentDtlViewModel>();
                 SimpleIoc.Default.Register<StockAdjustmentItemDtlViewModel>();
@@ -46,6 +46,7 @@ namespace CRM.Inventory.ViewModel {
                 SimpleIoc.Default.Register<StockMovementItemDtlViewModel>();
                 SimpleIoc.Default.Register<StockMovementLotNoDtlViewModel>();
                 SimpleIoc.Default.Register<StockInventoryLstViewModel>();
+                SimpleIoc.Default.Register<StockInventoryDetailLstViewModel>();
             } else {
                 SimpleIoc.Default.Register<IInventoryRepository, InventoryRepository>();
                 SimpleIoc.Default.Register<VendorLstViewModel>();
@@ -76,6 +77,7 @@ namespace CRM.Inventory.ViewModel {
                 SimpleIoc.Default.Register<StockMovementItemDtlViewModel>();
                 SimpleIoc.Default.Register<StockMovementLotNoDtlViewModel>();
                 SimpleIoc.Default.Register<StockInventoryLstViewModel>();
+                SimpleIoc.Default.Register<StockInventoryDetailLstViewModel>();
             }
 
         }
@@ -275,6 +277,14 @@ namespace CRM.Inventory.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
+
+        internal static StockInventoryDetailLstViewModel StockInventoryDetailLstViewMain(string pKey) {
+            string _key = Func.Get_RealKey<StockInventoryDetailLstViewModel>(pKey);
+            StockInventoryDetailLstViewModel _vm = ServiceLocator.Current.GetInstance<StockInventoryDetailLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         #endregion
 
         /// <summary>
@@ -310,6 +320,7 @@ namespace CRM.Inventory.ViewModel {
             SimpleIoc.Default.Unregister<StockMovementItemDtlViewModel>();
             SimpleIoc.Default.Unregister<StockMovementLotNoDtlViewModel>();
             SimpleIoc.Default.Unregister<StockInventoryLstViewModel>();
+            SimpleIoc.Default.Unregister<StockInventoryDetailLstViewModel>();
         }
     }
 }

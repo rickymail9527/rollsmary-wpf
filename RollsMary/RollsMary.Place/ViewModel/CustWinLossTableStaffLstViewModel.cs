@@ -118,7 +118,7 @@ namespace RollsMary.Place.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-
+            SearchStr_Org = _spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -177,6 +177,13 @@ namespace RollsMary.Place.ViewModel {
 
             SetCustWinLossTableStaffRp _rp = await _repository.SetCustWinLossTableStaff(_rt);
             if (_rp.msg == "OK") {
+                _repository.SetQuickTranRequestWithLoginUsrAsync(new SetQuickTranRequestWithLoginUsrRt {
+                    pCompNo = LoginInfo.wCompNo,
+                    bActionType = 'I',
+                    pUsrRIDLst = new long[] { LoginInfo.wUserRid ?? 0 },
+                    pDeviceUID = "",
+                    bMainCompNo = LoginInfo.wCompMainNo
+                });
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 LoadData();
                 SetQuickTranRequest();
@@ -191,7 +198,11 @@ namespace RollsMary.Place.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadData();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
                     break;
             }
         }

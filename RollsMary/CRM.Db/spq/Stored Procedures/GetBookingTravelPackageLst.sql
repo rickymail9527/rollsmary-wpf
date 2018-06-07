@@ -10,7 +10,7 @@
       @pReqAgentCodeIn AS VARCHAR(14) ,
       @pTravelAgencyRid AS BIGINT ,
       @pDeptCd AS VARCHAR(30) ,
-      @pPaymentMethod AS VARCHAR(10) ,
+      @pPaymentMethod AS VARCHAR(30) ,
       @pStartDt AS DATETIME2 ,
       @pEndDt AS DATETIME2 ,
       @pDestCd AS VARCHAR(30) ,
@@ -102,6 +102,106 @@ AS
                        WHERE    wStatus = 'A'
                        GROUP BY wBookingRid
                      ),
+				cteTravelPackge AS (
+					SELECT wTravePkgRid,
+						   wCount = COUNT(*)
+					FROM
+						(-- Additional Expense
+					SELECT eb.wTravePkgRid,
+						   eb.RowID
+						 FROM dbo.ebooking eb
+						 INNER JOIN dbo.eAdditionalExpense ae ON ae.wBookingStatus = 'C'
+						 AND ae.wBookingRefRid = eb.RowID -- 此處要關聯 wBookingRefRid 才正確，wBookingRid是其他消費的相關訂務
+						 WHERE eb.wTravePkgRid > 0
+						 UNION -- Room
+					--SELECT eb.wTravePkgRid, eb.RowID
+					--	 FROM dbo.ebooking eb
+					--	 INNER JOIN dbo.eBookingRoom ebr ON ebr.wBookingStatus = 'C'
+					--	 AND ebr.wHotelBookingRid = eb.RowID
+					--	 WHERE ebr.wTravelPkgRid > 0
+					SELECT eb.wTravePkgRid, eb.RowID
+						 FROM dbo.eBookingRoom ebr
+                         INNER JOIN dbo.ebooking eb ON eb.RowID=ebr.wBookingRid
+						 WHERE ebr.wBookingStatus IN ('C', 'CI', 'CO') AND eb.wTravePkgRid > 0
+						 UNION -- Ferry
+					SELECT eb.wTravePkgRid,
+						   eb.RowID
+						 FROM dbo.ebooking eb
+						 INNER JOIN dbo.eBookingFerry ebf ON ebf.wBookingStatus = 'C'
+						 AND ebf.wBookingRid = eb.RowID
+						 WHERE eb.wTravePkgRid > 0
+						 UNION -- Air Ticket
+					SELECT eb.wTravePkgRid,
+						   eb.RowID
+						 FROM dbo.ebooking eb
+						 INNER JOIN dbo.eBookingAirTicket ebat ON ebat.wBookingStatus = 'C'
+						 AND ebat.wBookingRid = eb.RowID
+						 WHERE eb.wTravePkgRid > 0
+						 UNION -- Heli
+					SELECT eb.wTravePkgRid,
+						   eb.RowID
+						 FROM dbo.ebooking eb
+						 INNER JOIN dbo.eBookingHeli ebh ON ebh.wBookingStatus = 'C'
+						 AND ebh.wBookingRid = eb.RowID
+						 WHERE eb.wTravePkgRid > 0
+						 UNION -- Show Ticket
+					SELECT eb.wTravePkgRid,
+						   eb.RowID
+						 FROM dbo.ebooking eb
+						 INNER JOIN dbo.eBookingShow ebst ON ebst.wBookingStatus = 'C'
+						 AND ebst.wBookingRid = eb.RowID
+						 WHERE eb.wTravePkgRid > 0
+						 UNION -- Restaurant
+					SELECT eb.wTravePkgRid,
+						   eb.RowID
+						 FROM dbo.ebooking eb
+						 INNER JOIN dbo.eBookingRestaurant ebr ON ebr.wBookingStatus = 'C'
+						 AND ebr.wBookingRid = eb.RowID
+						 WHERE eb.wTravePkgRid > 0
+						 UNION -- Private Plane
+					SELECT eb.wTravePkgRid,
+						   eb.RowID
+						 FROM dbo.ebooking eb
+						 INNER JOIN dbo.eBookingPrivatePlane ebpp ON ebpp.wBookingStatus = 'C'
+						 AND ebpp.wBookingRid = eb.RowID
+						 WHERE eb.wTravePkgRid > 0
+						 UNION -- Check In Service
+					SELECT eb.wTravePkgRid,
+						   eb.RowID
+						 FROM dbo.ebooking eb
+						 INNER JOIN dbo.eBookingCheckInService ebcis ON ebcis.wBookingStatus = 'C'
+						 AND ebcis.wBookingRid = eb.RowID
+						 WHERE eb.wTravePkgRid > 0
+						 UNION -- Visa
+					SELECT eb.wTravePkgRid,
+						   eb.RowID
+						 FROM dbo.ebooking eb
+						 INNER JOIN dbo.eBookingVisa ebv ON ebv.wBookingStatus = 'C'
+						 AND ebv.wBookingRid = eb.RowID
+						 WHERE eb.wTravePkgRid > 0
+						 UNION -- Pick Up Service
+					SELECT eb.wTravePkgRid,
+						   eb.RowID
+						 FROM dbo.ebooking eb
+						 INNER JOIN dbo.eBookingPickUpService ebpus ON ebpus.wBookingStatus = 'C'
+						 AND ebpus.wBookingRid = eb.RowID
+						 WHERE eb.wTravePkgRid > 0
+						 UNION -- Leading
+					SELECT eb.wTravePkgRid,
+						   eb.RowID
+						 FROM dbo.ebooking eb
+						 INNER JOIN dbo.eBookingLeading ebl ON ebl.wBookingStatus = 'C'
+						 AND ebl.wBookingRid = eb.RowID
+						 WHERE eb.wTravePkgRid > 0
+						 UNION -- Tour
+					SELECT eb.wTravePkgRid,
+						   eb.RowID
+						 FROM dbo.ebooking eb
+						 INNER JOIN dbo.eBookingTourGuide ebtg ON ebtg.wBookingStatus = 'C'
+						 AND ebtg.wBookingRid = eb.RowID
+						 WHERE eb.wTravePkgRid > 0) AS u
+					GROUP BY wTravePkgRid
+				),
                 tResult
                   AS ( SELECT   ebtp.RowID ,
                                 ebtp.wBookingRid ,
@@ -157,13 +257,15 @@ AS
                                 eb.wAsstBooker ,
                                 ta.wName AS wTravelAgencyRidByName ,
                                 cdc.wPassengerCount ,
-                                dbo.fnGetFinishedBookingCountByTravelPkgRid(ebtp.RowID) AS wFinishedBookingCount ,
+                                wFinishedBookingCount = ISNULL(ctp.wCount, 0),
+								-- dbo.fnGetFinishedBookingCountByTravelPkgRid(ebtp.RowID) AS wFinishedBookingCount ,
                                 CASE WHEN @pLangCd = 'en-gb' THEN daAgent.wEName
                                      ELSE daAgent.wCName
                                 END AS wAgentCodeByName ,
                                 CASE WHEN @pLangCd = 'en-gb' THEN rqAgent.wEName
                                      ELSE rqAgent.wCName
-                                END AS wReqAgentCodeByName 
+                                END AS wReqAgentCodeByName ,
+                                eb.wDeptFollwedCd
                        FROM     dbo.eBookingTravelPackage ebtp
                                 LEFT JOIN dbo.eBooking eb ON eb.RowID = ebtp.wBookingRid
                                 INNER JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn
@@ -176,6 +278,7 @@ AS
                                 LEFT JOIN dbo.mServiceCounter msc ON msc.RowID = eb.wReqCounterRid
                                 LEFT JOIN dbo.mTravelAgency ta ON ta.RowID = ebtp.wTravelAgencyRid
                                 LEFT JOIN ctePassengerDetailsCount cdc ON cdc.wBookingRid = eb.RowID
+								LEFT JOIN cteTravelPackge ctp ON ctp.wTravePkgRid = ebtp.RowID
                                 LEFT JOIN @vData_DebitCounterRid v ON v.SelectionItem = eb.wDebitCounterRid
                                 LEFT JOIN @vData_BookingStatus vs ON vs.SelectionItem = ebtp.wBookingStatus
                        WHERE    ( @pRefNo = ''
@@ -237,5 +340,6 @@ AS
                     CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wRefNo
                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-		  FETCH NEXT @pPageSize ROWS ONLY;
+		  FETCH NEXT @pPageSize ROWS ONLY
+          OPTION(RECOMPILE);
     END;

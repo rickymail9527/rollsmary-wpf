@@ -43,11 +43,21 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     msg = "The param of {pCompMainNo} is empty or invalid";
                 } else {
                     //場館
-                    String pCounterRid = @params.AllKeys.Contains("pDebitCounter") ? @params["pDebitCounter"] : null;
+                    string pCounterRid = @params.AllKeys.Contains("pDebitCounter") ? @params["pDebitCounter"] : null;
                     //預訂日期開始
-                    DateTime? pFDate = @params.AllKeys.Contains("pFDate") && @params["pFDate"].IsDateTime() ? DateTime.Parse(@params["pFDate"]).Date : DateTime.Now.Date;
+                    DateTime? pFDate;
+                    if (@params.AllKeys.Contains("pFDate") && @params["pFDate"].IsDateTime()) {
+                        pFDate = DateTime.Parse(@params["pFDate"]).Date;
+                    } else {
+                        pFDate = null;
+                    }
                     //預訂日期結束
-                    DateTime? pTDate = @params.AllKeys.Contains("pTDate") && @params["pTDate"].IsDateTime() ? DateTime.Parse(@params["pTDate"]).Date : DateTime.Now.Date;
+                    DateTime? pTDate;
+                    if (@params.AllKeys.Contains("pTDate") && @params["pTDate"].IsDateTime()) {
+                        pTDate = DateTime.Parse(@params["pTDate"]).Date;
+                    } else {
+                        pTDate = null;
+                    }
                     //類別
                     string pType = @params.AllKeys.Contains("pType") ? @params["pType"] : null;
 
@@ -191,7 +201,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Merged = true;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Style = conTextCellStyle;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Style.Font.Color = Color.FromArgb(66, 222, 69);
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Value = obj.wLogStatus == "Y" ? Lang.global_txtAlready + Lang.global_txtComplete : Lang.global_txtInProgress;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Value = obj.wType == "003" ? obj.wLogStatus : (obj.wLogStatus == "Y" ? Lang.global_txtAlready + Lang.global_txtComplete : Lang.global_txtInProgress);
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
             tmpRowNumber = tmpRowNumber + 2;
@@ -285,7 +295,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
             tmpRowNumber = tmpRowNumber + 2;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Merged = true;
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Value = Lang.wAffectedAgent + ":" + obj.wRelateAgentName + obj.wRelatePersonName + "（" + obj.wRoleName + ")";
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Value = Lang.wAffectedAgent + ":" + obj.wRelateAgentName + obj.wRelatePersonName + "(" + obj.wRoleName + ")";
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Style = conTextCellStyle;
             workSheet.Rows[tmpRowNumber + 1].Height = 150 * 20;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
@@ -383,7 +393,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Merged = true;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Style = conTextCellStyle;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Style.Font.Color = Color.FromArgb(66, 222, 69);
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Value = obj.wLogStatus == "Y" ? Lang.global_txtAlready + Lang.global_txtComplete : Lang.global_txtInProgress;
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).Value = obj.wLogStatus;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 2, tmpRowNumber + 1, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
 
             tmpRowNumber = tmpRowNumber + 2;
@@ -482,7 +492,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
             tmpRowNumber = tmpRowNumber + 2;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Merged = true;
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Value = Lang.wAffectedAgent + ":" + obj.wRelateAgentName + obj.wRelatePersonName + "（" + obj.wRoleName + ")";
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Value = Lang.wAffectedAgent + ":" + obj.wRelateAgentName + obj.wRelatePersonName + "(" + obj.wRoleName + ")";
             workSheet.Rows[tmpRowNumber + 1].Height = 150 * 20;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Style = conTextCellStyle;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);
@@ -557,7 +567,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
             tmpRowNumber = tmpRowNumber + 2;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Merged = true;
-            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Value = Lang.wAffectedAgent + ":" + obj.wRelateAgentName + obj.wRelatePersonName + "（" + obj.wRoleName + ")";
+            workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Value = Lang.wAffectedAgent + ":" + obj.wRelateAgentName + obj.wRelatePersonName + "(" + obj.wRoleName + ")";
             workSheet.Rows[tmpRowNumber + 1].Height = 150 * 20;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).Style = conTextCellStyle;
             workSheet.Cells.GetSubrangeAbsolute(tmpRowNumber, 1, tmpRowNumber + 1, 3).SetBorders(MultipleBorders.Outside | MultipleBorders.Right | MultipleBorders.Top | MultipleBorders.Left, Color.Black, LineStyle.Thin);

@@ -48,7 +48,7 @@ AS
 					tCounter.wCompName AS wCompName,
 					@pDate AS wDate, 
 					ISNULL(tLog.wCount, 0) AS wCount,
-					ISNULL(esLog.wStatus,(CASE WHEN CONVERT(VARCHAR(10), GETDATE(),120)=CONVERT(VARCHAR(10), @pDate, 120) THEN 'A' ELSE 'T' END)) AS wStatus
+					ISNULL(esLog.wStatus, (CASE WHEN DATEDIFF(HOUR, CAST(@pDate AS DATE), GETDATE()) < 32 THEN 'A' ELSE 'T' END)) AS wStatus				
 				FROM tCounter
 				LEFT JOIN tLog ON tLog.wCounterRid = tCounter.wCounterRid
 				LEFT JOIN eServiceCounterLog esLog on esLog.wConterRid=tCounter.wCounterRid and CONVERT(varchar(100), esLog.wDateTime, 23)=CONVERT(VARCHAR(10), @pDate, 120)

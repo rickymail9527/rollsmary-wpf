@@ -1,19 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Web.Http;
+﻿using RollsMary.WebAPI.TG.DataContext;
 using RollsMary.WebAPI.TG.Models;
-
 //using RollsMary.Data.Infos.WebApi;
 //using RollsMary.Data.DataContext.WebApiContext;
 //using RollsMary.Data.RequestModels.WebApi;
-using Newtonsoft.Json;
-using System.Linq;
-using System.Xml.Linq;
-using AcsFabric.Data.Helper;
 
 using RollsMary.WebAPI.TG.Service;
-using RollsMary.WebAPI.TG.Models;
-using RollsMary.WebAPI.TG.DataContext;
+using System;
+using System.Collections.Generic;
+using System.Web.Http;
 
 namespace RollsMary.WebAPITG.Controllers.V1 {
 
@@ -64,9 +58,9 @@ namespace RollsMary.WebAPITG.Controllers.V1 {
                             _list.Add(new TG_GetAgentBal() {
                                 //  AgentId = _m.wAgentCodeIn,
                                 // Currency = _m.wCurrCode,
-                                Status= _m.wStatus,
+                                Status = _m.wStatus,
                                 Amount = _m.wAmount,
-                                RemainTime = _m.wRemainTime ?? 0                                
+                                RemainTime = _m.wRemainTime ?? 0
                             });
                         }
                         _rtn.data = _list;
@@ -85,7 +79,7 @@ namespace RollsMary.WebAPITG.Controllers.V1 {
         // 1.2 Get The Request ID  Remain Time (in Seconds)
         [HttpPost]
         public TG_GetRequestIDRemainTime GetRequestIDRemainTime(TG_GetRequestIDRemainTimeRt _rp) {
-            TG_GetRequestIDRemainTime _rtn = new TG_GetRequestIDRemainTime();          
+            TG_GetRequestIDRemainTime _rtn = new TG_GetRequestIDRemainTime();
             bool _isValid = true;
             try {
                 //checking parameters

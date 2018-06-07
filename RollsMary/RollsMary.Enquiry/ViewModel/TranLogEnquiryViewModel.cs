@@ -58,6 +58,7 @@ namespace RollsMary.Enquiry.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 6, pText_Text = Lang.wLogDesc, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 7, pText_Text = Lang.wUpdBy, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList3, pSeq = 8, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.YesNoOptLst.Options_All, pUcList_ItemListName = Lang.txtIsForeginGrp });
                     _spvm.UcCompanyVM.IsShowAllLocation = _spvm.UcCompanyVM.IsShowComp = _spvm.UcCompanyVM.IsShowCurrCode = _spvm.UcCompanyVM.IsShowLocation = false;
                     _spvm.UcCompanyVM.IsShowDropDownComp = true;
                     _spvm.UcList1VM.ShowType = UcListShowType.ComboBox;
@@ -121,6 +122,7 @@ namespace RollsMary.Enquiry.ViewModel {
 
         public override void Run_SearchCommand() {
             //LoadData();
+            SearchStr_Org = _spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -153,6 +155,7 @@ namespace RollsMary.Enquiry.ViewModel {
             pRt.pUpdBy = _spvm.wText2;
             pRt.pFromDate = _spvm.UcDateTimePeriodVM.wFmDate;
             pRt.pToDate = _spvm.UcDateTimePeriodVM.wToDate;
+            pRt.pIsForeignGrp = _spvm.UcList3VM.SelectedItem.Key;
             pRt.bPageNum = UcPagerVM.PageNum;
             pRt.bPageSize = UcPagerVM.PageSize;
             //pRt.pCompNo = null;
@@ -224,7 +227,11 @@ namespace RollsMary.Enquiry.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadData();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
                     break;
             }
         }

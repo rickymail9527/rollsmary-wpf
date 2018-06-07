@@ -7,6 +7,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows;
 
 namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
     public class UcCRMRightBarAgentPerformanceViewModel : ViewModelBase {
@@ -84,19 +85,90 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+        private List<CircleItem> __CircleItemList;
 
+        public List<CircleItem> CircleItemList {
+            get { return __CircleItemList; }
+            set {
+                Set(() => CircleItemList, ref __CircleItemList, value);
+            }
+        }
+
+        private Visibility __HighDepositCreditVis;
+        public Visibility HighDepositCreditVis {
+            get { return __HighDepositCreditVis; }
+            set {
+                Set(() => HighDepositCreditVis, ref __HighDepositCreditVis, value);
+            }
+        }
+
+        private Visibility __SeniorAcVis;
+        public Visibility SeniorAcVis {
+            get { return __SeniorAcVis; }
+            set {
+                Set(() => SeniorAcVis, ref __SeniorAcVis, value);
+            }
+        }
+
+        private Visibility __IsSPappCreditVis;
+        public Visibility IsSPappCreditVis {
+            get { return __IsSPappCreditVis; }
+            set {
+                Set(() => IsSPappCreditVis, ref __IsSPappCreditVis, value);
+            }
+        }
+
+        private Visibility __BarChartVis;
+        public Visibility BarChartVis {
+            get { return __BarChartVis; }
+            set {
+                Set(() => BarChartVis, ref __BarChartVis, value);
+            }
+        }
+
+        private Visibility __CircleLstVis;
+        public Visibility CircleLstVis {
+            get { return __CircleLstVis; }
+            set {
+                Set(() => CircleLstVis, ref __CircleLstVis, value);
+            }
+        }
+
+        //private string __HighestRollgHKD;
+        //public string HighestRollgHKD {
+        //    get { return __HighestRollgHKD; }
+        //    set {
+        //        Set(() => HighestRollgHKD, ref __HighestRollgHKD, value);
+        //    }
+        //}
+
+        private string __NearRollingMthNum = "6";
+        public string NearRollingMthNum {
+            get { return __NearRollingMthNum; }
+            set {
+                Set(() => NearRollingMthNum, ref __NearRollingMthNum, value);
+            }
+        }
+
+        private string __NearRollingtxt;
+        public string NearRollingtxt {
+            get { return __NearRollingtxt; }
+            set {
+                Set(() => NearRollingtxt, ref __NearRollingtxt, value);
+            }
+        }
 
         #endregion
 
         #region public functions
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            //FunctionCd = "UCAGENTAUTH";
+            FunctionCd = "CRM_RIGHT_BAR";
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
-                    //__Authorized = Authorized;
+                    __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
                     new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
@@ -149,79 +221,204 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             if (IsShowTab) {
 
                 GetAgentPerformance(pAgentCodeIn);
-                GetAgentPerformanceRolling(pAgentCodeIn);
+                //GetAgentPerformanceRolling(pAgentCodeIn);
             }
         }
-
 
         public async void GetAgentPerformance(string pAgentCodeIn) {
-            //IsBusy = true;
+            string _AgentTypeAp = string.Empty;
+            decimal _TotalRolling = 0;
+            decimal _HighestRolling = 0;
+            string _NormalColor = "#a0b6cc";
+            string _HighestColor = "#55b85d";
 
+
+            //GetAgentPerformance
+            GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
+                AgentCodeIn = pAgentCodeIn
+            };
             try {
-                GetAgentPerformanceRp _rtn = await __repository.GetAgentPerformanceAsync(new GetAgentCRMBarByKeyRt() {
-                    AgentCodeIn = pAgentCodeIn
-                });
+                GetAgentPerformanceRp _rtn = await __repository.GetAgentPerformanceAsync(_rt);
 
                 if (_rtn.wData != null) {
+
+
                     AgentPerformanceData = _rtn.wData.ToList().FirstOrDefault();
 
+
+                    _AgentTypeAp = _rtn.wData.Select(x => x.wAgentTypeAP).FirstOrDefault() ?? "AGENT";
+                    if (_AgentTypeAp == "")
+                        _AgentTypeAp = "AGENT";
+                    HighDepositCreditVis =
+                        _rtn.wData.Select(x => x.wIsHighDepositCredit).FirstOrDefault() == 'Y' ? Visibility.Visible : Visibility.Collapsed;
+                    SeniorAcVis =
+                        _rtn.wData.Select(x => x.wIsSeniorAc).FirstOrDefault() == 'Y' ? Visibility.Visible : Visibility.Collapsed;
+                    IsSPappCreditVis =
+                        _rtn.wData.Select(x => x.wIsSPappCredit).FirstOrDefault() == 'Y' ? Visibility.Visible : Visibility.Collapsed;
+
+
+                    // HighestRollgHKD = ((_rtn.wData.Select(x => x.wHighestRollgHKD).FirstOrDefault() ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                 }
 
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, ex.Message);
-
-            }
-            //finally {
-            //    IsBusy = false;
-            //}
-
-
-        }
-
-        public async void GetAgentPerformanceRolling(string pAgentCodeIn) {
-            IsBusy = true;
-            Decimal _TotalRolling = 0;
-
-            try {
-                GetAgentPerformance_RollingRp _rtn = await __repository.GetAgentPerformance_RollingAsync(new GetAgentCRMBarByKeyRt() {
+                //GetAgentPerformanceRolling
+                _rt = new GetAgentCRMBarByKeyRt() {
                     AgentCodeIn = pAgentCodeIn,
-                    AgentTypeAP = "AGENT"
-                });
-
-                if (_rtn.wData != null) {
-                    List<BarCharItem> _list = new List<BarCharItem>();
-
-                    _TotalRolling = _rtn.wData.Select(x => x.wRollingHKD).Sum() ?? 0;
+                    AgentTypeAP = _AgentTypeAp
+                };
+                GetAgentPerformance_RollingRp _rtn2 = await __repository.GetAgentPerformance_RollingAsync(_rt);
 
 
-                    foreach (var item in _rtn.wData.OrderBy(x => x.wYearMth)) {
-                        decimal curRollingAmt = 0;
+                if (_rtn2.wData != null) {
+                    _TotalRolling = _rtn2.wData.Select(x => x.wRollingHKD).Sum() ?? 0;
+                    _HighestRolling = _rtn2.wData.Select(x => x.wRollingHKD).Max() ?? 0;
 
-                        curRollingAmt = item.wRollingHKD ?? 0;
+                    decimal _CircleHeight = 25;
+                    decimal _CircleWidth = 25;
+                    decimal _CircleFontSize = 12;
+                    string _CircleBackGroundColor = "White";
+                    int TotalMonthCount = _AgentTypeAp == "GAMBLERS" ? 12 : 6;
+                    NearRollingMthNum = TotalMonthCount.ToString();
+                    NearRollingtxt = Lang.txtNear + NearRollingMthNum + Lang.txtMthHighestRolling;
+                    CircleLstVis = _AgentTypeAp == "GAMBLERS" ? Visibility.Visible : Visibility.Collapsed;
+                    BarChartVis = _AgentTypeAp == "GAMBLERS" ? Visibility.Collapsed : Visibility.Visible;
+                    List<CircleItem> CircleList = new List<CircleItem>();
+                    List<BarCharItem> BarCharList = new List<CRMBar.BarCharItem>();
 
-                        string _BarColor = item.wRank == 1 ? "#55b85d" : "#a0b6cc";
 
-                        _list.Add(new BarCharItem() {
-                            BarColor = _BarColor,
-                            BarHeight = GetBarChartHeight(curRollingAmt, _TotalRolling)
+                    if (_AgentTypeAp != "GAMBLERS") {
+                        _TotalRolling = _rtn2.wData.Select(x => x.wRollingHKD).Sum() ?? 0;
 
-                        });
+
+                        foreach (var item in _rtn2.wData.OrderBy(x => x.wYearMth)) {
+                            decimal curRollingAmt = 0;
+
+                            curRollingAmt = item.wRollingHKD ?? 0;
+
+                            string _BarColor = item.wRank == 1 ? "#55b85d" : "#a0b6cc";
+
+                            BarCharList.Add(new BarCharItem() {
+                                BarColor = _BarColor,
+                                BarHeight = GetBarChartHeight(curRollingAmt, _TotalRolling)
+
+                            });
+                        }
+
+                        this.BarCharItemList = BarCharList;
+                    } else {
+                        foreach (var item in _rtn2.wData.OrderByDescending(x => x.wYearMth)) {
+
+
+                            string _CircleColor = string.Empty;
+                            string _CircleTextColor = string.Empty;
+                            if (item.wRank == 1) {
+                                _CircleColor = "#55b85d";
+                                _CircleTextColor = "#002b58";
+                            } else if (item.wRank == 2 || item.wRank == 3) {
+                                _CircleColor = "#a0b6cc";
+                                _CircleTextColor = "#002b58";
+                            } else {
+                                _CircleColor = "#e3eaf2";
+                                _CircleTextColor = "#c9c9c9";
+                            }
+
+                            string MthText = item.wYearMth.Substring(4, 2);
+
+                            CircleList.Add(new CircleItem() {
+                                CircleHeight = _CircleHeight,
+                                CircleWidth = _CircleWidth,
+                                CircleFontSize = _CircleFontSize,
+                                CircleBackGroundColor = _CircleBackGroundColor,
+                                CircleColor = _CircleColor,
+                                CircleText = MthText.Substring(0, 1) == "0" ? MthText.Substring(1, 1) : MthText,
+                                CircleTextColor = _CircleTextColor
+
+                            });
+                        }
+
+                        CircleItemList = CircleList;
                     }
 
-                    this.BarCharItemList = _list;
-
 
                 }
-
+                //}
             } catch (Exception ex) {
+
                 ShowMessage(DialogType.Error, ex.Message);
-
-            } finally {
-                IsBusy = false;
             }
-
-
         }
+
+
+        //public async void GetAgentPerformance(string pAgentCodeIn) {
+        //    //IsBusy = true;
+
+        //    try {
+        //        GetAgentPerformanceRp _rtn = await __repository.GetAgentPerformanceAsync(new GetAgentCRMBarByKeyRt() {
+        //            AgentCodeIn = pAgentCodeIn
+        //        });
+
+        //        if (_rtn.wData != null) {
+        //            AgentPerformanceData = _rtn.wData.ToList().FirstOrDefault();
+
+        //        }
+
+        //    } catch (Exception ex) {
+        //        ShowMessage(DialogType.Error, ex.Message);
+
+        //    }
+        //    //finally {
+        //    //    IsBusy = false;
+        //    //}
+
+
+        // }
+
+
+
+        //public async void GetAgentPerformanceRolling(string pAgentCodeIn) {
+        //    IsBusy = true;
+
+        //    Decimal _TotalRolling = 0;
+
+        //    try {
+        //        GetAgentPerformance_RollingRp _rtn = await __repository.GetAgentPerformance_RollingAsync(new GetAgentCRMBarByKeyRt() {
+        //            AgentCodeIn = pAgentCodeIn,
+        //            AgentTypeAP = "AGENT"
+        //        });
+
+        //        if (_rtn.wData != null) {
+        //            List<BarCharItem> _list = new List<BarCharItem>();
+
+        //            _TotalRolling = _rtn.wData.Select(x => x.wRollingHKD).Sum() ?? 0;
+
+
+        //            foreach (var item in _rtn.wData.OrderBy(x => x.wYearMth)) {
+        //                decimal curRollingAmt = 0;
+
+        //                curRollingAmt = item.wRollingHKD ?? 0;
+
+        //                string _BarColor = item.wRank == 1 ? "#55b85d" : "#a0b6cc";
+
+        //                _list.Add(new BarCharItem() {
+        //                    BarColor = _BarColor,
+        //                    BarHeight = GetBarChartHeight(curRollingAmt, _TotalRolling)
+
+        //                });
+        //            }
+
+        //            this.BarCharItemList = _list;
+
+
+        //        }
+
+        //    } catch (Exception ex) {
+        //        ShowMessage(DialogType.Error, ex.Message);
+
+        //    } finally {
+        //        IsBusy = false;
+        //    }
+
+
+        //}
 
 
         private string GetMthStr(int Mth) {

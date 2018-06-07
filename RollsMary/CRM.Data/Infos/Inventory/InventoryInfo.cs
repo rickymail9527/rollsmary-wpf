@@ -343,7 +343,7 @@ namespace CRM.Data.Infos.Inventory {
                         _pXMLStr = Transform.ToXML(pRt.pWarehouseRidXML).InnerXml;
                         _warehouseRidXML = XElement.Parse(_pXMLStr);
                     }
-                    _rtnList = _dc.GetPurchaseLst(pRt.pLotNo, pRt.pVendorRid, pRt.pWarehouseRid, pRt.pAgentCodeIn, pRt.pFromDt, pRt.pToDt,
+                    _rtnList = _dc.GetPurchaseLst(pRt.pLotNo, pRt.pVendorRid, pRt.pWarehouseRid, pRt.pAgentCodeIn, pRt.pGuestCodeIn, pRt.pCategoryRid, pRt.pFromDt, pRt.pToDt,
                                                   pRt.pPurchaseStatus, pRt.pDepartmentCode, _warehouseRidXML, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
@@ -415,28 +415,48 @@ namespace CRM.Data.Infos.Inventory {
                         using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                             _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                             XElement pXML = null;
-                            string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
+                            string _pXMLStr = string.Empty;
+
+                            if (pRt.pLst != null) {
+                                foreach (var item in pRt.pLst) {
+                                    item.wMaturityDate = !string.IsNullOrEmpty(item?.wMaturityDt) ? Convert.ToDateTime(item.wMaturityDt) : item.wMaturityDate;
+                                    item.wCrtDt = !string.IsNullOrEmpty(item?.wCrtDateTime) ? Convert.ToDateTime(item.wCrtDateTime) : item.wCrtDt;
+                                    item.wUpdDt = !string.IsNullOrEmpty(item?.wUpDateTime) ? Convert.ToDateTime(item.wUpDateTime) : item.wUpdDt;
+                                }
+                                pRt.pLst.ForEach(item => item.wMaturityDate = !string.IsNullOrEmpty(item?.wMaturityDt) ? Convert.ToDateTime(item.wMaturityDt) : item.wMaturityDate);
+                            }
+
+                            if (pRt.pDtlLst != null)
+                                pRt.pDtlLst.ForEach(item => item.wValidDate = !string.IsNullOrEmpty(item?.wValidDt) ? Convert.ToDateTime(item.wValidDt) : item.wValidDate);
+
+                            if (pRt.pDtlLst != null) {
+                                List<GetPurchaseDtlResult> _dtl = pRt.pDtlLst.Where(q => q.RecordState != "I").ToList();
+                                if (_dtl != null && _dtl.Count > 0) {
+                                    _pXMLStr = Transform.ToXML(_dtl).InnerXml;
+                                    pXML = XElement.Parse(_pXMLStr);
+                                    _dc.SetPurchaseDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                                }
+                            }
+
+                            _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
                             pXML = XElement.Parse(_pXMLStr);
                             _rtnLst = _dc.SetPurchase(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
                             if (_rtnLst != null && _rtnLst.Count() > 0) {
-                                if (pRt.pDtlLst != null && pRt.pDtlLst.Where(q => q.RecordState == "I").ToList().Count > 0) {
-                                    long _newRid = 0;
-                                    _newRid = _rtnLst.Where(x => x.RowID != pRt.pLst.Where(q => q.RowID > 0).FirstOrDefault().RowID).FirstOrDefault().RowID;
-                                    if (_newRid == 0) {
-                                        throw new Exception("No New RowID Return");
-                                    }
-                                    pRt.pDtlLst.Where(q => q.RecordState == "I").ToList().ForEach(fe => fe.wPurchaseRid = _newRid);
-                                    List<SetPurchaseDtlResult> _rtnDtlLst = new List<SetPurchaseDtlResult>();
-                                    _pXMLStr = Transform.ToXML(pRt.pDtlLst).InnerXml;
-                                    pXML = XElement.Parse(_pXMLStr);
-                                    _rtnDtlLst = _dc.SetPurchaseDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                                } else if (pRt.pDtlLst != null && pRt.pDtlLst.Where(q => q.RecordState == "U").ToList().Count > 0) {
-                                    List<SetPurchaseDtlResult> _rtnDtlLst = new List<SetPurchaseDtlResult>();
-                                    _pXMLStr = Transform.ToXML(pRt.pDtlLst).InnerXml;
-                                    pXML = XElement.Parse(_pXMLStr);
-                                    _rtnDtlLst = _dc.SetPurchaseDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                                }
+                                if (pRt.pDtlLst != null) {
+                                    List<GetPurchaseDtlResult> _dtl = pRt.pDtlLst.Where(q => q.RecordState == "I").ToList();
+                                    if (_dtl != null && _dtl.Count > 0) {
 
+                                        long _newRid = 0;
+                                        _newRid = _rtnLst.Where(x => x.RowID != pRt.pLst.Where(q => q.RowID > 0).FirstOrDefault().RowID).FirstOrDefault().RowID;
+                                        if (_newRid == 0) {
+                                            throw new Exception("No New RowID Return");
+                                        }
+                                        _dtl.ForEach(fe => fe.wPurchaseRid = _newRid);
+                                        _pXMLStr = Transform.ToXML(_dtl).InnerXml;
+                                        pXML = XElement.Parse(_pXMLStr);
+                                        _dc.SetPurchaseDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                                    }
+                                }
                                 // When Purchase Order Remove, update mItemSerial's Status
                                 if (pRt.pLst.Where(q => q.RecordState == "D").ToList().Count > 0) {
                                     List<GetItemSerialLstByItemResult> _itemSerialDtl = new List<GetItemSerialLstByItemResult>();
@@ -450,7 +470,7 @@ namespace CRM.Data.Infos.Inventory {
                                                 _result = RollsMary.Share.Utils.CastWithPropertyNames<GetItemSerialResult>(_itemSerial);
                                                 _result.RecordState = "D";
                                                 _result.wUpdBy = pRt.pLst.FirstOrDefault().wUpdBy;
-                                                _result.wUpdDt = System.DateTime.Now;
+                                                _result.wUpdDt = !string.IsNullOrEmpty(pRt.pLst[0]?.wUpDateTime) ? Convert.ToDateTime(pRt.pLst[0].wUpDateTime) : DateTime.Now; ;
                                                 _itemSerialChg.Add(_result);
                                             }
                                         }
@@ -467,8 +487,7 @@ namespace CRM.Data.Infos.Inventory {
 
 
                             if (pRt.pLst != null && pRt.pLst.Count() > 0
-                                && pRt.pDtlLst != null && pRt.pDtlLst.Count() > 0
-                                    && _rtnLst != null && _rtnLst.Count() > 0) {
+                                && pRt.pDtlLst != null && pRt.pDtlLst.Count() > 0) {
                                 List<RecalInventoryRt> _riRt = new List<RecalInventoryRt>();
 
                                 foreach (GetPurchaseDtlResult _gpdr in pRt.pDtlLst) {
@@ -476,14 +495,14 @@ namespace CRM.Data.Infos.Inventory {
                                         wInWarehouseRid = pRt.pLst[0].wInWarehouseRid,
                                         wItemRid = _gpdr.wItemRid,
                                         wOutWarehouseRid = 0,
-                                        wPurchaseRid = _rtnLst.Select(s => s.RowID).FirstOrDefault()
+                                        wPurchaseRid = _gpdr.wPurchaseRid
                                     });
-
-                                    XElement pRecalXML = null;
-                                    string _pRecalXMLStr = Transform.ToXML(_riRt).InnerXml;
-                                    pRecalXML = XElement.Parse(_pRecalXMLStr);
-                                    _dc.RecalInventory(pRecalXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
                                 }
+
+                                XElement pRecalXML = null;
+                                string _pRecalXMLStr = Transform.ToXML(_riRt).InnerXml;
+                                pRecalXML = XElement.Parse(_pRecalXMLStr);
+                                _dc.RecalInventory(pRecalXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg);
                             }
 
                             // For Recal Inventory                                
@@ -491,7 +510,7 @@ namespace CRM.Data.Infos.Inventory {
                                 List<GetPurchaseResult> _hdrLst = _dc.GetPurchase(pRt.pLst.Select(s => s.RowID).FirstOrDefault()).ToList();
                                 if (_hdrLst != null && _hdrLst.Count() > 0) {
                                     GetPurchaseResult _hdrRec = _hdrLst.FirstOrDefault();
-                                    _hdrRec.wUpdDt = DateTime.Now;
+                                    _hdrRec.wUpdDt = !string.IsNullOrEmpty(pRt.pLst[0]?.wUpDateTime) ? Convert.ToDateTime(pRt.pLst[0].wUpDateTime) : DateTime.Now;
                                     _hdrRec.RecordState = "U";
                                     List<GetPurchaseResult> _changeLst = new List<GetPurchaseResult>();
                                     _changeLst.Add(_hdrRec);
@@ -539,6 +558,11 @@ namespace CRM.Data.Infos.Inventory {
                         using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                             _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                             XElement pXML = null;
+
+                            if (!string.IsNullOrEmpty(pRt?.pLst[0].wValidDt)) {
+                                pRt.pLst[0].wValidDate = Convert.ToDateTime(pRt.pLst[0].wValidDt);
+                            }
+
                             string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
                             pXML = XElement.Parse(_pXMLStr);
 
@@ -1481,166 +1505,94 @@ namespace CRM.Data.Infos.Inventory {
                 using (var _ts = new TransactionScope(TransactionScopeOption.Required, option)) {
                     try {
                         using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
+
+                            XElement pXMLStockMovement = null;
+                            XElement pXMLStockMovementDtl = null;
+                            XElement pXMLStockMovementItem = null;
+
+                            if (pRt?.pLst == null && pRt.pLst.Count <= 0) {
+                                return _rtnLst;
+                            }
+
+                            // insert or update Movement
+
                             _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                            XElement pXML = null;
-                            string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            _rtnLst = _dc.SetStockMovement(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                            if (_rtnLst != null && _rtnLst.Count() > 0) {
-                                long _hdrRid = _rtnLst.FirstOrDefault().RowID;
-                                long _dtlRid = 0;
-                                long _tempRid = 0;
+                            string _pXMLMovement = Transform.ToXML(pList: pRt.pLst).InnerXml;
+                            pXMLStockMovement = XElement.Parse(_pXMLMovement);
+                            _rtnLst = _dc.SetStockMovement(pXMLStockMovement, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg)?.ToList();
+
+                            if (_rtnLst != null && _rtnLst.Count() > 0 && pRt?.pDtlLst != null && pRt.pDtlLst.Count > 0) {
+
+                                long _movementRid = _rtnLst.FirstOrDefault().RowID;
                                 long _updBy = 0;
 
                                 _updBy = pRt.pLst.Select(s => s.wUpdBy).FirstOrDefault();
-                                // Details List
-                                List<GetStockMovementDtlResult> _dtlLst = new List<GetStockMovementDtlResult>();
-                                if (pRt.pDtlLst != null && pRt.pDtlLst.Count > 0) {
-                                    pRt.pDtlLst.Where(x => x.RecordState == "I").ToList().ForEach(fe => fe.wStockMovementRid = _hdrRid);
-                                    foreach (GetStockMovementDtlLstResult _dtl in pRt.pDtlLst.ToList()) {
-                                        _tempRid = _dtl.TempRowID;
-                                        //_tempRid = _dtl.wStockSalesRid;
-                                        GetStockMovementDtlResult _dtlRec = new GetStockMovementDtlResult() {
-                                            RecordState = _dtl.RecordState,
-                                            RowID = _dtl.RecordState == "I" ? 0 : _dtl.RowID,
-                                            wStockMovementRid = _hdrRid,
-                                            wSalesType = _dtl.wSalesType,
-                                            wAgentCodeIn = _dtl.wAgentCodeIn,
-                                            wItemRid = _dtl.wItemRid,
-                                            wTotalCostHKD = _dtl.wTotalCostHKD,
-                                            wItemQty = _dtl.wItemQty,
-                                            wStatus = _dtl.wStatus,
-                                            wCrtBy = _dtl.RecordState == "I" ? _updBy : _dtl.wCrtBy,
-                                            wCrtDt = _dtl.wCrtDt,
-                                            wUpdBy = _updBy,
-                                            wUpdDt = _dtl.wUpdDt
-                                        };
-                                        _dtlLst = new List<GetStockMovementDtlResult>();
-                                        _dtlLst.Add(_dtlRec);
-                                        _pXMLStr = Transform.ToXML(_dtlLst).InnerXml;
-                                        pXML = XElement.Parse(_pXMLStr);
-                                        _rtnDtlLst = _dc.SetStockMovementDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
 
+                                //insert or Update Dtl
 
-                                        // If detail is deleted, items also be deleted
-                                        List<GetStockMovementItemResult> _itemLst = new List<GetStockMovementItemResult>();
-                                        if (_dtl.RecordState == "D") {
-                                            List<GetStockMovementItemLstResult> _delLst = new List<GetStockMovementItemLstResult>();
-                                            List<GetStockMovementItemResult> _deleteLst = new List<GetStockMovementItemResult>();
-                                            _delLst = _dc.GetStockMovementItemLst(_rtnDtlLst.FirstOrDefault().RowID, "zh-TW", 'A', 1, int.MaxValue).ToList();
+                                //移除 新增但又被刪除的記錄 item.RecordState == "N" 是不需要更新的
+                                pRt.pDtlLst.RemoveAll(item => item.RowID < 9999 && item.RecordState == "D");
+                                pRt.pDtlLst.ForEach(item => { item.wStockMovementRid = _movementRid; item.wUpdBy = _updBy; });
 
-                                            foreach (GetStockMovementItemLstResult _result in _delLst) {
-                                                _deleteLst.Add(new GetStockMovementItemResult() {
-                                                    RowID = _result.RowID,
-                                                    wStockMovementDtlRid = _result.wStockMovementDtlRid,
-                                                    wPurchaseRid = _result.wPurchaseRid,
-                                                    wQty = _result.wQty,
-                                                    wUnitCostHKD = _result.wUnitCostHKD,
-                                                    wStatus = _result.wStatus,
-                                                    wCrtDt = _result.wCrtDt,
-                                                    wCrtBy = _result.wCrtBy,
-                                                    wUpdBy = _updBy,
-                                                    wUpdDt = pRt.pDtlLst.FirstOrDefault().wUpdDt,
-                                                    RecordState = "D"
-                                                });
-                                            }
-                                            _pXMLStr = Transform.ToXML(_deleteLst).InnerXml;
-                                            pXML = XElement.Parse(_pXMLStr);
-                                            _rtnItemLst = _dc.SetStockMovementItem(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                                string _pXMLMovementDtl = Transform.ToXML(pList: pRt.pDtlLst).InnerXml;
+                                pXMLStockMovementDtl = XElement.Parse(_pXMLMovementDtl);
 
-                                        } else if (_dtl.RecordState == "U") {
-                                            _dtlRid = _rtnDtlLst.FirstOrDefault().RowID;
+                                _rtnDtlLst = _dc.SetStockMovementDtl(pXMLStockMovementDtl, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
 
-                                            // Remove the Old records first
-                                            List<GetStockMovementItemLstResult> _delLst = new List<GetStockMovementItemLstResult>();
-                                            List<GetStockMovementItemResult> _deleteLst = new List<GetStockMovementItemResult>();
-                                            _delLst = _dc.GetStockMovementItemLst(_dtlRid, "zh-TW", 'A', 1, int.MaxValue).ToList();
+                                if (_rtnDtlLst != null && _rtnDtlLst.Count > 0 && pRt?.pItemLst != null && pRt.pItemLst.Count > 0) {
+                                    //insert or Update Item
 
-                                            foreach (GetStockMovementItemLstResult _result in _delLst) {
-                                                _deleteLst.Add(new GetStockMovementItemResult() {
-                                                    RowID = _result.RowID,
-                                                    wStockMovementDtlRid = _result.wStockMovementDtlRid,
-                                                    wPurchaseRid = _result.wPurchaseRid,
-                                                    wQty = _result.wQty,
-                                                    wUnitCostHKD = _result.wUnitCostHKD,
-                                                    wStatus = _result.wStatus,
-                                                    wCrtDt = _result.wCrtDt,
-                                                    wCrtBy = _result.wCrtBy,
-                                                    wUpdBy = _updBy,
-                                                    wUpdDt = pRt.pDtlLst.FirstOrDefault().wUpdDt,
-                                                    RecordState = "D"
-                                                });
-                                            }
-                                            _pXMLStr = Transform.ToXML(_deleteLst).InnerXml;
-                                            pXML = XElement.Parse(_pXMLStr);
-                                            _rtnItemLst = _dc.SetStockMovementItem(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-
-                                            // Insert New Items List
-                                            if (pRt.pItemLst != null && pRt.pItemLst.Where(x => x.wStockMovementDtlRid == _dtlRid).Count() > 0) {
-                                                foreach (GetStockMovementItemLstResult _item in pRt.pItemLst.Where(x => x.wStockMovementDtlRid == _dtlRid).ToList()) {
-                                                    GetStockMovementItemResult _itemRec = new GetStockMovementItemResult() {
-                                                        RecordState = "I",
-                                                        RowID = 0,
-                                                        wStockMovementDtlRid = _dtlRid,
-                                                        wPurchaseRid = _item.wPurchaseRid,
-                                                        wUnitCostHKD = _item.wUnitCostHKD,
-                                                        wQty = _item.wQty,
-                                                        wCrtBy = _item.wCrtBy,
-                                                        wCrtDt = _item.wCrtDt,
-                                                        wUpdBy = _updBy,
-                                                        wUpdDt = _item.wUpdDt,
-                                                        wStatus = _item.wStatus
-                                                    };
-                                                    _itemLst = new List<GetStockMovementItemResult>();
-                                                    _itemLst.Add(_itemRec);
-                                                    _pXMLStr = Transform.ToXML(_itemLst).InnerXml;
-                                                    pXML = XElement.Parse(_pXMLStr);
-                                                    _rtnItemLst = _dc.SetStockMovementItem(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                                                }
-                                            }
-
-                                            // New Items
-                                        } else if (_dtl.RecordState == "I") {
-                                            if (pRt.pItemLst != null && _rtnDtlLst != null && _rtnDtlLst.Count() > 0) {
-                                                _dtlRid = _rtnDtlLst.FirstOrDefault().RowID;
-                                                if (pRt.pItemLst.Where(x => x.wStockMovementDtlRid == _tempRid).Count() > 0) {
-                                                    foreach (GetStockMovementItemLstResult _item in pRt.pItemLst.Where(x => x.wStockMovementDtlRid == _tempRid).ToList()) {
-                                                        GetStockMovementItemResult _itemRec = new GetStockMovementItemResult() {
-                                                            RecordState = _item.RecordState,
-                                                            RowID = _item.RecordState == "I" ? 0 : _item.RowID,
-                                                            wStockMovementDtlRid = _dtlRid,
-                                                            wPurchaseRid = _item.wPurchaseRid,
-                                                            wUnitCostHKD = _item.wUnitCostHKD,
-                                                            wQty = _item.wQty,
-                                                            wCrtBy = _item.wCrtBy,
-                                                            wCrtDt = _item.wCrtDt,
-                                                            wUpdBy = _updBy,
-                                                            wUpdDt = _item.wUpdDt,
-                                                            wStatus = _item.wStatus
-                                                        };
-                                                        _itemLst = new List<GetStockMovementItemResult>();
-                                                        _itemLst.Add(_itemRec);
-                                                        _pXMLStr = Transform.ToXML(_itemLst).InnerXml;
-                                                        pXML = XElement.Parse(_pXMLStr);
-                                                        _rtnItemLst = _dc.SetStockMovementItem(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-                                                    }
-                                                }
-                                            }
+                                    List<GetStockMovementItemLstResult> _pItemList = new List<GetStockMovementItemLstResult>();
+                                    var _pItemLst = pRt.pItemLst.Select(item => RollsMary.Share.Utils.CloneObject(item))?.ToArray();
+                                    if (_pItemLst != null) {
+                                        foreach (GetStockMovementItemLstResult _rc in _pItemLst) {
+                                            _pItemList.Add((GetStockMovementItemLstResult)RollsMary.Share.Utils.CloneObject(_rc));
                                         }
                                     }
-                                }
 
-                                // Recal Stock Invenotry
-                                List<GetStockMovementResult> _hdr = _dc.GetStockMovement(_hdrRid).ToList();
-                                if (_hdr != null && _hdr.Count() > 0) {
-                                    _hdr.ForEach(fe => fe.wUpdDt = DateTime.Now);
-                                    _hdr.ForEach(fe => fe.RecordState = "U");
-                                    _pXMLStr = Transform.ToXML(_hdr).InnerXml;
-                                    pXML = XElement.Parse(_pXMLStr);
+                                    foreach (var item in _pItemList) {
 
-                                    var _hdrRtn = _dc.SetStockMovement(pXML, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg).ToList();
+                                        //移除 新增但又被刪除的記錄 item.RecordState == "N" 不需要更新的
+                                        if (item.RowID < 9999 && item.RecordState == "D") {
+                                            pRt.pItemLst.Remove(item);
+                                            continue;
+                                        }
+
+                                        //移除 新增的item，DtlRefId  沒有更新到的
+                                        if (!_rtnDtlLst.Any(result => result.TempRowID == item.wStockMovementDtlRid && item.wStockMovementDtlRid < 9999)) {
+                                            pRt.pItemLst.Remove(item);
+                                            continue;
+                                        }
+
+                                        //update item
+                                        if (item.wStockMovementDtlRid < 9999) {//如果是新增的 則要設置refID
+                                            item.wStockMovementDtlRid = _rtnDtlLst.FirstOrDefault(result => result.TempRowID == item.wStockMovementDtlRid).RowID;
+                                        }
+
+                                        pRt.pItemLst.Where(result => result.RowID == item.RowID).ToList().ForEach(result => { result.wUpdBy = _updBy; result.wStockMovementDtlRid = item.wStockMovementDtlRid; });
+
+                                    }
+
+
+                                    string _pXMLMovementItem = Transform.ToXML(pList: pRt.pItemLst).InnerXml;
+                                    pXMLStockMovementItem = XElement.Parse(_pXMLMovementItem);
+
+                                    _rtnItemLst = _dc.SetStockMovementItem(pXMLStockMovementItem, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+
+
+                                    // Recal Stock Invenotry
+                                    List<GetStockMovementResult> _hdr = _dc.GetStockMovement(_movementRid).ToList();
+                                    if (_hdr != null && _hdr.Count() > 0) {
+                                        _hdr.ForEach(fe => fe.wUpdDt = DateTime.Now);
+                                        _hdr.ForEach(fe => fe.RecordState = "U");
+                                        _pXMLMovement = Transform.ToXML(_hdr).InnerXml;
+                                        pXMLStockMovement = XElement.Parse(_pXMLMovement);
+
+                                        var _hdrRtn = _dc.SetStockMovement(pXMLStockMovement, pRt.bMainCompNo, 0, "", ref pErrCode, ref pMsg).ToList();
+                                    }
                                 }
                             }
+
                         }
 
                         if (pRt.pIsUnitTest == "Y" && AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {   // Unit Test
@@ -2160,13 +2112,29 @@ namespace CRM.Data.Infos.Inventory {
             try {
                 using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetStockInventorySummaryLst(pRt.pWarehouseRid, pRt.pItemRid, pRt.pCategoryRid, pRt.pAgentCodeIn, pRt.pLang, pRt.pStatus, pRt.pLotNo, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetStockInventorySummaryLst(pRt.pWarehouseRid, pRt.pItemRid, pRt.pCategoryRid, pRt.pAgentCodeIn, pRt.pLang, pRt.pStatus, pRt.pLotNo, pRt.pHadStockGoods, pRt.pPageNum, pRt.pPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetStockInventorySummaryLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetStockInventoryTotalLstResult> GetStockInventoryTotalLst(GetStockInventoryTotalLstRt pRt, ref string pMsg) {
+            List<GetStockInventoryTotalLstResult> _rtnList = new List<GetStockInventoryTotalLstResult>();
+            try {
+                using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetStockInventoryTotalLst(pRt.pWarehouseRid, pRt.pItemRid, pRt.pCategoryRid, pRt.pAgentCodeIn, pRt.pLang, pRt.pStatus, pRt.pLotNo, pRt.pHadStockGoods, pRt.pPageNum, pRt.pPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetStockInventoryTotalLst", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -2231,5 +2199,18 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public void CheckIsStockEnough(long pRowID, string pType, ref bool? pResult) {
+            try {
+                using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _dc.CheckIsStockEnough(pRowID, pType, ref pResult);
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("CheckIsStockEnough", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

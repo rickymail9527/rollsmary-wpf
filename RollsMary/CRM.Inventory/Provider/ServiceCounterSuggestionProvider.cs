@@ -11,6 +11,10 @@ namespace CRM.Inventory.Provider {
     public class ServiceCounterSuggestionProvider : ISuggestionProvider {
 
         public ServiceCounterSuggestionProvider() {
+            this.LoadData();
+        }
+
+        public void LoadData() {
             List<Option> _serviceCountList = new List<Option>();
             if (SysInfo.mServiceCounter != null && SysInfo.mServiceCounter.Count > 0) {
                 foreach (mServiceCounterModel result in SysInfo.mServiceCounter.ToList())

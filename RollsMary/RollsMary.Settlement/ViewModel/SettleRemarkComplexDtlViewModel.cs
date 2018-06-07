@@ -481,6 +481,7 @@ namespace RollsMary.Settlement.ViewModel {
                             wCageCodeIn = _result.wCageCodeIn,
                             wCurrCode = _result.wCurrCode,
                             wAmount = _result.wAmount ?? 0,
+                            wRewards = _result.wRewards ?? 0,
                             wToLocationGrp = wStoreType == "L" ? _result.wToLocationGrp : _compData.wCurrCodeAvailable.Contains(_result.wCurrCode) ? _compData.wLocationGrp : _result.wToLocationGrp,
                             wToCompNo = wStoreType == "L" ? _result.wToCompNo : _compData.wCurrCodeAvailable.Contains(_result.wCurrCode) ? _compData.wCompNo : _result.wToCompNo,
                             wToCageCodeIn = wStoreType == "L" ? _result.wToCageCodeIn : _compData.wCurrCodeAvailable.Contains(_result.wCurrCode) ? _compData.wCageCodeIn : _result.wToCageCodeIn,

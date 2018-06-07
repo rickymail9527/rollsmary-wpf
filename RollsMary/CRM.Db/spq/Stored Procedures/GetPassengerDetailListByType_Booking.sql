@@ -25,24 +25,16 @@ AS
                                 eb.wApprovalAgentCodeIn ,
                                 eb.wReqCustomerRid ,
                                 CAST(( pd.wRequesterAcc ) AS VARCHAR(15)) AS wDebitAgentCodeIn ,
-                                pd.wOrderNo ,
                                 pd.wRouteRid ,
                                 pd.wTakeOffDt ,
                                 r.wRouteFrom + ' to ' + r.wRouteTo wRoute ,
                                 pd.wPassengerBookingStatus wStatusCode ,
-                                pd.wCheckInServiceBookingRid ,
-                                pd.wAirTicketGroupBookingRid ,
-                                pd.wAirTicketBookingRid ,
                                 pd.wApplicationType ,
                                 pd.wApplicationStatus ,
                                 pd.wAmount ,
                                 pd.wCost ,
                                 pd.wPersonRid ,
-                                pd.wPersonTravelDocRid ,
-                                pd.wPrivatePlaneBookingId ,
                                 pd.wRemark ,
-                                pd.wIsValidDateLessThanSixMnth ,
-                                pd.wRefRid ,
                                 pd.wCancelDt ,
                                 pd.wCancelDebitDt ,
                                 pd.wCancelReasonCd ,
@@ -71,7 +63,7 @@ AS
                                 INNER JOIN dbo.eBooking eb ON eb.RowID = pd.wBookingRid
                                 LEFT JOIN dbo.eBookingPrivatePlane ebpp ON pd.wBookingRid = ebpp.wBookingRid
                                 LEFT JOIN dbo.eBookingHeli bh ON bh.wBookingRid = pd.wBookingRid
-                                LEFT JOIN dbo.mRoute r ON r.RowID = bh.wRouteRid
+                                LEFT JOIN dbo.mRoute r ON r.RowID = pd.wRouteRid
                                 LEFT JOIN dbo.mLookUp luppr ON luppr.wCode = p.wRole
                                                               AND luppr.wType = 'PERSON_ROLE'
                                                               AND luppr.wLangCd = @pwLangCd

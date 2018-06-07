@@ -304,7 +304,8 @@ namespace CRM.Share.Helper {
                     return;
 
                 GetCustomQuery_ShareRt _rt = new GetCustomQuery_ShareRt() {
-                    pRowID = (long)_customQueryRid
+                    pRowID = (long)_customQueryRid,
+                    bIp = LoginInfo.wCurrentIp
                 };
 
                 GetCustomQuery_ShareRp _u = __repository.GetCustomQuery(_rt);
@@ -361,7 +362,8 @@ namespace CRM.Share.Helper {
                     pStatus = 'A',
                     pLangCd = pLangCd,
                     pPageNum = 1,
-                    pPageSize = Int32.MaxValue
+                    pPageSize = Int32.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
                 };
 
                 GetCustomQueryFilterLst_ShareRp _u = __repository.GetCustomQueryFilterLst(_rt);
@@ -383,7 +385,8 @@ namespace CRM.Share.Helper {
                 GetCustomQueryLstByTargetGroup_ShareRt _rt = new GetCustomQueryLstByTargetGroup_ShareRt() {
                     pQueryCategory = pQueryCateogry,
                     pTargetGroupTable = pTargetGroupTable,
-                    pTargetGroupTableRid = pTargetGroupTableRid
+                    pTargetGroupTableRid = pTargetGroupTableRid,
+                    bIp = LoginInfo.wCurrentIp
                 };
 
                 GetCustomQueryLstByTargetGroup_ShareRp _u = __repository.GetCustomQueryLstByTargetGroup(_rt);

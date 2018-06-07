@@ -169,7 +169,8 @@ namespace CRM.Inventory.ViewModel {
         private void LoadData(long pRowID) {
             try {
                 GetStockMovementItemRt _rt = new GetStockMovementItemRt() {
-                    pRowId = pRowID
+                    pRowId = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetStockMovementItemRp _u = _repository.GetStockMovementItem(_rt);
                 if (_u.msg == "OK") {
@@ -238,7 +239,8 @@ namespace CRM.Inventory.ViewModel {
                         pItemRid = CurrentItemRid,
                         pLang = "zh-TW",
                         pPageNum = 1,
-                        pPageSize = int.MaxValue
+                        pPageSize = int.MaxValue,
+                        bIp = LoginInfo.wCurrentIp
                     });
                     if (_PurchaseDtlLstByItemRp != null && _PurchaseDtlLstByItemRp.wLst.Count() > 0) {
                         StockMovementItemResultData.wUnitCostHKD = _PurchaseDtlLstByItemRp.wLst.Select(s => s.wUnitCost * s.wCurrRate).FirstOrDefault();
@@ -257,6 +259,7 @@ namespace CRM.Inventory.ViewModel {
                     _lst[0] = StockMovementItemResultData;
                     _rt.pLst = _lst;
                     _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rt.bIp = LoginInfo.wCurrentIp;
                     _rt.bFromIPadUserId = CurrentSalesType;
                     _rt.bTraceID = CurrentItemRid.ToString();
                     _rt.bToken = StockInventoryLst.Select(s => s.wWarehouseRid).FirstOrDefault().ToString();
@@ -290,7 +293,8 @@ namespace CRM.Inventory.ViewModel {
                             pItemRid = CurrentItemRid,
                             pLang = "zh-TW",
                             pPageNum = 1,
-                            pPageSize = int.MaxValue
+                            pPageSize = int.MaxValue,
+                            bIp = LoginInfo.wCurrentIp
                         });
                         if (_PurchaseDtlLstByItemRp != null && _PurchaseDtlLstByItemRp.wLst.Count() > 0) {
                             _unitCost = _PurchaseDtlLstByItemRp.wLst.Select(s => s.wUnitCost * s.wCurrRate).FirstOrDefault();
@@ -310,6 +314,7 @@ namespace CRM.Inventory.ViewModel {
                     SetStockMovementItemRt _rt = new SetStockMovementItemRt();
                     _rt.pLst = _newlst.ToArray();
                     _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rt.bIp = LoginInfo.wCurrentIp;
                     _rt.bFromIPadUserId = CurrentSalesType;
                     _rt.bTraceID = CurrentItemRid.ToString();
                     _rt.bToken = StockInventoryLst.Select(s => s.wWarehouseRid).FirstOrDefault().ToString();

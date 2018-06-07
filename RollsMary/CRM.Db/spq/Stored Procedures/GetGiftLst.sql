@@ -1,7 +1,8 @@
 ﻿
 CREATE PROCEDURE [spq].[GetGiftLst]
     @pAgentCodeIn VARCHAR(14) ,
-    @pDate DATE ,
+    @pDateFrom DATETIME2,
+    @pDateTo DATETIME2,
     @pReqCounterRid BIGINT ,
     @pType VARCHAR(30) ,
     @pDeptCd VARCHAR(30) ,
@@ -19,7 +20,8 @@ AS
     BEGIN
         SET NOCOUNT ON;
 
-        SET @pDate = ISNULL(@pDate, '0001-01-01');
+        SET @pDateFrom = ISNULL(@pDateFrom, '0001-01-01');
+        SET @pDateTo = ISNULL(@pDateTo, '9999-12-31');
 				
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
@@ -30,7 +32,10 @@ AS
                                 g_t.wRefTableName ,
                                 g_t.wRefTableRid ,
                                 g_t.wOriActionType ,
+                                g_t.wDebitCounterRid,
                                 g_t.wReqCounterRid ,
+                                wDebitCounterName = dsc.wName ,
+                                wReqCounterName = rsc.wName,
                                 g_t.wCompNo ,
                                 g_t.wCageCodeIn ,
                                 g_t.wReqDeptCd ,
@@ -65,7 +70,6 @@ AS
                                 ss.wRefNo AS wStockSalesRefNo ,
                                 'N' AS RecordState ,
                                 a.wAgentCode_Display ,
-                                wServiceCounterName = sc.wName ,
                                 wStaffName = CASE WHEN @pLangCd = 'en-GB' THEN uStaff.wName
                                                   ELSE uStaff.wCName
                                              END ,
@@ -75,32 +79,26 @@ AS
                                 CASE WHEN @pLangCd = 'en-GB' THEN crusr.wName
                                      ELSE crusr.wCName
                                 END AS wCreatedByName
-                       FROM     dbo.eGift g_t
-                                LEFT JOIN dbo.eStockSales ss ON ss.RowID = g_t.wRefTableRid
-                                                                AND g_t.wRefTableName = 'eStockSales'
-                                LEFT JOIN dbo.eBooking b ON b.RowID = g_t.wRefTableRid
-                                                            AND g_t.wRefTableName = 'eBooking'
-                                LEFT JOIN RollsMary.dbo.mAgent a ON g_t.wReqAgentCodeIn = a.wAgentCodeIn
-                                                                    AND a.wStatus = 'A'
-                                LEFT JOIN RollsMary.dbo.mAgent a_ss ON ss.wDebitAgentCodeIn = a_ss.wAgentCodeIn
-                                                                       AND a_ss.wStatus = 'A'
-                                LEFT JOIN RollsMary.dbo.mAgent a_booking_recipient ON a_booking_recipient.wAgentCodeIn = b.wApprovalAgentCodeIn
-                                                                                      AND a_booking_recipient.wStatus = 'A'
-                                LEFT JOIN dbo.mServiceCounter sc ON g_t.wReqCounterRid = sc.RowID
-                                LEFT JOIN [RollsMary].[dbo].[mUsr] uStaff ON uStaff.RowID = g_t.wReqStaffRid
-                                LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = g_t.wUpdBy
-                                LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = g_t.wCrtBy
+                       FROM dbo.eGift g_t
+                       LEFT JOIN dbo.eStockSales ss ON ss.RowID = g_t.wRefTableRid AND g_t.wRefTableName = 'eStockSales'
+                       LEFT JOIN dbo.eBooking b ON b.RowID = g_t.wRefTableRid AND g_t.wRefTableName = 'eBooking'
+                       LEFT JOIN RollsMary.dbo.mAgent a ON g_t.wReqAgentCodeIn = a.wAgentCodeIn
+                       LEFT JOIN RollsMary.dbo.mAgent a_ss ON ss.wDebitAgentCodeIn = a_ss.wAgentCodeIn
+                       LEFT JOIN RollsMary.dbo.mAgent a_booking_recipient ON a_booking_recipient.wAgentCodeIn = b.wApprovalAgentCodeIn
+                       LEFT JOIN dbo.mServiceCounter dsc ON dsc.RowID = g_t.wDebitCounterRid
+                       LEFT JOIN dbo.mServiceCounter rsc ON rsc.RowID = g_t.wReqCounterRid
+                       LEFT JOIN [RollsMary].[dbo].[mUsr] uStaff ON uStaff.RowID = g_t.wReqStaffRid
+                       LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = g_t.wUpdBy
+                       LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = g_t.wCrtBy
                        WHERE    ( @pStatus = ' '
                                   OR g_t.wStatus = @pStatus
                                 )
                                 AND ( @pAgentCodeIn = ''
                                       OR g_t.wReqAgentCodeIn = @pAgentCodeIn
                                     )
-                                AND ( @pDate = '0001-01-01'
-                                      OR g_t.wDate = @pDate
-                                    )
+                                AND (  g_t.wDate BETWEEN @pDateFrom AND @pDateTo)
                                 AND ( @pReqCounterRid = 0
-                                      OR g_t.wReqCounterRid = @pReqCounterRid
+                                      OR g_t.wDebitCounterRid = @pReqCounterRid
                                     )
                                 AND ( ISNULL(@pType, '') = ''
                                       OR g_t.wType = @pType

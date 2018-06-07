@@ -102,6 +102,8 @@ namespace RollsMary.Queue {
             long pBookingRid = 0;
             string pGuid = "";
             string pAgentCodeIn = "";
+            string pRefNo = "";
+            string pCompNo = "";
 
             QueueInfo.AddQueProcsDone(pData.RowID);
             //有一些先要執行成功才sp才算OK的，並且ProcessQueProcs不處理其它內容，e.g.Get Report，
@@ -170,6 +172,41 @@ namespace RollsMary.Queue {
                         __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                     }
 
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
+                case "AGENTTRANLOGSMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        string pAgentTranLogRowIDStr = "";
+                        long pAgentTranLogRowID;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pRowID")) {
+                                pAgentTranLogRowIDStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        pAgentTranLogRowID = Convert.ToInt64(pAgentTranLogRowIDStr);
+                        ProcessAgentTranLogSMS(pAgentTranLogRowID);
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
+                case "DOCTHUMBNAIL":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pGuid = "";
+
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pGuid")) {
+                                pGuid = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        ProcessThumbnailPhoto(pGuid);
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
                     __info.UpdateQueProcs(pData.RowID, "Success", "C");
                     break;
                 case "DAILYEXPSMS":
@@ -553,6 +590,129 @@ namespace RollsMary.Queue {
                     }
 
                     __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
+                case "IOUWARN_ONEDAYTOOVERDUESMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pRefNo = "";
+                        DateTime pSMSDate = DateTime.MinValue;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pRefNo")) {
+                                pRefNo = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        ProcessIOUWarnOneDayToOverdueSMS(pRefNo);
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
+                case "ACCOUNTTYPE_UPV2SMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        long pAgentAccountTypeTranV2Rid = 0;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pAgentAccountTypeTranV2Rid")) {
+                                pAgentAccountTypeTranV2Rid = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            }
+                        }
+                        ProcessAccountTypeUpV2SMS(pAgentAccountTypeTranV2Rid, "ACCOUNTTYPE_UPV2SMS");
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
+                case "ACCOUNTTYPE_NEARLYDOWNV2SMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        long pAgentAccountTypeTranV2Rid = 0;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pAgentAccountTypeTranV2Rid")) {
+                                pAgentAccountTypeTranV2Rid = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            }
+                        }
+                        ProcessAccountTypeNearlyDownV2SMS(pAgentAccountTypeTranV2Rid, "ACCOUNTTYPE_NEARLYDOWNV2SMS");
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
+                case "INTRODUCEFOLLOWSTAFFSMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pAgentCodeIn = "";
+                        string pTemplateType = "";
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pAgentCodeIn")) {
+                                pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pTemplateType")) {
+                                pTemplateType = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        ProcessIntroduceFollowStaffSMS(pAgentCodeIn, pTemplateType);
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
+                case "BIRTHDAY_REMIND_BOSSSMS":
+                case "BIRTHDAY_REMIND_MANAGESMS":
+                case "BIRTHDAY_REMIND_CLIENTSMS":
+                    try {
+                        //因為日期有空格 ,所以不能Replace pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        pData.wSpParam = pData.wSpParam.Trim();
+                        spParamLst = pData.wSpParam.Split(',');
+                        pAgentCodeIn = "";
+                        DateTime _sendDateTime = DateTime.MinValue;
+                        string _sendDateTimeStr = "";
+                        string _procsType = pData.wProcsType;
+
+                        foreach (string _spParam in spParamLst) {
+                            if (_spParam.StartsWith("@pSendDateTime")) {
+                                _sendDateTimeStr = _spParam.Substring(_spParam.IndexOf("\'") + 1, _spParam.LastIndexOf("\'") - 1 - _spParam.IndexOf("\'"));
+                            } else if (_spParam.StartsWith("@pAgentCodeIn")) {
+                                pAgentCodeIn = _spParam.Substring(_spParam.IndexOf("\'") + 1, _spParam.LastIndexOf("\'") - 1 - _spParam.IndexOf("\'"));
+                            }
+                        }
+                        _sendDateTime = Convert.ToDateTime(_sendDateTimeStr);
+                        ProcessBirthDayRemindSMS(pAgentCodeIn, _sendDateTime, _procsType);
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
+                case "CUSTWINLOSSOPENSMSCRM":
+                    pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                    spParamLst = pData.wSpParam.Split(',');
+
+                    foreach (string spParam in spParamLst) {
+                        if (spParam.StartsWith("@pAgentCodeIn")) {
+                            pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                        } else if (spParam.StartsWith("@pCompNo")) {
+                            pCompNo = spParam.Substring(spParam.IndexOf("=") + 1);
+                        }
+                    }
+                    ProcessCustwinlossOpenSMSCRM(pAgentCodeIn, pCompNo, pGuid, pLangCd);
+                    break;
+                case "ROLLEX_WELCOMESMS":
+                    pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                    spParamLst = pData.wSpParam.Split(',');
+
+                    foreach (string spParam in spParamLst) {
+                        if (spParam.StartsWith("@pAgentCodeIn")) {
+                            pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                        }
+                    }
+                    ProcessRollexWelcomeSMS(pAgentCodeIn);
                     break;
             }
         }

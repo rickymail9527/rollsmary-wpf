@@ -1,5 +1,7 @@
-﻿using CRM.Share.ShareService;
+﻿using CRM.Share.Service;
+using CRM.Share.ShareService;
 using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -12,6 +14,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace CRM.Share.ViewModel.Popup {
@@ -37,61 +40,151 @@ namespace CRM.Share.ViewModel.Popup {
             /**************************************************************/
         }
 
-        public Service.ShareRepository __repository = new Service.ShareRepository();
-        private UploadFileModel _oldObject = new UploadFileModel();
+        private FileStream _fs;
+        private ShareRepository __repository = new ShareRepository();
+        private UploadFileModel __oldObject = new UploadFileModel();
+
+        #region PUBLIC PROPERTY
+        public string wRefTable { get; set; }
+
+        private UcAgentViewModel _ucAgentVM;
+        public UcAgentViewModel UcAgentVM {
+            get {
+                if (_ucAgentVM == null) {
+                    _ucAgentVM = new UcAgentViewModel(this.FunctionCd) { wIsEnabled = false };
+                    _ucAgentVM.PropertyChanged += _UcAgentVM_PropertyChanged;
+                }
+                return _ucAgentVM;
+            }
+        }
+
+        private byte[] __wByteFile;
+        public byte[] wByteFile {
+            get { return __wByteFile; }
+            set { Set(() => wByteFile, ref __wByteFile, value); }
+        }
+
+        private string __wFileName;
+        public string wFileName {
+            get { return __wFileName; }
+            set { Set(() => wFileName, ref __wFileName, value); }
+        }
+
+        private string __wFileExtension;
+        public string wFileExtension {
+            get { return __wFileExtension; }
+            set { Set(() => wFileExtension, ref __wFileExtension, value); }
+        }
+
+        private string __wFilePath;
+        public string wFilePath {
+            get { return __wFilePath; }
+            set { Set(() => wFilePath, ref __wFilePath, value); }
+        }
+
+        private string __wDesc;
+        public string wDesc {
+            get { return __wDesc; }
+            set { Set(() => wDesc, ref __wDesc, value); }
+        }
+
+        private string __wCategory;
+        public string wCategory {
+            get { return __wCategory; }
+            set { Set(() => wCategory, ref __wCategory, value); }
+        }
+
+        private long __RowID;
+        public long RowID {
+            get { return __RowID; }
+            set { Set(() => RowID, ref __RowID, value); }
+        }
+
+        private char __wIsExpiry;
+        public char wIsExpiry {
+            get { return __wIsExpiry; }
+            set { Set(() => wIsExpiry, ref __wIsExpiry, value); }
+        }
+
+        private bool __isNewFile;
+        public bool isNewFile {
+            get { return __isNewFile; }
+            set { Set(() => isNewFile, ref __isNewFile, value); }
+        }
+
+        private string __wType;
+        public string wType {
+            get { return __wType; }
+            set { Set(() => wType, ref __wType, value); }
+        }
+
+        private bool __IsEdit;
+        public bool IsEdit {
+            get { return __IsEdit; }
+            set { Set(() => IsEdit, ref __IsEdit, value); }
+        }
+
+        private string __wBPlayRefNo;
+        public string wBPlayRefNo {
+            get { return __wBPlayRefNo; }
+            set { Set(() => wBPlayRefNo, ref __wBPlayRefNo, value); }
+        }
+
+
+        private List<Option> __DocumentTypeLst;
+        public List<Option> DocumentTypeLst {
+            get { return __DocumentTypeLst; }
+            set { Set(() => DocumentTypeLst, ref __DocumentTypeLst, value); }
+        }
+        #endregion
+
+        private ICommand __uploadFileCommand;
+        public ICommand UploadFileCommand {
+            get { return __uploadFileCommand ?? (__uploadFileCommand = new RelayCommand(OnUploadFileCommand)); }
+        }
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.POPUPUPLOADFILE;
             ModuleTitle = Lang.txtUploadFile;
+
             base.Set_ViewModel();
         }
 
         public override void Preload() {
-            UcAgentVM.wAgentCodeIn = (((UploadFileModel)ParamIn).wRefRID);
-            wFilePath = (((UploadFileModel)ParamIn).wFile);
-            wDesc = (((UploadFileModel)ParamIn).wDesc);
-            wCategory = (((UploadFileModel)ParamIn).wCategory);
-            RowID = (((UploadFileModel)ParamIn).RowID);
-            wIsExpiry = (((UploadFileModel)ParamIn).wStatus);
-            wType = PageActionType == ActionType.INSERT ? "DOC" : (((UploadFileModel)ParamIn).wType);
-            wFileName = (((UploadFileModel)ParamIn).wFileName);
-            wFileExtension = (((UploadFileModel)ParamIn).wFileExt);
-            wBPlayRefNo = (((UploadFileModel)ParamIn).wRefNo);
+            var file = ParamIn as UploadFileModel;
 
-            wRefTable = (((UploadFileModel)ParamIn).wRefTable);
-            Set_CommandEnable(CommandLst.DelCommand, false, true);
-            DocumentTypeLst = RollsMary.Share.Global.OptionLst.DocumentTypeLst.Options.Where(q => ((UploadFileModel)ParamIn).pShowType.ToString().Replace(" ", "").Split(',').Contains(q.Key)).ToList();
-            _oldObject.wType = wType;
-            _oldObject.wDesc = wDesc;
-            _oldObject.wFile = wFilePath;
-            if (string.IsNullOrEmpty(wType)) {
-                wType = DocumentTypeLst.FirstOrDefault().Key;
-            }
-            IsEdit = PageActionType == ActionType.EDIT;//disable checkbox when insert
-            base.Preload();
-        }
-
-        private ICommand _uploadFileCommand;
-        private byte[] _wByteFile;
-        private FileStream _fs;
-        private string _wFileName;
-        private string _wFileExtension;
-        private string _wFilePath;
-        private string _wDesc;
-        private string _wCategory;
-        private long _RowID = 0;
-        private char _wIsExpiry;
-        private bool _isNewFile = false;
-        private string __wType;
-        private bool _IsEdit = false;
-
-        public ICommand UploadFileCommand {
-            get {
-                if (_uploadFileCommand == null) {
-                    _uploadFileCommand = new RelayCommand(OnUploadFileCommand);
+            if (file != null) {
+                if (file.wRefTable == "eContactTran") {
+                    FunctionCd = ViewModelCode.CONTACTPOPUPUPLOADFILE;
+                } else if (file.wRefTable == "eBooking") {
+                    FunctionCd = ViewModelCode.BOOKINGPOPUPUPLOADFILE;
                 }
-                return _uploadFileCommand;
+                base.Set_ViewModel();
+                Messenger.Default.Send(new ReinitializeCommandStateMessage());
             }
+            UcAgentVM.wAgentCodeIn = file.wRefRID; // ??
+            wFilePath = file.wFile;
+            wDesc = file.wDesc;
+            wCategory = file.wCategory;
+            RowID = file.RowID;
+            wIsExpiry = file.wStatus;
+            wType = PageActionType == ActionType.INSERT ? "DOC" : (file.wType);
+            wFileName = file.wFileName;
+            wFileExtension = file.wFileExt;
+            wBPlayRefNo = file.wRefNo;
+            wRefTable = file.wRefTable;
+
+            Set_CommandEnable(CommandLst.DelCommand, false, true);
+
+            DocumentTypeLst = RollsMary.Share.Global.OptionLst.DocumentTypeLst.Options.Where(q => file.pShowType.ToString().Replace(" ", "").Split(',').Contains(q.Key)).ToList();
+            if (string.IsNullOrEmpty(wType))
+                wType = DocumentTypeLst.FirstOrDefault().Key;
+
+            IsEdit = PageActionType == ActionType.EDIT;//disable checkbox when insert
+
+            __oldObject.wType = wType;
+            __oldObject.wDesc = wDesc;
+            __oldObject.wFile = wFilePath;
         }
 
         private void OnUploadFileCommand() {
@@ -100,14 +193,13 @@ namespace CRM.Share.ViewModel.Popup {
             var ret = _fileDialog.ShowDialog();
             if (ret != null && ret.Value) {
                 _fs = File.OpenRead(_fileDialog.FileName);
-                byte[] _bytes = File.ReadAllBytes(_fileDialog.FileName);//new byte[_fs.Length];
+                byte[] _bytes = File.ReadAllBytes(_fileDialog.FileName);
                 wByteFile = _bytes;
                 wFileName = Path.GetFileNameWithoutExtension(_fileDialog.FileName);
                 wFileExtension = Path.GetExtension(_fileDialog.FileName);
                 wFileExtension = wFileExtension.Trim('.');
                 wFilePath = Path.GetFullPath(_fileDialog.FileName);
                 isNewFile = true;
-                //SaveFile();
             }
         }
 
@@ -123,11 +215,11 @@ namespace CRM.Share.ViewModel.Popup {
         }
 
         public override bool Before_CloseCommand() {
-            if (_oldObject.wType != wType) {
+            if (__oldObject.wType != wType) {
                 IsDirty = true;
-            } else if (_oldObject.wDesc != wDesc) {
+            } else if (__oldObject.wDesc != wDesc) {
                 IsDirty = true;
-            } else if (_oldObject.wFile != wFilePath) {
+            } else if (__oldObject.wFile != wFilePath) {
                 IsDirty = true;
             } else {
                 IsDirty = false;
@@ -148,110 +240,6 @@ namespace CRM.Share.ViewModel.Popup {
             return base.Before_SaveCommand();
         }
 
-        public byte[] wByteFile {
-            get { return _wByteFile; }
-            set {
-                Set(() => wByteFile, ref _wByteFile, value);
-            }
-        }
-
-        public string wFileName {
-            get { return _wFileName; }
-            set {
-                Set(() => wFileName, ref _wFileName, value);
-            }
-        }
-
-        public string wFileExtension {
-            get { return _wFileExtension; }
-            set {
-                Set(() => wFileExtension, ref _wFileExtension, value);
-            }
-        }
-
-        public string wFilePath {
-            get { return _wFilePath; }
-            set {
-                Set(() => wFilePath, ref _wFilePath, value);
-            }
-        }
-
-        public string wDesc {
-            get { return _wDesc; }
-            set {
-                Set(() => wDesc, ref _wDesc, value);
-            }
-        }
-
-        public string wCategory {
-            get { return _wCategory; }
-            set {
-                Set(() => wCategory, ref _wCategory, value);
-            }
-        }
-
-        public long RowID {
-            get { return _RowID; }
-            set {
-                Set(() => RowID, ref _RowID, value);
-            }
-        }
-
-        public Char wIsExpiry {
-            get { return _wIsExpiry; }
-            set {
-                Set(() => wIsExpiry, ref _wIsExpiry, value);
-            }
-        }
-
-        public bool isNewFile {
-            get { return _isNewFile; }
-            set {
-                Set(() => isNewFile, ref _isNewFile, value);
-            }
-        }
-
-        public string wType {
-            get { return __wType; }
-            set {
-                Set(() => wType, ref __wType, value);
-            }
-        }
-
-        public bool IsEdit {
-            get { return _IsEdit; }
-            set {
-                Set(() => IsEdit, ref _IsEdit, value);
-            }
-        }
-
-        private string __wBPlayRefNo;
-
-        public string wBPlayRefNo {
-            get { return __wBPlayRefNo; }
-            set { Set(() => wBPlayRefNo, ref __wBPlayRefNo, value); }
-        }
-
-        public string wRefTable { get; set; }
-
-        public PopupUploadFileViewModel() {
-        }
-
-        private UcAgentViewModel _ucAgentVM;
-
-        public UcAgentViewModel UcAgentVM {
-            get {
-                if (_ucAgentVM == null) {
-                    _ucAgentVM = new UcAgentViewModel(this.FunctionCd) { wIsEnabled = false };
-                    _ucAgentVM.PropertyChanged += _UcAgentVM_PropertyChanged;
-                }
-                return _ucAgentVM;
-            }
-        }
-
-        private List<Option> __DocumentTypeLst;
-        public List<Option> DocumentTypeLst { get { return __DocumentTypeLst; } set { Set(() => DocumentTypeLst, ref __DocumentTypeLst, value); } }
-
         private void _UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "wAgentCodeIn") {
                 //ContactResult.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
@@ -260,50 +248,61 @@ namespace CRM.Share.ViewModel.Popup {
             }
         }
 
-        private void LoadData() {
-        }
-
         private async void SaveFile() {
-            List<GetDocumentByRowID_ShareResult> agentDocLst = new List<GetDocumentByRowID_ShareResult>();
-            agentDocLst.Add(new GetDocumentByRowID_ShareResult() {
-                RowID = RowID,
-                wCageCodeIn = LoginInfo.wCageCodeIn,
-                wCompNo = LoginInfo.wCompNo,
-                wRefTable = wRefTable,
-                wRefRID = Convert.ToInt64(((UploadFileModel)ParamIn).wRefRID),//Convert.ToInt64(UcAgentVM.wAgentCodeIn),
-                wStatus = wIsExpiry,
-                wType = wType,//FileType.DOC.ToString(),
-                wUpdDt = DateTime.UtcNow.AddHours(8),
-                wCategory = wCategory,
-                wDesc = string.IsNullOrEmpty(wDesc) ? string.Empty : wDesc,
-                wDocExt = wFileExtension,
-                wDocName = wFileName,
-                wUpdBy = base.UpdateUserRid ?? 0,
-                wSysRemark = LoginInfo.wCompNo.ToString()
-            });
+            // 不允許同時進行多次保存
+            if (this.IsBusy)
+                return;
 
-            SetDocument_ShareRp _rtn = new SetDocument_ShareRp();
-            SetDocument_ShareRt rt = new SetDocument_ShareRt() {
-                bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT && !isNewFile ? 'U' : 'D',
-                pDocumentModel = agentDocLst.ToArray(),
-                pByteFile = wByteFile,
-                bMainCompNo = LoginInfo.wCompMainNo
-            };
-            _rtn = await __repository.SetDocumentAsync(rt);
-            if (PageActionType == ActionType.EDIT && isNewFile) {
-                rt = new SetDocument_ShareRt() {
-                    bActionType = 'I',
-                    pDocumentModel = agentDocLst.ToArray(),
-                    pByteFile = wByteFile,
-                    bMainCompNo = LoginInfo.wCompMainNo
+            try {
+                this.IsBusy = true;
+
+                var agentDocLst = new[] {
+                    new GetDocumentByRowID_ShareResult() {
+                        RowID = RowID,
+                        wCageCodeIn = LoginInfo.wCageCodeIn,
+                        wCompNo = LoginInfo.wCompNo,
+                        wRefTable = wRefTable,
+                        wRefRID = Convert.ToInt64(((UploadFileModel)ParamIn).wRefRID),
+                        wStatus = wIsExpiry,
+                        wType = wType,
+                        wUpdDt = DateTime.UtcNow.AddHours(8),
+                        wCategory = wCategory,
+                        wDesc = string.IsNullOrEmpty(wDesc) ? string.Empty : wDesc,
+                        wDocExt = wFileExtension,
+                        wDocName = wFileName,
+                        wUpdBy = base.UpdateUserRid ?? 0,
+                        wSysRemark = LoginInfo.wCompNo.ToString()
+                    }
                 };
-                _rtn = await __repository.SetDocumentAsync(rt);
-            }
-            if (_rtn.ErrCode == 0) {
-                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                Run_CloseCommand(PopupResultType.Success);
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+
+                var rt = new SetDocument_ShareRt() {
+                    bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT && !isNewFile ? 'U' : 'D',
+                    pDocumentModel = agentDocLst,
+                    pByteFile = wByteFile,
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                var _rp = await Task.Factory.StartNew(() => __repository.SetDocument(rt));
+                if (PageActionType == ActionType.EDIT && isNewFile) {
+                    rt = new SetDocument_ShareRt() {
+                        bActionType = 'I',
+                        pDocumentModel = agentDocLst,
+                        pByteFile = wByteFile,
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    _rp = await Task.Factory.StartNew(() => __repository.SetDocument(rt));
+                }
+
+                if (_rp.ErrCode == 0) {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    Run_CloseCommand(PopupResultType.Success);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
+                }
+            } catch { } finally {
+                this.IsBusy = false;
             }
         }
     }

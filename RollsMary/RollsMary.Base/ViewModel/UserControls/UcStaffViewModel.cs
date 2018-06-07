@@ -92,7 +92,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public ICommand GetStaffCommand {
             get {
                 //if (_getStaffCommand == null) {
-                _getStaffCommand = new RelayCommand<object>((param) => OnGetStaffCommand((param as string)));
+                _getStaffCommand = new RelayCommand<string>((param) => OnGetStaffCommand(param));
                 //}
                 return _getStaffCommand;
             }
@@ -108,8 +108,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
             wUsrRid = pInputUsrRid ?? wUsrRid;
 
             if (!string.IsNullOrEmpty(wUsrRid)) {
-                GetStaffInfo();
-                MoveNext();
+                if (wUsrRid != (UsrData == null ? "" : UsrData.wUsrId)) {
+                    GetStaffInfo();
+                    MoveNext();
+                }
             } else {
                 UsrData = null;
             }

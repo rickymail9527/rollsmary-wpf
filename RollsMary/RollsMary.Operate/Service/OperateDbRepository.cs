@@ -1,19 +1,17 @@
 ﻿using RollsMary.Operate.OperateDbService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
 using System.Data.Linq;
 using System.Linq;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Operate.Service {
     public class OperateDbRepository : IOperateDbRepository {
         private OperateDbServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             OperateDbServiceClient _client = new OperateDbServiceClient(_certBaseBinding, ConnectionSet.OperateDb_EndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<OperateDbService.IOperateDbService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IOperateDbService>(_client);
             return _client;
         }
 
@@ -1050,6 +1048,43 @@ namespace RollsMary.Operate.Service {
             return _rtn;
         }
 
+        public async Task<GetCustomerMappingByCustRIDRp> GetCustomerMappingByCustRID(GetCustomerMappingByCustRIDRt pRt) {
+            GetCustomerMappingByCustRIDRp _rp = new GetCustomerMappingByCustRIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetCustomerMappingByCustRIDAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rp;
+        }
+
+        public async Task<GetCustomerMappingLstRp> GetCustomerMappingLst(GetCustomerMappingLstRt pRt) {
+            GetCustomerMappingLstRp _rp = new GetCustomerMappingLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetCustomerMappingLstAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rp;
+        }
+        public async Task<OnlyMsgRp> SetCustomerMapping(SetCustomerMappingRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetCustomerMappingAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
 
         #region 調用WS_OP Service
         public async Task<GetRouteListRp> GetRouteList(GetRouteListRt pRt) {
