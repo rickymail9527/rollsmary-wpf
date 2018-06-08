@@ -1,4 +1,57 @@
 ﻿==============================================================================================
+OP#18907, #R48232, #R48231, #R48263, #R48305, KPI回M佣金, Chart SP, MD Top Bar SP and UI, Chart to Agent List, KPI List, David, 17/05/2018
+SP:
+spq.GetMDAgentList_MDD_V2
+spq.GetMD_AgentDataAnalysis_V2_Top_MarkerComm
+spq.GetMD_AgentDataAnalysis_V2_MarkerComm
+spq.GetMDTeamMemberList_MDD_V2
+spq.GetMDTeamList_MDD_V2
+==============================================================================================
+OP#18741, SunPeople 新玩家TRIP訊息
+SP:
+spq.GetSMSCustWinLossTrip
+spa.SetProcessMDContactNotes
+spq.GetSMSMDContactNotesTrip
+spq.GetSMSExpCategoryTrip
+spq.GetSMSCustWinLossRemarkTrip
+spq.GetSMSAgentAuth_BOSS
+==============================================================================================
+OP#17811,SUNPEOPLE 戶口歸屬變動群組 優化
+OP#17832,系統戶口結構 分類命名 優化, David, 02/05/2018
+SP:
+spq.GetSMSAccountStructure
+spq.GetMD_AgentDataAnalysis_V2_Manage_AccountStructure
+spq.GetMD_AgentDataAnalysis_V2_AccountStructure
+==============================================================================================
+OP#18222, 原跟進入場拍卡/行動碼記錄表, David, 30/04/2018
+SP: 
+spq.GetRptAgentMDContactNote
+==============================================================================================
+OP#15900,修改借貸提示短訊, David, 30/04/2018
+SP: 
+[spq].[GetIOUWarnList]
+==============================================================================================
+OP#18004, [市場部系統] 約會/飯局 改為 優異按觸/不達標約見, David, 20/04/2018
+SP: 
+spq.GetMD_AgentDataAnalysis_V2_Manage_Contact
+==============================================================================================
+OP#17507: [市場部系統] MD KPI管理報表/MD KPI組員報表 - 加入5個新KPI, David, 17/04/2018
+SP: 
+spq.GetRptMDKPI
+spq.GetRptMDKPI_Manage
+==============================================================================================
+OP#18039, API : ApiSUNMD/v1/GetManagementMonitorList 加入相關記錄的status
+OP#18042, API : ApiSUNMD/v1/GetManagementMonitorList 的內容要改成by date 的staging table, David, 16/04/2018
+SP: 
+util.GenManagementMonitorList
+spq.GetManagementMonitorListV4
+Table:
+dbo.mMDManagementMonitorList
+==============================================================================================
+OP#18037, API : ApiSUNMD/v1/GetManagementCategory 加新分類資料, Add Category Code, David, 16/04/2018
+SP: 
+apiGet.SUNMD_GetManagementCategory
+==============================================================================================
 OP#18037, API : ApiSUNMD/v1/GetManagementCategory 加新分類資料, David, 13/04/2018
 SP: 
 apiGet.SUNMD_GetManagementCategory

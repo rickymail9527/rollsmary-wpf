@@ -112,12 +112,14 @@
     <Compile Include="Global\Constants\ViewModelCode.cs" />
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\ErrorCode.cs" />
+    <Compile Include="Global\IconFontFamilyExtension.cs" />
     <Compile Include="Global\OptionLst\ActiveStatusForMLookUpLst.cs" />
     <Compile Include="Global\OptionLst\AgentAccountTypeLstV2.cs" />
     <Compile Include="Global\OptionLst\AgentHabitTypeLst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityDtlV2Lst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\CRMContactTranStatusOpt.cs" />
     <Compile Include="Global\OptionLst\InstantDownLvOptLst.cs" />
     <Compile Include="Global\OptionLst\InstantSettleTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\InstantTypeOptLst.cs" />
@@ -130,6 +132,8 @@
     <Compile Include="Global\OptionLst\HasNotOptLst.cs" />
     <Compile Include="Global\OptionLst\IntermediaryGamingYearsOptLst.cs" />
     <Compile Include="Global\OptionLst\IsApprovedOptLst.cs" />
+    <Compile Include="Global\OptionLst\LyncsonCreditRpStatusLst.cs" />
+    <Compile Include="Global\OptionLst\LyncsonCreditRpTypeLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDCharIOURtnRatioColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartCreditColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartNoOfDaysColorOptLst.cs" />
@@ -149,6 +153,10 @@
     <Compile Include="Global\OptionLst\RoleTargetTypeLst.cs" />
     <Compile Include="Global\OptionLst\SpecialAgentCagegoryOptLst.cs" />
     <Compile Include="Global\OptionLst\SettleInstantCardTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\TelbAgentWalletActionTypeLst.cs" />
+    <Compile Include="Global\OptionLst\TelbAgentWalletCapitalTypeLst.cs" />
+    <Compile Include="Global\OptionLst\TelbAgentWalletStatusLst.cs" />
+    <Compile Include="Global\OptionLst\TelbAgentWalletTranTypeLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
     <Compile Include="Global\OptionLst\MDTeamLst.cs" />
     <Compile Include="Global\OptionLst\AgentMDTypeLst.cs" />
@@ -858,8 +866,10 @@
     <Compile Include="Models\SMS\SMSSettleTranComplexModel.cs" />
     <Compile Include="Models\SMS\SMSTelbAgentDailySumModel.cs" />
     <Compile Include="Models\SMS\SMSEasyBetAgentDailyModel.cs" />
+    <Compile Include="Models\SMS\SMSTelebetAgentWalletModel.cs" />
     <Compile Include="Models\SMS\SMSTelebetFundInModel.cs" />
     <Compile Include="Models\SMS\SMSTransferCentreModel.cs" />
+    <Compile Include="Models\SMS\SMSWinLossTripModel.cs" />
     <Compile Include="Models\SqlParamModel.cs" />
     <Compile Include="Models\LocationCodeToTitleModel.cs" />
     <Compile Include="Models\ModelBase.cs" />
@@ -867,6 +877,7 @@
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
     <Compile Include="Models\SysTableTypeModel.cs" />
+    <Compile Include="Models\TransferModelExtend.cs" />
     <Compile Include="Models\TypeKeyTaskModel.cs" />
     <Compile Include="Models\RollComboModel.cs" />
     <Compile Include="Models\ManilaCompRollComboModel.cs" />
@@ -910,6 +921,7 @@
     <Compile Include="Models\SMS\SMSTableRollModel.cs" />
     <Compile Include="Models\SMS\SMSWinLossModel.cs" />
     <Compile Include="Models\TransferModel.cs" />
+    <Compile Include="Models\VIPAgentFollowImportModel.cs" />
     <Compile Include="Models\vwCountryModel.cs" />
     <Compile Include="Models\mRoleModel.cs" />
     <Compile Include="Models\OptionItem.cs" />
@@ -1192,6 +1204,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+    <Resource Include="Resources\Fonts\fonticon.ttf" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\IOU_Korea.PNG" />

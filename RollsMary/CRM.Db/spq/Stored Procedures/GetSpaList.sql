@@ -4,7 +4,8 @@ AS
 
         SELECT DISTINCT
                 MS.RowID ,
-                MS.wName
+                MS.wName,
+                MS.wStatus
         FROM    dbo.mSpa MS
         WHERE   ( @pStatus = ''
                   OR @pStatus IS NULL

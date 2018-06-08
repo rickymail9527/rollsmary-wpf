@@ -62,7 +62,7 @@
                         </StackPanel>
                         <!--  Data 業績分紅 -->
                         <!--<ScrollViewer Height="{Binding Height, ElementName=spVerticalScroll,Converter={converter:CalculationConverter OperatorType=Minus},ConverterParameter=20}" ScrollViewer.CanContentScroll="True">-->
-                        <ScrollViewer Height="300" ScrollViewer.CanContentScroll="True">
+                        <ScrollViewer Height="320" ScrollViewer.CanContentScroll="True">
                             <ItemsControl  DockPanel.Dock="Top" ItemsSource="{Binding AccountingIncomeList_Dividends}" >
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -90,7 +90,7 @@
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"                                                                                                                                                                  
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>

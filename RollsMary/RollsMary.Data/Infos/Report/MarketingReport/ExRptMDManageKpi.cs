@@ -109,6 +109,17 @@ namespace RollsMary.Data.Infos.Report.MarketingReport {
                     _wsSum.Cells["Y" + _rowNumSum].Value = FormatRatio(item.wKPI_BookingRatio);
                     _wsSum.Cells["Z" + _rowNumSum].Value = FormatRatio(item.wBookingRatio);
                     _wsSum.Cells["AA" + _rowNumSum].Value = FormatAmount(item.wRtnRollingIOU);
+
+                    _wsSum.Cells["AB" + _rowNumSum].Value = FormatRatio(item.wAgentLossRatio * 100);
+                    _wsSum.Cells["AC" + _rowNumSum].Value = FormatRatio(item.wKPIAgentLossRatio);
+                    _wsSum.Cells["AD" + _rowNumSum].Value = FormatRatio(item.wDinnerMeetingInCompleteRatio * 100);
+                    _wsSum.Cells["AE" + _rowNumSum].Value = FormatRatio(item.wKPIDinnerMeetingInCompleteRatio);
+                    _wsSum.Cells["AF" + _rowNumSum].Value = FormatRatio(item.wCreditUsageRatio * 100);
+                    _wsSum.Cells["AG" + _rowNumSum].Value = FormatRatio(item.wKPICreditUsageRatio);
+                    _wsSum.Cells["AH" + _rowNumSum].Value = FormatRatio(item.wNonFollowBookingRatio * 100);
+                    _wsSum.Cells["AI" + _rowNumSum].Value = FormatRatio(item.wKPINonFollowBookingRatio);
+                    _wsSum.Cells["AJ" + _rowNumSum].Value = FormatRatio(item.wActiveAgentInfoCompleteRatio * 100);
+                    _wsSum.Cells["AK" + _rowNumSum].Value = FormatRatio(item.wKPIActiveAgentInfoCompleteRatio);
                     _rowNumSum++;
                 }
 

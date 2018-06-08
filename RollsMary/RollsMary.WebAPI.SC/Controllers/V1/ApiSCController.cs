@@ -482,13 +482,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                         SC_GetTelRequestResult _tr = _webApiInfo.SC_GetTelRequest(_guid, ref _SC_GetTelErrCode, ref _SC_GetTelErrMsg);
 
-                        if (_SC_GetTelErrCode == 0) {
+                        if (_SC_GetTelErrCode == 0 && _tr != null) {
                             UpdateStatusModel _model = new UpdateStatusModel() {
-                                guid = _guid
-                                , type = "CISCO"
-                                , tel_ext = _tr.wTelExt_In
-                                , datetime = DateTime.Now
-                                , status = __errNo == 9999 ? "1000" : "1200"
+                                guid = _guid,
+                                type = "CISCO",
+                                tel_ext = _tr.wTelExt_In,
+                                datetime = DateTime.Now,
+                                status = __errNo == 9999 ? "1000" : "1200"
 
                             };
 
@@ -892,13 +892,13 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                 } else {
                     SC_GetTelRequestResult _tr = _webApiInfo.SC_GetTelRequest(_guid, ref _SC_GetTelErrCode, ref _SC_GetTelErrMsg);
 
-                    if (_SC_GetTelErrCode == 0) {
+                    if (_SC_GetTelErrCode == 0 && _tr != null) {
                         UpdateStatusModel _model = new UpdateStatusModel() {
-                            guid = _guid
-                            , type = "CISCO"
-                            , tel_ext = _tr.wTelExt_In
-                            , datetime = DateTime.Now
-                            , status = "1000"  // Close Guid 
+                            guid = _guid,
+                            type = "CISCO",
+                            tel_ext = _tr.wTelExt_In,
+                            datetime = DateTime.Now,
+                            status = "1000"  // Close Guid 
 
                         };
 
@@ -1465,7 +1465,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             wContent = hdr.wContent,
                             wComplaintStatus = hdr.wComplaintStatus,
                             wCancelRemark = hdr.wCancelRemark,
-                            wUpdBy = hdr.wUpdBy
+                            wUpdBy = hdr.wUpdBy,
+                            wIntroduction = hdr.wIntroduction
                         });
 
 
@@ -1968,6 +1969,57 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     _rp.wSuccess = false;
                     _rp.wMsg = _ex.Message;
                     _rp.wAcsRowId = 0;
+                }
+            }
+            return _rp;
+        }
+
+        [HttpPost]
+        public SC_GetAgentTelLstRp GetAgentTelLst([FromBody] SC_GetAgentTelLstRt pRt) {
+            SC_GetAgentTelLstRp _rp = new SC_GetAgentTelLstRp();
+            _rp.wList = new List<AgentTelInfo>();
+
+            List<SC_GetAgentTelLstResult> _lst = new List<SC_GetAgentTelLstResult>();
+            int? _rtnErrCd = 0;
+            string _rtnMsg = string.Empty;
+            string _previousAgentCodeIn = "";
+
+            if (string.IsNullOrEmpty(pRt.pADAccount)) {
+                _rp.wMsgNo = 1000;
+                _rp.wSuccess = false;
+                _rp.wMsg = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (ApiSCDataContext _dc = new ApiSCDataContext(__cs)) {
+                        _lst = _dc.SC_GetAgentTelLst(pRt.pADAccount).ToList();
+                    }
+                    foreach (var item in _lst) {
+                        if (_previousAgentCodeIn != item.wAgentCodeIn) {
+                            _previousAgentCodeIn = item.wAgentCodeIn;
+                            _rp.wList.Add(new AgentTelInfo {
+                                wAgentCodeIn = item.wAgentCodeIn,
+                                wAgentCode_Display = item.wAgentCode_Display,
+                                wCName = item.wCName,
+                                wNickname = item.wNickName,
+                                wIsMDBoss = item.wIsMDBoss,
+                                wTelList = new List<TelInfo> { new TelInfo { wDialCode = item.wDialCode, wTel = item.wTel } }
+                            });
+                        } else {
+                            _rp.wList.Where(w => w.wAgentCodeIn == item.wAgentCodeIn).FirstOrDefault().wTelList.Add(new TelInfo { wDialCode = item.wDialCode, wTel = item.wTel });
+                        }
+                    }
+
+                    if (_rtnErrCd == 0) {
+                        _rp.wMsgNo = 0;
+                        _rp.wSuccess = true;
+                        _rp.wMsg = "SUCCESS";
+                    } else {
+                        throw new Exception(_rtnMsg);
+                    }
+                } catch (Exception _ex) {
+                    _rp.wMsgNo = _rtnErrCd ?? 999;
+                    _rp.wSuccess = false;
+                    _rp.wMsg = _ex.Message;
                 }
             }
             return _rp;

@@ -540,7 +540,7 @@ namespace RollsMary.CreditControl.Service {
             return _rtn;
         }
 
-        public GetAgentCapitalRp GetAgentCapital(GetByAgentCodeIn pRt) {
+        public GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt) {
             GetAgentCapitalRp _rtn = new GetAgentCapitalRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1140,7 +1140,7 @@ namespace RollsMary.CreditControl.Service {
             return _rtn;
         }
 
-        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetByAgentCodeIn pRt) {
+        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt) {
             GetAgentCredit_AgentSummaryRp _rtn = new GetAgentCredit_AgentSummaryRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1251,5 +1251,54 @@ namespace RollsMary.CreditControl.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetLyncsonReportRp> GetLyncsonReport(GetLyncsonReportRt pRt) {
+            GetLyncsonReportRp _rtn = new GetLyncsonReportRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetLyncsonReportAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetLyncsonReportLstRp> GetLyncsonReportLst(GetLyncsonReportLstRt pRt) {
+            GetLyncsonReportLstRp _rtn = new GetLyncsonReportLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetLyncsonReportLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetLyncsonReportRp> SetLyncsonReport(SetLyncsonReportRt pSetLyncsonReportRt) {
+            SetLyncsonReportRp _rtn = new SetLyncsonReportRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetLyncsonReportAsync(pSetLyncsonReportRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<ActionLyncsonReportRp> ActionLyncsonReport(ActionLyncsonReportRt pActionLyncsonReportRt) {
+            ActionLyncsonReportRp _rtn = new ActionLyncsonReportRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.ActionLyncsonReportAsync(pActionLyncsonReportRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
     }
 }

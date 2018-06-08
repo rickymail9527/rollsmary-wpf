@@ -250,7 +250,7 @@ namespace CRM.Booking.ViewModel {
 
         private void RemoveTicketAllotment(object pRecord) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "TICKETPRICINGLST");
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, string.IsNullOrEmpty(FunctionCd) ? "TICKETPRICINGLST" : FunctionCd);
             }
         }
 

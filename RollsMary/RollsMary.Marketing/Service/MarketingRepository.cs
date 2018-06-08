@@ -1089,5 +1089,168 @@ namespace RollsMary.Marketing.Service {
 
             return _rtn;
         }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Manage_ContactRp> GetMD_AgentDataAnalysis_V2_Manage_ContactAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Manage_ContactRp _rtn = new GetMD_AgentDataAnalysis_V2_Manage_ContactRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Manage_ContactAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetEReturnMCommSetRp> GetEReturnMCommSetAsync(GetEReturnMCommSetRt rt) {
+            GetEReturnMCommSetRp _rtn = new GetEReturnMCommSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetEReturnMCommSetAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetEReturnMCommSetRp SetEReturnMCommSet(SetEReturnMCommSetRt rt) {
+            SetEReturnMCommSetRp _rtn = new SetEReturnMCommSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetEReturnMCommSet(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp> GetMD_AgentDataAnalysis_V2_Top_MarkerCommAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp _rtn = new GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_Top_MarkerCommAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_MarkerCommRp> GetMD_AgentDataAnalysis_V2_MarkerComm(GetMD_AgentDataAnalysis_V2_MarkerCommRt rt) {
+            GetMD_AgentDataAnalysis_V2_MarkerCommRp _rtn = new GetMD_AgentDataAnalysis_V2_MarkerCommRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_MarkerCommAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetLinkEAgentMDRp> SetLinkEAgentMDAsync(SetLinkEAgentMDRt pRt) {
+            SetLinkEAgentMDRp _rtn = new SetLinkEAgentMDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetLinkEAgentMDAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp> GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp _rtn = new GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetMD_AgentDataAnalysis_V2_AppointDinnerRp> GetMD_AgentDataAnalysis_V2_AppointDinnerAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
+            GetMD_AgentDataAnalysis_V2_AppointDinnerRp _rtn = new GetMD_AgentDataAnalysis_V2_AppointDinnerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetMD_AgentDataAnalysis_V2_AppointDinnerAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetReturnMCommSetUsrRp> GetReturnMCommSetUsr(GetReturnMCommSetUsrRt rt) {
+            GetReturnMCommSetUsrRp _rtn = new GetReturnMCommSetUsrRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetReturnMCommSetUsrAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public SetReturnMCommSetUsrRp SetEReturnMCommSetUsr(SetReturnMCommSetUsrRt rt) {
+            SetReturnMCommSetUsrRp _rtn = new SetReturnMCommSetUsrRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetReturnMCommSetUsr(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetUsrFilterRp> GetUsrFilterAsync(GetUsrFilterRt rt) {
+            GetUsrFilterRp _rtn = new GetUsrFilterRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetUsrFilterAsync(rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetSpecifyDinnerRp> GetSpecifyDinnerAsync(GetSpecifyDinnerRt pRt) {
+            GetSpecifyDinnerRp _rp = new GetSpecifyDinnerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetSpecifyDinnerAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public SetSpecifyDinnerRp SetSpecifyDinner(SetSpecifyDinnerRt pRt) {
+            SetSpecifyDinnerRp _rtn = new SetSpecifyDinnerRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetSpecifyDinner(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+
+
     }
 }

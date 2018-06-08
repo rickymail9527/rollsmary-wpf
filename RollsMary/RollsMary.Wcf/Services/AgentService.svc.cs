@@ -1345,7 +1345,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentCapitalRp GetAgentCapital(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt) {
+        public GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt) {
             GetAgentCapitalRp _rp = new GetAgentCapitalRp();
             string _msg = string.Empty;
             try {
@@ -1361,7 +1361,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt) {
+        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt) {
             GetAgentCredit_AgentSummaryRp _rp = new GetAgentCredit_AgentSummaryRp();
             string _msg = string.Empty;
             try {
@@ -3823,10 +3823,41 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentFollowHistoryRp GetAgentFollowHistory(GetAgentFollowHistoryRt pRt) {
+            GetAgentFollowHistoryRp _rp = new GetAgentFollowHistoryRp();
 
+            string _msg = String.Empty;
 
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetAgentFollowHistory(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Select(d => d.wRecordCount).FirstOrDefault();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
 
+            return _rp;
+        }
 
+        public GetFollowUserByUsrIdRp GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt) {
+            GetFollowUserByUsrIdRp _rp = new GetFollowUserByUsrIdRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetFollowUserByUsrId(pRt);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
 
     }
 }

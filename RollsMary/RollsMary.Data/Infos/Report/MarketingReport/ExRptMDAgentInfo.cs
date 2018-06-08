@@ -123,6 +123,7 @@ namespace RollsMary.Data.Infos.Report {
                 if (apply6 != "")
                     _ws.Cells["G12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply6).FirstOrDefault().Title;
 
+                _ws.HorizontalPageBreaks.Add(13);
                 //申請人資料
                 string wAccountType = (string)(new OptionConverter().Convert(GetEAgentMDLstRst.wAgentLevel, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_All, null));
                 string wAgentType = (string)(new OptionConverter().Convert(GetEAgentMDLstRst.wAgentType, new AgentGamblersOptLst().GetType(), AgentGamblersOptLst.Options, null));

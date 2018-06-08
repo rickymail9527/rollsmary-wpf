@@ -115,6 +115,7 @@ AS
                                 ae.RowID ,
                                 ae.wBookingRid ,
                                 ae.wBookingRefRid ,
+                                ae.wRoomBookingRid,
                                 CASE WHEN @pLangCd = 'en-gb' THEN daAgent.wEName
                                      ELSE daAgent.wCName
                                 END AS wAgentCodeByName ,

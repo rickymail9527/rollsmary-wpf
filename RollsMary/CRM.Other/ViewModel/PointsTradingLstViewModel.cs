@@ -92,8 +92,19 @@ namespace CRM.Other.ViewModel {
 
         private async Task LoadSearchPanelData() {
             try {
-                StatusLst = await Task.Factory.StartNew(() => this.LoadStatus());
 
+                ObservableCollection<Option> _statusLst = null;
+                ObservableCollection<Option> _tradingTypeLst = null;
+
+                await Task.Factory.StartNew(() => {
+                    Parallel.Invoke(
+                        () => _statusLst = this.LoadStatus(),
+                        () => _tradingTypeLst = this.LoadTradingType());
+
+                });
+
+                StatusLst = _statusLst;
+                TradingTypeLst = _tradingTypeLst;
                 this.SearchPanelVM = this.GetSearchPanelVM();
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
@@ -136,6 +147,7 @@ namespace CRM.Other.ViewModel {
                 GetRptPointsTradingRt _rt = new GetRptPointsTradingRt() {
                     pAgentCodeIn = (__agentCodeIn == null) ? "" : __agentCodeIn,
                     pTradingStatus = __statusKey,
+                    pTradingType = __searchPanelVM.UcList2VM?.Key,
                     pFromDateTime = (__searchPanelVM.UcDateTimePeriod2VM != null) ? __searchPanelVM.UcDateTimePeriod2VM.wFmDate : null,
                     pToDateTime = (__searchPanelVM.UcDateTimePeriod2VM != null) ? __searchPanelVM.UcDateTimePeriod2VM.wToDate : null,
                     pLangCd = LoginInfo.wUsrSysLang,
@@ -203,17 +215,17 @@ namespace CRM.Other.ViewModel {
             set { Set(() => PointsTradingLst, ref __pointsTradingLst, value); }
         }
 
-        private ObservableCollection<Option> __departmentLst;
-        public ObservableCollection<Option> DepartmentLst {
-            get { return this.__departmentLst; }
-            set { Set(() => DepartmentLst, ref __departmentLst, value); }
-        }
         private ObservableCollection<Option> __statusLst;
         public ObservableCollection<Option> StatusLst {
             get { return __statusLst; }
             set { Set(() => StatusLst, ref __statusLst, value); }
         }
 
+        private ObservableCollection<Option> __tradingTypeLst;
+        public ObservableCollection<Option> TradingTypeLst {
+            get { return __tradingTypeLst; }
+            set { Set(() => TradingTypeLst, ref __tradingTypeLst, value); }
+        }
 
         #endregion
 
@@ -223,6 +235,7 @@ namespace CRM.Other.ViewModel {
             GetPointsTradingLstRt _rt = new GetPointsTradingLstRt() {
                 pAgentCodeIn = (__agentCodeIn == null) ? "" : __agentCodeIn,
                 pTradingStatus = __statusKey,
+                pTradingType = __searchPanelVM.UcList2VM?.Key,
                 pFromDateTime = (__searchPanelVM.UcDateTimePeriod2VM != null) ? __searchPanelVM.UcDateTimePeriod2VM.wFmDate : null,
                 pToDateTime = (__searchPanelVM.UcDateTimePeriod2VM != null) ? __searchPanelVM.UcDateTimePeriod2VM.wToDate : null,
                 pLangCd = LoginInfo.wUsrSysLang,
@@ -263,10 +276,21 @@ namespace CRM.Other.ViewModel {
             ObservableCollection<Option> statusList = new ObservableCollection<Option>();
             statusList.Add(new Option { Title = Lang.txtAll, Key = "" });
             if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "POINTS_TRADING_STATUS").ToList())
-                    statusList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "POINTS_TRADING_STATUS"))
+                    statusList.Add(new Option { Title = result.wTitle, Key = result.wCode });
             }
             return statusList;
+        }
+
+        private ObservableCollection<Option> LoadTradingType() {
+            ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+            _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (var result in SysInfo.mCRMDBLookup.Where(item => item.wType == "POINTS_TRADING_TYPE")) {
+                    _lst.Add(new Option { Title = result.wTitle, Key = result.wCode });
+                }
+            }
+            return _lst;
         }
 
         #endregion
@@ -311,10 +335,21 @@ namespace CRM.Other.ViewModel {
             });
             _spvm.SearchPanelModel.Add(
             new SearchPanelModel {
+                pControl = SearchControl.UcList2,
+                pUcList_ItemListName = Lang.wTradingType,
+                pVisibility = true,
+                pSeq = 3,
+                pParentPanel = ParentPanel.NormalPanel,
+                pUcList_ItemList = TradingTypeLst.ToList(),
+                pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                pUcList_ShowType = UcListShowType.ComboBox
+            });
+            _spvm.SearchPanelModel.Add(
+            new SearchPanelModel {
                 pControl = SearchControl.UcList1,
                 pUcList_ItemListName = Lang.wStatus,
                 pVisibility = true,
-                pSeq = 3,
+                pSeq = 4,
                 pParentPanel = ParentPanel.NormalPanel,
                 pUcList_ItemList = __statusLst.ToList(),
                 pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,

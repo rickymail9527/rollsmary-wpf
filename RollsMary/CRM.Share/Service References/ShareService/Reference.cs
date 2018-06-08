@@ -57,7 +57,7 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCustomQueryLstByTargetGroup_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBookingRelatedExpTranLstRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBooking_ShareRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingRefNoForShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAirportListForShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.CRM_GetUsrSMSTel_ForManageRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.CRM_GetUsrSMSGroupBySMSTypeRt))]
@@ -2050,9 +2050,9 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingRefNoByRid_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingRefNoForShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetRoomBookingRefNoByRid_ShareRt : CRM.Share.ShareService.BaseListRt {
+    public partial class GetRoomBookingRefNoForShareRt : CRM.Share.ShareService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pBookingRidField;
@@ -5080,7 +5080,7 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.SetCustomQueryFilter_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCustomQueryLstByTargetGroup_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBookingRelatedExpTranLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingRefNoForShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAirportListForShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.CRM_GetUsrSMSTel_ForManageRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.CRM_GetUsrSMSGroupBySMSTypeRp))]
@@ -5397,7 +5397,7 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.SetCustomQueryFilter_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCustomQueryLstByTargetGroup_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetBookingRelatedExpTranLstRp))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetRoomBookingRefNoForShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAirportListForShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.CRM_GetUsrSMSTel_ForManageRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.CRM_GetUsrSMSGroupBySMSTypeRp))]
@@ -6530,15 +6530,15 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingRefNoByRid_ShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingRefNoForShareRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
     [System.SerializableAttribute()]
-    public partial class GetRoomBookingRefNoByRid_ShareRp : CRM.Share.ShareService.BaseListRp {
+    public partial class GetRoomBookingRefNoForShareRp : CRM.Share.ShareService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private CRM.Share.ShareService.GetRoomBookingRefNoByRidResult[] wLstField;
+        private CRM.Share.ShareService.GetRoomBookingRefNoForShareResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public CRM.Share.ShareService.GetRoomBookingRefNoByRidResult[] wLst {
+        public CRM.Share.ShareService.GetRoomBookingRefNoForShareResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -11149,6 +11149,9 @@ namespace CRM.Share.ShareService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStatusField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUsrIdField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -11246,6 +11249,19 @@ namespace CRM.Share.ShareService {
                 if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUsrId {
+            get {
+                return this.wUsrIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUsrIdField, value) != true)) {
+                    this.wUsrIdField = value;
+                    this.RaisePropertyChanged("wUsrId");
                 }
             }
         }
@@ -18215,18 +18231,18 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingRefNoByRidResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRoomBookingRefNoForShareResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
     [System.SerializableAttribute()]
-    public partial class GetRoomBookingRefNoByRidResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetRoomBookingRefNoForShareResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
+        private long wBookingRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wBookingRidField;
+        private long wBookingRoomRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRefNoField;
@@ -18242,19 +18258,6 @@ namespace CRM.Share.ShareService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
-            get {
-                return this.RowIDField;
-            }
-            set {
-                if ((this.RowIDField.Equals(value) != true)) {
-                    this.RowIDField = value;
-                    this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wBookingRid {
             get {
                 return this.wBookingRidField;
@@ -18263,6 +18266,19 @@ namespace CRM.Share.ShareService {
                 if ((this.wBookingRidField.Equals(value) != true)) {
                     this.wBookingRidField = value;
                     this.RaisePropertyChanged("wBookingRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wBookingRoomRid {
+            get {
+                return this.wBookingRoomRidField;
+            }
+            set {
+                if ((this.wBookingRoomRidField.Equals(value) != true)) {
+                    this.wBookingRoomRidField = value;
+                    this.RaisePropertyChanged("wBookingRoomRid");
                 }
             }
         }
@@ -20656,11 +20672,11 @@ namespace CRM.Share.ShareService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetBooking", ReplyAction="http://tempuri.org/IShareService/GetBookingResponse")]
         System.Threading.Tasks.Task<CRM.Share.ShareService.GetBooking_ShareRp> GetBookingAsync(CRM.Share.ShareService.GetBooking_ShareRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRoomBookingRefNoByRid", ReplyAction="http://tempuri.org/IShareService/GetRoomBookingRefNoByRidResponse")]
-        CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRoomBookingRefNoForShare", ReplyAction="http://tempuri.org/IShareService/GetRoomBookingRefNoForShareResponse")]
+        CRM.Share.ShareService.GetRoomBookingRefNoForShareRp GetRoomBookingRefNoForShare(CRM.Share.ShareService.GetRoomBookingRefNoForShareRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRoomBookingRefNoByRid", ReplyAction="http://tempuri.org/IShareService/GetRoomBookingRefNoByRidResponse")]
-        System.Threading.Tasks.Task<CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp> GetRoomBookingRefNoByRidAsync(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetRoomBookingRefNoForShare", ReplyAction="http://tempuri.org/IShareService/GetRoomBookingRefNoForShareResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetRoomBookingRefNoForShareRp> GetRoomBookingRefNoForShareAsync(CRM.Share.ShareService.GetRoomBookingRefNoForShareRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetHotelRequestNoForShare", ReplyAction="http://tempuri.org/IShareService/GetHotelRequestNoForShareResponse")]
         CRM.Share.ShareService.GetHotelRequestNoForShareRp GetHotelRequestNoForShare(CRM.Share.ShareService.GetHotelRequestNoForShareRt prt);
@@ -21180,12 +21196,12 @@ namespace CRM.Share.ShareService {
             return base.Channel.GetBookingAsync(pRt);
         }
         
-        public CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRt pRt) {
-            return base.Channel.GetRoomBookingRefNoByRid(pRt);
+        public CRM.Share.ShareService.GetRoomBookingRefNoForShareRp GetRoomBookingRefNoForShare(CRM.Share.ShareService.GetRoomBookingRefNoForShareRt pRt) {
+            return base.Channel.GetRoomBookingRefNoForShare(pRt);
         }
         
-        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp> GetRoomBookingRefNoByRidAsync(CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRt pRt) {
-            return base.Channel.GetRoomBookingRefNoByRidAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetRoomBookingRefNoForShareRp> GetRoomBookingRefNoForShareAsync(CRM.Share.ShareService.GetRoomBookingRefNoForShareRt pRt) {
+            return base.Channel.GetRoomBookingRefNoForShareAsync(pRt);
         }
         
         public CRM.Share.ShareService.GetHotelRequestNoForShareRp GetHotelRequestNoForShare(CRM.Share.ShareService.GetHotelRequestNoForShareRt prt) {

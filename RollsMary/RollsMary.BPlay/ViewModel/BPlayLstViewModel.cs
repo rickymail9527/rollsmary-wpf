@@ -258,11 +258,11 @@ namespace RollsMary.BPlay.ViewModel {
         }
 
         private void Edit_Data(GetBPlayTranDtlResult pRecord) {
-            CreateFlowPopup(typeof(View.BPlayDtlView).Module.Name, typeof(View.BPlayDtlView).FullName, ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = pRecord.wRefNo, pCapitalType = pRecord.wCapitalType, pCapLimit = pRecord.wCapLimit ?? 'N', pBPlayRollSource = pRecord.wRollSource, bActionType = ActionType.EDIT }, new BPlayModel() { bRowID = pRecord.RowID, bRefNo = pRecord.wRefNo, pBPlayTranRID = pRecord.wBPlayTranRID }, ActionType.EDIT);
+            CreateFlowPopup(typeof(View.BPlayDtlView).Module.Name, typeof(View.BPlayDtlView).FullName, ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = pRecord.wRefNo, pCapitalType = pRecord.wCapitalType, pCapLimit = pRecord.wCapLimit ?? 'N', pBPlayRollSource = pRecord.wRollSource, bActionType = ActionType.EDIT, pRateType = pRecord.wRateType }, new BPlayModel() { bRowID = pRecord.RowID, bRefNo = pRecord.wRefNo, pBPlayTranRID = pRecord.wBPlayTranRID }, ActionType.EDIT);
             //CreatePage(typeof(View.BPlayDtlView).Module.Name, typeof(View.BPlayDtlView).FullName, ViewModelCode.BPLAY_DTL, new Model.BPlayModel() { bRowID = pRecord.RowID, bRefNo = pRecord.wRefNo, pBPlayTranRID = pRecord.wBPlayTranRID }, ActionType.EDIT);
         }
         private void Continue_Data(GetBPlayTranDtlResult pRecord) {
-            CreateFlowPopup(typeof(View.BPlayDtlView).Module.Name, typeof(View.BPlayDtlView).FullName, ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = pRecord.wRefNo, pCapitalType = pRecord.wCapitalType, pCapLimit = pRecord.wCapLimit ?? 'N', pBPlayRollSource = pRecord.wRollSource, bActionType = ActionType.EDIT }, new BPlayModel() { bRowID = pRecord.RowID, bRefNo = pRecord.wRefNo, pBPlayTranRID = pRecord.wBPlayTranRID }, ActionType.CONTINUE);
+            CreateFlowPopup(typeof(View.BPlayDtlView).Module.Name, typeof(View.BPlayDtlView).FullName, ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = pRecord.wRefNo, pCapitalType = pRecord.wCapitalType, pCapLimit = pRecord.wCapLimit ?? 'N', pBPlayRollSource = pRecord.wRollSource, bActionType = ActionType.EDIT, pRateType = pRecord.wRateType }, new BPlayModel() { bRowID = pRecord.RowID, bRefNo = pRecord.wRefNo, pBPlayTranRID = pRecord.wBPlayTranRID }, ActionType.CONTINUE);
             //CreatePage(typeof(View.BPlayDtlView).Module.Name, typeof(View.BPlayDtlView).FullName, ViewModelCode.BPLAY_DTL, new Model.BPlayModel() { bRowID = pRecord.RowID, bRefNo = pRecord.wRefNo, pBPlayTranRID = pRecord.wBPlayTranRID }, ActionType.CONTINUE);
         }
 

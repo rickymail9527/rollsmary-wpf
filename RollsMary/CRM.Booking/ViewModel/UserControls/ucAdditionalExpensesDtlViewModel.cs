@@ -223,12 +223,6 @@ namespace CRM.Booking.ViewModel.UserControls {
             set { Set(() => IsDebitDateViewEnable, ref __isDebitDateViewEnable, value); }
         }
 
-        private bool __isEnableVoucherGrid = true;
-        public bool IsEnableVoucherGrid {
-            get { return __isEnableVoucherGrid; }
-            set { Set(() => IsEnableVoucherGrid, ref __isEnableVoucherGrid, value); }
-        }
-
         private bool __isExpenseTypeRestaurant;
         public bool IsExpenseTypeRestaurant {
             get { return __isExpenseTypeRestaurant; }
@@ -289,34 +283,10 @@ namespace CRM.Booking.ViewModel.UserControls {
             set { Set(() => IsCounterViewEnable, ref __isCounterViewEnable, value); }
         }
 
-        private bool __isVoucherAddVisibility = true;
-        public bool IsVoucherAddVisibility {
-            get { return __isVoucherAddVisibility; }
-            set { Set(() => IsVoucherAddVisibility, ref __isVoucherAddVisibility, value); }
-        }
-
-        private bool __isVoucherDeleteVisibility = true;
-        public bool IsVoucherDeleteVisibility {
-            get { return __isVoucherDeleteVisibility; }
-            set { Set(() => IsVoucherDeleteVisibility, ref __isVoucherDeleteVisibility, value); }
-        }
-
-        private bool __isVoucherEditVisibility = true;
-        public bool IsVoucherEditVisibility {
-            get { return __isVoucherEditVisibility; }
-            set { Set(() => IsVoucherEditVisibility, ref __isVoucherEditVisibility, value); }
-        }
-
         private bool __isVoucherEnable;
         public bool IsVoucherEnable {
             get { return __isVoucherEnable; }
             set { Set(() => IsVoucherEnable, ref __isVoucherEnable, value); }
-        }
-
-        private bool __isVoucherInfoEnable = true;
-        public bool IsVoucherInfoEnable {
-            get { return __isVoucherInfoEnable; }
-            set { Set(() => IsVoucherInfoEnable, ref __isVoucherInfoEnable, value); }
         }
 
         private char __isUseBlackCard;
@@ -1061,7 +1031,7 @@ namespace CRM.Booking.ViewModel.UserControls {
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgency.GetTravelAgencyLst(includeTerminate: false);
         }
 
         private ObservableCollection<Option> LoadExpenseType() {

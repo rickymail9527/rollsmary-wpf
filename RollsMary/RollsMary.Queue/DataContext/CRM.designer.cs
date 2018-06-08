@@ -173,6 +173,13 @@ namespace RollsMary.Queue.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBookingRid, pGuid, pLangCd);
 			return ((ISingleResult<GetSMSCheckInBookingResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSCustwinlossOpen")]
+		public ISingleResult<GetSMSCustwinlossOpenResult> GetSMSCustwinlossOpen([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLangCd)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCompNo, pLangCd);
+			return ((ISingleResult<GetSMSCustwinlossOpenResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetCRMDBLookupResult
@@ -15004,6 +15011,86 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wTicCollPointAddress != value))
 				{
 					this._wTicCollPointAddress = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSCustwinlossOpenResult
+	{
+		
+		private string _wReqAgentCode_Display;
+		
+		private string _wReqAgentName;
+		
+		private string _wServiceCounterName;
+		
+		private string _wContent;
+		
+		public GetSMSCustwinlossOpenResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReqAgentCode_Display", DbType="NVarChar(30)")]
+		public string wReqAgentCode_Display
+		{
+			get
+			{
+				return this._wReqAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wReqAgentCode_Display != value))
+				{
+					this._wReqAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReqAgentName", DbType="NVarChar(40)")]
+		public string wReqAgentName
+		{
+			get
+			{
+				return this._wReqAgentName;
+			}
+			set
+			{
+				if ((this._wReqAgentName != value))
+				{
+					this._wReqAgentName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceCounterName", DbType="NVarChar(40)")]
+		public string wServiceCounterName
+		{
+			get
+			{
+				return this._wServiceCounterName;
+			}
+			set
+			{
+				if ((this._wServiceCounterName != value))
+				{
+					this._wServiceCounterName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContent", DbType="NVarChar(4) NOT NULL", CanBeNull=false)]
+		public string wContent
+		{
+			get
+			{
+				return this._wContent;
+			}
+			set
+			{
+				if ((this._wContent != value))
+				{
+					this._wContent = value;
 				}
 			}
 		}

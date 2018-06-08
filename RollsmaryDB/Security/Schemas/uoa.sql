@@ -1,0 +1,3 @@
+CREATE SCHEMA [uoa]
+AUTHORIZATION [dbo]
+GO

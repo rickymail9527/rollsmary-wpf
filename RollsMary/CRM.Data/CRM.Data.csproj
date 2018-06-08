@@ -96,6 +96,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>IM.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\IM_Doc.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>IM_Doc.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\IM_Server.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -168,7 +173,7 @@
     <Compile Include="Extend\Booking\GetBookingRestaurantResult.cs" />
     <Compile Include="Extend\Booking\GetBookingResult.cs" />
     <Compile Include="Extend\Booking\GetBookingRoomResult.cs" />
-    <Compile Include="Extend\Booking\GetBookingShowTicketResult.cs" />
+    <Compile Include="Extend\Booking\GetBookingShowResult.cs" />
     <Compile Include="Extend\Booking\GetBookingTourGuideResult.cs" />
     <Compile Include="Extend\Booking\GetBookingTravelPackageLstResult.cs" />
     <Compile Include="Extend\Booking\GetBookingTravelPackageResult.cs" />
@@ -280,7 +285,7 @@
     <Compile Include="RequestModels\Booking\AdditionalExpensesServiceCounterRt.cs" />
     <Compile Include="RequestModels\Booking\GetAdditionalExpenseLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetAgentIdentityRt.cs" />
-    <Compile Include="RequestModels\Booking\GetAirTicketDetailsByPackageIdRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingAirTicketByTravelPkgRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirTicketPassengerLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirTicketRouteLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetAllotmentHotelDtlRt.cs" />
@@ -298,9 +303,10 @@
     <Compile Include="RequestModels\Booking\GetBookingPickUpLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHotelLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingPrivatePlaneLstRt.cs" />
-    <Compile Include="RequestModels\Booking\GetBookingShowTicketRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingShowByBookingRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingTourGuideRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingLeadingRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingTravelPackageByBookingRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingVisaLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferCageDtlRt.cs" />
     <Compile Include="RequestModels\Booking\GetCashTransferByBookingRt.cs" />
@@ -332,9 +338,17 @@
     <Compile Include="RequestModels\Booking\SetCashTransferRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptRequsetRoomRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptResponseRoomRt.cs" />
+    <Compile Include="RequestModels\IM\EditMessageRt.cs" />
+    <Compile Include="RequestModels\IM\GetChatFilesRt.cs" />
     <Compile Include="RequestModels\IM\GetLastMessageInChatRoomRt.cs" />
     <Compile Include="RequestModels\IM\GetMessageHistoryInChatRoomRt.cs" />
+    <Compile Include="RequestModels\IM\GetUnreadMessageCountRt.cs" />
     <Compile Include="RequestModels\IM\GetUserLstForIM_Rt.cs" />
+    <Compile Include="RequestModels\IM\GetUserReadMessageRt.cs" />
+    <Compile Include="RequestModels\IM\GetUserRoomRt.cs" />
+    <Compile Include="RequestModels\IM\SetChatFilesRt.cs" />
+    <Compile Include="RequestModels\IM\SetUserReadMessageByRoomIdRt.cs" />
+    <Compile Include="RequestModels\IM\SetUserReadMessageRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockAdjustmentRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockMovementRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockSalesRt.cs" />
@@ -372,7 +386,7 @@
     <Compile Include="RequestModels\Booking\GetTicketCollectionPointRt.cs" />
     <Compile Include="RequestModels\Booking\GetTravelAgencyInvoiceRt.cs" />
     <Compile Include="RequestModels\Booking\GetPassengerTravelDocRt.cs" />
-    <Compile Include="RequestModels\Booking\GetBookingAirTicketRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingAirTicketByBookingRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingFerryLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHeliRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingHotelRt.cs" />
@@ -416,8 +430,8 @@
     <Compile Include="RequestModels\Booking\GetRoomPricingDetailsByRoomIdAllotmentIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetRouteWithAvailbleTicketsRt.cs" />
     <Compile Include="RequestModels\Booking\GetServiceCoutnerListByHotelRt.cs" />
-    <Compile Include="RequestModels\Booking\GetShowTicketBookingDetailsByPkgIdRt.cs" />
-    <Compile Include="RequestModels\Booking\GetBookingShowTicketLstRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingShowByTravelPkgRidRt.cs" />
+    <Compile Include="RequestModels\Booking\GetBookingShowLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetShowTicketPriceByBookingShowIDRt.cs" />
     <Compile Include="RequestModels\Booking\GetTicketCollectionRt.cs" />
     <Compile Include="RequestModels\Booking\GetTicketPricingRt.cs" />
@@ -637,7 +651,7 @@
     <Compile Include="RequestModels\Share\GetPassengerDetailListByType_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetPassengerDetailsByBookingId_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetRoomBookingDetails_ShareRt.cs" />
-    <Compile Include="RequestModels\Share\GetRoomBookingRefNoByRid_ShareRt.cs" />
+    <Compile Include="RequestModels\Share\GetRoomBookingRefNoForShareRt.cs" />
     <Compile Include="RequestModels\Share\GetRoute_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetShiftDetails_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentSMSPreferenceRt.cs" />
@@ -795,6 +809,11 @@
       <LastGenOutput>IM.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
+    <None Include="DataContext\IM_Doc.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>IM_Doc.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
     <None Include="DataContext\IM_Server.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>IM_Server.designer.cs</LastGenOutput>
@@ -933,6 +952,11 @@
   <ItemGroup>
     <None Include="DataContext\IM_Server.dbml.layout">
       <DependentUpon>IM_Server.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\IM_Doc.dbml.layout">
+      <DependentUpon>IM_Doc.dbml</DependentUpon>
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

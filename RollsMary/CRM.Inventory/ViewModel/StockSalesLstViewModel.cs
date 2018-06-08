@@ -372,7 +372,7 @@ namespace CRM.Inventory.ViewModel {
 
         private DataList<Option> LoadWarehouse(string pDeptCd = "") {
             DataList<Option> _warehouseLst = new DataList<Option>();
-            _warehouseLst.Add(new Option { Title = Lang.All, Key = "" });
+            _warehouseLst.Add(new Option { Title = Lang.All, Key = "", wDescr = "" });
             var _rt = new GetWarehouseLstRt() {
                 pRowID = 0,
                 pName = "",

@@ -1022,6 +1022,17 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public void CheckIsStockEnough(long pRowID, string pType, ref bool? pResult) {
+            try {
+                InventoryInfo _info = new InventoryInfo();
+                _info.CheckIsStockEnough(pRowID, pType, ref pResult);
+
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         #endregion
 
         #region User Maser

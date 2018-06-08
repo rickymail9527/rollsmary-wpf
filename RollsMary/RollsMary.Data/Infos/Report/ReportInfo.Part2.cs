@@ -102,11 +102,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptCreditIsDirectAccExpireResult> GetRptCreditIsDirectAccExpire(DateTime? pDate, string pYearMth, string pAgentCodeIn, string pLineGrp) {
+        public List<GetRptCreditIsDirectAccExpireResult> GetRptCreditIsDirectAccExpire(DateTime? pFDate, DateTime? pTDate, string pYearMth, string pIncludeAll, string pDirectCreditAcc, string pDisplayInactiveAccount, string pNoBadDebts, string pLineGrp) {
             try {
                 List<GetRptCreditIsDirectAccExpireResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptCreditIsDirectAccExpire(pDate, pYearMth, pAgentCodeIn, pLineGrp).ToList();
+                    _return = _db.GetRptCreditIsDirectAccExpire(pFDate, pTDate, pYearMth, pIncludeAll, pDirectCreditAcc, pDisplayInactiveAccount, pNoBadDebts, pLineGrp).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -1480,7 +1480,7 @@ namespace RollsMary.Data.Infos {
         }
 
 
-        public List<GetRptAgentMDContactNoteResult> GetRptAgentMDContactNoteResult(string pYearMonth, long pPrevpDeptRIDiew, long pTeamRID, string pIsValid) {
+        public List<GetRptAgentMDContactNoteResult> GetRptAgentMDContactNote(string pYearMonth, long pPrevpDeptRIDiew, long pTeamRID, string pIsValid) {
             List<GetRptAgentMDContactNoteResult> _rtnList = new List<GetRptAgentMDContactNoteResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
@@ -1676,5 +1676,33 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+
+        public List<GetRptReturnMCommResult> GetRptReturnMComm(string pYearMth, string pLineGrp, string pRole) {
+            List<GetRptReturnMCommResult> _rtnList = new List<GetRptReturnMCommResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptReturnMComm(pYearMth, pLineGrp,pRole).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptReturnMComm", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptAgentFollowHistoryResult> GetRptAgentFollowHistory(string pAgentCodeIn, string pYearMth) {
+            List<GetRptAgentFollowHistoryResult> _rtnList = new List<GetRptAgentFollowHistoryResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptAgentFollowHistory(pAgentCodeIn, pYearMth).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptAgentFollowHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+
     }
 }

@@ -92,7 +92,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public GetAgentCapitalRp GetAgentCapital(GetByAgentCodeIn pRt) {
+        public GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt) {
             GetAgentCapitalRp _rtn = new GetAgentCapitalRp();
             using (var _client = CreateClient()) {
                 try {
@@ -104,7 +104,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetByAgentCodeIn pRt) {
+        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt) {
             GetAgentCredit_AgentSummaryRp _rtn = new GetAgentCredit_AgentSummaryRp();
             using (var _client = CreateClient()) {
                 try {
@@ -2967,5 +2967,30 @@ namespace RollsMary.Agent.Service {
                 return _client.GetCRMBookingSummaryForAgent(pRt);
             }
         }
+
+        public async Task<GetAgentFollowHistoryRp> GetAgentFollowHistoryAsync(GetAgentFollowHistoryRt pRt) {
+            GetAgentFollowHistoryRp _rp = new GetAgentFollowHistoryRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentFollowHistoryAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetFollowUserByUsrIdRp> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt) {
+            GetFollowUserByUsrIdRp _rp = new GetFollowUserByUsrIdRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetFollowUserByUsrIdAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
     }
 }

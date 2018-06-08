@@ -22,18 +22,5 @@ namespace CRM.DataTests.Properties {
                 return defaultInstance;
             }
         }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa;Pas" +
-            "sword=781401314")]
-        public string CRMConnectionString {
-            get {
-                return ((string)(this["CRMConnectionString"]));
-            }
-            set {
-                this["CRMConnectionString"] = value;
-            }
-        }
     }
 }

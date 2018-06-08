@@ -328,6 +328,8 @@ namespace CRM.Share.ViewModel {
                     RefNo = item.wRefNo,
                     RefType = item.wBookingType
                 };
+            } else {
+                ShowMessage(DialogType.Error, _rp.msg);
             }
 
             return null;
@@ -347,26 +349,30 @@ namespace CRM.Share.ViewModel {
                     RefNo = item.wRefNo,
                     RefType = "complaint"
                 };
+            } else {
+                ShowMessage(DialogType.Error, _rp.msg);
             }
 
             return null;
         }
 
         private async Task<TaskSheetRelatedModel> LoadRelatedBookingRoom(long pBookingRoomRid) {
-            var _rt = new GetRoomBookingRefNoByRid_ShareRt() {
+            var _rt = new GetRoomBookingRefNoForShareRt() {
                 pBookingRoomRid = pBookingRoomRid,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Factory.StartNew(() => __repository.GetRoomBookingRefNoByRid(_rt));
+            var _rp = await Task.Factory.StartNew(() => __repository.GetRoomBookingRefNoForShare(_rt));
             if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
                 var item = _rp.wLst.FirstOrDefault();
                 return new TaskSheetRelatedModel {
-                    RefRowId = item.RowID,
+                    RefRowId = item.wBookingRoomRid,
                     RefNo = item.wRefNo,
                     RefType = "ebookingroom"
                 };
+            } else {
+                ShowMessage(DialogType.Error, _rp.msg);
             }
 
             return null;
@@ -386,6 +392,8 @@ namespace CRM.Share.ViewModel {
                     RefNo = item.wRequestNo,
                     RefType = "ehotelrequestdtl"
                 };
+            } else {
+                ShowMessage(DialogType.Error, _rp.msg);
             }
 
             return null;
@@ -435,7 +443,7 @@ namespace CRM.Share.ViewModel {
                     break;
                 //表演門票預訂  RefNo like 'S%'
                 case "showticket":
-                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketInfoDtlView", refRowId);
+                    this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketDtlView", refRowId);
                     break;
                 //導遊預訂  RefNo like 'G%'
                 case "tour":
@@ -542,7 +550,7 @@ namespace CRM.Share.ViewModel {
 
                         TitleName = Lang.wAssignRemark;
                         //从酒店查询-- 拒绝派房 进入
-                        IsServiceCounterEnable = false;
+                        IsServiceCounterEnable = true;
                         TaskSheetResult = new GetTaskSheetResult();
                         TaskSheetResult.wCompNo = LoginInfo.wCompNo;
                         TaskSheetResult.wDeptCd = LoginInfo.wDept;
@@ -554,7 +562,7 @@ namespace CRM.Share.ViewModel {
                         TaskSheetResult.wRelatedType = "eHotelRequestDtl";
                         TaskSheetResult.wTaskType = "030";
 
-
+                        SelectedServiceStrCounter = this.ServiceCounterLst?.FirstOrDefault(item => item.Key == LoginInfo.wServiceCounterRid.ToString());
                     } else {
                         IsServiceCounterEnable = true;
                         TaskSheetResult = new GetTaskSheetResult();

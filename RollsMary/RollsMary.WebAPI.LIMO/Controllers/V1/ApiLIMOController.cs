@@ -561,5 +561,56 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
             }
             return _rtn;
         }
+
+
+        //1.7 GetCustomerIdentity
+        [HttpPost]
+        public LIMO_GetCustomerIdentityList GetCustomerIdentity(LIMO_GetCustomerIdentityRt _rp) {
+            LIMO_GetCustomerIdentityList _rtn = new LIMO_GetCustomerIdentityList();
+            _rtn.Data = new List<LIMO_GetCustomerIdentityList.LIMO_GetCustomerIdentity>();
+
+            try {
+                if (ModelState.IsValid) {
+                    if (_rp == null) {
+                        _rp = new LIMO_GetCustomerIdentityRt() { };
+                    }
+                    List<LIMO_GetCustomerIdentityResult> _info = _webApiInfo.LIMO_GetCustomerIdentity(_rp, ref __errMsg);
+
+                    if (_info == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Information Not Found";
+                        return _rtn;
+                    }
+
+                    foreach (var _item in _info) {
+                        // Check if it should create an new object
+                        var _temp = new LIMO_GetCustomerIdentityList.LIMO_GetCustomerIdentity() {
+                            RowID = _item.RowID,
+                            AgentId = _item.wAgentCodeIn,
+                            DeptRid = _item.wDeptRid,
+                            Type = _item.wType,
+                            Value = _item.wValue,
+                            CurDateTime = ((DateTime)_item.wCurDateTime).ToString(__dtFormat),
+                            UpdBy = _item.wUpdBy,
+                            UpdDt = ((DateTime)_item.wUpdDt).ToString(__dtFormat),
+                            Remark = _item.wRemark
+                            
+                        };
+                        _rtn.Data.Add(_temp);
+                    }
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                } else {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
     }
 }

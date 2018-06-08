@@ -1335,7 +1335,7 @@ namespace RollsMary.Data.Infos.Rolling {
                 //pRtnStatus - S = Approve, F = Reject
                 string _apiName = pRt.pRolling >= 0 ? "FundInReadyFastSuccess" : "FundOutReady";
                 bool _ApiCallSuccess = false;
-                long _sessionID = -1;
+                //long _sessionID = -1;
                 char _callBackStatus = 'F';
                 char? _isSCGunner = null;
                 long? _pRtnRequestRid = 0;
@@ -1362,16 +1362,16 @@ namespace RollsMary.Data.Infos.Rolling {
 
                     if (pRt.pLogType == "BUYCHIP") {
                         _ApiCallSuccess = CallTelebet(_apiName, pRt.pSessionID ?? -1, pRt.pRollTranID ?? -1, pRt.pRolling, pRt.pTelSMS, pRt.pCreditType, pRt.pTelebetRid, pRt.pCurrCode, pRt.pTelbCustId, pRt.pExtNo, ref _isSCGunner);
-                        _sessionID = pRt.pSessionID ?? -1;
+                        //_sessionID = pRt.pSessionID ?? -1;
                         _callBackStatus = (_ApiCallSuccess == true) ? 'S' : 'F';
                     } else if (pRt.pLogType == "BUYCHIPONCE") {
                         _errCd = CallPreFundInFastSuccess(pRt.pCompNo, pRt.pCageCodeIn, pRt.pSessionID ?? -1, pRt.pRollTranID ?? -1, pRt.pRolling, pRt.pTelSMS, pRt.pCreditType, pRt.pTelebetRid, pRt.pCurrCode, pRt.pTelbCustId, pRt.pExtNo, ref _isSCGunner);
                         _callBackStatus = (_errCd == 0) ? 'S' : 'F';
-                        _sessionID = pRt.pSessionID ?? -1;
+                        //_sessionID = pRt.pSessionID ?? -1;
                     }
 
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.UpdateTelbStatus(pRt.pLogType, pRt.pTelebetRid, pRt.pOperateType, pRt.pTelbCustId, _sessionID, pRt.pRollTranID,
+                    _dc.UpdateTelbStatus(pRt.pLogType, pRt.pTelebetRid, pRt.pOperateType, pRt.pTelbCustId, pRt.pSessionID, pRt.pRollTranID,
                         pRt.pRolling, pRt.pRtnStatus, pRt.pRtnResponse, pRt.pUpdBy, pRt.pCurrCode, _callBackStatus, _isSCGunner, ref pCode, ref pMsg);
                 }
             } catch (System.Exception _ex) {
@@ -2048,6 +2048,36 @@ namespace RollsMary.Data.Infos.Rolling {
                 throw new Exception(_ex.Message);
             }
 
+        }
+
+        public List<GetBPlayTranDtlResult> GetBPlayTranDtl(GetBPlayTranDtlRt pRt, ref string pMsg) {
+            List<GetBPlayTranDtlResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+
+                    _rtnList = _dc.GetBPlayTranDtl(
+                        pRt.pRowID,
+                        pRt.pAgentCodeIn,
+                        pRt.pBPlayTranRefNo,
+                        pRt.pStartDate,
+                        pRt.pEndDate,
+                        pRt.pSettleDate,
+                        pRt.pStatusBPlay,
+                        pRt.pGameSite,
+                        pRt.pRollTranYearMth,
+                        pRt.pLineGrp,
+                        pRt.pCageCodeIn,
+                        pRt.bPageSize,
+                        pRt.bPageNum
+                        ).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
 
     }

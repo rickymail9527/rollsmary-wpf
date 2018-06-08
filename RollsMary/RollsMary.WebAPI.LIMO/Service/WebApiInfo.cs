@@ -346,7 +346,21 @@ namespace RollsMary.WebAPI.LIMO.Service
             }
             return _rtn;
         }
-        
 
+
+        public List<LIMO_GetCustomerIdentityResult> LIMO_GetCustomerIdentity(LIMO_GetCustomerIdentityRt pRt, ref string pMsg) {
+            List<LIMO_GetCustomerIdentityResult> _rtn = new List<LIMO_GetCustomerIdentityResult>();
+            try {
+                using (LIMODBDataContext _dc = new LIMODBDataContext(connectionString_api)) {
+                    _rtn = _dc.LIMO_GetCustomerIdentity(pRt.LstUpdDt).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("LIMO_GetAgentIdentity", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
     }
 }

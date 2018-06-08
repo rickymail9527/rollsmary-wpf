@@ -147,6 +147,7 @@
     <Compile Include="Model\Extend\GetDocumentByRefRidResult.cs" />
     <Compile Include="Model\Extend\GetAgentContactMethodLstByAgentResult.cs" />
     <Compile Include="Model\Extend\GetGroupMarkerSetResult.cs" />
+    <Compile Include="Model\Extend\GetRollingByYearMthResult.cs" />
     <Compile Include="Model\Extend\GetRoveListResult.cs" />
     <Compile Include="Model\Extend\GetUsrSMSTel_ByAgentCodeInResult.cs" />
     <Compile Include="Model\FilterModel.cs" />
@@ -201,6 +202,8 @@
     <Compile Include="ViewModel\AgentIdentityLstViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopUpAgent_AgentFollowHistoryViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopUpAgent_eCommunicationViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentContactListViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMarkerCalculatorViewModel.cs" />
     <Compile Include="ViewModel\StaffFollowDtlViewModel.cs" />
@@ -256,6 +259,12 @@
     </Compile>
     <Compile Include="View\AgentExtView.xaml.cs">
       <DependentUpon>AgentExtView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopUpAgent_AgentFollowHistoryView.xaml.cs">
+      <DependentUpon>PopUpAgent_AgentFollowHistoryView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopUpAgent_eCommunicationView.xaml.cs">
+      <DependentUpon>PopUpAgent_eCommunicationView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\AgentSummaryMainView.xaml.cs">
       <DependentUpon>AgentSummaryMainView.xaml</DependentUpon>
@@ -431,6 +440,14 @@
     <Compile Include="View\UserControls\UcTelInputView.xaml.cs">
       <DependentUpon>UcTelInputView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\Popup\PopUpAgent_AgentFollowHistoryView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopUpAgent_eCommunicationView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\AgentSysIdentifyDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -864,6 +881,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentFollowGroupDetailRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentFollowHistoryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentFollowRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1171,6 +1191,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetExpTranByAgentCageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetFollowUserByUsrIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetGroupMarkerSetRp.datasource">

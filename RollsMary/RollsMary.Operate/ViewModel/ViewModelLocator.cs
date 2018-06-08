@@ -61,7 +61,7 @@ namespace RollsMary.Operate.ViewModel {
                 SimpleIoc.Default.Register<PopupOperateDtlSMSResendViewModel>();
                 SimpleIoc.Default.Register<OperateSMSResendViewModel>();
                 SimpleIoc.Default.Register<PopupOperateSMSPreviewViewModel>();
-
+                SimpleIoc.Default.Register<PopupOperateTableHisViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<IDataService, DataService>();
@@ -94,6 +94,7 @@ namespace RollsMary.Operate.ViewModel {
                 SimpleIoc.Default.Register<PopupOperateDtlSMSResendViewModel>();
                 SimpleIoc.Default.Register<OperateSMSResendViewModel>();
                 SimpleIoc.Default.Register<PopupOperateSMSPreviewViewModel>();
+                SimpleIoc.Default.Register<PopupOperateTableHisViewModel>();
             }
 
         }
@@ -311,6 +312,14 @@ namespace RollsMary.Operate.ViewModel {
             return _vm;
         }
 
+        public static PopupOperateTableHisViewModel PopupOperateTableHis(string pKey) {
+            string _key = Func.Get_RealKey<PopupOperateTableHisViewModel>(pKey);
+            PopupOperateTableHisViewModel _vm = ServiceLocator.Current.GetInstance<PopupOperateTableHisViewModel>(_key);
+            _vm.TypeKey = _key;
+
+            return _vm;
+        }
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -343,6 +352,7 @@ namespace RollsMary.Operate.ViewModel {
             SimpleIoc.Default.Unregister<PopupOperateDtlSMSResendViewModel>();
             SimpleIoc.Default.Unregister<OperateSMSResendViewModel>();
             SimpleIoc.Default.Unregister<PopupOperateSMSPreviewViewModel>();
+            SimpleIoc.Default.Unregister<PopupOperateTableHisViewModel>();
         }
     }
 }

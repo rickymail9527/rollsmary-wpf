@@ -52,6 +52,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Runtime.Serialization" />
@@ -78,6 +82,7 @@
     <Compile Include="Model\EventArgs\BindableDataGridArgs.cs" />
     <Compile Include="Model\EventArgs\ResultsArgs.cs" />
     <Compile Include="Model\Extend\GetCompanyPublicIPResult.cs" />
+    <Compile Include="Model\Extend\GetCurrencyRateResult.cs" />
     <Compile Include="Model\Extend\GetDeviceListResult.cs" />
     <Compile Include="Model\Extend\GetRoleFunctionList_ByFunctionCdResult.cs" />
     <Compile Include="Model\Extend\GetSpecialSMSWorkLstResult.cs" />
@@ -99,7 +104,9 @@
     <Compile Include="Service\IMasterRepository.cs" />
     <Compile Include="Service\MasterRepository.cs" />
     <Compile Include="ViewModel\AuthorSourceViewModel.cs" />
+    <Compile Include="ViewModel\CompanyDtlCompanyCoverageViewModel.cs" />
     <Compile Include="ViewModel\CompanyPublicIPViewModel.cs" />
+    <Compile Include="ViewModel\CurrencyRateLstBatchViewModel.cs" />
     <Compile Include="ViewModel\GiftLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossCompLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossCompDtlViewModel.cs" />
@@ -144,8 +151,14 @@
     <Compile Include="View\AuthorSourceView.xaml.cs">
       <DependentUpon>AuthorSourceView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\CompanyDtlCompanyCoverageView.xaml.cs">
+      <DependentUpon>CompanyDtlCompanyCoverageView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\CompanyPublicIPView.xaml.cs">
       <DependentUpon>CompanyPublicIPView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CurrencyRateBatchLstView.xaml.cs">
+      <DependentUpon>CurrencyRateBatchLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\GiftLstView.xaml.cs">
       <DependentUpon>GiftLstView.xaml</DependentUpon>
@@ -272,7 +285,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\CompanyDtlCompanyCoverageView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\CompanyPublicIPView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CurrencyRateBatchLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -466,9 +487,6 @@
     <None Include="Service References\MasterService\MasterService11.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService1111.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MasterService\MasterService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -512,6 +530,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategory_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyCoverageLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyCoverageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyPublicIPRp.datasource">
@@ -667,7 +691,13 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetBaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyCoverageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyPublicIPRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCurrencyRateBatchRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCurrencyRateRp.datasource">
@@ -702,10 +732,6 @@
     <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
       <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
       <Name>Acs.Gz.ServiceModel</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\CRM.IM\CRM.IM.csproj">
-      <Project>{915C4DFA-AAE0-4A5A-B5A7-398FECF60F69}</Project>
-      <Name>CRM.IM</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>

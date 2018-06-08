@@ -1835,7 +1835,55 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 組員比較
         /// </summary>
-        TeamMemberCompare
+        TeamMemberCompare,
+        /// <summary>
+        /// 業績優異接觸
+        /// </summary>
+        ExcelPerfContact,
+        /// <summary>
+        /// 業績優異接觸 - DINNER
+        /// </summary>
+        ExcelPerfContact_DINNER,
+        /// <summary>
+        /// 業績優異接觸 - MEETING
+        /// </summary>
+        ExcelPerfContact_MEETING,
+        /// <summary>
+        /// 不達標約見
+        /// </summary>
+        NotStandardContact,
+        /// <summary>
+        /// 不達標約見 - MEETING
+        /// </summary>
+        NotStandardContact_MEETING,
+        /// <summary>
+        /// 不達標約見 - ENTERTAIN
+        /// </summary>
+        NotStandardContact_ENTERTAIN,
+        /// <summary>
+        /// 業績優異接觸 (概況)
+        /// </summary>
+        ExcelPerfContactSummary,
+        /// <summary>
+        /// 不達標約見 (概況)
+        /// </summary>
+        NotStandardContactSummary,
+        /// <summary>
+        /// 未收回M佣金 (年)
+        /// </summary>
+        ReturnMCommSet_Year,
+        /// <summary>
+        /// 未收回M佣金 (月)
+        /// </summary>
+        ReturnMCommSet_Month,
+        /// <summary>
+        /// 本月回M率
+        /// </summary>
+        ReturnMCommSet_IOURTNRatio,
+        /// <summary>
+        /// 指定飯局
+        /// </summary>
+        APPOINTDINNER
     }
 
     /// <summary>
@@ -2338,6 +2386,14 @@ namespace RollsMary.Share.Global.Constants {
         TotalDinnerCnt,
         TotalDatingCnt,
         TotalEntertainCnt,
+        /// <summary>
+        /// 業績優異接觸
+        /// </summary>
+        ExcelPerfContact,
+        /// <summary>
+        /// 不達標約見
+        /// </summary>
+        NotStandardContact
     }
 
     /// <summary>
@@ -2447,5 +2503,11 @@ namespace RollsMary.Share.Global.Constants {
         NONFOLLOWBKING_RATIO,
         ACTAGINFOCOMP_RATIO
     }
+
+    public enum MDChartAppointDinner {
+        FINISHED,
+        UNFINISHED
+    }
+
     #endregion "Marketing"
 }

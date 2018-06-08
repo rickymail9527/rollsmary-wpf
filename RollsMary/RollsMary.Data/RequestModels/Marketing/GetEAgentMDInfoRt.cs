@@ -16,5 +16,8 @@ namespace RollsMary.Data.RequestModels.Marketing {
 
         [DataMember]
         public string IDNo { get; set; }
+
+        [DataMember]
+        public string IsNew { get; set; }
     }
 }

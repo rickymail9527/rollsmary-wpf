@@ -2,7 +2,7 @@
     [RowID]                   BIGINT        NOT NULL,
     [wBookingPrivatePlaneRid] BIGINT        NOT NULL,
     [wLine]                   INT           NOT NULL,
-    [wCityCd]                 VARCHAR (10)  NOT NULL,
+    [wCityCd]                 VARCHAR (10)  NULL,
     [wIsReturn]               CHAR (1)      NOT NULL,
     [wDepartureAirportRid]    BIGINT        NOT NULL,
     [wArrivalAirportRid]      BIGINT        NOT NULL,
@@ -15,4 +15,6 @@
     [wUpdBy]                  BIGINT        NOT NULL,
     CONSTRAINT [PK_ePrivatePlaneRouteDtl] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 

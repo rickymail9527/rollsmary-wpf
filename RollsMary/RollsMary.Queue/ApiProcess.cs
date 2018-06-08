@@ -103,6 +103,7 @@ namespace RollsMary.Queue {
             string pGuid = "";
             string pAgentCodeIn = "";
             string pRefNo = "";
+            string pCompNo = "";
 
             QueueInfo.AddQueProcsDone(pData.RowID);
             //有一些先要執行成功才sp才算OK的，並且ProcessQueProcs不處理其它內容，e.g.Get Report，
@@ -616,7 +617,7 @@ namespace RollsMary.Queue {
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pAgentAccountTypeTranV2Rid")) {
                                 pAgentAccountTypeTranV2Rid = long.Parse(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
-                            } 
+                            }
                         }
                         ProcessAccountTypeUpV2SMS(pAgentAccountTypeTranV2Rid, "ACCOUNTTYPE_UPV2SMS");
                     } catch (Exception _ex) {
@@ -655,7 +656,7 @@ namespace RollsMary.Queue {
                                 pTemplateType = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
-                        ProcessIntroduceFollowStaffSMS(pAgentCodeIn,pTemplateType);
+                        ProcessIntroduceFollowStaffSMS(pAgentCodeIn, pTemplateType);
                     } catch (Exception _ex) {
                         __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                     }
@@ -689,7 +690,30 @@ namespace RollsMary.Queue {
                     }
                     __info.UpdateQueProcs(pData.RowID, "Success", "C");
                     break;
+                case "CUSTWINLOSSOPENSMSCRM":
+                    pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                    spParamLst = pData.wSpParam.Split(',');
 
+                    foreach (string spParam in spParamLst) {
+                        if (spParam.StartsWith("@pAgentCodeIn")) {
+                            pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                        } else if (spParam.StartsWith("@pCompNo")) {
+                            pCompNo = spParam.Substring(spParam.IndexOf("=") + 1);
+                        }
+                    }
+                    ProcessCustwinlossOpenSMSCRM(pAgentCodeIn, pCompNo, pGuid, pLangCd);
+                    break;
+                case "ROLLEX_WELCOMESMS":
+                    pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                    spParamLst = pData.wSpParam.Split(',');
+
+                    foreach (string spParam in spParamLst) {
+                        if (spParam.StartsWith("@pAgentCodeIn")) {
+                            pAgentCodeIn = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                        }
+                    }
+                    ProcessRollexWelcomeSMS(pAgentCodeIn);
+                    break;
             }
         }
 

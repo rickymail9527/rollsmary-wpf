@@ -277,6 +277,7 @@ namespace CRM.Marketing.ViewModel {
                 Set(() => CategoryLst, ref __categoryLst, value);
             }
         }
+
         private Dictionary<string, object> __selectedCategoryItems;
         public Dictionary<string, object> SelectedCategoryItems {
             get {
@@ -284,6 +285,31 @@ namespace CRM.Marketing.ViewModel {
             }
             set {
                 Set(() => SelectedCategoryItems, ref __selectedCategoryItems, value);
+                this.RaisePropertyChanged(nameof(IsSubCategoryVisible));
+            }
+        }
+
+        private Dictionary<string, object> __subCategoryLst;
+
+        public Dictionary<string, object> SubCategoryLst {
+            get { return __subCategoryLst; }
+            set { Set(() => SubCategoryLst, ref __subCategoryLst, value); }
+        }
+
+        private Dictionary<string, object> __selectedSubCategoryItems;
+        public Dictionary<string, object> SelectedSubCategoryItems {
+            get { return __selectedSubCategoryItems; }
+            set { Set(() => SelectedSubCategoryItems, ref __selectedSubCategoryItems, value); }
+        }
+
+        public Visibility IsSubCategoryVisible {
+            get {
+                var _isSubCategoryVisible = this.SelectedCategoryItems?.Values.Contains("09") == true ? Visibility.Visible : Visibility.Collapsed;
+
+                if (_isSubCategoryVisible != Visibility.Visible)
+                    SelectedSubCategoryItems = null;
+
+                return _isSubCategoryVisible;
             }
         }
 
@@ -431,10 +457,12 @@ namespace CRM.Marketing.ViewModel {
             } else if (_period == "DINNER") {
                 ContactTranResultData.wDateFrom = DateTime.Now.Date.AddHours(18);
                 ContactTranResultData.wDateTo = DateTime.Now.Date.AddHours(23);
-            } else {
-                ContactTranResultData.wDateFrom = DateTime.Now;
-                ContactTranResultData.wDateTo = DateTime.Now;
             }
+            // 約會週期為空時，不需要把時間自動設置為當前時間
+            //else {
+            //    ContactTranResultData.wDateFrom = DateTime.Now;
+            //    ContactTranResultData.wDateTo = DateTime.Now;
+            //}
         }
 
         private Option __selectedDeparture;
@@ -702,6 +730,7 @@ namespace CRM.Marketing.ViewModel {
             LoadAdviceRefNoLst();
             LoadRegionLst();
             LoadCategoryLst();
+            LoadSubCategoryLst();
             LoadPeriodLst();
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
@@ -723,7 +752,8 @@ namespace CRM.Marketing.ViewModel {
                     wContactStatus = "PENDING",
                     wRemark = "",
                     wIsFullDay = 'N',
-                    wStatus = 'A'
+                    wStatus = 'A',
+                    wPeriod = string.Empty
                 };
                 ContactTranResultData.wDateFrom = DateTime.Now;
                 ContactTranResultData.wDateTo = DateTime.Now;
@@ -948,15 +978,15 @@ namespace CRM.Marketing.ViewModel {
                 ContactTranResultData.wUpdBy = base.UpdateUserRid ?? 0;
                 ContactTranResultData.wUpdDt = DateTime.Now;
 
-                SetContactTranRt pRt = new SetContactTranRt() { bIp = LoginInfo.wCurrentIp };
+                SetContactTranRt pRt = new SetContactTranRt() { bIp = LoginInfo.wCurrentIp, bMainCompNo = LoginInfo.wCompNo };
                 pRt.wLst = new GetContactTranResult[] { ContactTranResultData };
                 pRt.bActionType = Utils.ParseActionType(ParamIn.bActionType);
 
                 foreach (var item in pRt.wLst) {
                     item.wFromDt = item.wDateFrom.ToString(ConstantString.STR_DATETIME);
                     item.wToDt = item.wDateTo.ToString(ConstantString.STR_DATETIME);
-                    item.wAssistantDate = item.wAssistantDt.ToString(ConstantString.STR_DATETIME);
-                    item.wApproverDate = item.wApproverDt.ToString(ConstantString.STR_DATETIME);
+                    item.wAssistantDate = item.wAssistantDt?.ToString(ConstantString.STR_DATETIME);
+                    item.wApproverDate = item.wApproverDt?.ToString(ConstantString.STR_DATETIME);
                 }
                 SetContactTranRp _rp = await _repository.SetContactTranAsync(pRt);
 
@@ -991,59 +1021,75 @@ namespace CRM.Marketing.ViewModel {
             GetContactTranRp _u = await _repository.GetContactTranAsync(_rt);
 
             if (_u.msg == "OK") {
-                ContactTranResultData = _u.wLst;
+                if (_u.wLst != null) {
+                    ContactTranResultData = _u.wLst;
 
-                if (!string.IsNullOrEmpty(ContactTranResultData.wFromDt))
-                    ContactTranResultData.wDateFrom = Convert.ToDateTime(ContactTranResultData.wFromDt);
-                if (!string.IsNullOrEmpty(ContactTranResultData.wToDt))
-                    ContactTranResultData.wDateTo = Convert.ToDateTime(ContactTranResultData.wToDt);
-                if (!string.IsNullOrEmpty(ContactTranResultData.wAssistantDate))
-                    ContactTranResultData.wAssistantDt = Convert.ToDateTime(ContactTranResultData.wAssistantDate);
-                if (!string.IsNullOrEmpty(ContactTranResultData.wApproverDate))
-                    ContactTranResultData.wApproverDt = Convert.ToDateTime(ContactTranResultData.wApproverDate);
-                if (ContactTranResultData.wApprover > 0)
-                    _oldApproverID = ContactTranResultData.wApprover;
+                    if (!string.IsNullOrEmpty(ContactTranResultData.wFromDt))
+                        ContactTranResultData.wDateFrom = Convert.ToDateTime(ContactTranResultData.wFromDt);
+                    if (!string.IsNullOrEmpty(ContactTranResultData.wToDt))
+                        ContactTranResultData.wDateTo = Convert.ToDateTime(ContactTranResultData.wToDt);
+                    if (!string.IsNullOrEmpty(ContactTranResultData.wAssistantDate))
+                        ContactTranResultData.wAssistantDt = Convert.ToDateTime(ContactTranResultData.wAssistantDate);
+                    if (!string.IsNullOrEmpty(ContactTranResultData.wApproverDate))
+                        ContactTranResultData.wApproverDt = Convert.ToDateTime(ContactTranResultData.wApproverDate);
+                    if (ContactTranResultData.wApprover > 0)
+                        _oldApproverID = ContactTranResultData.wApprover;
 
-                __contactTranResultData.PropertyChanged += __contactTranResultData_PropertyChanged;
-                if (DepartmentLst?.Count > 0 && ContactTranResultData.wDeptCd != null) {
-                    SelectedDeparture = DepartmentLst.FirstOrDefault(obj => obj.Key == ContactTranResultData.wDeptCd);
-                }
-                if (AdviceRefNoLst?.Count > 0 && ContactTranResultData.wAdviceRid > 0) {
-                    SelectedAdviceRefNo = AdviceRefNoLst.FirstOrDefault(obj => obj.Key == ContactTranResultData.wAdviceRid.ToString());
-                }
-                if (ApproverLst?.Count > 0 && ContactTranResultData.wApprover > 0) {
-                    SelectedApprover = ApproverLst.FirstOrDefault(obj => obj.Key == ContactTranResultData.wApprover.ToString());
-                }
-                if (RegionLst?.Count > 0 && ContactTranResultData.wRegion != null) {
-                    SelectedRegion = RegionLst.FirstOrDefault(obj => obj.Key == ContactTranResultData.wRegion);
-                }
-                if (ContactTranResultData != null && ContactTranResultData.wDateTo != null && ContactTranResultData.wDateFrom != null && (ContactTranResultData.wDateTo > ContactTranResultData.wDateFrom))
-                    UsageTime = (ContactTranResultData.wDateTo - ContactTranResultData.wDateFrom).TotalHours;
-
-                if (ContactTranResultData.wStatus == 'T') {
-                    IsActive = false;
-                }
-                if (SelectedApprover == null && _oldApproverID > 0) {
-                    ApproverName = LoginInfo.wUsrSysLang == "zh-TW" ? ContactTranResultData.ChName : ContactTranResultData.Ename;
-                }
-                if (SelectedApprover == null && _oldApproverID > 0) {
-                    ContactTranResultData.wApprover = _oldApproverID;
-                }
-                _oldApproverName = LoginInfo.wUsrSysLang == "zh-TW" ? ContactTranResultData.ChName : ContactTranResultData.Ename;
-                //給類型賦值 
-                if (!string.IsNullOrEmpty(ContactTranResultData?.wCategoryCd) && CategoryLst?.Count > 0) {
-                    string[] arrTemp = ContactTranResultData.wCategoryCd.Split(',');
-                    var _items = new Dictionary<string, object>();
-                    for (int i = 0; i < arrTemp.Length; i++) {
-                        if (CategoryLst.Count(x => x.Value.ToString() == arrTemp[i]) > 0)
-                            _items.Add(CategoryLst.FirstOrDefault(x => x.Value.ToString() == arrTemp[i]).Key.ToString(), arrTemp[i]);
+                    __contactTranResultData.PropertyChanged += __contactTranResultData_PropertyChanged;
+                    if (DepartmentLst?.Count > 0 && ContactTranResultData.wDeptCd != null) {
+                        SelectedDeparture = DepartmentLst.FirstOrDefault(obj => obj.Key == ContactTranResultData.wDeptCd);
                     }
-                    SelectedCategoryItems = _items;
+                    if (AdviceRefNoLst?.Count > 0 && ContactTranResultData.wAdviceRid > 0) {
+                        SelectedAdviceRefNo = AdviceRefNoLst.FirstOrDefault(obj => obj.Key == ContactTranResultData.wAdviceRid.ToString());
+                    }
+                    if (ApproverLst?.Count > 0 && ContactTranResultData.wApprover > 0) {
+                        SelectedApprover = ApproverLst.FirstOrDefault(obj => obj.Key == ContactTranResultData.wApprover.ToString());
+                    }
+                    if (RegionLst?.Count > 0 && ContactTranResultData.wRegion != null) {
+                        SelectedRegion = RegionLst.FirstOrDefault(obj => obj.Key == ContactTranResultData.wRegion);
+                    }
+                    if (ContactTranResultData != null && ContactTranResultData.wDateTo != null && ContactTranResultData.wDateFrom != null && (ContactTranResultData.wDateTo > ContactTranResultData.wDateFrom))
+                        UsageTime = (ContactTranResultData.wDateTo - ContactTranResultData.wDateFrom).TotalHours;
+
+                    if (ContactTranResultData.wStatus == 'T') {
+                        IsActive = false;
+                    }
+                    if (SelectedApprover == null && _oldApproverID > 0) {
+                        ApproverName = LoginInfo.wUsrSysLang == "zh-TW" ? ContactTranResultData.CName : ContactTranResultData.EName;
+                    }
+                    if (SelectedApprover == null && _oldApproverID > 0) {
+                        ContactTranResultData.wApprover = _oldApproverID;
+                    }
+                    _oldApproverName = LoginInfo.wUsrSysLang == "zh-TW" ? ContactTranResultData.CName : ContactTranResultData.EName;
+                    //給類型賦值 
+                    if (!string.IsNullOrEmpty(ContactTranResultData?.wCategoryCd) && CategoryLst?.Count > 0) {
+                        string[] arrTemp = ContactTranResultData.wCategoryCd.Split(',');
+                        var _items = new Dictionary<string, object>();
+                        for (int i = 0; i < arrTemp.Length; i++) {
+                            if (CategoryLst.Count(x => x.Value.ToString() == arrTemp[i]) > 0)
+                                _items.Add(CategoryLst.FirstOrDefault(x => x.Value.ToString() == arrTemp[i]).Key.ToString(), arrTemp[i]);
+                        }
+                        SelectedCategoryItems = _items;
+                    }
+
+                    //給副類型賦值 
+                    if (!string.IsNullOrEmpty(ContactTranResultData.wSubCategoryCd) && SubCategoryLst?.Count > 0) {
+                        string[] arrTemp = ContactTranResultData.wSubCategoryCd.Split(',');
+                        var _items = new Dictionary<string, object>();
+                        for (int i = 0; i < arrTemp.Length; i++) {
+                            if (SubCategoryLst.Count(x => x.Value.ToString() == arrTemp[i]) > 0)
+                                _items.Add(SubCategoryLst.FirstOrDefault(x => x.Value.ToString() == arrTemp[i]).Key.ToString(), arrTemp[i]);
+                        }
+                        SelectedSubCategoryItems = _items;
+                    }
+
+                    IsVisCancelRemark = ContactTranResultData.wContactStatus == "CANCELLED" ? Visibility.Visible : Visibility.Collapsed;
+                } else {
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + Environment.NewLine + _u.msg);
             }
-            IsVisCancelRemark = ContactTranResultData.wContactStatus == "CANCELLED" ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void LoadContactTranStatus() {
@@ -1095,6 +1141,7 @@ namespace CRM.Marketing.ViewModel {
             }
             RegionLst = _regionLst;
         }
+
         private void LoadCategoryLst() {
             var _items = new Dictionary<string, object>();
             if (SysInfo.mCRMDBLookup?.Count > 0) {
@@ -1104,6 +1151,18 @@ namespace CRM.Marketing.ViewModel {
                 }
             }
             CategoryLst = _items;
+        }
+
+        private void LoadSubCategoryLst() {
+            var _items = new Dictionary<string, object>();
+            if (SysInfo.mCRMDBLookup?.Count > 0) {
+                var list = SysInfo.mCRMDBLookup.Where(item => item.wType == "CONTACT_SUB_CATEGORY" && item.wStatus == 'A');
+                foreach (var item in list) {
+                    _items.Add(item.wTitle, item.wCode);
+                }
+            }
+
+            SubCategoryLst = _items;
         }
 
         private void SetContactTran() {
@@ -1174,10 +1233,15 @@ namespace CRM.Marketing.ViewModel {
             ContactTranResultData.wUpdBy = base.UpdateUserRid ?? 0;
             ContactTranResultData.wUpdDt = DateTime.Now;
 
-            if (SelectedCategoryItems?.Count > 0) {
+            if (SelectedCategoryItems?.Count > 0)
+                ContactTranResultData.wCategoryCd = string.Join(",", SelectedCategoryItems.Select(item => item.Value));
+            else
                 ContactTranResultData.wCategoryCd = string.Empty;
-                ContactTranResultData.wCategoryCd = string.Join(",", SelectedCategoryItems.Select(obj => obj.Value));
-            }
+
+            if (SelectedCategoryItems?.Values.Contains("09") == true && SelectedSubCategoryItems?.Count > 0)
+                ContactTranResultData.wSubCategoryCd = string.Join(",", SelectedSubCategoryItems.Select(item => item.Value));
+            else
+                ContactTranResultData.wSubCategoryCd = string.Empty;
         }
         private void __contactTranResultData_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {

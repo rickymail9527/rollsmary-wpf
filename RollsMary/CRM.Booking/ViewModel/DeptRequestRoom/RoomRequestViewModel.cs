@@ -3,8 +3,6 @@ using CRM.Booking.Helper;
 using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
-using CRM.IM.Service;
-using CRM.IM.View;
 using GalaSoft.MvvmLight.Command;
 using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
@@ -14,6 +12,9 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.IM.Helper;
+using RollsMary.Share.IM.Service;
+using RollsMary.Share.IM.View;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -21,6 +22,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Web;
 using System.Windows;
@@ -34,6 +36,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private BackgroundWorker __dailWorker; // 撥號線程
 
         private string __deptCd;
+        private string __deptCd_CRM;
         private bool __isInitial = true;
         private DateTime? __eventStartDate;
         private IBookingRepository __repositoty;
@@ -156,7 +159,16 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
             Messenger.Default.Unregister<long>(typeof(RoomResponseViewModel));
             Messenger.Default.Register<long>(typeof(RoomResponseViewModel), typeof(RoomResponseViewModel), roomReqRid => this.LoadData(roomReqRid));
+
+            __xmpp.NewGroupChatMessage += __xmpp_NewGroupChatMessage;
+            __xmpp.UserLeaveRoom += __xmpp_UserLeaveRoom;
+            var dept_crm = SysInfo.Department
+                            .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
+                            .Select(x => x.wDeptCode_CRM).FirstOrDefault();
+            __deptCd_CRM = (String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm);
         }
+
+
         #endregion
 
         #region OVERRIDE
@@ -235,6 +247,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
         #endregion
 
+        #region EVENT FUNTIONS
         public void OnLoaded(object sender, RoutedEventArgs e) {
             this.PageVM.PageNum = 1;
         }
@@ -358,6 +371,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public void DeleteRoomRequest(RoomRequestModel<RoomResponseViewModel> roomRequest) {
             this.__editRoomRequest = roomRequest;
         }
+        #endregion
 
         #region Click To Dial
         public string AllowCiscoIVR {
@@ -607,17 +621,35 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         #region WeChat
         private Window wechat = null;
-
+        XMPPChatService __xmpp = XMPPChatService.GetSingleton();
         public void WeChatButton_Click(RoomRequestModel<RoomResponseViewModel> roomRequest) {
             var _wechat = this.wechat;
 
             this.wechat?.Close();
-            this.wechat = new WeChatWindow();
+            this.wechat = new WeChatWindow(LoginInfo.wUserId);
             this.wechat.Closed += (sender, e) => {
-                var _xmpp = XMPPChatService.GetSingleton();
-                _xmpp.ExitRoom();
-                roomRequest.RoomResponse.LoadLastMessage(roomRequest.RequestNo);
-                roomRequest.RoomResponse.IsWeChatOpened = false;
+                //触发一次离开chatroom事件，用于更新部门其他用户的未读数
+                __xmpp.ExitRoom(XMPPHelper.RoomId_Prefix + roomRequest.RequestNo);
+                __xmpp.EnterRoom(__deptCd_CRM + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, XMPPHelper.RoomId_Prefix + roomRequest.RequestNo);
+
+                //roomRequest.RoomResponse.LoadLastMessage(roomRequest.RequestNo);
+                roomRequest.RoomResponse.IsIMChatOpened = false;
+
+                Task.Factory.StartNew(() => {
+
+                    __xmpp.SetUserReadMessageByRoomId(roomRequest.RowId, roomRequest.RequestNo, LoginInfo.wUserRid ?? 0, LoginInfo.wUserId, __deptCd_CRM);
+                    //foreach (var item in this.RoomRequestLst) {
+                    //    item.UnreadMessageCount = __xmpp.GetUnreadMessageCount(item.RowId, LoginInfo.wUserRid ?? 0, item.RequestNo, LoginInfo.wUserId);
+                    //}
+                });
+
+                var req = this.RoomRequestLst.Where(x => x.RequestNo == roomRequest.RequestNo).FirstOrDefault();
+                if (req != null) {
+                    req.RoomResponse.UnreadMessageCount = 0;
+                }
+
+
+
                 this.wechat = null;
             };
             this.wechat.Loaded += (sender, e) => {
@@ -628,19 +660,55 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     _wechat = null;
                 }
             };
-            var title = string.Format("{0} - 訂房對話", roomRequest.RequestNo);
-            Messenger.Default.Send<string>(title, "WeChat_Title");
-            var xmpp = XMPPChatService.GetSingleton();
-            var dept_crm = SysInfo.Department
-                .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
-                .Select(x => x.wDeptCode_CRM).FirstOrDefault();
-            //SysInfo.Department.Where(x => x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper()).Select(x => x.wDeptCode_CRM).FirstOrDefault();
-            xmpp.EnterRoom((String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm) + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, "roomchat_" + roomRequest.RequestNo);
-            //if (LoginInfo.wUserId != "testxmpp") {
-            //    xmpp.Invite("testxmpp", title);
-            //}
+            //var title = string.Format("{0} - 訂房對話", roomRequest.RequestNo);
+            Messenger.Default.Send<string>(roomRequest.RequestNo, "WeChat_Title");
 
             this.wechat.Show();
+        }
+
+        private Object thisLock = new Object();
+        private void __xmpp_NewGroupChatMessage(RollsMary.Share.IM.Model.User user, string roomid, string message, string[] fileIDs, DateTime stamp) {
+            var requestno = roomid.Substring(roomid.IndexOf("_") + 1);
+            var req = RoomRequestLst?.Where(x => x.RequestNo == requestno).FirstOrDefault();
+            if (req != null) {
+                Monitor.Enter(thisLock);
+                try {
+                    if (user.Dept == __deptCd_CRM) {
+                        req.RoomResponse.UnreadMessageCount = 0;
+                    } else {
+                        req.RoomResponse.UnreadMessageCount += 1;
+                    }
+
+                    req.RoomResponse.IMChatNickName = user.Name + ": ";
+                    req.RoomResponse.IMChatDept = user.Dept;
+                    req.RoomResponse.IMChatMessage = message;
+                    if (fileIDs != null) {
+                        req.RoomResponse.IMChatMessage += RollsMary.Share.IM.Resources.Lang.txtPhoto_IM;
+                    }
+                } finally {
+                    Monitor.Exit(thisLock);
+                }
+            }
+
+            ////tagging
+            //if (message.Contains("@" + LoginInfo.wCName)) {
+
+            //}
+        }
+
+        private void __xmpp_UserLeaveRoom(RollsMary.Share.IM.Model.User user, string roomid) {
+            var requestno = roomid.Substring(roomid.IndexOf("_") + 1);
+            var req = RoomRequestLst.Where(x => x.RequestNo == requestno).FirstOrDefault();
+            if (req != null) {
+                if (user.Dept == __deptCd_CRM) {
+                    Monitor.Enter(thisLock);
+                    try {
+                        req.RoomResponse.UnreadMessageCount = 0;
+                    } finally {
+                        Monitor.Exit(thisLock);
+                    }
+                }
+            }
         }
         #endregion
 
@@ -685,8 +753,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     this.ConvertToRoomRequestModel(ref roomRequest, _rp.wLst.First());
 
                     // 如果是 Add, 自動打開Response，否則保存原來的狀態
-                    if (pActionType == 'I')
+                    if (pActionType == 'I') {
                         roomRequest.IsExpanded = true;
+                        EnterRoom(new[] { roomRequest });
+                    }
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
@@ -890,17 +960,40 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private void LoadDeptRequestRoomCallback(GetDeptRequestRoomLstRp rp) {
             if (rp != null) {
                 if (rp.msg == "OK") {
+                    //foreach (var item in RoomRequestLst) {
+                    //    __xmpp.ExitRoom(XMPPHelper.RoomId_Prefix + item.RequestNo);
+                    //}
                     this.RoomRequestLst.Clear();
 
                     if (rp.wLst?.Length > 0) {
                         var list = rp.wLst.Select(result => this.ConvertToRoomRequestModel(result)).Where(item => item.RowId > 0);
                         this.RoomRequestLst.AddRange(list);
+
+                        EnterRoom(this.RoomRequestLst);
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
                     ShowMessage(DialogType.Error, string.Format("{0} {1}", "Get Dept Request Room Lst", rp.msg));
                 }
+            }
+        }
+
+        private async void EnterRoom(IEnumerable<RoomRequestModel<RoomResponseViewModel>> list) {
+            //var dept_crm = SysInfo.Department
+            //                .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
+            //                .Select(x => x.wDeptCode_CRM).FirstOrDefault();
+            var query = list.Select(x => new { RowId = x.RowId, RequestNo = x.RequestNo }).ToList();
+            foreach (var item in query) {
+                var roomid = XMPPHelper.RoomId_Prefix + item.RequestNo;
+                await Task.Factory.StartNew(() => {
+                    var model = list.Where(x => x.RowId == item.RowId).FirstOrDefault();
+                    if (model != null) {
+                        //var dept = (String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm);
+                        model.RoomResponse.UnreadMessageCount = (ulong)__xmpp.GetUnreadMessageCount(item.RowId, LoginInfo.wUserRid ?? 0, item.RequestNo, LoginInfo.wUserId, __deptCd_CRM);
+                        __xmpp.EnterRoom(__deptCd_CRM + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, roomid);
+                    }
+                });
             }
         }
         #endregion

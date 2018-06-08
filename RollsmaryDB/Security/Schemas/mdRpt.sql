@@ -1,0 +1,3 @@
+CREATE SCHEMA [mdRpt]
+AUTHORIZATION [RollsMaryUser]
+GO

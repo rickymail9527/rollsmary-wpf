@@ -89,7 +89,14 @@ namespace CRM.Other.ViewModel {
         private string __selectedStatus;
         public string SelectedStatus {
             get { return this.__selectedStatus; }
-            set { Set(() => SelectedStatus, ref __selectedStatus, value); }
+            set {
+                Set(() => SelectedStatus, ref __selectedStatus, value);
+                if (value == "T") {
+                    IsVisible = Visibility.Visible;
+                } else {
+                    IsVisible = Visibility.Collapsed;
+                }
+            }
         }
 
         private long _pointsTradingRid;
@@ -168,6 +175,12 @@ namespace CRM.Other.ViewModel {
             }
         }
 
+        private Visibility _isVisible;
+        public Visibility IsVisible {
+            get { return _isVisible; }
+            set { Set(() => IsVisible, ref _isVisible, value); }
+        }
+
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
@@ -180,6 +193,7 @@ namespace CRM.Other.ViewModel {
             this.IsBusy = true;
             IsEnable_Agent = true;
             UcAgentVM.wIsEnabled = true;
+            IsVisible = Visibility.Collapsed;
 
             PointsTradingHistoryResult = new GetPointsTradingHistoryResult {
                 wPoint = 0,
@@ -205,6 +219,7 @@ namespace CRM.Other.ViewModel {
                         base.PopupClose();
                         return;
                     }
+
                     PointsTradingHistoryResult.wStatus = 'T';
                     SelectedStatus = "T";
                     ParamIn.bActionType = ActionType.UPDATE;
@@ -393,7 +408,7 @@ namespace CRM.Other.ViewModel {
                 _lst[0] = PointsTradingHistoryResult;
                 _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = _lst;
-                SetPointsTradingHistoryRp _rp = __repository.SetPointsTradingHistory(_rt, ParamIn.bActionType);
+                SetPointsTradingHistoryRp _rp = await Task.Factory.StartNew(() => __repository.SetPointsTradingHistory(_rt, ParamIn.bActionType));
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Points Trading History Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
@@ -401,10 +416,10 @@ namespace CRM.Other.ViewModel {
                     if (_rp != null && _rp.wLst.Count() > 0) {
                         PointsTradingHistoryResult.RowID = _rp.wLst.FirstOrDefault().RowID;
 
-                        if (ParamIn.bActionType == ActionType.INSERT) {
-                            await this.LoadData(ParamIn.bRowID);
-                            IsEnable = PointsTradingHistoryResult?.wStatus == 'T' ? false : true;
-                        }
+                        //if (ParamIn.bActionType == ActionType.INSERT) {
+                        //    await this.LoadData(ParamIn.bRowID);
+                        //    IsEnable = PointsTradingHistoryResult?.wStatus == 'T' ? false : true;
+                        //}
                     }
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                 }

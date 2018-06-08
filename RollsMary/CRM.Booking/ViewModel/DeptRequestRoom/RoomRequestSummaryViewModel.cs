@@ -196,7 +196,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             if (deptCd != this.__deptCd) {
                 this.__deptCd = deptCd;
                 if (!this.__isInitial) {
-                    this.PageVM.PageNum = 1;
+                    //this.PageVM.PageNum = 1;
                     this.LoadHotelData();
                 }
             }
@@ -214,12 +214,21 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.SelectedEventRid = pEventRid;
         }
 
-        public void LoadData() {
+        public void LoadData(DateTime[] dateLst) {
+            if (dateLst?.Length > 0) {
+                // 如果要更新的日期在當前Calendar中有顯示才Update
+                if (dateLst.Any(date => date.Date == this.SelectedDate.Date)) {
+                    Application.Current.Dispatcher.BeginInvoke(new Action(() => this.LoadData(false)));
+                }
+            }
+        }
+
+        public void LoadData(bool IsBusy = true) {
             ObservableCollection<Option> _regionLst = null;
             ObservableCollection<Option> _hotelTypeLst = null;
             GetDeptRoomRequestSummaryLstRp _roomReqSummaryRp = null;
 
-            this.IsBusy = true;
+            this.IsBusy = IsBusy;
             this.RoomRequestSummaryLst.Foreach(item => item = null);
             this.__bgWorker?.CancelAsync();
             this.__bgWorker = BgWorker.DoWork(
@@ -255,6 +264,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private void LoadHotelData(Action<GetDeptRoomRequestHotelLstRp> callback = null) {
+            this.IsBusy = true;
+
             GetDeptRoomRequestHotelLstRp _rp = null;
             BgWorker.DoWork(
                 () => _rp = this.LoadHotelData(this.__deptCd, this.SelectedRegion?.Key, this.SelectedHotelType?.Key, this.SelectedDate),

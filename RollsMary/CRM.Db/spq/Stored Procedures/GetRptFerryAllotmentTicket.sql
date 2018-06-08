@@ -68,7 +68,7 @@ BEGIN
 	LEFT JOIN @tmpFilterTicketStatus As statusfil ON statusfil.wCode = eat.wAllotmentStatus
 	WHERE (@pTicketNo != '' AND @pTicketNo = eat.wTicketNo)	-- 如果提供具體編號，不判斷其他篩選條件
 		OR(
-		@pTicketNo = '' AND	eat.wStatus = 'A' 
+		@pTicketNo = '' --AND eat.wStatus = 'A' 
 		AND (@pAgentCodeIn = '' OR @pAgentCodeIn = eb.wDebitAgentCodeIn)
 		AND (@pTicketType = '' OR typefil.wCode IS NOT NULL)
 		AND (@pTicketClass = '' OR classfil.wCode IS NOT NULL)

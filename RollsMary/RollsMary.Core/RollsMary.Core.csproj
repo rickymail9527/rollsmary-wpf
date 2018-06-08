@@ -194,6 +194,7 @@
     <Compile Include="ViewModel\UserControls\AgentNavigateHistoryViewModel.cs" />
     <Compile Include="ViewModel\MainViewModel.cs" />
     <Compile Include="ViewModel\UserControls\MenuViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\SearchCRMBookingViewModel.cs" />
     <Compile Include="ViewModel\UserControls\SearchDepositViewModel.cs" />
     <Compile Include="ViewModel\UserControls\SearchMarkerViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CiscoBarViewModel.cs" />
@@ -412,6 +413,9 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCreditDaySetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCRMBookingByBookingRefNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetCRMDBLookupRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -561,13 +565,13 @@
       <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
       <Name>Acs.Gz.ServiceModel</Name>
     </ProjectReference>
-    <ProjectReference Include="..\CRM.IM\CRM.IM.csproj">
-      <Project>{915C4DFA-AAE0-4A5A-B5A7-398FECF60F69}</Project>
-      <Name>CRM.IM</Name>
-    </ProjectReference>
     <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
       <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
       <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share.IM\RollsMary.Share.IM.csproj">
+      <Project>{8f469513-5e76-4723-922c-ff6b47d853d7}</Project>
+      <Name>RollsMary.Share.IM</Name>
     </ProjectReference>
     <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
