@@ -167,7 +167,7 @@
                             <TextBlock Text=" : " />
                             <TextBlock Text="{Binding LoadDateTime, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                         </StackPanel>
-                        
+
                         <dxg:GridControl
                             Height="400"
                             MaxHeight="400"
@@ -178,41 +178,41 @@
                             ItemsSource="{Binding DataSet_AgentLst}"
                             SnapsToDevicePixels="True" 
                             Style="{StaticResource Dev_GridControlStyle}" >
-                    <dxg:GridControl.Columns>
+                            <dxg:GridControl.Columns>
 
-                        <!--1st coloumn for action -->
-                        <dxg:GridColumn Width="200">
-                            <dxg:GridColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Button Style="{StaticResource ButtonStyle_ListView_Phone}">
-                                            <Button.InputBindings>
-                                                <MouseBinding Command="{Binding DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick">
-                                                    <MouseBinding.CommandParameter>
-                                                        <Binding Path="RowData.Row" />
-                                                    </MouseBinding.CommandParameter>
-                                                </MouseBinding>
-                                            </Button.InputBindings>
-                                        </Button>
+                                <!--1st coloumn for action -->
+                                <dxg:GridColumn Width="200">
+                                    <dxg:GridColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Style="{StaticResource ButtonStyle_ListView_Phone}">
+                                                    <Button.InputBindings>
+                                                        <MouseBinding Command="{Binding DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick">
+                                                            <MouseBinding.CommandParameter>
+                                                                <Binding Path="RowData.Row" />
+                                                            </MouseBinding.CommandParameter>
+                                                        </MouseBinding>
+                                                    </Button.InputBindings>
+                                                </Button>
 
-                                        <Button Style="{StaticResource ButtonStyle_ListView_Detail}">
-                                            <Button.InputBindings>
-                                                <MouseBinding Command="{Binding DataContext.ContactCommand, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick">
-                                                    <MouseBinding.CommandParameter>
-                                                        <Binding Path="RowData.Row" />
-                                                    </MouseBinding.CommandParameter>
-                                                </MouseBinding>
-                                            </Button.InputBindings>
-                                        </Button>
+                                                <Button Style="{StaticResource ButtonStyle_ListView_Detail}">
+                                                    <Button.InputBindings>
+                                                        <MouseBinding Command="{Binding DataContext.ContactCommand, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick">
+                                                            <MouseBinding.CommandParameter>
+                                                                <Binding Path="RowData.Row" />
+                                                            </MouseBinding.CommandParameter>
+                                                        </MouseBinding>
+                                                    </Button.InputBindings>
+                                                </Button>
 
-                                        <Button Style="{StaticResource ButtonStyle_ListView_AppointDinner}">
-                                            <Button.InputBindings>
-                                                <MouseBinding Command="{Binding DataContext.AppointDinnerCommand, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick"
+                                                <Button Style="{StaticResource ButtonStyle_ListView_AppointDinner}">
+                                                    <Button.InputBindings>
+                                                        <MouseBinding Command="{Binding DataContext.AppointDinnerCommand, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick"
                                                               CommandParameter="{Binding Path=RowData.Row}" />
-                                            </Button.InputBindings>
-                                        </Button>
+                                                    </Button.InputBindings>
+                                                </Button>
 
-                                        <TextBlock
+                                                <TextBlock
                                                 Margin="2,0,0,0"
                                                 Cursor="Hand"
                                                 FontSize="14"
@@ -228,122 +228,122 @@
                                                     </i:EventTrigger>
 
                                                 </i:Interaction.Triggers>
-                                            <TextBlock.ToolTip>
+                                                    <TextBlock.ToolTip>
 
-                                                <ToolTip Style="{StaticResource ToolTipStyle}">
+                                                        <ToolTip Style="{StaticResource ToolTipStyle}">
 
-                                                    <Grid>
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <Ellipse
+                                                            <Grid>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Ellipse
                                                                     Width="35"
                                                                     Height="35"
                                                                     Margin="2,0,0,0">
-                                                                <Ellipse.Fill>
+                                                                        <Ellipse.Fill>
 
-                                                                    <ImageBrush ImageSource="{Binding RowData.Row.wMDBossPhotoImage}" />
+                                                                            <ImageBrush ImageSource="{Binding RowData.Row.wMDBossPhotoImage}" />
 
-                                                                </Ellipse.Fill>
-                                                            </Ellipse>
-                                                            <StackPanel Orientation="Vertical">
-                                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=RowData.Row.wMDBossCName}" />
-                                                                <StackPanel Orientation="Horizontal">
-                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
-                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=RowData.Row.wMDBossNickName}" />
-                                                                    <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
+                                                                        </Ellipse.Fill>
+                                                                    </Ellipse>
+                                                                    <StackPanel Orientation="Vertical">
+                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=RowData.Row.wMDBossCName}" />
+                                                                        <StackPanel Orientation="Horizontal">
+                                                                            <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="(" />
+                                                                            <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=RowData.Row.wMDBossNickName}" />
+                                                                            <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text=")" />
+                                                                        </StackPanel>
+                                                                        <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=RowData.Row.wMDBossNickNameDisplay}" />
+                                                                    </StackPanel>
                                                                 </StackPanel>
-                                                                <TextBlock Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=RowData.Row.wMDBossNickNameDisplay}" />
-                                                            </StackPanel>
-                                                        </StackPanel>
-                                                    </Grid>
-                                                </ToolTip>
-                                            </TextBlock.ToolTip>
+                                                            </Grid>
+                                                        </ToolTip>
+                                                    </TextBlock.ToolTip>
                                             </TextBlock>
 
 
 
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="*" />
-                                            </Grid.RowDefinitions>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*" />
+                                                    </Grid.RowDefinitions>
 
-                                            <Ellipse
+                                                    <Ellipse
                                                     Grid.Row="0"
                                                     Grid.Column="0"
                                                     Width="25"
                                                     Height="25"
                                                     StrokeThickness="2">
-                                                <i:Interaction.Triggers>
+                                                        <i:Interaction.Triggers>
 
-                                                    <i:EventTrigger EventName="MouseEnter">
-                                                        <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowPhotoCommand,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}"  CommandParameter="{Binding Path=RowData.Row}" />
-                                                    </i:EventTrigger>
+                                                            <i:EventTrigger EventName="MouseEnter">
+                                                                <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowPhotoCommand,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}"  CommandParameter="{Binding Path=RowData.Row}" />
+                                                            </i:EventTrigger>
 
-                                                </i:Interaction.Triggers>
-                                                <Ellipse.Stroke>
-                                                    <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}" />
-                                                </Ellipse.Stroke>
-                                                <Ellipse.Fill>
-                                                    <ImageBrush ImageSource="{Binding RowData.Row.wPhotoImage}" />
-                                                </Ellipse.Fill>
-                                                <Ellipse.ToolTip>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <Image
+                                                        </i:Interaction.Triggers>
+                                                        <Ellipse.Stroke>
+                                                            <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}" />
+                                                        </Ellipse.Stroke>
+                                                        <Ellipse.Fill>
+                                                            <ImageBrush ImageSource="{Binding RowData.Row.wPhotoImage}" />
+                                                        </Ellipse.Fill>
+                                                        <Ellipse.ToolTip>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Image
                                                                 MaxWidth="350"
                                                                 HorizontalAlignment="Center"
                                                                 VerticalAlignment="Center"
                                                                 Source="{Binding RowData.Row.wPhotoImageSizeM}" />
-                                                        <b:ListViewEx
+                                                                <b:ListViewEx
                                                                 Margin="5,0,0,0"
                                                                 ItemContainerStyle="{StaticResource GridViewRowStyle_Gold}"
                                                                 ItemsSource="{Binding RowData.Row.GetFollowTeamMember_ByAgentCodeInLst, IsAsync=True}">
 
-                                                            <b:ListViewEx.View>
-                                                                <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
-                                                                    <GridViewColumn
+                                                                    <b:ListViewEx.View>
+                                                                        <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
+                                                                            <GridViewColumn
                                                                             Width="auto"
                                                                             DisplayMemberBinding="{Binding wDeptCName}"
                                                                             Header="{x:Static lang:Lang.global_txtDept}" />
-                                                                    <GridViewColumn
+                                                                            <GridViewColumn
                                                                             Width="auto"
                                                                             DisplayMemberBinding="{Binding wTeamName}"
                                                                             Header="{x:Static lang:Lang.txtCRMTeam}" />
-                                                                    <GridViewColumn
+                                                                            <GridViewColumn
                                                                             Width="auto"
                                                                             DisplayMemberBinding="{Binding wUsrCName}"
                                                                             Header="{x:Static lang:Lang.txtCRMTeamMembers}" />
 
-                                                                    <GridViewColumn Header="{x:Static lang:Lang.txtMainInCharge}">
-                                                                        <GridViewColumn.CellTemplate>
-                                                                            <DataTemplate>
-                                                                                <TextBlock>
-                                                                                    <TextBlock.Style>
-                                                                                        <Style TargetType="TextBlock">
-                                                                                            <Style.Triggers>
-                                                                                                <DataTrigger Binding="{Binding wIsMainInCharge}" Value="Y">
-                                                                                                    <Setter Property="Text" Value="{x:Static lang:Lang.txtMainInCharge}" />
-                                                                                                </DataTrigger>
-                                                                                                <DataTrigger Binding="{Binding wIsMainInCharge}" Value="N">
-                                                                                                    <Setter Property="Text" Value="" />
-                                                                                                </DataTrigger>
-                                                                                            </Style.Triggers>
-                                                                                        </Style>
-                                                                                    </TextBlock.Style>
-                                                                                </TextBlock>
+                                                                            <GridViewColumn Header="{x:Static lang:Lang.txtMainInCharge}">
+                                                                                <GridViewColumn.CellTemplate>
+                                                                                    <DataTemplate>
+                                                                                        <TextBlock>
+                                                                                            <TextBlock.Style>
+                                                                                                <Style TargetType="TextBlock">
+                                                                                                    <Style.Triggers>
+                                                                                                        <DataTrigger Binding="{Binding wIsMainInCharge}" Value="Y">
+                                                                                                            <Setter Property="Text" Value="{x:Static lang:Lang.txtMainInCharge}" />
+                                                                                                        </DataTrigger>
+                                                                                                        <DataTrigger Binding="{Binding wIsMainInCharge}" Value="N">
+                                                                                                            <Setter Property="Text" Value="" />
+                                                                                                        </DataTrigger>
+                                                                                                    </Style.Triggers>
+                                                                                                </Style>
+                                                                                            </TextBlock.Style>
+                                                                                        </TextBlock>
 
-                                                                            </DataTemplate>
-                                                                        </GridViewColumn.CellTemplate>
-                                                                    </GridViewColumn>
-                                                                </GridView>
-                                                            </b:ListViewEx.View>
+                                                                                    </DataTemplate>
+                                                                                </GridViewColumn.CellTemplate>
+                                                                            </GridViewColumn>
+                                                                        </GridView>
+                                                                    </b:ListViewEx.View>
 
-                                                        </b:ListViewEx>
-                                                    </StackPanel>
-                                                </Ellipse.ToolTip>
-                                            </Ellipse>
-                                            <Border
+                                                                </b:ListViewEx>
+                                                            </StackPanel>
+                                                        </Ellipse.ToolTip>
+                                                    </Ellipse>
+                                                    <Border
                                                     Grid.Row="0"
                                                     Grid.Column="0"
                                                     Width="25"
@@ -351,130 +351,138 @@
                                                     VerticalAlignment="Top"
                                                     Visibility="{Binding RowData.Row.wHasMDBoss, Converter={StaticResource BoolToVisibilityConverter}}">
 
-                                                <Border.Background>
-                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Offset="0.5" Color="#682626" />
-                                                    </LinearGradientBrush>
-                                                </Border.Background>
-                                                <TextBlock
+                                                        <Border.Background>
+                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                <GradientStop Offset="0.5" Color="#682626" />
+                                                            </LinearGradientBrush>
+                                                        </Border.Background>
+                                                        <TextBlock
                                                         FontSize="12"
                                                         Foreground="White"
                                                         Text="{x:Static lang:Lang.txtMDBossTips}" />
-                                            </Border>
-                                        </Grid>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </dxg:GridColumn.CellTemplate>
-                            <dxg:GridColumn.CellStyle>
-                                <Style />
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                                    </Border>
+                                                </Grid>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </dxg:GridColumn.CellTemplate>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style />
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <!--2nd coloumn-->
+                                <!--2nd coloumn-->
 
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.txtLastContactDate}" FieldName="wContactDate" Binding="{Binding wContactDate}">
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn Header="{x:Static lang:Lang.txtLastContactDate}" FieldName="wContactDate" Binding="{Binding wContactDate}">
+                                    <dxg:GridColumn.CellStyle>
+                                        <!--<Style BasedOn="{StaticResource TextStyle_CRMAgent_Data}" TargetType="TextBlock">
+                                            <Setter Property="HorizontalAlignment" Value="Left" />
+                                            <Setter Property="Margin" Value="0" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding RowData.Row.wHasMDBoss}" Value="Y">
+                                                    <Setter Property="Foreground" Value="#682626" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>-->
+                                        <Style></Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn>
-                            <dxg:GridColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel VerticalAlignment="Center">
-                                        <ToggleButton
+                                <dxg:GridColumn>
+                                    <dxg:GridColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <ToggleButton
                                                     Style="{StaticResource ButtonStyle_ListView_Warning}"
                                                     ToolTip="{Binding RowData.Row.wReasonStr}"
                                                     Visibility="{Binding RowData.Row.wReason, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='H'}">
-                                            <i:Interaction.Triggers>
+                                                    <i:Interaction.Triggers>
 
-                                                <i:EventTrigger EventName="MouseEnter">
+                                                        <i:EventTrigger EventName="MouseEnter">
 
-                                                    <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowReasonCommand, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}"  CommandParameter="{Binding Path=RowData.Row}" />
+                                                            <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowReasonCommand, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}"  CommandParameter="{Binding Path=RowData.Row}" />
 
-                                                </i:EventTrigger>
-                                            </i:Interaction.Triggers>
-                                            <ToggleButton.Resources>
-                                                <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
-                                                    <Setter Property="BorderBrush" Value="#6daded" />
-                                                    <Setter Property="Foreground" Value="#6daded" />
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                    <ToggleButton.Resources>
+                                                        <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
+                                                            <Setter Property="BorderBrush" Value="#6daded" />
+                                                            <Setter Property="Foreground" Value="#6daded" />
 
-                                                </Style>
-                                            </ToggleButton.Resources>
-                                        </ToggleButton>
-                                        <ToggleButton
+                                                        </Style>
+                                                    </ToggleButton.Resources>
+                                                </ToggleButton>
+                                                <ToggleButton
                                                     Style="{StaticResource ButtonStyle_ListView_Bell}"
                                                     ToolTip="{Binding RowData.Row.wReasonStr}"
                                                     Visibility="{Binding RowData.Row.wReason, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='L'}">
-                                            <i:Interaction.Triggers>
+                                                    <i:Interaction.Triggers>
 
-                                                <i:EventTrigger EventName="MouseEnter">
+                                                        <i:EventTrigger EventName="MouseEnter">
 
-                                                    <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowReasonCommand, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}"  CommandParameter="{Binding Path=RowData.Row}" />
+                                                            <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowReasonCommand, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}"  CommandParameter="{Binding Path=RowData.Row}" />
 
-                                                </i:EventTrigger>
-                                            </i:Interaction.Triggers>
-                                            <ToggleButton.Resources>
-                                                <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
-                                                    <Setter Property="BorderBrush" Value="#6daded" />
-                                                    <Setter Property="Foreground" Value="#6daded" />
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                    <ToggleButton.Resources>
+                                                        <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
+                                                            <Setter Property="BorderBrush" Value="#6daded" />
+                                                            <Setter Property="Foreground" Value="#6daded" />
 
-                                                </Style>
-                                            </ToggleButton.Resources>
-                                        </ToggleButton>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </dxg:GridColumn.CellTemplate>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                                        </Style>
+                                                    </ToggleButton.Resources>
+                                                </ToggleButton>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </dxg:GridColumn.CellTemplate>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.wAgentCode}">
-                            <dxg:GridColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Border x:Name="grid" Background="Transparent">
-                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding RowData.Row.wAgentCode_Display}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding
+                                <dxg:GridColumn Header="{x:Static lang:Lang.wAgentCode}">
+                                    <dxg:GridColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border x:Name="grid" Background="Transparent">
+                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding RowData.Row.wAgentCode_Display}">
+                                                    <TextBlock.InputBindings>
+                                                        <MouseBinding
                                                         Command="{Binding DataContext.Base_PopPageCommand, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}" MouseAction="LeftClick"
                                                         CommandParameter="{Binding RowData.Row.wAgentCodeIn}" />
 
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                    </Border>
-                                </DataTemplate>
-                            </dxg:GridColumn.CellTemplate>
-                            <dxg:GridColumn.CellStyle>
-                                <Style>
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                                    </TextBlock.InputBindings>
+                                                </TextBlock>
+                                            </Border>
+                                        </DataTemplate>
+                                    </dxg:GridColumn.CellTemplate>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style>
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.wAgentCode}" FieldName="wAgentCode_Display" Binding="{Binding wAgentCode_Display}">
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn Header="{x:Static lang:Lang.wAgentCode}" FieldName="wAgentCode_Display" Binding="{Binding wAgentCode_Display}">
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.wAgentName}" FieldName="wCName" Binding="{Binding wCName}">
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
-
-
+                                <dxg:GridColumn Header="{x:Static lang:Lang.wAgentName}" FieldName="wCName" Binding="{Binding wCName}">
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
 
 
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.wNickName}" FieldName="wNickName" Binding="{Binding wNickName}" >
-                            <!--<dxg:GridColumn.CellStyle>
+
+
+                                <dxg:GridColumn Header="{x:Static lang:Lang.wNickName}" FieldName="wNickName" Binding="{Binding wNickName}" >
+                                    <!--<dxg:GridColumn.CellStyle>
                                 <Style BasedOn="{StaticResource TextStyle_CRMAgent_Data}" TargetType="TextBlock">
                                     <Setter Property="HorizontalAlignment" Value="Center" />
                                     <Setter Property="Margin" Value="0" />
@@ -485,558 +493,558 @@
                                     </Style.Triggers>
                                 </Style>
                             </dxg:GridColumn.CellStyle>-->
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
 
-                        </dxg:GridColumn>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.wAgentType}" FieldName="wAgentType" Binding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}">
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn Header="{x:Static lang:Lang.wAgentType}" FieldName="wAgentType" Binding="{Binding wAgentType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}">
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.txtPlace}" FieldName="wPlace" Binding="{Binding wPlace}">
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn Header="{x:Static lang:Lang.txtPlace}" FieldName="wPlace" Binding="{Binding wPlace}">
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.wIsMDCount}" FieldName="wIsMDCount" Binding="{Binding wIsMDCount}" Width="50">
-                            <dxg:GridColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel>
-                                        <Border>
-                                            <Border.Style>
-                                                <Style TargetType="Border">
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding RowData.Row.wIsMDCount}" Value="N">
-                                                            <Setter Property="Visibility" Value="Visible" />
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding RowData.Row.wIsMDCount}" Value="Y">
-                                                            <Setter Property="Visibility" Value="Collapsed" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </Border.Style>
-                                            <Border.Background>
-                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                    <GradientStop Offset="0" Color="#2798d0" />
-                                                </LinearGradientBrush>
-                                            </Border.Background>
-                                            <TextBlock FontSize="12" Text="{x:Static lang:Lang.global_IsMDCount_Y}" />
-                                        </Border>
+                                <dxg:GridColumn Header="{x:Static lang:Lang.wIsMDCount}" FieldName="wIsMDCount" Binding="{Binding wIsMDCount}" Width="200">
+                                    <dxg:GridColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel>
+                                                <Border>
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding RowData.Row.wIsMDCount}" Value="N">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding RowData.Row.wIsMDCount}" Value="Y">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Offset="0" Color="#2798d0" />
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                    <TextBlock FontSize="12" Text="{x:Static lang:Lang.global_IsMDCount_Y}" />
+                                                </Border>
 
-                                        <Border>
-                                            <Border.Style>
-                                                <Style TargetType="Border">
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding RowData.Row.wIsMDCount}" Value="Y">
-                                                            <Setter Property="Visibility" Value="Visible" />
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding RowData.Row.wIsMDCount}" Value="N">
-                                                            <Setter Property="Visibility" Value="Collapsed" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </Border.Style>
-                                            <Border.Background>
-                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                    <GradientStop Offset="0" Color="#ce6161" />
-                                                </LinearGradientBrush>
-                                            </Border.Background>
-                                            <TextBlock FontSize="12" Text="{x:Static lang:Lang.global_IsMDCount_N}" />
-                                        </Border>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </dxg:GridColumn.CellTemplate>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
-
-
-
-                        <dxg:GridColumn Header="{x:Static lang:Lang.wMDAdjust}" FieldName="wMDAdjust" Binding="{Binding wMDAdjust , StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
-
-                        <dxg:GridColumn Header="{x:Static lang:Lang.global_txtLanguage}" FieldName="wLang1" Binding="{Binding wLang1, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LangOpLst.Options}}">
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                                <Border>
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding RowData.Row.wIsMDCount}" Value="Y">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding RowData.Row.wIsMDCount}" Value="N">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Offset="0" Color="#ce6161" />
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                    <TextBlock FontSize="12" Text="{x:Static lang:Lang.global_IsMDCount_N}" />
+                                                </Border>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </dxg:GridColumn.CellTemplate>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.wBirthDate}" FieldName="wMDAdjust" 
+
+                                <dxg:GridColumn Header="{x:Static lang:Lang.wMDAdjust}" FieldName="wMDAdjust" Binding="{Binding wMDAdjust , StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}">
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
+
+                                <dxg:GridColumn Header="{x:Static lang:Lang.global_txtLanguage}" FieldName="wLang1" Binding="{Binding wLang1, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LangOpLst.Options}}">
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
+
+
+                                <dxg:GridColumn Header="{x:Static lang:Lang.wBirthDate}" FieldName="wMDAdjust" 
                                         Binding="{Binding wBirthDate, Converter={converter:DateTimeConverter ToLocal=True}}" 
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }"
                                         >
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_DATE}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_DATE}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.wSex}" FieldName="wSex" Binding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" 
+                                <dxg:GridColumn Header="{x:Static lang:Lang.wSex}" FieldName="wSex" Binding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" 
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }"
                                         >
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.txtAge}" FieldName="wAge" Binding="{Binding wAge}" 
+                                <dxg:GridColumn Header="{x:Static lang:Lang.txtAge}" FieldName="wAge" Binding="{Binding wAge}" 
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }" >
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.global_txtYearMth}" FieldName="wInOutPeriod" Binding="{Binding wInOutPeriod}" Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }" >
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn Header="{x:Static lang:Lang.global_txtYearMth}" FieldName="wInOutPeriod" Binding="{Binding wInOutPeriod}" Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }" >
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.wCreditDate}" FieldName="wCreditDate" 
+                                <dxg:GridColumn Header="{x:Static lang:Lang.wCreditDate}" FieldName="wCreditDate" 
                                         Binding="{Binding wCreditDate, Converter={converter:DateTimeConverter ToLocal=True}}"  >
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_DATE}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_DATE}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.wCreditAmt}" FieldName="wCreditDate" Binding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn Header="{x:Static lang:Lang.wCreditAmt}" FieldName="wCreditDate" Binding="{Binding wCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.wCapitalAmt}" FieldName="wCapitalAmt" Binding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn Header="{x:Static lang:Lang.wCapitalAmt}" FieldName="wCapitalAmt" Binding="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.txtCapitalTranC}" FieldName="wForeignCapitalAmt" Binding="{Binding wForeignCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                <dxg:GridColumn Header="{x:Static lang:Lang.txtCapitalTranC}" FieldName="wForeignCapitalAmt" Binding="{Binding wForeignCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }" >
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.txtAgentChipTranTypeB_10k}" FieldName="wStoreCashChip" Binding="{Binding wStoreCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                <dxg:GridColumn Header="{x:Static lang:Lang.txtAgentChipTranTypeB_10k}" FieldName="wStoreCashChip" Binding="{Binding wStoreCashChip, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }" >
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.txtCreditTypeMonRate}" FieldName="wMthInterestAmt" Binding="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                <dxg:GridColumn Header="{x:Static lang:Lang.txtCreditTypeMonRate}" FieldName="wMthInterestAmt" Binding="{Binding wMthInterestAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }" >
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.global_txtCasinoCreditAmt}" FieldName="wMasterCasinoCreditAmt" Binding="{Binding wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn Header="{x:Static lang:Lang.global_txtCasinoCreditAmt}" FieldName="wMasterCasinoCreditAmt" Binding="{Binding wMasterCasinoCreditAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.txtCreditRollingMulti}" FieldName="wCreditRollingRatio" Binding="{Binding wCreditRollingRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" >
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn Header="{x:Static lang:Lang.txtCreditRollingMulti}" FieldName="wCreditRollingRatio" Binding="{Binding wCreditRollingRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" >
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.txtTotalInterestM}" FieldName="wIOUPenalty" Binding="{Binding wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                <dxg:GridColumn Header="{x:Static lang:Lang.txtTotalInterestM}" FieldName="wIOUPenalty" Binding="{Binding wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Binding="{Binding wOutstandingComm, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                                <dxg:GridColumn Binding="{Binding wOutstandingComm, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                                         Header="{x:Static lang:Lang.txtNotReturnIOUComm_10k}">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
 
 
-                        <dxg:GridColumn Header="{x:Static lang:Lang.wHoldChipAmt_10k}"
+                                <dxg:GridColumn Header="{x:Static lang:Lang.wHoldChipAmt_10k}"
                                         Binding="{Binding wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Binding="{Binding wTTLOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn Binding="{Binding wTTLOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtCredited_10k}"
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Binding="{Binding wTTLOutstanding_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn Binding="{Binding wTTLOutstanding_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.wRealOutstanding_M}"
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn   Binding="{Binding wTTLOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn   Binding="{Binding wTTLOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.wRealOutstanding_F}"
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn    Binding="{Binding wTTLOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn    Binding="{Binding wTTLOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.wRealOutstanding_Y}"
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn   Binding="{Binding wPaidAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn   Binding="{Binding wPaidAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtCashReturnM_10k}" 
                                           Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn   Binding="{Binding wTTLOutstanding_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn   Binding="{Binding wTTLOutstanding_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtTotalOverDue_10k}"
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn   Binding="{Binding wTTLOutstanding_M_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn   Binding="{Binding wTTLOutstanding_M_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtMarker_M_10k}" 
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Binding="{Binding wTTLOutstanding_F_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn Binding="{Binding wTTLOutstanding_F_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtOverDue_F}"
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn  Binding="{Binding wTTLOutstanding_Y_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn  Binding="{Binding wTTLOutstanding_Y_OD, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtOverDue_OP}"
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn  Binding="{Binding wTTLFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn  Binding="{Binding wTTLFreezeAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtCapitalTranF_10k}"
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Binding="{Binding wCurrTtlRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn Binding="{Binding wCurrTtlRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtRollingCurrMonth}"
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn    Binding="{Binding wTtlRolling_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn    Binding="{Binding wTtlRolling_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtRollingLastMonth}"
                                            Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn  Binding="{Binding wTtlRolling_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn  Binding="{Binding wTtlRolling_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtRollingLast2Month}"
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn   Binding="{Binding wTtlRolling_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn   Binding="{Binding wTtlRolling_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtRollingLast3Month}"
                                         Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn  Binding="{Binding wCurrTtlWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn  Binding="{Binding wCurrTtlWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtWinLossCurrMonth}"
                                          Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn  Binding="{Binding wTtlWinLoss_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn  Binding="{Binding wTtlWinLoss_last, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtWinLossLastMonth}"
                                          Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn  Binding="{Binding wTtlWinLoss_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn  Binding="{Binding wTtlWinLoss_last2, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtWinLossLast2Month}"
                                          Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn  Binding="{Binding wTtlWinLoss_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                <dxg:GridColumn  Binding="{Binding wTtlWinLoss_last3, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                     Header="{x:Static lang:Lang.txtWinLossLast3Month}"
                                          Visible="{Binding DataContext.IsShowDtlColumns, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}} }">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn  Binding="{Binding wCurrTtlRolling_C, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCashRolling}">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn  Binding="{Binding wCurrTtlRolling_C, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCashRolling}">
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Binding="{Binding wCurrTtlRolling_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtMRolling}">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn Binding="{Binding wCurrTtlRolling_M, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtMRolling}">
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Binding="{Binding wCurrTtlRolling_CNY, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCNYRolling}">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn Binding="{Binding wCurrTtlRolling_CNY, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtCNYRolling}">
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Binding="{Binding wRolling_OP, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtOPRolling}">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn Binding="{Binding wRolling_OP, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtOPRolling}">
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Binding="{Binding wCurrTtlRolling_NonMac, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtForeignAreaRolling}">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn Binding="{Binding wCurrTtlRolling_NonMac, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtForeignAreaRolling}">
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn Binding="{Binding wCurrForeign, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtOverseaRolling}">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                <dxg:GridColumn Binding="{Binding wCurrForeign, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtOverseaRolling}">
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                        <dxg:GridColumn 
+                                <dxg:GridColumn 
                             Binding="{Binding wCurrTtlRollingTel, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
                             Header="{x:Static lang:Lang.txtTelbRolling}">
-                            <dxg:GridColumn.EditSettings>
-                                <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
-                            </dxg:GridColumn.EditSettings>
-                            <dxg:GridColumn.CellStyle>
-                                <Style >
-                                </Style>
-                            </dxg:GridColumn.CellStyle>
-                        </dxg:GridColumn>
+                                    <dxg:GridColumn.EditSettings>
+                                        <dxe:TextEditSettings  DisplayFormat="{x:Static const:ConstantString.STR_AMT_FORMAT}" />
+                                    </dxg:GridColumn.EditSettings>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style >
+                                        </Style>
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
 
-                    </dxg:GridControl.Columns>
+                            </dxg:GridControl.Columns>
 
-                    <dxg:GridControl.View>
-                        <dxg:TableView x:Name="view" BestFitArea="All" />
-                    </dxg:GridControl.View>
-                    
-                    
-                </dxg:GridControl>
-            </StackPanel>
+                            <dxg:GridControl.View>
+                                <dxg:TableView x:Name="view" BestFitArea="All" />
+                            </dxg:GridControl.View>
+
+
+                        </dxg:GridControl>
+                    </StackPanel>
                 </AdornerDecorator>
             </StackPanel>
-            
+
         </DockPanel>
 
     </StackPanel>
