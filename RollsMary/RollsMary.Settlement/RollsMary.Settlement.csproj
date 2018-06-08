@@ -1,0 +1,888 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{20CC5ABE-C39C-4980-9E53-C0F3C8894FE6}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.Settlement</RootNamespace>
+    <AssemblyName>RollsMary.Settlement</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GalaSoft.MvvmLight">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Platform">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvvmLightLibs.5.0.2.0\lib\net45\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Converters\StatusSymbolConverter.cs" />
+    <Compile Include="Model\ErrorMessageLstViewResult.cs" />
+    <Compile Include="Model\GetSettleInstantCommSetLstResult.cs" />
+    <Compile Include="Model\GetSettleInstantRollingV3Result.cs" />
+    <Compile Include="Model\GetSettleItemDrinkSetResult.cs" />
+    <Compile Include="Model\GetSettleTranComplexLstResult.cs" />
+    <Compile Include="Model\Messages\EditBFDrinkMessage.cs" />
+    <Compile Include="Model\Messages\EditDrinkBFTransferMessage.cs" />
+    <Compile Include="Model\Messages\EditSettleItemDrinkSetMessage.cs" />
+    <Compile Include="Model\GetIOUPenaltySetListResult.cs" />
+    <Compile Include="Model\Messages\LstViewErrorMessage.cs" />
+    <Compile Include="Model\SettlementCurrList.cs" />
+    <Compile Include="Model\SettleCommRateLst.cs" />
+    <Compile Include="Model\CommissionSummary.cs" />
+    <Compile Include="Model\GetSettleTranResult.cs" />
+    <Compile Include="Model\Messages\EditSettleItemMessage.cs" />
+    <Compile Include="Model\Messages\SettleRemarkMessage.cs" />
+    <Compile Include="Model\SettleComplexPreviewModel.cs" />
+    <Compile Include="Model\SettleRemarkComplexModel.cs" />
+    <Compile Include="Service References\SettlementService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\ISettlementRepository.cs" />
+    <Compile Include="Service\SettlementRepository.cs" />
+    <Compile Include="ViewModel\GroupMarkerSettleLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopCustomerLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAddSettleInstantCommViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupSettleListViewModel.cs" />
+    <Compile Include="ViewModel\SettleInstantCardSetLstViewModel.cs" />
+    <Compile Include="ViewModel\SettleInstantLstViewModel.cs" />
+    <Compile Include="ViewModel\SettleInstantV3ViewModel.cs" />
+    <Compile Include="ViewModel\SettleItemDrinkSetDtlViewModel.cs" />
+    <Compile Include="ViewModel\SettleItemDrinkSetLstViewModel.cs" />
+    <Compile Include="ViewModel\BonusPointsApproveViewModel.cs" />
+    <Compile Include="ViewModel\BonusPointsDtlViewModel.cs" />
+    <Compile Include="ViewModel\BonusPointsLogDtlViewModel.cs" />
+    <Compile Include="ViewModel\BonusPointsLstViewModel.cs" />
+    <Compile Include="ViewModel\BonusPointsWorkLstViewModel.cs" />
+    <Compile Include="ViewModel\DrinkBFDtlViewModel.cs" />
+    <Compile Include="ViewModel\BFTranTransferDtlViewModel.cs" />
+    <Compile Include="ViewModel\BFTranTransferLstViewModel.cs" />
+    <Compile Include="ViewModel\SettleInstantV2ViewModel.cs" />
+    <Compile Include="ViewModel\SettleItemSetDtlViewModel.cs" />
+    <Compile Include="ViewModel\SettleOutlineItemSetLstViewModel.cs" />
+    <Compile Include="ViewModel\SettleTranAdminModeViewModel.cs" />
+    <Compile Include="ViewModel\SettleTranComplexPreviewViewModel.cs" />
+    <Compile Include="ViewModel\DrinkBFLstViewModel.cs" />
+    <Compile Include="ViewModel\InterestRateLstViewModel.cs" />
+    <Compile Include="ViewModel\IOUPenaltyAdjDtlViewModel.cs" />
+    <Compile Include="ViewModel\IOUPenaltyAdjLstViewModel.cs" />
+    <Compile Include="ViewModel\IOUPenaltySetDtlViewModel.cs" />
+    <Compile Include="ViewModel\IOUPenaltySetLstViewModel.cs" />
+    <Compile Include="ViewModel\IOUPenaltySetUpdViewModel.cs" />
+    <Compile Include="ViewModel\MonthEndAdjustViewModel.cs" />
+    <Compile Include="ViewModel\RollingMonthlyAdjustLstViewModel.cs" />
+    <Compile Include="ViewModel\SalarySettlementLstViewModel.cs" />
+    <Compile Include="ViewModel\SettleInstantSetLstViewModel.cs" />
+    <Compile Include="ViewModel\SettleInstantViewModel.cs" />
+    <Compile Include="ViewModel\SettleItemSetDrinkLstViewModel.cs" />
+    <Compile Include="ViewModel\SettleItemSetLstViewModel.cs" />
+    <Compile Include="ViewModel\SettleItemSetOtherDtlViewModel.cs" />
+    <Compile Include="ViewModel\SettleItemSetOtherLstViewModel.cs" />
+    <Compile Include="ViewModel\SettleLocationPeriodDtlViewModel.cs" />
+    <Compile Include="ViewModel\SettleRemarkComplexDtlViewModel.cs" />
+    <Compile Include="ViewModel\SettleRemarkDtlViewModel.cs" />
+    <Compile Include="ViewModel\SettleTranInstantLstViewModel.cs" />
+    <Compile Include="ViewModel\SettleTranComplexLstViewModel.cs" />
+    <Compile Include="ViewModel\SettleTranLstViewModel.cs" />
+    <Compile Include="ViewModel\ShowErrorMsgLstViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\GroupMarkerSettleLstView.xaml.cs">
+      <DependentUpon>GroupMarkerSettleLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupAddSettleInstantCommView.xaml.cs">
+      <DependentUpon>PopupAddSettleInstantCommView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupCustomerLstView.xaml.cs">
+      <DependentUpon>PopupCustomerLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupSettleListView.xaml.cs">
+      <DependentUpon>PopupSettleListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleInstantCardSetLstView.xaml.cs">
+      <DependentUpon>SettleInstantCardSetLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleInstantLstView.xaml.cs">
+      <DependentUpon>SettleInstantLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleInstantV3View.xaml.cs">
+      <DependentUpon>SettleInstantV3View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleItemDrinkSetDtlView.xaml.cs">
+      <DependentUpon>SettleItemDrinkSetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleItemDrinkSetLstView.xaml.cs">
+      <DependentUpon>SettleItemDrinkSetLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BonusPointsApproveView.xaml.cs">
+      <DependentUpon>BonusPointsApproveView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BonusPointsDtlView.xaml.cs">
+      <DependentUpon>BonusPointsDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BonusPointsLogDtlView.xaml.cs">
+      <DependentUpon>BonusPointsLogDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BonusPointsLstView.xaml.cs">
+      <DependentUpon>BonusPointsLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BonusPointsWorkLstView.xaml.cs">
+      <DependentUpon>BonusPointsWorkLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DrinkBFDtlView.xaml.cs">
+      <DependentUpon>DrinkBFDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BFTranTransferDtlView.xaml.cs">
+      <DependentUpon>BFTranTransferDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BFTranTransferLstView.xaml.cs">
+      <DependentUpon>BFTranTransferLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleInstantV2View.xaml.cs">
+      <DependentUpon>SettleInstantV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleItemSetDtlView.xaml.cs">
+      <DependentUpon>SettleItemSetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleOutlineItemSetLstView.xaml.cs">
+      <DependentUpon>SettleOutlineItemSetLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleTranAdminModeView.xaml.cs">
+      <DependentUpon>SettleTranAdminModeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleTranComplexPreviewView.xaml.cs">
+      <DependentUpon>SettleTranComplexPreviewView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DrinkBFLstView.xaml.cs">
+      <DependentUpon>DrinkBFLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\InterestRateLstView.xaml.cs">
+      <DependentUpon>InterestRateLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\IOUPenaltyAdjDtlView.xaml.cs">
+      <DependentUpon>IOUPenaltyAdjDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\IOUPenaltyAdjLstView.xaml.cs">
+      <DependentUpon>IOUPenaltyAdjLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\IOUPenaltySetDtlView.xaml.cs">
+      <DependentUpon>IOUPenaltySetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\IOUPenaltySetLstView.xaml.cs">
+      <DependentUpon>IOUPenaltySetLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\IOUPenaltySetUpdView.xaml.cs">
+      <DependentUpon>IOUPenaltySetUpdView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MonthEndAdjustView.xaml.cs">
+      <DependentUpon>MonthEndAdjustView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RollingMonthlyAdjustLstView.xaml.cs">
+      <DependentUpon>RollingMonthlyAdjustLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SalarySettlementLstView.xaml.cs">
+      <DependentUpon>SalarySettlementLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleInstantSetLstView.xaml.cs">
+      <DependentUpon>SettleInstantSetLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleInstantView.xaml.cs">
+      <DependentUpon>SettleInstantView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleItemSetDrinkLstView.xaml.cs">
+      <DependentUpon>SettleItemSetDrinkLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleItemSetLstView.xaml.cs">
+      <DependentUpon>SettleItemSetLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleItemSetOtherDtlView.xaml.cs">
+      <DependentUpon>SettleItemSetOtherDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleItemSetOtherLstView.xaml.cs">
+      <DependentUpon>SettleItemSetOtherLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleLocationPeriodDtlView.xaml.cs">
+      <DependentUpon>SettleLocationPeriodDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleRemarkComplexDtlView.xaml.cs">
+      <DependentUpon>SettleRemarkComplexDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleRemarkDtlView.xaml.cs">
+      <DependentUpon>SettleRemarkDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleTranInstantLstView.xaml.cs">
+      <DependentUpon>SettleTranInstantLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleTranComplexLstView.xaml.cs">
+      <DependentUpon>SettleTranComplexLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleTranLstView.xaml.cs">
+      <DependentUpon>SettleTranLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ShowErrorMsgLstView.xaml.cs">
+      <DependentUpon>ShowErrorMsgLstView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Skins\MainSkin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BFTranTransferDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\BFTranTransferLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\GroupMarkerSettleLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupAddSettleInstantCommView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupCustomerLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupSettleListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleInstantCardSetLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleInstantLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SettleInstantV3View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SettleItemDrinkSetDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SettleItemDrinkSetLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BonusPointsApproveView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\BonusPointsDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\BonusPointsLogDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\BonusPointsLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\BonusPointsWorkLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\DrinkBFDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SettleInstantV2View.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleItemSetDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleOutlineItemSetLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleTranAdminModeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SettleTranComplexPreviewView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\DrinkBFLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\InterestRateLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\IOUPenaltyAdjDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\IOUPenaltyAdjLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\IOUPenaltySetDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\IOUPenaltySetLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\IOUPenaltySetUpdView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MonthEndAdjustView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\RollingMonthlyAdjustLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SalarySettlementLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleInstantSetLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleInstantView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleItemSetDrinkLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleItemSetLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleItemSetOtherDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleItemSetOtherLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleLocationPeriodDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleRemarkComplexDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SettleRemarkDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleTranInstantLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleTranComplexLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SettleTranLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ShowErrorMsgLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\DataSources\RollsMary.Base.BaseService.OnlyMsgRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Wcf.ResponseModels.GenAccessTokenRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Wcf.ResponseModels.Report.GetExcelExportRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Wcf.ResponseModels.Settlement.GetChipRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Wcf.ResponseModels.Settlement.GetCurrListRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Wcf.ResponseModels.Settlement.GetRollTypeRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Wcf.ResponseModels.Settlement.GetSettleItemSetRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Wcf.ResponseModels.Settlement.GetMAgentByCodeRp.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Wcf.ResponseModels.Settlement.GetSettleItemSetRp.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.CountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetActiveRptRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetAgentByCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetAgentByCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetAgentCommByDrinkGrpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetAgentSummary_IOUStatusRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTranLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTranOutStandingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTranRtn_ByBFRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTranTransferLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTranTransfer_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTran_ByGuidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBFTran_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBonusPointsLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBonusPointsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetBonusPoints_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetCalcChipTranInterestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetChipIntTmpBatchNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetChipRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetChipTranForInterestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetChipTranInterestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetChip_ByCompNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetChip_ByLocationRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetCommissionCardRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetCommissionSummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetComplexCommSummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetCompRateByLineGrpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetCustomerByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetCustomerForSTRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetEasyBetMthEndInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetGroupMarkerSettleDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetGroupMarkerSettleRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetInstantCardRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetInterestRateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetIOUPenaltyDailyDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetIOUPenaltyListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetIOUPenaltyRtnListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetIOUPenaltyRtnRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetIOUPenaltySetListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetIOUPenalty_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetIOUTran_ByRefNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetIOUTran_RemainRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetMthEndFxRateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetMthEndInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetMthEndServiceLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetOutLineSettleItemSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetOutstandingBFPointListByAgent_SettlementRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetRollingAgentForMonthlyAdjustRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetRollTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetServiceLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantCardSetLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantCardSetLst_ByAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantCommSetLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantPointExpenseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantPrintOutRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantRollingDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantRollingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantRollingV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantRollingV3Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantSetManilaRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleItemDrinkSetLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleItemDrinkSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleItemSetOtherRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleItemSetOther_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleItemSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleLocationPeriodRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettlementCurrListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettlementCurrLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettlePeriodListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranByGuidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranComplexRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranDtlSumRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranExpenseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranInstantBySettleTranNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranInstantRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranMgmDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetShiftAuthHasRightRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSMSSentSuccessfulRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSpecialIOUTran_ByRefNoTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.OnlyMsgRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetGroupMarkerTradeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetMthEndFxRateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetPenaltyCentreRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetProcessIOUPenaltyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetProcessSettleItemDrinkSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleInstantRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleInstantV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleInstantV3Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleItemSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleTranAdminModeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleTranComplexRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SettleInstantSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetUpdateCustomerForSettleTranInstantRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetUpdateInstantConfirmPrintOutRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.spqGetSettleInstantInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService.wsdl" />
+    <None Include="Service References\SettlementService\SettlementService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Design\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\SettlementService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SettlementService\SettlementService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SettlementService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SettlementService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\SettlementService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

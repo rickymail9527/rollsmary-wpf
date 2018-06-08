@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.OfflineTranDataContext" ContextNamespace="RollsMary.Data.DataContext.OfflineTranDataContext" Class="OfflineTranDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="spa.SetUserEnquiryLog" Method="SetUserEnquiryLog">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetUserEnquiryLogResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetOfflineTranBatchLst" Method="GetOfflineTranBatchLst">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetOfflineTranBatchLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wOfflineDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wStartSyncDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wLastSyncDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetOnline" Method="SetOnline">
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pStartSyncDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pLastSyncDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetOnlineResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetOfflineTranLst" Method="GetOfflineTranLst">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetOfflineTranLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wBatchID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wGuid" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsCompletedTran" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wDtlRowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wDtlType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wParams" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="wParamsUpdate" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="wSeq" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wDtlStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetOfflineTranDtlMappingLst" Method="GetOfflineTranDtlMappingLst">
+    <Parameter Name="pTranRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pIsSync" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pOfflineRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pMappingStr" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pOnlineRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetOfflineTranDtlMappingLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wHeadTranDtlRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTailTranDtlRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTableName" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wOfflineRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wMappingStr" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wOnlineRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wIsDeleted" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="util.ClearRollsMary_Offline" Method="ClearRollsMary_Offline">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTestMode" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="ClearRollsMary_OfflineResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetFailedOA" Method="SetFailedOA">
+    <Parameter Name="pFailedOAXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pBatchID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pFailedDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetFailedOAResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetOfflineOALst" Method="GetOfflineOALst">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pOARefNo" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pUpdDt" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pBatchID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetOfflineOALstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wOARefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wIOUType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wShift" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wPenaltyRtnAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wReturnType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRollSource" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wBatchID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wHQOATranType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wHQOAIOUType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wHQOACurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wHQOAAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wHQOAPenaltyRtnAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wHQOAReturnType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wHQOARollSource" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

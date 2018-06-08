@@ -1,0 +1,2 @@
+[spq].[GetIISOfflineBatchLst]
+[spq].[GetIOUTranOALst]

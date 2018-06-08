@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.UpdateClientContext" ContextNamespace="RollsMary.Data.DataContext.UpdateClientContext" Class="UpdateClientDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="spq.GetSysTable_ByItemCode_UpdateClient" Method="GetSysTable_ByItemCode_UpdateClient">
+    <Parameter Name="pItemCode" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="GetSysTable_ByItemCode_UpdateClientResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wItemCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetEndPointByCageCodeIn" Method="GetEndPointByCageCodeIn">
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetEndPointByCageCodeInResult">
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

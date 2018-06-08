@@ -1,0 +1,555 @@
+2018-0608 1752
+dbo.eOfflineFailedOA
+spa.SetOfflineFailedOA
+spq.GetOfflineFailedOALst
+spq.GetOfflineFailedOA
+spa.SetFailedOA
+remove spa.SetOfflineOAFailed
+
+2018-0604 1325
+dbo.eOfflineStepLog
+dbo.eOfflineStepLogDtl
+dbo.mOfflineStep
+DBO.CheckOfflineOA
+spa.SetOfflineLog
+spa.SetOfflineOA
+spa.SetOfflineStepLogDtl
+spa.SetOfflineStepLog
+spa.SetOfflineStep
+spa.SetOfflineTranLog
+spq.GetOfflineOALst
+spq.GetOfflineStepLogDtlLst
+spq.GetOfflineStepLogDtl
+spq.GetOfflineStepLogLst
+spq.GetOfflineStepLog
+spq.GetOfflineStepLst
+spq.GetOfflineStep
+spq.GetOfflineTranLogLst
+spq.GetOfflineTranLog
+
+2018-0529 1734
+spa.SetOfflineOA
+dbo.fnGetOfflineStatus
+spa.SetOnline
+spq.GetIISOfflineBatchLst
+-spa.SetCustWinLossTranLog_Offline
+
+2018-0529 1511
+spa.eRollTranRecordInsertXML_OP_Offline
+spq.GetCompPeriod_Offline
+spa.SetChipTran_Offline
+spa.SetChipTranMapping_Offline
+spa.SetCounterBalDtl_Offline
+spa.SetCounterBalV3_Offline
+spa.SetCustWinLossDtl_Draft_Offline
+spa.SetCustWinLossDtl_Offline
+spa.SetCustWinLossRemark_Offline
+spa.SetCustWinLossTran_Offline
+spa.SetOfflineInfo
+spa.SetPlaceShift_Offline
+spa.SetRolling_Offline
+spa.SetRollTranDtlSourceRatio_Offline
+spa.SetShiftCut_PLACE_Offline
+spa.SetSwitchCompShift_Offline
+spa.SetTransferCentre_Offline
+spa.SetWinLoss_PLACE_Offline
+spa.SetOfflineClearLog
+util.ClearUpRollsMary_Offline
+
+2018-0521 1309
+spq.GetSMSChip_Offline
+
+2018-0517 1455
+spq.GetOfflineTranDtlMappingLst
+
+2018-0517 1106
+spa.SetCounterBalAudit_Offline_Sync
+spa.SetCustWinLossRemark_Offline_Sync
+
+2018-0515 1755
+spq.GetIISOfflineBatchLst
+spq.GetIOUTranOALst
+
+2018-0511 1653
+GetOfflineTranDtlMappingLst
+SetOfflineTranDtlMapping
+SetOfflineTranDtl
+SetOfflineTranBatch
+SetOfflineTran
+
+2018-05-08 1448
+RollsMary_Offline.spq.GetOfflineTranDtlMappingLst
+
+2018-05-08 1148
+RollsMary_Offline.spq.GetCompPeriod_Offline
+RollsMary_Offline.spa.SetSwitchCompShift_Offline
+RollsMary_Offline.spa.SetSwitchCompShift_Offline_Sync
+
+2018-05-04 1849
+RollsMary_Offline.spa.SetShiftCut_PLACE_Offline
+RollsMary_Offline.spa.SetCustWinLossTran_Offline
+RollsMary_Offline.spa.SetCustWinLossDtl_Draft_Offline
+RollsMary_Offline.spa.SetCustWinLossStaff_Offline
+RollsMary_Offline.spa.SetCustWinLossRemark_Offline
+RollsMary_Offline.spa.SetCustWinLossReading_Offline
+RollsMary_Offline.spa.SetWinLoss_PLACE_Offline_Sync
+RollsMary_Offline.spa.SetWinLoss_PLACE_Offline
+RollsMary_Offline.spa.SetShiftCut_PLACE_Offline_Sync
+
+2018-0502 1111
+RollsMary_Offline.spa.SetTransferCentre_Offline_Sync
+
+2018-0430 1808
+RollsMary.spq.GetOfflineTranDtlMapping
+RollsMary.spq.GetOfflineTranDtlMappingLst
+RollsMary.spa.SetOfflineTranDtlMapping
+RollsMary.spa.SetRolling_Offline_Sync
+RollsMary_Offline.spq.GetOfflineTranDtlMapping
+RollsMary_Offline.spq.GetOfflineTranDtlMappingLst
+RollsMary_Offline.spa.SetOfflineTranDtlMapping
+RollsMary_Offline.spa.SetRolling_Offline_Sync
+RollsMary_Offline.spa.eRollTranRecordInsertXML_OP_Offline
+RollsMary_Offline.spa.SetRolling_Offline
+RollsMary_Offline.spa.SetCounterBalV3_Offline
+RollsMary_Offline.spa.SetCounterBalV3_Offline_Sync
+RollsMary_Offline.spa.SetCounterBalDtl_Offline
+RollsMary_Offline.spa.SetCounterBalDtl_Offline_Sync
+
+2018-0425 1754
+RollsMary_Offline.[spa].[SetTransferCentre_Offline]
+RollsMary_Offline.[spa].[SetChipTranMapping_Offline]
+RollsMary_Offline.[spa].[SetChipTran_Offline]
+
+2018-0424 1445
+RollsMary_Offline.[spa].[SetRolling_Offline]
+RollsMary_Offline.[spa].[SetCounterRolling_Offline]
+RollsMary_Offline.[spq].[GetOfflineTranDtlMapping]
+RollsMary_Offline.[spq].[GetOfflineTranDtlMappingLst]
+RollsMary_Offline.[spa].[SetOfflineTranDtlMapping]
+RollsMary.[spq].[GetOfflineTranDtlMapping]
+RollsMary.[spq].[GetOfflineTranDtlMappingLst]
+RollsMary.[spa].[SetOfflineTranDtlMapping]
+RollsMary_Offline.[spa].[SetOfflineInfo]
+RollsMary_Offline.[spa].[SetOfflineTranDtl]
+RollsMary_Offline.[spa].[eRollTranRecordInsertXML_OP_Offline]
+RollsMary.[spa].[SetOfflineTranDtl]
+RollsMary_Offline.[spa].[SetOfflineInfo]
+
+RollsMary.dbo.eOfflineTranDtlMapping
+RollsMary_Offline.dbo.eOfflineTranDtlMapping
+
+2018-0418 1436
+RollsMary_Offline.spa.SetTransferCentre
+RollsMary_Offline.spa.SetTransferCentre_Offline
+
+2018-0416 1235
+RollsMary_Offline.spq.SetSwitchCompShift_Offline
+RollsMary_Offline.spq.GetCompShift_Offline
+RollsMary_Offline.spq.GetCompPeriod_Offline
+
+2018-0413 1735
+RollsMary_Offline.spq.GetRptCounterBalV2_Offline
+RollsMary_Offline.spq.GetRptCounterBalV2_Offline
+RollsMary_Offline.spq.GetCompSummaryTotal_Offline
+RollsMary_Offline.spq.GetCompSummaryTotal_AppsPay_Offline
+RollsMary_Offline.spa.SetCounterBalV3_Offline
+RollsMary_Offline.spq.GetCounterBalAuditV2_Offline
+RollsMary_Offline.spq.GetCounterRollInfoV2_Offline
+RollsMary_Offline.spq.GetCounterChipTranV2_Offline
+RollsMary_Offline.spq.GetChipTran_RowID_Offline
+RollsMary_Offline.spq.GetChipTran_Offline
+RollsMary_Offline.spq.GetChipTran_Offline
+RollsMary_Offline.spq.GetChipTranMapping_ByAgent_Offline
+
+2018-0412 1720
+RollsMary_Offline.spq.GetRptRollingSum_Offline
+RollsMary_Offline.spq.GetRptRollRatioEnq_Offline
+RollsMary_Offline.spq.GetRptRollRatioEnq_Offline
+RollsMary_Offline.spq.GetRptRollingLstDtl_Offline
+RollsMary_Offline.spq.GetRollingListDtlV2_Offline
+RollsMary_Offline.spq.GetRptRollingSumDaily_Offline
+
+2018-0412
+RollsMary_Offline.spq.GetAgentSummary_AmountByCurrCode_Offline
+RollsMary_Offline.spq.GetAgentSummary_BAmountByCurrCode_Offline
+RollsMary_Offline.spq.GetAgentSummary_ChipTran_Dtl_Offline
+RollsMary_Offline.spq.GetRollChkSum_ByCurrCode_Offline
+RollsMary_Offline.spq.GetRollChkSum_ByCurrCode_Instant_Offline
+RollsMary_Offline.spa.GetAgentSummary_RollingAmt_Offline
+RollsMary_Offline.spq.GetRollingByYearMth_Offline
+RollsMary_Offline.spq.GetAgentSummary_RollingAmtByComp_Offline
+RollsMary_Offline.spq.GetAgentSummary_RollingAmtByComp_Instant_Offline
+RollsMary_Offline.spq.GetChipTranByComp_Offline
+RollsMary_Offline.spq.GetAgentSummary_CreditRollRatio_Offline
+RollsMary_Offline.spq.GetMDWinLossMthDtl_MDD_Offline
+RollsMary_Offline.spq.GetChipTran_Offline
+RollsMary_Offline.apiGet.SUNCRM_GetAgentPerformance_Offline
+RollsMary_Offline.apiGet.SUNCRM_GetAgentPerformance_Rolling_Offline
+RollsMary_Offline.spq.GetAgentSummary_CheckInDetail_Offline
+RollsMary_Offline.spq.GetCustWinLossTranList_MDD_Offline
+RollsMary_Offline.spq.GetCustWinLossTranList_Offline
+
+2018-0410
+RollsMary_Offline.spq.CheckPlaceShift_Offline
+RollsMary_Offline.spa.SetShiftCut_PLACE_Offline
+RollsMary_Offline.spq.GetLastPlaceShift_Offline
+RollsMary_Offline.spq/GetPlaceShift_Offline
+
+2018-0409
+RollsMary_Offline.spq.GetCustWinLoss_PLACE_Offline
+RollsMary_Offline.spq.GetAgentTripDtlByTran_Offline
+RollsMary_Offline.spa.SetWinLoss_PLACE_Offline
+RollsMary_Offline.spa.SetCustWinLossTran_Offline
+RollsMary_Offline.spq.GetCustWinLossStaff_Offline
+RollsMary_Offline.spq.CheckCustWinLossSeat_Offline
+RollsMary_Offline.spq.GetCustWinLoss_Related_Offline
+RollsMary_Offline.spq.GetIOUByRollTranNo_PLACE_Offline
+
+2018-04-04
+RollsMary_Offline.spq.GetCounterRollingRollTran_Offline
+RollsMary_Offline.spq.GetRollTranDtlByTranNo_Offline
+RollsMary_Offline.spq.GetRollingCash_Offline
+RollsMary_Offline.spa.SetRolling_Offline
+RollsMary_Offline.spa.ERollTranRecordInsertXML_Offline
+
+Disable Trigger
+RollsMary_Offline.dbo.eRollTran
+RollsMary_Offline.dbo.eRollTranDtl
+RollsMary_Offline.dbo.eRollTranDtlRatio
+RollsMary_Offline.dbo.eRollTranDtlSourceRatio
+
+2018-0328 1138
+spq.GetIOUTranOALst
+spq.GetIISOfflineBatchLst
+INSERT INTO dbo.mFunction
+        ( wFunctionCd ,
+          wParentCd ,
+          wNamespace ,
+          wActionType ,
+          wStatus ,
+          wDllName ,
+          wSort ,
+          wChkStaffCard ,
+          wChkActionCode ,
+          wChkAuthStaffCard ,
+          wChkAuthActionCode ,
+          wChkIVR ,
+          wIsKeepLog ,
+          wReqAgentLock ,
+          wDesc
+        )
+VALUES  ( 'IISLst' , -- wFunctionCd - varchar(40)
+          'OTHERS' , -- wParentCd - varchar(40)
+          'RollsMary.Others.View.GetIISLstView' , -- wNamespace - varchar(100)
+          'SEARCH' , -- wActionType - varchar(15)
+          'A' , -- wStatus - char(1)
+          'RollsMary.Others.dll' , -- wDllName - varchar(30)
+          12 , -- wSort - int
+          'N' , -- wChkStaffCard - char(1)
+          'N' , -- wChkActionCode - char(1)
+          'N' , -- wChkAuthStaffCard - char(1)
+          'N' , -- wChkAuthActionCode - char(1)
+          'N' , -- wChkIVR - char(1)
+          'N' , -- wIsKeepLog - char(1)
+          'N' , -- wReqAgentLock - char(1)
+          N''  -- wDesc - nvarchar(50)
+        )
+
+	INSERT INTO dbo.mFunction
+        ( wFunctionCd ,
+          wParentCd ,
+          wNamespace ,
+          wActionType ,
+          wStatus ,
+          wDllName ,
+          wSort ,
+          wChkStaffCard ,
+          wChkActionCode ,
+          wChkAuthStaffCard ,
+          wChkAuthActionCode ,
+          wChkIVR ,
+          wIsKeepLog ,
+          wReqAgentLock ,
+          wDesc
+        )
+VALUES  ( 'IISLst' , -- wFunctionCd - varchar(40)
+          'OTHERS' , -- wParentCd - varchar(40)
+          'RollsMary.Others.View.GetIISLstView' , -- wNamespace - varchar(100)
+          'MENU' , -- wActionType - varchar(15)
+          'A' , -- wStatus - char(1)
+          'RollsMary.Others.dll' , -- wDllName - varchar(30)
+          12 , -- wSort - int
+          'N' , -- wChkStaffCard - char(1)
+          'N' , -- wChkActionCode - char(1)
+          'N' , -- wChkAuthStaffCard - char(1)
+          'N' , -- wChkAuthActionCode - char(1)
+          'N' , -- wChkIVR - char(1)
+          'N' , -- wIsKeepLog - char(1)
+          'N' , -- wReqAgentLock - char(1)
+          N''  -- wDesc - nvarchar(50)
+        )
+
+INSERT INTO dbo.mRoleFunction
+        ( wRoleRid ,
+          wCompNo ,
+          wCageCodeIn ,
+          wRoleCd ,
+          wFunctionCd ,
+          wActionType ,
+          wStatus ,
+          wCrtBy ,
+          wCrtDt ,
+          wUpdBy ,
+          wUpdDt
+        )
+VALUES  ( 1000000001 , -- wRoleRid - bigint
+          10 , -- wCompNo - int
+          '1000000001' , -- wCageCodeIn - varchar(14)
+          'Administrator' , -- wRoleCd - varchar(15)
+          'IISLst' , -- wFunctionCd - varchar(40)
+          'MENU' , -- wActionType - varchar(15)
+          'A' , -- wStatus - char(1)
+          0 , -- wCrtBy - bigint
+          SYSDATETIME() , -- wCrtDt - datetime2
+          0 , -- wUpdBy - bigint
+          SYSDATETIME()  -- wUpdDt - datetime2
+        )
+
+2018-0320 1700
+spa.SetCounterRolling_Offline
+spa.SetRolling_Offline
+spa.SetRolling_Offline_Sync
+spa.eRollTranRecordInsertXML_Offline
+spa.eRollTranRecordInsertXML_OP_Offline
+spa.SetCounterRollingCheckOut_Offline
+spa.SetWinLoss_PLACE_Offline_Sync
+spa.SetPlaceQuitRollTran_Offline_Sync
+spa.SetSwitchCompShift_Offline_Sync
+spa.SetCounterBalV3_Offline_Sync
+spa.SetShiftCut_PLACE_Offline_Sync
+spq.GetReportList_Offline
+spq.GetCustWinLossTranByCompV2_Offline
+spq.GetRollTranInForPlaceByCageV2_Offline
+spq.GetAgentTripDtlByTran_Offline
+spq.GetCustWinLoss_Related_Offline
+spq.GetCustWinLossTranList_MDD_Offline
+spq.GetCustWinLossTranList_Offline
+spq.GetAgentSummary_CheckInDetail_Offline
+
+
+
+2018-0319 1806
+dbo.CheckOfflineOA
+test.SetCounterRollingCheckOut_Offline
+
+2018-0316 1155
+spq.GetCustWinLossTranList_MDD_Offline
+spq.GetCustWinLossTranList_Offline
+spq.GetAgentSummary_CheckInDetail_Offline
+
+2018-0315 1540
+dbo.eOfflineOA
+spa.SetOfflineOA
+spq.GetOfflineOA
+spq.GetOfflineOALst
+
+2018-03-15 1127
+test.SetCounterRolling_Offline
+test.SetRolling_Offline
+test.SetRolling_Offline_Sync
+test.eRollTranRecordInsertXML_Offline
+spa.eRollTranRecordInsertXML_Offline_Sync
+test.eRollTranRecordInsertXML_OP_Offline
+spa.eRollTranRecordInsertXML_OP_Offline_Sync
+test.SetWinLoss_PLACE_Offline
+test.SetWinLoss_PLACE_Offline_Sync
+test.SetCustWinLossRemark
+test.SetCustWinLossStaff
+test.UpdateAgentTypeRatio_Offline
+test.SetQuickTranRequest
+test.SetPlaceQuitRollTran_Offline
+test.SetPlaceQuitRollTran_Offline_Sync
+test.SetSwitchCompShift_Offline
+test.SetSwitchCompShift_Offline_Sync
+test.SetCounterBalV3_Offline
+spa.SetCounterBalV3_Offline_Sync
+test.SetCounterBalDtl
+test.SetCounterBalAudit
+test.SetShiftCut_PLACE_Offline
+test.SetShiftCut_PLACE_Offline_Sync
+spa.SetOffLineTranBatch
+spq.GetOfflineTranBatch
+spq.GetOfflineTranBatchLst
+spa.SetOffLineTran
+spq.GetOfflineTran
+spq.GetOfflineTranLst
+spa.SetOffLineTranDtl
+spq.GetOfflineTranDtl
+spa.SetOffLineTranLog
+spq.GetOfflineTranLog
+spq.GetOfflineTranLogLst
+dbo.ExecuteOfflineTran
+spa.SetOnline
+spa.SetOfflineInfo
+
+2018-03-07 1828
+dbo.eIOUTranForOA
+spq.GetIOUTranForOALst
+spq.GetIOUTranForOA
+spa.SetIOUTranForOA
+
+2018-03-06 1427
+test.SetCounterRolling_Offline
+test.SetRolling_Offline
+test.SetRolling_Offline_Sync
+test.eRollTranRecordInsertXML_Offline
+spa.eRollTranRecordInsertXML_Offline_Sync
+test.eRollTranRecordInsertXML_OP_Offline
+spa.eRollTranRecordInsertXML_OP_Offline_Sync
+test.SetCustWinLossRemark
+test.SetCustWinLossStaff
+test.UpdateAgentTypeRatio_Offline
+test.SetQuickTranRequest
+test.SetPlaceQuitRollTran_Offline
+test.SetPlaceQuitRollTran_Offline_Sync
+test.SetSwitchCompShift_Offline
+test.SetSwitchCompShift_Offline_Sync
+test.SetCounterBalV3_Offline
+spa.SetCounterBalV3_Offline_Sync
+test.SetCounterBalDtl
+test.SetCounterBalAudit
+test.SetShiftCut_PLACE_Offline
+test.SetShiftCut_PLACE_Offline_Sync
+
+2018-03-06 1148
+test.SetWinLoss_PLACE_Offline
+test.SetWinLoss_PLACE_Offline_Sync
+test.UpdateAgentTypeRatio_Offline
+test.SetPlaceQuitRollTran_Offline
+test.SetPlaceQuitRollTran_Offline_Sync
+test.GetCustWinLossTranByCompV2_Offline
+test.GetRollTranInForPlaceByCageV2_Offline
+test.GetAgentTripDtlByTran_Offline
+test.GetCustWinLoss_Related_Offline
+
+2018-03-02 1723
+spq.GetReportList_Offline
+
+2018-02-22 1130
+spa.SetOfflineInfo
+test.SetCounterRolling
+test.SetRolling
+spa.SetRolling_Offline
+test.eRollTranRecordInsertXML
+spa.eRollTranRecordInsertXML_Offline
+test.eRollTranRecordInsertXML_OP
+spa.eRollTranRecordInsertXML_OP_Offline
+test.SetWinLoss_PLACE
+spa.SetWinLoss_PLACE_Offline
+test.SetCustWinLossRemark
+test.SetSwitchCompShift
+spa.SetSwitchCompShift_Offline
+test.SetCounterBalV3
+spa.SetCounterBalV3_Offline
+test.SetCounterBalDtl
+test.SetCounterBalAudit
+
+2018-02-21 1044
+test.SetRolling
+test.SetRolling_Offline
+test.eRollTranRecordInsertXML 
+test.eRollTranRecordInsertXML_OP
+spa.eRollTranRecordInsertXML_Offline
+spa.eRollTranRecordInsertXML_OP_Offline
+test.SetCustWinLossRemark
+test.SetWinLoss_PLACE
+spa.SetWinLoss_PLACE_Offline
+
+2018-02-14 1735
+spa.SetOffLineTranBatch
+spa.SetOffLineTran
+spa.SetOffLineTranDtl
+test.eRollTranRecordInsertXML 
+test.eRollTranRecordInsertXML_OP
+test.SetRolling
+test.SetCounterRolling
+
+2018-02-13 1838
+dbo.SetOnline
+spq.GetOfflineTranLstResult
+test.eRollTranRecordInsertXML 
+test.eRollTranRecordInsertXML_OP
+test.SetRolling
+test.SetCounterRolling
+spa.eRollTranRecordInsertXML_Offline
+spa.eRollTranRecordInsertXML_OP_Offline
+spa.SetCounterRolling_Offline
+spa.SetRolling_Offline
+
+
+
+2018-0205 1749
+dbo.eOfflineTranBatch
+dbo.eOfflineTran
+dbo.eOfflineTranDtl
+dbo.eOfflineTranLog
+
+spa.SetOffLineTranBatch
+spq.GetOfflineTranBatch
+spq.GetOfflineTranBatchLst
+
+spa.SetOffLineTran
+spq.GetOfflineTran
+spq.GetOfflineTranLst
+
+spa.SetOffLineTranDtl
+spq.GetOfflineTranDtl
+
+spa.SetOffLineTranLog
+spq.GetOfflineTranLog
+spq.GetOfflineTranLogLst
+
+dbo.ExecuteOfflineTran
+spq.GetIISLst
+
+spq.GetSlaveIIS
+
+
+2018-0109 1644
+dbo.mIIS
+dbo.mIISComp
+
+spa.SetIIS
+spq.GetChangeUpdatedIIS
+spq.GetIIS
+spq.GetSlaveIIS
+
+2018-0115 0923
+
+USE [RollsMary]
+GO
+
+INSERT INTO [dbo].[mSysTable]
+           ([wItemCode]
+           ,[wDesc]
+           ,[wValue]
+           ,[wType]
+           ,[wCompNo]
+           ,[wIsEditByUser]
+           ,[wLocationGrp])
+     VALUES
+           ('SITE_ENDPOINT'
+           ,'PHILIP SITE ENDPOINT'
+           ,'http://192.168.0.117/RollsMary.Wcf/'
+           ,'SYS'
+           ,96
+           ,0
+           ,'philip01')
+GO
+
+2018-01-23
+spa.eRollTranRecordInsertXML_Offline
+spa.eRollTranRecordInsertXML_OP_Offline
+spa.SetCounterRolling_Offline
+spa.SetRolling_Offline
+spa.SetRollTranDtl_Offline

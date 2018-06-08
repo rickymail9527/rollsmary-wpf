@@ -1,0 +1,503 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{ACE12C04-FC97-4612-99A3-98E11D0674ED}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.Others</RootNamespace>
+    <AssemblyName>RollsMary.Others</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GalaSoft.MvvmLight, Version=4.0.23.35518, Culture=neutral, PublicKeyToken=3e875cdb3903c512, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras, Version=4.0.23.35517, Culture=neutral, PublicKeyToken=48c5515dce1bf64d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="GemBox.Spreadsheet, Version=37.3.30.1069, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GemBox.Spreadsheet.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Interactivity">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="Xceed.Wpf.Toolkit, Version=2.9.15603.14400, Culture=neutral, PublicKeyToken=ba83ff368b7563c6, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Model\Extend\GetEventGift_ByEventRidResult.cs" />
+    <Compile Include="Model\Extend\GetIISOfflineBatchLstResult.cs" />
+    <Compile Include="Model\GiftTranRedemModel.cs" />
+    <Compile Include="Model\GetIOUWarnSMSResult.cs" />
+    <Compile Include="Model\GetRollingDailyShareResult.cs" />
+    <Compile Include="Model\ImportShifUsrModel.cs" />
+    <Compile Include="Model\Messages\EditRemittanceTranMessage.cs" />
+    <Compile Include="Model\RollingDailyDynamicModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service References\OthersService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\IOthersRepository.cs" />
+    <Compile Include="Service\OthersRepository.cs" />
+    <Compile Include="ViewModel\IISLstViewModel.cs" />
+    <Compile Include="ViewModel\OfflineOADtlViewModel.cs" />
+    <Compile Include="ViewModel\OfflineOALstViewModel.cs" />
+    <Compile Include="ViewModel\MDDashboardViewModel.cs" />
+    <Compile Include="ViewModel\GiftTranRedemViewModel.cs" />
+    <Compile Include="ViewModel\GiftTranLstViewModel.cs" />
+    <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
+    <Compile Include="ViewModel\TargetRollingDtlViewModel.cs" />
+    <Compile Include="ViewModel\TargetRollingLstViewModel.cs" />
+    <Compile Include="View\IISLstView.xaml.cs">
+      <DependentUpon>IISLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OfflineOADtlView.xaml.cs">
+      <DependentUpon>OfflineOADtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OfflineOALstView.xaml.cs">
+      <DependentUpon>OfflineOALstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MDDashboardView.xaml.cs">
+      <DependentUpon>MDDashboardView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\GiftTranRedemView.xaml.cs">
+      <DependentUpon>GiftTranRedemView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\GiftTranLstView.xaml.cs">
+      <DependentUpon>GiftTranLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModel\EventLstViewModel.cs" />
+    <Compile Include="ViewModel\IOUWarnLstViewModel.cs" />
+    <Compile Include="ViewModel\EventDtlViewModel.cs" />
+    <Compile Include="ViewModel\OtherJunketDtlViewModel.cs" />
+    <Compile Include="ViewModel\OtherJunketLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\RemittanceExchangeViewModel.cs" />
+    <Compile Include="ViewModel\LIMOBookingViewModel.cs" />
+    <Compile Include="ViewModel\RemittanceTranDtlViewModel.cs" />
+    <Compile Include="ViewModel\RemittanceTranLstViewModel.cs" />
+    <Compile Include="ViewModel\RollingDailyViewModel.cs" />
+    <Compile Include="ViewModel\CustExternalRollApprovalViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\IOUWarnLstView.xaml.cs">
+      <DependentUpon>IOUWarnLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EventDtlView.xaml.cs">
+      <DependentUpon>EventDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OtherJunketDtlView.xaml.cs">
+      <DependentUpon>OtherJunketDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OtherJunketLstView.xaml.cs">
+      <DependentUpon>OtherJunketLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\RemittanceExchangeView.xaml.cs">
+      <DependentUpon>RemittanceExchangeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\LIMOBookingView.xaml.cs">
+      <DependentUpon>LIMOBookingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RemittanceTranDtlView.xaml.cs">
+      <DependentUpon>RemittanceTranDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\EventLstView.xaml.cs">
+      <DependentUpon>EventLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RemittanceTranLstView.xaml.cs">
+      <DependentUpon>RemittanceTranLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RollingDailyView.xaml.cs">
+      <DependentUpon>RollingDailyView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CustExternalRollApprovalView.xaml.cs">
+      <DependentUpon>CustExternalRollApprovalView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ShiftUserLstView.xaml.cs">
+      <DependentUpon>ShiftUserLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TargetRollingDtlView.xaml.cs">
+      <DependentUpon>TargetRollingDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TargetRollingLstView.xaml.cs">
+      <DependentUpon>TargetRollingLstView.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="View\IISLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\OfflineOADtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OfflineOALstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MDDashboardView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\GiftTranRedemView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\GiftTranLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\IOUWarnLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\EventDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\OtherJunketDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OtherJunketLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\RemittanceExchangeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\LIMOBookingView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RemittanceTranDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\EventLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RemittanceTranLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\RollingDailyView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CustExternalRollApprovalView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ShiftUserLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\TargetRollingDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TargetRollingLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Properties\DataSources\RollsMary.Base.BaseService.OnlyMsgRp.datasource" />
+    <None Include="Service References\OthersService\OthersService.wsdl" />
+    <None Include="Service References\OthersService\OthersService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\OthersService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\OthersService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\OthersService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\OthersService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\OthersService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\OthersService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\OthersService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\OthersService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\OthersService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\OthersService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\OthersService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\OthersService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\OthersService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetAgentLevelByUpLvsRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetCompanyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetCurrencyRateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetCustExternalRollDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetCustExternalRollLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetEventDtl_ByEventRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetEventGift_ByEventDtlRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetEventGift_ByEventRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetEventRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetEventRuleRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetEvent_ByExpireDtRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetEvent_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetGiftTranRedemptionLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetGiftTranRedemptionRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetGiftTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetGiftTran_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetGiftTran_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetGift_ByGiftTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetIISOfflineBatchLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetIOUTranOALstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetIOUWarnListRollexRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetIOUWarnListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetIOUWarnSMSRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetJunketLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetJunket_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetMDCashAgentInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetMDCreditAgentInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetMDTeamTargetInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetOfflineOALstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetOfflineOARp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetRemittanceTranListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetRemittanceTran_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetRollingDailyDynamicRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetRollingDailyShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetRollingDaily_FilterListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetShiftUserLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetTargetRollingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetUsrSMSTelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.GetUsrSMSTel_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.OnlyMsgRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.SetCalGiftTran_AgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.SetGiftTranRedemptionCentreRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.SetLIMOBookingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.SetOfflineOARp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.SetProcessCustExternalRollRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.SetProcessEventRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.SetRemittanceExchangeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.SetShiftUserLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OthersService\RollsMary.Others.OthersService.SetTargetRollingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\OthersService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\OthersService\OthersService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\OthersService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\OthersService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\OthersService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

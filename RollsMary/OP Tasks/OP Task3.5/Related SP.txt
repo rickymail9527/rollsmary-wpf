@@ -1,0 +1,3 @@
+SwitchCompShift_Offline
+[spq].[GetCompPeriod_Offline]
+[spa].[SetSwitchCompShift_Offline]

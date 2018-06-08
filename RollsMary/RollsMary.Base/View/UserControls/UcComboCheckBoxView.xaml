@@ -1,0 +1,79 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.UcComboCheckBoxView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+    xmlns:cmd="clr-namespace:GalaSoft.MvvmLight.Command;assembly=GalaSoft.MvvmLight.Platform"
+    d:DesignHeight="30"
+    d:DesignWidth="300"
+    mc:Ignorable="d">
+    <local:BaseCore.Resources>
+        
+    </local:BaseCore.Resources>
+
+    <StackPanel Orientation="Vertical" >
+        <!--<TextBlock
+            MinWidth="{Binding wTextMinWidth}"
+            Style="{StaticResource LabelStyle}"
+            Text="{Binding ItemListName}" 
+            Visibility="{Binding IsShowText, Converter={StaticResource BoolToVisibilityConverter}}"/>-->
+
+        <ComboBox Name="cmb" Margin="5" Height="35" ItemsSource="{Binding ComboCheckBoxlst}"   >
+
+            <ComboBox.ItemTemplate>
+
+                <DataTemplate>
+
+                    <StackPanel Orientation="Horizontal">
+
+                        <CheckBox Margin="5" IsChecked="{Binding IsChecked}" 
+                                  >
+                            <!--<i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Check">
+                                    
+                                    <cmd:EventToCommand  Command="{Binding DataContext.ItemCheckedCommand, RelativeSource={ RelativeSource FindAncestor,AncestorType={x:Type ComboBox}}}"   />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="UnCheck">
+
+                                    <cmd:EventToCommand  Command="{Binding DataContext.ItemCheckedCommand, RelativeSource={ RelativeSource FindAncestor,AncestorType={x:Type ComboBox}}}"   />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>-->
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Checked">
+                                    <i:InvokeCommandAction Command="{Binding DataContext.ItemCheckedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ComboBox}}}" CommandParameter="{Binding}"/>
+                                </i:EventTrigger>
+
+                                <i:EventTrigger EventName="Unchecked">
+                                    <i:InvokeCommandAction Command="{Binding DataContext.ItemCheckedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ComboBox}}}" CommandParameter="{Binding}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+
+
+                        </CheckBox>
+
+                        <TextBlock Margin="5" Text="{Binding Title}"/>
+
+                        <TextBlock Margin="5" Text="{Binding Key}" Visibility="Collapsed"/>
+                        
+                        
+
+
+
+                    </StackPanel>
+
+
+
+                </DataTemplate>
+
+            </ComboBox.ItemTemplate>
+
+        </ComboBox>
+
+
+    </StackPanel>
+</local:BaseCore>

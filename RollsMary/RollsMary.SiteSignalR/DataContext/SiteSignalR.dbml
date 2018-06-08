@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="SiteSignalRDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Function Name="spq.GetChangeUpdatedIIS" Method="GetChangeUpdatedIIS">
+    <Parameter Name="pLatestUpdateTime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="GetChangeUpdatedIISResult">
+      <Column Name="wAddress" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsOnline" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+</Database>

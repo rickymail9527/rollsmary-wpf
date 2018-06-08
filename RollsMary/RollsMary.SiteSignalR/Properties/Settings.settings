@@ -1,0 +1,16 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="RollsMary.SiteSignalR.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="HostUrl" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">http://*:8901</Value>
+    </Setting>
+    <Setting Name="RollsMaryConnectionString" Type="(Connection string)" Scope="Application">
+      <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;ConnectionString&gt;Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa;Password=781401314&lt;/ConnectionString&gt;
+&lt;/SerializableConnectionString&gt;</DesignTimeValue>
+      <Value Profile="(Default)">Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa;Password=781401314</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
