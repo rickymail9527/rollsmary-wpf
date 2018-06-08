@@ -11824,6 +11824,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 兌換貨幣不可相同.
+        /// </summary>
+        public static string msgCurrCodeSame {
+            get {
+                return ResourceManager.GetString("msgCurrCodeSame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 貨幣/兌換率已更改了, 必須儲存或退出, 才可繼續進行運作.
         /// </summary>
         public static string msgCurrencyChanged {
@@ -12756,6 +12765,15 @@ namespace RollsMary.Share.Resources {
         public static string msgPlaceOfIssueError {
             get {
                 return ResourceManager.GetString("msgPlaceOfIssueError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請輸入日期/週期.
+        /// </summary>
+        public static string msgPleaseEnterYearMthOrDate {
+            get {
+                return ResourceManager.GetString("msgPleaseEnterYearMthOrDate", resourceCulture);
             }
         }
         

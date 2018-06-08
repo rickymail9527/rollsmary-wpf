@@ -41,6 +41,18 @@ namespace RollsMary.Master.ViewModel {
         private IMasterRepository __repository;
         #endregion private properties
 
+        private RelayCommand<object> __SortingCommand;
+
+        public RelayCommand<object> SortingCommand {
+            get {
+                if (__SortingCommand == null) {
+                    __SortingCommand = new RelayCommand<object>((param) => OnSortingCommand(param));
+                }
+                return __SortingCommand;
+            }
+        }
+
+      
         #region requests
         #endregion requests
 
@@ -245,6 +257,8 @@ namespace RollsMary.Master.ViewModel {
                     } else {
                         if (CurrencyRateDataList != null)
                             CurrencyRateDataList.Clear();
+                        else
+                            CurrencyRateDataList = new DataList<GetCurrencyRateResult>();
 
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
@@ -311,12 +325,19 @@ namespace RollsMary.Master.ViewModel {
         private void SetInitSearchPanel() {
             __searchPanelVM.UcDateVM.wDate = null;
             __searchPanelVM.UcDateVM.wYearMth = LoginInfo.wYearMth;
+            __searchPanelVM.UcDateVM.wDate = DateTime.Now;
+
             __searchPanelVM.UcList1VM.SelectedItem = __searchPanelVM.UcList1VM.ItemList.Where(x => x.Key == "Date").FirstOrDefault();
             SearchPanelVM.UcDateVM.IsShowDate = true;
             SearchPanelVM.UcDateVM.IsShowYearMth = false;
         }
 
         private void Insert_Data() {
+            if (CurrencyRateDataList == null) {
+                ShowMessage(DialogType.Error, Lang.msgPleaseEnterYearMthOrDate);
+                return;
+            }
+
             GetCurrencyRateResult newRecord;
 
             if (SearchPanelVM.UcList1VM.SelectedItem.Key == "Date") {
@@ -373,15 +394,27 @@ namespace RollsMary.Master.ViewModel {
                 };
                 newRecord.UcDateVM2.wYearMth = __searchPanelVM.UcDateVM.wYearMth;
             }
-
-            CurrencyRateDataList.Insert(0,newRecord);
+           
+                CurrencyRateDataList.Insert(0, newRecord);
         }
 
         private void Save_Data(ActionType? bActionType = null) {
             try {
                 IsBusy = true;
                 List<GetCurrencyRateResult> UpdateData = new List<GetCurrencyRateResult>(CurrencyRateDataList.GetChangeOnIgnore(ignoreAttribute));
-                foreach (var item in UpdateData) {
+                foreach (GetCurrencyRateResult item in UpdateData) {
+
+                    if (string.IsNullOrEmpty(item.wCurrCode) || string.IsNullOrEmpty(item.wToCurrCode) || item.wFxRate == 0 || item.wFxRateDivide == 0 || item.wCurrCode == item.wToCurrCode) {
+                        ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
+                        return;
+                    }
+
+                    if(item.wCurrCode == item.wToCurrCode) {
+                        ShowMessage(DialogType.Error, Lang.msgCurrCodeSame);
+                        return;
+                    }
+
+
                     item.wUpdBy = UpdateUserRid ?? 0;
                     if (item.IsDateChecked) {
                         item.wType = "DATE";
@@ -393,6 +426,8 @@ namespace RollsMary.Master.ViewModel {
                         item.wDate = null;
                     }
                 }
+
+                
 
                 SetCurrencyRateBatchRt _rt = new SetCurrencyRateBatchRt();
                 _rt.pData = UpdateData.ToArray();
@@ -418,6 +453,107 @@ namespace RollsMary.Master.ViewModel {
             CurrencyRateDataList.Remove(pItem);
         }
 
+
+        bool sortByCurrCode = false;
+        bool sortByToCurrCode = false;
+        //bool sortByDate = false;
+        //bool sortByyearMth = false;
+        bool sortByFxRate = false;
+        bool sortByFxRateDivide = false;
+        bool sortByUpdByCName = false;
+
+        private void OnSortingCommand(object pSortObj) {
+            if (CurrencyRateDataList != null) {
+                string _OrderByStr = (pSortObj as object[])[0].ToString();
+                ResetSorting(_OrderByStr);
+                switch (_OrderByStr) {
+                    case "CurrCode":
+                        sortByCurrCode = !sortByCurrCode;
+                        if (sortByCurrCode) {
+                            CurrencyRateDataList = new DataList<GetCurrencyRateResult>(CurrencyRateDataList.OrderBy(a => a.wCurrCode).ToList());
+                        }else {
+                            CurrencyRateDataList = new DataList<GetCurrencyRateResult>(CurrencyRateDataList.OrderByDescending(a => a.wCurrCode).ToList());
+                        }
+                        
+                        RaisePropertyChanged("CurrencyRateDataList");
+                        break;
+
+                    case "wToCurrCode":
+                        sortByToCurrCode = !sortByToCurrCode;
+                        if (sortByToCurrCode) {
+                            CurrencyRateDataList = new DataList<GetCurrencyRateResult>(CurrencyRateDataList.OrderBy(a => a.wToCurrCode).ToList());
+                        } else {
+                            CurrencyRateDataList = new DataList<GetCurrencyRateResult>(CurrencyRateDataList.OrderByDescending(a => a.wToCurrCode).ToList());
+                        }
+
+                        RaisePropertyChanged("CurrencyRateDataList");
+                        break;
+
+                    //case "wDate":
+                    //    sortByDate = !sortByDate;
+                    //    if (sortByDate) {
+                    //        CurrencyRateDataList = new DataList<GetCurrencyRateResult>(CurrencyRateDataList.OrderBy(a => a.wDate).ToList());
+                    //    } else {
+                    //        CurrencyRateDataList = new DataList<GetCurrencyRateResult>(CurrencyRateDataList.OrderByDescending(a => a.wDate).ToList());
+                    //    }
+
+                    //    RaisePropertyChanged("CurrencyRateDataList");
+                    //    break;
+
+                    //case "wYearMth":
+                    //    sortByCurrCode = !sortByCurrCode;
+                    //    if (sortByCurrCode) {
+                    //        CurrencyRateDataList = new DataList<GetCurrencyRateResult>(CurrencyRateDataList.OrderBy(a => a.wYearMth).ToList());
+                    //    } else {
+                    //        CurrencyRateDataList = new DataList<GetCurrencyRateResult>(CurrencyRateDataList.OrderByDescending(a => a.wYearMth).ToList());
+                    //    }
+
+                    //    RaisePropertyChanged("CurrencyRateDataList");
+                    //    break;
+
+                    case "wFxRate":
+                        sortByFxRate = !sortByFxRate;
+                        if (sortByFxRate) {
+                            CurrencyRateDataList = new DataList<GetCurrencyRateResult>(CurrencyRateDataList.OrderBy(a => a.wFxRate).ToList());
+                        } else {
+                            CurrencyRateDataList = new DataList<GetCurrencyRateResult>(CurrencyRateDataList.OrderByDescending(a => a.wFxRate).ToList());
+                        }
+
+                        RaisePropertyChanged("CurrencyRateDataList");
+                        break;
+
+                    case "wFxRateDivide":
+                        sortByFxRateDivide = !sortByFxRateDivide;
+                        if (sortByFxRateDivide) {
+                            CurrencyRateDataList = new DataList<GetCurrencyRateResult>(CurrencyRateDataList.OrderBy(a => a.wFxRateDivide).ToList());
+                        } else {
+                            CurrencyRateDataList = new DataList<GetCurrencyRateResult>(CurrencyRateDataList.OrderByDescending(a => a.wFxRateDivide).ToList());
+                        }
+
+                        RaisePropertyChanged("CurrencyRateDataList");
+                        break;
+
+                    case "wUpdByCName":
+                        sortByUpdByCName = !sortByUpdByCName;
+                        if (sortByUpdByCName) {
+                            CurrencyRateDataList = new DataList<GetCurrencyRateResult>(CurrencyRateDataList.OrderBy(a => a.wUpdByCName).ToList());
+                        } else {
+                            CurrencyRateDataList = new DataList<GetCurrencyRateResult>(CurrencyRateDataList.OrderByDescending(a => a.wUpdByCName).ToList());
+                        }
+
+                        RaisePropertyChanged("CurrencyRateDataList");
+                        break;
+                }
+            }
+        }
+
+        private void ResetSorting(string pOrderStr) {
+            if (pOrderStr != "CurrCode") sortByCurrCode = false;
+            if (pOrderStr != "wToCurrCode") sortByToCurrCode = false;
+            if (pOrderStr != "wFxRate") sortByFxRate = false;
+            if (pOrderStr != "wFxRateDivide") sortByFxRateDivide = false;
+            if (pOrderStr != "wUpdByCName") sortByUpdByCName = false;
+        }
 
         #endregion private functions
     }

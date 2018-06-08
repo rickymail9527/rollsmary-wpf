@@ -27355,4 +27355,13 @@
   <data name="msgEndTimeSmallerThanStartTime" xml:space="preserve">
     <value>離場時間不能早於開場時間</value>
   </data>
+
+  <data name="msgPleaseEnterYearMthOrDate" xml:space="preserve">
+    <value>請輸入日期/週期</value>
+  </data>
+
+  <data name="msgCurrCodeSame" xml:space="preserve">
+    <value>兌換貨幣不可相同</value>
+  </data>
+
 </root>
