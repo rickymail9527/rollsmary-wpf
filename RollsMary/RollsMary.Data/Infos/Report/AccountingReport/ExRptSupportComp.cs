@@ -96,24 +96,28 @@ namespace RollsMary.Data.Infos.Report {
                     #region Temp
                     //total comp count   //
                     var _totalCompCount = Lst.Where(x => x.wAccountingIncomeItemType == "TIPS_WATER_FREQ").Count();
+                    
                     //集團水錢每份
-                    //decimal _compTipsEachAmt = Lst.Where(x => x.wAccountingIncomeItemCd == "GROUP_FOREACH_WATER").Select(x => x.wAmt).FirstOrDefault();
-                    decimal _compTipsEachAmt = 7710;
+                    decimal _compTipsEachAmt = Lst.Where(x => x.wAccountingIncomeItemCd == "GROUP_FOREACH_WATER").Select(x => x.wAmt).FirstOrDefault();
+                    //decimal _compTipsEachAmt = 7710;
                     _ws.Cells["B25"].Value = _compTipsEachAmt;
                     _ws.Cells["L25"].Value = _compTipsEachAmt;
 
-                    //賬房中央及海外隊(水錢)份數
-                    decimal _centralAndOverseaTipsTotal = 134.26M;
-                    _ws.Cells["B27"].Value = _centralAndOverseaTipsTotal;
-                    _ws.Cells["G27"].Value = _centralAndOverseaTipsTotal;
-
                     //集團刷咭每份
-                    decimal _compCardEachAmt = 238;
+                    //decimal _compCardEachAmt = 238; 
+                    decimal _compCardEachAmt = Lst.Where(x => x.wAccountingIncomeItemCd == "GROUP_FOREACH_CARD").Select(x => x.wAmt).FirstOrDefault();
                     _ws.Cells["G25"].Value = _compCardEachAmt;
                     _ws.Cells["Q25"].Value = _compCardEachAmt;
 
+                    //賬房中央及海外隊(水錢)份數
+                    //decimal _centralAndOverseaTipsTotal = 134.26M;
+                    decimal _centralAndOverseaTipsTotal = Lst.Where(x => x.wAccountingIncomeItemCd == "CAGE_CENTRE_OVERSEA_CARD").Select(x => x.wAmt).FirstOrDefault();                    
+                    _ws.Cells["B27"].Value = _centralAndOverseaTipsTotal;
+                    _ws.Cells["G27"].Value = _centralAndOverseaTipsTotal;                  
+
                     //貴賓廳海外隊	
-                    decimal _overseaVipTotal = 9;
+                    //decimal _overseaVipTotal = 9;
+                    decimal _overseaVipTotal = Lst.Where(x => x.wAccountingIncomeItemCd == "VIP_OVERSEA_TOUR").Select(x => x.wAmt).FirstOrDefault();
                     _ws.Cells["L27"].Value = _overseaVipTotal;
                     _ws.Cells["Q27"].Value = _overseaVipTotal;
 
