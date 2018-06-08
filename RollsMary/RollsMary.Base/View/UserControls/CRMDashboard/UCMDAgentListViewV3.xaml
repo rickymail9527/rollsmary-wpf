@@ -1041,6 +1041,15 @@
 
 
                         </dxg:GridControl>
+
+                        <Border Style="{StaticResource CRMDashboardBorderStyle_Footer}">
+                            <uc:UcPagerView
+                                x:Name="pvSysTable"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                DataContext="{Binding UcPagerVM}" />
+                        </Border>
+                        
                     </StackPanel>
                 </AdornerDecorator>
             </StackPanel>

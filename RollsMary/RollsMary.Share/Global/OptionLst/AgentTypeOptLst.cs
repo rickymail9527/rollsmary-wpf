@@ -12,7 +12,15 @@ namespace RollsMary.Share.Global.OptionLst {
         static AgentTypeOptLst() {
             __lst.Add(new Option() { Key = "AGENT", Title = Lang.wAgent });
             __lst.Add(new Option() { Key = "AUTH", Title = Lang.wAuthoize });// txtTransferCard
-            __lst.Add(new Option() { Key = "STORE", Title = Lang.txtTransferCard });
+            __lst.Add(new Option() { Key = "GAMBLERS", Title = Lang.txtPlayer });
+            __lst.Add(new Option() { Key = "SHARE", Title = Lang.txtShareholder });
+            __lst.Add(new Option() { Key = "SEC_SHARE", Title = Lang.global_txtShareS2 });
+            __lst.Add(new Option() { Key = "CREDIT_GAMBLERS", Title = Lang.txtCreditPlayer });
+            __lst.Add(new Option() { Key = "CREDIT_AGENT", Title = Lang.txtCreditAgent });
+            __lst.Add(new Option() { Key = "SEC_GAMBLERS", Title = Lang.txtSecoundlineplayer });
+            __lst.Add(new Option() { Key = "SEC_AGENT", Title = Lang.txtSecoundlineAgent });
+            __lst.Add(new Option() { Key = "SEC_CREDIT_GAMBLERS", Title = Lang.txtSecoundlineCreditplayer });
+            __lst.Add(new Option() { Key = "SEC_CREDIT_AGENT", Title = Lang.txtSecoundlineCreditAgent });
 
             __lstAll.Add(new Option() { Key = string.Empty, Title = Lang.global_txtAll });
             __lstAll.AddRange(__lst);
