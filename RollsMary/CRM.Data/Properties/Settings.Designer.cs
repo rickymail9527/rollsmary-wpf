@@ -87,5 +87,16 @@ namespace CRM.Data.Properties {
                 return ((string)(this["IMConnectionString"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=gz-pwa\\sql2016;Initial Catalog=CRM_IM_Doc;Persist Security Info=True;" +
+            "User ID=crmSA")]
+        public string CRM_IM_DocConnectionString {
+            get {
+                return ((string)(this["CRM_IM_DocConnectionString"]));
+            }
+        }
     }
 }

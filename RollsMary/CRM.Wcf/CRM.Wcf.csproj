@@ -268,12 +268,14 @@
     <Compile Include="ResponseModels\Global\BaseListRp.cs" />
     <Compile Include="ResponseModels\Global\BaseRp.cs" />
     <Compile Include="ResponseModels\IM\EditMessageRp.cs" />
+    <Compile Include="ResponseModels\IM\GetChatFilesRp.cs" />
     <Compile Include="ResponseModels\IM\GetLastMessageInChatRoomRp.cs" />
     <Compile Include="ResponseModels\IM\GetMessageHistoryInChatRoomRp.cs" />
     <Compile Include="ResponseModels\IM\GetUnreadMessageCountRp.cs" />
     <Compile Include="ResponseModels\IM\GetUserLstForIM_Rp.cs" />
     <Compile Include="ResponseModels\IM\GetUserReadMessageRp.cs" />
     <Compile Include="ResponseModels\IM\GetUserRoomRp.cs" />
+    <Compile Include="ResponseModels\IM\SetChatFilesRp.cs" />
     <Compile Include="ResponseModels\IM\SetUserReadMessageRp.cs" />
     <Compile Include="ResponseModels\Inventory\ActionInventoryStockAdjustmentRp.cs" />
     <Compile Include="ResponseModels\Inventory\ActionInventoryStockMovementRp.cs" />
