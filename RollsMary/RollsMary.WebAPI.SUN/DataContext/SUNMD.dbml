@@ -668,6 +668,7 @@
       <Column Name="wStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wStatusName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
       <Column Name="wTheme" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wUpdBy" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />

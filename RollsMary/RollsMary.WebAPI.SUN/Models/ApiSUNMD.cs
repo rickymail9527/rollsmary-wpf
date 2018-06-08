@@ -1680,6 +1680,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wAgentType { get; set; }
         [JsonProperty(PropertyName = "theme")]
         public string wTheme { get; set; }
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
         [JsonProperty(PropertyName = "itemList")]
         public List<CategoryItemModel> wCategoryList { get; set; }
         [JsonProperty(PropertyName = "type")]
