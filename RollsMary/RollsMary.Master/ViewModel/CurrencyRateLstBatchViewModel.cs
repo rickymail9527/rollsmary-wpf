@@ -404,7 +404,7 @@ namespace RollsMary.Master.ViewModel {
                 List<GetCurrencyRateResult> UpdateData = new List<GetCurrencyRateResult>(CurrencyRateDataList.GetChangeOnIgnore(ignoreAttribute));
                 foreach (GetCurrencyRateResult item in UpdateData) {
 
-                    if (string.IsNullOrEmpty(item.wCurrCode) || string.IsNullOrEmpty(item.wToCurrCode) || item.wFxRate == 0 || item.wFxRateDivide == 0 || item.wCurrCode == item.wToCurrCode) {
+                    if (string.IsNullOrEmpty(item.wCurrCode) || string.IsNullOrEmpty(item.wToCurrCode) || item.wFxRate == 0 || item.wFxRateDivide == 0) {
                         ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
                         return;
                     }
