@@ -49,8 +49,7 @@ namespace RollsMary.Marketing.ViewModel {
                 AllMDAgentList_MDD_V2Data = ParamIn.bData as ObservableCollection<GetMDAgentList_MDD_V2Result>;
 
                 MDAgentList_MDD_V2Data = AllMDAgentList_MDD_V2Data.Where(a => a.wAgentCodeIn == ParamIn.bAgentCodeIn).FirstOrDefault();
-
-                if (!string.IsNullOrEmpty(MDAgentList_MDD_V2Data.wAgentType)) MDAgentList_MDD_V2Data.wAgentType_Display = AgentTypeOptLst.Options.Where(a => a.Key == MDAgentList_MDD_V2Data.wAgentType).Select(a=>a.Title).FirstOrDefault(); // MDAgentList_MDD_V2Data.wAgentType_Display;
+                MDAgentList_MDD_V2Data.wAgentType_Display = MDAgentList_MDD_V2Data.wAgentType;
                 if (!string.IsNullOrEmpty(MDAgentList_MDD_V2Data.wLang1)) MDAgentList_MDD_V2Data.wLang1_Display = LangOpLst.Options.Where(a => a.Key == MDAgentList_MDD_V2Data.wLang1).Select(a => a.Title).FirstOrDefault(); ;
                 MDAgentList_MDD_V2Data.wSex1_Display = SexOptLst.Options.Where(a => a.Key == MDAgentList_MDD_V2Data.wSex.ToString()).Select(a => a.Title).FirstOrDefault();
                 MDAgentList_MDD_V2Data.wInOutPeriod_Display =  MDAgentList_MDD_V2Data.wInOutPeriod + Lang.txtday;
