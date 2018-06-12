@@ -8,7 +8,6 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -73,6 +72,9 @@ namespace RollsMary.Agent.ViewModel {
             RightBarClickCommand = new RelayCommand(OnRightBarClickCommand);
             TopBarClickCommand = new RelayCommand(OnTopBarClickCommand);
             SwitchPageCommand = new RelayCommand(OnSwitchPageCommand);
+
+            DefaultExpandCRMBar = !Check_RoleFunction("VIEW", "CRMDASH_DEFAULTEXPANDBAR");
+            __showCRMRightBar = __showCRMTopBar = (LoginInfo.wLineGrp == "" && DefaultExpandCRMBar ? true : false);
         }
 
         #region commands
@@ -92,10 +94,10 @@ namespace RollsMary.Agent.ViewModel {
         private bool __showCRMBar = (LoginInfo.wLineGrp == "" ? true : false);
         public bool ShowCRMBar { get { return !string.IsNullOrEmpty(SysInfo.mSysTable.Where(x => x.wItemCode == "IS_CRM_BAR_V2" && x.wType == "SYS" && x.wValue == "Y").Select(s => s.wValue).FirstOrDefault() ?? "") && __showCRMBar == true; } }
 
-        private bool __showCRMRightBar = (LoginInfo.wLineGrp == "" ? true : false);
+        private bool __showCRMRightBar;
         public bool ShowCRMRightBar { get { return ShowCRMBar && __showCRMRightBar; } set { Set(() => ShowCRMRightBar, ref __showCRMRightBar, value); } }
 
-        private bool __showCRMTopBar = (LoginInfo.wLineGrp == "" ? true : false);
+        private bool __showCRMTopBar;
         public bool ShowCRMTopBar { get { return ShowCRMBar && __showCRMTopBar; } set { Set(() => ShowCRMTopBar, ref __showCRMTopBar, value); } }
 
         //CRM URL
@@ -110,6 +112,12 @@ namespace RollsMary.Agent.ViewModel {
 
 
         private string __CRM_RightBarURL;
+
+        private bool __loadCRMAfterExpandRightBar = false;
+
+        private bool __loadCRMAfterExpandTopBar = false;
+
+        private static bool DefaultExpandCRMBar;
 
         public string CRM_RightBarURL {
             get { return __CRM_RightBarURL; }
@@ -315,6 +323,13 @@ namespace RollsMary.Agent.ViewModel {
             } else {
                 ShowCRMRightBar = !ShowCRMRightBar;
             }
+
+            if (__crmBarV2_OnOff && __loadCRMAfterExpandRightBar) {
+                UcCRMRightBarVM.UpdatePageAgentCodeIn(__PageAgentCodeIn);
+                UpdateCRMBarAuthorized();
+                new Task(() => { UcCRMRightBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn); }).Start();
+                __loadCRMAfterExpandRightBar = false;
+            }
         }
 
         private void OnTopBarClickCommand() {
@@ -326,6 +341,13 @@ namespace RollsMary.Agent.ViewModel {
                 }
             } else {
                 ShowCRMTopBar = !ShowCRMTopBar;
+            }
+
+            if (__crmBarV2_OnOff && __loadCRMAfterExpandRightBar) {
+                UcCRMRightBarVM.UpdatePageAgentCodeIn(__PageAgentCodeIn);
+                UpdateCRMBarAuthorized();
+                new Task(() => { UcCRMTopBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn); }).Start();
+                __loadCRMAfterExpandTopBar = false;
             }
         }
 
@@ -363,9 +385,13 @@ namespace RollsMary.Agent.ViewModel {
 
             if (ShowAgentSummary) { LoadAgentSummary(); } else { LoadCRMDashboard(); }
 
+            if (!DefaultExpandCRMBar) {
+                __loadCRMAfterExpandRightBar = true;
+                __loadCRMAfterExpandTopBar = true;
+            }
 
             //Load Bar
-            if (__crmBarV2_OnOff) {
+            if (__crmBarV2_OnOff && DefaultExpandCRMBar) {
                 UcCRMRightBarVM.UpdatePageAgentCodeIn(__PageAgentCodeIn);
                 UpdateCRMBarAuthorized();
                 new Task(() => { UcCRMTopBarVM.LoadAgentCRMBar(GetAgentSummaryRt.pAgentCodeIn); }).Start();
