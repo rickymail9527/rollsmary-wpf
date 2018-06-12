@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows.Documents;
 
 namespace RollsMary.Share.IM.Service {
     public class XMPPChatService {
@@ -20,10 +21,10 @@ namespace RollsMary.Share.IM.Service {
         /// 收到群组讯息时
         /// </summary>
         public event Action<Model.User, string, string, string[], DateTime> NewGroupChatMessage;
-        /// <summary>
-        /// 收到群组图片时
-        /// </summary>
-        public event Action<Model.User, string, string, string[], DateTime> NewGroupChatImage;
+        ///// <summary>
+        ///// 收到群组图片时
+        ///// </summary>
+        //public event Action<Model.User, string, string, FlowDocument, DateTime> NewGroupChatImage;
         /// <summary>
         /// 新用户进入群组时
         /// </summary>
@@ -436,9 +437,7 @@ namespace RollsMary.Share.IM.Service {
                 var userid = "";
                 var name = "";
                 ProccessMessage(msg.From.Resource, ref dept, ref userid, ref name);
-                //if (msg.stanza != null && msg.stanza.Contains("jabber:x:data")) {
-                //    IMChatMessage += Lang.txtPhoto_IM;
-                //}
+
                 //image existed
                 if (msg.HasTag(typeof(agsXMPP.protocol.x.data.Data))) {
                     var e = msg.SelectSingleElement(typeof(agsXMPP.protocol.x.data.Data));
@@ -476,6 +475,10 @@ namespace RollsMary.Share.IM.Service {
                     Dept = dept
                 }, msg.Body, msg.XDelay != null ? msg.XDelay.Stamp : DateTime.Now);
             }
+        }
+
+        public string ProccessRichMessage(FlowDocument flowDocument) {
+            return new TextRange(flowDocument.ContentStart, flowDocument.ContentEnd).Text;
         }
 
         public void ProccessMessage(string resource, ref string dept, ref string userid, ref string name) {

@@ -79,11 +79,29 @@ namespace RollsMary.Share.IM.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 複製.
+        /// </summary>
+        public static string txtCopy {
+            get {
+                return ResourceManager.GetString("txtCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to [圖片].
         /// </summary>
         public static string txtPhoto_IM {
             get {
                 return ResourceManager.GetString("txtPhoto_IM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 引用.
+        /// </summary>
+        public static string txtRef {
+            get {
+                return ResourceManager.GetString("txtRef", resourceCulture);
             }
         }
     }
