@@ -1570,6 +1570,7 @@
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeTranListRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeTranV2LstRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAnyTranRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentAuthAccessLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCapitalRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentFollowHistory.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCardInfoRt.cs" />
@@ -1663,6 +1664,7 @@
     <Compile Include="RequestModels\Agent\GetTeamList_AgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetTeamMemberList_AgentRt.cs" />
     <Compile Include="RequestModels\Agent\ProcessAgentTypeImportRt.cs" />
+    <Compile Include="RequestModels\Agent\SetAgentAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentContactMethodRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentContactRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentFollowInfoRt.cs" />

@@ -1118,5 +1118,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowHistory")]
         GetAgentFollowHistoryRp GetAgentFollowHistory(GetAgentFollowHistoryRt pRt);
 
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAuthAccessLst")]
+        GetAgentAuthAccessLstRp GetAgentAuthAccessLst(GetAgentAuthAccessLstRt pRt);
+
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAgentAuthAccess")]
+        ResponseModels.SetBaseRp SetAgentAuthAccess(SetAgentAuthAccessRt pRt);
+
     }
 }

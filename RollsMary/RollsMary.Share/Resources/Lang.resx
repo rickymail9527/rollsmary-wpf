@@ -13244,7 +13244,7 @@
   </data>
   <data name="typeCOUNTER_Core1" xml:space="preserve">
     <value>服務櫃台資料管理</value>
-  </data>  
+  </data>
   <data name="typeCREDITCONTROLLSTV2_Core" xml:space="preserve">
     <value>信貸監控V2</value>
   </data>
@@ -27409,7 +27409,7 @@
   <data name="txtPosOutOfRange" xml:space="preserve">
     <value>坐標超出範圍</value>
   </data>
-    <data name="btnGetAgentMDInfo" xml:space="preserve">
+  <data name="btnGetAgentMDInfo" xml:space="preserve">
     <value>獲取戶口背景資料</value>
   </data>
   <data name="msgAgentMDHasReportWithSameIDNo" xml:space="preserve">
@@ -27463,17 +27463,14 @@
   <data name="txtThisMonthReturnMCommission" xml:space="preserve">
     <value>本月回M數</value>
   </data>
-   <data name="txtThisMonthTotalReturnMCommission" xml:space="preserve">
+  <data name="txtThisMonthTotalReturnMCommission" xml:space="preserve">
     <value>本月總M數</value>
   </data>
- <data name="txtThisMonthTotalReturnMCommissionRate" xml:space="preserve">
+  <data name="txtThisMonthTotalReturnMCommissionRate" xml:space="preserve">
     <value>本月回M率</value>
   </data>
   <data name="txtSearchUsr" xml:space="preserve">
     <value>員工搜尋</value>
-  </data>
-  <data name="txtAgentFollow_StaffID" xml:space="preserve">
-    <value>跟進同事員工號碼</value>
   </data>
   <data name="txtAgentFollow_StaffID" xml:space="preserve">
     <value>跟進同事員工號碼</value>
@@ -27499,7 +27496,7 @@
   <data name="wRollingThisLastMonth" xml:space="preserve">
     <value>轉碼 (本月 | 上月)</value>
   </data>
- <data name="txtTotalInterest" xml:space="preserve">
+  <data name="txtTotalInterest" xml:space="preserve">
     <value>總利息</value>
   </data>
   <data name="txtChangeAppointDinnerInfo" xml:space="preserve">
@@ -27514,16 +27511,12 @@
   <data name="txt_msgAgentNotInList" xml:space="preserve">
     <value>AGENT不在列表中</value>
   </data>
- <data name="typeUCAGENTAPPOINTDINNER_Core" xml:space="preserve">
+  <data name="typeUCAGENTAPPOINTDINNER_Core" xml:space="preserve">
     <value>修改指定飯局資料</value>
-  </data>
-  <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
-    <value>VIP跟進人員批量編輯</value>
   </data>
   <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
     <value>VIP跟進人員批量管理</value>
   </data>
-
   <data name="txtNonCurMthReturnMCommission" xml:space="preserve">
     <value>非當月已回M佣金</value>
   </data>
@@ -27547,5 +27540,35 @@
   </data>
   <data name="msgEndTimeSmallerThanStartTime" xml:space="preserve">
     <value>離場時間不能早於開場時間</value>
+  </data>
+  <data name="txtPersonalAuth" xml:space="preserve">
+    <value>個人授權</value>
+  </data>
+  <data name="txtAu_Boat" xml:space="preserve">
+    <value>船</value>
+  </data>
+  <data name="txtAu_Charged_Car" xml:space="preserve">
+    <value>收費車</value>
+  </data>
+  <data name="txtAu_Free_Car" xml:space="preserve">
+    <value>免費車</value>
+  </data>
+  <data name="txtAu_Place_Expense_Cate_F" xml:space="preserve">
+    <value>場面食單</value>
+  </data>
+  <data name="txtAu_Signthe_Bill" xml:space="preserve">
+    <value>餐廳簽單</value>
+  </data>
+  <data name="txtAu_Sun_Trip" xml:space="preserve">
+    <value>是否連續sun-trip</value>
+  </data>
+  <data name="txtAu_Yacht" xml:space="preserve">
+    <value>遊艇</value>
+  </data>
+  <data name="txtCageAuth" xml:space="preserve">
+    <value>賬房授權</value>
+  </data>
+  <data name="txtExpAuth" xml:space="preserve">
+    <value>消費授權</value>
   </data>
 </root>

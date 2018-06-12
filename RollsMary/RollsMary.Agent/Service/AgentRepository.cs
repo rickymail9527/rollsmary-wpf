@@ -2980,6 +2980,29 @@ namespace RollsMary.Agent.Service {
             return _rp;
         }
 
+        public async Task<GetAgentAuthAccessLstRp> GetAgentAuthAccessLstAsync(GetAgentAuthAccessLstRt pRt) {
+            GetAgentAuthAccessLstRp _rp = new GetAgentAuthAccessLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rp = await _client.GetAgentAuthAccessLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
 
+        public async Task<SetBaseRp> SetAgentAuthAccess(SetAgentAuthAccessRt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetAgentAuthAccessAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

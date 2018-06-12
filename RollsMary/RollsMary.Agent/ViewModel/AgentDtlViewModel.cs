@@ -1029,6 +1029,21 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private AgentAuthAccessModel _agentAuthAccessResult;
+
+        public AgentAuthAccessModel AgentAuthAccessResult {
+            get {
+                if (_agentAuthAccessResult == null) {
+                    _agentAuthAccessResult = new AgentAuthAccessModel();
+                }
+                return _agentAuthAccessResult;
+            }
+            set {
+                Set(() => AgentAuthAccessResult, ref _agentAuthAccessResult, value);
+            }
+
+        }
+
 
         private ObservableCollection<GetAgentRemarkHisForAgentSummayResult> _agentRemarkHisList;
 
@@ -2932,7 +2947,8 @@ namespace RollsMary.Agent.ViewModel {
                     wBindingSunAppTel = "",
                     wStoreOutOneTimeLimitAmt = Decimal.Zero,
                     wStoreOutPeriodLimitAmt = Decimal.Zero,
-                    wSunAppTransferLimit = 1000000
+                    wSunAppTransferLimit = 1000000,
+                    wAuRemark = 'N'
                 };
                 #endregion
 
@@ -3301,6 +3317,7 @@ namespace RollsMary.Agent.ViewModel {
                         RaisePropertyChanged("VisAgentJunket");
 
                         LoadAgentExt(AgentDtlResult.wAgentCodeIn);
+                        LoadAgentAuthAccess(AgentDtlResult.wAgentCodeIn);
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
                     }
@@ -3345,8 +3362,8 @@ namespace RollsMary.Agent.ViewModel {
                             wStoreOutOneTimeLimitAmt = Decimal.Zero,
                             wStoreOutPeriodLimitAmt = Decimal.Zero,
                             wAgentTypeRemark = "EMPTY",
-                            wSunAppTransferLimit = 1000000
-
+                            wSunAppTransferLimit = 1000000,
+                            wAuRemark = 'N'
                         };
 
                         UcNationVM.StartAddressList = new AddressList {
@@ -3394,6 +3411,90 @@ namespace RollsMary.Agent.ViewModel {
                 }
             } else {
                 IsShareAgent = false;
+            }
+        }
+
+        private async void LoadAgentAuthAccess(string pAgentCodeIn) {
+            try {
+                IsBusy = true;
+                GetAgentAuthAccessLstRt _rt = new GetAgentAuthAccessLstRt() {
+                    pAgentCodeIn = pAgentCodeIn
+                };
+                GetAgentAuthAccessLstRp _rp = await _repository.GetAgentAuthAccessLstAsync(_rt);
+
+                if (_rp.msg == "OK") {
+                    if (_rp.wLst.Any()) {
+                        List<GetAgentAuthAccessLstResult> _rtnLst = _rp.wLst.ToList();
+                        
+                        foreach(GetAgentAuthAccessLstResult _temp in _rtnLst) {
+                            if (_temp.wStatus == 'A') {
+                                switch (_temp.wAuTypeCode) {
+                                    case "AU_COMM":
+                                        AgentAuthAccessResult.wAu_Comm = true;
+                                        break;
+                                    case "AU_STORE":
+                                        AgentAuthAccessResult.wAu_Store = true;
+                                        break;
+                                    case "AU_IOU":
+                                        AgentAuthAccessResult.wAu_IOU = true;
+                                        break;
+                                    case "AU_FREE_CAR":
+                                        AgentAuthAccessResult.wAu_Free_Car = true;
+                                        break;
+                                    case "AU_CHARGED_CAR":
+                                        AgentAuthAccessResult.wAu_Charged_Car = true;
+                                        break;
+                                    case "AU_PLACE_EXPENSE_CATE_F":
+                                        AgentAuthAccessResult.wAu_Place_Expense_Cate_F = true;
+                                        break;
+                                    case "AU_SIGNTHE_BILL":
+                                        AgentAuthAccessResult.wAu_Signthe_Bill = true;
+                                        break;
+                                    case "AU_ROOM":
+                                        AgentAuthAccessResult.wAu_Room = true;
+                                        break;
+                                    case "AU_BOAT":
+                                        AgentAuthAccessResult.wAu_Boat = true;
+                                        break;
+                                    case "AU_TICKET":
+                                        AgentAuthAccessResult.wAu_Ticket = true;
+                                        break;
+                                    case "AU_FLIGHT":
+                                        AgentAuthAccessResult.wAu_Flight = true;
+                                        break;
+                                    case "AU_SHOW_TICKET":
+                                        AgentAuthAccessResult.wAu_Show_Ticket = true;
+                                        break;
+                                    case "AU_CHECKIN_BOOKING":
+                                        AgentAuthAccessResult.wAu_Checkin_Booking = true;
+                                        break;
+                                    case "AU_PRIVATE_PLANE_BOOKING":
+                                        AgentAuthAccessResult.wAu_Private_Plane_Booking = true;
+                                        break;
+                                    case "AU_VISA":
+                                        AgentAuthAccessResult.wAu_Visa = true;
+                                        break;
+                                    case "AU_SHOPPING":
+                                        AgentAuthAccessResult.wAu_Shopping = true;
+                                        break;
+                                    case "AU_YACHT":
+                                        AgentAuthAccessResult.wAu_Yacht = true;
+                                        break;
+                                    case "AU_SUN_TRIP":
+                                        AgentAuthAccessResult.wAu_Sun_Trip = true;
+                                        break;
+                                }
+                            }
+
+                        }
+                    } 
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            } finally {
+                IsBusy = false;
             }
         }
 
@@ -3962,6 +4063,7 @@ namespace RollsMary.Agent.ViewModel {
                             }
                         }
 
+
                         List<GetAgentExtByAgentCodeInResult> _tempResult = new List<GetAgentExtByAgentCodeInResult>();
                         //New mAgentExt model
                         if (AgentExtResult == null) {
@@ -3974,7 +4076,8 @@ namespace RollsMary.Agent.ViewModel {
                                     wMarketLevelType = "EMPTY",
                                     wBindingSunAppTel = "",
                                     wStoreOutOneTimeLimitAmt = Decimal.Zero,
-                                    wStoreOutPeriodLimitAmt = Decimal.Zero
+                                    wStoreOutPeriodLimitAmt = Decimal.Zero,
+                                    wAuRemark = 'N'
                                 };
                             }
                         }
@@ -4021,9 +4124,172 @@ namespace RollsMary.Agent.ViewModel {
                             SetAgentExtRt _rt = new SetAgentExtRt() { pData = _tempResult.ToArray(), bActionType = _actionType, bMainCompNo = LoginInfo.wCompMainNo };
                             string _msg = await _repository.SetAgentExt(_rt);
                             if (_msg == "OK") {
-                                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                                base.Run_CloseCommand(PopupResultType.Success);
-                                Set_CommandEnable(CommandLst.SaveCommand, true);
+                                if (AgentDtlResult.wType == "AUTH") {
+                                    //2018-06-11 OP#19652 授權人授權項目修改
+                                    List<GetAgentAuthAccessLstResult> _tempAgentAuthAccessLstResult = new List<GetAgentAuthAccessLstResult>();
+                                    string _agentCodeIn = _rtn.wResult.RowID.ToString();
+                                    long _updBy = base.UpdateUserRid ?? 0;
+                                    DateTime _updDt = DateTime.UtcNow.AddHours(8);
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_COMM",
+                                        wStatus = AgentAuthAccessResult.wAu_Comm ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_STORE",
+                                        wStatus = AgentAuthAccessResult.wAu_Store ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_IOU",
+                                        wStatus = AgentAuthAccessResult.wAu_IOU ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_FREE_CAR",
+                                        wStatus = AgentAuthAccessResult.wAu_Free_Car ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_CHARGED_CAR",
+                                        wStatus = AgentAuthAccessResult.wAu_Charged_Car ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_PLACE_EXPENSE_CATE_F",
+                                        wStatus = AgentAuthAccessResult.wAu_Place_Expense_Cate_F ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_SIGNTHE_BILL",
+                                        wStatus = AgentAuthAccessResult.wAu_Signthe_Bill ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_ROOM",
+                                        wStatus = AgentAuthAccessResult.wAu_Room ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_BOAT",
+                                        wStatus = AgentAuthAccessResult.wAu_Boat ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_TICKET",
+                                        wStatus = AgentAuthAccessResult.wAu_Ticket ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_FLIGHT",
+                                        wStatus = AgentAuthAccessResult.wAu_Flight ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_SHOW_TICKET",
+                                        wStatus = AgentAuthAccessResult.wAu_Show_Ticket ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_CHECKIN_BOOKING",
+                                        wStatus = AgentAuthAccessResult.wAu_Checkin_Booking ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_PRIVATE_PLANE_BOOKING",
+                                        wStatus = AgentAuthAccessResult.wAu_Private_Plane_Booking ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_VISA",
+                                        wStatus = AgentAuthAccessResult.wAu_Visa ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_SHOPPING",
+                                        wStatus = AgentAuthAccessResult.wAu_Shopping ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_YACHT",
+                                        wStatus = AgentAuthAccessResult.wAu_Yacht ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
+                                        wAgentCodeIn = _agentCodeIn,
+                                        wAuTypeCode = "AU_SUN_TRIP",
+                                        wStatus = AgentAuthAccessResult.wAu_Sun_Trip ? 'A' : 'T',
+                                        wUpdBy = _updBy,
+                                        wUpdDt = _updDt
+                                    });
+
+                                    SetAgentAuthAccessRt _tempRt = new SetAgentAuthAccessRt() { pData = _tempAgentAuthAccessLstResult.ToArray(), bMainCompNo = LoginInfo.wCompMainNo };
+                                    SetBaseRp _tempRp = await _repository.SetAgentAuthAccess(_tempRt);
+                                    if (_tempRp.msg == "OK") {
+                                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                                        base.Run_CloseCommand(PopupResultType.Success);
+                                        Set_CommandEnable(CommandLst.SaveCommand, true);
+
+                                    } else {
+                                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _tempRp.msg);
+                                    }
+                                } else {
+                                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                                    base.Run_CloseCommand(PopupResultType.Success);
+                                    Set_CommandEnable(CommandLst.SaveCommand, true);
+                                }
+                                
                             } else {
                                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _msg);
                             }
@@ -4035,6 +4301,7 @@ namespace RollsMary.Agent.ViewModel {
                             Set_CommandEnable(CommandLst.SaveCommand, true);
                         }
 
+                        
                         //var _result = true;
                         //// Add Photo
                         //if (_rtn.wResult != null) {
