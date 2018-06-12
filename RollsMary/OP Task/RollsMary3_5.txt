@@ -1,3 +1,17 @@
+2018-0612 1532
+spa.SetCounterBalAudit_Offline_Sync
+spa.SetCounterBalDtl_Offline_Sync
+spa.SetCounterBalV3_Offline_Sync
+spa.SetCustWinLossRemark_Offline_Sync
+spa.SetRolling_Offline_Sync
+spa.SetShiftCut_PLACE_Offline_Sync
+spa.SetSwitchCompShift_Offline_Sync
+spa.SetTransferCentre_Offline_Sync
+spa.SetWinLoss_PLACE_Offline_Sync
+
+2018-0608 1837
+spq.GetOfflineOALst
+
 2018-0608 1752
 dbo.eOfflineFailedOA
 spa.SetOfflineFailedOA

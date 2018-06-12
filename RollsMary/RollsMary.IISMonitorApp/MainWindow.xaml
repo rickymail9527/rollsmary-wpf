@@ -1,0 +1,192 @@
+﻿<Window
+    x:Class="RollsMary.IISMonitorApp.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.IISMonitorApp"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="{Binding AppTitle}"
+    Width="1800"
+    DataContext="{Binding Main, Source={StaticResource Locator}}"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <DockPanel LastChildFill="True">
+        <DockPanel.Resources>
+            <convert:ParamMatchToVisibilityConverter x:Key="ParamMatchToVisibilityConverter" />
+            <DataTemplate x:Key="Template_ConnectionStatus">
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse
+                        Width="15"
+                        Height="15"
+                        Visibility="{Binding wIsOnline, Mode=TwoWay, Converter={StaticResource ParamMatchToVisibilityConverter}, ConverterParameter='Y'}">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Offset="0.0" Color="#FFDFFFD7" />
+                                <GradientStop Offset="0.4" Color="#FF66FF66" />
+                                <GradientStop Offset="0.7" Color="#FF2DBB03" />
+                                <GradientStop Offset="1" Color="#FF168D16" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Ellipse
+                        Width="15"
+                        Height="15"
+                        Visibility="{Binding wIsOnline, Mode=TwoWay, Converter={StaticResource ParamMatchToVisibilityConverter}, ConverterParameter='-'}">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Offset="0.0" Color="#FFFFFFBB" />
+                                <GradientStop Offset="0.4" Color="#FFFFFF00" />
+                                <GradientStop Offset="0.7" Color="#FFFFD700" />
+                                <GradientStop Offset="1" Color="#FFB8860B" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Ellipse
+                        Width="15"
+                        Height="15"
+                        Visibility="{Binding wIsOnline, Mode=TwoWay, Converter={StaticResource ParamMatchToVisibilityConverter}, ConverterParameter='N'}">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Offset="0.0" Color="#FFFFE5E5" />
+                                <GradientStop Offset="0.4" Color="#FFFF3300" />
+                                <GradientStop Offset="0.7" Color="#FFFF0000" />
+                                <GradientStop Offset="1" Color="#FFB62500" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                </StackPanel>
+            </DataTemplate>
+        </DockPanel.Resources>
+
+        <DockPanel
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            LastChildFill="True">
+            <ListView
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                DockPanel.Dock="Left"
+                ItemsSource="{Binding LstIISSlaveResult, Mode=TwoWay}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                SelectedIndex="{Binding SelectedIndex}"
+                SelectedItem="{Binding SelectedRollTran}"
+                SelectionMode="Single">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn DisplayMemberBinding="{Binding wAddress}" Header="{x:Static lang:Lang.txtIPAddress}" />
+                        <GridViewColumn CellTemplate="{StaticResource Template_ConnectionStatus}" Header="{x:Static lang:Lang.txtStatus}" />
+                        <GridViewColumn
+                            Width="150"
+                            DisplayMemberBinding="{Binding wLastCheckDateTime, Mode=TwoWay}"
+                            Header="{x:Static lang:Lang.txtLastCheckOfflineDateTime}" />
+                        <GridViewColumn
+                            Width="150"
+                            DisplayMemberBinding="{Binding wLastOfflineDateTime, Mode=TwoWay}"
+                            Header="{x:Static lang:Lang.txtLastOfflineDateTime}" />
+                        <GridViewColumn
+                            Width="150"
+                            DisplayMemberBinding="{Binding Path=OfflineTranBatchData.RowID, Mode=TwoWay}"
+                            Header="{x:Static lang:Lang.txtOfflineBatchRID}" />
+                        <GridViewColumn
+                            Width="150"
+                            DisplayMemberBinding="{Binding Path=OfflineTranBatchData.wOfflineDateTime, Mode=TwoWay}"
+                            Header="{x:Static lang:Lang.txtOfflineDateTime}" />
+                        <GridViewColumn
+                            Width="150"
+                            DisplayMemberBinding="{Binding Path=OfflineTranBatchData.wStartSyncDateTime, Mode=TwoWay}"
+                            Header="{x:Static lang:Lang.txtStartSyncOfflineDateTime}" />
+                        <GridViewColumn
+                            Width="150"
+                            DisplayMemberBinding="{Binding Path=OfflineTranBatchData.wLastSyncDateTime, Mode=TwoWay}"
+                            Header="{x:Static lang:Lang.txtLastSyncOfflineDateTime}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wOfflineTranCnt, Mode=TwoWay}" Header="{x:Static lang:Lang.txtOfflineTranCnt}" />
+                    </GridView>
+                </ListView.View>
+            </ListView>
+            <ContentControl
+                Content="{Binding SelectedRollTran, Mode=TwoWay}"
+                DockPanel.Dock="Right"
+                Visibility="{Binding IsShowSelectedRollTran, Converter={convert:ValueToVisibilityConverter}}">
+                <ContentControl.ContentTemplate>
+                    <DataTemplate>
+                        <DockPanel Visibility="{Binding wIsOnline, Mode=TwoWay, Converter={convert:ValueToVisibilityConverter IsInverse=True}}">
+                            <StackPanel DockPanel.Dock="Top">
+                                <DockPanel>
+                                    <TextBlock
+                                        HorizontalAlignment="Left"
+                                        DockPanel.Dock="Left"
+                                        Text="{x:Static lang:Lang.txtOfflineOA}" />
+                                    <Button
+                                        HorizontalAlignment="Right"
+                                        Command="{Binding Path=DataContext.RetryCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"
+                                        CommandParameter="{Binding}"
+                                        Content="{x:Static lang:Lang.txtRetry}"
+                                        DockPanel.Dock="Right"
+                                        Visibility="{Binding IsFailedExecution, Converter={convert:ValueToVisibilityConverter}}" />
+                                </DockPanel>
+                                <ListView
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    ItemsSource="{Binding LstOfflineOALstResult}">
+                                    <ListView.View>
+                                        <GridView>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wOARefNo}" Header="{x:Static lang:Lang.txtOARefNo}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.global_txtRefNo}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wStatus}" Header="{x:Static lang:Lang.txtOfflineSyncStatus}" />
+                                        </GridView>
+                                    </ListView.View>
+                                </ListView>
+                            </StackPanel>
+                            <StackPanel Margin="0,5" DockPanel.Dock="Top">
+                                <TextBlock HorizontalAlignment="Left" Text="{x:Static lang:Lang.txtOfflineTran}" />
+                                <ListView
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    ItemsSource="{Binding LstOfflineTranLstResult, Mode=TwoWay}">
+                                    <ListView.View>
+                                        <GridView>
+                                            <GridViewColumn DisplayMemberBinding="{Binding wSeq}" Header="{x:Static lang:Lang.wSeqNo}" />
+                                            <GridViewColumn
+                                                Width="150"
+                                                DisplayMemberBinding="{Binding wType}"
+                                                Header="{x:Static lang:Lang.txtOfflineType}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wDtlType}" Header="{x:Static lang:Lang.txtOfflineTask}" />
+                                            <GridViewColumn
+                                                Width="150"
+                                                DisplayMemberBinding="{Binding wCurDateTime}"
+                                                Header="{x:Static lang:Lang.txtOfflineDateTime}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wDtlStatus, Mode=TwoWay}" Header="{x:Static lang:Lang.txtOfflineSyncStatus}" />
+                                            <GridViewColumn
+                                                Width="150"
+                                                DisplayMemberBinding="{Binding wStartDateTime}"
+                                                Header="{x:Static lang:Lang.global_txtStartTime}" />
+                                            <GridViewColumn
+                                                Width="150"
+                                                DisplayMemberBinding="{Binding wEndDateTime}"
+                                                Header="{x:Static lang:Lang.global_txtEndTime}" />
+                                        </GridView>
+                                    </ListView.View>
+                                </ListView>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Bottom" DockPanel.Dock="Bottom">
+                                <TextBlock HorizontalAlignment="Left" Text="Output" />
+                                <TextBox
+                                    Height="300"
+                                    Background="Black"
+                                    Foreground="White"
+                                    HorizontalScrollBarVisibility="Disabled"
+                                    IsReadOnly="True"
+                                    Text="{Binding Output, Mode=TwoWay}"
+                                    VerticalScrollBarVisibility="Visible" />
+                            </StackPanel>
+                        </DockPanel>
+                    </DataTemplate>
+                </ContentControl.ContentTemplate>
+            </ContentControl>
+        </DockPanel>
+    </DockPanel>
+</Window>
