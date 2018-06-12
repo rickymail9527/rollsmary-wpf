@@ -94,3 +94,4 @@ RollsMary/RollsMary.Data/DBConfigForAll.config__
 DBConfigForAll.config
 DBConfigForAllUAT.config
 DBConfigForAllLive.config
+/RollsMary/RollsMary.Data/DataContext

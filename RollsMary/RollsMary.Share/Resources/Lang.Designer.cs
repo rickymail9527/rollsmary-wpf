@@ -58073,6 +58073,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 預設收起曲尺.
+        /// </summary>
+        public static string typeCRMDASH_DEFAULTEXPANDBAR_Core {
+            get {
+                return ResourceManager.GetString("typeCRMDASH_DEFAULTEXPANDBAR_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to CRM Dashboard.
         /// </summary>
         public static string typeCRMDASHBOARD_Core {
