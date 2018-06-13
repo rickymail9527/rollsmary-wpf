@@ -3,6 +3,7 @@ using GalaSoft.MvvmLight.Threading;
 using Microsoft.Win32;
 using RollsMary.Share.IM.Helper;
 using RollsMary.Share.IM.Model;
+using RollsMary.Share.IM.Resources;
 using RollsMary.Share.IM.Service;
 using System;
 using System.Collections.Generic;
@@ -120,14 +121,6 @@ namespace RollsMary.Share.IM.ViewModel {
                 var bmp = new BitmapImage(new Uri("file:///" + fileNames[0].Replace("\\", "/")));
                 Photo = bmp;
             }
-
-            ////if (Photo != null) {
-            ////    BlockUIContainer bc = new BlockUIContainer();
-            ////    var image = new System.Windows.Controls.Image();
-            ////    image.Source = Photo;
-            ////    bc.Child = image;
-            ////    InputDocument.Blocks.Add(bc);
-            ////}
         }
 
         public void Window_DragEnter(object sender, DragEventArgs e) {
@@ -202,17 +195,23 @@ namespace RollsMary.Share.IM.ViewModel {
         }
 
         public void SendMessage(string message) {
+            if (__xmpp.IsSessionConflict) {
+                MessageBox.Show(Lang.msgSessionConflict);
+                return;
+            }
             if (Photo != null) {
                 byte[] data;
-                //string img64Str;
                 JpegBitmapEncoder encoder = new JpegBitmapEncoder();
                 encoder.Frames.Add(BitmapFrame.Create(Photo));
+
                 using (MemoryStream ms = new MemoryStream()) {
                     encoder.Save(ms);
                     data = ms.ToArray();
-                    //img64Str = Convert.ToBase64String(data);
                 }
-
+                if (data.Length > 1024 * 1024) {
+                    MessageBox.Show(Lang.msgImageTooLarge);
+                    return;
+                }
                 __xmpp.SendGroupChatMessageWithFile(message, data, XMPPHelper.RoomId_Prefix + __requestNo);
                 Photo = null;
             } else {

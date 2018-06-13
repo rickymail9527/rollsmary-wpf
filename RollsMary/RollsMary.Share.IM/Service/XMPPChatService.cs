@@ -25,22 +25,22 @@ namespace RollsMary.Share.IM.Service {
         ///// 收到群组图片时
         ///// </summary>
         //public event Action<Model.User, string, string, FlowDocument, DateTime> NewGroupChatImage;
-        /// <summary>
-        /// 新用户进入群组时
-        /// </summary>
-        public event Action<Model.User> NewUserEnterRoom;
+        ///// <summary>
+        ///// 新用户进入群组时
+        ///// </summary>
+        //public event Action<Model.User> NewUserEnterRoom;
         /// <summary>
         /// 用户离开群组时
         /// </summary>
         public event Action<Model.User, string> UserLeaveRoom;
-        /// <summary>
-        /// 有邀请时
-        /// </summary>
-        public event Action<string> NewInvitation;
+        ///// <summary>
+        ///// 有邀请时
+        ///// </summary>
+        //public event Action<string> NewInvitation;
 
-        public event Action<string, int> NewUnreadMessage;
+        //public event Action<string, int> NewUnreadMessage;
 
-        //public event Action<string> OnAuthError;
+        //public event Action OnSessionConflict;
 
         private XmppClientConnection __xmppClient = null;
         private MucManager __mm = null;
@@ -50,6 +50,7 @@ namespace RollsMary.Share.IM.Service {
         private string __userid = null;
         private bool __isInRoom = false;
         private bool __isAuth = false;
+        private bool __isSessionConflict = false;
         private static XMPPChatService __instance = null;
 
         private HashSet<string> __roomInChating = new HashSet<string>();
@@ -79,6 +80,12 @@ namespace RollsMary.Share.IM.Service {
             }
         }
 
+        public bool IsSessionConflict {
+            get {
+                return __isSessionConflict && __xmppClient?.XmppConnectionState == XmppConnectionState.Disconnected;
+            }
+        }
+
         private XMPPChatService() {
             //XMPPHelper.SetLicense();
             __xmppClient = new XmppClientConnection();
@@ -96,8 +103,6 @@ namespace RollsMary.Share.IM.Service {
 
             return __instance;
         }
-
-
 
         //public Task ConnectAsync() {
         //    throw new NotImplementedException();
@@ -122,7 +127,7 @@ namespace RollsMary.Share.IM.Service {
             __xmppClient.OnAuthError += __xmppClient_OnAuthError; ;
             __xmppClient.OnError += __xmppClient_OnError; ;
             __xmppClient.OnMessage += __xmppClient_OnMessage;
-
+            __xmppClient.OnStreamError += __xmppClient_OnStreamError;
             __xmppClient.OnReadXml += __xmppClient_OnReadXml;
             __xmppClient.OnWriteXml += __xmppClient_OnWriteXml;
             __xmppClient.OnSaslStart += __xmppClient_OnSaslStart;
@@ -130,6 +135,13 @@ namespace RollsMary.Share.IM.Service {
             __xmppClient.Open();
 
             //Console.WriteLine("XMPP hashcode: " + __xmppClient.GetHashCode());
+        }
+
+        private void __xmppClient_OnStreamError(object sender, agsXMPP.Xml.Dom.Element e) {
+            //<stream:error xmlns:stream="http://etherx.jabber.org/streams"><conflict xmlns="urn:ietf:params:xml:ns:xmpp-streams" /></stream:error>
+            if (e.HasTag("conflict")) {
+                __isSessionConflict = true;
+            }
         }
 
         private void __xmppClient_OnSaslStart(object sender, agsXMPP.sasl.SaslEventArgs args) {
@@ -151,9 +163,10 @@ namespace RollsMary.Share.IM.Service {
             __xmppClient.OnAuthError -= __xmppClient_OnAuthError; ;
             __xmppClient.OnError -= __xmppClient_OnError; ;
             __xmppClient.OnMessage -= __xmppClient_OnMessage;
-
+            __xmppClient.OnStreamError -= __xmppClient_OnStreamError;
             __xmppClient.OnReadXml -= __xmppClient_OnReadXml;
             __xmppClient.OnWriteXml -= __xmppClient_OnWriteXml;
+            __xmppClient.OnSaslStart -= __xmppClient_OnSaslStart;
             __xmppClient.Close();
             __instance = null;
 
@@ -248,14 +261,6 @@ namespace RollsMary.Share.IM.Service {
             }
         }
 
-        //public void ExitChat() {
-        //    __isInRoom = false;
-        //}
-
-        //public void EnterChat() {
-        //    __isInRoom = true;
-        //}
-
         /// <summary>
         /// 单对单发信息
         /// </summary>
@@ -320,42 +325,7 @@ namespace RollsMary.Share.IM.Service {
             }
         }
 
-        public void SendGroupChatMessageWithFile(string msg, Dictionary<Guid, byte[]> dict, string roomid = null) {
-            if (roomid != null) {
-                __roomJid = XMPPHelper.GetRoomJid(roomid);
-            }
-            if (__roomJid != null) {
-                var message = new Message {
-                    Type = MessageType.groupchat,
-                    To = __roomJid,
-                    Body = msg
-                };
-                if (dict != null && dict.Count > 0) {
-                    List<eFile> files = new List<eFile>();
-                    foreach (var item in dict) {
-                        files.Add(new eFile() {
-                            wType = "PHOTO",
-                            wFileDataStreamID = item.Key,
-                            wFileData = item.Value
-                        });
-                    }
-
-                    Task.Factory.StartNew(() => {
-                        var flag = SetChatFiles(files);
-                        if (flag) {
-                            //message.AddChild(new agsXMPP.protocol.x.data.Data() { Value = id.ToString("N") });
-                            __xmppClient.Send(message);
-                        }
-                    });
-                } else {
-                    __xmppClient.Send(message);
-                }
-            }
-        }
-        //public void SendGroupChatImage(string msg, string base64Str, string roomid = null) {
-        //    if (base64Str != null && base64Str.Length > (500 * 1000)) {
-        //        throw new Exception("image too large");
-        //    }
+        //public void SendGroupChatMessageWithFile(string msg, Dictionary<Guid, byte[]> dict, string roomid = null) {
         //    if (roomid != null) {
         //        __roomJid = XMPPHelper.GetRoomJid(roomid);
         //    }
@@ -365,10 +335,26 @@ namespace RollsMary.Share.IM.Service {
         //            To = __roomJid,
         //            Body = msg
         //        };
-        //        message.AddChild(new agsXMPP.protocol.x.data.Data() { Value = base64Str });
+        //        if (dict != null && dict.Count > 0) {
+        //            List<eFile> files = new List<eFile>();
+        //            foreach (var item in dict) {
+        //                files.Add(new eFile() {
+        //                    wType = "PHOTO",
+        //                    wFileDataStreamID = item.Key,
+        //                    wFileData = item.Value
+        //                });
+        //            }
 
-        //        //agsXMPP.Factory.ElementFactory.AddElementType
-        //        __xmppClient.Send(message);
+        //            Task.Factory.StartNew(() => {
+        //                var flag = SetChatFiles(files);
+        //                if (flag) {
+        //                    //message.AddChild(new agsXMPP.protocol.x.data.Data() { Value = id.ToString("N") });
+        //                    __xmppClient.Send(message);
+        //                }
+        //            });
+        //        } else {
+        //            __xmppClient.Send(message);
+        //        }
         //    }
         //}
 
@@ -528,6 +514,7 @@ namespace RollsMary.Share.IM.Service {
 
         private void __xmppClient_OnLogin(object sender) {
             __isAuth = true;
+            __isSessionConflict = false;
         }
 
         IMChatRepository repository = new IMChatRepository();
