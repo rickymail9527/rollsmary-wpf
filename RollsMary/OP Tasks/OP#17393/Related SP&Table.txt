@@ -1,0 +1,367 @@
+--1.sp: [RollsMary].[telb].[GetSMSTelebetAgentWallet]
+		[RollsMary].[apiGet].[SCM_GetTelebet_Agent_WalletBal]
+
+--2.Insert data into mSysTable
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_SMS_TELB_AGENT_WALLET')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('IS_ENABLE_SMS_TELB_AGENT_WALLET', -- wItemCode - varchar(50)
+	         N'好E投錢包訊息On/Off', -- wDesc - nvarchar(100)
+	         N'N', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END
+
+--3. Insert data into mUsrSMSGroup
+IF NOT EXISTS(SELECT 1 FROM dbo.mUsrSMSGroup WHERE wSMSType = 'SMS_TELB_AGENT_WALLET')
+BEGIN
+ INSERT INTO dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+ VALUES  (0 ,'SMS_GRP_TELEBET' , 'SMS_TELB_AGENT_WALLET' ,'AGENT' ,N'好E投錢包' ,1)
+END
+
+
+--4. Insert data into sms template
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_TELB_AGENT_WALLET')
+BEGIN
+	INSERT INTO dbo.mSMSLexL1 (wSMSLex1Id, wTemplateType, wLang, wRecipientType, wTemplateDesc, wTemplateValue)
+	VALUES  (NULL, -- wSMSLex1Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         6, -- wRecipientType - int
+	         N'好E投錢包SMS - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'<wtxtEasyBet>
+<wLineGrpCompCName>
+<wAgentCode_Display> <wAgentCName>
+<wtxtThisTimeWallet>: <w2TranType> <wAmount> <wCurrCode>
+<wtxtRemark>: <wRemark>
+
+<wtxtWalletBal>
+<wWalletBalStr>
+
+<wtxtUpdBy>: <wUpdByCName> 
+<wtxtAuthBy>: <wAuthByCName>
+<wtxtUpdDt>: <wUpdDt>
+<w2InquiryCall>'  -- wTemplateValue - nvarchar(4000)
+	         )
+END
+
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_TELB_AGENT_WALLET')
+BEGIN
+	INSERT INTO dbo.mSMSLexL2 (wSMSLex2Id, wTemplateType, wLang, wRecipientType, wTemplateName, wPreCondition, wIfCondition, wIfTrueTemplateValue,
+	                        wIfFalseTemplateValue, wL2FunctionCall, wL3FormatCode, wPostPrependText, wPostAppendText, wRemarks, wIfTrueTemplateFunctionCall,
+	                        wIfFalseTemplateFunctionCall, wFinalTemplateFunctionCall)
+	VALUES  (NULL, -- wSMSLex2Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         6, -- wRecipientType - int
+	         'wLineGrpCompCName', -- wTemplateName - varchar(50)
+	         NULL, -- wPreCondition - nvarchar(1000)
+	         NULL, -- wIfCondition - nvarchar(1000)
+	         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	         N'AgentWallet.wLineGrpCompCName', -- wL2FunctionCall - nvarchar(500)
+	         NULL, -- wL3FormatCode - nvarchar(100)
+	         NULL, -- wPostPrependText - nvarchar(50)
+	         NULL, -- wPostAppendText - nvarchar(50)
+	         NULL, -- wRemarks - nvarchar(200)
+	         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	         ),
+			(NULL, -- wSMSLex2Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         6, -- wRecipientType - int
+	         'wAgentCode_Display', -- wTemplateName - varchar(50)
+	         NULL, -- wPreCondition - nvarchar(1000)
+	         NULL, -- wIfCondition - nvarchar(1000)
+	         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	         N'AgentWallet.wAgentCode_Display', -- wL2FunctionCall - nvarchar(500)
+	         NULL, -- wL3FormatCode - nvarchar(100)
+	         NULL, -- wPostPrependText - nvarchar(50)
+	         NULL, -- wPostAppendText - nvarchar(50)
+	         NULL, -- wRemarks - nvarchar(200)
+	         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	         ),
+			(NULL, -- wSMSLex2Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         6, -- wRecipientType - int
+	         'wAgentCName', -- wTemplateName - varchar(50)
+	         NULL, -- wPreCondition - nvarchar(1000)
+	         NULL, -- wIfCondition - nvarchar(1000)
+	         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	         N'AgentWallet.wAgentCName', -- wL2FunctionCall - nvarchar(500)
+	         NULL, -- wL3FormatCode - nvarchar(100)
+	         NULL, -- wPostPrependText - nvarchar(50)
+	         NULL, -- wPostAppendText - nvarchar(50)
+	         NULL, -- wRemarks - nvarchar(200)
+	         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	         ),
+			(NULL, -- wSMSLex2Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         6, -- wRecipientType - int
+	         'w2TranType', -- wTemplateName - varchar(50)
+	         NULL, -- wPreCondition - nvarchar(1000)
+	         N'AgentWallet.wTranType == "CS"', -- wIfCondition - nvarchar(1000)
+	         N'<wtxtTranTypeCS>', -- wIfTrueTemplateValue - nvarchar(1000)
+	         N'<wtxtTranTypeCR>', -- wIfFalseTemplateValue - nvarchar(1000)
+	         NULL, -- wL2FunctionCall - nvarchar(500)
+	         NULL, -- wL3FormatCode - nvarchar(100)
+	         NULL, -- wPostPrependText - nvarchar(50)
+	         NULL, -- wPostAppendText - nvarchar(50)
+	         NULL, -- wRemarks - nvarchar(200)
+	         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	         ),
+			(NULL, -- wSMSLex2Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         6, -- wRecipientType - int
+	         'wAmount', -- wTemplateName - varchar(50)
+	         NULL, -- wPreCondition - nvarchar(1000)
+	         NULL, -- wIfCondition - nvarchar(1000)
+	         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	         N'formatHKGAmtWithString(AgentWallet.wAmount)', -- wL2FunctionCall - nvarchar(500)
+	         NULL, -- wL3FormatCode - nvarchar(100)
+	         NULL, -- wPostPrependText - nvarchar(50)
+	         NULL, -- wPostAppendText - nvarchar(50)
+	         NULL, -- wRemarks - nvarchar(200)
+	         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	         ),
+			(NULL, -- wSMSLex2Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         6, -- wRecipientType - int
+	         'wCurrCode', -- wTemplateName - varchar(50)
+	         NULL, -- wPreCondition - nvarchar(1000)
+	         NULL, -- wIfCondition - nvarchar(1000)
+	         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	         N'AgentWallet.wCurrCode', -- wL2FunctionCall - nvarchar(500)
+	         NULL, -- wL3FormatCode - nvarchar(100)
+	         NULL, -- wPostPrependText - nvarchar(50)
+	         NULL, -- wPostAppendText - nvarchar(50)
+	         NULL, -- wRemarks - nvarchar(200)
+	         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	         ),
+			(NULL, -- wSMSLex2Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         6, -- wRecipientType - int
+	         'wRemark', -- wTemplateName - varchar(50)
+	         NULL, -- wPreCondition - nvarchar(1000)
+	         NULL, -- wIfCondition - nvarchar(1000)
+	         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	         N'AgentWallet.wRemark', -- wL2FunctionCall - nvarchar(500)
+	         NULL, -- wL3FormatCode - nvarchar(100)
+	         NULL, -- wPostPrependText - nvarchar(50)
+	         NULL, -- wPostAppendText - nvarchar(50)
+	         NULL, -- wRemarks - nvarchar(200)
+	         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	         ),
+			(NULL, -- wSMSLex2Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         6, -- wRecipientType - int
+	         'wWalletBalStr', -- wTemplateName - varchar(50)
+	         NULL, -- wPreCondition - nvarchar(1000)
+	         NULL, -- wIfCondition - nvarchar(1000)
+	         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	         N'AgentWallet.wWalletBalStr', -- wL2FunctionCall - nvarchar(500)
+	         NULL, -- wL3FormatCode - nvarchar(100)
+	         NULL, -- wPostPrependText - nvarchar(50)
+	         NULL, -- wPostAppendText - nvarchar(50)
+	         NULL, -- wRemarks - nvarchar(200)
+	         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	         ),
+			(NULL, -- wSMSLex2Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         6, -- wRecipientType - int
+	         'wUpdByCName', -- wTemplateName - varchar(50)
+	         NULL, -- wPreCondition - nvarchar(1000)
+	         NULL, -- wIfCondition - nvarchar(1000)
+	         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	         N'AgentWallet.wUpdByCName', -- wL2FunctionCall - nvarchar(500)
+	         NULL, -- wL3FormatCode - nvarchar(100)
+	         NULL, -- wPostPrependText - nvarchar(50)
+	         NULL, -- wPostAppendText - nvarchar(50)
+	         NULL, -- wRemarks - nvarchar(200)
+	         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	         ),
+			(NULL, -- wSMSLex2Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         6, -- wRecipientType - int
+	         'wAuthByCName', -- wTemplateName - varchar(50)
+	         NULL, -- wPreCondition - nvarchar(1000)
+	         NULL, -- wIfCondition - nvarchar(1000)
+	         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	         N'AgentWallet.wAuthByCName', -- wL2FunctionCall - nvarchar(500)
+	         NULL, -- wL3FormatCode - nvarchar(100)
+	         NULL, -- wPostPrependText - nvarchar(50)
+	         NULL, -- wPostAppendText - nvarchar(50)
+	         NULL, -- wRemarks - nvarchar(200)
+	         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	         ),
+			(NULL, -- wSMSLex2Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         6, -- wRecipientType - int
+	         'wUpdDt', -- wTemplateName - varchar(50)
+	         NULL, -- wPreCondition - nvarchar(1000)
+	         NULL, -- wIfCondition - nvarchar(1000)
+	         NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+	         NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+	         N'ConvertDateFormat(AgentWallet.wUpdDt,"yyyy-MM-dd HH:mm","Y")', -- wL2FunctionCall - nvarchar(500)
+	         NULL, -- wL3FormatCode - nvarchar(100)
+	         NULL, -- wPostPrependText - nvarchar(50)
+	         NULL, -- wPostAppendText - nvarchar(50)
+	         NULL, -- wRemarks - nvarchar(200)
+	         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	         ),
+			(NULL, -- wSMSLex2Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         6, -- wRecipientType - int
+	         'w2InquiryCall', -- wTemplateName - varchar(50)
+	         NULL, -- wPreCondition - nvarchar(1000)
+	         N'AgentWallet.wTranType == "CS"', -- wIfCondition - nvarchar(1000)
+	         N'<wtxtInquiryCallCS>', -- wIfTrueTemplateValue - nvarchar(1000)
+	         N'<wtxtInquiryCallCR>', -- wIfFalseTemplateValue - nvarchar(1000)
+	         NULL, -- wL2FunctionCall - nvarchar(500)
+	         NULL, -- wL3FormatCode - nvarchar(100)
+	         NULL, -- wPostPrependText - nvarchar(50)
+	         NULL, -- wPostAppendText - nvarchar(50)
+	         NULL, -- wRemarks - nvarchar(200)
+	         NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+	         NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+	         NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+	         )
+END
+
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL3 WHERE wTemplateType = 'SMS_TELB_AGENT_WALLET')
+BEGIN
+	INSERT INTO dbo.mSMSLexL3 (wSMSLex3Id, wTemplateType, wLang, wRecipientType, wTemplateName, wTemplateDesc, wValue)
+	VALUES  (NULL, -- wSMSLex3Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtEasyBet', -- wTemplateName - nvarchar(40)
+	         N'好E投 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'好E投'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtThisTimeWallet', -- wTemplateName - nvarchar(40)
+	         N'本次錢包- 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'本次錢包'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtTranTypeCS', -- wTemplateName - nvarchar(40)
+	         N'存入- 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'存入'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtTranTypeCR', -- wTemplateName - nvarchar(40)
+	         N'提取- 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'提取'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtRemark', -- wTemplateName - nvarchar(40)
+	         N'備註- 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'備註'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtWalletBal', -- wTemplateName - nvarchar(40)
+	         N'錢包結存- 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'錢包結存'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtUpdBy', -- wTemplateName - nvarchar(40)
+	         N'跟單員工- 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'跟單員工'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtAuthBy', -- wTemplateName - nvarchar(40)
+	         N'授權主管- 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'授權主管'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtUpdDt', -- wTemplateName - nvarchar(40)
+	         N'入數日期- 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'入數日期'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtInquiryCallCS', -- wTemplateName - nvarchar(40)
+	         N'存入的查詢信息- 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'(如有任何查詢,請致電聯絡我們,查詢電話: +63-2299-1989)'  -- wValue - nvarchar(3000)
+	         ),
+			(NULL, -- wSMSLex3Id - int
+	         'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+	         'zh-TW', -- wLang - varchar(10)
+	         1, -- wRecipientType - int
+	         N'txtInquiryCallCR', -- wTemplateName - nvarchar(40)
+	         N'提取的查詢信息- 繁體中文', -- wTemplateDesc - nvarchar(100)
+	         N'(如有任何查詢,請致電聯絡我們,查詢電話: +63-2299-1988)'  -- wValue - nvarchar(3000)
+	         )
+END

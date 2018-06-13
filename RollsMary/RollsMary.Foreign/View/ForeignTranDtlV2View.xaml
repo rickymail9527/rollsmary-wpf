@@ -1,0 +1,1487 @@
+﻿<local:BaseCore x:Class="RollsMary.Foreign.View.ForeignTranDtlV2View"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:optForeign="clr-namespace:RollsMary.Share.Global.OptionLst.Foreign;assembly=RollsMary.Share"
+	    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:vm="clr-namespace:RollsMary.Foreign.ViewModel"
+        xmlns:inputTookkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
+        <vm:IsEnabledV2Converter x:Key="IsEnabledV2Converter" />
+        <converter:AmountConvertor x:Key="AmountConvertor" />
+        <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+    </local:BaseCore.Resources>
+
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top">
+            <TextBlock Text="{x:Static lang:Lang.typeFOREIGNTRANDTL_Core}" Style="{StaticResource TextStyle_ModuleHeader}" />
+
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+
+                <TextBox Text="{Binding AdminAction, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="10" Height="15" Margin="10,0,0,0" Background="Transparent">
+                    <TextBox.InputBindings>
+                        <KeyBinding Key="Enter" Command="{Binding AdminActionCommand}" />
+                    </TextBox.InputBindings>
+                </TextBox>
+
+                <Button Content="{x:Static lang:Lang.txtSettle}" Command="{Binding SettleCommand}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" 
+                                    IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='btnSettle'}"/>
+            </StackPanel>
+        </DockPanel>
+
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <AdornerDecorator>
+                <DockPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                      b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+
+                    <DockPanel DockPanel.Dock="Top">
+                        <StackPanel DockPanel.Dock="Left">
+                            <Border Style="{StaticResource BorderStyle_Header}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="160" />
+                                    <ColumnDefinition Width="130" />
+                                    <ColumnDefinition Width="160" />
+                                    <ColumnDefinition Width="130" />
+                                    <ColumnDefinition Width="160" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="68" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+
+                                    <!--本金-->
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+
+                                    <!--隔線-->
+                                    <RowDefinition Height="*" />
+
+                                    <!--第二貨幣-->
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+
+                                    <!--隔線-->
+                                    <RowDefinition Height="*" />
+
+                                    <!--Remark-->
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <!--加彩-->
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+
+                                </Grid.RowDefinitions>
+                                <!--Row 0-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="0">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtForeignTourNo}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="0">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Text="{Binding ForeignTranDtlData.wForeignTourNo}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wForeignTourNo'}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="0" Grid.ColumnSpan="4">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <b:ListBoxEx ItemsSource="{x:Static optForeign:ForeignAddNewLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding ForeignTourSelect}" Visibility="{Binding TourSelectVis}" IsEnabled="False" />
+                                    </Border>
+                                </Border>
+
+
+                                <!--Row 1-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="1">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtGameSeq}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="1">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBlock Text="{Binding ForeignTranDtlData.wSeqNo}" Style="{StaticResource TextStyle_Data}" />
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="1">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wRefNo}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="1">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBlock Text="{Binding ForeignTranDtlData.wRefNo}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="1">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wGunterID}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="1">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Text="{Binding ForeignTranDtlData.wGunterID}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wGunterID'}"/>
+                                    </Border>
+                                </Border>
+
+                                <!--Row 2-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="2">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtBettingMethod}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="2">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <ComboBox ItemsSource="{x:Static opt:PlayTypeCodeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding ForeignTranDtlData.wPlayType}"
+                                              IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wPlayType'}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="2">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wUsrId}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="2">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Text="{Binding ForeignTranDtlData.wGunterLogin}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wGunterLogin'}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="2">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtLoginPassword}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="2">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Text="{Binding ForeignTranDtlData.wGunterPassword}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wGunterPassword'}"/>
+                                    </Border>
+                                </Border>
+
+                                <!--Row 3-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="3" Height="68">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtAgentCode}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="3" Grid.ColumnSpan="5" Height="68">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <uc:UcAgentView DataContext="{Binding UcAgentVM}" MaxWidth="820" VerticalAlignment="Center"
+                                        IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wAgentCodeIn'}"/>
+                                    </Border>
+                                </Border>
+
+                                <!--Row 4-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="4">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtCustName}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="4">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <uc:UcCustomerView DataContext="{Binding UcCustomerVM}"                                                        
+                                        IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCustCName'}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="4">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wTableCName}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="4">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Text="{Binding ForeignTranDtlData.wTableName}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wTableName'}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="4" Grid.ColumnSpan="2">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                    </Border>
+                                </Border>
+
+                                <!--Row 5-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="5">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtSite}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="5" Grid.ColumnSpan="2">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <ComboBox ItemsSource="{Binding GameSiteLst}" DisplayMemberPath="wGameSiteCName" SelectedValuePath="wGameSiteCode" 
+                                              IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wGameSite'}">
+                                            <ComboBox.SelectedValue>
+                                                <Binding Mode="TwoWay" Path="ForeignTranDtlData.wGameSite" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                                            </ComboBox.SelectedValue>
+                                        </ComboBox>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="5" Grid.ColumnSpan="3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                    </Border>
+                                </Border>
+
+                                <!--Row 6-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="6">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtOnTableCapitalAmt}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="6">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wOnTableCapitalAmt, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wOnTableCapitalAmt'}">
+                                        </b:TextBoxEx>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="6">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtTableAmt}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="6">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wGambleTableDownAmt,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wGambleTableDownAmt'}">
+                                        </b:TextBoxEx>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="6">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}" Padding="50,0">
+                                        <TextBlock Text="－" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="6">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wGambleTableUpAmt,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wGambleTableUpAmt'}">
+                                        </b:TextBoxEx>
+                                    </Border>
+                                </Border>
+                                
+                                <!--Row 7 -->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="7">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtOpenBalanceRemark}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="7" Grid.ColumnSpan="3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Text="{Binding ForeignTranDtlData.wOpenBalanceRemark}" Style="{StaticResource TextBoxStyle_Text}" Width="Auto"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wOpenBalanceRemark'}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="7">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtIsTourFinish}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="7">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <CheckBox IsChecked="{Binding ForeignTranDtlData.wIsTourFinish, Converter={StaticResource CheckBoxValConverter}}"/>
+                                    </Border>
+                                </Border>
+
+                                <!--Row 8 隔線-->
+                                <Rectangle Margin="0,10" Height="1" Fill="#CCCCCC" Grid.Column="0" Grid.Row="8" Grid.ColumnSpan="6" />
+                                
+                                <!--Row 9 -->
+                                <Border Style="{StaticResource BorderStyle_Header}" Grid.Column="0" Grid.Row="9" Grid.ColumnSpan="6">
+                                    <DockPanel>
+                                        <StackPanel HorizontalAlignment="Left">
+                                            <TextBlock Text="{x:Static lang:Lang.txtCapital}" Style="{StaticResource TextStyle_Header}" />
+                                        </StackPanel>
+                                        <StackPanel  HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal" >
+                                            <Rectangle Margin="1,0" Width="1" Fill="#676767" />
+                                            <Button Margin="0,0,10,0" Content="{x:Static lang:Lang.global_btnAdd}" Style="{StaticResource ButtonStyle_InHeader}"
+                                                IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='BtnRoll_Add'}"
+                                                Command="{Binding AddRollCommand}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+
+                                <!--Row 10 -->
+                                <b:ListViewEx Tag="GetForeignTranRollResult" ItemsSource="{Binding ForeignTranDtlRollData}" Grid.Column="0" Grid.Row="10"  Grid.ColumnSpan="6" >
+                                    <b:ListViewEx.View>
+                                        <GridView>
+                                            <GridView.Columns>
+                                                <GridViewColumn Width="35">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Button Style="{StaticResource ButtonStyle_ListView_Del}" Command="{Binding DataContext.DelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" 
+                                                                    IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='Btn_DelCapital'}"/>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <GridViewColumn Width="200" Header="{x:Static lang:Lang.txtCapitalType}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <ComboBox ItemsSource="{x:Static optForeign:ForeignCapitalTypeV2Lst.Options}" SelectedValuePath="Key" DisplayMemberPath="Title" SelectedValue="{Binding wCapitalType}"
+                                                                          IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCapitalType'}"/>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <GridViewColumn Width="200" Header="{x:Static lang:Lang.wCapital}" >
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <b:TextBoxEx Text="{Binding wCapital, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" 
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCapital'}">
+                                                            </b:TextBoxEx>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <GridViewColumn Width="200" Header="{x:Static lang:Lang.wRolling_10K}" >
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <b:TextBoxEx Text="{Binding wRolling, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" 
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wRolling'}">
+                                                            </b:TextBoxEx>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <GridViewColumn Width="200" Header="{x:Static lang:Lang.wCommRate}" >
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <b:TextBoxEx Text="{Binding wCommRate, TargetNullValue='', 
+                                                                Converter={converter:ComparisonToValueConverter CompareType=NullOrEmpty, TrueValue={x:Static system:Decimal.Zero}}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" 
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCommRate'}">
+                                                            </b:TextBoxEx>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                            </GridView.Columns>
+                                        </GridView>
+                                    </b:ListViewEx.View>
+                                </b:ListViewEx>
+
+                                <!--Row 11 隔線-->
+                                <Rectangle Margin="0,10" Height="1" Fill="#CCCCCC" Grid.Column="0" Grid.Row="11" Grid.ColumnSpan="6" />
+
+                                <!--Row 12-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="12" Grid.ColumnSpan="6">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <Button Content="{x:Static lang:Lang.btnShowCapitalFxRate}" Style="{StaticResource ButtonStyle_Default}" Width="Auto"
+                                            IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='btnShowCapitalFxRate'}"
+                                            Command="{Binding ShowSecondCurrCommand}"/>
+                                    </Border>
+                                </Border>
+
+                                <!--Row 13-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="13" Visibility="{Binding VisSecondCurr, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtCapitalCurrCode}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="13" Visibility="{Binding VisSecondCurr, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <ComboBox ItemsSource="{x:Static opt:CurrCodeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding ForeignTranDtlData.wCapitalCurrCode}" 
+                                              IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCapitalCurrCode'}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="13" Visibility="{Binding VisSecondCurr, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtCurrRateProduct}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="13" Visibility="{Binding VisSecondCurr, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wCapitalFxRate,TargetNullValue='' ,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCapitalFxRate'}">
+                                        </b:TextBoxEx>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="13" Visibility="{Binding VisSecondCurr, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtCurrRateDivide}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="13" Visibility="{Binding VisSecondCurr, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wCapitalFxRateDiv,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCapitalFxRateDiv'}">
+                                        </b:TextBoxEx>
+                                    </Border>
+                                </Border>
+
+                                <!--Row 14-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="14" Grid.ColumnSpan="2" Visibility="{Binding VisSecondCurr, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="14" Visibility="{Binding VisSecondCurr, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wCurrRateProductDaily}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="14" Visibility="{Binding VisSecondCurr, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wDateFxRate,TargetNullValue='' ,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wDateFxRate'}">
+                                        </b:TextBoxEx>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="14" Visibility="{Binding VisSecondCurr, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wCurrRateDivideDaily}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="14" Visibility="{Binding VisSecondCurr, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wDateFxRateDiv,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wDateFxRateDiv'}">
+                                        </b:TextBoxEx>
+                                    </Border>
+                                </Border>
+
+                                <!--Row 15-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="15">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtCustCurrCode}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="15">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <ComboBox ItemsSource="{x:Static opt:CurrCodeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding ForeignTranDtlData.wCustCurrCode}" 
+                                              IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCustCurrCode'}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="15">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtCurrRateProduct}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="15">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wCustFxRate, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCustFxRate'}">
+                                        </b:TextBoxEx>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="15">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.global_txtCurrRateDivide}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="15">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wCustFxRateDiv, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCustFxRateDiv'}">
+                                        </b:TextBoxEx>
+                                    </Border>
+                                </Border>
+
+                                <!--Row 16-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="16" >
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtSettleCurrCode}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="16">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch">
+                                            <TextBlock Text="{Binding ForeignTranDtlData.wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Style="{StaticResource TextStyle_Data}"/>
+                                            <TextBlock Margin="5,0" Text="{Binding ForeignTranDtlData.wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}" />
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="16" Grid.ColumnSpan="4">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                    </Border>
+                                </Border>
+
+                                <!--Row 17 隔線-->
+                                <Rectangle Margin="0,10" Height="1" Fill="#CCCCCC" Grid.Column="0" Grid.Row="17" Grid.ColumnSpan="6" />
+
+                                <!--Row 18-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="18" >
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtStatusForeign}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="18">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <ComboBox ItemsSource="{Binding StatusForeignSource}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding StatusForeign}"
+                                              IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wStatusForeign'}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="18" >
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="18" Grid.ColumnSpan="3">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Text="{Binding ForeignTranDtlData.wRemark}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wRemark'}"/>
+                                    </Border>
+                                </Border>
+
+                                <!--Row 19-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="19" >
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wFollowStaff}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="19">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Text="{Binding ForeignTranDtlData.wFollowStaff}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wFollowStaff'}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="19">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wStartUsr}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="19">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBlock Text="{Binding ForeignTranDtlData.wStartByCName}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="19">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wEndUsr}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="19">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBlock Text="{Binding ForeignTranDtlData.wEndByCName}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                
+                                <!--Row 20-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="20">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wFollowStaffTel}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="20">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Text="{Binding ForeignTranDtlData.wFollowStaffTel}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wFollowStaffTel'}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="20" Grid.ColumnSpan="2">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBlock Text="{x:Static lang:Lang.msgInfoFollowStaffTelExmaple}" Style="{StaticResource TextStyle_Data}" />
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="20">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wCapitalThisGame}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="20">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Text="{Binding ForeignTranDtlData.wCapitalThisGame, Converter={StaticResource AmountConvertor}, ConverterParameter='K0',TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             ToolTip="{x:Static lang:Lang.msgInfoCapitalThisGame}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCurrentCapital'}"/>
+                                    </Border>
+                                </Border>
+
+                                <!--Row 21-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="21">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wInDateTime}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="21" Grid.ColumnSpan="5">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <DatePicker SelectedDate="{Binding ForeignTranDtlData.wInDateTime}" Style="{StaticResource DatePickerStyle}" MinWidth="120" 
+                                                IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wInDateTime'}" />
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="21" Grid.ColumnSpan="4" >
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <inputTookkit:TimePicker Margin="-10,0" Value="{Binding wInTime}" MinWidth="100" 
+                                                IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wInTime'}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+
+                                <!--Row 22 -->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="22">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.wOutDateTime}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="22" Grid.ColumnSpan="5" >
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <DatePicker SelectedDate="{Binding ForeignTranDtlData.wOutDateTime}" Style="{StaticResource DatePickerStyle}" MinWidth="120" 
+                                                IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wOutDateTime'}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="22" Grid.ColumnSpan="4" >
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <inputTookkit:TimePicker Margin="-10,0" Value="{Binding wOutTime}" MinWidth="100" 
+                                                IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wOutTime'}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Border>
+
+
+                                <!--Row 23-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="23" Visibility="{Binding VisAddCapital, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtAddCapitalType}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="23" Visibility="{Binding VisAddCapital, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <ComboBox ItemsSource="{x:Static optForeign:ForeignCapitalTypeV2Lst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding ForeignTranDtlData.wCapitalTypeTemp}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="23" Visibility="{Binding VisAddCapital, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtRollTranTenk}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="23" Visibility="{Binding VisAddCapital, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <b:TextBoxEx Text="{Binding ForeignTranDtlData.wCapitalTemp, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}">
+                                        </b:TextBoxEx>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="23" Grid.ColumnSpan="2" Visibility="{Binding VisAddCapital, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                    </Border>
+                                </Border>
+                               
+
+                                <!--Row 24-->
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="24" Visibility="{Binding VisAddCapital, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_Label}">
+                                        <TextBlock Text="{x:Static lang:Lang.txtAddCapitalRemark}" Style="{StaticResource TextStyle_Data}"/>
+                                    </Border>
+                                </Border>
+                                <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="24" Grid.ColumnSpan="5" Visibility="{Binding VisAddCapital, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        <TextBox Text="{Binding ForeignTranDtlData.wCapitalTempRemark}" Style="{StaticResource TextBoxStyle_Text}"/>
+                                    </Border>
+                                </Border>
+                            </Grid>
+                            <Rectangle Margin="0,10" Height="1" Fill="#CCCCCC"/>
+
+                            <!--佔成-->
+                            <StackPanel>
+                                <Border Style="{StaticResource BorderStyle_Header}">
+                                    <DockPanel>
+                                        <StackPanel HorizontalAlignment="Left">
+                                            <TextBlock Text="{x:Static lang:Lang.txtBPlayRatio}" Style="{StaticResource TextStyle_Header}" />
+                                        </StackPanel>
+                                        <StackPanel  HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal" >
+                                            <Rectangle Margin="1,0" Width="1" Fill="#676767" />
+                                            <Button Margin="0,0,10,0" Content="{x:Static lang:Lang.global_btnAdd}" Style="{StaticResource ButtonStyle_InHeader}"
+                                                IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='BtnRatio_Add'}"
+                                                Command="{Binding AddRatioCommand}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="265" />
+                                        <ColumnDefinition Width="150" />
+                                        <ColumnDefinition Width="155" />
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="150" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+
+                                    <!--Row 0-->
+                                    <b:ListViewEx x:Name="lvForeignTran" Tag="GetForeignTranAgentResult" ItemsSource="{Binding ForeignTranRatioData}" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="5" >
+                                        <b:ListViewEx.View>
+                                            <GridView>
+                                                <GridView.Columns>
+                                                    <GridViewColumn Width="200" CellTemplate="{StaticResource Template_AgentCode}"/>
+                                                    <GridViewColumn Width="200" DisplayMemberBinding="{Binding wCName}"/>
+                                                    <GridViewColumn Width="155" Header="{x:Static lang:Lang.wBPlayRatio}" >
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <b:TextBoxEx Text="{Binding wRatio, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}" 
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wRatio'}">
+                                                                </b:TextBoxEx>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                </GridView.Columns>
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+
+                                    <!--Row 1-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="3">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="1">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtTotal}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="1" >
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <TextBlock Text="{Binding wTtlRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+
+                                    <!--Row 2-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="5">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <TextBlock Text="{x:Static lang:Lang.wAgent}" Style="{StaticResource TextStyle_Data}" Foreground="Green" FontWeight="Bold"/>
+                                        </Border>
+                                    </Border>
+
+                                    <!--Row 3-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="3">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtReturnDay}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="3">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wCreditDay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCreditDay'}">
+                                            </b:TextBoxEx>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="3" Grid.ColumnSpan="2">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtReturnDueDate}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="3">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <DatePicker SelectedDate="{Binding ForeignTranDtlData.wCreditExpireDate}" Style="{StaticResource DatePickerStyle}" MinWidth="100" 
+                                                IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCreditExpireDate'}"/>
+                                        </Border>
+                                    </Border>
+
+                                    <!--Row 4-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="4">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtQuickReturnDay}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="4">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wQuickRepayDay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wQuickRepayDay'}">
+                                            </b:TextBoxEx>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="4" Grid.ColumnSpan="2">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtQuickReturnDueDate}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="4">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <DatePicker SelectedDate="{Binding ForeignTranDtlData.wQuickRepayExpireDate}" Style="{StaticResource DatePickerStyle}" MinWidth="100" 
+                                                IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wQuickRepayExpireDate'}"/>
+                                        </Border>
+                                    </Border>
+
+                                    <!--Row 5-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="5">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtForeignAirTicketRebate}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="5">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wAirTicketRebate, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wAirTicketRebate'}">
+                                            </b:TextBoxEx>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="5" Grid.ColumnSpan="2">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtForeignWLDiscountRebateRate}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="5">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wDiscountRebateRate, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wDiscountRebateRate'}">
+                                            </b:TextBoxEx>
+                                        </Border>
+                                    </Border>
+
+                                    <!--Row 6-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="6">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtQuickReturnCommRebateRate}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="6">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wQuickRepayCommRebateRate, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wDiscountRebateRate'}">
+                                            </b:TextBoxEx>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="6" Grid.ColumnSpan="2">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtCashQuickReturnCommRebateRate}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="6">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wForeignCashRollQuickRepayRebateRate, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wFCashRollQuickRepayRebateRate'}">
+                                            </b:TextBoxEx>
+                                        </Border>
+                                    </Border>
+
+                                    <!--Row 7-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="7">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtPointsRate}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="7">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wDrinkRate, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wDrinkRate'}">
+                                            </b:TextBoxEx>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="7" Grid.ColumnSpan="3">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        </Border>
+                                    </Border>
+
+                                    <!--Row 8-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="8" Grid.ColumnSpan="5">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtCompany}" Style="{StaticResource TextStyle_Data}" Foreground="Green" FontWeight="Bold"/>
+                                        </Border>
+                                    </Border>
+
+                                    <!--Row 9-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="9">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtForeignCommRate}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="9">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wCompCommRate, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCompCommRate'}">
+                                            </b:TextBoxEx>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="9" Grid.ColumnSpan="2">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtPointsRate}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="9">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wCompDrinkRate, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCompDrinkRate'}">
+                                            </b:TextBoxEx>
+                                        </Border>
+                                    </Border>
+
+                                    <!--Row 10-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="10">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtForeignWLDiscountRebateRate}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="10">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wCompDiscountRebateRate, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                             IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wCompDiscountRebateRate'}">
+                                            </b:TextBoxEx>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="10" Grid.ColumnSpan="3">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                        </Border>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                            <Rectangle Margin="0,10" Height="1" Fill="#CCCCCC"/>
+                        </StackPanel>
+
+                        <Rectangle Margin="5,0" Width="1" Fill="#676767" />
+
+                        <StackPanel DockPanel.Dock="Left">
+                            <StackPanel>
+                                <Border Style="{StaticResource BorderStyle_Header}">
+                                    <TextBlock Text="{x:Static lang:Lang.txtForeignTranDtlAllTourNoInfo}" Style="{StaticResource TextStyle_Header}" />
+                                </Border>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+
+                                    <!--Row 0-->
+                                    <b:ListViewEx x:Name="dgForeignTranDtl" Tag="GetForeignTranDtlResult" ItemsSource="{Binding ForeignTranDtlDataLst}" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="6" SelectedItem="{Binding ForeignTranDtlData}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="SelectionChanged">
+                                                <i:InvokeCommandAction Command="{Binding ForeignTranDtl_SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=dgForeignTranDtl}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <b:ListViewEx.View>
+                                            <GridView>
+                                                <GridView.Columns>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wCustName}" DisplayMemberBinding="{Binding wCustomerName_Mix}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wTranNo}" DisplayMemberBinding="{Binding wRefNo}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.txtGameSeq}" DisplayMemberBinding="{Binding wSeqNo}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wCapital}" DisplayMemberBinding="{Binding wCapital, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wRollingAmt}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.txtGrpPlace_10k}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wGameStatus}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <TextBlock Text="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optForeign:ForeignGameStatusLst.Options}}" 
+                                                                    Foreground="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optForeign:ForeignGameStatusLst.Options}}" />
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+                                                </GridView.Columns>
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+
+                                </Grid>
+                            </StackPanel>
+                            <Rectangle Margin="0,10" Height="1" Fill="#CCCCCC"/>
+
+                            <!--總結-->
+                            <StackPanel>
+                                <Border Style="{StaticResource BorderStyle_Header}">
+                                    <TextBlock Text="{x:Static lang:Lang.txtForeignGame}" Style="{StaticResource TextStyle_Header}"/>
+                                </Border>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="130" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+
+                                    <!--Row 0-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="0">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtTtlCapital10K}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="0">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <TextBlock Text="{Binding ForeignTranDtlData.wLastSeqCapital, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="0">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtTtlRolling10K}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="0">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <TextBlock Text="{Binding ForeignTranDtlData.wTotalCurRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="0">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtTtlWinLoss10K}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="0">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <TextBlock Text="{Binding ForeignTranDtlData.wTotalCurWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+
+                                    <!--Row 1-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="1">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtCapitalFxRate}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="1">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <TextBlock Text="{Binding ForeignTranDtlData.wLastSeqCapitalFxRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="1">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtCustCurrCode}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="1">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <TextBlock Text="{Binding ForeignTranDtlData.wCustCurrCode,Converter={StaticResource OptionConverter} , ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="4" Grid.Row="1">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtCustFxRate}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="5" Grid.Row="1">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <TextBlock Text="{Binding ForeignTranDtlData.wLastSeqCustFxRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    
+                                    <!--Row 2-->
+                                    <b:ListViewEx x:Name="lvForeignTranDtl" Tag="GetForeignTranDtlResult" ItemsSource="{Binding ForeignTranDtlDataSeqLst}" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="6">
+                                        <b:ListViewEx.View>
+                                            <GridView>
+                                                <GridView.Columns>
+                                                    <GridViewColumn Width="130" Header="{x:Static lang:Lang.txtGameSeq}" DisplayMemberBinding="{Binding wSeqNo}"/>
+                                                    <GridViewColumn Width="130" Header="{x:Static lang:Lang.wCurDateTime}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                                                    <GridViewColumn Width="130" Header="{x:Static lang:Lang.wCapital}" DisplayMemberBinding="{Binding wCapital, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                    <GridViewColumn Width="130" Header="{x:Static lang:Lang.txtGrpPlace_10k}" DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                    <GridViewColumn Width="130" Header="{x:Static lang:Lang.wRollingAmt}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                    <GridViewColumn Width="120" Header="{x:Static lang:Lang.wGameStatus}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <TextBlock Text="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optForeign:ForeignGameStatusLst.Options}}" 
+                                                                    Foreground="{Binding wGameStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optForeign:ForeignGameStatusLst.Options}}" />
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                </GridView.Columns>
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+
+                                </Grid>
+                            </StackPanel>
+                            <Rectangle Margin="0,10" Height="1" Fill="#CCCCCC"/>
+
+                            <!--離枱-->
+                            <StackPanel>
+                                <Border Style="{StaticResource BorderStyle_Header}">
+
+                                    <DockPanel >
+                                        <StackPanel HorizontalAlignment="Left">
+                                            <TextBlock Text="{x:Static lang:Lang.txtTableCheckOut}" Style="{StaticResource TextStyle_Header}" />
+                                        </StackPanel>
+                                        <StackPanel  HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal" >
+                                            <Rectangle Margin="1,0" Width="1" Fill="#676767" />
+                                            <Button Margin="0,0,10,0" Content="{x:Static lang:Lang.txtGetWinLoss}" Style="{StaticResource ButtonStyle_InHeader}"
+                                                IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='btnImportRolling'}" Width="100"
+                                                Command="{Binding ImportRollingCommand}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="195" />
+                                        <ColumnDefinition Width="195" />
+                                        <ColumnDefinition Width="195" />
+                                        <ColumnDefinition Width="195" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+
+                                    <!--Row 0-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="0">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.global_txtCustWinLoss}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="0">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <TextBox Text="{Binding ForeignTranDtlData.wWinLoss, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                 IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wWinLoss'}">
+                                            </TextBox>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="0">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.txtTotalPoint}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="0">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <b:TextBoxEx Text="{Binding ForeignTranDtlData.wPoint, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                 IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='wPoint'}">
+                                            </b:TextBoxEx>
+                                        </Border>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                            <Rectangle Margin="0,10" Height="1" Fill="#CCCCCC"/>
+
+                            <!--水錢-->
+                            <StackPanel>
+                                <Border Style="{StaticResource BorderStyle_Header}">
+                                    <DockPanel >
+                                        <StackPanel HorizontalAlignment="Left">
+                                            <TextBlock Text="{x:Static lang:Lang.txtForeignTranDtlCashOutLstTitle}" Style="{StaticResource TextStyle_Header}" />
+                                        </StackPanel>
+                                        <StackPanel  HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal" >
+                                            <Rectangle Margin="1,0" Width="1" Fill="#676767" />
+                                            <Button Margin="0,0,10,0" Content="{x:Static lang:Lang.global_btnAdd}" Style="{StaticResource ButtonStyle_InHeader}"
+                                                IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='BtnInOutCash_Add'}"
+                                                Command="{Binding AddCashTipsCommand}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+
+                                    <!--Row 0-->
+                                    <b:ListViewEx x:Name="lvForeignTranDtlCashIn" Tag="GetForeignTranDtlCashInOutResult" ItemsSource="{Binding ForeignTranDtlCashInOutData}" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="6">
+                                        <b:ListViewEx.View>
+                                            <GridView>
+                                                <GridView.Columns>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}" >
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <Button Style="{StaticResource ButtonStyle_ListView_Del}"
+                                                                    IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutCash_Del'}" 
+                                                                    Command="{Binding DataContext.DelCashTipsCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}}" CommandParameter="{Binding}"/>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                                                    <!--<GridViewColumn Header="{x:Static lang:Lang.wCustName}" DisplayMemberBinding="{Binding wCustCName}"/>-->
+                                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <ComboBox ItemsSource="{x:Static optForeign:ForeignInOutV2Lst.Options}" SelectedValuePath="Key" DisplayMemberPath="Title" SelectedValue="{Binding wInOutType}"
+                                                                          IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutCash_Type'}"/>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" >
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <b:TextBoxEx Text="{Binding wAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutCash_wAmount'}">
+                                                                </b:TextBoxEx>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <!--<GridViewColumn Header="{x:Static lang:Lang.wCustFxRate}" >
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <b:TextBoxEx Text="{Binding wCustFxRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, TargetNullValue=''}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutCash_wCustFxRate'}">
+                                                                </b:TextBoxEx>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wCustFxRateDiv}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <b:TextBoxEx Text="{Binding wCustFxRateDiv, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutCash_wCustFxRateDiv'}">
+                                                                </b:TextBoxEx>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wCustToForeignSiteFxRate}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <b:TextBoxEx Text="{Binding wCustToForeignSiteFxRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutCash_wCustToForeignSiteFxRate'}">
+                                                                </b:TextBoxEx>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wCustToForeignSiteFxRateDiv}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <b:TextBoxEx Text="{Binding wCustToForeignSiteFxRateDiv, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutCash_wCustToForeignSiteFxRateDiv'}">
+                                                                </b:TextBoxEx>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>-->
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wRemark}" >
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <TextBox Width="300" Text="{Binding wRemark}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutCash_wRemark'}" />
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wCName}"/>
+                                                </GridView.Columns>
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+
+                                    <!--Row 1-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="1">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Style="{StaticResource BorderStyle_Label}" Width="120">
+                                                <TextBlock Text="{x:Static lang:Lang.txtTotal}" Style="{StaticResource TextStyle_Data}"/>
+                                            </Border>
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}" Width="120">
+                                                <TextBlock Text="{Binding wTtlCashTips, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                            <Rectangle Margin="0,10" Height="1" Fill="#CCCCCC"/>
+
+                            <StackPanel>
+                                <Border Style="{StaticResource BorderStyle_Header}">
+                                    <DockPanel >
+                                        <StackPanel HorizontalAlignment="Left">
+                                            <TextBlock Text="{x:Static lang:Lang.txtForeignTranDtlExpOutLstTitle}" Style="{StaticResource TextStyle_Header}" />
+                                        </StackPanel>
+                                        <StackPanel  HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal" >
+                                            <Rectangle Margin="1,0" Width="1" Fill="#676767" />
+                                            <Button Margin="0,0,10,0" Content="{x:Static lang:Lang.global_btnAdd}" Style="{StaticResource ButtonStyle_InHeader}"
+                                                IsEnabled="{Binding IsEnabled, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='BtnInOutExp_Add'}"
+                                                Command="{Binding AddExpTipsCommand}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+
+                                    <!--Row 0-->
+                                    <b:ListViewEx x:Name="lvForeignTranDtlExpIn" Tag="GetForeignTranDtlExpInOutResult" ItemsSource="{Binding ForeignTranDtlExpInOutData}" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="6">
+                                        <b:ListViewEx.View>
+                                            <GridView>
+                                                <GridView.Columns>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}" >
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <Button Style="{StaticResource ButtonStyle_ListView_Del}"
+                                                                    IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutExp_Del'}" 
+                                                                    Command="{Binding DataContext.DelExpTipsCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}}" CommandParameter="{Binding}"/>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wDate}" DisplayMemberBinding="{Binding wCurDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}" DisplayMemberBinding="{Binding wInOutType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static optForeign:ForeignInOutLst.Options_Exp}}"/>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wExpTypeCode}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <ComboBox ItemsSource="{x:Static optForeign:ForeignInOutLst.Options_ExpCode}" SelectedValuePath="Key" DisplayMemberPath="Title" SelectedValue="{Binding wExpType}"
+                                                                          IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutExp_Type'}" />
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+
+
+                                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtAmount10k}" >
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <b:TextBoxEx Text="{Binding wAmount, Converter={StaticResource AmountConvertor}, ConverterParameter='K0', TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutExp_wAmount'}">
+                                                                </b:TextBoxEx>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <!--<GridViewColumn Header="{x:Static lang:Lang.wCustFxRate}" >
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <b:TextBoxEx Text="{Binding wCustFxRate, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutExp_wCustFxRate'}">
+                                                                </b:TextBoxEx>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wCustFxRateDiv}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <b:TextBoxEx Text="{Binding wCustFxRateDiv, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutExp_wCustFxRateDiv'}">
+                                                                </b:TextBoxEx>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>-->
+                                                    <!--<GridViewColumn Header="{x:Static lang:Lang.wCustToForeignSiteFxRate}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <b:TextBoxEx Text="{Binding wCustToForeignSiteFxRate, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutExp_wCustToForeignSiteFxRate'}">
+                                                                </b:TextBoxEx>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wCustToForeignSiteFxRateDiv}">
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <b:TextBoxEx Text="{Binding wCustToForeignSiteFxRateDiv, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutExp_wCustToForeignSiteFxRateDiv'}">
+                                                                </b:TextBoxEx>
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>-->
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wRemark}" >
+                                                        <GridViewColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <TextBox Width="300" Text="{Binding wRemark}" Style="{StaticResource TextBoxStyle_Text}"
+                                                                     IsEnabled="{Binding DataContext.IsEnabled, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}, Converter={StaticResource IsEnabledV2Converter}, ConverterParameter='InOutExp_wRemark'}" />
+                                                            </DataTemplate>
+                                                        </GridViewColumn.CellTemplate>
+                                                    </GridViewColumn>
+                                                    <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wCName}"/>
+                                                </GridView.Columns>
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+
+                                    <!--Row 1-->
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="1">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Style="{StaticResource BorderStyle_Label}" Width="120">
+                                                <TextBlock Text="{x:Static lang:Lang.txtTotal}" Style="{StaticResource TextStyle_Data}"/>
+                                            </Border>
+                                            <Border Style="{StaticResource BorderStyle_RightBottom}" Width="120">
+                                                <TextBlock Text="{Binding wTtlExpTips, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                            <Rectangle Margin="0,10" Height="1" Fill="#CCCCCC"/>
+
+                            <!--結算-->
+                            <StackPanel Visibility="{Binding VisSettle}">
+                                <Border Style="{StaticResource BorderStyle_Header}">
+                                    <TextBlock Text="{Binding txtSettleTitle}" Style="{StaticResource TextStyle_Header}"/>
+                                </Border>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="150" />
+                                        <ColumnDefinition Width="140" />
+                                        <ColumnDefinition Width="160" />
+                                        <ColumnDefinition Width="160" />
+                                        <ColumnDefinition Width="160" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <!--<RowDefinition Height="*" />-->
+                                    </Grid.RowDefinitions>
+
+                                    <!--Row 0-->
+                                    <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="0">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.wAgentComm}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="0">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <TextBlock Text="{Binding wAgentComm, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="0">
+                                        <Border Style="{StaticResource BorderStyle_Label}">
+                                            <TextBlock Text="{x:Static lang:Lang.wAgentSalary}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>
+                                    <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="0">
+                                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                            <TextBlock Text="{Binding wAgentSalary, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Data}"/>
+                                        </Border>
+                                    </Border>-->
+
+                                    <!--Row 1-->
+                                    <b:ListViewEx x:Name="lvForeignSettle" Tag="ForeignSettleModel" ItemsSource="{Binding ForeignSettleData}" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="6">
+                                        <b:ListViewEx.View>
+                                            <GridView>
+                                                <GridView.Columns>
+                                                    <GridViewColumn Width="150" Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wForeignAgentCode_Display}"/>
+                                                    <GridViewColumn Width="140" Header="{x:Static lang:Lang.wBPlayRatio}" DisplayMemberBinding="{Binding wRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                    <GridViewColumn Width="160" Header="{x:Static lang:Lang.txtCommExpense_10k}" DisplayMemberBinding="{Binding wSettleCommission, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                    <GridViewColumn Width="160" Header="{x:Static lang:Lang.txtCommIncome_10k}" DisplayMemberBinding="{Binding wSettleCommissionIn, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                                    <GridViewColumn Width="160" Header="{x:Static lang:Lang.wNetAmt_10K}" DisplayMemberBinding="{Binding wSettleRealWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>                                                    
+                                                </GridView.Columns>
+                                            </GridView>
+                                        </b:ListViewEx.View>
+                                    </b:ListViewEx>
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+                    </DockPanel>
+
+                </DockPanel>
+            </AdornerDecorator>
+        </ScrollViewer>
+    </DockPanel>
+</local:BaseCore>

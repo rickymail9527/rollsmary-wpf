@@ -1,0 +1,174 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.CRMBar.UcCRMTopBarView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls.CRMBar">
+
+    <DockPanel>
+        <StackPanel Orientation="Vertical">
+            <StackPanel.Background>
+                <LinearGradientBrush MappingMode="RelativeToBoundingBox" StartPoint="0.5,0" EndPoint="0.5,1">
+                    <LinearGradientBrush.RelativeTransform>
+                        <TransformGroup>
+                            <ScaleTransform CenterX="0.5" CenterY="0.5" />
+                            <SkewTransform CenterX="0.5" CenterY="0.5" />
+                            <RotateTransform Angle="90" CenterX="0.5" CenterY="0.5" />
+                            <TranslateTransform />
+                        </TransformGroup>
+                    </LinearGradientBrush.RelativeTransform>
+                    <GradientStop Offset="0" Color="#EAFBFB" />
+                    <GradientStop Offset="1" Color="White" />
+                </LinearGradientBrush>
+            </StackPanel.Background>
+            <uc:UcCRMBarAgentInfoView Margin="5,5,5,0" DataContext="{Binding UcCRMBarAgentInfoViewModel}" />
+        </StackPanel>
+        <!--  戶口,生日,最近交易  -->
+        <StackPanel Orientation="Vertical">
+            <StackPanel.Background>
+                <LinearGradientBrush MappingMode="RelativeToBoundingBox" StartPoint="0.5,0" EndPoint="0.5,1">
+                    <LinearGradientBrush.RelativeTransform>
+                        <TransformGroup>
+                            <ScaleTransform CenterX="0.5" CenterY="0.5" />
+                            <SkewTransform CenterX="0.5" CenterY="0.5" />
+                            <RotateTransform Angle="90" CenterX="0.5" CenterY="0.5" />
+                            <TranslateTransform />
+                        </TransformGroup>
+                    </LinearGradientBrush.RelativeTransform>
+                    <GradientStop Offset="0" Color="#EAFBFB" />
+                    <GradientStop Offset="1" Color="White" />
+                </LinearGradientBrush>
+            </StackPanel.Background>
+            <uc:UcCRMBarAgentProfileView Margin="5,5,5,0" DataContext="{Binding UcCRMBarAgentProfileVM}" />
+            <uc:UcCRMBarBirthdayView Margin="5,5,5,0" DataContext="{Binding UcCRMBarBirthdayViewModel}" />
+            <uc:UcCRMBarRecentTradeView Margin="5,5,5,0" DataContext="{Binding UcCRMBRecentTradeViewModel}" />
+        </StackPanel>
+        <!--  開戶日期,跟進組別  -->
+        <StackPanel Orientation="Vertical">
+            <StackPanel.Background>
+                <LinearGradientBrush MappingMode="RelativeToBoundingBox" StartPoint="0.5,0" EndPoint="0.5,1">
+                    <LinearGradientBrush.RelativeTransform>
+                        <TransformGroup>
+                            <ScaleTransform CenterX="0.5" CenterY="0.5" />
+                            <SkewTransform CenterX="0.5" CenterY="0.5" />
+                            <RotateTransform Angle="90" CenterX="0.5" CenterY="0.5" />
+                            <TranslateTransform />
+                        </TransformGroup>
+                    </LinearGradientBrush.RelativeTransform>
+                    <GradientStop Offset="0" Color="#EAFBFB" />
+                    <GradientStop Offset="1" Color="White" />
+                </LinearGradientBrush>
+            </StackPanel.Background>
+            <uc:UcCRMBarCreateDateView Margin="5,5,5,0" DataContext="{Binding UcCRMBarCreateDateViewModel}" />
+            <uc:UcCRMBarAgentFollowView Margin="5,0,5,0" DataContext="{Binding UcCRMBarAgentFollowViewModel}" />
+
+        </StackPanel>
+
+        <StackPanel Orientation="Vertical">
+            <StackPanel.Background>
+                <LinearGradientBrush MappingMode="RelativeToBoundingBox" StartPoint="0.5,0" EndPoint="0.5,1">
+                    <LinearGradientBrush.RelativeTransform>
+                        <TransformGroup>
+                            <ScaleTransform CenterX="0.5" CenterY="0.5" />
+                            <SkewTransform CenterX="0.5" CenterY="0.5" />
+                            <RotateTransform Angle="90" CenterX="0.5" CenterY="0.5" />
+                            <TranslateTransform />
+                        </TransformGroup>
+                    </LinearGradientBrush.RelativeTransform>
+                    <GradientStop Offset="0" Color="#EAFBFB" />
+                    <GradientStop Offset="1" Color="White" />
+                </LinearGradientBrush>
+            </StackPanel.Background>
+            <uc:UcCRMBarAgentTypeView Margin="5,5,5,0" DataContext="{Binding UcCRMBarAgentTypeViewModel}" />
+            <ScrollViewer
+                Background="#EFFBFB"
+                HorizontalScrollBarVisibility="Auto"
+                VerticalScrollBarVisibility="Visible">
+                <uc:UcCRMBarAgentCreditView Margin="5,5,5,0" DataContext="{Binding UcCRMBarAgentCreditViewModel}" />
+            </ScrollViewer>
+
+        </StackPanel>
+
+        <StackPanel Orientation="Vertical">
+            <StackPanel.Background>
+                <LinearGradientBrush MappingMode="RelativeToBoundingBox" StartPoint="0.5,0" EndPoint="0.5,1">
+                    <LinearGradientBrush.RelativeTransform>
+                        <TransformGroup>
+                            <ScaleTransform CenterX="0.5" CenterY="0.5" />
+                            <SkewTransform CenterX="0.5" CenterY="0.5" />
+                            <RotateTransform Angle="90" CenterX="0.5" CenterY="0.5" />
+                            <TranslateTransform />
+                        </TransformGroup>
+                    </LinearGradientBrush.RelativeTransform>
+                    <GradientStop Offset="0" Color="#EAFBFB" />
+                    <GradientStop Offset="1" Color="White" />
+                </LinearGradientBrush>
+            </StackPanel.Background>
+            <uc:UcCRMBarAgentPerformanceView Margin="5,5,5,0" DataContext="{Binding UcCRMBarAgentPerformanceViewModel}" />
+
+
+        </StackPanel>
+        <StackPanel Orientation="Vertical">
+            <StackPanel.Background>
+                <LinearGradientBrush MappingMode="RelativeToBoundingBox" StartPoint="0.5,0" EndPoint="0.5,1">
+                    <LinearGradientBrush.RelativeTransform>
+                        <TransformGroup>
+                            <ScaleTransform CenterX="0.5" CenterY="0.5" />
+                            <SkewTransform CenterX="0.5" CenterY="0.5" />
+                            <RotateTransform Angle="90" CenterX="0.5" CenterY="0.5" />
+                            <TranslateTransform />
+                        </TransformGroup>
+                    </LinearGradientBrush.RelativeTransform>
+                    <GradientStop Offset="0" Color="#EAFBFB" />
+                    <GradientStop Offset="1" Color="White" />
+                </LinearGradientBrush>
+            </StackPanel.Background>
+            <uc:UcCRMBarAgentWinLossView Margin="5,5,5,0" DataContext="{Binding UcCRMBarAgentWinLossViewModel}" />
+        </StackPanel>
+
+        <StackPanel Orientation="Vertical">
+            <StackPanel.Background>
+                <LinearGradientBrush MappingMode="RelativeToBoundingBox" StartPoint="0.5,0" EndPoint="0.5,1">
+                    <LinearGradientBrush.RelativeTransform>
+                        <TransformGroup>
+                            <ScaleTransform CenterX="0.5" CenterY="0.5" />
+                            <SkewTransform CenterX="0.5" CenterY="0.5" />
+                            <RotateTransform Angle="90" CenterX="0.5" CenterY="0.5" />
+                            <TranslateTransform />
+                        </TransformGroup>
+                    </LinearGradientBrush.RelativeTransform>
+                    <GradientStop Offset="0" Color="#EAFBFB" />
+                    <GradientStop Offset="1" Color="White" />
+                </LinearGradientBrush>
+            </StackPanel.Background>
+            <uc:UcCRMBarAgentCheckInView Margin="5,5,5,0" DataContext="{Binding UcCRMBarAgentCheckInViewModel}" />
+            <uc:UcCRMBarAgentLastCheckInView Margin="5,5,5,0" DataContext="{Binding UcCRMBarAgentLastCheckInViewModel}" />
+        </StackPanel>
+
+        <StackPanel Orientation="Vertical">
+            <StackPanel.Background>
+                <LinearGradientBrush MappingMode="RelativeToBoundingBox" StartPoint="0.5,0" EndPoint="0.5,1">
+                    <LinearGradientBrush.RelativeTransform>
+                        <TransformGroup>
+                            <ScaleTransform CenterX="0.5" CenterY="0.5" />
+                            <SkewTransform CenterX="0.5" CenterY="0.5" />
+                            <RotateTransform Angle="90" CenterX="0.5" CenterY="0.5" />
+                            <TranslateTransform />
+                        </TransformGroup>
+                    </LinearGradientBrush.RelativeTransform>
+                    <GradientStop Offset="0" Color="#EAFBFB" />
+                    <GradientStop Offset="1" Color="White" />
+                </LinearGradientBrush>
+            </StackPanel.Background>
+            <uc:UcCRMBarAgentExpensesView Margin="5,5,5,0" DataContext="{Binding UcCRMBarAgentExpensesViewModel}" />
+        </StackPanel>
+
+    </DockPanel>
+
+
+
+
+
+</local:BaseCore>
+
+

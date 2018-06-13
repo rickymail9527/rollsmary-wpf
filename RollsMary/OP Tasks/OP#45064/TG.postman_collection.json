@@ -1,0 +1,51 @@
+{
+	"variables": [],
+	"info": {
+		"name": "TG",
+		"_postman_id": "2a508f91-30f1-7e40-091f-d5886baeda92",
+		"description": "",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1.1 YEALINK",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.TG/apiTG/v1/GetAgentBal",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"AgentId\":\"1000000000\"\r\n}"
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "1.2 GetRequestIDRemainTime",
+			"request": {
+				"url": "http://localhost/RollsMary.WebAPI.TG/apiTG/v1/GetRequestIDRemainTime",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{  \r\n    \"RequestId\":\"123456\"\r\n}"
+				},
+				"description": null
+			},
+			"response": []
+		}
+	]
+}

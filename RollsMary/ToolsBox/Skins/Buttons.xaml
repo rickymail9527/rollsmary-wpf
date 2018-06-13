@@ -1,0 +1,292 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Brush.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- Primary Button Style -->
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="MinWidth" Value="100" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="3" Opacity="0.5" />
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource InformationActionBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource InformationActionBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{StaticResource InformationActionBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource InformationActionBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="3" BlurRadius="5" Opacity="0.5" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Secondary Button Style -->
+    <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="MinWidth" Value="100"></Setter>
+        <Setter Property="Background" Value="{StaticResource LowlightBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource LowlightBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="3" Opacity="0.5" />
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource MiddleLightBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource MiddleLightBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{StaticResource MiddleLightBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource MiddleLightBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource ContrastBrush}" />
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="3" BlurRadius="5" Opacity="0.5" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Flat Button Style -->
+    <Style x:Key="FlatButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="MinWidth" Value="40" />
+        <Setter Property="Background" Value="{StaticResource TransparentBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource TransparentBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                <Setter Property="Background" Value="{StaticResource TransparentBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource TransparentBrush}" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource TransparentBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource TransparentBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="3" Opacity="0.5" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BackgroundBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="3" Opacity="0.5" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="FlatToggleButtonStyle" TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+        <Setter Property="MinWidth" Value="40" />
+        <Setter Property="Background" Value="{StaticResource TransparentBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource TransparentBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                <Setter Property="Background" Value="{StaticResource TransparentBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource TransparentBrush}" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BackgroundBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="3" Opacity="0.5" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BackgroundBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect Color="{StaticResource MiddleLightColor}" Direction="320" ShadowDepth="1" BlurRadius="3" Opacity="0.5" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Grid Edit Button -->
+    <Style x:Key="GridEditButton" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="MinWidth" Value="28" />
+        <Setter Property="Width" Value="28" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.global_btnEdit}" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Image Source="/RollsMary.Share;Component/Resources/images/icoEdit_pen.png" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GridViewButton" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="MinWidth" Value="28" />
+        <Setter Property="Width" Value="28" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.global_btnPreview}" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Image Source="/RollsMary.Share;Component/Resources/images/icoPreview.png" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GridAddButton" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="MinWidth" Value="28" />
+        <Setter Property="Width" Value="28" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.global_btnAdd}" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Image Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GridCheckoutButton" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="MinWidth" Value="28" />
+        <Setter Property="Width" Value="28" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.global_btnExit}" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Image Source="/RollsMary.Share;Component/Resources/images/icoClose.png" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GridSMSButton" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="MinWidth" Value="28" />
+        <Setter Property="Width" Value="28" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.global_btnSMS}" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Image Source="/RollsMary.Share;Component/Resources/images/icoSMS.png" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="MoneyButton" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="MinWidth" Value="28" />
+        <Setter Property="Width" Value="28" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Height" Value="auto" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.global_btnReward}" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Image Source="/RollsMary.Share;Component/Resources/images/icoMoneyback.png" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="RefreshButton" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="MinWidth" Value="28" />
+        <Setter Property="Width" Value="28" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Height" Value="auto" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="ToolTip" Value="{x:Static lang:Lang.global_btnRefresh}" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Image Source="/RollsMary.Share;Component/Resources/images/icoRefresh.png" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Grid Save Button -->
+    <Style x:Key="GridSaveButton" TargetType="Button" BasedOn="{StaticResource GridEditButton}">
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Image Source="/RollsMary.Share;Component/Resources/images/icoSave.png" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+    <!-- Grid Return Button -->
+    <Style x:Key="GridReturnButton" TargetType="Button" BasedOn="{StaticResource GridEditButton}">
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Image Source="/RollsMary.Share;Component/Resources/images/icoReturn.png" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Grid Del Button -->
+    <Style x:Key="GridDelButton" TargetType="Button" BasedOn="{StaticResource GridEditButton}">
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Image Source="/RollsMary.Share;Component/Resources/images/icoDelete.png" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Grid Print Button -->
+    <Style x:Key="GridPrintButton" TargetType="Button" BasedOn="{StaticResource GridEditButton}">
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Image Source="/RollsMary.Share;Component/Resources/images/icoPrint.png" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

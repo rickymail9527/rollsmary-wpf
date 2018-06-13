@@ -1,0 +1,380 @@
+﻿using CRM.Booking.BookingService;
+using RollsMary.Share.Global.Constants;
+
+namespace CRM.Booking.Service {
+    public interface IBookingRepository {
+        GetBookingRp GetBooking(GetBookingRt pRt);
+
+        GetVoucherByBookingRidRp GetVoucherByBookingRid(GetVoucherByBookingRidRt pRt);
+
+        GetTicketCollectionByBookingRidRp GetTicketCollectionByBookingRid(GetTicketCollectionByBookingRidRt pRt);
+
+        GetTicketCollectionPointRp GetTicketCollectionPoint(GetTicketCollectionPointRt pRt);
+
+        GetRouteRp GetRoute(GetRouteRt pRt);
+
+        GetAgentAuthList_ByAgentCodeInForPassengerRp GetAgentAuthList_ByAgentCodeInForPassenger(GetAgentAuthList_ByAgentCodeInForPassengerRt pRt);
+
+        GetMUsr_ByIdRp GetMUsr_ById(GetMUsr_ByIdRt pRt);
+
+        #region 其他消費
+        ActionBookingAdditionalExpensesRp ActionBookingAdditionalExpenses(ActionBookingAdditionalExpensesRt pRt, long pBookingRid, ActionType pType);
+
+        GetAdditionalExpenseByBookingRefRidRp GetAdditionalExpenseByBookingRefRid(GetAdditionalExpenseByBookingRefRidRt pRt);
+
+        GetAdditionalExpenseByBookingRidRp GetAdditionalExpenseByBookingRid(GetAdditionalExpenseByBookingRidRt pRt);
+
+        GetAdditionalExpenseByTravelPkgRidRp GetAdditionalExpenseByTravelPkgRid(GetAdditionalExpenseByTravelPkgRidRt pRt);
+
+        GetAdditionalExpenseLstRp GetAdditionalExpenseLst(GetAdditionalExpenseLstRt pRt);
+
+        GetExpenseTypeRp GetExpenseType(GetExpenseTypeRt pRt);
+
+        GetExpenseSubtypeRp GetExpenseSubtype(GetExpenseSubtypeRt pRt);
+
+        GetSpaListRp GetSpaList(GetSpaListRt pRt);
+        #endregion
+
+        #region 門票
+        ActionBookingShowTicketRp ActionBookingShowTicket(ActionBookingShowTicketRt pRt, ActionType pType);
+
+        GetBookingShowByBookingRidRp GetBookingShowByBookingRid(GetBookingShowByBookingRidRt pRt);
+
+        GetBookingShowByTravelPkgRidRp GetBookingShowByTravelPkgRid(GetBookingShowByTravelPkgRidRt pRt);
+
+        GetBookingShowLstRp GetBookingShowLst(GetBookingShowLstRt pRt);
+
+        GetShowTicketPriceByBookingShowIdRp GetShowTicketPriceByBookingShowID(GetShowTicketPriceByBookingShowIdRt pRt);
+
+        GetShowRp GetShow(GetShowRt pRt);
+        #endregion
+
+        #region 警察開路
+        ActionBookingLeadingRp ActionBookingLeading(ActionBookingLeadingRt pRt, ActionType pType);
+
+        GetBookingLeadingRp GetBookingLeading(GetBookingLeadingRt pRt);
+
+        GetBookingLeadingLstRp GetBookingLeadingLst(GetBookingLeadingLstRt pRt);
+        #endregion
+
+        #region 導遊
+        ActionBookingTourRp ActionBookingTour(ActionBookingTourRt pRt, ActionType pType);
+
+        GetBookingTourGuideRp GetBookingTourGuide(GetBookingTourGuideRt pRt);
+
+        GetBookingTourDetailsByPackageIdRp GetBookingTourByTravelPkgRid(GetBookingTourDetailsByPackageIdRt pRt);
+
+        GetBookingTourGuideLstRp GetBookingTourGuideLst(GetBookingTourGuideLstRt pRt);
+        #endregion
+
+        #region 機票
+        ActionBookingAirTicketRp ActionBookingAirTicket(ActionBookingAirTicketRt pRt, ActionType pType);
+
+        GetBookingAirTicketByBookingRidRp GetBookingAirTicketByBookingRid(GetBookingAirTicketByBookingRidRt pRt);
+
+        GetBookingAirTicketByTravelPkgRidRp GetBookingAirTicketByTravelPkgRid(GetBookingAirTicketByTravelPkgRidRt pRt);
+
+        GetBookingAirTicketLstRp GetBookingAirTicketLst(GetBookingAirTicketLstRt pRt);
+
+        GetAirTicketPassengerLstRp GetAirTicketPassengerLst(GetAirTicketPassengerLstRt pRt);
+
+        GetAirTicketRouteLstRp GetAirTicketRouteLst(GetAirTicketRouteLstRt pRt);
+        #endregion
+
+        #region 流動登機
+        ActionCheckInServiceRp ActionCheckInService(ActionCheckInServiceRt pRt, ActionType pType);
+
+        GetCheckInServiceRp GetCheckinService(GetCheckInServiceRt pRt);
+
+        GetCheckInServiceLstRp GetCheckInServiceLst(GetCheckInServiceLstRt pRt);
+
+        GetCheckInPassengerLstRp GetCheckInPassengerLst(GetCheckInPassengerLstRt pRt);
+
+        GetAirTicketDetailsByOrderNoRp GetAirticketDetailsByOrderNo(GetAirTicketDetailsByOrderNoRt pRt);
+        #endregion
+
+        #region 機場服務
+
+        ActionBookingPickUpRp ActionBookingPickUp(ActionBookingPickUpRt pRt, ActionType pType);
+
+        GetBookingPickUpRp GetBookingPickUp(GetBookingPickUpRt pRt);
+
+        GetBookingPickUpLstRp GetBookingPickUpLst(GetBookingPickUpLstRt pRt);
+
+        #endregion
+
+        #region 直升機
+        ActionBookingHeliRp ActionBookingHeli(ActionBookingHeliRt pRt, long? pBookingRid, ActionType pType);
+
+        GetBookingHeliByBookingRidRp GetBookingHeliByBookingRid(GetBookingHeliByBookingRidRt pRt);
+
+        GetHeliDetailsByPackageIdRp GetHeliDetailsByTravelPkgRid(GetBookingHeliByTravelPkgRidRt pRt);
+
+        GetBookingHeliLstRp GetBookingHeliLst(GetBookingHeliLstRt pRt);
+        #endregion
+
+        #region 船票
+        ActionBookingFerryRp ActionBookingFerry(ActionBookingFerryRt pRt, ActionType pType);
+
+        GetBookingFerryByBookingRidRp GetBookingFerryByBookingRid(GetBookingFerryByBookingRidRt pRt);
+
+        GetBookingFerryByTravelPkgRidRp GetBookingFerryByTravelPkgRid(GetBookingFerryByTravelPkgRidRt pRt);
+
+        GetBookingFerryLstRp GetBookingFerryLst(GetBookingFerryLstRt pRt);
+
+        GetTicketPricingRp GetTicketPricing(GetTicketPricingRt pRt);
+
+        SetTicketPricingRp SetTicketPricing(SetTicketPricingRt pRt, ActionType pType);
+
+        GetAllotmentsofFerryRecordRp GetAllotmentsofFerryRecord(GetAllotmentsofFerryRecordRt pRt);
+
+        SetAllotmentsofFerryRecordRp SetAllotmentsofFerryRecord(SetAllotmentsofFerryRecordRt pRt, ActionType pType);
+
+        GetUpdateFerryHelicopterTicketsCostRp GetUpdateFerryHelicopterTicketsCost(GetUpdateFerryHelicopterTicketsCostRt pRt);
+
+        SetUpdateFerryHelicopterTicketsCostRp SetUpdateFerryHelicopterTicketsCost(SetUpdateFerryHelicopterTicketsCostRt pRt, ActionType pType);
+
+        GetAllotmentTicketRp GetAllotmentTicket(GetAllotmentTicketRt pRt);
+
+        SetUnitPriceAndCostByRowIdRp SetUnitPriceAndCostByRowId(SetUnitPriceAndCostByRowIdRt pRt, ActionType pType);
+
+        GetBookingFerryTicketsAllotmentLstRp GetBookingFerryTicketsAllotmentLst(GetBookingFerryTicketsAllotmentLstRt pRt);
+
+        #endregion
+
+        #region 私人飛機
+        ActionBookingPrivatePlaneRp ActionBookingPrivatePlane(ActionBookingPrivatePlaneRt pRt, long pBookingRid, ActionType pType);
+
+        GetBookingPrivatePlaneRp GetBookingPrivatePlane(GetBookingPrivatePlaneRt pRt);
+
+        GetBookingPrivatePlaneLstRp GetBookingPrivatePlaneLst(GetBookingPrivatePlaneLstRt pRt);
+
+        GetPrivatePlaneRouteDtlLstRp GetPrivatePlaneRouteDtlLst(GetPrivatePlaneRouteDtlLstRt pRt);
+
+        GetHotelRp GetHotel(GetHotelRt pRt);
+        #endregion
+
+        #region 簽證
+        ActionBookingVisaRp ActionBookingVisa(ActionBookingVisaRt pRt, long pBookingRid, ActionType pType);
+
+        GetBookingVisaRp GetBookingVisa(GetBookingVisaRt pRt);
+
+        GetBookingVisaLstRp GetBookingVisaLst(GetBookingVisaLstRt pRt);
+
+        GetVisaCollectionRp GetVisaCollection(GetVisaCollectionRt pRt);
+
+        SetVisaCollectionRp SetVisaCollection(SetVisaCollectionRt pRt, ActionType pType);
+        #endregion
+
+        #region 旅遊套票
+        ActionBookingTravelPkgRp ActionBookingTravelPackage(ActionBookingTravelPkgRt pRt, ActionType pType);
+
+        GetBookingTravelPackageByBookingRidRp GetBookingTravelPackageByBookingRid(GetBookingTravelPkgByBookingRidRt pRt);
+
+        GetBookingTravelPackageLstRp GetBookingTravelPackageLst(GetBookingTravelPkgLstRt pRt);
+
+        GetTravelPackageTypeLstRp GetTravelPackageTypeLst(GetTravelPackageTypeLstRt pRt);
+        #endregion
+
+        #region 餐廳
+        ActionBookingRestaurantRp ActionBookingRestaurant(ActionBookingRestaurantRt pRt, long pBookingRid, ActionType pType);
+
+        GetBookingRestaurantByBookingRidRp GetBookingRestaurantByBookingRid(GetBookingRestaurantByBookingRidRt pRt);
+
+        GetBookingRestaurantByTravelPkgRidRp GetBookingRestaurantByTravelPkgRid(GetBookingRestaurantByTravelPkgRidRt pRt);
+
+        GetBookingRestaurantLstRp GetBookingRestaurantLst(GetBookingRestaurantLstRt pRt);
+
+        GetRestaurantSettingsRp GetRestaurantSettings(GetRestaurantSettingsRt pRt);
+
+        GetRestaurantSettingByNameRp GetRestaurantSettingByName(GetRestaurantSettingByNameRt pRt);
+        #endregion
+
+        #region 酒店查詢
+
+        ActionHotelBookingRequestRp ActionHotelBookingRequest(ActionHotelBookingRequestRt pRt, ActionType pType);
+
+        GetHotelBookingRequestRp GetHotelBookingRequest(GetHotelBookingRequestRt pRt);
+
+        GetAssignedRoomBookingDetailsRp GetAssignedRoomBookingDetails(GetAssignedRoomBookingDetailsRt pRt);
+
+        GetAssignedHotelBookingDetailsRp GetAssignedHotelBookingDetails(GetAssignedHotelBookingDetailsRt pRt);
+
+        GetServiceCoutnerListByHotelRp GetServiceCoutnerListByHotel(GetServiceCoutnerListByHotelRt pRt);
+
+        GetHotelRequestPriorityHotelsRp GetHotelRequestPriorityHotels(GetHotelRequestPriorityHotelsRt pRt);
+
+        GetHotelRequestDtlRp GetHotelRequestDtl(GetHotelRequestDtlRt pRt);
+
+        GetHotelRequestDtlLstRp GetHotelRequestDtlLst(GetHotelRequestDtlLstRt pRt);
+
+        SetHotelRequestDtlRp SetHotelRequestDtl(SetHotelRequestDtlRt pRt, ActionType pType);
+
+        SetHotelRequestRp SetHotelRequest(SetHotelRequestRt pRt, ActionType pType);
+
+        GetAssignedRoomTaskSheetLstRp GetAssignedRoomTaskSheetLst(GetAssignedRoomTaskSheetLstRt pRt);
+
+        GetLockServiceCounterForHotelRequestRp GetLockServiceCounterForHotelRequest(GetLockServiceCounterForHotelRequestRt pRt);
+
+        SetLockServiceCounterForHotelRequestRp SetLockServiceCounterForHotelRequest(SetLockServiceCounterForHotelRequestRt pRt, ActionType pType);
+
+        GetPersonListRp GetPersonList();
+        #endregion
+
+        #region 酒店
+        ActionBookingHotelRp ActionBookingHotel(ActionBookingHotelRt pRt, ActionType pType);
+
+        GetBookingHotelByBookingRidRp GetBookingHotelByBookingRid(GetBookingHotelByBookingRidRt pRt);
+
+        GetRoomBookingLstByHotelRidRp GetRoomBookingLstByHotelRid(GetRoomBookingLstByHotelRidRt GetRoomBookingLstByHotelRidRt);
+
+        GetHotelBookingsByRequestRidRp GetHotelBookingsByRequestRid(GetHotelBookingsByRequestRidRt pRt);
+
+        GetBookingHotelLstRp GetBookingHotelLst(GetBookingHotelLstRt pRt);
+        #endregion
+
+        #region 房間
+        ActionRoomBookingDetailsRp ActionRoomBookingDetails(ActionRoomBookingDetailsRt pRt, ActionType pType);
+
+        GetRoomBookingDetailsRp GetRoomBookingDetails(GetRoomBookingDetailsRt pRt);
+
+        GetRoomBookingLstRp GetRoomBookingLst(GetRoomBookingLstRt pRt);
+
+        GetRoomExpensesByRoomBookingIdRp GetRoomExpensesByRoomBookingId(GetRoomExpensesByRoomBookingIdRt pRt);
+
+        GetHotelChangeCheckInListByRoomBookingRidRp GetHotelChangeCheckInListByRoomBookingRid(GetHotelChangeCheckInListByRoomBookingRidRt pRt);
+
+        GetRoomAllotmentDailyRecordRp GetRoomAllotmentDailyRecord(GetRoomAllotmentDailyRecordRt pRt);
+
+        SetRoomAllotmentDailyRecordRp SetRoomAllotmentDailyRecord(SetRoomAllotmentDailyRecordRt pRt, ActionType pType);
+
+        GetHotelAllotmentDailyRecordRp GetHotelAllotmentDailyRecord(GetHotelAllotmentDailyRecordRt pRt);
+
+        GetRoomPricingDetailsByRoomIdAllotmentIdRp GetRoomPricingDetailsByRoomIdAllotmentId(GetRoomPricingDetailsByRoomIdAllotmentIdRt pRt);
+
+        GetHotelDailyCheckInRecordByRoombookingIdRp GetHotelDailyCheckInRecordByRoombookingId(GetHotelDailyCheckInRecordByRoombookingIdRt pRt);
+
+        GetRoomAllotmentNoServiceCounterRp GetRoomAllotmentNoServiceCounter(GetRoomAllotmentRt pRt);
+
+        GetHotelRoomRp GetHotelRoom(GetHotelRoomRt pRt);
+
+        GetRoomAllotmentRp GetRoomAllotment(GetRoomAllotmentRt pRt);
+
+        GetServiceCounterRp GetServiceCounter(GetServiceCounterRt pRt);
+
+        GetRoomNoRp CheckRoomNo(GetRoomNoRt pRt);
+
+        string GetRoomKeyPasscode();
+
+        GetHotelDailyCheckInRecordRp GetHotelDailyCheckInRecordList(GetHotelDailyCheckInRecordListRt pRt);
+
+        SetHotelDailyCheckInRecordRp SetHotelDailyCheckInRecord(SetHotelDailyCheckInRecordRt pRt, ActionType pType);
+        #endregion
+
+        #region 更改入住日期
+        ActionHotelChangeCheckInRp ActionHotelChangeCheckIn(ActionHotelChangeCheckInRt pRt);
+
+        GetHotelChangeByBookingRoomIdRp GetHotelChangeByBookingRoomId(GetHotelChangeByBookingRoomRidRt pRt);
+
+        GetHotelCheckInLstByHotelChangeRidRp GetHotelCheckInLstByHotelChangeRid(GetHotelCheckInLstByHotelChangeRidRt pRt);
+
+        GetHotelChangeCheckInListRp GetHotelChangeCheckInList(GetHotelChangeCheckInListRt pRt);
+        #endregion
+
+        #region 乘客
+        ActionPassengerDetailsRp ActionPassengerDetails(ActionPassengerDetailsRt pRt, long pBookingRid, ActionType pType);
+
+        GetPassengerByBookingRidRp GetPassengerByBookingRid(GetPassengerByBookingRidRt pRt);
+
+        GetPassengerDuplicateValuesRp GetPassengerDuplicateValues(GetPassengerDuplicateValuesRt pRt);
+
+        GetPassengerDetailsByAirTicketNoRp GetPassengerDetailsByAirTicketNo(GetPassengerDetailsByAirTicketNoRt pRt);
+
+        GetPassengerDetailListByTypeRp GetPassengerDetailListByType(GetPassengerDetailListByTypeRt pRt);
+
+        SetPassengerDetailsRp SetPassengerDetails(SetPassengerDetailsRt pRt, ActionType pType);
+
+        GetPassengerTravelDocsRp GetPassengerTravelDocs(GetPassengerTravelDocRt pRt);
+
+        GetPersonTravelDocListRp GetPersonTravelDocList(GetPersonTravelDocListRt pRt);
+
+        SetPersonTravelDocRp SetPersonTravelDoc(SetPersonTravelDocRt pRt, ActionType pType);
+
+        GetDocumentByRowIDRp GetDocumentByRowID(GetDocumentByRowIdRt pRt);
+
+        SetDocumentRp SetDocument(SetDocumentRt pRt);
+
+        GetPersonRp GetPerson(GetPersonRt pRt);
+
+        GetPersonAuthRp GetPersonAuth(GetPersonAuthRt pRt);
+
+        GetCasinoByPersonRp GetCasinoByPerson(GetCasinoByPersonRt pRt);
+
+        GetPriceCostAndHandlingFeeRp GetPriceCostAndHandlingFee(GetPriceCostAndHandlingFeeRt pRt);
+        #endregion
+
+        #region 部門酒店訂房管理    
+        GetDeptRoomRequestHotelLstRp GetDeptRoomRequestHotelLst(GetDeptRoomRequestHotelLstRt pRt);
+
+        GetDeptRoomRequestSummaryLstRp GetDeptRoomRequestSummaryLst(GetDeptRoomRequestSummaryLstRt pRt);
+
+        SetDeptRequsetRoomRp SetDeptRequsetRoom(SetDeptRequsetRoomRt pRt);
+
+        SetDeptResponseRoomRp SetDeptResponseRoom(SetDeptResponseRoomRt pRt);
+
+        GetDeptRequestRoomLstRp GetDeptRequestRoomLst(GetDeptRequestRoomLstRt pRt);
+
+        GetDeptResponseRoomLstRp GetDeptResponseRoomLst(GetDeptResponseRoomLstRt pRt);
+
+        GetDeptRoomCalendarSummaryRp GetDeptRoomCalendarSummary(GetDeptRoomCalendarSummaryRt pRt);
+
+        GetEventCalendarSummaryRp GetEventCalendarSummary(GetEventCalendarSummaryRt pRt);
+
+        GetRollingAndWinLossForThreeMonthRp GetRollingAndWinLossForThreeMonth(GetRollingAndWinLossForThreeMonthRt pRt);
+
+        GetAgentIdentityRp GetAgentIdentity(GetAgentIdentityRt pRt);
+
+        GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt);
+
+        GetDeptReqRoomHotelDailyLstRp GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt);
+        #endregion
+
+        #region Cash Transfer
+        ActionCashTransferRp ActionCashTransfer(ActionCashTransferRt pRt);
+
+        SetCashTransferRp SetCashTransfer(SetCashTransferRt pRt);
+
+        GetCashTransferRp GetCashTransfer(GetCashTransferRt pRt);
+
+        GetCashTransferLstRp GetCashTransferLst(GetCashTransferLstRt pRt);
+
+        GetCashTransferDtlLstRp GetCashTransferDtlLst(GetCashTransferDtlLstRt pRt);
+
+        SetCashTransferDtlRp SetCashTransferDtl(SetCashTransferDtlRt pRt);
+
+        GetBookingByCashTransferRp GetBookingByCashTransfer(GetBookingByCashTransferRt pRt);
+
+        GetCashTransferCageDtlRp GetCashTransferCageDtl(GetCashTransferCageDtlRt pRt);
+
+        GetCashTransferInAgentLstRp GetCashTransferInAgentLst();
+
+        GetCashTransferLst_UserControlRp GetCashTransferLst_UserControl(GetCashTransferLst_UserControlRt pRt);
+
+        GetAgentChipsByCage_CRMRp GetAgentChipsByCage_CRM(GetAgentChipsByCage_CRMRt pRt);
+
+        GetCashTransferByBookingRp GetCashTransferByBooking(GetCashTransferByBookingRt pRt);
+
+        GetAgentHoldAmount_ByCurrCode_CRMRp GetAgentHoldAmount_ByCurrCode_CRM(GetAgentHoldAmount_ByCurrCode_CRMRt pRt);
+        #endregion
+
+        GetTravelAgencyInvoiceRp GetTravelAgencyInvoice(GetTravelAgencyInvoiceRt pRt);
+
+        SetTravelAgencyInvoiceRp SetTravelAgencyInvoice(SetTravelAgencyInvoiceRt pRt, ActionType pType);
+
+        GetTravelAgencyListRp GetTravelAgencyList(GetTravelAgencyListRt pRt);
+
+        GetAirportListForBookingRp GetAirportList(GetAirportListForBookingRt pRt);
+
+        GetHotelListRp GetHotelList(GetHotelListRt pRt);
+    }
+}

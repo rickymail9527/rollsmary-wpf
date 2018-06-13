@@ -1,0 +1,9 @@
+﻿CREATE FUNCTION [dbo].[fnTrim]
+(
+	@string NVARCHAR(MAX)
+)
+RETURNS NVARCHAR(MAX)
+AS
+BEGIN
+	RETURN LTRIM(RTRIM(@string));
+END
