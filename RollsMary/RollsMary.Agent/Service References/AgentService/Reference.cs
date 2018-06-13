@@ -51493,6 +51493,12 @@ namespace RollsMary.Agent.AgentService {
         private string wAuOtherRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wAuRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuRemarkValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wAuRoomField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -51508,10 +51514,64 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<char> wAuTicketField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthBoatField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wAuthByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthChargedCarField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthCheckinBookingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthCommField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthFlightField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthFreeCarField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAuthIdentityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthIouField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthPlaceExpenseCateFField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthPrivatePlaneBookingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthRoomField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthShoppingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthShowTicketField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthSigntheBillField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthStoreField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthSunTripField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthTicketField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthVisaField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthYachtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wBirthDateField;
@@ -52213,6 +52273,32 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wAuRemark {
+            get {
+                return this.wAuRemarkField;
+            }
+            set {
+                if ((this.wAuRemarkField.Equals(value) != true)) {
+                    this.wAuRemarkField = value;
+                    this.RaisePropertyChanged("wAuRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuRemarkValue {
+            get {
+                return this.wAuRemarkValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuRemarkValueField, value) != true)) {
+                    this.wAuRemarkValueField = value;
+                    this.RaisePropertyChanged("wAuRemarkValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<char> wAuRoom {
             get {
                 return this.wAuRoomField;
@@ -52278,6 +52364,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthBoat {
+            get {
+                return this.wAuthBoatField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthBoatField, value) != true)) {
+                    this.wAuthBoatField = value;
+                    this.RaisePropertyChanged("wAuthBoat");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<long> wAuthBy {
             get {
                 return this.wAuthByField;
@@ -52291,6 +52390,71 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthChargedCar {
+            get {
+                return this.wAuthChargedCarField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthChargedCarField, value) != true)) {
+                    this.wAuthChargedCarField = value;
+                    this.RaisePropertyChanged("wAuthChargedCar");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthCheckinBooking {
+            get {
+                return this.wAuthCheckinBookingField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthCheckinBookingField, value) != true)) {
+                    this.wAuthCheckinBookingField = value;
+                    this.RaisePropertyChanged("wAuthCheckinBooking");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthComm {
+            get {
+                return this.wAuthCommField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthCommField, value) != true)) {
+                    this.wAuthCommField = value;
+                    this.RaisePropertyChanged("wAuthComm");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthFlight {
+            get {
+                return this.wAuthFlightField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthFlightField, value) != true)) {
+                    this.wAuthFlightField = value;
+                    this.RaisePropertyChanged("wAuthFlight");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthFreeCar {
+            get {
+                return this.wAuthFreeCarField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthFreeCarField, value) != true)) {
+                    this.wAuthFreeCarField = value;
+                    this.RaisePropertyChanged("wAuthFreeCar");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wAuthIdentity {
             get {
                 return this.wAuthIdentityField;
@@ -52299,6 +52463,162 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wAuthIdentityField, value) != true)) {
                     this.wAuthIdentityField = value;
                     this.RaisePropertyChanged("wAuthIdentity");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthIou {
+            get {
+                return this.wAuthIouField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthIouField, value) != true)) {
+                    this.wAuthIouField = value;
+                    this.RaisePropertyChanged("wAuthIou");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthPlaceExpenseCateF {
+            get {
+                return this.wAuthPlaceExpenseCateFField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthPlaceExpenseCateFField, value) != true)) {
+                    this.wAuthPlaceExpenseCateFField = value;
+                    this.RaisePropertyChanged("wAuthPlaceExpenseCateF");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthPrivatePlaneBooking {
+            get {
+                return this.wAuthPrivatePlaneBookingField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthPrivatePlaneBookingField, value) != true)) {
+                    this.wAuthPrivatePlaneBookingField = value;
+                    this.RaisePropertyChanged("wAuthPrivatePlaneBooking");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthRoom {
+            get {
+                return this.wAuthRoomField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthRoomField, value) != true)) {
+                    this.wAuthRoomField = value;
+                    this.RaisePropertyChanged("wAuthRoom");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthShopping {
+            get {
+                return this.wAuthShoppingField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthShoppingField, value) != true)) {
+                    this.wAuthShoppingField = value;
+                    this.RaisePropertyChanged("wAuthShopping");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthShowTicket {
+            get {
+                return this.wAuthShowTicketField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthShowTicketField, value) != true)) {
+                    this.wAuthShowTicketField = value;
+                    this.RaisePropertyChanged("wAuthShowTicket");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthSigntheBill {
+            get {
+                return this.wAuthSigntheBillField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthSigntheBillField, value) != true)) {
+                    this.wAuthSigntheBillField = value;
+                    this.RaisePropertyChanged("wAuthSigntheBill");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthStore {
+            get {
+                return this.wAuthStoreField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthStoreField, value) != true)) {
+                    this.wAuthStoreField = value;
+                    this.RaisePropertyChanged("wAuthStore");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthSunTrip {
+            get {
+                return this.wAuthSunTripField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthSunTripField, value) != true)) {
+                    this.wAuthSunTripField = value;
+                    this.RaisePropertyChanged("wAuthSunTrip");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthTicket {
+            get {
+                return this.wAuthTicketField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthTicketField, value) != true)) {
+                    this.wAuthTicketField = value;
+                    this.RaisePropertyChanged("wAuthTicket");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthVisa {
+            get {
+                return this.wAuthVisaField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthVisaField, value) != true)) {
+                    this.wAuthVisaField = value;
+                    this.RaisePropertyChanged("wAuthVisa");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthYacht {
+            get {
+                return this.wAuthYachtField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthYachtField, value) != true)) {
+                    this.wAuthYachtField = value;
+                    this.RaisePropertyChanged("wAuthYacht");
                 }
             }
         }
