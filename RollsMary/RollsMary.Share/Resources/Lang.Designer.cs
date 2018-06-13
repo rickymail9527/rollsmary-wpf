@@ -54653,6 +54653,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 數碼通訊(跟進人).
+        /// </summary>
+        public static string typeAGENT_FOLLOW_ECOMMUNICATION_Core {
+            get {
+                return ResourceManager.GetString("typeAGENT_FOLLOW_ECOMMUNICATION_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 歷史跟進人.
         /// </summary>
         public static string typeAGENT_FOLLOWHISTORY_Core {

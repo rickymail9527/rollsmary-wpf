@@ -4131,13 +4131,19 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private void OnShowECommunicationCommand()
-        {
+        private void OnShowECommunicationCommand() {
             AuthorizedModel _Authorized = __Authorized;
             __Authorized = null;
 
             SearchStr = "查數易 - 數碼通訊";
-            Check_ActionCodeProcess("VIEW", new ModelBase { bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION, bType = "ShoweCommunication" }, ViewModelCode.AGENT_ECOMMUNICATION, _Authorized);
+
+            if (Check_RoleFunction("VIEW", ViewModelCode.AGENT_FOLLOW_ECOMMUNICATION) && AgentFollowDtlList.Any(x => x.wUsrRid.Equals(LoginInfo.wUserRid))) {
+                Check_ActionCodeProcess("VIEW", new ModelBase { bFunctionCd = ViewModelCode.AGENT_FOLLOW_ECOMMUNICATION, bType = "ShoweCommunication" }, ViewModelCode.AGENT_FOLLOW_ECOMMUNICATION, _Authorized);
+            } else {
+                Check_ActionCodeProcess("VIEW", new ModelBase { bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION, bType = "ShoweCommunication" }, ViewModelCode.AGENT_ECOMMUNICATION, _Authorized);
+            }
+
+
             SearchStr = "";
         }
 
@@ -4299,27 +4305,27 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.AGENT_ECOMMUNICATION:
-                 
-                        CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView), "",
-                            new ModelBase()
-                            {
-                                bRowID = AgentSummaryData.RowID,
-                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
-                                bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
-                                bData = AgentSummaryData,
-                                bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION
+                case ViewModelCode.AGENT_FOLLOW_ECOMMUNICATION:
 
-                            },
-                           true, ActionType.EDIT);
-                    
+                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView), "",
+                        new ModelBase() {
+                            bRowID = AgentSummaryData.RowID,
+                            // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
+                            bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                            bData = AgentSummaryData,
+                            bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION
+
+                        },
+                            true, ActionType.EDIT);
+
                     break;
 
                 case ViewModelCode.AGENT_FOLLOWHISTORY:
                     CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_AgentFollowHistoryView), "",
                            new ModelBase() {
                                bRowID = AgentSummaryData.RowID,
-                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
-                                bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                               // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
+                               bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
                                bFunctionCd = ViewModelCode.AGENT_FOLLOWHISTORY
 
                            },
