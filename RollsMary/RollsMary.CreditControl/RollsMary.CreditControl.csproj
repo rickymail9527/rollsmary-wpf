@@ -1,0 +1,822 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{BFAD9571-2885-4A63-8E02-C81F05802CCD}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.CreditControl</RootNamespace>
+    <AssemblyName>RollsMary.CreditControl</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.Data.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Data.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Mvvm.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Mvvm.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Printing.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Printing.v15.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Charts.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Charts.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Controls.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Controls.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Core.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Core.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Core.v15.2.Extensions, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Core.v15.2.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Grid.v15.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\DevExpress\DevExpress.Xpf.Grid.v15.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="FontAwesome.WPF, Version=4.5.0.37524, Culture=neutral, PublicKeyToken=0758b07a11a4f466, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\FontAwesome.WPF.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Platform">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Controls.DataVisualization.Toolkit, Version=3.5.40128.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\System.Windows.Controls.DataVisualization.Toolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvvmLightLibs.5.0.2.0\lib\net45\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="Xceed.Wpf.DataGrid">
+      <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.DataGrid.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.Toolkit, Version=2.9.15603.14400, Culture=neutral,       PublicKeyToken=ba83ff368b7563c6, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Design\FilterCategoryViewViewModel.cs" />
+    <Compile Include="Design\FilterAmountViewViewModel.cs" />
+    <Compile Include="Design\FilterDayViewViewModel.cs" />
+    <Compile Include="Design\AgentViewViewModel.cs" />
+    <Compile Include="Design\CreditControlLstViewModel.cs" />
+    <Compile Include="Design\FilterLabelViewViewModel.cs" />
+    <Compile Include="Model\AgentCreditControlModel.cs" />
+    <Compile Include="Model\FilterCategoryModel.cs" />
+    <Compile Include="Model\FilterAmountModel.cs" />
+    <Compile Include="Model\FilterDayModel.cs" />
+    <Compile Include="Model\AgentListModel.cs" />
+    <Compile Include="Model\CreditControlCreditSummarytInfoModel.cs" />
+    <Compile Include="Model\LyncsonCreditRptLstModel.cs" />
+    <Compile Include="Model\FilterLabelModel.cs" />
+    <Compile Include="Model\PopupCreditControlListModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Service References\CreditControlService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\CreditControlRepository.cs" />
+    <Compile Include="Service\ICreditControlRepository.cs" />
+    <Compile Include="ViewModel\CCAgentAccessHistoryV2ViewModel.cs" />
+    <Compile Include="ViewModel\CCAgentAccessHistoryViewModel.cs" />
+    <Compile Include="ViewModel\CCAgentChipAmountByCurrCodeViewModel.cs" />
+    <Compile Include="ViewModel\CCAgentContactHistoryViewModel.cs" />
+    <Compile Include="ViewModel\CCAgentAssetsRecordViewModel.cs" />
+    <Compile Include="ViewModel\CCAgentFreezeViewModel.cs" />
+    <Compile Include="ViewModel\CCAgentStoreViewModel.cs" />
+    <Compile Include="ViewModel\CCAgentIOUReturnViewModel.cs" />
+    <Compile Include="ViewModel\CCAgentCreditViewModel.cs" />
+    <Compile Include="ViewModel\CreditControlAppointmentViewModel.cs" />
+    <Compile Include="ViewModel\CreditControlAssessViewModel.cs" />
+    <Compile Include="ViewModel\CreditControlContactV2ViewModel.cs" />
+    <Compile Include="ViewModel\CreditControlContactViewModel.cs" />
+    <Compile Include="ViewModel\CCAgentIOUOsViewModel.cs" />
+    <Compile Include="ViewModel\CreditControlLstV3ViewModel.cs" />
+    <Compile Include="ViewModel\CreditControlLstV2ViewModel.cs" />
+    <Compile Include="ViewModel\CreditControlNoticeViewModel.cs" />
+    <Compile Include="ViewModel\CreditControlPenaltyProblemViewModel.cs" />
+    <Compile Include="ViewModel\CreditControlTmpCreditViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAgentSummaryListViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupByCageItemViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupCreditControlListV3ViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupCreditControlListViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupCreditControlStoreListViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupDocPreviewViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CreditControlDtlViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CreditTabItemViewModel.cs" />
+    <Compile Include="ViewModel\LyncsonCreditRptDtlViewModel.cs" />
+    <Compile Include="ViewModel\LyncsonCreditRptLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\FilterCategoryViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\FilterAmountViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\FilterDayViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\Agent_V3ViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\AgentViewModel.cs" />
+    <Compile Include="ViewModel\CreditControlLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\FilterLabelViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\CCAgentAssessHistoryV2View.xaml.cs">
+      <DependentUpon>CCAgentAssessHistoryV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CCAgentAssessHistoryView.xaml.cs">
+      <DependentUpon>CCAgentAssessHistoryView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CCAgentChipAmountByCurrCode.xaml.cs">
+      <DependentUpon>CCAgentChipAmountByCurrCode.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CCAgentContactHistoryView.xaml.cs">
+      <DependentUpon>CCAgentContactHistoryView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CCAgentAssetsRecordView.xaml.cs">
+      <DependentUpon>CCAgentAssetsRecordView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CCAgentFreezeView.xaml.cs">
+      <DependentUpon>CCAgentFreezeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CCAgentStoreView.xaml.cs">
+      <DependentUpon>CCAgentStoreView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CCAgentIOUReturnView.xaml.cs">
+      <DependentUpon>CCAgentIOUReturnView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CCAgentCreditView.xaml.cs">
+      <DependentUpon>CCAgentCreditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CreditControlAppointmentView.xaml.cs">
+      <DependentUpon>CreditControlAppointmentView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CreditControlAssessView.xaml.cs">
+      <DependentUpon>CreditControlAssessView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CreditControlContactV2View.xaml.cs">
+      <DependentUpon>CreditControlContactV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CreditControlContactView.xaml.cs">
+      <DependentUpon>CreditControlContactView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CreditControlLstV3View.xaml.cs">
+      <DependentUpon>CreditControlLstV3View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CreditControlLstV2View.xaml.cs">
+      <DependentUpon>CreditControlLstV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CreditControlLstView.xaml.cs">
+      <DependentUpon>CreditControlLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CCAgentIOUOsView.xaml.cs">
+      <DependentUpon>CCAgentIOUOsView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CreditControlNoticeView.xaml.cs">
+      <DependentUpon>CreditControlNoticeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CreditControlPenaltyProblemView.xaml.cs">
+      <DependentUpon>CreditControlPenaltyProblemView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CreditControlTmpCreditView.xaml.cs">
+      <DependentUpon>CreditControlTmpCreditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupAgentSummaryListView.xaml.cs">
+      <DependentUpon>PopupAgentSummaryListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupByCageItemView.xaml.cs">
+      <DependentUpon>PopupByCageItemView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupCreditControlListV3View.xaml.cs">
+      <DependentUpon>PopupCreditControlListV3View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupCreditControlListView.xaml.cs">
+      <DependentUpon>PopupCreditControlListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupCreditControlStoreListView.xaml.cs">
+      <DependentUpon>PopupCreditControlStoreListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupDocPreviewView.xaml.cs">
+      <DependentUpon>PopupDocPreviewView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CreditControlDtlView.xaml.cs">
+      <DependentUpon>CreditControlDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CreditTabItemView.xaml.cs">
+      <DependentUpon>CreditTabItemView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\LyncsonCreditRptDtlView.xaml.cs">
+      <DependentUpon>LyncsonCreditRptDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\LyncsonCreditRptLstView.xaml.cs">
+      <DependentUpon>LyncsonCreditRptLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\FilterCategoryView.xaml.cs">
+      <DependentUpon>FilterCategoryView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\FilterAmountView.xaml.cs">
+      <DependentUpon>FilterAmountView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\FilterDayView.xaml.cs">
+      <DependentUpon>FilterDayView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\Agent_V3View.xaml.cs">
+      <DependentUpon>Agent_V3View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\AgentView.xaml.cs">
+      <DependentUpon>AgentView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\FilterLabelView.xaml.cs">
+      <DependentUpon>FilterLabelView.xaml</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="Service References\CreditControlService\CreditControlService.wsdl" />
+    <None Include="Service References\CreditControlService\CreditControlService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditControlService\CreditControlService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditControlService\CreditControlService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditControlService\CreditControlService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditControlService\CreditControlService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditControlService\CreditControlService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditControlService\CreditControlService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditControlService\CreditControlService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditControlService\CreditControlService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditControlService\CreditControlService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditControlService\CreditControlService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.ActionLyncsonReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentCapitalRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentCredit_AgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentCredit_AgentSummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentFollowGroupDetailRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentSummary_BAmountByCurrCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentSummary_CapitalTran_DtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentSummary_HoldChipAmtByCurrCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentSummary_MthInterestByCompRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCapitalTranDtl_ByCompRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetChipTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentContactHistoryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentContactHistoryV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentContactPersonRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentDocumentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentIOUOutstandingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentIOUReturnRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentListByFilterSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentListV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentRollingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgentStoreRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgent_PenaltyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgent_UpLvlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgent_UpLvl_AgentLevelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAgent_UpLvl_DtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAppointmentAnalysisListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAppointmentAnalysisRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAppointmentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAppointment_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAssessRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAssessV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlAssess_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlBookmarkRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlCapitalRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlContactChartRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlContactNoContactLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlContact_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlContact_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlCreditSumRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlCustWinLossTranListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlFilterSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlLabelDisplay_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlMarkerAnalysisChartRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlMarkerAnalysisRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlMarkerDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlMarkerReturnChartRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlMarkerReturnExpireDtlProportionChartRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlMarkerReturnProportionChartRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlMarkerSummaryDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlMarkerSummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlMarkerSumRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlMaxCreditMarkerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlNoticeDataRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlNotice_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlNotice_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlOverCreditMarkerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlPenaltyProblem_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlPenaltyProblem_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlRollingChartRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlTmpCredit_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControlTmpCredit_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_AgentAuthRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_AgentCreditRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_AgentSummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_AllIOUTraceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_AmountByCurrCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_BAmountByCurrCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_CapitalTran_DtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_ChipTran_DtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_CommDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_FreezeDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_FreezeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_FreezeV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_HoldChipAmtByCurrCodeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCreditControl_MthInterestByCompRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCurrListByDateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetDocumentByRefRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetLyncsonReportLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetLyncsonReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetMonthlyInterestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.SetCreditControlAppointmentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.SetCreditControlAssessRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.SetCreditControlBookmarkRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.SetCreditControlContactRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.SetCreditControlDocRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.SetCreditControlNoticeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.SetCreditControlPenaltyProblemRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.SetCreditControlTmpCreditRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.SetLyncsonReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Skins\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="View\CCAgentAssessHistoryV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CCAgentAssessHistoryView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CCAgentChipAmountByCurrCode.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CCAgentContactHistoryView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CCAgentAssetsRecordView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CCAgentFreezeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CCAgentStoreView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CCAgentIOUReturnView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CCAgentCreditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CreditControlAppointmentView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CreditControlAssessView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CreditControlContactV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CreditControlContactView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CreditControlLstV3View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CreditControlLstV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CreditControlLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CCAgentIOUOsView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CreditControlNoticeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CreditControlPenaltyProblemView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CreditControlTmpCreditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupAgentSummaryListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupByCageItemView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupCreditControlListV3View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupCreditControlListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupCreditControlStoreListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupDocPreviewView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\CreditControlDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\CreditTabItemView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\LyncsonCreditRptDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\LyncsonCreditRptLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\FilterCategoryView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\FilterAmountView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\FilterDayView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\Agent_V3View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\AgentView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\FilterLabelView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\CreditControlService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CreditControlService\CreditControlService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CreditControlService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CreditControlService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CreditControlService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

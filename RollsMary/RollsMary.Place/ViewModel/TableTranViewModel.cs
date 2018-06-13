@@ -1,0 +1,168 @@
+﻿using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Place.PlaceService;
+using RollsMary.Place.Service;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace RollsMary.Place.ViewModel {
+    public class TableTranViewModel : ViewModelBase {
+        public override void Cleanup() {
+            base.Cleanup();
+
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<TableTranViewModel>(TypeKey);
+        }
+
+        #region private properties
+
+        private IPlaceRepository __repository;
+        private long __rowId;
+        private int? __compNo;
+
+        #endregion private properties
+
+        #region constructor
+
+        public TableTranViewModel() {
+            __repository = new PlaceRepository();
+        }
+
+        #endregion constructor
+
+        #region getter and setter
+
+        private UcCompanyViewModel _UcCompanyVM;
+        public UcCompanyViewModel UcCompanyVM {
+            get {
+                if (_UcCompanyVM == null) {
+                    _UcCompanyVM = new UcCompanyViewModel();
+                    _UcCompanyVM.IsShowAllCompany = false;
+                    _UcCompanyVM.IsShowComp = false;
+                    _UcCompanyVM.IsShowLocation = false;
+                    _UcCompanyVM.IsShowCurrCode = false;
+                    _UcCompanyVM.wIsEnabled = false;
+                    _UcCompanyVM.wCompanyText = Lang.global_txtCompNo;
+                }
+                return _UcCompanyVM;
+            }
+        }
+
+        private GetTable_ByRowIdResult _TableResult;
+        public GetTable_ByRowIdResult TableResult { get { return _TableResult; } set { Set(() => TableResult, ref _TableResult, value); } }
+
+        public long GameTypeRid {
+            get { return (TableResult != null) ? TableResult.wGameRid : 0; }
+            set {
+                if (TableResult != null)
+                    TableResult.wGameRid = value;
+                RaisePropertyChanged("GameTypeRid");
+                RaisePropertyChanged("TableResult");
+            }
+
+        }
+
+        private bool _IsEdit = true;
+        public bool IsEdit { get { return _IsEdit; } set { Set(() => IsEdit, ref _IsEdit, value); } }
+
+        #endregion getter and setter
+
+        #region ICommand
+
+
+
+        #endregion ICommand
+
+        #region public function
+
+        public override void Set_ViewModel() {
+            FunctionCd = ViewModelCode.TABLETRAN;
+            SetDtlTitleName(Lang.global_txtVIPRoom);
+            base.Set_ViewModel();
+        }
+
+        public override void Preload() {
+            if (ParamIn != null) {
+                __rowId = ParamIn.bRowID;
+                __compNo = ParamIn.bData as int?;
+            }
+            LoadData();
+            base.Preload();
+        }
+
+        public override bool Before_SaveCommand() {
+            /*
+            保存前檢查房號,枱號
+            */
+            if (string.IsNullOrEmpty(TableResult.wRoomCName)) {
+                ShowMessage(DialogType.Caution, Lang.txtErrorRoomCName);
+                return false;
+            }
+            if (string.IsNullOrEmpty(TableResult.wTableCName)) {
+                ShowMessage(DialogType.Caution, Lang.txtErrorTableCName);
+                return false;
+            }
+            TableResult.wUpdBy = LoginInfo.wUserRid ?? 0;
+            TableResult.wUpdDt = DateTime.Now;
+            return base.Before_SaveCommand();
+        }
+
+        public override void Run_SaveCommand() {
+            SaveData();
+            base.Run_SaveCommand();
+        }
+
+        #endregion public function
+
+        #region private function
+
+        private async void LoadData() {
+            //"EMPTY"
+            if (PageActionType == ActionType.INSERT) {
+                TableResult = new GetTable_ByRowIdResult() {
+                    wCompNo = LoginInfo.wCompNo,
+                    wCageCodeIn = LoginInfo.wCageCodeIn,
+                    wStatus = 'O',
+                    wUsagedStatus = "EMPTY"
+                };
+            } else {
+                GetByRowIdRt _rt = new GetByRowIdRt() { RowID = __rowId };
+                GetTable_ByRowIdRp _u = await __repository.GetTable_ByRowId(_rt);
+                if (_u.msg == "OK") {
+                    TableResult = _u.wLst.FirstOrDefault();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
+                IsEdit = false;
+                GameTypeRid = TableResult.wGameRid;
+            }
+            //顯示公司
+            if (TableResult != null) {
+                _UcCompanyVM.SelectedCompany = _UcCompanyVM.CompanyResult.Where(r => r.wCompNo == TableResult.wCompNo).FirstOrDefault();
+            }
+
+        }
+
+        private async void SaveData() {
+            List<GetTable_ByRowIdResult> _tables = new List<GetTable_ByRowIdResult>();
+            _tables.Add(TableResult);
+            SetTableRt _rt = new SetTableRt() {
+                pData = _tables.ToArray(),
+                bActionType = PageActionType == ActionType.INSERT ? 'I' : 'U',
+                bMainCompNo = LoginInfo.wCompMainNo
+            };
+            OnlyMsgRp _u = await __repository.SetTable(_rt);
+            if (_u.msg == "OK") {
+                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                Run_CloseCommand(PopupResultType.Success);
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _u.msg);
+            }
+        }
+
+        #endregion private function
+    }
+}

@@ -1,0 +1,68 @@
+﻿using RollsMary.Share.Models;
+using System;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
+
+namespace CRM.Data.RequestModels.Booking {
+    [DataContract]
+    public class GetBookingTourGuideLstRt : BaseListRt {
+        [DataMember]
+        public string pRefNo { get; set; }
+
+        [DataMember]
+        public DateTime? pFromDebitDt { get; set; }
+
+        [DataMember]
+        public DateTime? pToDebitDt { get; set; }
+
+        [DataMember]
+        public List<MultipleSelection<long>> pDebitCounterRidXML { get; set; }
+
+        [DataMember]
+        public string pReqDeptCode { get; set; }
+
+        [DataMember]
+        public string pFollowUpDeptCode { get; set; }
+
+        [DataMember]
+        public string pDebitAgentCodeIn { get; set; }
+
+        [DataMember]
+        public string pReqAgentCodeIn { get; set; }
+
+        [DataMember]
+        public long? pTravelAgencyRid { get; set; }
+
+        [DataMember]
+        public string pRegion { get; set; }
+
+        [DataMember]
+        public DateTime? pStartDt { get; set; }
+
+        [DataMember]
+        public DateTime? pEndtDt { get; set; }
+
+        [DataMember]
+        public string pOrderNo { get; set; }
+
+
+        [DataMember]
+        public string pPaymentMethod { get; set; }
+
+        [DataMember]
+        public List<MultipleSelection<string>> pBookingStatusXML { get; set; }
+
+        [DataMember]
+        public string pSort { get; set; }
+        [DataMember]
+        public string pFromDebitDate { get; set; }
+
+        [DataMember]
+        public string pToDebitDate { get; set; }
+        [DataMember]
+        public string pStartDate { get; set; }
+
+        [DataMember]
+        public string pEndtDate { get; set; }
+    }
+}
