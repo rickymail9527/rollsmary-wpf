@@ -49,12 +49,9 @@ namespace RollsMary.Marketing.ViewModel {
                 AllMDAgentList_MDD_V2Data = ParamIn.bData as ObservableCollection<GetMDAgentList_MDD_V2Result>;
 
                 MDAgentList_MDD_V2Data = AllMDAgentList_MDD_V2Data.Where(a => a.wAgentCodeIn == ParamIn.bAgentCodeIn).FirstOrDefault();
-                MDAgentList_MDD_V2Data.wAgentType_Display = MDAgentList_MDD_V2Data.wAgentType;
-                if (!string.IsNullOrEmpty(MDAgentList_MDD_V2Data.wLang1)) MDAgentList_MDD_V2Data.wLang1_Display = LangOpLst.Options.Where(a => a.Key == MDAgentList_MDD_V2Data.wLang1).Select(a => a.Title).FirstOrDefault(); ;
-                MDAgentList_MDD_V2Data.wSex1_Display = SexOptLst.Options.Where(a => a.Key == MDAgentList_MDD_V2Data.wSex.ToString()).Select(a => a.Title).FirstOrDefault();
-                MDAgentList_MDD_V2Data.wInOutPeriod_Display =  MDAgentList_MDD_V2Data.wInOutPeriod + Lang.txtday;
-
                 selectedAgentCodeIn = ParamIn.bAgentCodeIn;
+                FormatDisplayData();
+
             } else{
                 //insert
                 UpdateMode = false;
@@ -174,24 +171,27 @@ namespace RollsMary.Marketing.ViewModel {
                     }
                 } else {
                     //insert data mode
-                    if (!string.IsNullOrEmpty(pAgentCodeIn)) {
-                        _rt = new GetSpecifyDinnerRt() {
-                            pAgentCodeIn = pAgentCodeIn
-                        };
-                        _u = await __repository.GetSpecifyDinnerAsync(_rt);
+                    //if (!string.IsNullOrEmpty(pAgentCodeIn)) {
+                    //    _rt = new GetSpecifyDinnerRt() {
+                    //        pAgentCodeIn = pAgentCodeIn
+                    //    };
+                    //    _u = await __repository.GetSpecifyDinnerAsync(_rt);
 
-                        if (_u.msg == "OK") {
-                            if (_u.wRecordCount > 0) {
-                                SpecifyDinnerData = _u.wLst.FirstOrDefault();
-                            }
-                        }
-                        MDAgentList_MDD_V2Data = AllMDAgentList_MDD_V2Data.Where(a => a.wAgentCodeIn == pAgentCodeIn).FirstOrDefault();
+                    //    if (_u.msg == "OK") {
+                    //        if (_u.wRecordCount > 0) {
+                    //            SpecifyDinnerData = _u.wLst.FirstOrDefault();
+                    //        }
+                    //    }
+                    //    MDAgentList_MDD_V2Data = AllMDAgentList_MDD_V2Data.Where(a => a.wAgentCodeIn == pAgentCodeIn).FirstOrDefault();
 
 
-                    } else
-                        SpecifyDinnerData = new GetSpecifyDinnerResult();
+                    //} else
 
+                    SpecifyDinnerData = new GetSpecifyDinnerResult();
+                    MDAgentList_MDD_V2Data = AllMDAgentList_MDD_V2Data.Where(a => a.wAgentCodeIn == pAgentCodeIn).FirstOrDefault();
                 }
+                if(MDAgentList_MDD_V2Data != null)
+                    FormatDisplayData();
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
@@ -272,13 +272,11 @@ namespace RollsMary.Marketing.ViewModel {
             if (e.PropertyName == "wAgentCodeIn") {
                 if (sender != null) {
                      if(AllMDAgentList_MDD_V2Data.Where(a=>a.wAgentCodeIn == _UcAgentVM.wAgentCodeIn).Count() > 0) {
+                        if (MDAgentList_MDD_V2Data == null) MDAgentList_MDD_V2Data = new GetMDAgentList_MDD_V2Result();
                         MDAgentList_MDD_V2Data.wAgentCodeIn = _UcAgentVM.wAgentCodeIn;
                         MDAgentList_MDD_V2Data.wAgentCode_Display = _UcAgentVM.wAgentCode;
                         MDAgentList_MDD_V2Data.wCName = _UcAgentVM.wAgentCName;
                         MDAgentList_MDD_V2Data.wNickName = _UcAgentVM.wAgentNickName;
-
-
-
 
                         Set_CommandEnable(CommandLst.SaveCommand,true);
                         LoadData(_UcAgentVM.wAgentCodeIn);
@@ -299,6 +297,13 @@ namespace RollsMary.Marketing.ViewModel {
 
         }
 
+        private void FormatDisplayData() {
+            MDAgentList_MDD_V2Data.wAgentType_Display = MDAgentList_MDD_V2Data.wAgentType;
+            if (!string.IsNullOrEmpty(MDAgentList_MDD_V2Data.wLang1)) MDAgentList_MDD_V2Data.wLang1_Display = LangOpLst.Options.Where(a => a.Key == MDAgentList_MDD_V2Data.wLang1).Select(a => a.Title).FirstOrDefault(); ;
+            MDAgentList_MDD_V2Data.wSex1_Display = SexOptLst.Options.Where(a => a.Key == MDAgentList_MDD_V2Data.wSex.ToString()).Select(a => a.Title).FirstOrDefault();
+            MDAgentList_MDD_V2Data.wInOutPeriod_Display = MDAgentList_MDD_V2Data.wInOutPeriod + Lang.txtday;
+
+        }
 
 
         #endregion

@@ -258,111 +258,9 @@
                                                         </ToolTip>
                                                     </TextBlock.ToolTip>
                                             </TextBlock>
-
-
-
-                                                <Grid>
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="*" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <Grid.RowDefinitions>
-                                                        <RowDefinition Height="*" />
-                                                    </Grid.RowDefinitions>
-
-                                                    <Ellipse
-                                                    Grid.Row="0"
-                                                    Grid.Column="0"
-                                                    Width="25"
-                                                    Height="25"
-                                                    StrokeThickness="2">
-                                                        <i:Interaction.Triggers>
-
-                                                            <i:EventTrigger EventName="MouseEnter">
-                                                                <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowPhotoCommand,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}"  CommandParameter="{Binding Path=RowData.Row}" />
-                                                            </i:EventTrigger>
-
-                                                        </i:Interaction.Triggers>
-                                                        <Ellipse.Stroke>
-                                                            <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}" />
-                                                        </Ellipse.Stroke>
-                                                        <Ellipse.Fill>
-                                                            <ImageBrush ImageSource="{Binding RowData.Row.wPhotoImage}" />
-                                                        </Ellipse.Fill>
-                                                        <Ellipse.ToolTip>
-                                                            <StackPanel Orientation="Horizontal">
-                                                                <Image
-                                                                MaxWidth="350"
-                                                                HorizontalAlignment="Center"
-                                                                VerticalAlignment="Center"
-                                                                Source="{Binding RowData.Row.wPhotoImageSizeM}" />
-                                                                <b:ListViewEx
-                                                                Margin="5,0,0,0"
-                                                                ItemContainerStyle="{StaticResource GridViewRowStyle_Gold}"
-                                                                ItemsSource="{Binding RowData.Row.GetFollowTeamMember_ByAgentCodeInLst, IsAsync=True}">
-
-                                                                    <b:ListViewEx.View>
-                                                                        <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
-                                                                            <GridViewColumn
-                                                                            Width="auto"
-                                                                            DisplayMemberBinding="{Binding wDeptCName}"
-                                                                            Header="{x:Static lang:Lang.global_txtDept}" />
-                                                                            <GridViewColumn
-                                                                            Width="auto"
-                                                                            DisplayMemberBinding="{Binding wTeamName}"
-                                                                            Header="{x:Static lang:Lang.txtCRMTeam}" />
-                                                                            <GridViewColumn
-                                                                            Width="auto"
-                                                                            DisplayMemberBinding="{Binding wUsrCName}"
-                                                                            Header="{x:Static lang:Lang.txtCRMTeamMembers}" />
-
-                                                                            <GridViewColumn Header="{x:Static lang:Lang.txtMainInCharge}">
-                                                                                <GridViewColumn.CellTemplate>
-                                                                                    <DataTemplate>
-                                                                                        <TextBlock>
-                                                                                            <TextBlock.Style>
-                                                                                                <Style TargetType="TextBlock">
-                                                                                                    <Style.Triggers>
-                                                                                                        <DataTrigger Binding="{Binding wIsMainInCharge}" Value="Y">
-                                                                                                            <Setter Property="Text" Value="{x:Static lang:Lang.txtMainInCharge}" />
-                                                                                                        </DataTrigger>
-                                                                                                        <DataTrigger Binding="{Binding wIsMainInCharge}" Value="N">
-                                                                                                            <Setter Property="Text" Value="" />
-                                                                                                        </DataTrigger>
-                                                                                                    </Style.Triggers>
-                                                                                                </Style>
-                                                                                            </TextBlock.Style>
-                                                                                        </TextBlock>
-
-                                                                                    </DataTemplate>
-                                                                                </GridViewColumn.CellTemplate>
-                                                                            </GridViewColumn>
-                                                                        </GridView>
-                                                                    </b:ListViewEx.View>
-
-                                                                </b:ListViewEx>
-                                                            </StackPanel>
-                                                        </Ellipse.ToolTip>
-                                                    </Ellipse>
-                                                    <Border
-                                                    Grid.Row="0"
-                                                    Grid.Column="0"
-                                                    Width="25"
-                                                    Margin="40,15,0,0"
-                                                    VerticalAlignment="Top"
-                                                    Visibility="{Binding RowData.Row.wHasMDBoss, Converter={StaticResource BoolToVisibilityConverter}}">
-
-                                                        <Border.Background>
-                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                                <GradientStop Offset="0.5" Color="#682626" />
-                                                            </LinearGradientBrush>
-                                                        </Border.Background>
-                                                        <TextBlock
-                                                        FontSize="12"
-                                                        Foreground="White"
-                                                        Text="{x:Static lang:Lang.txtMDBossTips}" />
-                                                    </Border>
-                                                </Grid>
                                             </StackPanel>
+
+
                                         </DataTemplate>
                                     </dxg:GridColumn.CellTemplate>
                                     <dxg:GridColumn.CellStyle>
@@ -370,9 +268,120 @@
                                     </dxg:GridColumn.CellStyle>
                                 </dxg:GridColumn>
 
+
+                                <dxg:GridColumn>
+                                    <dxg:GridColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="*" />
+                                                </Grid.RowDefinitions>
+
+                                                <Ellipse
+                                                    Grid.Row="0"
+                                                    Grid.Column="0"
+                                                    Width="25"
+                                                    Height="25"
+                                                    StrokeThickness="2">
+                                                    <i:Interaction.Triggers>
+
+                                                        <i:EventTrigger EventName="MouseEnter">
+                                                            <i:InvokeCommandAction Command="{Binding Path=DataContext.ShowPhotoCommand,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type dxg:GridControl}}}"  CommandParameter="{Binding Path=RowData.Row}" />
+                                                        </i:EventTrigger>
+
+                                                    </i:Interaction.Triggers>
+                                                    <Ellipse.Stroke>
+                                                        <SolidColorBrush x:Name="StrokeColor" Color="{Binding wPhotoStrokeColor}" />
+                                                    </Ellipse.Stroke>
+                                                    <Ellipse.Fill>
+                                                        <ImageBrush ImageSource="{Binding RowData.Row.wPhotoImage}" />
+                                                    </Ellipse.Fill>
+                                                    <Ellipse.ToolTip>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Image
+                                                                MaxWidth="350"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center"
+                                                                Source="{Binding RowData.Row.wPhotoImageSizeM}" />
+                                                            <b:ListViewEx
+                                                                Margin="5,0,0,0"
+                                                                ItemContainerStyle="{StaticResource GridViewRowStyle_Gold}"
+                                                                ItemsSource="{Binding RowData.Row.GetFollowTeamMember_ByAgentCodeInLst, IsAsync=True}">
+
+                                                                <b:ListViewEx.View>
+                                                                    <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
+                                                                        <GridViewColumn
+                                                                            Width="auto"
+                                                                            DisplayMemberBinding="{Binding wDeptCName}"
+                                                                            Header="{x:Static lang:Lang.global_txtDept}" />
+                                                                        <GridViewColumn
+                                                                            Width="auto"
+                                                                            DisplayMemberBinding="{Binding wTeamName}"
+                                                                            Header="{x:Static lang:Lang.txtCRMTeam}" />
+                                                                        <GridViewColumn
+                                                                            Width="auto"
+                                                                            DisplayMemberBinding="{Binding wUsrCName}"
+                                                                            Header="{x:Static lang:Lang.txtCRMTeamMembers}" />
+
+                                                                        <GridViewColumn Header="{x:Static lang:Lang.txtMainInCharge}">
+                                                                            <GridViewColumn.CellTemplate>
+                                                                                <DataTemplate>
+                                                                                    <TextBlock>
+                                                                                        <TextBlock.Style>
+                                                                                            <Style TargetType="TextBlock">
+                                                                                                <Style.Triggers>
+                                                                                                    <DataTrigger Binding="{Binding wIsMainInCharge}" Value="Y">
+                                                                                                        <Setter Property="Text" Value="{x:Static lang:Lang.txtMainInCharge}" />
+                                                                                                    </DataTrigger>
+                                                                                                    <DataTrigger Binding="{Binding wIsMainInCharge}" Value="N">
+                                                                                                        <Setter Property="Text" Value="" />
+                                                                                                    </DataTrigger>
+                                                                                                </Style.Triggers>
+                                                                                            </Style>
+                                                                                        </TextBlock.Style>
+                                                                                    </TextBlock>
+
+                                                                                </DataTemplate>
+                                                                            </GridViewColumn.CellTemplate>
+                                                                        </GridViewColumn>
+                                                                    </GridView>
+                                                                </b:ListViewEx.View>
+
+                                                            </b:ListViewEx>
+                                                        </StackPanel>
+                                                    </Ellipse.ToolTip>
+                                                </Ellipse>
+                                                <Border
+                                                    Grid.Row="0"
+                                                    Grid.Column="0"
+                                                    Width="25"
+                                                    Margin="40,15,0,0"
+                                                    VerticalAlignment="Top"
+                                                    Visibility="{Binding RowData.Row.wHasMDBoss, Converter={StaticResource BoolToVisibilityConverter}}">
+
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Offset="0.5" Color="#682626" />
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                    <TextBlock
+                                                        FontSize="12"
+                                                        Foreground="White"
+                                                        Text="{x:Static lang:Lang.txtMDBossTips}" />
+                                                </Border>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </dxg:GridColumn.CellTemplate>
+                                    <dxg:GridColumn.CellStyle>
+                                        <Style />
+                                    </dxg:GridColumn.CellStyle>
+                                </dxg:GridColumn>
+
+
                                 <!--2nd coloumn-->
-
-
                                 <dxg:GridColumn Header="{x:Static lang:Lang.txtLastContactDate}" FieldName="wContactDate" Binding="{Binding wContactDate}">
                                     <dxg:GridColumn.CellStyle>
                                         <!--<Style BasedOn="{StaticResource TextStyle_CRMAgent_Data}" TargetType="TextBlock">
@@ -1049,7 +1058,7 @@
                                 VerticalAlignment="Center"
                                 DataContext="{Binding UcPagerVM}" />
                         </Border>
-                        
+
                     </StackPanel>
                 </AdornerDecorator>
             </StackPanel>
