@@ -379,7 +379,7 @@ namespace RollsMary.Settlement.ViewModel {
             if (string.IsNullOrEmpty(_spvm.UcAgentCodeVM.wAgentCodeIn) && _spvm.UcList2VM.SelectedValue == "Y" && _spvm.UcList1VM.SelectedValue == "I") {
                 ShowMessage(DialogType.Warning, Lang.msgErrMustInputAgentIfDownLvSelected);
                 return false;
-            } else if (_spvm.UcCompanyVM2.SelectedCompany.wCompNo == 0 && _spvm.UcList1VM.SelectedValue == "I" && string.IsNullOrEmpty(_spvm.UcAgentCodeVM.wAgentCodeIn)) {
+            } else if (_spvm.UcCompanyVM2.SelectedCompany.wCompNo == 0 && _spvm.UcList1VM.SelectedValue == "I") {
                 ShowMessage(DialogType.Warning, Lang.msgErrMustInputAgentIfGroupIndividualSelected);
                 return false;
             } else if (_spvm.UcList1VM.SelectedValue == "D1" && string.IsNullOrEmpty(_spvm.UcAgentCodeVM.wAgentCodeIn)) {
