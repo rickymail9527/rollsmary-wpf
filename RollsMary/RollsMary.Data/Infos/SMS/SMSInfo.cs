@@ -21,10 +21,12 @@ using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.SMS {
     public class SMSInfo {
-        private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        //private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYCONNECTIONSTRING);
         private string opDbConnectionString = RollsMary.Data.Properties.Settings.Default.RollsMary_OperateConnectionString;
         private string crmDbConnectionString = RollsMary.Data.Properties.Settings.Default.CRMConnectionString;
-        private string __localWritableConnectionString = Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        //private string __localWritableConnectionString = Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        private string __localWritableConnectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYLOCALWRITABLECONNECTIONSTRING);
 
         private int? __roomId;
         private struct __SMSUserType {

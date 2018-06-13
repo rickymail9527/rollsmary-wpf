@@ -223,20 +223,4 @@ namespace RollsMary.Share.Global {
         [XmlElement("DEVICEID")]
         public string wDevice { get; set; }
     }
-
-    [XmlRoot("DocumentElement")]
-    public class SiteSettingLst {
-        public SiteSettingLst() { Items = new List<WPFClientSiteSetting>(); }
-        [XmlElement("Setting")]
-        public List<WPFClientSiteSetting> Items { get; set; }
-    }
-
-    public class WPFClientSiteSetting {
-        [XmlElement("ENDPOINT")]
-        public string WCFEndPoint { get; set; }
-        [XmlElement("COMPNO")]
-        public int CompNo { get; set; }
-        [XmlElement("CAGECODEIN")]
-        public string CageCodeIn { get; set; }
-    }
 }

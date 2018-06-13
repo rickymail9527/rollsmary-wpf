@@ -20,9 +20,12 @@ using System.Xml.Serialization;
 namespace RollsMary.Data.Infos.Agent {
 
     public class AgentInfo {
-        private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
-        private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
-        private string __localWritableConnectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        //private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYCONNECTIONSTRING);
+        //private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string connectionString_rpt = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYRPTCONNECTIONSTRING);
+        //private string __localWritableConnectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        private string __localWritableConnectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYLOCALWRITABLECONNECTIONSTRING);
 
         public List<GetAgentSummary_ExistResult> GetAgentSummary_Exist(GetAgentSummaryRt pRt, ref string pMsg) {
             List<GetAgentSummary_ExistResult> _rtn = null;

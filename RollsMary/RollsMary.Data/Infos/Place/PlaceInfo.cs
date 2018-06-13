@@ -24,9 +24,12 @@ using System.Xml.Linq;
 namespace RollsMary.Data.Infos.Place {
 
     public class PlaceInfo {
-        private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
-        private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
-        private string __localWritableConnectionString = Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        //private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYCONNECTIONSTRING);
+        //private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string connectionString_rpt = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYRPTCONNECTIONSTRING);
+        //private string __localWritableConnectionString = Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        private string __localWritableConnectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYLOCALWRITABLECONNECTIONSTRING);
 
         public List<GetCustWinLossTranByCompResult> GetCustWinLossTranByComp(GetCustWinLossTranByCompRt pRt, ref string pMsg) {
             List<GetCustWinLossTranByCompResult> _rtnList = null;

@@ -3,6 +3,7 @@ using Newtonsoft.Json;
 using RollsMary.Data.DataContext.OthersContext;
 using RollsMary.Data.RequestModels.Others;
 using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using System;
@@ -13,8 +14,10 @@ using System.Xml.Linq;
 namespace RollsMary.Data.Infos.Others {
 
     public class OthersInfo {
-        private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
-        private string __localWritableConnectionString = Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        //private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYCONNECTIONSTRING);
+        //private string __localWritableConnectionString = Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        private string __localWritableConnectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYLOCALWRITABLECONNECTIONSTRING);
 
         public List<GetIOUWarnSMSResult> GetIOUWarnSMS(GetIOUWarnSMSRt pRt, ref string pMsg) {
             List<GetIOUWarnSMSResult> _rtnList = null;

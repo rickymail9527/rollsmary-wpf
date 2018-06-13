@@ -2,6 +2,8 @@
 using RollsMary.IISMonitor.DataContext;
 using RollsMary.IISMonitor.Helper;
 using RollsMary.IISMonitor.RequestModels;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,8 +12,10 @@ using System.Xml.Linq;
 namespace RollsMary.IISMonitor.Infos {
 
     public class RollsMaryInfo {
-        private string __localWritableConnectionString = RollsMary.IISMonitor.Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
-        private string connectionString = RollsMary.IISMonitor.Properties.Settings.Default.RollsMaryConnectionString;
+        //private string __localWritableConnectionString = RollsMary.IISMonitor.Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        private string __localWritableConnectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYLOCALWRITABLECONNECTIONSTRINGFORIISMONITOR);
+        //private string connectionString = RollsMary.IISMonitor.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYCONNECTIONSTRINGFORIISMONITOR);
 
         public List<CheckOfflineOAResult> CheckOfflineOA(CheckOfflineOARt pRt, ref int? pErrCode, ref string pErrMsg) {
             List<CheckOfflineOAResult> _rtnList = null;

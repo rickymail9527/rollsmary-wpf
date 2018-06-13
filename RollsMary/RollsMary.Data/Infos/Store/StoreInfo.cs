@@ -3,6 +3,7 @@ using Newtonsoft.Json;
 using RollsMary.Data.DataContext.StoreContext;
 using RollsMary.Data.RequestModels.Store;
 using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
@@ -12,8 +13,10 @@ using System.Xml.Linq;
 namespace RollsMary.Data.Infos.Store {
 
     public class StoreInfo {
-        private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
-        private string __localWritableConnectionString = Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        //private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYCONNECTIONSTRING);
+        //private string __localWritableConnectionString = Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        private string __localWritableConnectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYLOCALWRITABLECONNECTIONSTRING);
         public List<GetChipTranResult> GetChipTran(GetChipTranRt pRt, ref string pMsg) {
             List<GetChipTranResult> _rtnList = null;
             List<GetChipTran_OfflineResult> _rtnList_Offline = null;

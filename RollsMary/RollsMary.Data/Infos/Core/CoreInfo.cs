@@ -17,10 +17,13 @@ using System.Xml.Linq;
 namespace RollsMary.Data.Infos.Core {
 
     public class CoreInfo {
-        private string connectionString = Properties.Settings.Default.RollsMaryConnectionString;
+        //private string connectionString = Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYCONNECTIONSTRING);
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
-        private string __localReadableConnectionString = Properties.Settings.Default.RollsMaryLocalReadableConnectionString;
-        private string __localWritableConnectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        //private string __localReadableConnectionString = Properties.Settings.Default.RollsMaryLocalReadableConnectionString;
+        private string __localReadableConnectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYLOCALREADABLECONNECTIONSTRING);
+        //private string __localWritableConnectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        private string __localWritableConnectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYLOCALWRITABLECONNECTIONSTRING);
 
         public List<GetVersionResult> GetVersion(GetVersionRt pRt, ref string pMsg) {
             List<GetVersionResult> _rtnList = null;

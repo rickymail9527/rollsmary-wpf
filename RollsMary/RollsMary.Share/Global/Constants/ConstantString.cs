@@ -317,4 +317,15 @@ namespace RollsMary.Share.Global.Constants {
         public const string SETCOUNTERROLLINGCHECKOUT = "SETCOUNTERROLLINGCHECKOUT";
         public const string SETTRANSFERCENTRE = "SETTRANSFERCENTRE";
     }
+
+    public class CONNECTION_STRING_TYPE {
+        public const string ROLLSMARYCONNECTIONSTRING = "RollsMary.Data.Properties.Settings.RollsMaryConnectionString";
+        public const string ROLLSMARYRPTCONNECTIONSTRING = "RollsMary.Data.Properties.Settings.RollexAcctConnectionString";
+        public const string ROLLSMARYLOCALREADABLECONNECTIONSTRING = "RollsMary.Data.Properties.Settings.RollsMaryLocalReadableConnectionString";
+        public const string ROLLSMARYLOCALWRITABLECONNECTIONSTRING = "RollsMary.Data.Properties.Settings.RollsMaryLocalWritableConnectionString";
+        public const string ROLLSMARYCONNECTIONSTRINGFORIISMONITOR = "RollsMary.IISMonitor.Properties.Settings.RollsMaryConnectionString";
+        public const string ROLLSMARYLOCALWRITABLECONNECTIONSTRINGFORIISMONITOR = "RollsMary.IISMonitor.Properties.Settings.RollsMaryLocalWritableConnectionString";
+        public const string ROLLSMARYCONNECTIONSTRINGFORIISMONITORMODEL = "RollsMary.IISMonitorModel.Properties.Settings.RollsMaryConnectionString";
+        public const string ROLLSMARYLOCALWRITABLECONNECTIONSTRINGFORIISMONITORMODEL = "RollsMary.IISMonitorModel.Properties.Settings.RollsMaryLocalWritableConnectionString";
+    }
 }

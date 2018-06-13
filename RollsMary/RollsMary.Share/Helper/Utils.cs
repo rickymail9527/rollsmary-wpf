@@ -5,9 +5,12 @@ using Newtonsoft.Json;
 using QRCoder;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Globalization;
 using System.IO;
@@ -1446,6 +1449,81 @@ namespace RollsMary.Share {
             DirectorySecurity dSecurity = dInfo.GetAccessControl();
             dSecurity.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(WellKnownSidType.WorldSid, null), FileSystemRights.FullControl, InheritanceFlags.ObjectInherit | InheritanceFlags.ContainerInherit, PropagationFlags.NoPropagateInherit, AccessControlType.Allow));
             dInfo.SetAccessControl(dSecurity);
+        }
+
+        /// <summary>
+        /// Get connectionString reference
+        /// </summary>
+        /// <returns>list of connectionString</returns>
+        public static List<ConnectionStringModel> GetConnectionStringList(string pFilePath) {
+            List<ConnectionStringModel> _rtn = new List<ConnectionStringModel>();
+
+            XmlSerializer serializer = new XmlSerializer(typeof(ConnectionStringLstModel));
+            if (!System.IO.File.Exists(pFilePath)) {
+                return _rtn;
+            }
+
+            string _settingXML = System.IO.File.ReadAllText(pFilePath);
+            try {
+                using (StringReader reader = new StringReader(_settingXML)) {
+                    ConnectionStringLstModel _settingLst = (ConnectionStringLstModel)(serializer.Deserialize(reader));
+                    _rtn.AddRange(_settingLst.Items);
+                }
+            } catch (Exception _ex) {
+
+                throw;
+            }
+
+            return _rtn;
+        }
+
+        /// <summary>
+        /// Update connectionString reference
+        /// </summary>
+        /// <param name="pSetting">list of connectionString</param>
+        public static void SetConnectionString(List<ConnectionStringModel> pSetting, string pFilePath) {
+            ConnectionStringLstModel _settingLst = new ConnectionStringLstModel();
+
+            XmlSerializer serializer = new XmlSerializer(typeof(ConnectionStringLstModel));
+
+            if (!File.Exists(pFilePath)) {
+                FileStream _fsCreate = File.Create(pFilePath);
+                _fsCreate.Close();
+            }
+
+            // clean up text file before save
+            File.WriteAllText(pFilePath, String.Empty);
+            _settingLst.Items.AddRange(pSetting);
+
+            FileStream _xmlFile = File.OpenWrite(pFilePath);
+            serializer.Serialize(_xmlFile, _settingLst);
+            _xmlFile.Close();
+
+            //grant setting.xml to everyone
+            DirectoryInfo dInfo = new DirectoryInfo(pFilePath);
+            DirectorySecurity dSecurity = dInfo.GetAccessControl();
+            dSecurity.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(WellKnownSidType.WorldSid, null), FileSystemRights.FullControl, InheritanceFlags.ObjectInherit | InheritanceFlags.ContainerInherit, PropagationFlags.NoPropagateInherit, AccessControlType.Allow));
+            dInfo.SetAccessControl(dSecurity);
+        }
+
+        public static string GetConnectionString(string pConnectionStringType) {
+            SymCryptography __symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES) { Salt = DbLang.wSalt };
+            string _filePath = AppDomain.CurrentDomain.BaseDirectory + "connectionString.xml";
+            string _connectionStr = string.Empty;
+            string _localAddress = Utils.GetLocalIPAddress();
+            List<ConnectionStringModel> _connectionStringLst = Utils.GetConnectionStringList(_filePath);
+
+            if (!string.IsNullOrEmpty(_localAddress) && _connectionStr != null && _connectionStr.Count() > 0) {
+                _connectionStr = _connectionStringLst.Where(q => q.wIPAddress == _localAddress && q.wName == pConnectionStringType).Select(q => q.wIPAddress).FirstOrDefault();
+            }
+
+            if (string.IsNullOrEmpty(_connectionStr)) {
+                _connectionStr = ConfigurationManager.ConnectionStrings[pConnectionStringType].ConnectionString;
+            } else {
+                _connectionStr = __symCrpt.Decrypt(_connectionStr);
+            }
+
+            return _connectionStr;
         }
     }
 }

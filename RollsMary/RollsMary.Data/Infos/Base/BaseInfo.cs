@@ -23,10 +23,13 @@ using System.Xml.Linq;
 namespace RollsMary.Data.Infos.Base {
 
     public partial class BaseInfo {
-        private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
-        private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        //private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYCONNECTIONSTRING);
+        //private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string connectionString_rpt = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYRPTCONNECTIONSTRING);
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
-        private string __localWritableConnectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        //private string __localWritableConnectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        private string __localWritableConnectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYLOCALWRITABLECONNECTIONSTRING);
 
         public List<GetCheckActionAuthorityResult> GetCheckActionAuthority(GetCheckActionAuthorityRt pRt, ref string pMsg) {
             List<GetCheckActionAuthorityResult> _rtnList = null;

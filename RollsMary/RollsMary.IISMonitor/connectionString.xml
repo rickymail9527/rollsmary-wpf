@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<DocumentElement xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Setting>
+    <IPADDRESS>192.168.0.108</IPADDRESS>
+    <NAME>RollsMary.IISMonitor.Properties.Settings.RollsMaryConnectionString</NAME>
+    <CONNECTIONSTRING>8ArzioQb3z4Llj4b4xT31tBYr7K74rvyXklkx1tu+FO8x183FftLlpVTzye5f9DexhS90/VeBc7mP2iwY4i45SPXWddDWLXaBesI3aculOmQwbPSGwrD3lHZv9TEh/91T83jfv43nJymRpqRQBGnsA==</CONNECTIONSTRING>
+  </Setting>
+  <Setting>
+    <IPADDRESS>192.168.0.108</IPADDRESS>
+    <NAME>RollsMary.IISMonitor.Properties.Settings.RollsMaryLocalWritableConnectionString</NAME>
+    <CONNECTIONSTRING>8ArzioQb3z4Llj4b4xT31tBYr7K74rvyXklkx1tu+FO8x183FftLlpVTzye5f9DexhS90/VeBc7mP2iwY4i45SPXWddDWLXaBesI3aculOmQwbPSGwrD3lHZv9TEh/91T83jfv43nJymRpqRQBGnsA==</CONNECTIONSTRING>
+  </Setting>
+  <Setting>
+    <IPADDRESS>192.168.0.144</IPADDRESS>
+    <NAME>RollsMary.IISMonitor.Properties.Settings.RollsMaryConnectionString</NAME>
+    <CONNECTIONSTRING>8ArzioQb3z4Llj4b4xT31ug83s+VDJCzZh05fgtAuGDUTXnPynZKeV+LsYWsYgwI6iEeZeWTbgFM2qAtOM4heNzLtmLpCglaE2v6Ehz5OXJRtpipSHlp9H2nTQs3/fsRboSS5+Y67gAIx1EnWmpcWw==</CONNECTIONSTRING>
+  </Setting>
+  <Setting>
+    <IPADDRESS>192.168.0.144</IPADDRESS>
+    <NAME>RollsMary.IISMonitor.Properties.Settings.RollsMaryLocalWritableConnectionString</NAME>
+    <CONNECTIONSTRING>8ArzioQb3z4Llj4b4xT31ug83s+VDJCzZh05fgtAuGD+dQYUW4Sx+yALWpEN5mz6V3Tu2NbxRlWBqdp+ow2nDceZ65cAbXDLLbdH0nwrzdS2UuiuuW0hna1ZWtN3oNmcM3Weh+ajXsCQRMxUEZcB5+7Cv4vbIQTna9Kub60DSwg=</CONNECTIONSTRING>
+  </Setting>
+</DocumentElement>

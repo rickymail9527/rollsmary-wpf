@@ -16,9 +16,12 @@ using System.Xml.Linq;
 namespace RollsMary.Data.Infos {
 
     public partial class ReportInfo {
-        private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
-        private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
-        private string __localWritableConnectionString = Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        //private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYCONNECTIONSTRING);
+        //private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string connectionString_rpt = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYRPTCONNECTIONSTRING);
+        //private string __localWritableConnectionString = Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        private string __localWritableConnectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYLOCALWRITABLECONNECTIONSTRING);
 
         private NameValueCollection __valCollect;
         private string __reportName;
@@ -35,8 +38,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.spqGetMthEndInfo_SHR(pCompNo, pYearMonth, pAgentCodeIn, pLineGrp, pTranType, pIsSummary, pCreateRec, pLocationGrp, pTryRunMode, pUpdBy).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -48,8 +50,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetMthEndInfo_Report(pYearMonth, pAgentCodeIn, pLineGrp, pTryRunMode, pLocationGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -65,8 +66,7 @@ namespace RollsMary.Data.Infos {
                                                           pOpenToDate, pCommRate, pDrinkRate, pRollingOnly, pUserLineGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -107,8 +107,7 @@ namespace RollsMary.Data.Infos {
                     _return = _spDbCtx.GetRptOperateCapitalByMonthly(pAgentCodeIn, pYearMth, pFDate, pTDate, pIsSummary, pIntrolduceMode, pOperatecompRID).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 //pMsg = _ex.Message;
                 throw new Exception(_ex.Message);
             }
@@ -183,8 +182,7 @@ namespace RollsMary.Data.Infos {
                     }
                     _capitalTable = ConvertTo<WS_OPDB.GetRptOperateCapitalByMonthlyResult>(_OperateCapitalTranLst);
                 }
-            }
-            else {
+            } else {
                 List<GetRptOperateCapitalByMonthlyResult> _OperateCapitalTranLst = GetRptOperateCapitalByMonthly(pAgentCodeIn, pYearMth, pFDate, pTDate, pIsSummary, pIntrolduceMode, pOperatecompRID).ToList();
                 if (_OperateCapitalTranLst != null && _OperateCapitalTranLst.Count > 0) {
                     _capitalTable = ConvertTo<GetRptOperateCapitalByMonthlyResult>(_OperateCapitalTranLst);
@@ -205,8 +203,7 @@ namespace RollsMary.Data.Infos {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -221,8 +218,7 @@ namespace RollsMary.Data.Infos {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -238,8 +234,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptBPlayConfirmSheet(pRefNo).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -252,8 +247,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptBPlayWinLossCust(pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pBPlayCompRID, pShowCustWinLoss, pIsCompSummary, pRollTranYearMth, pLineGrp, pShowEasyBetBOnly).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -266,8 +260,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptChipTran2(pType, pCompNo, pFAgentCode, pTAgentCode, pFDate, pTDate, pIBType, pLineGrp, pIsInternal, pLocation, pLocationGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -280,8 +273,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptChipTran(pLineGrp, pCompNo, pAgentCodeIn, pType, pFDate, pTDate).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -295,8 +287,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptChipTranSum(pCompNo, pCageCodeIn, pAgentCodeIn, pTDate, pIBType, pLineGrp, pDayIssueInterest, pIsInternal, pSubAgentChecked, pHaveInterestAcctOnly, pCustomerRid, pLocation, pLocationGrp, pIsShowComp_F).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -309,8 +300,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptCounterBalAudit(pLineGrp, pDate, pType).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -323,8 +313,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptCounterBal(pCompanies, pCageCodeIn, pDate, pLineGrp, pIsAllLine, pIsViewAll).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -337,8 +326,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptFBPlayConfirmSheet(pRefNo).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -351,8 +339,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptForeignWinLossComp(pType, pForeignCompRID, pAgentCodeIn, pFDate, pTDate, pShowType).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -366,8 +353,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptForeignWinLossCust(pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pForeignCompRID, pShowCustWinLoss, pLineGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -380,8 +366,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptHotelRoomReserved(pCompNo, pBookingDate).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -394,8 +379,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptIOUTran(pType, pCompNo, pCompanies, pFAgentCode, pTAgentCode, pFDate, pTDate, pIOUType, pLineGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -408,8 +392,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptJ11J12(pDatePeroid, pCompNo, pLineGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -422,8 +405,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptMonthlyInterest(pCompNo, pCageCodeIn, pAgentCodeIn, pLineGrp, pFIntDate, pTIntDate, pFUpdtDate, pTUpdtDate, pLocation, pLocationGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -436,8 +418,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptOperateExternal(pLineGrp, pFromDate, pToDate).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -450,8 +431,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptOperateWinLossComp(pType, pOperateCompRID, pAgentCodeIn, pFDate, pTDate, pShowType).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -535,8 +515,7 @@ namespace RollsMary.Data.Infos {
 
                 }
 
-            }
-            else {
+            } else {
                 _winLossCompLst = GetRptOperateWinLossComp(pType, pOperateCompRID, pAgentCodeIn, pFDate, pTDate, pShowType).ToList();
 
             }
@@ -556,8 +535,7 @@ namespace RollsMary.Data.Infos {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -686,16 +664,14 @@ namespace RollsMary.Data.Infos {
                     }
 
 
-                }
-                else {
+                } else {
                     using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                         _return = _db.GetRptOperateWinLossCust(pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pOperateCompRID).ToList();
                     }
                 }
 
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -711,8 +687,7 @@ namespace RollsMary.Data.Infos {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -726,8 +701,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptRove(pDate, pCompNo, pAgentCodeIn, pCustomerRid).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -743,8 +717,7 @@ namespace RollsMary.Data.Infos {
                         pEliteMember).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -757,8 +730,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptSMSType(pTel, pLineGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -771,8 +743,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptSuggestTranStatistics(pFromYear, pFromMth, pToYear, pToMth, pType, pLineGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -789,8 +760,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptSpecialMarkerLst(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pRefNo, pShowOverDueOnly, pCutOffDate, pShowLineGrp, pIncludeOthLineGrp, pLineGrp, pType, pLang, pShowByCurrCode).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -824,8 +794,7 @@ namespace RollsMary.Data.Infos {
 
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -842,8 +811,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptSpecialMarkerTran(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pFDate, pTDate, pIOUGroup, pRefNo, pLineGrp, pType, pLang).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -859,8 +827,7 @@ namespace RollsMary.Data.Infos {
                                                             pNormal, pHolder, pRollingOperate, pRollingForeign, pMarketLevelType).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -883,8 +850,7 @@ namespace RollsMary.Data.Infos {
                     _db.CommandTimeout = _timeout;
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -897,8 +863,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptTopVIPRollTree(pCompNo, pCageCodeIn, pLineGrp, pAgentCode, pVIP, pVVIP, pHolder, pGolden, pNormal).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -911,8 +876,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptVIPInOutTime(pFromDate, pToDate, pAgentCodeIn, pCompNo).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -925,8 +889,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptVIPUsage(pCompNo, pFromDate, pToDate, pLineGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -941,8 +904,7 @@ namespace RollsMary.Data.Infos {
                         pStatus, pReportType, pCustomerRid, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -956,8 +918,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetExpTranByAgentCage(pAgentCodeIn, bCageCodeIn, pCardCodeIn, pExpGroup, pExpType, pYearMth, pLineGrp, "", "").ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -970,8 +931,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptCustWinLoss(pLocation, pLocationGrp, pCompNo, pCageCodeIn, pAgentCode, pFDate, pTDate, pAmt, pLineGrp, pIncludeOthLineGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -985,8 +945,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetCounterRollInfo(pCompNo, bCageCodeIn, pDate, pShift, pLineGrp, pGroupByCardCode).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -998,8 +957,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptCounterBalRollInfo(pCompanies, pCageCodeIn, pDate, pLineGrp, pIsAllLine, pIsViewAll).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1011,8 +969,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptMthEnd(pCompNo, pCageCodeIn, pYearMonth, pAgentCodeIn, pLingGrp, "D", pIsSHRMode, pLocationGrp, pTryRunMode).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1024,8 +981,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptIOUTranByCageByFilter(pAllLevelAgentCodeIn, pStatus, pFDate, pTDate, pCompNo, pRefNo, pLineGrp, pIOUType, pLocationGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1108,8 +1064,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetHotelRoomDetailsByRowId(pRowId).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1121,8 +1076,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetCountryForReport(pLocationGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1133,8 +1087,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetCountryList().ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1145,8 +1098,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptMUsrById(pUsrID).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1157,8 +1109,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetMthEndRpt_Complex(pYearMth, pAgentCodeIn, pLineGrp, pTryRunMode, pShowType).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1169,8 +1120,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetMthEndRpt_V2(pCompNo, pCageCodeIn, pYearMth, pAgentCodeIn, pLineGrp, "D", pIsSHRMode, pLocationGrp, pTryRunMode).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1182,8 +1132,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetSettleTranDtlFxRate_Complex(pAgentCodeIn, pYearMth, pTryRunMode).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1195,8 +1144,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetSettleTranDtl_Report(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1208,8 +1156,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetBFPointSummary_Report(pAgentCodeIn, pYear, pMonth).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1221,8 +1168,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetSettleTranDtlCount_Report(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1234,8 +1180,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetSettleTranSummary_Report(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1247,8 +1192,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetAgentByAgentCodeIn_Report(pAgentCodeIn).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1260,8 +1204,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetMthEndFxRateByYearMth_Report(pYearMth).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1273,8 +1216,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetSettleTranSumLastSixMth_Report(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1286,8 +1228,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetMthEndAgentRanking_Report(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1299,8 +1240,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetSettleTranLstByAgentAndYearMth(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1312,8 +1252,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetMthEndRpt_ComplexDtl(pCompNo, pCageCodeIn, pYearMth, pAgentCodeIn, pLineGrp, "H", pIsSHRMode, pLocationGrp, pTryRunMode, pShowType).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1325,8 +1264,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetMthEndRpt_ComplexDtl(pCompNo, pCageCodeIn, pYearMth, pAgentCodeIn, pLineGrp, "D", pIsSHRMode, pLocationGrp, pTryRunMode, pShowType).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1338,8 +1276,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetBPlayCommissionDtl(pYearMth, pAgentCodeIn, pTryRunMode).OrderBy(o => o.wLocationGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1351,8 +1288,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetEasyBetCommissionDtl(pYearMth, pAgentCodeIn).OrderBy(o => o.wLocationGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1364,8 +1300,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetSettleTranInstantDtlSum_Report(pYearMth, pAgentCodeIn).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1380,8 +1315,7 @@ namespace RollsMary.Data.Infos {
                     }
                     return _rtn;
                 }
-            }
-            catch (Exception) {
+            } catch (Exception) {
                 return false;
             }
         }
@@ -1393,8 +1327,7 @@ namespace RollsMary.Data.Infos {
                     _rtn = _db.GetSysTable_ByItemCode("EXPRPTPROMOTION").FirstOrDefault().wValue;
                     return _rtn;
                 }
-            }
-            catch (Exception) {
+            } catch (Exception) {
                 return "";
             }
         }
@@ -1405,8 +1338,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString)) {
                     _rtn = _dc.GetRptCreditControlLabel(pAgentCodeIn, pLabels, pLineGrp).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptCreditControlLabel", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -1420,8 +1352,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptCreditControl_Summary(pAgentCodeIn).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1433,8 +1364,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetAgentTree(pAgentCodeIn, 'N').ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1446,8 +1376,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetAgentSummary_AllIOUTrace(pAgentCodeIn, "", "Y", null, "|IOU||CIOU||F||Y|", 1, int.MaxValue).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1459,8 +1388,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetForeignGameSite(RowID).FirstOrDefault();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1507,8 +1435,7 @@ namespace RollsMary.Data.Infos {
                         ).ToList();
                 }
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -1521,8 +1448,7 @@ namespace RollsMary.Data.Infos {
                     _rtnList = _dc.GetCreditControlAgentContactHistory(pAgentCodeIn, 'N', "", size, 1).ToList();
                 }
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -1535,8 +1461,7 @@ namespace RollsMary.Data.Infos {
                     _rtnList = _dc.GetCreditControlAgentContactPerson(pAgentCodeIn, size, 1).ToList();
                 }
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -1549,8 +1474,7 @@ namespace RollsMary.Data.Infos {
                     _rtnList = _dc.GetCreditControlAgentIOUOutstanding(pAgentCodeIn, 'N', 'N', 'N', size, 1).ToList();
                 }
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -1564,8 +1488,7 @@ namespace RollsMary.Data.Infos {
                 }
                 //pMsg = "OK";
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 //pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1580,8 +1503,7 @@ namespace RollsMary.Data.Infos {
                 }
                 //pMsg = "OK";
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 //pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1596,8 +1518,7 @@ namespace RollsMary.Data.Infos {
                 }
                 //pMsg = "OK";
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 //pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1612,8 +1533,7 @@ namespace RollsMary.Data.Infos {
                 }
                 //pMsg = "OK";
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 //pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1628,8 +1548,7 @@ namespace RollsMary.Data.Infos {
                 }
                 //pMsg = "OK";
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 //pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1642,8 +1561,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetRptLang(pLang, pType).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptLang", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -1656,8 +1574,7 @@ namespace RollsMary.Data.Infos {
             if (__langList.Count() > 0) {
                 if (__langList.Where(q => pLang == q.wLang && pFieldName == q.wFieldName && pType == q.wType).Any()) {
                     _rtn = __langList.Where(q => pLang == q.wLang && pFieldName == q.wFieldName && pType == q.wType).FirstOrDefault().wValue;
-                }
-                else if (__langList.Where(q => pLang == q.wLang && pFieldName == q.wFieldName && q.wType == "GLOBAL").Any()) {
+                } else if (__langList.Where(q => pLang == q.wLang && pFieldName == q.wFieldName && q.wType == "GLOBAL").Any()) {
                     _rtn = __langList.Where(q => pLang == q.wLang && pFieldName == q.wFieldName && q.wType == "GLOBAL").FirstOrDefault().wValue;
                 }
             }
@@ -1676,8 +1593,7 @@ namespace RollsMary.Data.Infos {
                 }
                 //pMsg = "OK";
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 //pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1692,8 +1608,7 @@ namespace RollsMary.Data.Infos {
                 }
                 //pMsg = "OK";
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 //pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1708,8 +1623,7 @@ namespace RollsMary.Data.Infos {
                 }
                 //pMsg = "OK";
                 return _rtnList;
-            }
-            catch (System.Exception _ex) {
+            } catch (System.Exception _ex) {
                 //pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1723,8 +1637,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetMthEndRptComplexDtlSum(pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp, pTryRunMode).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -1743,8 +1656,7 @@ namespace RollsMary.Data.Infos {
                     _rtn = _dc.GetFoodDrinkBalSummaryForReport(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
                     //pMsg = "OK";
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 //pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetFoodDrinkBalSummaryForReportResult", _ex);
                 throw new Exception(_ex.Message);
@@ -1758,8 +1670,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString)) {
                     _rtn = _dc.GetSettleTranDtlSumPointExpDtl_Report(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 //pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetSettleTranDtlSumPointExpDtl_ReportResult", _ex);
                 throw new Exception(_ex.Message);
@@ -1773,8 +1684,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString)) {
                     _rtn = _dc.GetMthEndBPointExp_Report(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 //pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetMthEndBPointExp_Report", _ex);
                 throw new Exception(_ex.Message);
@@ -1789,8 +1699,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString)) {
                     _rtn = _dc.GetSettleTranDtlSumDeduct_Report(pYearMth, pAgentCodeIn, pTryRunMode, pLang, pIsRewards).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 //pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetSettleTranDtlSumPointExpDtl_ReportResult", _ex);
                 throw new Exception(_ex.Message);
@@ -1804,8 +1713,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString)) {
                     _rtn = _dc.GetRptStoreTypeTranLst(pFDate, pTDate, pCompNo, pAgentCodeIn, pCurrCode, pType, pLineGrp).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptStoreTypeTranLstResult", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -1821,8 +1729,7 @@ namespace RollsMary.Data.Infos {
                 }
                 pMsg = "OK";
                 return _rtnList;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("OPDB_GetReportOperateCompOptLst_REPORT", _ex);
                 throw new Exception(_ex.Message);
@@ -1874,8 +1781,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _list = _db.GetCompNameList_ByCompNoList(_rt.pCompNo, _rt.pLang).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
             return _list;
@@ -1887,8 +1793,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _list = _db.GetCageNameList_ByCageNoList(_rt.pCageCodeIn, _rt.pLang).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
             return _list;
@@ -1900,8 +1805,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetLookUpLang(pType, pCode, pLang).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetLookUpLang", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -1914,8 +1818,7 @@ namespace RollsMary.Data.Infos {
             if (__lookUplangList.Count() > 0) {
                 if (__lookUplangList.Where(q => q.wType == pType && q.wCode == pCode && q.wLang == pLang).Any()) {
                     _rtn = __lookUplangList.Where(q => q.wType == pType && q.wCode == pCode && q.wLang == pLang).FirstOrDefault().wTitle;
-                }
-                else if (__lookUplangList.Where(q => q.wType == pType && q.wCode == pCode && q.wLang == "zh-TW").Any()) {
+                } else if (__lookUplangList.Where(q => q.wType == pType && q.wCode == pCode && q.wLang == "zh-TW").Any()) {
                     _rtn = __lookUplangList.Where(q => q.wType == pType && q.wCode == pCode && q.wLang == "zh-TW").FirstOrDefault().wTitle;
                 }
             }
@@ -1937,8 +1840,7 @@ namespace RollsMary.Data.Infos {
                     pMsg = "OK";
                     return _rtnList;
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1955,8 +1857,7 @@ namespace RollsMary.Data.Infos {
                     pMsg = "OK";
                     return _rtnList;
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1973,8 +1874,7 @@ namespace RollsMary.Data.Infos {
                     pMsg = "OK";
                     return _rtnList;
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1991,8 +1891,7 @@ namespace RollsMary.Data.Infos {
                     pMsg = "OK";
                     return _rtnList;
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -2005,8 +1904,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString)) {
                     _rtn = _dc.GetAgentSummary_ForAgentDataRpt("", "", "", "", pAgentCodeIn, "").ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetAgentSummary_ForAgentDataRptResult", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2019,8 +1917,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
                     _rtn = _dc.GetAgentYearMonth(pAgentCodeIn).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetAgentYearMonthResult", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2033,8 +1930,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
                     _rtn = _dc.GetRptAgentData(pAgentCodeIn).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptAgentDataResult", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2047,8 +1943,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
                     _rtn = _dc.GetCreditTran_ForAgentDataRpt(pAgentCodeIn).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetCreditTran_ForAgentDataRptResult", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2060,8 +1955,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetRptCompNameByLang(pLang).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptCompNameByLang", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2074,8 +1968,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetRptGroupMarker(pAgentCodeIn, pFDate, pTDate, pYearMth).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptGroupMarker", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2088,8 +1981,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetRptCalAgentType(pAgentCodeIn, pYear, pMonth, pNumOfMonth).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptCalAgentType", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2102,8 +1994,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetRptMDBusinessAssit(pYearMthFrom, pYearMthTo, pAgentType, pMDOnly).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptMDBusinessAssit", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2120,8 +2011,7 @@ namespace RollsMary.Data.Infos {
                                                           pOpenToDate, pCommRate, pDrinkRate, pRollingOnly, pUserLineGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -2132,8 +2022,7 @@ namespace RollsMary.Data.Infos {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString)) {
                     _rtn = _dc.GetSalaryPDF_ByAgentCodeIn(pAgentCodeIn, pYearMth, pType).ToList();
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2151,8 +2040,7 @@ namespace RollsMary.Data.Infos {
                 }
 
                 return _lst;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -2164,8 +2052,7 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptMDAgentFollowMovementDtl(pAgentFollowMovementRid, pExportPDFBy, pLineGrp, ref pOutExportPDFVersion, ref pOutExportPDFDate, ref pOutExportPDFByCName).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -2177,13 +2064,11 @@ namespace RollsMary.Data.Infos {
                     _isEnable = _db.GetSysTable_ByItemCode("IS_ENABLE_COMPGROUP_ROLLINGSHARE").Select(s => s.wValue).FirstOrDefault();
                     if (_isEnable == "Y") {
                         return true;
-                    }
-                    else {
+                    } else {
                         return false;
                     }
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }
@@ -2195,8 +2080,7 @@ namespace RollsMary.Data.Infos {
                     _return = _dc.GetAccountingIncome(pLocationGrp, pGroup, pYearMth, pStatus, 'Y').ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2209,8 +2093,7 @@ namespace RollsMary.Data.Infos {
                     _return = _dc.GetAccountingIncomeItem(pLocationGrp, pGroup, pYearMth, pStatus).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2223,8 +2106,7 @@ namespace RollsMary.Data.Infos {
                     _return = _dc.GetAccountingMisc(pLocationGrp, pGroup, pYearMth, pStatus, 'Y').ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2237,8 +2119,7 @@ namespace RollsMary.Data.Infos {
                     _return = _dc.GetAccountingMiscItem(pLocationGrp, pGroup, pYearMth, pStatus).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2251,8 +2132,7 @@ namespace RollsMary.Data.Infos {
                     _return = _dc.GetRptAccountingIncomeDividendRollingHKD(pYearMth, pLocationGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2265,8 +2145,7 @@ namespace RollsMary.Data.Infos {
                     _return = _dc.GetRptAccountingCompSalaryRollingAHKD(pYearMth, pLocationGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2279,8 +2158,7 @@ namespace RollsMary.Data.Infos {
                     _return = _dc.GetRptAccountingShareholderProfitAndLoss(pDate).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2293,8 +2171,7 @@ namespace RollsMary.Data.Infos {
                     _return = _dc.GetRptAccountingLineGrpRolling(pYearMth).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2307,8 +2184,7 @@ namespace RollsMary.Data.Infos {
                     _return = _dc.GetAccountingAdditionalCompLst(pStatus, pGroup, pLangCd, pPageNum, pPageSize).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2322,8 +2198,7 @@ namespace RollsMary.Data.Infos {
                     _return = _dc.GetRptAccountingCompRollingAHKD(pYearMth, pLocationGrp).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -2333,11 +2208,10 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetRptAccountingLineGrpRollingByRatioResult> _return = null;
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _return = _dc.GetRptAccountingLineGrpRollingByRatio (pYearMth).ToList();
+                    _return = _dc.GetRptAccountingLineGrpRollingByRatio(pYearMth).ToList();
                 }
                 return _return;
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }

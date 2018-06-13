@@ -1,5 +1,7 @@
 ﻿using AcsFabric.Data.Helper;
 using RollsMary.Data.DataContext.OfflineTranDataContext;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,8 +9,10 @@ using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.OfflineTran {
     public class OfflineTranInfo {
-        private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
-        private string __localWritableConnectionString = Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        //private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYCONNECTIONSTRING);
+        //private string __localWritableConnectionString = Properties.Settings.Default.RollsMaryLocalWritableConnectionString;
+        private string __localWritableConnectionString = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYLOCALWRITABLECONNECTIONSTRING);
 
         public List<GetOfflineTranBatchLstResult> GetOfflineTranBatchLst(long? pRowID) {
             List<GetOfflineTranBatchLstResult> _rtnList = null;
