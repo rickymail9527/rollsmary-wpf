@@ -592,6 +592,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 登入.
+        /// </summary>
+        public static string action_LOGIN_type {
+            get {
+                return ResourceManager.GetString("action_LOGIN_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 市場部系統.
         /// </summary>
         public static string action_MDDETAIL_type {
@@ -655,11 +664,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 開場完場.
+        /// </summary>
+        public static string action_OPENREQ_type {
+            get {
+                return ResourceManager.GetString("action_OPENREQ_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 換更.
         /// </summary>
         public static string action_OPERATESHIFTCUT_type {
             get {
                 return ResourceManager.GetString("action_OPERATESHIFTCUT_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客戶跟進.
+        /// </summary>
+        public static string action_PLACE_type {
+            get {
+                return ResourceManager.GetString("action_PLACE_type", resourceCulture);
             }
         }
         
@@ -61345,6 +61372,15 @@ namespace RollsMary.Share.Resources {
         public static string typePIERLST_Core {
             get {
                 return ResourceManager.GetString("typePIERLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PitPad.
+        /// </summary>
+        public static string typePITPAD_ROOT_Core {
+            get {
+                return ResourceManager.GetString("typePITPAD_ROOT_Core", resourceCulture);
             }
         }
         
