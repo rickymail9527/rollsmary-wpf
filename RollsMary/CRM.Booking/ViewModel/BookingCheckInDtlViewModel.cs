@@ -2937,6 +2937,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void SetBookingCheckInServiceAirDatail() {
+            ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.RowID = CheckInServiceResultData.RowID;
             ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wTotalAmt = TotalAmount == null ? 0 : (decimal)TotalAmount;
             ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wPaymentMethod = PaymentMethod;
             //ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wArrivalTimeToG15nG16 = UcArrivalG15G16DtVM.wDateTime != null ? (DateTime)UcArrivalG15G16DtVM.wDateTime : RollsMary.Share.Utils.Now;

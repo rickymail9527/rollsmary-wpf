@@ -209,6 +209,18 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => wNotStandard_Incomplete, ref _wNotStandard_Incomplete, value); }
         }
 
+        private int? _wAppointDinner_Complete = 0;
+        public int? wAppointDinner_Complete {
+            get { return _wAppointDinner_Complete; }
+            set { Set(() => wAppointDinner_Complete, ref _wAppointDinner_Complete, value); }
+        }
+
+        private int? _wAppointDinner_Incomplete = 0;
+        public int? wAppointDinner_Incomplete {
+            get { return _wAppointDinner_Incomplete; }
+            set { Set(() => wAppointDinner_Incomplete, ref _wAppointDinner_Incomplete, value); }
+        }
+
         private decimal? _wCurYearMthReturnComm = 0;
         public decimal? wCurYearMthReturnComm {
             get { return _wCurYearMthReturnComm; }
@@ -953,6 +965,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             get { return _ReturnMCommBusy; }
             set { Set(() => ReturnMCommBusy, ref _ReturnMCommBusy, value); }
         }
+
+        private bool _AppointDinnerBusy = false;
+        public bool AppointDinnerBusy {
+            get { return _AppointDinnerBusy; }
+            set { Set(() => AppointDinnerBusy, ref _AppointDinnerBusy, value); }
+        }
+
         #endregion
 
         private async void LoadAchieve() {

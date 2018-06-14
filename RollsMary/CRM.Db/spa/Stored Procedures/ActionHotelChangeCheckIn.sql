@@ -195,7 +195,10 @@ AS
                             eHotelChange.wStaffTelephone ,
                             eHotelChange.wOwnerAuthTelephone ,
                             eHotelChange.wDepositAmt,
-                            eRoom.wDepositDebitDt -- 用回原来的按金日期，否则Save不了（按金日期不能为空）
+                            eRoom.wDepositDebitDt, -- 用回原来的按金日期，否则Save不了（按金日期不能为空）
+                            eHotelChange.wCoordinator ,
+                            eHotelChange.wIsUser ,
+                            eHotelChange.wUser 
                     FROM dbo.eBooking eRoom,dbo.eBooking eHotelChange 
                     WHERE eRoom.RowID=@sBookingRoomRid AND eHotelChange.RowID=@pBookingRid AND eRoom.wBookingType='ROOM' AND eHotelChange.wBookingType='CHANGEHOTEL' 
                     FOR XML RAW('SetBookingResult'), ROOT('DataSet')

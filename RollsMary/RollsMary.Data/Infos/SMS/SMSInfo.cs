@@ -273,6 +273,7 @@ namespace RollsMary.Data.Infos.SMS {
                         RecipientType _smsRecipientType = new RecipientType();
                         string _smsEbolaKey = "";
                         GetAgent_ByKeyResult _agent = new GetAgent_ByKeyResult();
+                        GetAgentCreateAndFollowUserResult _agentCreateInfo = new GetAgentCreateAndFollowUserResult();
                         bool _noUplevelFlow = true;
                         object _smsDataObj = new object();
                         string _smsType = pRt.pSMSType.ToString();
@@ -1595,6 +1596,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 #region SMS_WELCOME_UPAGENT_NOTICE
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_WELCOME.ToString()) {
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+
+                                _agentCreateInfo = _dc.GetAgentCreateAndFollowUser(pRt.pAgentCodeIn).FirstOrDefault();
                                 SMSAgentWelcomeUpNoticeModel _smsAG = new SMSAgentWelcomeUpNoticeModel();
                                 List<GetCompanyLineGrpResult> _compLineGrp = _dc.GetCompanyLineGrp().ToList();
 
@@ -1605,6 +1608,12 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsAG.wCompCName = _compLineGrp.Where(m => m.wCompNo == _agent.wCompNo && (string.IsNullOrEmpty(m.wLineGrp) || m.wLineGrp == _agent.wLineGrp) && string.IsNullOrEmpty(m.wExpireYearMth) && m.wHaveCounter == 1).OrderByDescending(o => o.wLineGrp).Select(s => s.wLineGrpCompCName).FirstOrDefault() ?? "";
                                 _smsAG.wCompEName = _compLineGrp.Where(m => m.wCompNo == _agent.wCompNo && (string.IsNullOrEmpty(m.wLineGrp) || m.wLineGrp == _agent.wLineGrp) && string.IsNullOrEmpty(m.wExpireYearMth) && m.wHaveCounter == 1).OrderByDescending(o => o.wLineGrp).Select(s => s.wLineGrpCompEName).FirstOrDefault() ?? "";
                                 _smsAG.wSex = _agent.wSex;
+
+                                if (_agentCreateInfo != null) {
+                                    _smsAG.wCreateAccUser = _agentCreateInfo.wCreateBy;
+                                    _smsAG.wFollowByUser = _agentCreateInfo.wFollowBy;
+                                }
+
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "UPAGENT";
                                 _smsEbolaTemplateType = TemplateType.SMS_WELCOME_UPAGENT_NOTICE;
@@ -2202,7 +2211,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
                                 _noUplevelFlow = false;
-
+                                _ForeignCustStatus.wResend = pRt.pResend;
 
                                 switch (pRt.pSMSType) {
                                     case SMSTemplateType.SMS_FOREIGN_OPEN:
@@ -2351,9 +2360,11 @@ namespace RollsMary.Data.Infos.SMS {
                                 _CustWinLossTripLst = _dc.GetSMSCustWinLossTrip(pRt.pRowID, pRt.pTripTableName, ref _TripRid).ToList();
                                 _SMSAgentAuthBoss = _dc.GetSMSAgentAuth_BOSS(pRt.pRowID, "MDBOSS", pRt.pTripTableName == "eCustWinLossTran" ? "PLACE" : "MDCONTACT").ToList();
 
+                                var _thisWinLoss = _CustWinLossTripLst.Where(m => m.RowID == pRt.pRowID).FirstOrDefault();
 
                                 //_CustWinLoss.wAgentLine = _dc.GetAgentShareGrp(pRt.pAgentCodeIn).FirstOrDefault().wAgentLine;
-                                _WLTripHeader = _CustWinLossTripLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>()).FirstOrDefault();
+                                //_WLTripHeader = _CustWinLossTripLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>()).FirstOrDefault();
+                                _WLTripHeader = _thisWinLoss.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>();
 
                                 _ExpCategoryTripLst = _dc.GetSMSExpCategoryTrip(_WLTripHeader.wAgentCodeIn, _WLTripHeader.wTripStartDateTime, _WLTripHeader.wTripEndDateTime).ToList();
                                 _MDContactNotesTripLst = _dc.GetSMSMDContactNotesTrip(_WLTripHeader.wAgentCodeIn, _WLTripHeader.wTripStartDateTime, _WLTripHeader.wTripEndDateTime, _TripRid).ToList();
@@ -2363,15 +2374,17 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 _WLTripHeader.wIsAddCapital = pRt.pIsAddCapital;
                                 _WLTripHeader.wIsPreStatusAddCap = pRt.pIsPreStatusAddCap;
+                                _WLTripHeader.wOrgCurrCode = _WLTripHeader.wCurrCode;
                                 _WLTripHeader.wCurrCode = "HKD";
                                 _WLTripHeader.wTableName = pRt.pTripTableName;
 
                                 _WLTripHeader.wTripExpTransLst = new Dictionary<DateTime?, string>();
                                 _WLTripHeader.wMDContactNotesRemarkLst = new List<string>();
 
-                                _WLTripHeader.wCustName = string.Join(",", _CustWinLossTripLst.Select(s => s.wCustName).Distinct().Where(m => !string.IsNullOrEmpty(m)).ToArray());
-                                _WLTripHeader.wCheckInCount_O = _CustWinLossTripLst.Count(m => m.wStatus == "O");
-                                _WLTripHeader.wCheckInCount_C = _CustWinLossTripLst.Count(m => m.wStatus == "C");
+                                _WLTripHeader.wCustName = _thisWinLoss.wCustName;
+                                //_WLTripHeader.wCustName = string.Join(",", _CustWinLossTripLst.Select(s => s.wCustName).Distinct().Where(m => !string.IsNullOrEmpty(m)).ToArray());
+                                //_WLTripHeader.wCheckInCount_O = _CustWinLossTripLst.Count(m => m.wStatus == "O");
+                                //_WLTripHeader.wCheckInCount_C = _CustWinLossTripLst.Count(m => m.wStatus == "C");
 
                                 foreach (var _item in _ExpCategoryTripLst) {
                                     if (_item.wDate != null && !_WLTripHeader.wTripExpTransLst.ContainsKey(_item.wDate))
@@ -2393,13 +2406,13 @@ namespace RollsMary.Data.Infos.SMS {
                                 _CustWinLossRemarkLst = _dc.GetSMSCustWinLossRemark(pRt.pRowID).ToList();
                                 newCapitalStr = "";
                                 newLeaveStr = "";
-                                foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
-                                    if (custWinLossRemark.wIsAddCapital == 'Y') {
-                                        newCapitalStr += (string.IsNullOrEmpty(newCapitalStr) ? "" : " + ") + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
-                                    } else if (custWinLossRemark.wRemarkType == "LEAVE") {
-                                        newLeaveStr += (string.IsNullOrEmpty(newLeaveStr) ? "" : " + ") + ConventRemarkAction(custWinLossRemark.wAction) + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
-                                    }
-                                }
+                                //foreach (GetSMSCustWinLossRemarkResult custWinLossRemark in _CustWinLossRemarkLst) {
+                                //    if (custWinLossRemark.wIsAddCapital == 'Y') {
+                                //        newCapitalStr += (string.IsNullOrEmpty(newCapitalStr) ? "" : " + ") + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                                //    } else if (custWinLossRemark.wRemarkType == "LEAVE") {
+                                //        newLeaveStr += (string.IsNullOrEmpty(newLeaveStr) ? "" : " + ") + ConventRemarkAction(custWinLossRemark.wAction) + string.Format(ConstantString.STR_AMT_FORMAT_SMS, custWinLossRemark.wAmt) + ConventRemark(custWinLossRemark.wAmtType, custWinLossRemark.wRemarkType);
+                                //    }
+                                //}
                                 _WLTripHeader.wCapitalRemark = newCapitalStr;
                                 _WLTripHeader.wLeaveRemark = newLeaveStr;
                                 _WLTripHeader.wPotentialCapitalAmt = pRt.pRolling;
@@ -2417,6 +2430,13 @@ namespace RollsMary.Data.Infos.SMS {
                                         }
                                     }
                                 }
+
+                                _WLTripHeader.wCheckInCount_O = _WLTripHeader.wDataList.Count(m => m.wStatus == "O");
+                                _WLTripHeader.wCheckInCount_C = _WLTripHeader.wDataList.Count(m => m.wStatus == "C");
+
+                                //_WLTripHeader.wLatestStatus = _WLTripHeader.wDataList.Where(m => m.wRelateCustWLTranRID == _thisWinLoss.wRelateCustWLTranRID).Select(s => s.wStatus).FirstOrDefault() ?? "";
+
+                                _WLTripHeader.wDataList.RemoveAll(s => s.RowID != pRt.pRowID);
 
                                 //_WLTripHeader.wDataList = _CustWinLossTripLst.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>()).ToList();
                                 foreach (SMSWinLossTripModel data in _WLTripHeader.wDataList) {

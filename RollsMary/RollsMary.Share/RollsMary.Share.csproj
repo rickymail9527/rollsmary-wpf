@@ -119,6 +119,7 @@
     <Compile Include="Global\OptionLst\AgentIdentityDtlV2Lst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\CRMContactTranStatusOpt.cs" />
     <Compile Include="Global\OptionLst\InstantDownLvOptLst.cs" />
     <Compile Include="Global\OptionLst\InstantSettleTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\InstantTypeOptLst.cs" />
@@ -209,6 +210,7 @@
     <Compile Include="Global\OptionLst\CRM\CRMAdviceStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TurnoverOptLst.cs" />
     <Compile Include="Global\OptionLst\UCCRMBarAgentPreferenceColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\VIPCurrencyLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMInputDatetimeConverter.cs" />
@@ -920,6 +922,7 @@
     <Compile Include="Models\SMS\SMSTableRollModel.cs" />
     <Compile Include="Models\SMS\SMSWinLossModel.cs" />
     <Compile Include="Models\TransferModel.cs" />
+    <Compile Include="Models\VIPAgentFollowImportModel.cs" />
     <Compile Include="Models\vwCountryModel.cs" />
     <Compile Include="Models\mRoleModel.cs" />
     <Compile Include="Models\OptionItem.cs" />

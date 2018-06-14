@@ -7,6 +7,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,6 +19,7 @@ namespace RollsMary.Data.Infos.Telebet {
     public class TelebetInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
 
         public List<GetCustomerTelbResult> GetCustomerTelb(GetCustomerTelbRt pRt, ref string pMsg) {
             List<GetCustomerTelbResult> _rtnList = null;
@@ -632,6 +634,28 @@ namespace RollsMary.Data.Infos.Telebet {
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
+
+                    try {
+                        //Redis, update value
+                        using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                            IDatabase _redisDB = _redis.GetDatabase();
+
+                            string _redisKey = string.Empty;
+                            //TeleBetCustomerLogin _redisValue = new TeleBetCustomerLogin();
+                            foreach (var _row in pRt.pCustomerData) {
+                                if (_row.wIsSetPassword.Equals("Y") && _row.wIsTelbet.Equals('Y') && _row.wStatus.Equals('A')) {
+                                    _redisKey = string.Format("TB_LOGIN_{0}", _row.wTelbCustomerID);
+                                    _redisDB.StringSet(_redisKey, _row.wTelbPw);
+                                    _redisKey = string.Format("TB_LOGIN_{0}", _row.wTelbCustomerNumID);
+                                    _redisDB.StringSet(_redisKey, _row.wTelbPw);
+                                    _redisKey = string.Format("TB_SHADOW_LOGIN_{0}", _row.wTelbShadowLoginID);
+                                    _redisDB.StringSet(_redisKey, _row.wTelbShadowLoginPw);
+                                }
+                            }
+                        }
+                    } catch (Exception _ex) {
+                        AcsUtils.WriteEvtLog("REDIS", _ex);
+                    }
                 }
                 return _rtnRowId ?? -1;
             } catch (System.Exception _ex) {

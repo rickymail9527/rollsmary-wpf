@@ -6,6 +6,7 @@ using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -30,7 +31,7 @@ namespace RollsMary.Base.ViewModel {
 
         public ViewModelPrintoutBase() {
             //GalaSoft.MvvmLight.Messaging.Messenger.Default.Register<T>(this, OnMessage);
-            
+
         }
 
         public override void Preload() {
@@ -132,8 +133,7 @@ namespace RollsMary.Base.ViewModel {
                     }
                     EleStyle = _dic;
                     ProcessData(EleStyle, _printObj.wSource);
-                }
-                else {
+                } else {
                     // 创建默认的元素坐标和style
                     InitEleStyleDefault();
                 }
@@ -168,11 +168,11 @@ namespace RollsMary.Base.ViewModel {
                     item.Content = "";
                 } else {
                     item.Content = (BindingEvaluator.GetValue(item.wFieldName, source, item.wConverter, item.wConverterParam, item.wStringFormat) ?? "").ToString();
-                }                
+                }
                 Fields.Add(item);
             }
 
-        } 
+        }
         #endregion
 
         private void OnMessage(T msg) {
@@ -184,7 +184,12 @@ namespace RollsMary.Base.ViewModel {
         protected virtual async void LoadData() { }
         protected virtual void InitEleStyleDefault() { }
 
-        private  void OnUpdateCommand() {
+        private void OnUpdateCommand() {
+            if (EleStyle != null && EleStyle.Values != null && EleStyle.Values.ToList().Where(r => r.Left < 0 || r.Top < 0 || r.Left > 800 || r.Top > 1200).Any()) {
+                ShowMessage(DialogType.Warning, Lang.txtPosOutOfRange);
+                return;
+            }
+
             _PageActionType = ActionType.UPDATE;
             Check_ActionCodeProcess(_PageActionType.ToString(), new ModelBase() { });
 
@@ -201,14 +206,12 @@ namespace RollsMary.Base.ViewModel {
                     if (printer != null) {
                         dialog.PrintQueue = printer;
                         dialog.PrintVisual(visual, string.Empty);
-                    }
-                    else if (dialog.ShowDialog() == true) {
+                    } else if (dialog.ShowDialog() == true) {
                         dialog.PrintVisual(visual, string.Empty);
                     }
 
                     Run_CloseCommand(PopupResultType.Success);
-                }
-                catch (Exception ex) {
+                } catch (Exception ex) {
                     ShowMessage(DialogType.Error, ex.Message);
                 }
             }
@@ -227,12 +230,11 @@ namespace RollsMary.Base.ViewModel {
                 var _rp = await _repository.SetPrintoutAlign(rt);
                 if (_rp.msg != "OK") {
                     ShowMessage(DialogType.Error, _rp.msg);
-                }
-                else {
+                } else {
                     ShowMessage(DialogType.Information, RollsMary.Share.Resources.Lang.global_msgSuccess);
                 }
             }
-        }        
+        }
 
         #endregion
     }

@@ -1,6 +1,7 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -221,10 +222,10 @@ namespace RollsMary.Data.Infos.Report {
                                     _ws.Cells["I" + _rowId].Value = _spqSubTotal.Sum(p => p.wPenalty);
                                     _ws.Cells["J" + _rowId].Value = _spqSubTotalAll.Sum(p => p.wStdOutstandingExpire) + _spqSubTotalAll.Sum(p =>
                                         p.wOperationOutstandingExpire) + _spqSubTotalAll.Sum(p => p.wForeignnOutstandingExpire) + _spqSubTotal.Sum(p => p.wPenalty);
-                                    for (int j = 3; j <= 8; j++) {
+                                    for (int j = 4; j <= 10; j++) {
                                         _ws.Cells[_row - 1, j].Style.FillPattern.SetSolid(Color.FromArgb(217, 217, 217));
                                     }
-                                    for (int j = 0; j <= 18; j++) {
+                                    for (int j = 0; j <= 21; j++) {
                                         ExcelFrame(_row - 1, j, _ws);
                                     }
                                     _row++;
@@ -257,44 +258,47 @@ namespace RollsMary.Data.Infos.Report {
 
                         _wGrpAgentCodeIn = item.wGrpAgentCodeIn;
                         _wUpAgentCodeIn = item.wUpAgentCodeIn;
-
-                        _ws.Cells["C" + _rowId].Value = item.wAgentCode_Display;
+                        _ws.Cells["C" + _rowId].Value = item.wCreditDate != null ? Convert.ToDateTime(item.wCreditDate).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY) : string.Empty;
+                        _ws.Cells["C" + _rowId].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                        _ws.Cells["D" + _rowId].Value = item.wAgentCode_Display;
                         if ((item.wPaymentMethod ?? "") != "") {
-                            _ws.Cells["C" + _rowId].Style.Font.Weight = ExcelFont.BoldWeight;
+                            _ws.Cells["D" + _rowId].Style.Font.Weight = ExcelFont.BoldWeight;
                         }
-                        _ws.Cells["D" + _rowId].Value = item.wAgentCName;
-                        _ws.Cells["E" + _rowId].Value = (decimal)(itemAll.Sum(p => p.wStdOutstandingExpire)); //item.wStdOutstandingExpire;
-                        _ws.Cells["F" + _rowId].Value = (decimal)(itemAll.Sum(p => p.wOperationOutstandingExpire));//item.wOperationOutstandingExpire;
-                        _ws.Cells["G" + _rowId].Value = (decimal)(itemAll.Sum(p => p.wForeignnOutstandingExpire));//item.wForeignnOutstandingExpire;
+                        _ws.Cells["E" + _rowId].Value = item.wAgentCName;
+                        _ws.Cells["F" + _rowId].Value = (decimal)(itemAll.Sum(p => p.wStdOutstandingExpire + p.wStdNonOutstandingExpire + p.wForeignnOutstandingExpire + p.wForeignNonOutstandingExpire + p.wOperationOutstandingExpire + p.wOperationNonOutstandingExpire));
+                        _ws.Cells["G" + _rowId].Value = (decimal)(itemAll.Sum(p => p.wStdOutstandingExpire)); //item.wStdOutstandingExpire;
+                        _ws.Cells["H" + _rowId].Value = (decimal)(itemAll.Sum(p => p.wOperationOutstandingExpire));//item.wOperationOutstandingExpire;
+                        _ws.Cells["I" + _rowId].Value = (decimal)(itemAll.Sum(p => p.wForeignnOutstandingExpire));//item.wForeignnOutstandingExpire;
                         //_ws.Cells["H" + _rowId].Value = item.wFreezeAmt;
-                        _ws.Cells["H" + _rowId].Value = item.wIsFreezedAmtHKD;
-                        _ws.Cells["I" + _rowId].Value = item.wPenalty;
-                        _ws.Cells["J" + _rowId].Value = (decimal)(itemAll.Sum(p => p.wStdOutstandingExpire)) + (decimal)(itemAll.Sum(p => p.wOperationOutstandingExpire)) + (decimal)(itemAll.Sum(p => p.wForeignnOutstandingExpire)) + item.wPenalty;
+                        _ws.Cells["J" + _rowId].Value = item.wIsFreezedAmtHKD;
+                        _ws.Cells["K" + _rowId].Value = (decimal)(itemAll.Sum(p => p.wStdOutstandingExpire + p.wForeignnOutstandingExpire + p.wOperationOutstandingExpire));
+                        _ws.Cells["L" + _rowId].Value = item.wPenalty;
+                        _ws.Cells["M" + _rowId].Value = (decimal)(itemAll.Sum(p => p.wStdOutstandingExpire)) + (decimal)(itemAll.Sum(p => p.wOperationOutstandingExpire)) + (decimal)(itemAll.Sum(p => p.wForeignnOutstandingExpire)) + item.wPenalty;
                         //item.wStdOutstandingExpire + item.wOperationOutstandingExpire + item.wForeignnOutstandingExpire + item.wPenalty;
-                        _ws.Cells["K" + _rowId].Value = (int)(itemAll.Max(p => p.wLstOverDueDay));//(int)(itemAll.Max(p => p.wLstOverDueDay));//item.wLstOverDueDay;
+                        _ws.Cells["N" + _rowId].Value = (int)(itemAll.Max(p => p.wLstOverDueDay));//(int)(itemAll.Max(p => p.wLstOverDueDay));//item.wLstOverDueDay;
 
-                        _ws.Cells["L" + _rowId].Value = item.wCreateDate;
+                        _ws.Cells["O" + _rowId].Value = item.wCreateDate;
 
-                        _ws.Cells["M" + _rowId].Value = item.wRemark;
+                        _ws.Cells["P" + _rowId].Value = item.wRemark;
 
-                        _ws.Cells["N" + _rowId].Value = item.wPaymentMethod;
+                        _ws.Cells["Q" + _rowId].Value = item.wPaymentMethod;
                         //_ws.Cells["O" + _rowId].Value = item.wPaymentRemark;
-                        _ws.Cells["O" + _rowId].Value = item.wResponse;
-                        _ws.Cells["P" + _rowId].Value = item.wPenaltyProblemRemark;
-                        _ws.Cells["Q" + _rowId].Value = item.wAssessRemark;
-                        _ws.Cells["R" + _rowId].Value = item.wTmpCreditRemark;
-                        _ws.Cells["S" + _rowId].Value = item.wPaymentRemark;
+                        _ws.Cells["R" + _rowId].Value = item.wResponse;
+                        _ws.Cells["S" + _rowId].Value = item.wPenaltyProblemRemark;
+                        _ws.Cells["T" + _rowId].Value = item.wAssessRemark;
+                        _ws.Cells["U" + _rowId].Value = item.wTmpCreditRemark;
+                        _ws.Cells["V" + _rowId].Value = item.wPaymentRemark;
 
                         var _spqSite = _spqGetCreditControlReportLstAll.Where(a => a.wAgentCodeIn == item.wAgentCodeIn);
                         foreach (var site in _spqSite) {
                             if (!string.IsNullOrEmpty(site.wSite)) {
                                 if (site.wForeignDetailOutstandingExpire != 0)
-                                    _ws.Cells["T" + _rowId].Value = _ws.Cells["T" + _rowId].Value + "[" + site.wSite.Substring(0, 1) + "]" + " 過" + site.wForeignDetailOutstandingExpire.Value.ToString("#,##0.####");
+                                    _ws.Cells["W" + _rowId].Value = _ws.Cells["W" + _rowId].Value + "[" + site.wSite.Substring(0, 1) + "]" + " 過" + site.wForeignDetailOutstandingExpire.Value.ToString("#,##0.####");
                             }
                         }
 
                         //format cell
-                        for (int j = 0; j <= 18; j++) {
+                        for (int j = 0; j <= 21; j++) {
                             ExcelFrame(_row - 1, j, _ws);
                         }
 
@@ -314,7 +318,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["J" + _rowId].Value = _spqLastSubTotal.Sum(p => p.wStdOutstandingExpire) + _spqLastSubTotal.Sum(p =>
                             p.wOperationOutstandingExpire) + _spqLastSubTotal.Sum(p => p.wForeignnOutstandingExpire) + _spqLastSubTotal.Sum(p => p.wPenalty);
 
-                        for (int j = 1; j <= 19; j++) {
+                        for (int j = 1; j <= 22; j++) {
                             ExcelFrame(_row, j, _ws);
                         }
                         _row++;
@@ -394,44 +398,47 @@ namespace RollsMary.Data.Infos.Report {
             _ws.Cells[i, 0].Value = Lang.txtUpperAgent + Lang.global_txtName;
 
             _ws.Cells[i, 1].Value = Lang.wTotalCredit;
-            _ws.Cells[i, 2].Value = Lang.typeAGENT_Core;
-            _ws.Cells[i, 3].Value = Lang.global_txtName;
-            _ws.Cells[i, 4].Value = Lang.global_txtTtlExpireOutstanding + "Marker";
+            _ws.Cells[i, 2].Value = Lang.wCreditDate;
+            _ws.Cells[i, 3].Value = Lang.typeAGENT_Core;
+            _ws.Cells[i, 4].Value = Lang.global_txtName;
+            _ws.Cells[i, 5].Value = Lang.txtLineMarker;
+            _ws.Cells[i, 6].Value = Lang.global_txtTtlExpireOutstanding + "Marker";
             //_ws.Cells.GetSubrangeAbsolute(i, 3, i, 4).Merged = true;
-            _ws.Cells[i, 5].Value = Lang.global_txtTtlExpireOutstanding + Lang.global_txtCustomerGroup_OP;
+            _ws.Cells[i, 7].Value = Lang.global_txtTtlExpireOutstanding + Lang.global_txtCustomerGroup_OP;
             //_ws.Cells.GetSubrangeAbsolute(i, 5, i, 6).Merged = true;
-            _ws.Cells[i, 6].Value = Lang.global_txtTtlExpireOutstanding + Lang.global_txtForeign;
+            _ws.Cells[i, 8].Value = Lang.global_txtTtlExpireOutstanding + Lang.global_txtForeign;
             //_ws.Cells.GetSubrangeAbsolute(i, 7, i, 8).Merged = true;
-            _ws.Cells[i, 7].Value = Lang.txtCapitalTranF;
-            _ws.Cells[i, 8].Value = Lang.txtInterest;
-            _ws.Cells[i, 9].Value = Lang.txtTotal;
+            _ws.Cells[i, 9].Value = Lang.txtCapitalTranF;
+            _ws.Cells[i, 10].Value = Lang.txtTotalOverdueMarker;
+            _ws.Cells[i, 11].Value = Lang.txtInterest;
+            _ws.Cells[i, 12].Value = Lang.txtTotal;
             //_ws.Cells[i, 11].Style.FillPattern.SetSolid(Color.FromArgb(255, 192, 0));
-            _ws.Cells[i, 10].Value = Lang.wLstOverDueDay;
-            _ws.Cells[i, 11].Value = Lang.wDate;
+            _ws.Cells[i, 13].Value = Lang.wLstOverDueDay;
+            _ws.Cells[i, 14].Value = Lang.wDate;
 
-            _ws.Cells[i, 12].Value = Lang.wRemark;
+            _ws.Cells[i, 15].Value = Lang.wRemark;
             //_ws.Cells[i, 13].Value = Lang..txtFollowDate;
             //_ws.Cells[i, 14].Value = Lang..wResponse;
             //_ws.Cells[i, 15].Value = Lang..wStatus;
 
-            _ws.Cells[i, 13].Value = Lang.global_txtPaymentMethod;
-            _ws.Cells[i, 14].Value = Lang.wResponse;
-            _ws.Cells[i, 15].Value = Lang.wPenaltyProblemRemark;
-            _ws.Cells[i, 16].Value = Lang.wAssessRemark;
-            _ws.Cells[i, 17].Value = Lang.wTmpCreditRemark;
+            _ws.Cells[i, 16].Value = Lang.global_txtPaymentMethod;
+            _ws.Cells[i, 17].Value = Lang.wResponse;
+            _ws.Cells[i, 18].Value = Lang.wPenaltyProblemRemark;
+            _ws.Cells[i, 19].Value = Lang.wAssessRemark;
+            _ws.Cells[i, 20].Value = Lang.wTmpCreditRemark;
 
-            _ws.Cells[i, 18].Value = Lang.wLabel;
-            _ws.Cells[i, 18].Style.FillPattern.SetSolid(Color.FromArgb(191, 191, 191));
-            ExcelFrame(i, 18, _ws);
+            _ws.Cells[i, 21].Value = Lang.wLabel;
+            _ws.Cells[i, 21].Style.FillPattern.SetSolid(Color.FromArgb(191, 191, 191));
+            ExcelFrame(i, 21, _ws);
 
-            ExcelFrame(i, 19, _ws);
-            ExcelFrame(i, 20, _ws);
-            _ws.Cells[i, 20].Value = Lang.txtForeignDetail;
-            _ws.Cells[i, 20].Style.FillPattern.SetSolid(Color.FromArgb(191, 191, 191));
-            _ws.Cells.GetSubrangeAbsolute(i, 19, i, 21).Merged = true;
+            ExcelFrame(i, 22, _ws);
+            ExcelFrame(i, 23, _ws);
+            _ws.Cells[i, 23].Value = Lang.txtForeignDetail;
+            _ws.Cells[i, 23].Style.FillPattern.SetSolid(Color.FromArgb(191, 191, 191));
+            _ws.Cells.GetSubrangeAbsolute(i, 22, i, 24).Merged = true;
             //ExcelFrame(i, 22, _ws);
 
-            for (int j = 0; j < 18; j++) {
+            for (int j = 0; j < 21; j++) {
                 _ws.Cells[i, j].Style.FillPattern.SetSolid(Color.FromArgb(191, 191, 191));
                 _ws.Cells[i, j].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                 ExcelFrame(i, j, _ws);

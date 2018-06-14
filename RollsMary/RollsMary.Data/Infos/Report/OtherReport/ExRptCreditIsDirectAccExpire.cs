@@ -90,6 +90,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["Q" + _rowNumStr].Value = _i.wFreezeAmt / _base;
                         _ws.Cells["R" + _rowNumStr].Value = _i.wOutStanding / _base;
                         _ws.Cells["S" + _rowNumStr].Value = _i.wOutStandingExpire / _base;
+                        _ws.Cells["T" + _rowNumStr].Value = (_i.wUpdDt ?? DateTime.UtcNow.AddHours(8)).ToString(ConstantString.STR_DATETIME);
 
                         char[] _ALChars = "IJ".ToCharArray();
 
