@@ -5,6 +5,8 @@ using GalaSoft.MvvmLight.Messaging;
 using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
+using RollsMary.Share.IM.Helper;
+using RollsMary.Share.IM.Service;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
@@ -143,11 +145,17 @@ namespace CRM.Booking.ViewModels {
             this.SelectedDept = this.DeptLst.FirstOrDefault(item => item.Key == LoginInfo.wDept?.ToUpper()) ?? this.DeptLst.First();
 
             this.RegisterMessenger();
+
+            //登录IM
+            var xmpp = XMPPChatService.GetSingleton();
+            xmpp.Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
         }
         #region Events
         public void DeptReqRoomView_Unloaded(object sender, RoutedEventArgs e) {
             // 銷燬Messenger Listener，如果有嘅話
             this.UnRegisterMessenger();
+            var xmpp = XMPPChatService.GetSingleton();
+            xmpp.Logout();
         }
 
         public void RefreshDataButton_Click(object sender, RoutedEventArgs e) {
