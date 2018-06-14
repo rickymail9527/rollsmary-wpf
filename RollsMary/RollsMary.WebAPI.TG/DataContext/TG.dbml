@@ -131,16 +131,6 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
-  <Function Name="apiGet.SUNTrip_GetAuthPermission" Method="SUNTrip_GetAuthPermission">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pUpLvAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
-    <ElementType Name="SUNTrip_GetAuthPermissionResult">
-      <Column Name="wType" Type="System.String" DbType="VarChar(12) NOT NULL" CanBeNull="false" />
-      <Column Name="wValue" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetMthEndCurrList" Method="GetMthEndCurrList">
     <Parameter Name="pSettlePeriod" Type="System.String" DbType="VarChar(6)" />
     <ElementType Name="GetMthEndCurrListResult">
@@ -152,6 +142,17 @@
       <Column Name="wFxRateDivide" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
       <Column Name="wFxRateDaily" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
       <Column Name="wFxRateDivideDaily" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNTrip_GetAuthPermission" Method="SUNTrip_GetAuthPermission">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pUpLvAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="SUNTrip_GetAuthPermissionResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wExpireDate" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
