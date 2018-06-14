@@ -343,6 +343,9 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetAgentInfoForRollingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetBPlayTranDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetCapitalTranForCounterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

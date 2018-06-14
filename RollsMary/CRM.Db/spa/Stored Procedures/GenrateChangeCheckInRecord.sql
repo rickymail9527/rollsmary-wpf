@@ -68,7 +68,10 @@ AS
                                             wStaffFollwedRid ,
                                             wStaffTelephone ,
                                             wOwnerAuthTelephone ,
-                                            wDepositAmt
+                                            wDepositAmt,
+                                            wCoordinator,
+                                            wIsUser,
+                                            wUser
                                      FROM   dbo.eBooking
                                      WHERE  RowID = @sBookingRid
                                      FOR XML RAW('SetBookingResult'), ROOT('DataSet')

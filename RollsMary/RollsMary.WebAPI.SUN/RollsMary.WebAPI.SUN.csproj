@@ -73,6 +73,7 @@
     </Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -114,6 +115,11 @@
       <LastGenOutput>SUN.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="DataContext\SUNVIP.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SUNVIP.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -130,6 +136,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\V1\ApiSUNController.cs" />
     <Compile Include="Controllers\V1\ApiSUNCRMController.cs" />
+    <Compile Include="Controllers\V1\ApiSUNVIPController.cs" />
     <Compile Include="Controllers\V1\ApiSUNMDController.cs" />
     <Compile Include="DataContext\SUN.designer.cs">
       <AutoGen>True</AutoGen>
@@ -146,10 +153,16 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>SUNMD.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\SUNVIP.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SUNVIP.dbml</DependentUpon>
+    </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\ApiSUN.cs" />
+    <Compile Include="Models\ApiSUNVIP.cs" />
     <Compile Include="Models\ApiSUNMD.cs" />
     <Compile Include="Models\ApiSUNCRM.cs" />
     <Compile Include="Models\RequestModels\BaseListRt.cs" />
@@ -242,6 +255,11 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Service\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\SUNVIP.dbml.layout">
+      <DependentUpon>SUNVIP.dbml</DependentUpon>
+    </None>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

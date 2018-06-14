@@ -92,7 +92,7 @@
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"                                                                                                                                                                  
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
@@ -173,7 +173,7 @@
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
@@ -253,7 +253,7 @@
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
@@ -298,7 +298,7 @@
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
@@ -343,7 +343,7 @@
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
