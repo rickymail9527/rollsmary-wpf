@@ -8683,6 +8683,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 系統操作.
+        /// </summary>
+        public static string global_txtIsSystemProcess {
+            get {
+                return ResourceManager.GetString("global_txtIsSystemProcess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 語言.
         /// </summary>
         public static string global_txtLanguage {

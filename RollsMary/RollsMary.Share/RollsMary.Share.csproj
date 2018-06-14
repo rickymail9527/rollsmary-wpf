@@ -211,6 +211,7 @@
     <Compile Include="Global\OptionLst\TurnoverOptLst.cs" />
     <Compile Include="Global\OptionLst\UCCRMBarAgentPreferenceColorOptLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
+    <Compile Include="Helper\Converters\GuidConverter.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMInputDatetimeConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMDateTimeOperationConverter.cs" />

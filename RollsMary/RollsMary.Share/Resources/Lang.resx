@@ -27688,4 +27688,7 @@
   <data name="typeAGENT_FOLLOW_ECOMMUNICATION_Core" xml:space="preserve">
     <value>數碼通訊(跟進人)</value>
   </data>
+  <data name="global_txtIsSystemProcess" xml:space="preserve">
+    <value>系統操作</value>
+  </data>
 </root>
