@@ -98,8 +98,8 @@ AS
         SET @pPageSize = ISNULL(@pPageSize, 9999);
         SET @pPageNum = ISNULL(@pPageNum, 1);
         
-        IF @@trancount = 0
-            SET TRANSACTION ISOLATION LEVEL SNAPSHOT; 
+        --IF @@trancount = 0
+        --    SET TRANSACTION ISOLATION LEVEL SNAPSHOT; 
 
         WITH cteDocDetails AS (
             SELECT
@@ -237,30 +237,20 @@ AS
                 wUpdByName = IIF(@pLangCd = 'en-gb', usr.wName, usr.wCName),
                 psd.wSeqNo ,
                 ebat.wBookingStatus ,
-                wPassengerExpiryDate = psd.wExpiryDt,
                 ebat.wCurrCode ,
                 ps.wAgentCodeIn ,
-                psd.wCheckInServiceBookingRid ,
-                psd.wIsValidDateLessThanSixMnth ,
                 psd.wType ,
                 psd.wDestination ,
-                psd.wAirlineId ,
                 psd.wOtherReason ,
                 psd.wCancelReasonCd ,
                 psd.wCancelDebitDt ,
                 psd.wCancelDt ,
                 psd.wStatus ,
                 psd.wPersonRid ,
-                psd.wAirTicketGroupBookingRid ,
-                psd.wAirTicketBookingRid ,
-                psd.wRefRid ,
                 psd.wUpdDt ,
                 psd.wCrtBy ,
                 psd.wRemark ,
-                psd.wPersonTravelDocRid ,
                 psd.wRequesterAcc ,
-                psd.wClientBookingId ,
-                psd.wPrivatePlaneBookingId ,
                 wTakeOffDtInDetail = psd.wTakeOffDt,
                 eb.wExpDt,
                 wIsCompAcc = IIF(ai.wAgentCodeIn IS NOT NULL, 'Y', 'N'),

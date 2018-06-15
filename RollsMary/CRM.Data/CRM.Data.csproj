@@ -96,6 +96,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>IM.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\IM_Doc.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>IM_Doc.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\IM_Server.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -334,12 +339,14 @@
     <Compile Include="RequestModels\Booking\SetDeptRequsetRoomRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptResponseRoomRt.cs" />
     <Compile Include="RequestModels\IM\EditMessageRt.cs" />
+    <Compile Include="RequestModels\IM\GetChatFilesRt.cs" />
     <Compile Include="RequestModels\IM\GetLastMessageInChatRoomRt.cs" />
     <Compile Include="RequestModels\IM\GetMessageHistoryInChatRoomRt.cs" />
     <Compile Include="RequestModels\IM\GetUnreadMessageCountRt.cs" />
     <Compile Include="RequestModels\IM\GetUserLstForIM_Rt.cs" />
     <Compile Include="RequestModels\IM\GetUserReadMessageRt.cs" />
     <Compile Include="RequestModels\IM\GetUserRoomRt.cs" />
+    <Compile Include="RequestModels\IM\SetChatFilesRt.cs" />
     <Compile Include="RequestModels\IM\SetUserReadMessageByRoomIdRt.cs" />
     <Compile Include="RequestModels\IM\SetUserReadMessageRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockAdjustmentRt.cs" />
@@ -802,6 +809,11 @@
       <LastGenOutput>IM.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
+    <None Include="DataContext\IM_Doc.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>IM_Doc.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
     <None Include="DataContext\IM_Server.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>IM_Server.designer.cs</LastGenOutput>
@@ -940,6 +952,11 @@
   <ItemGroup>
     <None Include="DataContext\IM_Server.dbml.layout">
       <DependentUpon>IM_Server.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\IM_Doc.dbml.layout">
+      <DependentUpon>IM_Doc.dbml</DependentUpon>
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

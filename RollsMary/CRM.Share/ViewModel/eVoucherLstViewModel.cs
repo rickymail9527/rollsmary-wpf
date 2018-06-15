@@ -107,9 +107,9 @@ namespace CRM.Share.ViewModel {
         #region OVERRIDE
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.VOUCHERLST;
-            ModuleTitle = "VOUCHERLST";
-            TitleName = Lang.typeVOUCHERLST_Core;
+            FunctionCd = ViewModelCode.UCVOUCHERLST;
+            ModuleTitle = "UCVOUCHERLST";
+            TitleName = Lang.typeUCVOUCHERLST_Core;
 
             base.Set_ViewModel();
         }

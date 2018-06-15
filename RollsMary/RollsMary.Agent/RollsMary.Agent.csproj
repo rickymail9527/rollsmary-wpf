@@ -1197,6 +1197,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetExpTranByAgentCageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetFollowUserByUsrIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetGroupMarkerSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

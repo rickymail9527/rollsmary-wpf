@@ -2889,10 +2889,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (_result == null) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
+                    } else {
+                        _rtn = _result.CastWithPropertyNames<AgentFundFlowSummaryModel>();
+
+                        _rtn.Code = SuccessCode;
+                        _rtn.Message = Success;
                     }
-
-                    _rtn = _result.CastWithPropertyNames<AgentFundFlowSummaryModel>();
-
                 }
 
             } catch (Exception ex) {

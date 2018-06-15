@@ -1748,7 +1748,10 @@ namespace CRM.Booking.ViewModel {
                 wCancelDt = BookingResult.wCancelDt,
                 wCancelReasonCd = string.Empty,
                 wOtherReason = string.Empty,
-                wGiftReasonCd = BookingResult.wGiftReasonCd
+                wGiftReasonCd = BookingResult.wGiftReasonCd,
+                wCoordinator = UcStrCounterAndAccountVM.wCoordinator,
+                wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
+                wUser = UcStrCounterAndAccountVM.wUser
             };
 
             //根據狀態設置eBooking中取消相關的屬性，避免在界面上操作多個按鈕時會把這些保存起來
@@ -2000,6 +2003,9 @@ namespace CRM.Booking.ViewModel {
                     BookingResult.wReqUserRid,
                     BookingResult.wDebitCustomerRid,
                     BookingResult.wApprovalAgentCodeIn,
+                    BookingResult.wCoordinator,
+                    BookingResult.wIsUser,
+                    BookingResult.wUser,
                     BookingResult.wAsstBookerEmail,
                     BookingResult.wDeptFollwedCd,
                     BookingResult.wStaffFollwedRid,
@@ -2074,6 +2080,9 @@ namespace CRM.Booking.ViewModel {
                     pBookingResult.wReqUserRid,
                     pBookingResult.wDebitCustomerRid,
                     pBookingResult.wApprovalAgentCodeIn,
+                    pBookingResult.wCoordinator,
+                    pBookingResult.wIsUser,
+                    pBookingResult.wUser,
                     pBookingResult.wAsstBookerEmail,
                     pBookingResult.wDeptFollwedCd,
                     pBookingResult.wStaffFollwedRid,
@@ -2124,6 +2133,9 @@ namespace CRM.Booking.ViewModel {
                     BookingResult.wReqUserRid,
                     BookingResult.wDebitCustomerRid,
                     BookingResult.wApprovalAgentCodeIn,
+                    BookingResult.wCoordinator,
+                    BookingResult.wIsUser,
+                    BookingResult.wUser,
                     BookingResult.wAsstBookerEmail,
                     BookingResult.wDeptFollwedCd,
                     BookingResult.wStaffFollwedRid,
@@ -2726,6 +2738,12 @@ namespace CRM.Booking.ViewModel {
                 return false;
             } else if (UcStrCounterAndAccountVM.UcAgentVM1.AgentData == null) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShowTicket, " " + Lang.wDebitAccount)));
+                return false;
+            } else if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wCoordinator)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShowTicket, " " + Lang.wCoordinator)));
+                return false;
+            } else if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShowTicket, " " + Lang.wUser)));
                 return false;
             }
             //确认消费时要check確認戶主/授權人

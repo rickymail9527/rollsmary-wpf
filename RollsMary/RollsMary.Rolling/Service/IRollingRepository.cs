@@ -129,5 +129,7 @@ namespace RollsMary.Rolling.Service {
         Task<GetAgentExtByAgentCodeInRp> GetAgentExtByAgentCodeInAsync(GetAgentExtByAgentCodeInRt pRt);
 
         Task<GetSMSIntroduceFollowStaffTemplateTypeRp> GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt);
+
+        Task<GetBPlayTranDtlRp> GetBPlayTranDtlAsync(GetBPlayTranDtlRt pRt);
     }
 }

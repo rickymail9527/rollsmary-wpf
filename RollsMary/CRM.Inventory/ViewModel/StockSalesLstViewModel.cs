@@ -372,7 +372,7 @@ namespace CRM.Inventory.ViewModel {
 
         private DataList<Option> LoadWarehouse(string pDeptCd = "") {
             DataList<Option> _warehouseLst = new DataList<Option>();
-            _warehouseLst.Add(new Option { Title = Lang.All, Key = "" });
+            _warehouseLst.Add(new Option { Title = Lang.All, Key = "", wDescr = "" });
             var _rt = new GetWarehouseLstRt() {
                 pRowID = 0,
                 pName = "",
@@ -567,7 +567,7 @@ namespace CRM.Inventory.ViewModel {
         #region SPVM
         private void UcList4VM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             try {
-                WarehouseLst = new ObservableCollection<Option>(WarehouseAllLst.Where(item => item.Key == (sender as UcListViewModel).SelectedValue));
+                WarehouseLst = new ObservableCollection<Option>(WarehouseAllLst.Where(item => item.wDescr == (sender as UcListViewModel).SelectedValue));
                 SearchPanelVM.UcList5VM.ItemList = WarehouseLst.OrderBy(ob => ob.Title).ToList();
                 SearchPanelVM.RefreshLayout();
             } catch (Exception _ex) {

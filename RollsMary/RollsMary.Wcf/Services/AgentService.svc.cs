@@ -3830,7 +3830,7 @@ namespace RollsMary.Wcf.Services {
 
             try {
                 AgentInfo _info = new AgentInfo();
-                _rp.wLst = _info.GetAgentFollowHistory(pRt,ref  _msg);
+                _rp.wLst = _info.GetAgentFollowHistory(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Select(d => d.wRecordCount).FirstOrDefault();
             } catch (Exception _ex) {
@@ -3841,14 +3841,11 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentAuthAccessLstRp GetAgentAuthAccessLst(GetAgentAuthAccessLstRt pRt) {
-            GetAgentAuthAccessLstRp _rp = new GetAgentAuthAccessLstRp();
 
             string _msg = String.Empty;
 
             try {
                 AgentInfo _info = new AgentInfo();
-                _rp.wLst = _info.GetAgentAuthAccessLst(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count();
             } catch (Exception _ex) {

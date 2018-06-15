@@ -52,10 +52,13 @@
                     <GridViewColumn Header="{x:Static lang:Lang.txtAccName}" DisplayMemberBinding="{Binding wAgentName}" />
                     <GridViewColumn Header="{x:Static lang:Lang.wComplainantTitle}" DisplayMemberBinding="{Binding wType}"/>
                     <GridViewColumn Header="{x:Static lang:Lang.wMarketLevelType}" DisplayMemberBinding="{Binding wStar}"/>
+                    <GridViewColumn Header="{x:Static lang:Lang.txtAgentFollowYearMth}"  DisplayMemberBinding="{Binding wAgentFollowYearMth}" />
                     <GridViewColumn Header="{x:Static lang:Lang.global_txtFollowGroup}" DisplayMemberBinding="{Binding wAgentTeamName}"/>
                     <GridViewColumn Header="{x:Static lang:Lang.txtAgentFollow_StaffID}" DisplayMemberBinding="{Binding wAgentFollowUsrId}"/>
                     <GridViewColumn Header="{x:Static lang:Lang.wStaffFollowed}" DisplayMemberBinding="{Binding wAgentFollowCName}"/>
                     <GridViewColumn Header="{x:Static lang:Lang.txtUpdateDateTime}"  DisplayMemberBinding="{Binding wAgentFollowUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
+
+
 
                 </GridView>
             </b:ListViewEx.View>

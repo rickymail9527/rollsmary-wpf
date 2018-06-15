@@ -3004,5 +3004,17 @@ namespace RollsMary.Agent.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetFollowUserByUsrIdRp> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt) {
+            GetFollowUserByUsrIdRp _rp = new GetFollowUserByUsrIdRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetFollowUserByUsrIdAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
     }
 }

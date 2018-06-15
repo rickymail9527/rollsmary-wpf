@@ -758,6 +758,15 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, Lang.wRoomNumber);
                 return false;
             }
+
+            if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wCoordinator)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wCoordinator)));
+                return false;
+            } else if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRoom, " " + Lang.wUser)));
+                return false;
+            }
+
             if (ParamIn?.bMsg != null) {
                 string[] strarr = ParamIn.bMsg.Split(',');
                 __roomDepositDebitDate = strarr[0]; //房間按金日期
@@ -821,6 +830,10 @@ namespace CRM.Booking.ViewModel {
                         HotelChangeDateCheckInByBookingRoomIdResultData.wRequestStaffRid = _wStaffRequested;
                         HotelChangeDateCheckInByBookingRoomIdResultData.wApprovalAgentCodeIn = string.IsNullOrEmpty(UcStrCounterAndAccountVM.wOwnerCode) ? string.Empty : UcStrCounterAndAccountVM.wOwnerCode;
                         HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = AllotmentGroup.TryParse<long>(-1);
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wCoordinator = UcStrCounterAndAccountVM.wCoordinator;
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N';
+                        HotelChangeDateCheckInByBookingRoomIdResultData.wUser = UcStrCounterAndAccountVM.wUser;
+
                         //if (!string.IsNullOrEmpty(AllotmentGroup))
                         //    HotelChangeDateCheckInByBookingRoomIdResultData.wAllotmentRid = __RoomAllotmentRp.wLst.FirstOrDefault(x => x.RowID.ToString() == AllotmentGroup)?.RowID ?? -1;
                         //else
@@ -900,12 +913,12 @@ namespace CRM.Booking.ViewModel {
                         if (_response.msg == "OK") {
                             _isSaved = true;
                             ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
-                            if (_response.RoomBookingRid > 0) {
+                            if (HotelChangeDateCheckInByBookingRoomIdResultData.wRoomBookingRid > 0) {
                                 GetRoomBookingDetailsRp _u = await Task.Factory.StartNew(() => __repository.GetRoomBookingDetails(new GetRoomBookingDetailsRt() {
                                     bPageNum = 1,
                                     bPageSize = 999,
                                     bLangCd = LoginInfo.wUsrSysLang,
-                                    pRoomBookingRID = _response.RoomBookingRid,
+                                    pRoomBookingRID = HotelChangeDateCheckInByBookingRoomIdResultData.wRoomBookingRid,
                                     bIp = LoginInfo.wCurrentIp
                                 }));
                                 if (_u.msg == "OK") {
@@ -1673,6 +1686,9 @@ namespace CRM.Booking.ViewModel {
             _setBookingResult.wOtherReason = string.Empty;
             _setBookingResult.wGiftReasonCd = SelectedGiftReasonCd;
             _setBookingResult.wUpdDt = RollsMary.Share.Utils.Now;
+            _setBookingResult.wCoordinator = UcStrCounterAndAccountVM.wCoordinator;
+            _setBookingResult.wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N';
+            _setBookingResult.wUser = UcStrCounterAndAccountVM.wUser;
 
             return _setBookingResult;
         }
@@ -1736,6 +1752,8 @@ namespace CRM.Booking.ViewModel {
               HotelChangeDateCheckInByBookingRoomIdResultData.wReqCustomerRid, HotelChangeDateCheckInByBookingRoomIdResultData.wReqDepartment,
               HotelChangeDateCheckInByBookingRoomIdResultData.wReqUserRid,
               HotelChangeDateCheckInByBookingRoomIdResultData.wDebitCustomerRid, HotelChangeDateCheckInByBookingRoomIdResultData.wApprovalAgentCodeIn,
+              HotelChangeDateCheckInByBookingRoomIdResultData.wCoordinator, HotelChangeDateCheckInByBookingRoomIdResultData.wIsUser,
+              HotelChangeDateCheckInByBookingRoomIdResultData.wUser,
               HotelChangeDateCheckInByBookingRoomIdResultData.wAsstBookerEmail, HotelChangeDateCheckInByBookingRoomIdResultData.wDeptFollwedCd,
               HotelChangeDateCheckInByBookingRoomIdResultData.wStaffFollwedRid, HotelChangeDateCheckInByBookingRoomIdResultData.wStaffTelephone,
               HotelChangeDateCheckInByBookingRoomIdResultData.wOwnerAuthTelephone, 0

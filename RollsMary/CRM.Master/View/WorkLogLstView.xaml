@@ -17,9 +17,15 @@
     </base:BaseCore.Resources>
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeWORK_LOGBOOK_Core}" />
-            <base:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
-            <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" />
+            <TextBlock
+                DockPanel.Dock="Top"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.typeWORK_LOGBOOK_Core}" />
+            <base:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
+            <uc:UcPagerView
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}"
+                DockPanel.Dock="Bottom" />
             <b:ListViewEx
                 b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
                 b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
@@ -34,7 +40,10 @@
                                     <Button IsEnabled="{Binding CanBeEdited}" Style="{StaticResource ButtonStyle_ListView_Edit}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="Click">
-                                                <i:CallMethodAction MethodName="EditWorkLog" Parameter="{Binding}" TargetObject="{Binding Path=Value, Source={StaticResource DataContextProxy}}" />
+                                                <i:CallMethodAction
+                                                    MethodName="EditWorkLog"
+                                                    Parameter="{Binding}"
+                                                    TargetObject="{Binding Path=Value, Source={StaticResource DataContextProxy}}" />
                                             </i:EventTrigger>
                                         </i:Interaction.Triggers>
                                     </Button>
@@ -57,7 +66,10 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtQueryContent}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Width="200" Text="{Binding wContent}" TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Width="200"
+                                        Text="{Binding wContent}"
+                                        TextWrapping="Wrap" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -65,7 +77,10 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Width="200" Text="{Binding wRemark}" TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Width="200"
+                                        Text="{Binding wRemark}"
+                                        TextWrapping="Wrap" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -74,9 +89,16 @@
                         <!--  相關訂務  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wRelatedRidByNo}" Header="{x:Static lang:Lang.txtQueryRelatedRidByNo}" />
                         <!--  經手人  -->
-                        <GridViewColumn b:GridViewSort.PropertyName="wUpdByCName" DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wUpdByCName"
+                            DisplayMemberBinding="{Binding wUpdByCName}"
+                            Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                         <!--  經手日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                        <!--  員工  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wStaff}" Header="{x:Static lang:Lang.txtStaff}" />
+                        <!--  姓名  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wStaffName}" Header="{x:Static lang:Lang.global_txtName}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

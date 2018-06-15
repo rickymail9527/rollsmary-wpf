@@ -1096,8 +1096,8 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowDtl_SMS_WELCOME_LVL4TO9")]
         GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt pRt);
-		
-		[OperationInspectorBehavior]
+
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/ProcessAgentTypeImport")]
         ProcessAgentTypeImportRp ProcessAgentTypeImport(ProcessAgentTypeImportRt pRt);
@@ -1123,6 +1123,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [WebInvoke(Method = "POST", UriTemplate = "/SetAgentAuthAccess")]
         ResponseModels.SetBaseRp SetAgentAuthAccess(SetAgentAuthAccessRt pRt);
+		
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetFollowUserByUsrId")]
+        GetFollowUserByUsrIdRp GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt);
 
     }
 }

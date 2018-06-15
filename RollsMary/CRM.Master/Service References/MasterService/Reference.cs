@@ -1619,9 +1619,6 @@ namespace CRM.Master.MasterService {
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wDepartmentField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wEndDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1693,19 +1690,6 @@ namespace CRM.Master.MasterService {
                 if ((this.wCrtDtField.Equals(value) != true)) {
                     this.wCrtDtField = value;
                     this.RaisePropertyChanged("wCrtDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wDepartment {
-            get {
-                return this.wDepartmentField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wDepartmentField, value) != true)) {
-                    this.wDepartmentField = value;
-                    this.RaisePropertyChanged("wDepartment");
                 }
             }
         }
@@ -27776,9 +27760,6 @@ namespace CRM.Master.MasterService {
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wDepartmentField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wEndDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -27915,19 +27896,6 @@ namespace CRM.Master.MasterService {
                 if ((this.wCrtDtField.Equals(value) != true)) {
                     this.wCrtDtField = value;
                     this.RaisePropertyChanged("wCrtDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wDepartment {
-            get {
-                return this.wDepartmentField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wDepartmentField, value) != true)) {
-                    this.wDepartmentField = value;
-                    this.RaisePropertyChanged("wDepartment");
                 }
             }
         }
@@ -30820,6 +30788,12 @@ namespace CRM.Master.MasterService {
         private string wServiceCounterNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStaffField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStaffNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -31086,6 +31060,32 @@ namespace CRM.Master.MasterService {
                 if ((object.ReferenceEquals(this.wServiceCounterNameField, value) != true)) {
                     this.wServiceCounterNameField = value;
                     this.RaisePropertyChanged("wServiceCounterName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStaff {
+            get {
+                return this.wStaffField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStaffField, value) != true)) {
+                    this.wStaffField = value;
+                    this.RaisePropertyChanged("wStaff");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStaffName {
+            get {
+                return this.wStaffNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStaffNameField, value) != true)) {
+                    this.wStaffNameField = value;
+                    this.RaisePropertyChanged("wStaffName");
                 }
             }
         }

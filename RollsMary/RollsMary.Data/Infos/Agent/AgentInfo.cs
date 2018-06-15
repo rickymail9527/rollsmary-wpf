@@ -1555,7 +1555,7 @@ namespace RollsMary.Data.Infos.Agent {
             List<GetAgentCredit_AgentSummaryResult> _rtn = new List<GetAgentCredit_AgentSummaryResult>();
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
-                    _rtn = _dc.GetAgentCredit_AgentSummary(pRt.pAgentCodeIn, pRt.pCurrCode,pRt.pType).ToList();
+                    _rtn = _dc.GetAgentCredit_AgentSummary(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pType).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -4550,7 +4550,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetAgentFollowHistory(pRt.pAgentCodeIn,pRt.pPageNum,pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetAgentFollowHistory(pRt.pAgentCodeIn, pRt.pPageNum, pRt.pPageSize).ToList();
                     pMsg = "OK";
                     return _rtnList;
                 }
@@ -4597,5 +4597,18 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        public List<GetFollowUserByUsrIdResult> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt) {
+            List<GetFollowUserByUsrIdResult> _result = null;
+            try {
+                using (var _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _result = _dc.GetFollowUserByUsrId(pRt.pUsrId).ToList();
+                }
+            } catch (Exception e) {
+                AcsUtils.WriteEvtLog("GetFollowUserByUsrId", e);
+            }
+
+            return _result;
+        }
     }
 }

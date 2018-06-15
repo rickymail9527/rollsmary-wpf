@@ -43,7 +43,7 @@
                                                 <DataTemplate>
                                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                                         <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
-                                                            <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
+                                                            <TextBlock  Width="100" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
                                                         </Border>
                                                     </StackPanel>
                                                 </DataTemplate>
@@ -93,11 +93,11 @@
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
                                                         <b:TextBoxExAccounting Margin="0,0,0,0"
                                                                                  Padding="0,0,0,0" 
-                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 MinWidth="100"                                                                                                                                                                  
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"                                                                                                                                                                  
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
@@ -147,7 +147,7 @@
                                                 <DataTemplate>
                                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                                         <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
-                                                            <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
+                                                            <TextBlock  Width="100" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
                                                         </Border>
                                                     </StackPanel>
                                                 </DataTemplate>
@@ -185,11 +185,11 @@
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
                                                         <b:TextBoxExAccounting Margin="0,0,0,0"
                                                                                  Padding="0,0,0,0" 
-                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 MinWidth="100"                                                                                                                                                                  
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"                                                                                                                                                                  
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
@@ -239,7 +239,7 @@
                                                 <DataTemplate>
                                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                                         <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
-                                                            <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
+                                                            <TextBlock  Width="100" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
                                                         </Border>
                                                     </StackPanel>
                                                 </DataTemplate>
@@ -277,11 +277,11 @@
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
                                                         <b:TextBoxExAccounting Margin="0,0,0,0"
                                                                                  Padding="0,0,0,0" 
-                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 MinWidth="100"                                                                                                                                                                  
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"                                                                                                                                                                  
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
@@ -319,7 +319,7 @@
                                                 <DataTemplate>
                                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                                         <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
-                                                            <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
+                                                            <TextBlock  Width="100" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
                                                         </Border>
                                                     </StackPanel>
                                                 </DataTemplate>
@@ -358,11 +358,11 @@
                                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
                                                             <b:TextBoxExAccounting Margin="0,0,0,0"
                                                                                  Padding="0,0,0,0" 
-                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 MinWidth="100"                                                                                                                                                                  
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"                                                                                                                                                                  
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
@@ -400,7 +400,7 @@
                                                 <DataTemplate>
                                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                                         <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
-                                                            <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
+                                                            <TextBlock  Width="100" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
                                                         </Border>
                                                     </StackPanel>
                                                 </DataTemplate>
@@ -438,11 +438,11 @@
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
                                                         <b:TextBoxExAccounting Margin="0,0,0,0"
                                                                                  Padding="0,0,0,0" 
-                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 MinWidth="100"                                                                                                                                                                  
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"                                                                                                                                                                  
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
@@ -480,7 +480,7 @@
                                                 <DataTemplate>
                                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                                         <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
-                                                            <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
+                                                            <TextBlock  Width="100" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
                                                         </Border>
                                                     </StackPanel>
                                                 </DataTemplate>
@@ -517,11 +517,11 @@
                                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
                                                         <b:TextBoxExAccounting Margin="0,0,0,0"
                                                                                  Padding="0,0,0,0" 
-                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 MinWidth="100"                                                                                                                                                                  
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"                                                                                                                                                                  
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
@@ -559,7 +559,7 @@
                                                 <DataTemplate>
                                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                                         <Border BorderThickness="0" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center" >
-                                                            <TextBlock  Width="80" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
+                                                            <TextBlock  Width="100" VerticalAlignment="Center" TextWrapping="Wrap"  Foreground="{StaticResource Brush_Foreground_ListView}" Text="{Binding wCompName}" TextAlignment="Left"/>
                                                         </Border>
                                                     </StackPanel>
                                                 </DataTemplate>
@@ -597,11 +597,11 @@
                                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
                                                             <b:TextBoxExAccounting Margin="0,0,0,0"
                                                                                  Padding="0,0,0,0" 
-                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 MinWidth="100"                                                                                                                                                                  
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"                                                                                                                                                                  
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
@@ -644,11 +644,11 @@
                                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
                                                             <b:TextBoxExAccounting Margin="0,0,0,0"
                                                                                  Padding="0,0,0,0" 
-                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 MinWidth="100"                                                                                                                                                                  
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"                                                                                                                                                                  
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
@@ -690,11 +690,11 @@
                                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,0,0,0" Background="White">
                                                             <b:TextBoxExAccounting Margin="0,0,0,0"
                                                                                  Padding="0,0,0,0" 
-                                                                                 MinWidth="80"                                                                                                                                                                  
+                                                                                 MinWidth="100"                                                                                                                                                                  
                                                                                  HorizontalAlignment="Center"
                                                                                  VerticalContentAlignment="Center"
                                                                                  FontSize="13"                                                                      
-                                                                                 Height="20"
+                                                                                 Height="22"
                                                                                  TextAlignment="Right"                                                                                                                                                                  
                                                                                  BorderThickness="2,2,1,2"                                                                                                                                                                  
                                                                                  Text="{Binding wAmt, StringFormat={x:Static const:ConstantString.STR_RATE_FORMAT}}"/>
