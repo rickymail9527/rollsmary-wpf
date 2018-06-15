@@ -4,7 +4,8 @@
 4.[spa].[SetAgentAuthAccess]
 5.[spa].[SetAgentExt]
 6.[util].[Sync_mAgent_To_mAgentAuthAccess]
-7.insert data into mUnitTest
+7.[spq].[GetAgentSummary_AgentAuth]
+8.insert data into mUnitTest
 
 IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetAgentAuthAccessLst')
 BEGIN

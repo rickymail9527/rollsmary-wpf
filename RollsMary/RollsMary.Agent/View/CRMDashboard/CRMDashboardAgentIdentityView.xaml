@@ -423,31 +423,27 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtSex}" DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Width="50" TextBlock.TextAlignment="Center"/>
-                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtDateOfBirth}" DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="100"/>
-                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtIDNo}" DisplayMemberBinding="{Binding wIDNo}" Width="100"/>
-                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtEffectYearMth}" DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="100"/>
                                         <GridViewColumn   Header="{x:Static lang:Lang.txtAuthorize}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <StackPanel>
                                                         <!--賬房授權-->
                                                         <StackPanel Orientation="Horizontal">
-                                                            <StackPanel Orientation="Horizontal" Margin="0,0,10,0" Visibility="{Binding wAuComm, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                            <StackPanel Orientation="Horizontal" Margin="0,0,10,0" Visibility="{Binding wAuthComm, Converter={StaticResource YesNoToVisibilityConverter}}">
                                                                 <TextBlock Text="‧" Margin="0,0,5,0" />
                                                                 <TextBlock Text="{x:Static lang:Lang.wAuComm}" />
                                                             </StackPanel>
-                                                            <StackPanel Orientation="Horizontal" Margin="0,0,10,0" Visibility="{Binding wAuStore, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                            <StackPanel Orientation="Horizontal" Margin="0,0,10,0" Visibility="{Binding wAuthStore, Converter={StaticResource YesNoToVisibilityConverter}}">
                                                                 <TextBlock Text="‧" Margin="0,0,5,0" />
                                                                 <TextBlock Text="{x:Static lang:Lang.wAuStore}" />
                                                             </StackPanel>
-                                                            <StackPanel Orientation="Horizontal" Margin="0,0,10,0" Visibility="{Binding wAuIOU, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                            <StackPanel Orientation="Horizontal" Margin="0,0,10,0" Visibility="{Binding wAuthIou, Converter={StaticResource YesNoToVisibilityConverter}}">
                                                                 <TextBlock Text="‧" Margin="0,0,5,0" />
                                                                 <TextBlock Text="{x:Static lang:Lang.wAuIOU}" />
                                                             </StackPanel>
                                                             <StackPanel Orientation="Horizontal" Margin="0,0,10,0" Visibility="{Binding wAuOther, Converter={StaticResource YesNoToVisibilityConverter}}">
                                                                 <TextBlock Text="‧" Margin="0,0,5,0" />
-                                                                <TextBlock Text="{x:Static lang:Lang.wAuOther}" Style="{StaticResource TextStyle_Path}" />
+                                                                <TextBlock Text="{x:Static lang:Lang.wAuOther}" Style="{StaticResource TextStyle_Path}"  ToolTip="{Binding wAuOtherRemark}"  />
                                                             </StackPanel>
                                                                         
                                                             <!--<StackPanel Orientation="Horizontal" Margin="0,0,10,0" Visibility="{Binding wAuExp, Converter={StaticResource YesNoToVisibilityConverter}}">
@@ -586,6 +582,10 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
+                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtSex}" DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Width="50" TextBlock.TextAlignment="Center"/>
+                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtDateOfBirth}" DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="100"/>
+                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtIDNo}" DisplayMemberBinding="{Binding wIDNo}" Width="100"/>
+                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtEffectYearMth}" DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="100"/>
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>

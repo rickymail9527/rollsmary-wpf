@@ -1996,9 +1996,6 @@
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
                                         <GridViewColumn DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Header="{x:Static lang:Lang.global_txtSex}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtDateOfBirth}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wIDNo}" Header="{x:Static lang:Lang.global_txtIDNo}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtEffectYearMth}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.txtAuthorize}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
@@ -2015,23 +2012,23 @@
                                                             <StackPanel
                                                                 Margin="0,0,10,0"
                                                                 Orientation="Horizontal"
-                                                                Visibility="{Binding wAuStore, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                Visibility="{Binding wAuthStore, Converter={StaticResource YesNoToVisibilityConverter}}">
                                                                 <TextBlock Margin="0,0,5,0" Text="‧" />
                                                                 <TextBlock Text="{x:Static lang:Lang.wAuStore}" />
                                                             </StackPanel>
                                                             <StackPanel
                                                                 Margin="0,0,10,0"
                                                                 Orientation="Horizontal"
-                                                                Visibility="{Binding wAuthIOU, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                Visibility="{Binding wAuthIou, Converter={StaticResource YesNoToVisibilityConverter}}">
                                                                 <TextBlock Margin="0,0,5,0" Text="‧" />
                                                                 <TextBlock Text="{x:Static lang:Lang.wAuIOU}" />
                                                             </StackPanel>
                                                             <StackPanel
                                                                 Margin="0,0,10,0"
                                                                 Orientation="Horizontal"
-                                                                Visibility="{Binding wAuthOther, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                Visibility="{Binding wAuOther, Converter={StaticResource YesNoToVisibilityConverter}}">
                                                                 <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wAuOther}" ToolTip="{Binding wAuOtherRemarkStr}"/>
+                                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wAuOther}" ToolTip="{Binding wAuOtherRemark}"/>
                                                             </StackPanel>
                                                             
                                                             <!--<StackPanel
@@ -2182,6 +2179,9 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtDateOfBirth}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wIDNo}" Header="{x:Static lang:Lang.global_txtIDNo}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtEffectYearMth}" />
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>
