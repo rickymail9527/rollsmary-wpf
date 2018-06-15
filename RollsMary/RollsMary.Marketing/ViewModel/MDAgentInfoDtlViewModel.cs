@@ -3164,29 +3164,34 @@ namespace RollsMary.Marketing.ViewModel {
                 GetAgentMDTel_Agent.RecordState = pRecordState;
             }
 
-            string[] _urgentDial = UrgentDialCode.Split(',');
+            if (!string.IsNullOrEmpty(UrgentDialCode)) {
+                string[] _urgentDial = UrgentDialCode.Split(',');
 
-            GetAgentMDTel_Urgent.wCountryCode = _urgentDial[0];
-            if (_urgentDial.Count() == 1)
-                GetAgentMDTel_Urgent.wDialCode = _urgentDial[0];
-            else
-                GetAgentMDTel_Urgent.wDialCode = _urgentDial[1];
-
-            string[] _CompDial = CompDialCode.Split(',');
-            GetAgentMDTel_Comp.wCountryCode = _CompDial[0];
-            if (_CompDial.Count() == 1)
-                GetAgentMDTel_Comp.wDialCode = _CompDial[0];
-            else
-                GetAgentMDTel_Comp.wDialCode = _CompDial[1];
-            if (!string.IsNullOrEmpty(AgentDialCode)) {
-                string[] _AgentDial = AgentDialCode.Split(',');
-                GetAgentMDTel_Agent.wCountryCode = _AgentDial[0];
-                if (_CompDial.Count() == 1)
-                    GetAgentMDTel_Agent.wDialCode = _AgentDial[0];
+                GetAgentMDTel_Urgent.wCountryCode = _urgentDial[0];
+                if (_urgentDial.Count() == 1)
+                    GetAgentMDTel_Urgent.wDialCode = _urgentDial[0];
                 else
-                    GetAgentMDTel_Agent.wDialCode = _AgentDial[1];
+                    GetAgentMDTel_Urgent.wDialCode = _urgentDial[1];
             }
 
+            if (!string.IsNullOrEmpty(CompDialCode)) {
+                string[] _CompDial = CompDialCode.Split(',');
+                GetAgentMDTel_Comp.wCountryCode = _CompDial[0];
+
+
+                if (_CompDial.Count() == 1)
+                    GetAgentMDTel_Comp.wDialCode = _CompDial[0];
+                else
+                    GetAgentMDTel_Comp.wDialCode = _CompDial[1];
+                if (!string.IsNullOrEmpty(AgentDialCode)) {
+                    string[] _AgentDial = AgentDialCode.Split(',');
+                    GetAgentMDTel_Agent.wCountryCode = _AgentDial[0];
+                    if (_CompDial.Count() == 1)
+                        GetAgentMDTel_Agent.wDialCode = _AgentDial[0];
+                    else
+                        GetAgentMDTel_Agent.wDialCode = _AgentDial[1];
+                }
+            }
             GetAgentMDTelLst.Add(GetAgentMDTel_Urgent);
             GetAgentMDTelLst.Add(GetAgentMDTel_Comp);
             GetAgentMDTelLst.Add(GetAgentMDTel_Agent);
