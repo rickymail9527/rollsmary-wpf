@@ -24,7 +24,8 @@ namespace RollsMary.Data.Infos.Report
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentCName"] is string) pAgentCName = __valCollect["pAgentCName"].ToString();
-            //if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+            //2018-06-15 14:57 FIX 月息&即出積分調配報表 Bug  3.無論我選擇哪個週期，數據顯示一樣
+            if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
 
