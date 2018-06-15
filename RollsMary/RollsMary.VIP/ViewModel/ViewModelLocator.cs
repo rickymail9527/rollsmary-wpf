@@ -1,0 +1,63 @@
+﻿using GalaSoft.MvvmLight;
+using GalaSoft.MvvmLight.Ioc;
+using Microsoft.Practices.ServiceLocation;
+using RollsMary.Share.Global;
+
+namespace RollsMary.VIP.ViewModel {
+    /// <summary>
+    /// This class contains static references to all the view models in the
+    /// application and provides an entry point for the bindings.
+    /// <para>
+    /// See http://www.galasoft.ch/mvvm
+    /// </para>
+    /// </summary>
+    public class ViewModelLocator {
+
+
+        static ViewModelLocator() {
+            ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
+
+            if (ViewModelBase.IsInDesignModeStatic) {
+                SimpleIoc.Default.Register<Service.IVipRepository, Service.VipRepository>();
+                //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
+                SimpleIoc.Default.Register<TipsTranLstViewModel>();
+                SimpleIoc.Default.Register<TipsTranDtlViewModel>();
+
+            } else {
+                //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
+                SimpleIoc.Default.Register<Service.IVipRepository, Service.VipRepository>();
+                SimpleIoc.Default.Register<TipsTranLstViewModel>();
+                SimpleIoc.Default.Register<TipsTranDtlViewModel>();
+
+            }
+
+        }
+
+        public static TipsTranLstViewModel TipsTranLstView(string pKey) {
+            string _key = Func.Get_RealKey<TipsTranLstViewModel>(pKey);
+            TipsTranLstViewModel _vm = ServiceLocator.Current.GetInstance<TipsTranLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static TipsTranDtlViewModel TipsTranDtlView(string pKey) {
+            string _key = Func.Get_RealKey<TipsTranDtlViewModel>(pKey);
+            TipsTranDtlViewModel _vm = ServiceLocator.Current.GetInstance<TipsTranDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+        /// <summary>
+        /// Cleans up all the resources.
+        /// </summary>
+        public static void Cleanup() {
+            SimpleIoc.Default.Unregister<Service.IVipRepository>();
+            SimpleIoc.Default.Unregister<TipsTranLstViewModel>();
+            SimpleIoc.Default.Unregister<TipsTranDtlViewModel>();
+        }
+
+
+
+    }
+}

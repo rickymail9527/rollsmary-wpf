@@ -1,0 +1,13 @@
+﻿--1. Insert data to mSysTable
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_CISCO_TRANSLATE_PWD')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('IS_ENABLE_CISCO_TRANSLATE_PWD', -- wItemCode - varchar(50)
+			 N'Cisco api cisco_get_translate_pwd on/off', -- wDesc - nvarchar(100)
+			 N'N', -- wValue - nvarchar(3000)
+			 'SYS', -- wType - varchar(10)
+			 0, -- wCompNo - int
+			 0, -- wIsEditByUser - smallint
+			 ''  -- wLocationGrp - varchar(15)
+			 )
+END

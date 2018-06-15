@@ -1,0 +1,28 @@
+﻿using RollsMary.Data.RequestModels.VIP;
+using RollsMary.Wcf.Behaviors;
+using RollsMary.Wcf.ResponseModels.VIP;
+using System.ServiceModel;
+using System.ServiceModel.Web;
+
+namespace RollsMary.Wcf.Interfaces {
+    // NOTE: You can use the "Rename" command on the "Refactor" menu to change the interface name "IPlaceService" in both code and config file together.
+    [ServiceContract]
+    public interface IVIPService {
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTipsTranFilter")]
+        GetTipsTranFilterRp GetTipsTranFilter(GetTipsTranFilterRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgent_ByKey")]
+        GetAgent_ByKeyRp GetAgent_ByKey(GetAgent_ByKeyRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUsr_ByRowID")]
+        GetUsr_ByRowIDRp GetUsr_ByRowID(GetUsr_ByRowIDRt pRt);
+
+
+    }
+}

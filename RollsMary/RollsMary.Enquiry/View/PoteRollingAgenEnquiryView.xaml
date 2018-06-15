@@ -1,0 +1,181 @@
+﻿<local:BaseCore x:Class="RollsMary.Enquiry.View.PoteRollingAgenEnquiryView"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:ignore="http://www.ignore.com"
+                xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+                xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+                xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+                xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+                xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+                xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+                xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+                xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+                xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+                xmlns:sc="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+                mc:Ignorable="d ignore">
+    <DockPanel  x:Name="LayoutRoot" >
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl"/>
+        </DockPanel.Resources>
+        <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typePOTEROLLINGAGENENQUIRY_Core}" Style="{StaticResource Header1Style}"/>
+        <StackPanel DockPanel.Dock="Top"  Margin="0,0,0,10" Orientation="Horizontal">
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        </StackPanel>
+
+        <AdornerDecorator HorizontalAlignment="Left">
+            <DockPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                <StackPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        <TextBlock x:Name="txtHeader" Text="{Binding ListViewTitle}" VerticalAlignment="Center" FontWeight="Bold"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock Text="{x:Static lang:Lang.global_txtNumberOfRecord}" />
+                        <TextBlock x:Name="txtrecordcount" VerticalAlignment="Center" Text="{Binding UcPagerVM.RecordCount}" Margin="10,0,30,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
+
+                <b:ListViewEx x:Name="lvPotentialRollingAgentEnquiry" VerticalAlignment="Stretch"
+                            ItemsSource="{Binding AgentEnquiryLst}" Visibility="{Binding VisEnquiry}"
+                            SelectionMode="Single" Tag="GetPotentialAgentResult"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    HorizontalAlignment="Left" MaxHeight="500" >
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="{x:Static lang:Lang.wIsShareGrp}"
+                                                DisplayMemberBinding="{Binding wShareGrp}"/>
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.mAgentCode}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Command="{Binding Path=DataContext.AgentInfoLiteCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    Content="{Binding wAgentCode_Display}" Style="{StaticResource FlatButtonStyle}" CommandParameter="{Binding}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>-->
+                            <GridViewColumn Header="{x:Static lang:Lang.mAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                            <!--print-->
+                            <GridViewColumn Header="{x:Static lang:Lang.mAgentCode}"
+                                                Width="0"
+                                                DisplayMemberBinding="{Binding wAgentCode_Display}"/>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.wAgentName}"
+                                                DisplayMemberBinding="{Binding wAgentCName}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtAgentLevel}"
+                                                DisplayMemberBinding="{Binding wAccountTypeName}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtLastMonthRolling}"
+                                                DisplayMemberBinding="{Binding wLastRollingAmt,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtthisMonthRolling}"
+                                                DisplayMemberBinding="{Binding wRollingAmt,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wMthInterestAmt}"
+                                                DisplayMemberBinding="{Binding wMthInterestAmt,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtCreditAmt}"
+                                                DisplayMemberBinding="{Binding wCreditAmt,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"/>
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+
+                <b:ListViewEx x:Name="lvPotentialRollingAgentWkEnquiry" Visibility="{Binding VisWkEnquiry}"
+                                VerticalAlignment="Stretch"  HorizontalAlignment="Left" MaxHeight="500"
+                                SelectionMode="Single" Tag="PotentialAgentWkModel"
+                                ItemsSource="{Binding AgentEnquiryWKLst}"                  
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.mAgentCode}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Command="{Binding Path=DataContext.AgentInfoLiteCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    Content="{Binding wAgentCode_Display}" Style="{StaticResource FlatButtonStyle}" CommandParameter="{Binding}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>-->
+                            <GridViewColumn Header="{x:Static lang:Lang.mAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wAgentName}"
+                                                DisplayMemberBinding="{Binding wAgentCName}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wAccountTypeName,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}">
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" >
+                                            <TextBlock Name="tbWkDayFrom" Text="{Binding DataContext.txtWkDayFrom, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
+                                            <TextBlock Name="tbWkDayTo" Text="{Binding DataContext.txtWkDayTo, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
+                                            <TextBlock Text="{x:Static lang:Lang.txtAgentLevel}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wWk3RollingAmt,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}">
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" >
+                                            <TextBlock Name="tbWk3DateFrom" Text="{Binding DataContext.txtWk3DateFrom, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
+                                            <TextBlock Name="tbWk3DateTo" Text="{Binding DataContext.txtWk3DateTo, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
+                                            <TextBlock Text="{x:Static lang:Lang.txtWk3}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wWk2RollingAmt,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}">
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" >
+                                            <TextBlock Name="tbWk2DateFrom" Text="{Binding DataContext.txtWk2DateFrom, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
+                                            <TextBlock Name="tbWk2DateTo" Text="{Binding DataContext.txtWk2DateTo, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
+                                            <TextBlock Text="{x:Static lang:Lang.txtWk2}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wWk1RollingAmt,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}">
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" >
+                                            <TextBlock Name="tbWk1DateFrom" Text="{Binding DataContext.txtWk1DateFrom, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
+                                            <TextBlock Name="tbWk1DateTo" Text="{Binding DataContext.txtWk1DateTo, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
+                                            <TextBlock Text="{x:Static lang:Lang.txtWk1}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wWkRollingAmt,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}">
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" >
+                                            <TextBlock Name="tbWkDateFrom" Text="{Binding DataContext.txtWkDateFrom, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
+                                            <TextBlock Name="tbWkDateTo" Text="{Binding DataContext.txtWkDateTo, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
+                                            <TextBlock Text="{x:Static lang:Lang.txtWk}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn DisplayMemberBinding="{Binding wThisMthTotalRollingAmt,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}">
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" >
+                                            <TextBlock Name="tbWkMthDateFrom" Text="{Binding DataContext.txtWkMthDateFrom, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
+                                            <TextBlock Name="tbWkMthDateTo" Text="{Binding DataContext.txtWkMthDateTo, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
+                                            <TextBlock Text="{x:Static lang:Lang.txtthisMonthTotalRollingAmt}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.wMthInterestAmt}"
+                                    DisplayMemberBinding="{Binding wMthInterestAmt,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"/>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.txtCreditAmt}"
+                                    DisplayMemberBinding="{Binding wCreditAmount,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Converter={StaticResource Amount10kConvertor}}"/>
+
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

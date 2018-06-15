@@ -1,0 +1,415 @@
+﻿1.[spq].[GetAgentCategoryLst_ByAgentCodeIn]
+2.[spq].[GetAgentCategoryLst]
+
+3.插入數據到mFunction
+INSERT INTO dbo.mFunction
+        ( wFunctionCd ,
+          wParentCd ,
+          wNamespace ,
+          wActionType ,
+          wStatus ,
+          wDllName ,
+          wSort ,
+          wChkStaffCard ,
+          wChkActionCode ,
+          wChkAuthStaffCard ,
+          wChkAuthActionCode ,
+          wChkIVR ,
+          wIsKeepLog ,
+          wReqAgentLock ,
+          wDesc
+        )
+VALUES  ( 'SPECIALAGENTCATEGORYLST' , -- wFunctionCd - varchar(40)
+          'SYSTEM' , -- wParentCd - varchar(40)
+          'RollsMary.Master.View.SpecialAgentCategoryLstView' , -- wNamespace - varchar(100)
+          'DELETE' , -- wActionType - varchar(15)
+          'A' , -- wStatus - char(1)
+          'RollsMary.Master.dll' , -- wDllName - varchar(30)
+          15 , -- wSort - int
+          'Y' , -- wChkStaffCard - char(1)
+          'N' , -- wChkActionCode - char(1)
+          'N' , -- wChkAuthStaffCard - char(1)
+          'N' , -- wChkAuthActionCode - char(1)
+          'N' , -- wChkIVR - char(1)
+          'N' , -- wIsKeepLog - char(1)
+          'N' , -- wReqAgentLock - char(1)
+          N'NULL'  -- wDesc - nvarchar(50)
+        )
+		,( 'SPECIALAGENTCATEGORYLST' , -- wFunctionCd - varchar(40)
+          'SYSTEM' , -- wParentCd - varchar(40)
+          'RollsMary.Master.View.SpecialAgentCategoryLstView' , -- wNamespace - varchar(100)
+          'EDIT' , -- wActionType - varchar(15)
+          'A' , -- wStatus - char(1)
+          'RollsMary.Master.dll' , -- wDllName - varchar(30)
+          15 , -- wSort - int
+          'N' , -- wChkStaffCard - char(1)
+          'N' , -- wChkActionCode - char(1)
+          'N' , -- wChkAuthStaffCard - char(1)
+          'N' , -- wChkAuthActionCode - char(1)
+          'N' , -- wChkIVR - char(1)
+          'N' , -- wIsKeepLog - char(1)
+          'N' , -- wReqAgentLock - char(1)
+          N'NULL'  -- wDesc - nvarchar(50)
+        )
+		,( 'SPECIALAGENTCATEGORYLST' , -- wFunctionCd - varchar(40)
+          'SYSTEM' , -- wParentCd - varchar(40)
+          'RollsMary.Master.View.SpecialAgentCategoryLstView' , -- wNamespace - varchar(100)
+          'INSERT' , -- wActionType - varchar(15)
+          'A' , -- wStatus - char(1)
+          'RollsMary.Master.dll' , -- wDllName - varchar(30)
+          15 , -- wSort - int
+          'N' , -- wChkStaffCard - char(1)
+          'N' , -- wChkActionCode - char(1)
+          'N' , -- wChkAuthStaffCard - char(1)
+          'N' , -- wChkAuthActionCode - char(1)
+          'N' , -- wChkIVR - char(1)
+          'N' , -- wIsKeepLog - char(1)
+          'N' , -- wReqAgentLock - char(1)
+          N'NULL'  -- wDesc - nvarchar(50)
+        )
+		,( 'SPECIALAGENTCATEGORYLST' , -- wFunctionCd - varchar(40)
+          'SYSTEM' , -- wParentCd - varchar(40)
+          'RollsMary.Master.View.SpecialAgentCategoryLstView' , -- wNamespace - varchar(100)
+          'MENU' , -- wActionType - varchar(15)
+          'A' , -- wStatus - char(1)
+          'RollsMary.Master.dll' , -- wDllName - varchar(30)
+          15 , -- wSort - int
+          'N' , -- wChkStaffCard - char(1)
+          'N' , -- wChkActionCode - char(1)
+          'N' , -- wChkAuthStaffCard - char(1)
+          'N' , -- wChkAuthActionCode - char(1)
+          'N' , -- wChkIVR - char(1)
+          'N' , -- wIsKeepLog - char(1)
+          'N' , -- wReqAgentLock - char(1)
+          N'NULL'  -- wDesc - nvarchar(50)
+        )
+		,( 'SPECIALAGENTCATEGORYLST' , -- wFunctionCd - varchar(40)
+          'SYSTEM' , -- wParentCd - varchar(40)
+          'RollsMary.Master.View.SpecialAgentCategoryLstView' , -- wNamespace - varchar(100)
+          'REFRESH' , -- wActionType - varchar(15)
+          'A' , -- wStatus - char(1)
+          'RollsMary.Master.dll' , -- wDllName - varchar(30)
+          15 , -- wSort - int
+          'N' , -- wChkStaffCard - char(1)
+          'N' , -- wChkActionCode - char(1)
+          'N' , -- wChkAuthStaffCard - char(1)
+          'N' , -- wChkAuthActionCode - char(1)
+          'N' , -- wChkIVR - char(1)
+          'N' , -- wIsKeepLog - char(1)
+          'N' , -- wReqAgentLock - char(1)
+          N'NULL'  -- wDesc - nvarchar(50)
+        )
+		,( 'SPECIALAGENTCATEGORYLST' , -- wFunctionCd - varchar(40)
+          'SYSTEM' , -- wParentCd - varchar(40)
+          'RollsMary.Master.View.SpecialAgentCategoryLstView' , -- wNamespace - varchar(100)
+          'SEARCH' , -- wActionType - varchar(15)
+          'A' , -- wStatus - char(1)
+          'RollsMary.Master.dll' , -- wDllName - varchar(30)
+          15 , -- wSort - int
+          'Y' , -- wChkStaffCard - char(1)
+          'N' , -- wChkActionCode - char(1)
+          'N' , -- wChkAuthStaffCard - char(1)
+          'N' , -- wChkAuthActionCode - char(1)
+          'N' , -- wChkIVR - char(1)
+          'Y' , -- wIsKeepLog - char(1)
+          'N' , -- wReqAgentLock - char(1)
+          N'NULL'  -- wDesc - nvarchar(50)
+        )
+
+
+UPDATE  dbo.mFunction SET wSort ='16' WHERE wFunctionCd='GIFTLST'
+
+
+INSERT INTO dbo.mFunction
+        ( wFunctionCd ,
+          wParentCd ,
+          wNamespace ,
+          wActionType ,
+          wStatus ,
+          wDllName ,
+          wSort ,
+          wChkStaffCard ,
+          wChkActionCode ,
+          wChkAuthStaffCard ,
+          wChkAuthActionCode ,
+          wChkIVR ,
+          wIsKeepLog ,
+          wReqAgentLock ,
+          wDesc
+        )
+VALUES  ( 'SPECIALAGENTCATEGORYDTL' , -- wFunctionCd - varchar(40)
+          'SPECIALAGENTCATEGORYLST' , -- wParentCd - varchar(40)
+          'RollsMary.Master.View.SpecialAgentCategoryDtlView' , -- wNamespace - varchar(100)
+          'EDIT' , -- wActionType - varchar(15)
+          'A' , -- wStatus - char(1)
+          'RollsMary.Master.dll' , -- wDllName - varchar(30)
+          15 , -- wSort - int
+          'N' , -- wChkStaffCard - char(1)
+          'N' , -- wChkActionCode - char(1)
+          'N' , -- wChkAuthStaffCard - char(1)
+          'N' , -- wChkAuthActionCode - char(1)
+          'N' , -- wChkIVR - char(1)
+          'N' , -- wIsKeepLog - char(1)
+          'N' , -- wReqAgentLock - char(1)
+          N'NULL'  -- wDesc - nvarchar(50)
+        )
+		, ( 'SPECIALAGENTCATEGORYDTL' , -- wFunctionCd - varchar(40)
+          'SPECIALAGENTCATEGORYLST' , -- wParentCd - varchar(40)
+          'RollsMary.Master.View.SpecialAgentCategoryDtlView' , -- wNamespace - varchar(100)
+          'UPDATE' , -- wActionType - varchar(15)
+          'A' , -- wStatus - char(1)
+          'RollsMary.Master.dll' , -- wDllName - varchar(30)
+          15 , -- wSort - int
+          'Y' , -- wChkStaffCard - char(1)
+          'N' , -- wChkActionCode - char(1)
+          'N' , -- wChkAuthStaffCard - char(1)
+          'N' , -- wChkAuthActionCode - char(1)
+          'N' , -- wChkIVR - char(1)
+          'N' , -- wIsKeepLog - char(1)
+          'N' , -- wReqAgentLock - char(1)
+          N'NULL'  -- wDesc - nvarchar(50)
+        )
+
+4.插入數據到mUsrSMSGroup,eUsrSMSGroupSet,eUsrSMSTel
+DECLARE @sThisTableName VARCHAR(50),
+  @sRowID BIGINT
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mUsrSMSGroup WHERE wSMSGrp = 'SMS_GRP_SPECIAL_AGENT_CATEGORY')
+BEGIN
+ INSERT INTO dbo.mUsrSMSGroup(wCompNo ,wSMSGrp ,wSMSType ,wType ,wDesc ,wSeq)
+ VALUES  (0 ,'SMS_GRP_SPECIAL_AGENT_CATEGORY' , 'SMS_SPECIAL_AGENT_CATEGORY' ,'MANAGE' ,N'特批營運B數戶口訊息' ,1)
+END
+
+
+
+IF NOT EXISTS(SELECT 1 FROM dbo.eUsrSMSGroupSet WHERE wSMSGrp = 'SMS_GRP_SPECIAL_AGENT_CATEGORY')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSGroupSet'
+ EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ INSERT INTO dbo.eUsrSMSGroupSet(RowID,wSMSGrp,wAgentCodeIn,wCustomerRid,wOutputType,wStatus)
+ VALUES  ( @sRowID, 'SMS_GRP_SPECIAL_AGENT_CATEGORY',NULL,NULL,'SUNPEOPLE','A')
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.eUsrSMSTel WHERE wSMSGrp = 'SMS_GRP_SPECIAL_AGENT_CATEGORY')
+BEGIN
+ SET @sThisTableName = 'eUsrSMSTel'
+ EXEC spa.GetRowId 10, @sThisTableName, @sRowID OUTPUT
+
+ --注意UAT的wTel 為 '=bw53w', LIVE的wTel 為 'bw5JL'
+ INSERT INTO dbo.eUsrSMSTel( RowID,wAgentCodeIn,wCustomerRid ,wType ,wUserLineGrp ,wDialCode ,wTel ,wSMSGrp ,wManageLvlAgentCodeIn ,wSeq ,wCountryCode)
+ VALUES  ( @sRowID, NULL, NULL,'MANAGE',N'','','=bw53w','SMS_GRP_SPECIAL_AGENT_CATEGORY',NULL,0,NULL)
+END
+
+
+5.插入數據到mSMSLexL1, mSMSLexL2,mSMSLexL3
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_SPECIAL_AGENT_CATEGORY')
+BEGIN
+	INSERT INTO dbo.mSMSLexL1 (wSMSLex1Id, wTemplateType, wLang, wRecipientType, wTemplateDesc, wTemplateValue)
+	VALUES  (NULL, -- wSMSLex1Id - int
+			 'SMS_SPECIAL_AGENT_CATEGORY', -- wTemplateType - varchar(50)
+			 'zh-TW', -- wLang - varchar(10)
+			 5, -- wRecipientType - int
+			 N'SMS Template - Speical Agent Category For Operate And BPlay', -- wTemplateDesc - nvarchar(100)
+			 N'<w2ActionType>
+<w2AgentListStr>
+<w2UpdDt>
+<w2UpdBy>'  -- wTemplateValue - nvarchar(4000)
+			 )
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL2 WHERE wTemplateType = 'SMS_SPECIAL_AGENT_CATEGORY')
+BEGIN
+	INSERT INTO dbo.mSMSLexL2 (wSMSLex2Id, wTemplateType, wLang, wRecipientType, wTemplateName, wPreCondition, wIfCondition, wIfTrueTemplateValue,
+							wIfFalseTemplateValue, wL2FunctionCall, wL3FormatCode, wPostPrependText, wPostAppendText, wRemarks, wIfTrueTemplateFunctionCall,
+							wIfFalseTemplateFunctionCall, wFinalTemplateFunctionCall)
+	VALUES  (NULL, -- wSMSLex2Id - int
+			 'SMS_SPECIAL_AGENT_CATEGORY', -- wTemplateType - varchar(50)
+			 'zh-TW', -- wLang - varchar(10)
+			 5, -- wRecipientType - int
+			 'w2ActionType', -- wTemplateName - varchar(50)
+			 N'', -- wPreCondition - nvarchar(1000)
+			 N'SpecialAgentCategory.wActionType == ''I''', -- wIfCondition - nvarchar(1000)
+			 N'[<wtxtInsert>]', -- wIfTrueTemplateValue - nvarchar(1000)
+			 N'[<wtxtDelete>]', -- wIfFalseTemplateValue - nvarchar(1000)
+			 N'', -- wL2FunctionCall - nvarchar(500)
+			 NULL, -- wL3FormatCode - nvarchar(100)
+			 NULL, -- wPostPrependText - nvarchar(50)
+			 NULL, -- wPostAppendText - nvarchar(50)
+			 NULL, -- wRemarks - nvarchar(200)
+			 NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+			 NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+			 NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+			 ),
+			(NULL, -- wSMSLex2Id - int
+			 'SMS_SPECIAL_AGENT_CATEGORY', -- wTemplateType - varchar(50)
+			 'zh-TW', -- wLang - varchar(10)
+			 5, -- wRecipientType - int
+			 'w2AgentListStr', -- wTemplateName - varchar(50)
+			 N'', -- wPreCondition - nvarchar(1000)
+			 N'1 == 1', -- wIfCondition - nvarchar(1000)
+			 N'<wtxtAgent>:<wAgentListStr>', -- wIfTrueTemplateValue - nvarchar(1000)
+			 N'', -- wIfFalseTemplateValue - nvarchar(1000)
+			 N'', -- wL2FunctionCall - nvarchar(500)
+			 NULL, -- wL3FormatCode - nvarchar(100)
+			 NULL, -- wPostPrependText - nvarchar(50)
+			 NULL, -- wPostAppendText - nvarchar(50)
+			 NULL, -- wRemarks - nvarchar(200)
+			 NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+			 NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+			 NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+			 ),
+			(NULL, -- wSMSLex2Id - int
+			 'SMS_SPECIAL_AGENT_CATEGORY', -- wTemplateType - varchar(50)
+			 'zh-TW', -- wLang - varchar(10)
+			 5, -- wRecipientType - int
+			 'wAgentListStr', -- wTemplateName - varchar(50)
+			 N'', -- wPreCondition - nvarchar(1000)
+			 N'', -- wIfCondition - nvarchar(1000)
+			 N'', -- wIfTrueTemplateValue - nvarchar(1000)
+			 N'', -- wIfFalseTemplateValue - nvarchar(1000)
+			 N'SpecialAgentCategory.wAgentListStr', -- wL2FunctionCall - nvarchar(500)
+			 NULL, -- wL3FormatCode - nvarchar(100)
+			 NULL, -- wPostPrependText - nvarchar(50)
+			 NULL, -- wPostAppendText - nvarchar(50)
+			 NULL, -- wRemarks - nvarchar(200)
+			 NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+			 NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+			 NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+			 ),
+			 (NULL, -- wSMSLex2Id - int
+			 'SMS_SPECIAL_AGENT_CATEGORY', -- wTemplateType - varchar(50)
+			 'zh-TW', -- wLang - varchar(10)
+			 5, -- wRecipientType - int
+			 'w2UpdDt', -- wTemplateName - varchar(50)
+			 N'', -- wPreCondition - nvarchar(1000)
+			 N'1 == 1', -- wIfCondition - nvarchar(1000)
+			 N'<wtxtDate>:<wUpdDt>', -- wIfTrueTemplateValue - nvarchar(1000)
+			 N'', -- wIfFalseTemplateValue - nvarchar(1000)
+			 N'', -- wL2FunctionCall - nvarchar(500)
+			 NULL, -- wL3FormatCode - nvarchar(100)
+			 NULL, -- wPostPrependText - nvarchar(50)
+			 NULL, -- wPostAppendText - nvarchar(50)
+			 NULL, -- wRemarks - nvarchar(200)
+			 NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+			 NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+			 NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+			 ),
+			(NULL, -- wSMSLex2Id - int
+			 'SMS_SPECIAL_AGENT_CATEGORY', -- wTemplateType - varchar(50)
+			 'zh-TW', -- wLang - varchar(10)
+			 5, -- wRecipientType - int
+			 'wUpdDt', -- wTemplateName - varchar(50)
+			 N'', -- wPreCondition - nvarchar(1000)
+			 N'', -- wIfCondition - nvarchar(1000)
+			 N'', -- wIfTrueTemplateValue - nvarchar(1000)
+			 N'', -- wIfFalseTemplateValue - nvarchar(1000)
+			 N'SpecialAgentCategory.wUpdDtStr', -- wL2FunctionCall - nvarchar(500)
+			 NULL, -- wL3FormatCode - nvarchar(100)
+			 NULL, -- wPostPrependText - nvarchar(50)
+			 NULL, -- wPostAppendText - nvarchar(50)
+			 NULL, -- wRemarks - nvarchar(200)
+			 NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+			 NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+			 NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+			 ),
+			 (NULL, -- wSMSLex2Id - int
+			 'SMS_SPECIAL_AGENT_CATEGORY', -- wTemplateType - varchar(50)
+			 'zh-TW', -- wLang - varchar(10)
+			 5, -- wRecipientType - int
+			 'w2UpdBy', -- wTemplateName - varchar(50)
+			 N'', -- wPreCondition - nvarchar(1000)
+			 N'1 == 1', -- wIfCondition - nvarchar(1000)
+			 N'<wtxtUpdBy>:<wUpdByCName>(user://<wUpdByUsrId>)', -- wIfTrueTemplateValue - nvarchar(1000)
+			 N'', -- wIfFalseTemplateValue - nvarchar(1000)
+			 N'', -- wL2FunctionCall - nvarchar(500)
+			 NULL, -- wL3FormatCode - nvarchar(100)
+			 NULL, -- wPostPrependText - nvarchar(50)
+			 NULL, -- wPostAppendText - nvarchar(50)
+			 NULL, -- wRemarks - nvarchar(200)
+			 NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+			 NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+			 NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+			 ),
+			(NULL, -- wSMSLex2Id - int
+			 'SMS_SPECIAL_AGENT_CATEGORY', -- wTemplateType - varchar(50)
+			 'zh-TW', -- wLang - varchar(10)
+			 5, -- wRecipientType - int
+			 'wUpdByCName', -- wTemplateName - varchar(50)
+			 N'', -- wPreCondition - nvarchar(1000)
+			 N'', -- wIfCondition - nvarchar(1000)
+			 N'', -- wIfTrueTemplateValue - nvarchar(1000)
+			 N'', -- wIfFalseTemplateValue - nvarchar(1000)
+			 N'SpecialAgentCategory.wUpdByCName', -- wL2FunctionCall - nvarchar(500)
+			 NULL, -- wL3FormatCode - nvarchar(100)
+			 NULL, -- wPostPrependText - nvarchar(50)
+			 NULL, -- wPostAppendText - nvarchar(50)
+			 NULL, -- wRemarks - nvarchar(200)
+			 NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+			 NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+			 NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+			 ),
+			(NULL, -- wSMSLex2Id - int
+			 'SMS_SPECIAL_AGENT_CATEGORY', -- wTemplateType - varchar(50)
+			 'zh-TW', -- wLang - varchar(10)
+			 5, -- wRecipientType - int
+			 'wUpdByUsrId', -- wTemplateName - varchar(50)
+			 N'', -- wPreCondition - nvarchar(1000)
+			 N'', -- wIfCondition - nvarchar(1000)
+			 N'', -- wIfTrueTemplateValue - nvarchar(1000)
+			 N'', -- wIfFalseTemplateValue - nvarchar(1000)
+			 N'SpecialAgentCategory.wUpdByUsrId', -- wL2FunctionCall - nvarchar(500)
+			 NULL, -- wL3FormatCode - nvarchar(100)
+			 NULL, -- wPostPrependText - nvarchar(50)
+			 NULL, -- wPostAppendText - nvarchar(50)
+			 NULL, -- wRemarks - nvarchar(200)
+			 NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+			 NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+			 NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+			 )
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL3 WHERE wTemplateType = 'SMS_SPECIAL_AGENT_CATEGORY')
+BEGIN
+	INSERT INTO dbo.mSMSLexL3 (wSMSLex3Id, wTemplateType, wLang, wRecipientType, wTemplateName, wTemplateDesc, wValue)
+	VALUES  (NULL, -- wSMSLex3Id - int
+			 'SMS_SPECIAL_AGENT_CATEGORY', -- wTemplateType - varchar(50)
+			 'zh-TW', -- wLang - varchar(10)
+			 5, -- wRecipientType - int
+			 N'txtInsert', -- wTemplateName - nvarchar(40)
+			 N'新增 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+			 N'新增'  -- wValue - nvarchar(3000)
+			 ),
+			 (NULL, -- wSMSLex3Id - int
+			 'SMS_SPECIAL_AGENT_CATEGORY', -- wTemplateType - varchar(50)
+			 'zh-TW', -- wLang - varchar(10)
+			 5, -- wRecipientType - int
+			 N'txtDelete', -- wTemplateName - nvarchar(40)
+			 N'移除 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+			 N'移除'  -- wValue - nvarchar(3000)
+			 ),
+			 (NULL, -- wSMSLex3Id - int
+			 'SMS_SPECIAL_AGENT_CATEGORY', -- wTemplateType - varchar(50)
+			 'zh-TW', -- wLang - varchar(10)
+			 5, -- wRecipientType - int
+			 N'txtAgent', -- wTemplateName - nvarchar(40)
+			 N'戶口 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+			 N'戶口'  -- wValue - nvarchar(3000)
+			 ),
+			 (NULL, -- wSMSLex3Id - int
+			 'SMS_SPECIAL_AGENT_CATEGORY', -- wTemplateType - varchar(50)
+			 'zh-TW', -- wLang - varchar(10)
+			 5, -- wRecipientType - int
+			 N'txtDate', -- wTemplateName - nvarchar(40)
+			 N'日期 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+			 N'日期'  -- wValue - nvarchar(3000)
+			 ),
+			 (NULL, -- wSMSLex3Id - int
+			 'SMS_SPECIAL_AGENT_CATEGORY', -- wTemplateType - varchar(50)
+			 'zh-TW', -- wLang - varchar(10)
+			 5, -- wRecipientType - int
+			 N'txtUpdBy', -- wTemplateName - nvarchar(40)
+			 N'經手人 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+			 N'經手人'  -- wValue - nvarchar(3000)
+			 )
+END

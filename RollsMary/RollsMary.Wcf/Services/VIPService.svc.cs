@@ -1,0 +1,69 @@
+﻿using RollsMary.Data.Infos.VIP;
+using RollsMary.Data.RequestModels.VIP;
+using RollsMary.Wcf.Interfaces;
+using RollsMary.Wcf.ResponseModels.VIP;
+using System;
+using System.Linq;
+using System.ServiceModel;
+
+namespace RollsMary.Wcf.Services {
+    [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
+    public class VIPService : IVIPService {
+        public GetTipsTranFilterRp GetTipsTranFilter(GetTipsTranFilterRt pRt) {
+            GetTipsTranFilterRp _rp = new GetTipsTranFilterRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetTipsTranFilter(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Select(a => a.wRecordCount).FirstOrDefault();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgent_ByKeyRp GetAgent_ByKey(GetAgent_ByKeyRt pRt) {
+            GetAgent_ByKeyRp _rp = new GetAgent_ByKeyRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetAgent_ByKey(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetUsr_ByRowIDRp GetUsr_ByRowID(GetUsr_ByRowIDRt pRt) {
+            GetUsr_ByRowIDRp _rp = new GetUsr_ByRowIDRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetUsr_ByRowID(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
+
+
+
+
+    }
+}
