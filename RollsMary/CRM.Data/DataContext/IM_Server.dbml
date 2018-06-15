@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="CRM_IM" EntityNamespace="CRM.Data.DataContext.IMChatDataContext" ContextNamespace="CRM.Data.DataContext.IMChatDataContext" Class="IM_ServerDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=gz-pwa\sql2016;Initial Catalog=CRM_IM;Persist Security Info=True;User ID=crmSA" SettingsObjectName="CRM.Data.Properties.Settings" SettingsPropertyName="IMConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.ofMessageArchive" Member="ofMessageArchives">
+    <Type Name="ofMessageArchive">
+      <Column Name="messageID" Type="System.Int64" DbType="BigInt" IsPrimaryKey="true" CanBeNull="true" />
+      <Column Name="conversationID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="fromJID" Type="System.String" DbType="NVarChar(1024) NOT NULL" CanBeNull="false" />
+      <Column Name="fromJIDResource" Type="System.String" DbType="NVarChar(1024)" CanBeNull="true" />
+      <Column Name="toJID" Type="System.String" DbType="NVarChar(1024) NOT NULL" CanBeNull="false" />
+      <Column Name="toJIDResource" Type="System.String" DbType="NVarChar(1024)" CanBeNull="true" />
+      <Column Name="sentDate" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="stanza" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="body" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ofConParticipant" Member="ofConParticipants">
+    <Type Name="ofConParticipant">
+      <Column Name="conversationID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="joinedDate" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="leftDate" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="bareJID" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="jidResource" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="nickname" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ofConversation" Member="ofConversations">
+    <Type Name="ofConversation">
+      <Column Name="conversationID" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="room" Type="System.String" DbType="NVarChar(1024)" CanBeNull="true" />
+      <Column Name="isExternal" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="startDate" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="lastActivity" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="messageCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ofUserReadMessage" Member="ofUserReadMessages">
+    <Type Name="ofUserReadMessage">
+      <Column Name="rowID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="userID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="requestRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="messageID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="dept" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+</Database>

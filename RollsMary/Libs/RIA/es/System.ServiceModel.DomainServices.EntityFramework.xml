@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>System.ServiceModel.DomainServices.EntityFramework</name>
+	</assembly>
+	<members>
+		<member name="N:System.ServiceModel.DomainServices.EntityFramework">
+			<summary>Proporciona clases que se van a utilizar en la interacción con datos en un modelo LINQ to Entities.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1">
+			<summary>Proporciona una clase base para los servicios de dominio que operan en modelos de datos de LINQ to Entities.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.#ctor">
+			<summary>Inicializa una nueva instancia de la clase <see cref="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1"></see>. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.Count``1(System.Linq.IQueryable{``0})">
+			<summary>Devuelve el número de filas en el objeto IQueryable especificado.</summary>
+			<returns>Número total de filas en el objeto IQueryable especificado.</returns>
+			<param name="query">Consulta para la que se devuelve el recuento.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.CreateObjectContext">
+			<summary>Crea y devuelve la instancia de ObjectContext que usará este proveedor.</summary>
+			<returns>Nueva instancia de ObjectContext.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.Dispose(System.Boolean)">
+			<summary>Libera todos los recursos que utiliza <see cref="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1"></see>.</summary>
+			<param name="disposing">Valor que indica si la instancia se está eliminando actualmente o no.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.Initialize(System.ServiceModel.DomainServices.Server.DomainServiceContext)">
+			<summary>Inicializa el servicio de dominio.</summary>
+			<param name="context"><see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceContext"></see> para esta instancia de servicio de dominio.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.PersistChangeSet">
+			<summary>Termina los cambios una vez se hayan invocado todas las operaciones en la clase <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see>.</summary>
+			<returns>true si <see cref="T:System.ServiceModel.DomainServices.Server.ChangeSet"></see> se ha conservado correctamente; de lo contrario, es false.</returns>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.ResolveConflicts(System.Collections.Generic.IEnumerable{System.Data.Objects.ObjectStateEntry})">
+			<summary>Resuelve los conflictos cuando el envío no se puede realizar debido a conflictos de simultaneidad optimista.</summary>
+			<returns>true si los conflictos se han resuelto correctamente; en caso contrario, false.</returns>
+			<param name="conflicts">Colección de conflictos que se van a resolver.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1.ObjectContext">
+			<summary>Obtiene el objeto ObjectContext para <see cref="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1"></see>.</summary>
+			<returns>ObjectContext para <see cref="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1"></see>.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainServiceDescriptionProviderAttribute">
+			<summary>Especifica un servicio de dominio que expone tipos asignados de LINQ to Entities.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainServiceDescriptionProviderAttribute.#ctor">
+			<summary>Inicializa una nueva instancia de la clase <see cref="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainServiceDescriptionProviderAttribute"></see> con el tipo ObjectContext que se ha deducido del servicio de dominio al que se aplica el atributo. </summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainServiceDescriptionProviderAttribute.#ctor(System.Type)">
+			<summary>Inicializa una nueva instancia de la clase <see cref="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainServiceDescriptionProviderAttribute"></see> con el tipo ObjectContext especificado. </summary>
+			<param name="objectContextType">Tipo de ObjectContext de LINQ to Entities.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainServiceDescriptionProviderAttribute.CreateProvider(System.Type,System.ServiceModel.DomainServices.Server.DomainServiceDescriptionProvider)">
+			<summary>Crea una instancia del proveedor de descripción de LINQ to Entities.</summary>
+			<returns>Proveedor de descripción.</returns>
+			<param name="domainServiceType">Tipo de servicio de dominio para el que se va a crear un proveedor de descripción.</param>
+			<param name="parent">Proveedor de descripción del elemento primario existente.</param>
+		</member>
+		<member name="P:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainServiceDescriptionProviderAttribute.ObjectContextType">
+			<summary>Obtiene el tipo de ObjectContext de LINQ to Entities.</summary>
+			<returns>Tipo de ObjectContext de LINQ to Entities.</returns>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.EntityFramework.ObjectContextExtensions">
+			<summary>Proporciona métodos de extensión de ObjectContext útiles para los autores de <see cref="T:System.ServiceModel.DomainServices.EntityFramework.LinqToEntitiesDomainService`1"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.ObjectContextExtensions.AttachAsModified``1(System.Data.Objects.ObjectSet{``0},``0)">
+			<summary>Asocia la entidad especificada como modificada.</summary>
+			<param name="objectSet">ObjectSet que se va a asociar.</param>
+			<param name="entity">Estado de la entidad actual.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.EntityFramework.ObjectContextExtensions.AttachAsModified``1(System.Data.Objects.ObjectSet{``0},``0,``0)">
+			<summary>Asocia la entidad especificada como modificada, con el estado original especificado.</summary>
+			<param name="current">Estado de la entidad actual.</param>
+			<param name="objectSet">ObjectSet que se va a asociar.</param>
+			<param name="original">Estado de la entidad original.</param>
+		</member>
+	</members>
+</doc>

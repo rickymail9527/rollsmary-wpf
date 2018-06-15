@@ -1,0 +1,50 @@
+﻿<local:BaseCore x:Class="RollsMary.Rolling.View.RollTranTBLstView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+             xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+             xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="1000">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <uc:UcBusyCtrl x:Key="BusyCtrl1" />
+    </local:BaseCore.Resources>
+    <DockPanel Margin="0,0,0,10" HorizontalAlignment="Left">
+        <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeRollTranTBLst_Core}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" HorizontalAlignment="Stretch">
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        </StackPanel>
+
+        <DockPanel>
+            <DockPanel DockPanel.Dock="Top">
+                <uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
+                <AdornerDecorator>
+                    <b:ListViewEx x:Name="dgRollingTran" ItemsSource="{Binding RollTranTBList}" SelectionMode="Single"
+                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" VerticalAlignment="Stretch"
+                          b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn DisplayMemberBinding="{Binding wZoneCageCodeIn, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CageLst.Options}}" Header="{x:Static lang:Lang.wComp}"/>
+                                <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCodeIn_Display}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" Header="{x:Static lang:Lang.global_txtCustName}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wTelbCustomerID}" Header="{x:Static lang:Lang.wTelbCustomerID}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wChipCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipCodeOptLst.Options}}" Header="{x:Static lang:Lang.wChipCode}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRolling_10K}"/>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </AdornerDecorator>
+            </DockPanel>
+
+        </DockPanel>
+    </DockPanel>
+</local:BaseCore>
