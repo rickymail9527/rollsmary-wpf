@@ -27495,5 +27495,128 @@
   <data name="txtAgentFollowYearMth" xml:space="preserve">
     <value>跟進週期</value>
   </data>
+  <data name="txtContactHistory" xml:space="preserve">
+    <value>接觸歷史</value>
+  </data>
+  <data name="txtTotalDinnerCount" xml:space="preserve">
+    <value>總飯局</value>
+  </data>
+  <data name="txtTotalHospitalityCount" xml:space="preserve">
+    <value>總應酬</value>
+  </data>
+  <data name="txtTotalMeeting" xml:space="preserve">
+    <value>總約見</value>
+  </data>
+   <data name="txtTotalContact" xml:space="preserve">
+    <value>總接觸</value>
+  </data>
+  <data name="txtPointBalance" xml:space="preserve">
+    <value>積分餘額</value>
+  </data>
+  <data name="txtTWD" xml:space="preserve">
+    <value>台幣</value>
+  </data>
+   <data name="txtAUD" xml:space="preserve">
+    <value>澳元</value>
+  </data>
+   <data name="txtUSD" xml:space="preserve">
+    <value>美金</value>
+  </data>
+   <data name="txtLastTravelInfo" xml:space="preserve">
+    <value>前行程資訊</value>
+  </data>
+<data name="txtUnitM" xml:space="preserve">
+    <value>單位(萬)</value>
+  </data>
+  <data name="txtAvalGitAmount" xml:space="preserve">
+    <value>可禮遇金額</value>
+  </data>
+  <data name="txtLastCheckInDistance" xml:space="preserve">
+    <value>距離最後入場</value>
+  </data>
+  <data name="txtHistoryCount" xml:space="preserve">
+    <value>歷史累計</value>
+  </data>
+ <data name="txtLastWorkingDay" xml:space="preserve">
+    <value>最後開工日</value>
+  </data> 
+<data name="txtHighestCaptial" xml:space="preserve">
+    <value>歷史最高本金</value>
+  </data>
+  <data name="txtHistoryWinloss" xml:space="preserve">
+    <value>歷史總輸贏</value>
+  </data>
+  <data name="txtHistoryRolling" xml:space="preserve">
+    <value>歷史總轉碼</value>
+  </data>
+  <data name="txtTotalWinlossRatio" xml:space="preserve">
+    <value>累計殺數率</value>
+  </data>
+  <data name="txtGiftRecord" xml:space="preserve">
+    <value>禮遇記錄</value>
+  </data>
+  <data name="txtUnitD" xml:space="preserve">
+    <value>單位(元)</value>
+  </data>
+  <data name="txtUnitD" xml:space="preserve">
+    <value>單位(元)</value>
+  </data>
+  <data name="txtTotalScore" xml:space="preserve">
+    <value>總分</value>
+  </data>
+   <data name="txtIOUHistory" xml:space="preserve">
+    <value>批額歷史</value>
+  </data>
+  <data name="txtIOUYears" xml:space="preserve">
+    <value>批額年資</value>
+  </data>
+  <data name="txtTempIOU" xml:space="preserve">
+    <value>臨批</value>
+  </data>
+  <data name="txtIsExpired" xml:space="preserve">
+    <value>己過期</value>
+  </data>
+  <data name="txtDistributionOfAssets" xml:space="preserve">
+    <value>資產分佈</value>
+  </data>
+  <data name="txtTotalChipCard" xml:space="preserve">
+    <value>總存卡</value>
+  </data>
+  <data name="txtGlobalCaptial" xml:space="preserve">
+    <value>全球股本</value>
+  </data>
+<data name="txtNotIncludeTmpCredit" xml:space="preserve">
+    <value>不包臨時額</value>
+  </data>
+<data name="txtTotalRateHKD" xml:space="preserve">
+    <value>總折港幣</value>
+  </data>
+  <data name="txtChipCardBalance" xml:space="preserve">
+    <value>存卡結餘</value>
+  </data>
+  <data name="txtTotalSaving" xml:space="preserve">
+    <value>總存</value>
+  </data>
+<data name="txtTotalGet" xml:space="preserve">
+    <value>總取</value>
+  </data>
+<data name="txtInformation" xml:space="preserve">
+  <value>資訊</value>
+</data>
+  <data name="txtWinCReturnM" xml:space="preserve">
+  <value>WIN C回M</value>
+</data>
+    <data name="txtCashChipCardReturnM" xml:space="preserve">
+  <value>現金存卡回M</value>
+</data>
+<data name="txtYearGrandTotal" xml:space="preserve">
+  <value>年累計</value>
+</data>
+<data name="typeRMDWINLOSSRPTV3_REPORT" xml:space="preserve">
+    <value>MD殺數報表V3</value>
+  </data>
+<data name="txtNoGiftRecord" xml:space="preserve">
+<value>沒有禮遇記錄</value>
+</data>
 
 </root>
