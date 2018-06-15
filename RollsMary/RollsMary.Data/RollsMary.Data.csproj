@@ -414,6 +414,7 @@
     <Compile Include="Extend\Master\GetTeamTargetSetResult.cs" />
     <Compile Include="Extend\OperateDb\GetDocumentByCategoryTypeResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateCustPhotoByDocumentResult.cs" />
+    <Compile Include="Extend\OperateDb\GetOperateTableHis_ByRowIDResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranLstResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranSectionTempResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranDtl_ByCustomerListResult.cs" />
@@ -758,6 +759,7 @@
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerReport.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerTran.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptVwIOUTranByCage.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptMDContactTranList.cs" />
     <Compile Include="Infos\Report\MarketingReport\ReturnMCommSetRPT.cs" />
     <Compile Include="Infos\Report\MarketingReport\AgentMDContactNoteRPT.cs" />
     <Compile Include="Infos\Report\MarketingReport\AtRptMDAgentFollowMovementDtlReport.cs" />
@@ -814,6 +816,7 @@
     <Compile Include="Infos\Report\OtherReport\ExRptMDWinLoss.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDWinLossV2.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptAgentFollowHistory.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptMDWinLossV3.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptReward.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPlaceCust.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPlaceNotifyTran.cs" />
@@ -1643,6 +1646,7 @@
     <Compile Include="RequestModels\Agent\GetExpenseDtl_EXPRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpenseDtl_BFRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpenseDtl_CurrMTHRt.cs" />
+    <Compile Include="RequestModels\Agent\GetFollowUserByUsrIdRt.cs" />
     <Compile Include="RequestModels\Agent\GetGroupMarkerSetRt.cs" />
     <Compile Include="RequestModels\Agent\GetIOUContractNoRt.cs" />
     <Compile Include="RequestModels\Agent\GetIOUTran_ByGuidRt.cs" />
@@ -2134,8 +2138,10 @@
     <Compile Include="RequestModels\OpCentralDb\WriteOperateTranLogRt.cs" />
     <Compile Include="RequestModels\OperateDb\ActionOperateRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetCustomerMappingLstRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetOperateTableHisListRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetCustomerMappingRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetCustomerMappingByCustRIDRt.cs" />
+    <Compile Include="RequestModels\OperateDb\SetOperateTableHisRt.cs" />
     <Compile Include="RequestModels\Place\Add_ErrorLogRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentAuthByCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentByKeyRt.cs" />
@@ -2152,6 +2158,7 @@
     <Compile Include="RequestModels\Report\GetTeamListByUsrIdRt.cs" />
     <Compile Include="RequestModels\Report\GetTeamMemberList_MarketingRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentExtByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetBPlayTranDtlRt.cs" />
     <Compile Include="RequestModels\Rolling\GetSMSIntroduceFollowStaffTemplateTypeRt.cs" />
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />
     <Compile Include="RequestModels\Settlement\GetChip_ByCompNoRt.cs" />

@@ -1468,6 +1468,16 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private ICommand _OnBPlayEditCommand;
+        public ICommand OnBPlayEditCommand {
+            get {
+                if (_OnBPlayEditCommand == null) {
+                    _OnBPlayEditCommand = new RelayCommand<object>((param) => OnBPlayEdit_Data(param));
+                }
+                return _OnBPlayEditCommand;
+            }
+        }
+
         #endregion
 
         #region Set Visibility
@@ -3478,6 +3488,45 @@ namespace RollsMary.Rolling.ViewModel {
 
                 BasePrintSlipWithQRCode("", _qrCode, UcAgentVM.wAgentCode + " " + UcAgentVM.wCardCode, LoginInfo.wPrinterRolling);
             }
+        }
+
+        private async void OnBPlayEdit_Data(Object pRecord) {
+            try {
+                IsBusy = true;
+                GetCounterRollingRollTranResult rst = (GetCounterRollingRollTranResult)pRecord;
+
+                if (!string.IsNullOrEmpty(rst.wBPlayRefNo)) {
+                    GetBPlayTranDtlRp _u = await __repository.GetBPlayTranDtlAsync(new GetBPlayTranDtlRt() {
+                        pAgentCodeIn = rst.wAgentCodeIn,
+                        pStartDate = null,
+                        pEndDate = null,
+                        pGameSite = 0,
+                        pBPlayTranRefNo = rst.wBPlayRefNo,
+                        pSettleDate = null,
+                        pStatusBPlay = null,
+                        pRollTranYearMth = null,
+                        pLineGrp = LoginInfo.wLineGrp,
+                        pCageCodeIn = "",
+                        bPageNum = 1,
+                        bPageSize = 20
+                    });
+
+                    if (_u.wRecordCount > 0) {
+                        GetBPlayTranDtlResult _bRst = new GetBPlayTranDtlResult();
+                        _bRst = _u.wLst.FirstOrDefault();
+                        CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL,
+                            new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = _bRst.wRefNo, pCapitalType = _bRst.wCapitalType, pCapLimit = _bRst.wCapLimit ?? 'N', pBPlayRollSource = _bRst.wRollSource, bActionType = ActionType.EDIT, pRateType = _bRst.wRateType },
+                            new BPlayModel() { bRowID = _bRst.RowID, bRefNo = _bRst.wRefNo, pBPlayTranRID = _bRst.wBPlayTranRID }, ActionType.EDIT);
+                    }
+
+
+                }
+            } finally {
+
+                IsBusy = false;
+            }
+
+
         }
 
         #endregion

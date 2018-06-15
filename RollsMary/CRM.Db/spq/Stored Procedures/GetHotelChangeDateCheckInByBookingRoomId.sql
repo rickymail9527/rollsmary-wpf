@@ -189,7 +189,7 @@ AS
                                      WHERE  RowID = @pBookingRoomId
                                             AND wStatus = 'A'
                                    ) BR ON BR.RowID = CNG.wRoomBookingRid
-                        INNER JOIN dbo.eBooking (NOLOCK) EBK ON EBK.RowID = CASE WHEN CNG.wAction IN ('C','RF') THEN BR.wBookingRid ELSE CNG.wBookingRid END
+                        INNER JOIN dbo.eBooking (NOLOCK) EBK ON EBK.RowID = CNG.wBookingRid
                         LEFT JOIN dbo.mAllotmentGroup (NOLOCK) ALT ON ALT.RowID = BR.wAllotmentGroupRid
                         LEFT JOIN [dbo].[mLookUp] (NOLOCK) LUPC ON LUPC.wCode = BR.wCurrCode
                                                               AND LUPC.wLangCd = @pLangCd

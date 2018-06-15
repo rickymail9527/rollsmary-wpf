@@ -20,6 +20,7 @@
     <local:BaseCore.Resources>
         <ResourceDictionary>
             <converter:YesNoToStringConverter x:Key="YesNoToStringConverter"/>
+            <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <uc:UcBusyCtrl x:Key="UcBusy1"/>
             <uc:UcBusyCtrl x:Key="UcBusy2"/>
@@ -285,7 +286,29 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Header="{x:Static lang:Lang.txtRelatedRefNo}" DisplayMemberBinding="{Binding wRefNo}" />
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtRelatedRefNo}" DisplayMemberBinding="{Binding wRefNo}" />-->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtRelatedRefNo}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+
+                                            <TextBlock Text="{Binding wRefNo}" Style="{StaticResource TextStyle_Path}">
+
+                                                <TextBlock.InputBindings>
+                                                    <MouseBinding
+                                                        Command="{Binding DataContext.OnBPlayEditCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        MouseAction="LeftClick" />
+                                                </TextBlock.InputBindings>
+
+
+
+                                            </TextBlock>
+                                        </StackPanel>
+
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.txtChipType}" DisplayMemberBinding="{Binding wShowType}"/>
                         </GridView>
                     </b:ListViewEx.View>

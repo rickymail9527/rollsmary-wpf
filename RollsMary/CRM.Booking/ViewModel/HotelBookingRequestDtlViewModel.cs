@@ -686,6 +686,7 @@ namespace CRM.Booking.ViewModel {
                         _result.wAgentCodeIn, _result.wDebitAgentCodeIn, _result.wAsstBooker, _result.wAssBookerTel,
                         _result.wReqCustomerRid.GetValueOrDefault(), _result.wReqDepartment, _result.wReqUserRid.GetValueOrDefault(),
                         _result.wDebitCustomerRid.GetValueOrDefault(), _result.wApprovalAgentCodeIn,
+                        _result.wCoordinator, _result.wIsUser, _result.wUser,
                         _result.wAsstBookerEmail, _result.wDeptFollwedCd, _result.wStaffFollwedRid, _result.wStaffTelephone, _result.wOwnerAuthTelephone);
                     UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                     UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
@@ -982,7 +983,10 @@ namespace CRM.Booking.ViewModel {
                     wDeptFollwedCd = UcStrCounterAndAccountVM.wDeptFollwedCd,
                     wStaffFollwedRid = UcStrCounterAndAccountVM.wStaffFollwedRid,
                     wStaffTelephone = UcStrCounterAndAccountVM.wStaffTelephone,
-                    wOwnerAuthTelephone = UcStrCounterAndAccountVM.wOwnerAuthTelephone
+                    wOwnerAuthTelephone = UcStrCounterAndAccountVM.wOwnerAuthTelephone,
+                    wCoordinator = UcStrCounterAndAccountVM.wCoordinator,
+                    wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
+                    wUser = UcStrCounterAndAccountVM.wUser
                 };
 
                 rt.pResult.pSetHotelBookingRequestResult = setHotelBookingRequestResult;

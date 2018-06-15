@@ -65,6 +65,7 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Web" />
@@ -86,19 +87,30 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Behavior\TextBoxClipboardBehavior.cs" />
     <Compile Include="Helper\DeptLst.cs" />
+    <Compile Include="Helper\FlowDocumentToXamlConverter.cs" />
     <Compile Include="Helper\XMPPHelper.cs" />
+    <Compile Include="Model\LoginInfo.cs" />
     <Compile Include="Model\MessageModel.cs" />
     <Compile Include="Model\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Resources\Lang.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Lang.resx</DependentUpon>
+    </Compile>
     <Compile Include="Service References\IMChatService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Service\CustomHttpBinding.cs" />
     <Compile Include="Service\IIMChatRepository.cs" />
     <Compile Include="Service\IMChatRepository.cs" />
     <Compile Include="Service\XMPPChatService.cs" />
+    <Compile Include="UserControl\BindableRichTextBox.cs" />
+    <Compile Include="ViewModel\MvvmObserver.cs" />
     <Compile Include="ViewModel\WeChatWindowViewModel.cs" />
     <Compile Include="View\WeChatWindow.xaml.cs">
       <DependentUpon>WeChatWindow.xaml</DependentUpon>
@@ -115,6 +127,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\IMChatService\IMService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IMChatService\IMService10.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\IMChatService\IMService2.xsd">
@@ -144,6 +159,9 @@
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.EditMessageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetChatFilesRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetLastMessageInChatRoomRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -160,6 +178,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUserRoomRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetChatFilesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetUserReadMessageRp.datasource">
@@ -180,14 +201,6 @@
     <ProjectReference Include="..\AcsFabric.Data\AcsFabric.Data.csproj">
       <Project>{6f647b59-df08-4cef-bee0-eb9dae39259d}</Project>
       <Name>AcsFabric.Data</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
-      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
-      <Name>RollsMary.Base</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
-      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
-      <Name>RollsMary.Share</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
@@ -210,6 +223,13 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Lang.en-GB.resx" />
+    <EmbeddedResource Include="Resources\Lang.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Lang.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

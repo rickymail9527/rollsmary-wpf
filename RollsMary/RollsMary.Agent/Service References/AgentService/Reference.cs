@@ -19113,6 +19113,26 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetFollowUserByUsrIdRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetFollowUserByUsrIdRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pUsrIdField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pUsrId {
+            get {
+                return this.pUsrIdField;
+            }
+            set {
+                this.pUsrIdField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCustWinLossTranListRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetCustWinLossTranListRt : RollsMary.Base.BaseService.BaseListRt {
@@ -22759,6 +22779,9 @@ namespace RollsMary.Agent.AgentService {
         private string wFirstChoiceMessageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wFollowByUsrIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wInternalUseField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -23155,6 +23178,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wFirstChoiceMessageField, value) != true)) {
                     this.wFirstChoiceMessageField = value;
                     this.RaisePropertyChanged("wFirstChoiceMessage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wFollowByUsrID {
+            get {
+                return this.wFollowByUsrIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFollowByUsrIDField, value) != true)) {
+                    this.wFollowByUsrIDField = value;
+                    this.RaisePropertyChanged("wFollowByUsrID");
                 }
             }
         }
@@ -48116,6 +48152,9 @@ namespace RollsMary.Agent.AgentService {
         private string wAgentFollowUsrIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentFollowYearMthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -48193,6 +48232,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentFollowYearMth {
+            get {
+                return this.wAgentFollowYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentFollowYearMthField, value) != true)) {
+                    this.wAgentFollowYearMthField = value;
+                    this.RaisePropertyChanged("wAgentFollowYearMth");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wAgentName {
             get {
                 return this.wAgentNameField;
@@ -48253,6 +48305,103 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wTypeField, value) != true)) {
                     this.wTypeField = value;
                     this.RaisePropertyChanged("wType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetFollowUserByUsrIdRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetFollowUserByUsrIdRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Agent.AgentService.GetFollowUserByUsrIdResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Agent.AgentService.GetFollowUserByUsrIdResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetFollowUserByUsrIdResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.AgentContext")]
+    [System.SerializableAttribute()]
+    public partial class GetFollowUserByUsrIdResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUsrIdField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCName {
+            get {
+                return this.wCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
+                    this.wCNameField = value;
+                    this.RaisePropertyChanged("wCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUsrId {
+            get {
+                return this.wUsrIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUsrIdField, value) != true)) {
+                    this.wUsrIdField = value;
+                    this.RaisePropertyChanged("wUsrId");
                 }
             }
         }
@@ -93820,6 +93969,12 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentFollowHistory", ReplyAction="http://tempuri.org/IAgentService/GetAgentFollowHistoryResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentFollowHistoryRp> GetAgentFollowHistoryAsync(RollsMary.Agent.AgentService.GetAgentFollowHistoryRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetFollowUserByUsrId", ReplyAction="http://tempuri.org/IAgentService/GetFollowUserByUsrIdResponse")]
+        RollsMary.Agent.AgentService.GetFollowUserByUsrIdRp GetFollowUserByUsrId(RollsMary.Agent.AgentService.GetFollowUserByUsrIdRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetFollowUserByUsrId", ReplyAction="http://tempuri.org/IAgentService/GetFollowUserByUsrIdResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetFollowUserByUsrIdRp> GetFollowUserByUsrIdAsync(RollsMary.Agent.AgentService.GetFollowUserByUsrIdRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Exist", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_ExistResponse")]
         RollsMary.Agent.AgentService.GetAgentSummary_ExistRp GetAgentSummary_Exist(RollsMary.Agent.AgentService.GetAgentSummaryRt pRt);
         
@@ -95236,6 +95391,14 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentFollowHistoryRp> GetAgentFollowHistoryAsync(RollsMary.Agent.AgentService.GetAgentFollowHistoryRt pRt) {
             return base.Channel.GetAgentFollowHistoryAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.GetFollowUserByUsrIdRp GetFollowUserByUsrId(RollsMary.Agent.AgentService.GetFollowUserByUsrIdRt pRt) {
+            return base.Channel.GetFollowUserByUsrId(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetFollowUserByUsrIdRp> GetFollowUserByUsrIdAsync(RollsMary.Agent.AgentService.GetFollowUserByUsrIdRt pRt) {
+            return base.Channel.GetFollowUserByUsrIdAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetAgentSummary_ExistRp GetAgentSummary_Exist(RollsMary.Agent.AgentService.GetAgentSummaryRt pRt) {

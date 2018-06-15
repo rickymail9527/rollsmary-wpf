@@ -956,7 +956,11 @@ namespace CRM.Booking.ViewModel {
                 UcDebitDateVM.IsCancelDebitVisible = false;
                 UcDebitDateVM.IsCancelVisible = false;
 
-                this.UpdatePassengerStatus(BookingAirTicketResult.wBookingStatus);
+                //this.UpdatePassengerStatus(BookingAirTicketResult.wBookingStatus);
+                var _confirmPassengerLst = this.__oldPassengerLst?.Where(item => item.wStatus == "A" && item.wPassengerBookingStatus == "C").Select(item => item.RowID).ToList();
+
+                if (_confirmPassengerLst?.Count > 0)
+                    PassengerLst.Where(item => _confirmPassengerLst.Contains(item.RowID))?.Foreach(item => item.wPassengerBookingStatus = BookingAirTicketResult.wBookingStatus);
             }
         }
 
@@ -2527,7 +2531,11 @@ namespace CRM.Booking.ViewModel {
                 wCancelDt = BookingResult.wCancelDt,
                 wCancelReasonCd = string.Empty,
                 wOtherReason = string.Empty,
-                wGiftReasonCd = BookingResult.wGiftReasonCd
+                wGiftReasonCd = BookingResult.wGiftReasonCd,
+                wCoordinator = UcStrCounterAndAccountVM.wCoordinator,
+                wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
+                wUser = UcStrCounterAndAccountVM.wUser
+
             };
 
             //根據狀態設置eBooking中取消相關的屬性，避免在界面上操作多個按鈕時會把這些保存起來
@@ -3064,13 +3072,17 @@ namespace CRM.Booking.ViewModel {
                     BookingResult.wReqUserRid,
                     BookingResult.wDebitCustomerRid,
                     BookingResult.wApprovalAgentCodeIn,
+                     BookingResult.wCoordinator,
+                    BookingResult.wIsUser,
+                    BookingResult.wUser,
                     BookingResult.wAsstBookerEmail,
                     BookingResult.wDeptFollwedCd,
                     BookingResult.wStaffFollwedRid,
                     BookingResult.wStaffTelephone,
                     BookingResult.wOwnerAuthTelephone,
                     BookingResult.wDepositAmt,
-                    BookingResult.wDepositDebitDt);
+                    BookingResult.wDepositDebitDt
+                   );
                 UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
                 UcStrCounterAndAccountVM.UcAgentVM1.IncludeTerminate = string.Empty;
 
@@ -3123,11 +3135,15 @@ namespace CRM.Booking.ViewModel {
                     pBookingResult.wReqUserRid,
                     pBookingResult.wDebitCustomerRid,
                     pBookingResult.wApprovalAgentCodeIn,
+                     pBookingResult.wCoordinator,
+                    pBookingResult.wIsUser,
+                    pBookingResult.wUser,
                     pBookingResult.wAsstBookerEmail,
                     pBookingResult.wDeptFollwedCd,
                     pBookingResult.wStaffFollwedRid,
                     pBookingResult.wStaffTelephone,
-                    pBookingResult.wOwnerAuthTelephone);
+                    pBookingResult.wOwnerAuthTelephone
+                   );
 
                 UcDebitDateVM.wDebitDate = pBookingResult.wDebitDt;
                 UcDebitDateVM.wExpenseDateTime = pBookingResult.wExpDt;
@@ -3162,6 +3178,9 @@ namespace CRM.Booking.ViewModel {
                     pBookingResult.wReqUserRid,
                     pBookingResult.wDebitCustomerRid,
                     pBookingResult.wApprovalAgentCodeIn,
+                    pBookingResult.wCoordinator,
+                    pBookingResult.wIsUser,
+                    pBookingResult.wUser,
                     pBookingResult.wAsstBookerEmail,
                     pBookingResult.wDeptFollwedCd,
                     pBookingResult.wStaffFollwedRid,
@@ -3516,6 +3535,12 @@ namespace CRM.Booking.ViewModel {
             } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode))) {
                 _isValid = false;
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wDebitAccount)));
+            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wCoordinator))) {
+                _isValid = false;
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wCoordinator)));
+            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser))) {
+                _isValid = false;
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wUser)));
             } else if (!string.IsNullOrWhiteSpace(_bookingStatus) && !new[] { "P", "RF", "UQ", "CL" }.Contains(_bookingStatus)) {
                 //确认消费时要check確認戶主/授權人
                 if (_bookingStatus == "C" && UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wType == "AGENT" && string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.cmbOwnerText)) {

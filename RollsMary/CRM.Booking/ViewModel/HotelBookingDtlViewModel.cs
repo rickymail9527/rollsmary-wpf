@@ -507,6 +507,9 @@ namespace CRM.Booking.ViewModel {
                             _result.wReqUserRid.GetValueOrDefault(),
                             _result.wDebitCustomerRid.GetValueOrDefault(),
                             _result.wApprovalAgentCodeIn,
+                            _result.wCoordinator,
+                            _result.wIsUser,
+                            _result.wUser,
                             _result.wAsstBookerEmail,
                             _result.wDeptFollwedCd,
                             _result.wStaffFollwedRid,
@@ -828,6 +831,7 @@ namespace CRM.Booking.ViewModel {
                         BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker, BookingResultData.wAssBookerTel,
                         BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment, BookingResultData.wReqUserRid,
                         BookingResultData.wDebitCustomerRid, BookingResultData.wApprovalAgentCodeIn,
+                        BookingResultData.wCoordinator, BookingResultData.wIsUser, BookingResultData.wUser,
                         BookingResultData.wAsstBookerEmail, BookingResultData.wDeptFollwedCd, BookingResultData.wStaffFollwedRid,
                         BookingResultData.wStaffTelephone, BookingResultData.wOwnerAuthTelephone, BookingResultData.wDepositAmt);
                         UcStrCounterAndAccountVM.UcAgentVM.IncludeTerminate = string.Empty;
@@ -1043,6 +1047,12 @@ namespace CRM.Booking.ViewModel {
                 return false;
             } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelBooking, " " + Lang.wDebitAccount)));
+                return false;
+            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wCoordinator))) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelBooking, " " + Lang.wCoordinator)));
+                return false;
+            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser))) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelBooking, " " + Lang.wUser)));
                 return false;
             }
 
@@ -1302,6 +1312,9 @@ namespace CRM.Booking.ViewModel {
             _setBookingResult.wAsstBookerEmail = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wAsstBookerEmail) ? string.Empty : UcStrCounterAndAccountVM.wAsstBookerEmail;
             _setBookingResult.wOwnerAuthTelephone = string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wOwnerAuthTelephone) ? string.Empty : UcStrCounterAndAccountVM.wOwnerAuthTelephone;
             _setBookingResult.wOtherReason = UCDebitDateVM.wOtherReason == null ? string.Empty : UCDebitDateVM.wOtherReason;
+            _setBookingResult.wCoordinator = UcStrCounterAndAccountVM.wCoordinator;
+            _setBookingResult.wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N';
+            _setBookingResult.wUser = UcStrCounterAndAccountVM.wUser;
 
             return _setBookingResult;
         }
@@ -1366,6 +1379,9 @@ namespace CRM.Booking.ViewModel {
                     pBookingResult.wReqUserRid,
                     pBookingResult.wDebitCustomerRid,
                     pBookingResult.wApprovalAgentCodeIn,
+                    pBookingResult.wCoordinator,
+                    pBookingResult.wIsUser,
+                    pBookingResult.wUser,
                     pBookingResult.wAsstBookerEmail,
                     pBookingResult.wDeptFollwedCd,
                     pBookingResult.wStaffFollwedRid,
@@ -1678,6 +1694,9 @@ namespace CRM.Booking.ViewModel {
 
             BookingResultData.wDebitDt = UCDebitDateVM.wDebitDate == null ? DateTime.Now : (DateTime)UCDebitDateVM.wDebitDate;
             BookingResultData.wExpDt = UCDebitDateVM.wExpenseDateTime == null ? DateTime.Now : (DateTime)UCDebitDateVM.wExpenseDateTime;
+            BookingResultData.wCoordinator = UcStrCounterAndAccountVM.wCoordinator;
+            BookingResultData.wIsUser = UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N';
+            BookingResultData.wUser = UcStrCounterAndAccountVM.wUser;
         }
         #endregion PRIVATE FUNCTIONS
     }

@@ -13,7 +13,7 @@ AS
     BEGIN
         SET NOCOUNT ON;
 		
- 		-- SELECT top 1 * FROM eHotelRequest;
+ 		 --SELECT top 1 * FROM eHotelRequest;
 
         DECLARE @sThisTableName VARCHAR(50) = 'eHotelRequest' , -- For RowID
             @sBeginTranCount INT = 0 ,
@@ -71,7 +71,10 @@ AS
 				wDeptFollwedCd VARCHAR(20),
 				wStaffFollwedRid BIGINT,
 				wStaffTelephone VARCHAR(100),
-				wOwnerAuthTelephone VARCHAR(100)
+				wOwnerAuthTelephone VARCHAR(100),
+                wCoordinator  NVARCHAR(50),
+                wIsUser  CHAR(1),
+                wUser  NVARCHAR(50)
 			);
 
 			--- Hotel Request Field Validation Start
@@ -191,7 +194,10 @@ AS
                               wDeptFollwedCd ,
                               wStaffFollwedRid ,
                               wStaffTelephone ,
-                              wOwnerAuthTelephone
+                              wOwnerAuthTelephone,
+                              wCoordinator,
+                              wIsUser,
+                              wUser
 							)
                             SELECT  s.RowID ,
                                     s.wRequestNo ,
@@ -229,7 +235,10 @@ AS
                                     ISNULL(s.wDeptFollwedCd, '') ,
                                     ISNULL(s.wStaffFollwedRid, -1) ,
                                     ISNULL(s.wStaffTelephone, '') ,
-                                    ISNULL(s.wOwnerAuthTelephone, '')
+                                    ISNULL(s.wOwnerAuthTelephone, ''),
+                                    ISNULL(s.wCoordinator, '') ,
+                                    s.wIsUser ,
+                                    ISNULL(s.wUser, '') 
                             FROM    #DataSet_SetHotelBookingRequest s;
                 
                 END;
@@ -276,7 +285,10 @@ AS
                                 ehr.wDeptFollwedCd = ISNULL(tmp.wDeptFollwedCd, '') ,
                                 ehr.wStaffFollwedRid = ISNULL(tmp.wStaffFollwedRid, -1) ,
                                 ehr.wStaffTelephone = ISNULL(tmp.wStaffTelephone, '') ,
-                                ehr.wOwnerAuthTelephone = ISNULL(tmp.wOwnerAuthTelephone, '')
+                                ehr.wOwnerAuthTelephone = ISNULL(tmp.wOwnerAuthTelephone, ''),
+                                ehr.wCoordinator = ISNULL(tmp.wCoordinator, '') ,
+                                ehr.wIsUser = tmp.wIsUser ,
+                                ehr.wUser = ISNULL(tmp.wUser, '') 
                         FROM    dbo.eHotelRequest AS ehr
                                 INNER JOIN #DataSet_SetHotelBookingRequest tmp ON ehr.RowID = tmp.RowID
                         WHERE   ehr.RowID = tmp.RowID;

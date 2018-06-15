@@ -5,6 +5,7 @@ using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -48,6 +49,12 @@ namespace RollsMary.Marketing.ViewModel {
                 AllMDAgentList_MDD_V2Data = ParamIn.bData as ObservableCollection<GetMDAgentList_MDD_V2Result>;
 
                 MDAgentList_MDD_V2Data = AllMDAgentList_MDD_V2Data.Where(a => a.wAgentCodeIn == ParamIn.bAgentCodeIn).FirstOrDefault();
+
+                if (!string.IsNullOrEmpty(MDAgentList_MDD_V2Data.wAgentType)) MDAgentList_MDD_V2Data.wAgentType_Display = AgentTypeOptLst.Options.Where(a => a.Key == MDAgentList_MDD_V2Data.wAgentType).Select(a=>a.Title).FirstOrDefault(); // MDAgentList_MDD_V2Data.wAgentType_Display;
+                if (!string.IsNullOrEmpty(MDAgentList_MDD_V2Data.wLang1)) MDAgentList_MDD_V2Data.wLang1_Display = LangOpLst.Options.Where(a => a.Key == MDAgentList_MDD_V2Data.wLang1).Select(a => a.Title).FirstOrDefault(); ;
+                MDAgentList_MDD_V2Data.wSex1_Display = SexOptLst.Options.Where(a => a.Key == MDAgentList_MDD_V2Data.wSex.ToString()).Select(a => a.Title).FirstOrDefault();
+                MDAgentList_MDD_V2Data.wInOutPeriod_Display =  MDAgentList_MDD_V2Data.wInOutPeriod + Lang.txtday;
+
                 selectedAgentCodeIn = ParamIn.bAgentCodeIn;
             } else{
                 //insert
@@ -154,6 +161,7 @@ namespace RollsMary.Marketing.ViewModel {
                         if (_u.wRecordCount > 0) {
                             //update
                             SpecifyDinnerData = _u.wLst.FirstOrDefault();
+
                             SetAgentVMAgentCode(SpecifyDinnerData.wAgentCodeIn);
                         } else {
                             SpecifyDinnerData = new GetSpecifyDinnerResult();

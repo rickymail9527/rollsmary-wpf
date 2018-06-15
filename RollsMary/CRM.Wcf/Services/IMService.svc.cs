@@ -151,5 +151,34 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetChatFilesRp GetChatFiles(GetChatFilesRt pRt) {
+            GetChatFilesRp _rp = new GetChatFilesRp();
+            string _msg = String.Empty;
+            try {
+                IMInfo _info = new IMInfo();
+                _rp.wLst = _info.GetChatFiles(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public SetChatFilesRp SetChatFiles(SetChatFilesRt pRt) {
+            SetChatFilesRp _rp = new SetChatFilesRp();
+            string _msg = String.Empty;
+            try {
+                IMInfo _info = new IMInfo();
+                _info.SetChatFiles(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
     }
 }

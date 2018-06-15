@@ -232,6 +232,11 @@ namespace CRM.Inventory.ViewModel {
             get { return __serviceCounterSuggestionProvider ?? (__serviceCounterSuggestionProvider = new ServiceCounterSuggestionProvider()); }
         }
 
+        private Visibility __isBTM;
+        public Visibility IsBTM {
+            get { return __isBTM; }
+            set { Set(() => IsBTM, ref __isBTM, value); }
+        }
 
         #region Command
         private ICommand __pickupAllCmd;
@@ -581,10 +586,14 @@ namespace CRM.Inventory.ViewModel {
             set {
                 Set(() => SelectedPaymentMethod, ref __selectedPaymentMethod, value);
 
-                if (__selectedPaymentMethod == "GC")
+                if (__selectedPaymentMethod == "GC") {
                     IsVisPaymentMethod_GC = Visibility.Visible;
-                else {
+                    IsBTM = Visibility.Collapsed;
+                    StockSalesResult.wRemark = "";
+                    StockSalesResult.wIsBorrowGoods = 'N';
+                } else {
                     IsVisPaymentMethod_GC = Visibility.Collapsed;
+                    IsBTM = Visibility.Visible;
                     SelectedGiftReasonCd = "";
                 }
             }
@@ -1189,7 +1198,6 @@ namespace CRM.Inventory.ViewModel {
 
             IsVisAgentVM_Recipient = Visibility.Collapsed;
 
-
             StockSalesDtlLst = new ObservableCollection<GetStockSalesDtlLstResult>();
             StockSalesDtlDelLstData = new DataList<GetStockSalesDtlLstResult>();
             StockSalesItemLst = new DataList<GetStockSalesItemLstResult>();
@@ -1264,7 +1272,6 @@ namespace CRM.Inventory.ViewModel {
                 SelectedCancelReasonCd = string.Empty;
                 SelectedPaymentMethod = StockSalesResult.wPaymentMethod;
             }
-
 
             await Task.Factory.StartNew(() => LoadSalesStatus());
 
@@ -2178,63 +2185,19 @@ namespace CRM.Inventory.ViewModel {
                 return false;
             }
 
-            if (SelectedSalesStatus == "COMPLETE" && StockSalesResult.wSalesStatus != "COMPLETE") {
+            if (SelectedSalesStatus == "COMPLETE" && StockSalesResult.wSalesStatus == "OPEN") {
                 ObservableCollection<GetStockSalesDtlLstResult> temDtl = new ObservableCollection<GetStockSalesDtlLstResult>();
 
-                bool isDeassign = false;
-                foreach (var item in StockSalesDtlLst) {
-                    if (SelectedSalesType == "NORMAL") {
-                        // Check Stock Balance by items
-                        var _rt = new GetStockSalesItemLstByItemRt() {
-                            pWarehouseRid = Func.ConvertStringToInt64(SelectedOutWarehouse),
-                            pItemRid = item.wItemRid,
-                            pAgentCodeIn = "",       // UcAgentVM_Booking.wAgentCodeIn,
-                            pQty = item.wQty,
-                            bIp = LoginInfo.wCurrentIp
-                        };
-                        GetStockSalesItemLstByItemRp _rp = __repository.GetStockSalesItemLstByItem(_rt);
+                bool? isDeassign = false;
+                __repository.CheckIsStockEnough(StockSalesResult.RowID, "SALES", ref isDeassign);
 
-                        if (_rp?.wLst == null || _rp.wLst.Length == 0 || _rp.wLst.Max(s => s.wRunningTotalQty) < item.wQty) {
-                            ShowMessage(DialogType.Caution, Lang.txtNotEnoughInStock);
-                            return false;
-                        }
+                if (isDeassign ?? false) {//需要重新分配
 
-                        if (!isDeassign)//只要isDeassing 为true 就不需要再去check
-                            foreach (var result in StockSalesItemLstTmp?.Where(x => x.wStockSalesDtlRid == item.RowID)) {
-                                foreach (var x in _rp.wLst) {
-                                    if (x.wPurchaseRid == result.wPurchaseRid && x.wQty < item.wQty) {//check 同一批次号 库存的数量是否足够
-                                        isDeassign = true;
-                                        break;
-                                    }
-                                }
-                            }
+                    foreach (var item in StockSalesDtlLst) {
+                        temDtl.Add((GetStockSalesDtlLstResult)Utils.CloneObject(item));
                     }
-
-                    if (SelectedSalesType == "PICKUP") {
-                        var _rp = this.GetStockSalesItemLstByAgent(SelectedOutWarehouse);
-                        if (_rp?.wLst == null || _rp.wLst.Length == 0 || _rp.wLst.Sum(s => s.wQty) < item.wQty) {
-                            ShowMessage(DialogType.Caution, Lang.txtNotEnoughInStock);
-                            return false;
-                        }
-
-                        if (!isDeassign)//只要isDeassing 为true 就不需要再去check
-                            foreach (var result in StockSalesItemLstTmp?.Where(x => x.wStockSalesDtlRid == item.RowID)) {
-                                foreach (var x in _rp.wLst) {
-                                    if (x.wPurchaseRid == result.wPurchaseRid && x.wQty < item.wQty) {//check 同一批次号 库存的数量是否足够
-                                        isDeassign = true;
-                                        break;
-                                    }
-                                }
-                            }
-                    }
-
-                    temDtl.Add(item);
-                }
-
-                if (isDeassign) {//需要重新分配
 
                     StockSalesItemLstTmp?.Foreach(x => x.wStatus = 'T');
-
                     if (SelectedSalesType == "NORMAL") {
                         foreach (var item in temDtl) {
                             DelData(item);

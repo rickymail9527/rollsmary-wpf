@@ -752,6 +752,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 _rp.wResult.wCategory.Add(new Models.AgentDatingCategoryModel() { wCategoryCd = arrCategoryCd[i], wCategoryName = arrCategoryName[i] });
                             }
                         }
+                        if (!string.IsNullOrEmpty(_result.wSubCategoryCd)) {
+                            string[] arrSubCategoryCd = _result.wSubCategoryCd.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                            string[] arrSubCategoryName = _result.wSubCategoryName.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                            _rp.wResult.wSubCategory = new List<Models.AgentDatingSubCategoryModel>();
+
+                            int _length = Math.Min(arrSubCategoryCd.Length, arrSubCategoryName.Length);
+                            for (int i = 0; i < _length; i++) {
+                                _rp.wResult.wSubCategory.Add(new Models.AgentDatingSubCategoryModel() { wSubCategoryCd = arrSubCategoryCd[i], wSubCategoryName = arrSubCategoryName[i] });
+                            }
+                        }
 
                         if (_ts_result.Any()) {
                             _rp.wResult.wTaskSheetLst = new List<AgentDatingTaskSheetModel>();
@@ -842,6 +852,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_t.wCategory?.Count > 0) {
                     _t.wCategoryCd = string.Join(",", _t.wCategory.Select(obj => obj.wCategoryCd));
                     _t.wCategory = null;
+                }
+            }
+            foreach (var _t in _wHeaderLst) {
+                if (_t.wSubCategory?.Count > 0) {
+                    _t.wSubCategoryCd = string.Join(",", _t.wSubCategory.Select(obj => obj.wSubCategoryCd));
+                    _t.wSubCategory = null;
                 }
             }
 
@@ -1386,6 +1402,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #endregion
 
+        // 3.1
         [HttpPost]
         public JsonResult<GetTeamListRp> GetTeamList() {
             var _rp = new GetTeamListRp();
@@ -1480,9 +1497,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         [HttpPost]
-        public JsonResult<GetCurActiveRollTranV2Rp> GetCurActiveRollTranV2(string pData) {
+        public JsonResult<GetCurActiveRollTranV2Rp> GetCurActiveRollTranV2(GetCurActiveRollTranV2Rt pRt) {
 
-            GetCurActiveRollTranV2Rt _rt = JsonConvert.DeserializeObject<GetCurActiveRollTranV2Rt>(pData);
+
             GetCurActiveRollTranV2Rp _rp = new GetCurActiveRollTranV2Rp();
 
             try {
@@ -1490,7 +1507,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 List<SUNMD_GetCurActiveRollTranV2Result> _lst = new List<SUNMD_GetCurActiveRollTranV2Result>();
 
                 using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                    _lst = _dc.SUNMD_GetCurActiveRollTranV2(_rt.pAgentCodeIn, _rt.pLatitude, _rt.pLongitude).ToList();
+                    _lst = _dc.SUNMD_GetCurActiveRollTranV2(pRt.pAgentCodeIn, pRt.pLatitude, pRt.pLongitude).ToList();
                 }
                 if (_lst.Any()) {
                     _lst.ForEach(e => _rp.wLst.Add(e.CastWithPropertyNames<GetCurActiveRollTranDataModel>()));

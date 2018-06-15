@@ -4305,7 +4305,7 @@ namespace RollsMary.Agent.ViewModel {
                             {
                                 bRowID = AgentSummaryData.RowID,
                                 // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
-                                bAgentCodeIn = CreditControlAgent.wAgentCodeIn,
+                                bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
                                 bData = AgentSummaryData,
                                 bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION
 
@@ -4319,7 +4319,7 @@ namespace RollsMary.Agent.ViewModel {
                            new ModelBase() {
                                bRowID = AgentSummaryData.RowID,
                                 // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
-                                bAgentCodeIn = CreditControlAgent.wAgentCodeIn,
+                                bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
                                bFunctionCd = ViewModelCode.AGENT_FOLLOWHISTORY
 
                            },

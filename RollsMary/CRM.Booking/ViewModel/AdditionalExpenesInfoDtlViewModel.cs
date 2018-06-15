@@ -1014,6 +1014,9 @@ namespace CRM.Booking.ViewModel {
                 wCrtDt = BookingResult.RowID > 0 ? BookingResult.wCrtDt : RollsMary.Share.Utils.Now,
                 wUpdBy = pUpdBy,
                 wUpdDt = RollsMary.Share.Utils.Now,
+                wCoordinator = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wCoordinator,
+                wIsUser = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
+                wUser = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wUser
             };
 
             if (new[] { "RF", "CL" }.Contains(pBookingStatus)) {
@@ -1416,6 +1419,9 @@ namespace CRM.Booking.ViewModel {
                     pSeviceCounter.wStaffRequested.TryParse<long>(),
                     pSeviceCounter.wDebitAccount.TryParse<long>(),
                     pSeviceCounter.wDebitAccount,
+                    pSeviceCounter.wCoordinator,
+                    pSeviceCounter.wIsUser,
+                    pSeviceCounter.wUser,
                     pSeviceCounter.wAsstBookerEmail,
                     pSeviceCounter.wDeptFollwedCd,
                     pSeviceCounter.wStaffFollwedRid,
@@ -1438,6 +1444,9 @@ namespace CRM.Booking.ViewModel {
                     pServiceCounter.wStaffRequested.TryParse<long>(),
                     pServiceCounter.wDebitClientAccount.TryParse<long>(),
                     pServiceCounter.wOwnerCode,
+                    pServiceCounter.wCoordinator,
+                    pServiceCounter.wIsUser,
+                    pServiceCounter.wUser,
                     pServiceCounter.wAsstBookerEmail,
                     pServiceCounter.wDeptFollwedCd,
                     pServiceCounter.wStaffFollwedRid,
@@ -1467,6 +1476,9 @@ namespace CRM.Booking.ViewModel {
                 BookingResult.wReqUserRid,
                 BookingResult.wDebitCustomerRid,
                 BookingResult.wApprovalAgentCodeIn,
+                BookingResult.wCoordinator,
+                BookingResult.wIsUser,
+                BookingResult.wUser,
                 BookingResult.wAsstBookerEmail,
                 BookingResult.wDeptFollwedCd,
                 BookingResult.wStaffFollwedRid,
@@ -1587,6 +1599,9 @@ namespace CRM.Booking.ViewModel {
                     pBookingResult.wReqUserRid,
                     pBookingResult.wDebitCustomerRid,
                     pBookingResult.wApprovalAgentCodeIn,
+                    pBookingResult.wCoordinator,
+                    pBookingResult.wIsUser,
+                    pBookingResult.wUser,
                     pBookingResult.wAsstBookerEmail,
                     pBookingResult.wDeptFollwedCd,
                     pBookingResult.wStaffFollwedRid,
@@ -1871,7 +1886,7 @@ namespace CRM.Booking.ViewModel {
                     wAsstBooker = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.ComboText ?? string.Empty,
                     wAssBookerTel = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAssistantBookerPhn ?? string.Empty,
                     wDepositAmt = 0,
-                    wDepositDebitDt = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wDepositDebitDate ?? DateTime.Today,
+                    wDepositDebitDt = DateTime.Today,
                     wUseTravelPkg = UcAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage ? 'Y' : 'N',
                     wTravePkgRid = UcAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage ? UcAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid.TryParse<long>() : 0,
                     wEventCodeRid = UcAdditionalExpensesDtlVM.UcTravelPackageVM.wEventCodeRid,
@@ -1881,6 +1896,9 @@ namespace CRM.Booking.ViewModel {
                     wAsstBookerEmail = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wAsstBookerEmail.IsNull(string.Empty),
                     wOwnerAuthTelephone = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wOwnerAuthTelephone.IsNull(string.Empty),
                     wGiftReasonCd = UcAdditionalExpensesDtlVM.SelectedGiftReasonCd.IsNull(string.Empty),
+                    wCoordinator = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wCoordinator,
+                    wIsUser = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.IsUser ? 'Y' : 'N',
+                    wUser = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wUser
                 };
                 actionBooking.pAdditionalExpenseResult = new GetAdditionalExpenseResult {
                     RowID = -1,
@@ -1927,6 +1945,12 @@ namespace CRM.Booking.ViewModel {
                 return false;
             } else if ((string.IsNullOrEmpty(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wDebitAccount)));
+                return false;
+            } else if ((string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wCoordinator))) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wCoordinator)));
+                return false;
+            } else if ((string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wUser))) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wUser)));
                 return false;
             }
 
