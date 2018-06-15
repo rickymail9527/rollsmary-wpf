@@ -1,0 +1,1301 @@
+{
+	"id": "315fbfbb-3623-40ad-e645-56998f492075",
+	"name": "SUN",
+	"description": "",
+	"order": [
+		"c3d7dc22-d7e3-af66-f4ae-7e06c759c8cc",
+		"496e5e2b-0d5e-5b70-13b5-fa45008e1ddf",
+		"6eb21bd6-e526-0ce8-63d8-1891b8f1d23b",
+		"667d7097-b98f-e827-fd7f-f4e6b6a2bfc5",
+		"e22c2735-55d9-4766-c478-6c2606d65616",
+		"72072793-3e83-59de-1eee-9abdcb2229a1",
+		"4ae884f3-ef8c-555e-95f8-3585d228d2d1",
+		"4105fa3b-6293-5571-b41a-3be757843e09",
+		"2ddc733e-419e-d6f1-a2dd-7baf42c67208",
+		"41fe3bf2-a790-5292-e928-5ef41d7f4bb5",
+		"4f97b3d8-d252-389b-4301-4e91b6fa6b73",
+		"44f9752d-07a1-cea5-41cf-f774d2c80fcb",
+		"223999fa-eefe-d6e3-cb3d-a152beeffe31",
+		"158a9f5f-dc48-9ddf-551f-82d45e480c18",
+		"6f54a890-5d76-17d0-b66c-2f6f76f1b574",
+		"f5c028c9-c6c3-be3f-01fb-3cf194746223",
+		"e8199f11-f7e5-e3f3-1804-90bf3fce3162",
+		"9202ba39-89e9-57c9-546a-8411791b85dc",
+		"beeff32a-5580-a25b-a441-119112c9adb0",
+		"7ef07829-3193-d21c-c097-655e1f67e79e",
+		"a0b18741-2e37-6a0d-1aa7-50c627efe0ed",
+		"26f48846-7684-f772-9496-71ef04dd52d0",
+		"c1e24429-b089-7519-e8b2-255cbccbdfa3",
+		"d9ca7e54-73d5-6cad-ed78-149967e09a57",
+		"f79eb588-2dc4-e6b4-a804-fe7d4d06b0fb",
+		"7c39f938-9123-b303-1db0-8c4882225c02",
+		"31643257-0149-2529-b1b8-dedb1d76850c",
+		"b15307d0-3645-dc61-9fa0-8e3dcd6d9983",
+		"bb64d73b-f7c2-698c-741d-9376dadec37a",
+		"448d0c72-8151-8476-c5bf-135524c983e5",
+		"c48ae9cc-022e-7bad-128d-063a419d79e9",
+		"24fb9fef-4729-ef24-0164-236ae56d37dd",
+		"9c71e366-b3ed-8d0a-a5e1-289e2815730e",
+		"d93b2aa6-0103-c2e4-5ea8-8611049a958f",
+		"c3190695-5979-c761-03d2-79fbcb682e67",
+		"7acba748-217b-526c-01fe-d01999aa507c",
+		"aef385db-3ce2-b5ce-8094-6d9fac9e9efe",
+		"0e815bf1-fb61-ad83-4083-94fac3aa865f",
+		"f8883f6a-ec1c-b196-b871-08ac4aa35ce8",
+		"bde5b38b-92f4-d0f3-5eff-d871cc189748",
+		"c5146168-4251-601b-dee2-de1d06c3d1c9",
+		"deed5b36-2ddd-f39a-0eeb-a63bf4c45f0d"
+	],
+	"folders_order": [],
+	"folders": [],
+	"owner": 0,
+	"hasRequests": true,
+	"requests": [
+		{
+			"id": "0e815bf1-fb61-ad83-4083-94fac3aa865f",
+			"name": "1.38 GetCodeDict",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetCodeDict/?pData={\"key\":\"2200025843\",\"lang\":\"HKD\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"key\":\"2200025843\",\"lang\":\"HKD\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "158a9f5f-dc48-9ddf-551f-82d45e480c18",
+			"name": "1.15 GetAgentNetPointInHKD",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentNetPointInHKD/?pData={\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "223999fa-eefe-d6e3-cb3d-a152beeffe31",
+			"name": "1.14 GetAgentMarkerInHKD",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentMarkerInHKD/?pData={\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "24fb9fef-4729-ef24-0164-236ae56d37dd",
+			"name": "1.33 GetSubAgentInfo",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentInfo/?pData={\"agent_codein\":\"853\",\"yearmth\":\"201701\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"853\",\"yearmth\":\"201701\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "26f48846-7684-f772-9496-71ef04dd52d0",
+			"name": "1.23 GetAgentInHouseSummary",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentInHouseSummary/?pData={\"agent_codein\":\"1000010180\",\"date\":\"2016-02-29\",\"company_no\":\"40\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"date\":\"2016-02-29\",\"company_no\":\"40\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "2ddc733e-419e-d6f1-a2dd-7baf42c67208",
+			"name": "1.10 GetAgentPoint",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentPoint/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "31643257-0149-2529-b1b8-dedb1d76850c",
+			"name": "1.28 GetFreezeMarkerDtl",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetFreezeMarkerDtl/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"show_subsidiary\":\"Y\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"show_subsidiary\":\"Y\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "4105fa3b-6293-5571-b41a-3be757843e09",
+			"name": "1.9 GetAgentBFExpenseSummary",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentBFExpenseSummary/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "41fe3bf2-a790-5292-e928-5ef41d7f4bb5",
+			"name": "1.11 GetFreezeDepositDtl",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetFreezeDepositDtl/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "448d0c72-8151-8476-c5bf-135524c983e5",
+			"name": "1.31 GetAgentSMSByPhoneNoBySequence",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentSMSByPhoneNoBySequence/?pData={\"dial_code\":\"853\",\"phone_no\":\"66663300\",\"datetime_from\":\"\",\"datetime_to\":\"\",\"top\":\"100\",\"sms_type\":\"\",\"sms_grp\":\"\",\"company_no\":\"0\",\"message_contain\":\"\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"dial_code\":\"853\",\"phone_no\":\"66663300\",\"datetime_from\":\"\",\"datetime_to\":\"\",\"top\":\"100\",\"sms_type\":\"\",\"sms_grp\":\"\",\"company_no\":\"0\",\"message_contain\":\"\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "44f9752d-07a1-cea5-41cf-f774d2c80fcb",
+			"name": "1.13 GetAgentSummaryInHKD",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentSummaryInHKD/?pData={\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "496e5e2b-0d5e-5b70-13b5-fa45008e1ddf",
+			"name": "1.2 GetAgentSummaryDetail",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentSummaryDetail/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"show_type\":\"Roll\",\"show_sub\":\"N\",\"yearmth\":\"201510\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"show_type\":\"Roll\",\"show_sub\":\"N\",\"yearmth\":\"201510\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "4ae884f3-ef8c-555e-95f8-3585d228d2d1",
+			"name": "1.8 GetAgentBFPointSummary",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentBFPointSummary/?pData={\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"item_type\":\"DRINK\",\"currency_code\":\"HKD\",\"expiry_type\":\"N\",\"points_type\":\"1\",\"yearmth\":\"201405\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "4f97b3d8-d252-389b-4301-4e91b6fa6b73",
+			"name": "1.12 GetAgentCommission",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentCommission/?pData={\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"yearmth\":\"201405\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "667d7097-b98f-e827-fd7f-f4e6b6a2bfc5",
+			"name": "1.5 GetAgentSavingDetail",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentSavingDetail/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"yearmth\":\"\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"yearmth\":\"\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "6eb21bd6-e526-0ce8-63d8-1891b8f1d23b",
+			"name": "1.4 GetAgentCardBal",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentCardBal/?pData={\"agent_codein\":\"1000010180\",\"yearmth\":\"\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"yearmth\":\"\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "6f54a890-5d76-17d0-b66c-2f6f76f1b574",
+			"name": "1.16 GetChipiDtl",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetChipiDtl/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"yearmth\":\"201405\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"yearmth\":\"201405\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "72072793-3e83-59de-1eee-9abdcb2229a1",
+			"name": "1.7 GetAgentPointDtlByMth",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentPointDtlByMth/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\", \"points_type\": \"1\" , \"yearmth\":\"201711\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\", \"points_type\": \"1\" , \"yearmth\":\"201711\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "7acba748-217b-526c-01fe-d01999aa507c",
+			"name": "1.36 GetSubAgentMarker",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentMarker/?pData={\"agent_codein\":\"2200025843\",\"currency_code\":\"HKD\",\"iou_type\":\"I\",\"include_under\":\"S\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"2200025843\",\"currency_code\":\"HKD\",\"iou_type\":\"I\",\"include_under\":\"S\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "7c39f938-9123-b303-1db0-8c4882225c02",
+			"name": "1.27 GetPenaltyDetail",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetPenaltyDetail/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"show_type\":\"A\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"show_type\":\"A\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "7ef07829-3193-d21c-c097-655e1f67e79e",
+			"name": "1.21 GetAgentMarkerRank",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentMarkerRank/?pData={\"agent_codein\":\"1000010180\",\"period\":\"201405\",\"recordNo\":\"5\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"period\":\"201405\",\"recordNo\":\"5\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "9202ba39-89e9-57c9-546a-8411791b85dc",
+			"name": "1.19 GetAgentActiveRank",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentActiveRank/?pData={\"agent_codein\":\"1000010180\",\"period\":\"201405\",\"recordNo\":\"5\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"period\":\"201405\",\"recordNo\":\"5\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "9c71e366-b3ed-8d0a-a5e1-289e2815730e",
+			"name": "1.34 GetSubAgentCredit",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentCredit/?pData={\"agent_codein\":\"1000031235\",\"currency_code\":\"\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000031235\",\"currency_code\":\"\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "a0b18741-2e37-6a0d-1aa7-50c627efe0ed",
+			"name": "1.22 GetAgent",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgent/?pData={\"agentcodein\":\"1000010180\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agentcodein\":\"1000010180\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "aef385db-3ce2-b5ce-8094-6d9fac9e9efe",
+			"name": "1.37 GetCompanyCommByAgent",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetCompanyCommByAgent/pData={\"agent_codein\":\"2200025843\",\"dnagent_codein\":\"2200025843\",\"yearmth\":\"201705\",\"company_no\":\"1\",\"select_type\":\"1\",\"currency_code\":\"HKD\",\"locationgrp\":\"\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "b15307d0-3645-dc61-9fa0-8e3dcd6d9983",
+			"name": "1.29 GetFreezePenaltyDetail",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetFreezePenaltyDetail/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"show_type\":\"A\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"show_type\":\"A\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "bb64d73b-f7c2-698c-741d-9376dadec37a",
+			"name": "1.30 GetReportMarker",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetReportMarker/?pData={\"agent_codein\":\"1000010180\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "bde5b38b-92f4-d0f3-5eff-d871cc189748",
+			"name": "1.40 GetAgentMDData",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentMDData/?pData={\"agent_codein\":\"2200025843\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"2200025843\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "beeff32a-5580-a25b-a441-119112c9adb0",
+			"name": "1.20 GetAgentWinlossRank",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentWinlossRank/?pData={\"agent_codein\":\"1000010180\",\"period\":\"201405\",\"show_type\":\"WIN\",\"recordNo\":\"10\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"period\":\"201405\",\"show_type\":\"WIN\",\"recordNo\":\"10\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "c1e24429-b089-7519-e8b2-255cbccbdfa3",
+			"name": "1.24 GetAgentInHouseSummaryByCage",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentInHouseSummaryByCage/?pData={\"agent_codein\":\"1000010180\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "c3190695-5979-c761-03d2-79fbcb682e67",
+			"name": "1.35 GetSubAgentLevelInfo",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentLevelInfo/?pData={\"agent_codein\":\"1000031235\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000031235\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "c3d7dc22-d7e3-af66-f4ae-7e06c759c8cc",
+			"name": "1.1 GetAgentSummary",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentSummary/?pData={\"agent_codein\":\"1000010180\",\"yearmth\":\"201708\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"yearmth\":\"201708\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "c48ae9cc-022e-7bad-128d-063a419d79e9",
+			"name": "1.32 GetSubAgentLatest",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentLatest/?pData={\"agent_codein\":\"853\",\"currency_code\":\"66663300\",\"show_type\":\"1\",\"agent_name\":\"1\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"853\",\"currency_code\":\"66663300\",\"show_type\":\"1\",\"agent_name\":\"1\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "c5146168-4251-601b-dee2-de1d06c3d1c9",
+			"name": "1.41 GetAgentQRCode",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentQRCode/?pData={\"agent_codein\":\"2200025843\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"2200025843\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "d93b2aa6-0103-c2e4-5ea8-8611049a958f",
+			"name": "1.35 GetSubAgentRollingByMonths",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetSubAgentRollingByMonths/?pData={\"agent_codein\":\"1000031235\",\"show_months\":\"1\",\"currency_code\":\"HKD\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000031235\",\"show_months\":\"1\",\"currency_code\":\"HKD\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "d9ca7e54-73d5-6cad-ed78-149967e09a57",
+			"name": "1.25 GetAgentMarkerDetailByType",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentMarkerDetailByType/?pData={\"agent_codein\":\"1000010180\",\"show_type\":\"marker\",\"currency_code\":\"HKD\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"show_type\":\"marker\",\"currency_code\":\"HKD\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "deed5b36-2ddd-f39a-0eeb-a63bf4c45f0d",
+			"name": "1.42 SetBindingSunAppTel",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/SetBindingSunAppTel/?agent_codein=2200025843&binding_tel=123",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "agent_codein",
+					"value": "2200025843",
+					"equals": true,
+					"description": ""
+				},
+				{
+					"key": "binding_tel",
+					"value": "123",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "e22c2735-55d9-4766-c478-6c2606d65616",
+			"name": "1.6 GetAgentExpenseDetail",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentExpenseDetail/?pData={\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"yearmth\":\"\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"currency_code\":\"HKD\",\"yearmth\":\"\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "e8199f11-f7e5-e3f3-1804-90bf3fce3162",
+			"name": "1.18 GetAgentRollingRank",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentRollingRank/?pData={\"period\":\"201405\",\"agent_codein\":\"1000010180\",\"recordNo\":\"5\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"period\":\"201405\",\"agent_codein\":\"1000010180\",\"recordNo\":\"5\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "f5c028c9-c6c3-be3f-01fb-3cf194746223",
+			"name": "1.17 GetShareRollingRank",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetShareRollingRank/?pData={\"agent_codein\":\"1000010180\",\"period\":\"201404\",\"recordNo\":\"10\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"period\":\"201404\",\"recordNo\":\"10\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "f79eb588-2dc4-e6b4-a804-fe7d4d06b0fb",
+			"name": "1.26 GetAgentInterestCalc",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentInterestCalc/?pData={\"agent_codein\":\"1000010180\",\"credit_date\":\"2014-05-28\",\"return_date\":\"2014-07-07\",\"currency_code\":\"HKD\",\"credit_amount\":\"10000000\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"1000010180\",\"credit_date\":\"2014-05-28\",\"return_date\":\"2014-07-07\",\"currency_code\":\"HKD\",\"credit_amount\":\"10000000\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		},
+		{
+			"id": "f8883f6a-ec1c-b196-b871-08ac4aa35ce8",
+			"name": "1.39 GetAgentMDWinLossV2",
+			"description": "",
+			"collectionId": "315fbfbb-3623-40ad-e645-56998f492075",
+			"method": "POST",
+			"headers": "Content-Type: application/json",
+			"data": [],
+			"rawModeData": "",
+			"pathVariables": {},
+			"url": "http://localhost/RollsMary.WebAPI.SUN/apiSUN/v1/GetAgentMDWinLossV2/?pData={\"agent_codein\":\"2200025843\",\"showsublevel\":\"HKD\"}",
+			"responses": [],
+			"pathVariableData": [],
+			"queryParams": [
+				{
+					"key": "pData",
+					"value": "{\"agent_codein\":\"2200025843\",\"showsublevel\":\"HKD\"}",
+					"equals": true,
+					"description": ""
+				}
+			],
+			"headerData": [
+				{
+					"key": "Content-Type",
+					"value": "application/json",
+					"description": ""
+				}
+			],
+			"collection_id": "315fbfbb-3623-40ad-e645-56998f492075"
+		}
+	]
+}

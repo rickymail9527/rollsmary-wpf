@@ -1,0 +1,473 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A9981FC1-CC70-4720-ABD9-0C6A14ABC1D8}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.Report</RootNamespace>
+    <AssemblyName>RollsMary.Report</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <ExpressionBlendVersion>12.0.51020.0</ExpressionBlendVersion>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GalaSoft.MvvmLight, Version=4.0.23.35518, Culture=neutral, PublicKeyToken=3e875cdb3903c512, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras, Version=4.0.23.35517, Culture=neutral, PublicKeyToken=48c5515dce1bf64d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Platform, Version=5.2.0.37226, Culture=neutral, PublicKeyToken=5f873c45e98af8a1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="GemBox.Spreadsheet, Version=37.3.30.1069, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GemBox.Spreadsheet.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microstar.Navigator.MvvmSharp, Version=3.5.6409.25476, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microstar.Navigator.MvvmSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="Xceed.Wpf.Toolkit, Version=2.9.15603.14400, Culture=neutral, PublicKeyToken=ba83ff368b7563c6, processorArchitecture=MSIL">
+      <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Helpers\CRMRptOptionLst\AgencyRoomTypeLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\AirTicketSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\BookingTypeLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\CheckInStatusLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\ExpenseTypeLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\FerryClassLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\FerryRouteLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\FerryTicketStatus.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\FerryTicketTypeLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\HeliRouteLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\HeliSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\PrivatePlaneSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterLogLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterLogTypeList.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\ServiceCounterRegionLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\ShowTicketSupplierLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\ShowTicketTypeLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\Utils.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\VoucherStatusLst.cs" />
+    <Compile Include="Helpers\CRMRptOptionLst\VoucherTypeLst.cs" />
+    <Compile Include="Helpers\InsertMComboBox.cs" />
+    <Compile Include="Helpers\RptOptionLst\DeptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\EasyBetStatusOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CustWinLossTranStatusOpLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RollTypeCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\TeamRoleLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\YesNoOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\WinLossPlayTypeLst.cs" />
+    <Compile Include="Model\GetCRMReportLstResult.cs" />
+    <Compile Include="Service References\CRMReportService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ReportService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\CRMReportRepository.cs" />
+    <Compile Include="Service\ICRMReportRepository.cs" />
+    <Compile Include="ViewModel\CRMReportSummaryViewModel.cs" />
+    <Compile Include="View\CRMReportSummaryView.xaml.cs">
+      <DependentUpon>CRMReportSummaryView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\Enums.cs" />
+    <Compile Include="Helpers\GroupItemIsExpandedConverter.cs" />
+    <Compile Include="Helpers\InsertBase.cs" />
+    <Compile Include="Helpers\InsertCheckBox.cs" />
+    <Compile Include="Helpers\InsertComboBox.cs" />
+    <Compile Include="Helpers\InsertDate.cs" />
+    <Compile Include="Helpers\InsertDatePicker.cs" />
+    <Compile Include="Helpers\InsertListBox.cs" />
+    <Compile Include="Helpers\InsertRadioBtn.cs" />
+    <Compile Include="Helpers\InsertTextBox.cs" />
+    <Compile Include="Helpers\InsertUcIntRangeVM.cs" />
+    <Compile Include="Helpers\InsertUcDateTimePeriodVM.cs" />
+    <Compile Include="Helpers\ReportAccountingOptLstType.cs" />
+    <Compile Include="Helpers\RptOptionLst\AccCurrCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\AccTypeUpDnLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\AgentLockTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\AgentTempCreditStatusLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\AgentTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CageLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CreidtControlDtlStausLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CreidtControlContactsTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CurrCodeTypeOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\LocationList.cs" />
+    <Compile Include="Helpers\RptOptionLst\MarketLevelTypeOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\BusinessRptPeriodOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\BonusGiftTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CashTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ChipTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CompanyLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CounterBalTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CCAppointmentStatusLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CreditControlLabelLst.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Helpers\RptOptionLst\CreditControlSpecialGroupLst.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Helpers\RptOptionLst\CreditSearchTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CurrCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\DepCondSearchTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ExpenseBFSettleLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\FoodDrinkDisplayLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ForeignGameSiteOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\GiftTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\GlDeptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\IncludeOthLineLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\GroupMarkerRptTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\MDAssistDeptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RollSourceLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\MarkerSearchTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\MemberTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\OperateCompOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\OperateExternalPeriodLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\OperateInfoDetailOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\PenaltyTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RemittanceTransType.cs" />
+    <Compile Include="Helpers\RptOptionLst\RemoteOperationTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RMarkRetTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RpRadioLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RptDateOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RptMemberTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RptSeasonLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\RptYearLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\SettleCurrCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\SettleStatusOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ShowUsrIdLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\StatusOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\SettleTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ShowSettleLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\CCShowSubLevelRadioLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ShowSubLevelRadioLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\SpecialMarkSearchTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\MarkerTranSearchTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\SpMarkerTranSearchTypeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\StoreNegativeOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\StoreTypeTranOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\SuggestTranTypeOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\SysPeriodLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\TelebetRequestStatus.cs" />
+    <Compile Include="Model\Extend\GetReportGrpListResult.cs" />
+    <Compile Include="Model\Extend\GetReportListResult.cs" />
+    <Compile Include="Model\ReportSysGroupModel.cs" />
+    <Compile Include="Service\IReportRepository.cs" />
+    <Compile Include="Service\ReportRepository.cs" />
+    <Compile Include="Helpers\GroupItemDescConverter.cs" />
+    <Compile Include="ViewModel\ReportSummaryViewModel.cs" />
+    <Compile Include="ViewModel\ReportOperationViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\ReportOperationView.xaml.cs">
+      <DependentUpon>ReportOperationView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ReportSummaryView.xaml.cs">
+      <DependentUpon>ReportSummaryView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="View\CRMReportSummaryView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Skins\MainSkin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ReportOperationView.xaml">
+      <SubType>Form</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ReportSummaryView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="Service References\CRMReportService\ReportService.wsdl" />
+    <None Include="Service References\CRMReportService\ReportService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\ReportService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetCRMReportLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetExcelReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetExpenseType_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetFilterParamLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetHotel_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetRoute_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetServiceCounter_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CRMReportService\RollsMary.Report.CRMReportService.GetTravelAgencyList_ReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\ReportService.wsdl" />
+    <None Include="Service References\ReportService\ReportService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetActiveRptRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetCompNameList_ByCompNoListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetParamListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetReportAccountingOptLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetReportGrpListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetReportListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetTeamListByUsrIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.GetTeamMemberList_MarketingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ReportService\RollsMary.Report.ReportService.OPDB_GetReportOperateCompOptLst_REPORTRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Collapse.png" />
+    <Resource Include="Resources\Expand.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Design\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\appbar.chevron.down.png" />
+    <Resource Include="Resources\appbar.chevron.right.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\CRMReportService\" />
+    <WCFMetadataStorage Include="Service References\ReportService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\ReportService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\CRMReportService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ReportService\ReportService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ReportService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ReportService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ReportService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

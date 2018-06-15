@@ -1,0 +1,1045 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="textBox28.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label16.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="label5.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox6.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox14.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label6.Width" type="System.Single, mscorlib">
+    <value>0.803</value>
+  </data>
+  <data name="textBox30.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label8.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="label14.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label23.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox33.Left" type="System.Single, mscorlib">
+    <value>13.142</value>
+  </data>
+  <data name="textBox1.Top" type="System.Single, mscorlib">
+    <value>3.7252903E-09</value>
+  </data>
+  <data name="label17.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox33.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="textBox7.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label20.Text" xml:space="preserve">
+    <value>IOU津貼</value>
+  </data>
+  <data name="label4.Left" type="System.Single, mscorlib">
+    <value>2.80300021</value>
+  </data>
+  <data name="label23.Left" type="System.Single, mscorlib">
+    <value>13.142</value>
+  </data>
+  <data name="textBox24.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox32.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox14.Left" type="System.Single, mscorlib">
+    <value>9.182</value>
+  </data>
+  <data name="textBox20.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox23.Left" type="System.Single, mscorlib">
+    <value>5.222</value>
+  </data>
+  <data name="textBox2.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label6.Text" xml:space="preserve">
+    <value>姓名
+</value>
+  </data>
+  <data name="label15.Text" xml:space="preserve">
+    <value>累計轉碼</value>
+  </data>
+  <data name="textBox7.Left" type="System.Single, mscorlib">
+    <value>3.63800025</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="label10.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label23.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="label19.Text" xml:space="preserve">
+    <value>股本津貼</value>
+  </data>
+  <data name="textBox26.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="textBox18.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="textBox34.Left" type="System.Single, mscorlib">
+    <value>2.05400014</value>
+  </data>
+  <data name="label2.Width" type="System.Single, mscorlib">
+    <value>0.322999954</value>
+  </data>
+  <data name="textBox2.Left" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="textBox12.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="textBox28.Left" type="System.Single, mscorlib">
+    <value>9.182</value>
+  </data>
+  <data name="label22.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label20.Left" type="System.Single, mscorlib">
+    <value>11.5580006</value>
+  </data>
+  <data name="label11.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox6.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="textBox33.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="reportInfo1.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox34.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label13.Left" type="System.Single, mscorlib">
+    <value>6.80600071</value>
+  </data>
+  <data name="label1.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label15.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="textBox29.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox18.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label19.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="textBox13.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox21.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label7.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="label9.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="textBox4.Left" type="System.Single, mscorlib">
+    <value>1.251</value>
+  </data>
+  <data name="label18.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label21.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox20.Left" type="System.Single, mscorlib">
+    <value>2.84600043</value>
+  </data>
+  <data name="label8.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox25.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox4.Width" type="System.Single, mscorlib">
+    <value>0.803000152</value>
+  </data>
+  <data name="label10.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label13.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label17.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label8.Left" type="System.Single, mscorlib">
+    <value>2.05400014</value>
+  </data>
+  <data name="label1.Text" xml:space="preserve">
+    <value>@pYear
+</value>
+  </data>
+  <data name="label4.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label6.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label3.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="textBox14.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label3.Text" xml:space="preserve">
+    <value>@pMonth
+</value>
+  </data>
+  <data name="label21.Style" xml:space="preserve">
+    <value>font-family: PMingLiU; text-align: right; vertical-align: middle</value>
+  </data>
+  <data name="label12.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label5.Text" xml:space="preserve">
+    <value>label5</value>
+  </data>
+  <data name="label22.Left" type="System.Single, mscorlib">
+    <value>12.35</value>
+  </data>
+  <data name="label17.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label16.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="textBox26.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox9.Left" type="System.Single, mscorlib">
+    <value>5.222</value>
+  </data>
+  <data name="label11.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="textBox5.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label23.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label13.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox9.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox31.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label12.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label19.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label17.Left" type="System.Single, mscorlib">
+    <value>8.39</value>
+  </data>
+  <data name="textBox34.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label23.Text" xml:space="preserve">
+    <value>總津貼
+</value>
+  </data>
+  <data name="textBox21.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label16.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox10.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label10.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="label12.Text" xml:space="preserve">
+    <value>IOU佣金</value>
+  </data>
+  <data name="label8.Text" xml:space="preserve">
+    <value>現金轉碼</value>
+  </data>
+  <data name="textBox29.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="textBox27.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label2.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label20.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label1.Style" xml:space="preserve">
+    <value>font-family: 新細明體; font-size: 18pt; font-weight: bold; ddo-char-set: 136</value>
+  </data>
+  <data name="label16.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label7.Left" type="System.Single, mscorlib">
+    <value>0.521</value>
+  </data>
+  <data name="reportInfo1.Top" type="System.Single, mscorlib">
+    <value>0.314</value>
+  </data>
+  <data name="label15.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox8.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="textBox20.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox28.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="textBox10.Left" type="System.Single, mscorlib">
+    <value>6.01400042</value>
+  </data>
+  <data name="label12.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="textBox22.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label2.Style" xml:space="preserve">
+    <value>font-family: 新細明體; font-size: 18pt; font-weight: bold; ddo-char-set: 136</value>
+  </data>
+  <data name="textBox2.Width" type="System.Single, mscorlib">
+    <value>0.521</value>
+  </data>
+  <data name="textBox14.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox19.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label11.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="label6.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="textBox30.Left" type="System.Single, mscorlib">
+    <value>10.766</value>
+  </data>
+  <data name="label19.Left" type="System.Single, mscorlib">
+    <value>10.7660007</value>
+  </data>
+  <data name="textBox31.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox23.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label9.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox12.Left" type="System.Single, mscorlib">
+    <value>7.59800053</value>
+  </data>
+  <data name="label7.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox3.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label6.Left" type="System.Single, mscorlib">
+    <value>1.251</value>
+  </data>
+  <data name="textBox19.Left" type="System.Single, mscorlib">
+    <value>13.142</value>
+  </data>
+  <data name="textBox29.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label11.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label3.Left" type="System.Single, mscorlib">
+    <value>2.13600016</value>
+  </data>
+  <data name="textBox23.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label6.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label13.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label18.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="textBox3.Left" type="System.Single, mscorlib">
+    <value>0.521</value>
+  </data>
+  <data name="textBox10.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label4.Width" type="System.Single, mscorlib">
+    <value>2.011</value>
+  </data>
+  <data name="label21.Text" xml:space="preserve">
+    <value>頁數: </value>
+  </data>
+  <data name="label9.Left" type="System.Single, mscorlib">
+    <value>2.84600019</value>
+  </data>
+  <data name="reportInfo1.Width" type="System.Single, mscorlib">
+    <value>1.22799993</value>
+  </data>
+  <data name="label16.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="label5.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="textBox15.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox27.Left" type="System.Single, mscorlib">
+    <value>8.389999</value>
+  </data>
+  <data name="textBox32.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label12.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="textBox7.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label8.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="textBox4.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label20.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label16.Left" type="System.Single, mscorlib">
+    <value>9.182001</value>
+  </data>
+  <data name="textBox16.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label5.Width" type="System.Single, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="label15.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox5.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label7.Width" type="System.Single, mscorlib">
+    <value>0.73</value>
+  </data>
+  <data name="label15.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="textBox24.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label1.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="textBox15.Left" type="System.Single, mscorlib">
+    <value>9.974001</value>
+  </data>
+  <data name="label20.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox25.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox21.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label9.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox1.Width" type="System.Single, mscorlib">
+    <value>0.8030002</value>
+  </data>
+  <data name="textBox18.Left" type="System.Single, mscorlib">
+    <value>12.35</value>
+  </data>
+  <data name="label2.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label22.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="textBox33.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label8.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="label21.Top" type="System.Single, mscorlib">
+    <value>0.314</value>
+  </data>
+  <data name="textBox10.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label5.Left" type="System.Single, mscorlib">
+    <value>3.354</value>
+  </data>
+  <data name="label20.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="label21.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label3.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label19.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox16.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label9.Text" xml:space="preserve">
+    <value>股本轉碼
+</value>
+  </data>
+  <data name="label18.Left" type="System.Single, mscorlib">
+    <value>9.974001</value>
+  </data>
+  <data name="textBox25.Left" type="System.Single, mscorlib">
+    <value>6.80599976</value>
+  </data>
+  <data name="textBox27.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label15.Left" type="System.Single, mscorlib">
+    <value>5.222</value>
+  </data>
+  <data name="textBox16.Left" type="System.Single, mscorlib">
+    <value>10.7660007</value>
+  </data>
+  <data name="label20.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="textBox26.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label3.Width" type="System.Single, mscorlib">
+    <value>0.667000055</value>
+  </data>
+  <data name="textBox6.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label19.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="textBox21.Left" type="System.Single, mscorlib">
+    <value>3.63800049</value>
+  </data>
+  <data name="label4.Height" type="System.Single, mscorlib">
+    <value>0.314</value>
+  </data>
+  <data name="textBox28.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox17.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label23.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label18.Text" xml:space="preserve">
+    <value>現金津貼</value>
+  </data>
+  <data name="textBox30.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label17.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="label23.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="reportInfo1.Style" xml:space="preserve">
+    <value>font-family: PMingLiU; text-align: right; vertical-align: middle</value>
+  </data>
+  <data name="label9.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="textBox11.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="textBox19.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label14.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox8.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox9.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox1.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label11.Text" xml:space="preserve">
+    <value>公司U轉碼</value>
+  </data>
+  <data name="textBox5.Left" type="System.Single, mscorlib">
+    <value>2.05400014</value>
+  </data>
+  <data name="textBox26.Left" type="System.Single, mscorlib">
+    <value>7.59800053</value>
+  </data>
+  <data name="label22.Text" xml:space="preserve">
+    <value>公司U津貼</value>
+  </data>
+  <data name="textBox22.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox27.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox17.Left" type="System.Single, mscorlib">
+    <value>11.5580006</value>
+  </data>
+  <data name="textBox6.Left" type="System.Single, mscorlib">
+    <value>2.84600019</value>
+  </data>
+  <data name="textBox23.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox22.Left" type="System.Single, mscorlib">
+    <value>4.43000031</value>
+  </data>
+  <data name="textBox15.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox32.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="textBox31.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label2.Text" xml:space="preserve">
+    <value>年
+</value>
+  </data>
+  <data name="textBox15.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label4.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label1.Width" type="System.Single, mscorlib">
+    <value>0.562000155</value>
+  </data>
+  <data name="label18.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label13.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="label6.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="textBox9.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label10.Left" type="System.Single, mscorlib">
+    <value>3.63800025</value>
+  </data>
+  <data name="label16.Text" xml:space="preserve">
+    <value>總佣金</value>
+  </data>
+  <data name="label3.Height" type="System.Single, mscorlib">
+    <value>0.314</value>
+  </data>
+  <data name="textBox20.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="textBox3.Width" type="System.Single, mscorlib">
+    <value>0.7300001</value>
+  </data>
+  <data name="label22.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox7.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox3.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label12.Left" type="System.Single, mscorlib">
+    <value>7.59800053</value>
+  </data>
+  <data name="label21.Width" type="System.Single, mscorlib">
+    <value>0.7289993</value>
+  </data>
+  <data name="textBox11.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label1.Left" type="System.Single, mscorlib">
+    <value>1.251</value>
+  </data>
+  <data name="label11.Left" type="System.Single, mscorlib">
+    <value>4.43000031</value>
+  </data>
+  <data name="label7.Text" xml:space="preserve">
+    <value>代理
+</value>
+  </data>
+  <data name="textBox16.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label7.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label17.Text" xml:space="preserve">
+    <value>公司U佣金
+</value>
+  </data>
+  <data name="label4.Style" xml:space="preserve">
+    <value>font-family: 新細明體; font-size: 18pt; font-weight: bold; ddo-char-set: 136</value>
+  </data>
+  <data name="textBox5.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label3.Style" xml:space="preserve">
+    <value>font-family: 新細明體; font-size: 18pt; font-weight: bold; ddo-char-set: 136</value>
+  </data>
+  <data name="textBox13.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label10.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="label5.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="label14.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label11.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="label10.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox29.Left" type="System.Single, mscorlib">
+    <value>9.974</value>
+  </data>
+  <data name="textBox11.Left" type="System.Single, mscorlib">
+    <value>6.80599976</value>
+  </data>
+  <data name="label1.Height" type="System.Single, mscorlib">
+    <value>0.314</value>
+  </data>
+  <data name="label13.Text" xml:space="preserve">
+    <value>股本佣金</value>
+  </data>
+  <data name="textBox11.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label9.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="textBox13.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox17.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label17.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="textBox12.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox24.Left" type="System.Single, mscorlib">
+    <value>6.014</value>
+  </data>
+  <data name="textBox17.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="textBox31.Left" type="System.Single, mscorlib">
+    <value>11.558</value>
+  </data>
+  <data name="label5.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label21.Left" type="System.Single, mscorlib">
+    <value>4.52900028</value>
+  </data>
+  <data name="label14.Text" xml:space="preserve">
+    <value>現金佣金</value>
+  </data>
+  <data name="textBox1.Left" type="System.Single, mscorlib">
+    <value>1.251</value>
+  </data>
+  <data name="textBox8.Left" type="System.Single, mscorlib">
+    <value>4.43000031</value>
+  </data>
+  <data name="textBox19.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label18.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox24.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox22.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label13.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="textBox25.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label15.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="textBox12.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox8.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label10.Text" xml:space="preserve">
+    <value>IOU轉碼</value>
+  </data>
+  <data name="label14.Left" type="System.Single, mscorlib">
+    <value>6.014</value>
+  </data>
+  <data name="label14.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="label14.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="textBox18.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="textBox4.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="textBox32.Left" type="System.Single, mscorlib">
+    <value>12.35</value>
+  </data>
+  <data name="textBox34.Top" type="System.Single, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="label7.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="label19.HyperLink" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="label2.Left" type="System.Single, mscorlib">
+    <value>1.81300008</value>
+  </data>
+  <data name="label12.Width" type="System.Single, mscorlib">
+    <value>0.792</value>
+  </data>
+  <data name="label22.Style" xml:space="preserve">
+    <value>text-align: center</value>
+  </data>
+  <data name="label18.Top" type="System.Single, mscorlib">
+    <value>0.602000058</value>
+  </data>
+  <data name="label8.Width" type="System.Single, mscorlib">
+    <value>0.792000055</value>
+  </data>
+  <data name="reportInfo1.Left" type="System.Single, mscorlib">
+    <value>5.272</value>
+  </data>
+  <data name="label22.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="textBox2.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <data name="label4.Text" xml:space="preserve">
+    <value>太陽城集團下線收益</value>
+  </data>
+  <data name="label2.Height" type="System.Single, mscorlib">
+    <value>0.314</value>
+  </data>
+  <data name="textBox13.Left" type="System.Single, mscorlib">
+    <value>8.39</value>
+  </data>
+  <data name="textBox30.Height" type="System.Single, mscorlib">
+    <value>0.2</value>
+  </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="$this.TrayLargeIcon" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="$this.Language" type="System.Globalization.CultureInfo, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>zh-HK</value>
+  </metadata>
+</root>

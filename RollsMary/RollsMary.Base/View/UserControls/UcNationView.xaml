@@ -1,0 +1,343 @@
+﻿
+<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcNationView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:Behaviors="clr-namespace:RollsMary.Base"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+        xmlns:sc="clr-namespace:RollsMary.Base.SystemClass"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+        >
+    <local:BaseCore.Resources>
+        <Style x:Key="ListBoxItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="Background" Value="Transparent"/>
+            <!--<Setter Property="Width" Value="auto" />-->
+        </Style>
+    </local:BaseCore.Resources>
+    <StackPanel>
+        <!--Nation-->
+        <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsEnableNation}">
+            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNationality}" />
+            <TextBox x:Name="InputText" MinWidth="120" TextWrapping="NoWrap" Text="{Binding wCountryName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource TextBoxStyle}" VerticalAlignment="Top">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="GotFocus">
+                    <i:InvokeCommandAction Command="{Binding TextFocusCommand}" CommandParameter="0" />
+                </i:EventTrigger>
+                <i:EventTrigger EventName="LostFocus">
+                        <i:InvokeCommandAction Command="{Binding TextLostFocusCommand}" CommandParameter="0"/>
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+            <i:Interaction.Behaviors>
+                <sc:TextBoxTouchBehavior />
+            </i:Interaction.Behaviors>
+            <TextBox.InputBindings>
+                <KeyBinding Key="Down" Command="{Binding KeyCommand}" CommandParameter="Down,0" />
+                <KeyBinding Key="Up" Command="{Binding KeyCommand}" CommandParameter="Up,0" />
+                    <KeyBinding Key="Enter" Command="{Binding KeyCommand}" CommandParameter="InputEnter,0" />
+            </TextBox.InputBindings>
+        </TextBox>
+        <!--<Button x:Name="BtnShowList" Command="{Binding KeyCommand}" CommandParameter="ShowList,0" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource ButtonStyle_TextBoxSearch_Line}" VerticalAlignment="Top" Margin="0,8,0,0">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="GotFocus">
+                    <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus,0" />
+                </i:EventTrigger>
+                <i:EventTrigger EventName="LostFocus">
+                    <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_LostFocus,0" />
+                </i:EventTrigger>
+
+                </i:Interaction.Triggers>
+        </Button>-->
+        
+       
+        <Popup Placement="Bottom" PopupAnimation="Slide" IsOpen="{Binding IsPopupList, Mode=OneWay}" PlacementTarget="{Binding ElementName=InputText}" IsEnabled="{Binding wIsEnabled}" >
+            <Border BorderThickness="0,0,0,1" BorderBrush="Black" Margin="0,-1,0,0">
+                <b:ListBoxEx MaxHeight="300" 
+                                 MinWidth="140" 
+                                 ItemsSource="{Binding CountryDataLst}" 
+                                 SelectedIndex="{Binding CountryDataIndex}" 
+                                 SelectedItem="{Binding SelectedCountry}" 
+                                 Style="{StaticResource ListBoxStyle_Vertical}"
+                                 ItemContainerStyle="{StaticResource ListBoxItemStyle}">
+
+                    <i:Interaction.Behaviors>
+                        <Behaviors:ScrollIntoViewForListBox />
+                    </i:Interaction.Behaviors>
+
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" />
+                        </i:EventTrigger>
+                        <i:EventTrigger EventName="MouseDoubleClick">
+                            <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Enter,0" />
+                        </i:EventTrigger>
+
+                        <i:EventTrigger EventName="GotFocus">
+                            <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Lst_GotFocus,0" />
+                        </i:EventTrigger>
+                        <i:EventTrigger EventName="LostFocus">
+                            <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Lst_LostFocus,0" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <b:ListBoxEx.InputBindings>
+                        <KeyBinding Key="Enter" Command="{Binding KeyCommand}" CommandParameter="Enter,0" />
+                    </b:ListBoxEx.InputBindings>
+
+                    <b:ListBoxEx.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" >
+                                <TextBlock Margin="5" Text="{Binding wCName}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </b:ListBoxEx.ItemTemplate>
+                </b:ListBoxEx>
+            </Border>
+        </Popup>
+
+        
+    </StackPanel>
+    <StackPanel Orientation="Horizontal"  Margin="0,5,0,0" Visibility="{Binding VisDetail}">
+            
+        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtProvince_County_City}" />
+            <!--Province-->
+            
+            <TextBox x:Name="InputProvinceText" MinWidth="120" TextWrapping="NoWrap" Text="{Binding wProvinceName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource TextBoxStyle}" VerticalAlignment="Top">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="GotFocus">
+                        <i:InvokeCommandAction Command="{Binding TextFocusCommand}" CommandParameter="1"/>
+                        </i:EventTrigger>
+                        <i:EventTrigger EventName="LostFocus">
+                        <i:InvokeCommandAction Command="{Binding TextLostFocusCommand}" CommandParameter="1"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <i:Interaction.Behaviors>
+                        <sc:TextBoxTouchBehavior />
+                    </i:Interaction.Behaviors>
+                    <TextBox.InputBindings>
+                        <KeyBinding Key="Down" Command="{Binding KeyCommand}" CommandParameter="Down,1" />
+                        <KeyBinding Key="Up" Command="{Binding KeyCommand}" CommandParameter="Up,1" />
+                        <KeyBinding Key="Enter" Command="{Binding KeyCommand}" CommandParameter="InputEnter,1" />
+                    </TextBox.InputBindings>
+                </TextBox>
+            <!--<Button x:Name="BtnShowProvinceList" Command="{Binding KeyCommand}" CommandParameter="ShowList,1" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource ButtonStyle_TextBoxSearch_Line}" VerticalAlignment="Top" Margin="0,8,0,0">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="GotFocus">
+                        <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus,1" />
+                        </i:EventTrigger>
+
+                        <i:EventTrigger EventName="LostFocus">
+                            <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_LostFocus,1" />
+                        </i:EventTrigger>
+
+
+
+                </i:Interaction.Triggers>
+                </Button>-->
+
+
+            <Popup Placement="Bottom" PopupAnimation="Slide" IsOpen="{Binding IsPopupProvinceList, Mode=OneWay}" PlacementTarget="{Binding ElementName=InputProvinceText}" IsEnabled="{Binding wIsEnabled}" >
+                    <Border BorderThickness="0,0,0,1" BorderBrush="Black" Margin="0,-1,0,0">
+                        <b:ListBoxEx MaxHeight="300" 
+                                 MinWidth="140" 
+                                 ItemsSource="{Binding ProvinceDataLst}" 
+                                 SelectedIndex="{Binding ProvinceDataIndex}" 
+                                 SelectedItem="{Binding SelectedProvince}" 
+                                 Style="{StaticResource ListBoxStyle_Vertical}"
+                                 ItemContainerStyle="{StaticResource ListBoxItemStyle}">
+
+                            <i:Interaction.Behaviors>
+                                <Behaviors:ScrollIntoViewForListBox />
+                            </i:Interaction.Behaviors>
+
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged">
+                                    <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="MouseDoubleClick">
+                                    <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Enter,1" />
+                                </i:EventTrigger>
+
+                                <i:EventTrigger EventName="GotFocus">
+                                    <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Lst_GotFocus,1" />
+                                </i:EventTrigger>
+                                <i:EventTrigger EventName="LostFocus">
+                                    <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Lst_LostFocus,1" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <b:ListBoxEx.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding KeyCommand}" CommandParameter="Enter,1" />
+                            </b:ListBoxEx.InputBindings>
+
+                            <b:ListBoxEx.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" >
+                                        <TextBlock Margin="5" Text="{Binding wCName}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </b:ListBoxEx.ItemTemplate>
+                        </b:ListBoxEx>
+                    </Border>
+                </Popup>
+
+            
+            <!--City-->
+            <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wArrowLabel}" Margin="2,0,5,0" MinWidth="30"/>
+            <TextBox x:Name="InputCityText" MinWidth="120" TextWrapping="NoWrap" Text="{Binding wCityName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource TextBoxStyle}" VerticalAlignment="Top">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="GotFocus">
+                        <i:InvokeCommandAction Command="{Binding TextFocusCommand}" CommandParameter="2"/>
+                    </i:EventTrigger>
+                    <i:EventTrigger EventName="LostFocus">
+                        <i:InvokeCommandAction Command="{Binding TextLostFocusCommand}" CommandParameter="2"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <i:Interaction.Behaviors>
+                    <sc:TextBoxTouchBehavior />
+                </i:Interaction.Behaviors>
+                <TextBox.InputBindings>
+                    <KeyBinding Key="Down" Command="{Binding KeyCommand}" CommandParameter="Down,2" />
+                    <KeyBinding Key="Up" Command="{Binding KeyCommand}" CommandParameter="Up,2" />
+                    <KeyBinding Key="Enter" Command="{Binding KeyCommand}" CommandParameter="InputEnter,2" />
+                </TextBox.InputBindings>
+            </TextBox>
+            <!--<Button x:Name="BtnShowCityList" Command="{Binding KeyCommand}" CommandParameter="ShowList,2" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource ButtonStyle_TextBoxSearch_Line}" VerticalAlignment="Top" Margin="0,8,0,0">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="GotFocus">
+                        <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus,2" />
+                    </i:EventTrigger>
+                    <i:EventTrigger EventName="LostFocus">
+                        <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_LostFocus,2" />
+                    </i:EventTrigger>
+
+                </i:Interaction.Triggers>
+            </Button>-->
+
+
+            <Popup Placement="Bottom" PopupAnimation="Slide" IsOpen="{Binding IsPopupCityList, Mode=OneWay}" PlacementTarget="{Binding ElementName=InputCityText}" IsEnabled="{Binding wIsEnabled}" >
+                <Border BorderThickness="0,0,0,1" BorderBrush="Black" Margin="0,-1,0,0">
+                    <b:ListBoxEx MaxHeight="300" 
+                                 MinWidth="140" 
+                                 ItemsSource="{Binding CityDataLst}" 
+                                 SelectedIndex="{Binding CityDataIndex}" 
+                                 SelectedItem="{Binding SelectedCity}" 
+                                 Style="{StaticResource ListBoxStyle_Vertical}"
+                                 ItemContainerStyle="{StaticResource ListBoxItemStyle}">
+
+                        <i:Interaction.Behaviors>
+                            <Behaviors:ScrollIntoViewForListBox />
+                        </i:Interaction.Behaviors>
+
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged">
+                                <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" />
+                            </i:EventTrigger>
+                            <i:EventTrigger EventName="MouseDoubleClick">
+                                <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Enter,2" />
+                            </i:EventTrigger>
+
+                            <i:EventTrigger EventName="GotFocus">
+                                <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Lst_GotFocus,2" />
+                            </i:EventTrigger>
+                            <i:EventTrigger EventName="LostFocus">
+                                <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Lst_LostFocus,2" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <b:ListBoxEx.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding KeyCommand}" CommandParameter="Enter,2" />
+                        </b:ListBoxEx.InputBindings>
+
+                        <b:ListBoxEx.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" >
+                                    <TextBlock Margin="5" Text="{Binding wCName}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </b:ListBoxEx.ItemTemplate>
+                    </b:ListBoxEx>
+                </Border>
+            </Popup>
+
+            <!--County-->
+            <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wArrowLabel}" Margin="2,0,5,0" MinWidth="30"/>
+            <TextBox x:Name="InputCountyText" MinWidth="120" TextWrapping="NoWrap" Text="{Binding wCountyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource TextBoxStyle}" VerticalAlignment="Top">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="GotFocus">
+                        <i:InvokeCommandAction Command="{Binding TextFocusCommand}" CommandParameter="3"/>
+                    </i:EventTrigger>
+                    <i:EventTrigger EventName="LostFocus">
+                        <i:InvokeCommandAction Command="{Binding TextLostFocusCommand}" CommandParameter="3"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <i:Interaction.Behaviors>
+                    <sc:TextBoxTouchBehavior />
+                </i:Interaction.Behaviors>
+                <TextBox.InputBindings>
+                    <KeyBinding Key="Down" Command="{Binding KeyCommand}" CommandParameter="Down,3" />
+                    <KeyBinding Key="Up" Command="{Binding KeyCommand}" CommandParameter="Up,3" />
+                    <KeyBinding Key="Enter" Command="{Binding KeyCommand}" CommandParameter="InputEnter,3" />
+                </TextBox.InputBindings>
+            </TextBox>
+            <!--<Button x:Name="BtnShowCoutyList" Command="{Binding KeyCommand}" CommandParameter="ShowList,3" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource ButtonStyle_TextBoxSearch_Line}" VerticalAlignment="Top" Margin="0,8,0,0">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="GotFocus">
+                        <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus,3" />
+                    </i:EventTrigger>
+
+                    <i:EventTrigger EventName="LostFocus">
+                        <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_LostFocus,3" />
+                    </i:EventTrigger>
+
+                </i:Interaction.Triggers>
+            </Button>-->
+
+
+            <Popup Placement="Bottom" PopupAnimation="Slide" IsOpen="{Binding IsPopupCountyList, Mode=OneWay}" PlacementTarget="{Binding ElementName=InputCountyText}" IsEnabled="{Binding wIsEnabled}" >
+                <Border BorderThickness="0,0,0,1" BorderBrush="Black" Margin="0,-1,0,0">
+                    <b:ListBoxEx MaxHeight="300" 
+                                 MinWidth="140" 
+                                 ItemsSource="{Binding CountyDataLst}" 
+                                 SelectedIndex="{Binding CountyDataIndex}" 
+                                 SelectedItem="{Binding SelectedCounty}" 
+                                 Style="{StaticResource ListBoxStyle_Vertical}"
+                                 ItemContainerStyle="{StaticResource ListBoxItemStyle}">
+
+                        <i:Interaction.Behaviors>
+                            <Behaviors:ScrollIntoViewForListBox />
+                        </i:Interaction.Behaviors>
+
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged">
+                                <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" />
+                            </i:EventTrigger>
+                            <i:EventTrigger EventName="MouseDoubleClick">
+                                <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Enter,3" />
+                            </i:EventTrigger>
+
+                            <i:EventTrigger EventName="GotFocus">
+                                <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Lst_GotFocus,3" />
+                            </i:EventTrigger>
+                            <i:EventTrigger EventName="LostFocus">
+                                <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Lst_LostFocus,3" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <b:ListBoxEx.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding KeyCommand}" CommandParameter="Enter,3" />
+                        </b:ListBoxEx.InputBindings>
+
+                        <b:ListBoxEx.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" >
+                                    <TextBlock Margin="5" Text="{Binding wCName}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </b:ListBoxEx.ItemTemplate>
+                    </b:ListBoxEx>
+                </Border>
+            </Popup>
+
+        </StackPanel>
+        
+        
+       
+    </StackPanel>
+</local:BaseCore>

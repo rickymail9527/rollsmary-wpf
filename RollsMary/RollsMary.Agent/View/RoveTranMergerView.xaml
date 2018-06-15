@@ -1,0 +1,203 @@
+﻿<local:BaseCore x:Class="RollsMary.Agent.View.RoveTranMergerView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        mc:Ignorable="d ignore">
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <Style x:Key="flatButton" TargetType="Button">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}">
+                                <ContentPresenter />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="Blue" />
+                <Setter Property="Cursor" Value="Hand" />
+            </Style>
+        </DockPanel.Resources>
+
+        <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.txtRoveTranMerger}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+        <StackPanel DockPanel.Dock="Top">
+            <local:SearchPanelView   DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        </StackPanel>
+
+        <AdornerDecorator DockPanel.Dock="Bottom">
+            <StackPanel Height="300">
+                <!--<uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right" ></uc:UcPagerView>-->
+                <b:ListViewEx x:Name="lvToMergeLst"  ItemsSource="{Binding ToMergeRoveData}"
+                              SelectionMode="Single" Tag="ToMergeRoveData"                           
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvToMergeLst}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Command="{Binding Path=DataContext.removeTran, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                        CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.global_chkMaster}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox x:Name="cbCheck" VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding IsMaster, Mode=TwoWay, UpdateSourceTrigger=Explicit}" 
+                                                  Command="{Binding DataContext.ChkCommand,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}">
+                                        </CheckBox>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompName}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wJunket}" DisplayMemberBinding="{Binding wRoomName}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wTransactionDate}" DisplayMemberBinding="{Binding wDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wAgent}" CellTemplate="{StaticResource Template_AgentCode}" b:GridViewSort.PropertyName="wAgentCode" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtCustomer}" DisplayMemberBinding="{Binding wCustCName}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtAgent}" DisplayMemberBinding="{Binding wMembershipNo}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wCountry}" DisplayMemberBinding="{Binding wCountry,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:RoveCountryMappingOptLst.Options}}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wOccupation}" DisplayMemberBinding="{Binding wOccupation}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wSourceOfFund}" DisplayMemberBinding="{Binding wSourceOfFundExt}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wStatus}"  >
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding wStatusStr}">
+                                            <TextBlock.Style>
+                                                <Style>
+                                                    <Style.Triggers>
+                                                        <Trigger Property="TextBlock.Text" Value="已列印">
+                                                            <Setter Property="TextBlock.Foreground" Value="Green"/>
+                                                        </Trigger>
+                                                        <Trigger Property="TextBlock.Text" Value="未列印">
+                                                            <Setter Property="TextBlock.Foreground" Value="Red" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.tBlackList}" DisplayMemberBinding="{Binding wIsBlacklist}"></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wRemark}" DisplayMemberBinding="{Binding wRemark}" Width="300"></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.}" DisplayMemberBinding="{Binding wUpdByName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />-->
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+                <!--<uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>-->
+            </StackPanel>
+        </AdornerDecorator>
+
+        <StackPanel DockPanel.Dock="Bottom">
+            <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+        </StackPanel>
+
+        <AdornerDecorator>
+            <DockPanel>
+
+                <DockPanel.Resources>
+                    <converter:CRMStatusConverter x:Key="StatusConverterKey" />
+                    <converter:CRMDateTimeConverter x:Key="DateTimeConverterKey" />
+                </DockPanel.Resources>
+
+                <!--<uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right" ></uc:UcPagerView>-->
+                <b:ListViewEx x:Name="lvRoveLst"  ItemsSource="{Binding RoveData}"
+                              SelectionMode="Single" Tag="RoveData"                           
+                              ScrollViewer.VerticalScrollBarVisibility="Visible" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                              VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvRoveLst}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Command="{Binding Path=DataContext.addTran, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Add}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompName}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wJunket}" DisplayMemberBinding="{Binding wRoomName}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wTransactionDate}" DisplayMemberBinding="{Binding wDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.wAgent}" CellTemplate="{StaticResource Template_AgentCode}" b:GridViewSort.PropertyName="wAgentCode" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtCustomer}" DisplayMemberBinding="{Binding wCustCName}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtAgent}" DisplayMemberBinding="{Binding wMembershipNo}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wCountry}" DisplayMemberBinding="{Binding wCountry,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:RoveCountryMappingOptLst.Options}}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wOccupation}" DisplayMemberBinding="{Binding wOccupation}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wSourceOfFund}" DisplayMemberBinding="{Binding wSourceOfFundExt}" ></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wStatus}"  >
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding wStatusStr}">
+                                            <TextBlock.Style>
+                                                <Style>
+                                                    <Style.Triggers>
+                                                        <Trigger Property="TextBlock.Text" Value="已列印">
+                                                            <Setter Property="TextBlock.Foreground" Value="Green"/>
+                                                        </Trigger>
+                                                        <Trigger Property="TextBlock.Text" Value="未列印">
+                                                            <Setter Property="TextBlock.Foreground" Value="Red" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.tBlackList}" DisplayMemberBinding="{Binding wIsBlacklist}"></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wRemark}" DisplayMemberBinding="{Binding wRemark}" Width="300"></GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.}" DisplayMemberBinding="{Binding wUpdByName}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" />-->
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </DockPanel>
+        </AdornerDecorator>
+
+        <AdornerDecorator DockPanel.Dock="Bottom">
+            <DockPanel>
+
+                <DockPanel.Resources>
+                    <converter:CRMStatusConverter x:Key="StatusConverterKey" />
+                    <converter:CRMDateTimeConverter x:Key="DateTimeConverterKey" />
+                </DockPanel.Resources>
+
+                <!--<uc:UcPagerView DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right" ></uc:UcPagerView>-->
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
