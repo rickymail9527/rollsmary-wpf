@@ -1897,6 +1897,9 @@ namespace RollsMary.Data.Infos.SMS {
                                 else
                                     ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION.ToString());
 
+                                //OP#18026
+                                ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_VIP + pRt.pLocation.ToUpper());
+
                                 if (pRt.pLocation != "macau")
                                     ManageSMSTypeList.Add("SMS_FOREIGN_FOLLOW");
 
