@@ -25,12 +25,21 @@ namespace SPTest {
         private string CurrentDBResult = "N/A";
         private int LoopCount = 0;
         private int SPCount = 0;
+        private string OldListName = string.Empty;
+        private bool __isSelectedAllCase;
 
         public MainWindow() {
             InitializeComponent();
+            CustomTestList.ItemsSource = new List<GetCustomTestListModel>();
         }
 
-
+        public bool IsSelectedAllCase {
+            get { return __isSelectedAllCase; }
+            set {
+                __isSelectedAllCase = value;
+                CustomTestListInCase.ItemsSource = CustomTestListInCase.ItemsSource.Cast<GetCustomTestListModel>().Select(q => { q.wIsSelected = __isSelectedAllCase; return q; }).ToList();
+            }
+        }
 
         private void Run_Click(object sender, RoutedEventArgs e) {
 
@@ -497,6 +506,248 @@ namespace SPTest {
             UpdateLogText.Focus();
             UpdateLogText.CaretIndex = UpdateLogText.Text.Length;
             UpdateLogText.ScrollToEnd();
+        }
+
+        private void Search_List_Click(object sender, RoutedEventArgs e) {
+            search_list_btn.IsEnabled = false;
+            save_list_btn.IsEnabled = false;
+
+            if (string.IsNullOrEmpty(list_name.Text) || string.IsNullOrWhiteSpace(list_name.Text)) {
+                MessageBox.Show("Please input List Name.");
+                return;
+            } else {
+                CustomTestList.ItemsSource = GetCustomTestList(list_name.Text);
+
+                OldListName = list_name.Text;
+            }
+
+            search_list_btn.IsEnabled = true;
+            save_list_btn.IsEnabled = true;
+        }
+
+        private void Save_List_Click(object sender, RoutedEventArgs e) {
+            search_list_btn.IsEnabled = false;
+            save_list_btn.IsEnabled = false;
+
+            if (string.IsNullOrEmpty(list_name.Text) || string.IsNullOrWhiteSpace(list_name.Text)) {
+                MessageBox.Show("Please input List Name.");
+                return;
+            } else {
+                List<GetCustomTestListModel> _lstCustomTestList = CustomTestList.ItemsSource.Cast<GetCustomTestListModel>().ToList();
+
+                _lstCustomTestList.Select(q => {
+                    q.RowID = (OldListName != list_name.Text) ? 0 : q.RowID ?? 0;
+                    q.wListName = list_name.Text;
+                    q.RecordState = (q.RowID == null || q.RowID == 0 || OldListName != list_name.Text) ? 'I' : 'U';
+                    return q;
+                }).ToList();
+
+                if (_lstCustomTestList != null && _lstCustomTestList.Count() > 0) {
+                    SetCustomTestList(_lstCustomTestList);
+                    CustomTestList.ItemsSource = GetCustomTestList(list_name.Text);
+                    OldListName = list_name.Text;
+                }
+            }
+
+            search_list_btn.IsEnabled = true;
+            save_list_btn.IsEnabled = true;
+        }
+
+        private List<GetCustomTestListModel> GetCustomTestList(string pListName) {
+            List<GetCustomTestListModel> _rtn = new List<GetCustomTestListModel>();
+
+            try {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand("dbo.GetCustomTestList", con)) {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@pListName", pListName);
+
+                    var reader = cmd.ExecuteReader();
+
+                    while (reader.Read()) {
+                        var _m = new GetCustomTestListModel();
+
+                        _m.RowID = reader.IsDBNull(0) ? 0 : reader.GetFieldValue<long>(0);
+                        _m.wListName = reader.IsDBNull(1) ? null : reader.GetFieldValue<string>(1);
+                        _m.wOperateName = reader.IsDBNull(2) ? null : reader.GetFieldValue<string>(2);
+                        _m.wSPName = reader.IsDBNull(3) ? null : reader.GetFieldValue<string>(3);
+                        _m.wNewSPName = reader.IsDBNull(4) ? null : reader.GetFieldValue<string>(4);
+
+                        _rtn.Add(_m);
+                    }
+
+                    reader.Close();
+                }
+                con.Close();
+            } catch (Exception) {
+                throw;
+            }
+
+            return _rtn;
+        }
+
+        private void SetCustomTestList(List<GetCustomTestListModel> pLst) {
+            try {
+                string _pXMLStr = Transform.ToXML<GetCustomTestListModel>(pLst).InnerXml;
+
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand("dbo.SetCustomTestList", con)) {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@pXML", _pXMLStr);
+
+                    SqlParameter errCode = new SqlParameter();
+                    errCode.ParameterName = "@pErrCode";
+                    errCode.SqlDbType = SqlDbType.Int;
+                    errCode.Direction = ParameterDirection.Output;
+                    cmd.Parameters.Add(errCode);
+
+                    SqlParameter errMsg = new SqlParameter();
+                    errMsg.ParameterName = "@pErrMsg";
+                    errMsg.SqlDbType = SqlDbType.NVarChar;
+                    errMsg.Direction = ParameterDirection.Output;
+                    errMsg.Size = 200;
+                    cmd.Parameters.Add(errMsg);
+
+                    cmd.ExecuteNonQuery();
+
+                    if (!string.IsNullOrEmpty(errMsg.Value.ToString()) || errCode.Value.ToDouble() > 0) {
+                        throw new Exception(errMsg.Value.ToString());
+                    }
+
+                }
+                con.Close();
+            } catch (Exception) {
+                throw;
+            }
+        }
+
+        private void Search_List_In_Case_Click(object sender, RoutedEventArgs e) {
+            search_list_in_case_btn.IsEnabled = false;
+            save_case_in_case_btn.IsEnabled = false;
+
+            if (string.IsNullOrEmpty(list_name_in_case.Text) || string.IsNullOrWhiteSpace(list_name_in_case.Text)) {
+                MessageBox.Show("Please input List Name in Tab Case.");
+                return;
+            } else {
+                List<GetCustomTestListModel> _lst = GetCustomTestList(list_name_in_case.Text);
+                _lst.Select(q => { q.wIsSelected = false; return q; }).ToList();
+
+                CustomTestListInCase.ItemsSource = _lst;
+            }
+
+            search_list_in_case_btn.IsEnabled = true;
+            save_case_in_case_btn.IsEnabled = true;
+        }
+
+        private void Save_Case_In_Case_Click(object sender, RoutedEventArgs e) {
+            List<GetCustomTestListModel> _lst = new List<GetCustomTestListModel>();
+            List<SetCustomTestCaseModel> _lstCase = new List<SetCustomTestCaseModel>();
+            int _noParams = 0;
+
+            CaseResultStack.Visibility = Visibility.Collapsed;
+            if (string.IsNullOrEmpty(case_name_in_case.Text) || string.IsNullOrWhiteSpace(case_name_in_case.Text)) {
+                MessageBox.Show("Please input Case Name in Tab Case.");
+                return;
+            } else if (string.IsNullOrEmpty(no_param_in_case.Text) || !int.TryParse(no_param_in_case.Text, out _noParams)) {
+                MessageBox.Show("Please input a valid number in Number of parameter.");
+                return;
+            } else {
+                _lst = CustomTestListInCase.ItemsSource.Cast<GetCustomTestListModel>().ToList();
+
+                _lst.RemoveAll(q => q.wIsSelected == false);
+
+                if (_lst != null && _lst.Count() > 0) {
+                    _lst.ForEach(q => _lstCase.Add(new SetCustomTestCaseModel() {
+                        RowID = 0,
+                        wRefRID = q.RowID,
+                        wCaseName = case_name_in_case.Text,
+                        wParams = string.Empty,
+                        RecordState = 'I'
+                    }));
+
+                    SetCustomTestCase(_lstCase, log_from.Text, log_to.Text, _noParams);
+                    CustomTestCase.ItemsSource = GetCustomTestCase(case_name_in_case.Text);
+                    CaseResultStack.Visibility = Visibility.Visible;
+                }
+            }
+        }
+
+        private void SetCustomTestCase(List<SetCustomTestCaseModel> pLst, string pLogFrom, string pLogTo, int pNoParams) {
+            try {
+                string _pXMLStr = Transform.ToXML<SetCustomTestCaseModel>(pLst).InnerXml;
+
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand("dbo.SetCustomTestCase", con)) {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@pXML", _pXMLStr);
+                    cmd.Parameters.AddWithValue("@pLogFrom", pLogFrom);
+                    cmd.Parameters.AddWithValue("@pLogTo", pLogTo);
+                    cmd.Parameters.AddWithValue("@pNoParams", pNoParams);
+
+                    SqlParameter errCode = new SqlParameter();
+                    errCode.ParameterName = "@pErrCode";
+                    errCode.SqlDbType = SqlDbType.Int;
+                    errCode.Direction = ParameterDirection.Output;
+                    cmd.Parameters.Add(errCode);
+
+                    SqlParameter errMsg = new SqlParameter();
+                    errMsg.ParameterName = "@pErrMsg";
+                    errMsg.SqlDbType = SqlDbType.NVarChar;
+                    errMsg.Direction = ParameterDirection.Output;
+                    errMsg.Size = 200;
+                    cmd.Parameters.Add(errMsg);
+
+                    cmd.ExecuteNonQuery();
+
+                    if (!string.IsNullOrEmpty(errMsg.Value.ToString()) || errCode.Value.ToDouble() > 0) {
+                        throw new Exception(errMsg.Value.ToString());
+                    }
+
+                }
+                con.Close();
+            } catch (Exception) {
+                throw;
+            }
+        }
+
+        private List<GetCustomTestCaseModel> GetCustomTestCase(string pCaseName) {
+            List<GetCustomTestCaseModel> _rtn = new List<GetCustomTestCaseModel>();
+
+            try {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand("dbo.GetCustomTestCase", con)) {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@pCaseName", pCaseName);
+
+                    var reader = cmd.ExecuteReader();
+
+                    while (reader.Read()) {
+                        var _m = new GetCustomTestCaseModel();
+
+                        _m.RowID = reader.IsDBNull(0) ? 0 : reader.GetFieldValue<long>(0);
+                        _m.wRefRID = reader.IsDBNull(1) ? 0 : reader.GetFieldValue<long>(1);
+                        _m.wCaseName = reader.IsDBNull(2) ? null : reader.GetFieldValue<string>(2);
+                        _m.wParams = reader.IsDBNull(3) ? null : reader.GetFieldValue<string>(3);
+                        _m.wListName = reader.IsDBNull(4) ? null : reader.GetFieldValue<string>(4);
+                        _m.wOperateName = reader.IsDBNull(5) ? null : reader.GetFieldValue<string>(5);
+                        _m.wSPName = reader.IsDBNull(6) ? null : reader.GetFieldValue<string>(6);
+                        _m.wNewSPName = reader.IsDBNull(7) ? null : reader.GetFieldValue<string>(7);
+
+                        _rtn.Add(_m);
+                    }
+
+                    reader.Close();
+                }
+                con.Close();
+            } catch (Exception) {
+                throw;
+            }
+
+            return _rtn;
         }
     }
 }

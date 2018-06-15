@@ -77,6 +77,9 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Models\GetCustomTestCaseModel.cs" />
+    <Compile Include="Models\SetCustomTestCaseModel.cs" />
+    <Compile Include="Models\GetCustomTestListModel.cs" />
     <Compile Include="Models\GetUnitTestModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
