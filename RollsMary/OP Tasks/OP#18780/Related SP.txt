@@ -1,0 +1,2 @@
+[spq].[GetAgentSummary_PitPad]
+[spq].[GetAgentSummary_AgentAuth_PitPad]

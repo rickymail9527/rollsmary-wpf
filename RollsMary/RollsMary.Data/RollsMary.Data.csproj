@@ -2160,6 +2160,11 @@
     <Compile Include="RequestModels\PitPad\CheckCustWinLossSeatRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByAgentCodeUCRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByKeyRt.cs" />
+    <Compile Include="RequestModels\PitPad\GetAgentFollowRt.cs" />
+    <Compile Include="RequestModels\PitPad\GetAgentIdentityLstRt.cs" />
+    <Compile Include="RequestModels\PitPad\GetAgentRelation_DisplayRt.cs" />
+    <Compile Include="RequestModels\PitPad\GetAgentSummary_AgentAuth_PitPadRt.cs" />
+    <Compile Include="RequestModels\PitPad\GetAgentSummary_PitPadRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentTypeRatioRt.cs" />
     <Compile Include="RequestModels\PitPad\GetBPlayTranAgentRt.cs" />
     <Compile Include="RequestModels\PitPad\GetBPlayTranDtlRt.cs" />
@@ -2210,6 +2215,7 @@
     <Compile Include="RequestModels\PitPad\SetRemarkRt.cs" />
     <Compile Include="RequestModels\PitPad\SetUserEnquiryLogRt.cs" />
     <Compile Include="RequestModels\PitPad\UserLoginRt.cs" />
+    <Compile Include="RequestModels\PitPad\GetAgentFollowDtl_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\Add_ErrorLogRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentAuthByCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentByKeyRt.cs" />

@@ -1211,5 +1211,103 @@ namespace RollsMary.Wcf.Services {
 
         #endregion
 
+        public GetAgentSummary_PitPadRp GetAgentSummary_PitPad(GetAgentSummary_PitPadRt pRt) {
+            GetAgentSummary_PitPadRp _rp = new GetAgentSummary_PitPadRp();
+
+            string _msg = String.Empty;
+
+            try {
+                PitPadInfo _info = new PitPadInfo();
+                _rp.wData = _info.GetAgentSummary_PitPad(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentSummary_AgentAuth_PitPadRp GetAgentSummary_AgentAuth_PitPad(GetAgentSummary_AgentAuth_PitPadRt pRt) {
+            GetAgentSummary_AgentAuth_PitPadRp _rp = new GetAgentSummary_AgentAuth_PitPadRp();
+
+            string _msg = String.Empty;
+
+            try {
+                PitPadInfo _info = new PitPadInfo();
+                _rp.wLst = _info.GetAgentSummary_AgentAuth_PitPad(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentIdentityLstRp GetAgentIdentityLst(GetAgentIdentityLstRt pRt) {
+            GetAgentIdentityLstRp _rp = new GetAgentIdentityLstRp();
+
+            string _msg = String.Empty;
+
+            try {
+                PitPadInfo _info = new PitPadInfo();
+                _rp.wLst = _info.GetAgentIdentityLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetAgentFollowRp GetAgentFollow(GetAgentFollowRt pRt) {
+            GetAgentFollowRp _rp = new GetAgentFollowRp();
+
+            string _msg = String.Empty;
+
+            try {
+                PitPadInfo _info = new PitPadInfo();
+                _rp.wLst = _info.GetAgentFollow(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetAgentFollowDtl_ByAgentCodeInRp GetAgentFollowDtl_ByAgentCodeIn(GetAgentFollowDtl_ByAgentCodeInRt pRt) {
+            GetAgentFollowDtl_ByAgentCodeInRp _rp = new GetAgentFollowDtl_ByAgentCodeInRp();
+
+            string _msg = String.Empty;
+
+            try {
+                PitPadInfo _info = new PitPadInfo();
+                _rp.wLst = _info.GetAgentFollowDtl_ByAgentCodeIn(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetAgentRelation_DisplayRp GetAgentRelation_Display(GetAgentRelation_DisplayRt pRt) {
+            GetAgentRelation_DisplayRp _rp = new GetAgentRelation_DisplayRp();
+
+            string _msg = String.Empty;
+
+            try {
+                PitPadInfo _info = new PitPadInfo();
+                _rp.wLst = _info.GetAgentRelation_Display(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }

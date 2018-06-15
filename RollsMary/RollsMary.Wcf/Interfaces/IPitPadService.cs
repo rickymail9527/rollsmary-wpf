@@ -305,5 +305,35 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetRoleFunctionList")]
         GetRoleFunctionList_ByTypeRp GetRoleFunctionList(GetRoleFunctionList_ByTypeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummary_PitPad")]
+        GetAgentSummary_PitPadRp GetAgentSummary_PitPad(GetAgentSummary_PitPadRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummary_AgentAuth_PitPad")]
+        GetAgentSummary_AgentAuth_PitPadRp GetAgentSummary_AgentAuth_PitPad(GetAgentSummary_AgentAuth_PitPadRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentIdentityLst")]
+        GetAgentIdentityLstRp GetAgentIdentityLst(GetAgentIdentityLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollow")]
+        GetAgentFollowRp GetAgentFollow(GetAgentFollowRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowDtl_ByAgentCodeIn")]
+        GetAgentFollowDtl_ByAgentCodeInRp GetAgentFollowDtl_ByAgentCodeIn(GetAgentFollowDtl_ByAgentCodeInRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentRelation_Display")]
+        GetAgentRelation_DisplayRp GetAgentRelation_Display(GetAgentRelation_DisplayRt pRt);
     }
 }

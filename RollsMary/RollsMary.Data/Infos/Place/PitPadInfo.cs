@@ -1333,5 +1333,110 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+        public List<GetAgentSummary_AgentAuth_PitPadResult> GetAgentSummary_AgentAuth_PitPad(GetAgentSummary_AgentAuth_PitPadRt pRt, ref string pMsg) {
+            List<GetAgentSummary_AgentAuth_PitPadResult> _rtnList = new List<GetAgentSummary_AgentAuth_PitPadResult>();
+
+            try {
+                using (Place_PitPadDataContext _dc = new Place_PitPadDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentSummary_AgentAuth_PitPad(pRt.pAgentCodeIn, pRt.pType).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentAuthByCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetAgentFollowResult> GetAgentFollow(GetAgentFollowRt pRt, ref string pMsg) {
+            List<GetAgentFollowResult> _rtnList = null;
+            try {
+                using (Place_PitPadDataContext _dc = new Place_PitPadDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentFollow(pRt.pAgentCodeIn, pRt.pDeptRid, pRt.pLineGrp, pRt.pStatus, pRt.bPageNum, pRt.bPageSize).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAgentFollowDtl_ByAgentCodeInResult> GetAgentFollowDtl_ByAgentCodeIn(GetAgentFollowDtl_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetAgentFollowDtl_ByAgentCodeInResult> _rtnList = null;
+            try {
+                using (Place_PitPadDataContext _dc = new Place_PitPadDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentFollowDtl_ByAgentCodeIn(pRt.pAgentCodeIn, pRt.pStatus).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentFollowDtl_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAgentIdentityLstResult> GetAgentIdentityLst(GetAgentIdentityLstRt pRt, ref string pMsg) {
+            try {
+                List<GetAgentIdentityLstResult> _rtnList = new List<GetAgentIdentityLstResult>();
+
+                using (Place_PitPadDataContext _dc = new Place_PitPadDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentIdentityLst(pRt.pAgentCodeIn, pRt.pDeptRid).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetAgentSummary_PitPadResult GetAgentSummary_PitPad(GetAgentSummary_PitPadRt pRt, ref string pMsg) {
+            GetAgentSummary_PitPadResult _rtn = null;
+
+            try {
+                using (Place_PitPadDataContext _dc = new Place_PitPadDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetAgentSummary_PitPad(pRt.bCageCodeIn, pRt.pAgentCode, pRt.pAgentCodeIn).FirstOrDefault();
+
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAgentRelation_DisplayResult> GetAgentRelation_Display(GetAgentRelation_DisplayRt pRt, ref string pMsg) {
+            List<GetAgentRelation_DisplayResult> _rtn = null;
+
+            try {
+                using (Place_PitPadDataContext _dc = new Place_PitPadDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetAgentRelation_Display(pRt.pAgentCodeIn, pRt.pOtherAgent).ToList();
+
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
     }
 }
