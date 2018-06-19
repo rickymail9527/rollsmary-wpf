@@ -2642,20 +2642,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetRptMembershipComplexResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMonthlyIntDtlSum")]
-		public ISingleResult<GetRptMonthlyIntDtlSumResult> GetRptMonthlyIntDtlSum([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp);
-			return ((ISingleResult<GetRptMonthlyIntDtlSumResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptPointTransfer")]
-		public ISingleResult<GetRptPointTransferResult> GetRptPointTransfer([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp);
-			return ((ISingleResult<GetRptPointTransferResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDContactNotes")]
 		public ISingleResult<GetRptMDContactNotesResult> GetRptMDContactNotes([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pCompNoXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pCageXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp)
 		{
@@ -2970,6 +2956,20 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pLineGrp, pPlaceExcludeLineGrp, pLocation, pLocationGrp, pDate, pCurrCode);
 			return ((ISingleResult<GetRptPlaceCustResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptPointTransfer")]
+		public ISingleResult<GetRptPointTransferResult> GetRptPointTransfer([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp);
+			return ((ISingleResult<GetRptPointTransferResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMonthlyIntDtlSum")]
+		public ISingleResult<GetRptMonthlyIntDtlSumResult> GetRptMonthlyIntDtlSum([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp);
+			return ((ISingleResult<GetRptMonthlyIntDtlSumResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -151003,2578 +151003,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
-	public partial class GetRptMonthlyIntDtlSumResult
-	{
-		
-		private System.Nullable<int> _wRowNum;
-		
-		private System.Nullable<int> _wIsTotal;
-		
-		private string _wType;
-		
-		private string _wAgentCodeIn;
-		
-		private string _wAgentCName;
-		
-		private string _wAgentNo;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_PHP;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_TWD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_PHP;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_TWD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_PHP;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_TWD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_PHP;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_TWD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_PHP;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_TWD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_MacauToManila_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_MacauToManila_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_MacauToVietnam_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_MacauToVietnam_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_MacauToAustralia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_MacauToAustralia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_MacauToKorea_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_MacauToKorea_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_MacauToCambodia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_MacauToCambodia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToMacau_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToMacau_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToManila_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToManila_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToAustralia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToAustralia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToKorea_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToKorea_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToCambodia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToCambodia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToMacau_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToMacau_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToManila_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToManila_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToVietnam_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToVietnam_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToKorea_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToKorea_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToCambodia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToCambodia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToMacau_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToMacau_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToMacau_Point_USD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToManila_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToManila_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToManila_Point_USD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToVietnam_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToVietnam_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToVietnam_Point_USD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToAustralia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToAustralia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToAustralia_Point_USD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToKorea_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToKorea_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToKorea_Point_USD;
-		
-		public GetRptMonthlyIntDtlSumResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRowNum", DbType="Int")]
-		public System.Nullable<int> wRowNum
-		{
-			get
-			{
-				return this._wRowNum;
-			}
-			set
-			{
-				if ((this._wRowNum != value))
-				{
-					this._wRowNum = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTotal", DbType="Int")]
-		public System.Nullable<int> wIsTotal
-		{
-			get
-			{
-				return this._wIsTotal;
-			}
-			set
-			{
-				if ((this._wIsTotal != value))
-				{
-					this._wIsTotal = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(1)")]
-		public string wType
-		{
-			get
-			{
-				return this._wType;
-			}
-			set
-			{
-				if ((this._wType != value))
-				{
-					this._wType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
-		public string wAgentCName
-		{
-			get
-			{
-				return this._wAgentCName;
-			}
-			set
-			{
-				if ((this._wAgentCName != value))
-				{
-					this._wAgentCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentNo", DbType="NVarChar(20)")]
-		public string wAgentNo
-		{
-			get
-			{
-				return this._wAgentNo;
-			}
-			set
-			{
-				if ((this._wAgentNo != value))
-				{
-					this._wAgentNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_ManilaToMacau_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToMacau_Point_HKD != value))
-				{
-					this._wRpt_ManilaToMacau_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_PHP", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_PHP
-		{
-			get
-			{
-				return this._wRpt_ManilaToMacau_Point_PHP;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToMacau_Point_PHP != value))
-				{
-					this._wRpt_ManilaToMacau_Point_PHP = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_TWD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_TWD
-		{
-			get
-			{
-				return this._wRpt_ManilaToMacau_Point_TWD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToMacau_Point_TWD != value))
-				{
-					this._wRpt_ManilaToMacau_Point_TWD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_ManilaToMacau_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToMacau_Point_CNY != value))
-				{
-					this._wRpt_ManilaToMacau_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToViet_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_ManilaToViet_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToViet_Point_HKD != value))
-				{
-					this._wRpt_ManilaToViet_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_PHP", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToViet_Point_PHP
-		{
-			get
-			{
-				return this._wRpt_ManilaToViet_Point_PHP;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToViet_Point_PHP != value))
-				{
-					this._wRpt_ManilaToViet_Point_PHP = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_TWD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToViet_Point_TWD
-		{
-			get
-			{
-				return this._wRpt_ManilaToViet_Point_TWD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToViet_Point_TWD != value))
-				{
-					this._wRpt_ManilaToViet_Point_TWD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToViet_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_ManilaToViet_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToViet_Point_CNY != value))
-				{
-					this._wRpt_ManilaToViet_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_ManilaToAustralia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToAustralia_Point_HKD != value))
-				{
-					this._wRpt_ManilaToAustralia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_PHP", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_PHP
-		{
-			get
-			{
-				return this._wRpt_ManilaToAustralia_Point_PHP;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToAustralia_Point_PHP != value))
-				{
-					this._wRpt_ManilaToAustralia_Point_PHP = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_TWD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_TWD
-		{
-			get
-			{
-				return this._wRpt_ManilaToAustralia_Point_TWD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToAustralia_Point_TWD != value))
-				{
-					this._wRpt_ManilaToAustralia_Point_TWD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_ManilaToAustralia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToAustralia_Point_CNY != value))
-				{
-					this._wRpt_ManilaToAustralia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_ManilaToKorea_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToKorea_Point_HKD != value))
-				{
-					this._wRpt_ManilaToKorea_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_PHP", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_PHP
-		{
-			get
-			{
-				return this._wRpt_ManilaToKorea_Point_PHP;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToKorea_Point_PHP != value))
-				{
-					this._wRpt_ManilaToKorea_Point_PHP = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_TWD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_TWD
-		{
-			get
-			{
-				return this._wRpt_ManilaToKorea_Point_TWD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToKorea_Point_TWD != value))
-				{
-					this._wRpt_ManilaToKorea_Point_TWD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_ManilaToKorea_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToKorea_Point_CNY != value))
-				{
-					this._wRpt_ManilaToKorea_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_ManilaToCambodia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToCambodia_Point_HKD != value))
-				{
-					this._wRpt_ManilaToCambodia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_PHP", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_PHP
-		{
-			get
-			{
-				return this._wRpt_ManilaToCambodia_Point_PHP;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToCambodia_Point_PHP != value))
-				{
-					this._wRpt_ManilaToCambodia_Point_PHP = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_TWD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_TWD
-		{
-			get
-			{
-				return this._wRpt_ManilaToCambodia_Point_TWD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToCambodia_Point_TWD != value))
-				{
-					this._wRpt_ManilaToCambodia_Point_TWD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_ManilaToCambodia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToCambodia_Point_CNY != value))
-				{
-					this._wRpt_ManilaToCambodia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToManila_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToManila_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_MacauToManila_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToManila_Point_HKD != value))
-				{
-					this._wRpt_MacauToManila_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToManila_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToManila_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_MacauToManila_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToManila_Point_CNY != value))
-				{
-					this._wRpt_MacauToManila_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToVietnam_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToVietnam_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_MacauToVietnam_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToVietnam_Point_HKD != value))
-				{
-					this._wRpt_MacauToVietnam_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToVietnam_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToVietnam_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_MacauToVietnam_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToVietnam_Point_CNY != value))
-				{
-					this._wRpt_MacauToVietnam_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToAustralia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToAustralia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_MacauToAustralia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToAustralia_Point_HKD != value))
-				{
-					this._wRpt_MacauToAustralia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToAustralia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToAustralia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_MacauToAustralia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToAustralia_Point_CNY != value))
-				{
-					this._wRpt_MacauToAustralia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToKorea_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToKorea_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_MacauToKorea_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToKorea_Point_HKD != value))
-				{
-					this._wRpt_MacauToKorea_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToKorea_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToKorea_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_MacauToKorea_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToKorea_Point_CNY != value))
-				{
-					this._wRpt_MacauToKorea_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToCambodia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToCambodia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_MacauToCambodia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToCambodia_Point_HKD != value))
-				{
-					this._wRpt_MacauToCambodia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToCambodia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToCambodia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_MacauToCambodia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToCambodia_Point_CNY != value))
-				{
-					this._wRpt_MacauToCambodia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToMacau_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToMacau_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_VietnamToMacau_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToMacau_Point_HKD != value))
-				{
-					this._wRpt_VietnamToMacau_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToMacau_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToMacau_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_VietnamToMacau_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToMacau_Point_CNY != value))
-				{
-					this._wRpt_VietnamToMacau_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToManila_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToManila_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_VietnamToManila_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToManila_Point_HKD != value))
-				{
-					this._wRpt_VietnamToManila_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToManila_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToManila_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_VietnamToManila_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToManila_Point_CNY != value))
-				{
-					this._wRpt_VietnamToManila_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToAustralia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToAustralia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_VietnamToAustralia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToAustralia_Point_HKD != value))
-				{
-					this._wRpt_VietnamToAustralia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToAustralia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToAustralia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_VietnamToAustralia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToAustralia_Point_CNY != value))
-				{
-					this._wRpt_VietnamToAustralia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToKorea_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToKorea_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_VietnamToKorea_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToKorea_Point_HKD != value))
-				{
-					this._wRpt_VietnamToKorea_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToKorea_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToKorea_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_VietnamToKorea_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToKorea_Point_CNY != value))
-				{
-					this._wRpt_VietnamToKorea_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToCambodia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToCambodia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_VietnamToCambodia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToCambodia_Point_HKD != value))
-				{
-					this._wRpt_VietnamToCambodia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToCambodia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToCambodia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_VietnamToCambodia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToCambodia_Point_CNY != value))
-				{
-					this._wRpt_VietnamToCambodia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToMacau_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToMacau_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_AustraliaToMacau_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToMacau_Point_HKD != value))
-				{
-					this._wRpt_AustraliaToMacau_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToMacau_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToMacau_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_AustraliaToMacau_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToMacau_Point_CNY != value))
-				{
-					this._wRpt_AustraliaToMacau_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToManila_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToManila_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_AustraliaToManila_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToManila_Point_HKD != value))
-				{
-					this._wRpt_AustraliaToManila_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToManila_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToManila_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_AustraliaToManila_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToManila_Point_CNY != value))
-				{
-					this._wRpt_AustraliaToManila_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToVietnam_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToVietnam_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_AustraliaToVietnam_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToVietnam_Point_HKD != value))
-				{
-					this._wRpt_AustraliaToVietnam_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToVietnam_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToVietnam_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_AustraliaToVietnam_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToVietnam_Point_CNY != value))
-				{
-					this._wRpt_AustraliaToVietnam_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToKorea_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToKorea_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_AustraliaToKorea_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToKorea_Point_HKD != value))
-				{
-					this._wRpt_AustraliaToKorea_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToKorea_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToKorea_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_AustraliaToKorea_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToKorea_Point_CNY != value))
-				{
-					this._wRpt_AustraliaToKorea_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToCambodia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToCambodia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_AustraliaToCambodia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToCambodia_Point_HKD != value))
-				{
-					this._wRpt_AustraliaToCambodia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToCambodia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToCambodia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_AustraliaToCambodia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToCambodia_Point_CNY != value))
-				{
-					this._wRpt_AustraliaToCambodia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToMacau_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToMacau_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToMacau_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToMacau_Point_HKD != value))
-				{
-					this._wRpt_CambodiaToMacau_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToMacau_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToMacau_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_CambodiaToMacau_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToMacau_Point_CNY != value))
-				{
-					this._wRpt_CambodiaToMacau_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToMacau_Point_USD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToMacau_Point_USD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToMacau_Point_USD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToMacau_Point_USD != value))
-				{
-					this._wRpt_CambodiaToMacau_Point_USD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToManila_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToManila_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToManila_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToManila_Point_HKD != value))
-				{
-					this._wRpt_CambodiaToManila_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToManila_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToManila_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_CambodiaToManila_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToManila_Point_CNY != value))
-				{
-					this._wRpt_CambodiaToManila_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToManila_Point_USD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToManila_Point_USD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToManila_Point_USD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToManila_Point_USD != value))
-				{
-					this._wRpt_CambodiaToManila_Point_USD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToVietnam_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToVietnam_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToVietnam_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToVietnam_Point_HKD != value))
-				{
-					this._wRpt_CambodiaToVietnam_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToVietnam_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToVietnam_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_CambodiaToVietnam_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToVietnam_Point_CNY != value))
-				{
-					this._wRpt_CambodiaToVietnam_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToVietnam_Point_USD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToVietnam_Point_USD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToVietnam_Point_USD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToVietnam_Point_USD != value))
-				{
-					this._wRpt_CambodiaToVietnam_Point_USD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToAustralia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToAustralia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToAustralia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToAustralia_Point_HKD != value))
-				{
-					this._wRpt_CambodiaToAustralia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToAustralia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToAustralia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_CambodiaToAustralia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToAustralia_Point_CNY != value))
-				{
-					this._wRpt_CambodiaToAustralia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToAustralia_Point_USD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToAustralia_Point_USD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToAustralia_Point_USD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToAustralia_Point_USD != value))
-				{
-					this._wRpt_CambodiaToAustralia_Point_USD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToKorea_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToKorea_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToKorea_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToKorea_Point_HKD != value))
-				{
-					this._wRpt_CambodiaToKorea_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToKorea_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToKorea_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_CambodiaToKorea_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToKorea_Point_CNY != value))
-				{
-					this._wRpt_CambodiaToKorea_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToKorea_Point_USD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToKorea_Point_USD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToKorea_Point_USD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToKorea_Point_USD != value))
-				{
-					this._wRpt_CambodiaToKorea_Point_USD = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetRptPointTransferResult
-	{
-		
-		private System.Nullable<int> _wRowNum;
-		
-		private System.Nullable<int> _wIsTotal;
-		
-		private string _wType;
-		
-		private string _wAgentCodeIn;
-		
-		private string _wAgentCName;
-		
-		private string _wAgentNo;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_PHP;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_TWD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_PHP;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_TWD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_PHP;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_TWD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_PHP;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_TWD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_PHP;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_TWD;
-		
-		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_MacauToManila_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_MacauToManila_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_MacauToVietnam_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_MacauToVietnam_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_MacauToAustralia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_MacauToAustralia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_MacauToKorea_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_MacauToKorea_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_MacauToCambodia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_MacauToCambodia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToMacau_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToMacau_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToManila_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToManila_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToAustralia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToAustralia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToKorea_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToKorea_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToCambodia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_VietnamToCambodia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToMacau_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToMacau_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToManila_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToManila_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToVietnam_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToVietnam_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToKorea_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToKorea_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToCambodia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_AustraliaToCambodia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToMacau_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToMacau_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToMacau_Point_USD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToManila_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToManila_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToManila_Point_USD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToVietnam_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToVietnam_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToVietnam_Point_USD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToAustralia_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToAustralia_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToAustralia_Point_USD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToKorea_Point_HKD;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToKorea_Point_CNY;
-		
-		private System.Nullable<decimal> _wRpt_CambodiaToKorea_Point_USD;
-		
-		public GetRptPointTransferResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRowNum", DbType="Int")]
-		public System.Nullable<int> wRowNum
-		{
-			get
-			{
-				return this._wRowNum;
-			}
-			set
-			{
-				if ((this._wRowNum != value))
-				{
-					this._wRowNum = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTotal", DbType="Int")]
-		public System.Nullable<int> wIsTotal
-		{
-			get
-			{
-				return this._wIsTotal;
-			}
-			set
-			{
-				if ((this._wIsTotal != value))
-				{
-					this._wIsTotal = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(1)")]
-		public string wType
-		{
-			get
-			{
-				return this._wType;
-			}
-			set
-			{
-				if ((this._wType != value))
-				{
-					this._wType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
-		public string wAgentCName
-		{
-			get
-			{
-				return this._wAgentCName;
-			}
-			set
-			{
-				if ((this._wAgentCName != value))
-				{
-					this._wAgentCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentNo", DbType="NVarChar(20)")]
-		public string wAgentNo
-		{
-			get
-			{
-				return this._wAgentNo;
-			}
-			set
-			{
-				if ((this._wAgentNo != value))
-				{
-					this._wAgentNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_ManilaToMacau_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToMacau_Point_HKD != value))
-				{
-					this._wRpt_ManilaToMacau_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_PHP", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_PHP
-		{
-			get
-			{
-				return this._wRpt_ManilaToMacau_Point_PHP;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToMacau_Point_PHP != value))
-				{
-					this._wRpt_ManilaToMacau_Point_PHP = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_TWD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_TWD
-		{
-			get
-			{
-				return this._wRpt_ManilaToMacau_Point_TWD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToMacau_Point_TWD != value))
-				{
-					this._wRpt_ManilaToMacau_Point_TWD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_ManilaToMacau_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToMacau_Point_CNY != value))
-				{
-					this._wRpt_ManilaToMacau_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToViet_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_ManilaToViet_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToViet_Point_HKD != value))
-				{
-					this._wRpt_ManilaToViet_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_PHP", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToViet_Point_PHP
-		{
-			get
-			{
-				return this._wRpt_ManilaToViet_Point_PHP;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToViet_Point_PHP != value))
-				{
-					this._wRpt_ManilaToViet_Point_PHP = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_TWD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToViet_Point_TWD
-		{
-			get
-			{
-				return this._wRpt_ManilaToViet_Point_TWD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToViet_Point_TWD != value))
-				{
-					this._wRpt_ManilaToViet_Point_TWD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToViet_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_ManilaToViet_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToViet_Point_CNY != value))
-				{
-					this._wRpt_ManilaToViet_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_ManilaToAustralia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToAustralia_Point_HKD != value))
-				{
-					this._wRpt_ManilaToAustralia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_PHP", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_PHP
-		{
-			get
-			{
-				return this._wRpt_ManilaToAustralia_Point_PHP;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToAustralia_Point_PHP != value))
-				{
-					this._wRpt_ManilaToAustralia_Point_PHP = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_TWD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_TWD
-		{
-			get
-			{
-				return this._wRpt_ManilaToAustralia_Point_TWD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToAustralia_Point_TWD != value))
-				{
-					this._wRpt_ManilaToAustralia_Point_TWD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_ManilaToAustralia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToAustralia_Point_CNY != value))
-				{
-					this._wRpt_ManilaToAustralia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_ManilaToKorea_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToKorea_Point_HKD != value))
-				{
-					this._wRpt_ManilaToKorea_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_PHP", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_PHP
-		{
-			get
-			{
-				return this._wRpt_ManilaToKorea_Point_PHP;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToKorea_Point_PHP != value))
-				{
-					this._wRpt_ManilaToKorea_Point_PHP = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_TWD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_TWD
-		{
-			get
-			{
-				return this._wRpt_ManilaToKorea_Point_TWD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToKorea_Point_TWD != value))
-				{
-					this._wRpt_ManilaToKorea_Point_TWD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_ManilaToKorea_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToKorea_Point_CNY != value))
-				{
-					this._wRpt_ManilaToKorea_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_ManilaToCambodia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToCambodia_Point_HKD != value))
-				{
-					this._wRpt_ManilaToCambodia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_PHP", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_PHP
-		{
-			get
-			{
-				return this._wRpt_ManilaToCambodia_Point_PHP;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToCambodia_Point_PHP != value))
-				{
-					this._wRpt_ManilaToCambodia_Point_PHP = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_TWD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_TWD
-		{
-			get
-			{
-				return this._wRpt_ManilaToCambodia_Point_TWD;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToCambodia_Point_TWD != value))
-				{
-					this._wRpt_ManilaToCambodia_Point_TWD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_ManilaToCambodia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_ManilaToCambodia_Point_CNY != value))
-				{
-					this._wRpt_ManilaToCambodia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToManila_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToManila_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_MacauToManila_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToManila_Point_HKD != value))
-				{
-					this._wRpt_MacauToManila_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToManila_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToManila_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_MacauToManila_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToManila_Point_CNY != value))
-				{
-					this._wRpt_MacauToManila_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToVietnam_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToVietnam_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_MacauToVietnam_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToVietnam_Point_HKD != value))
-				{
-					this._wRpt_MacauToVietnam_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToVietnam_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToVietnam_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_MacauToVietnam_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToVietnam_Point_CNY != value))
-				{
-					this._wRpt_MacauToVietnam_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToAustralia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToAustralia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_MacauToAustralia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToAustralia_Point_HKD != value))
-				{
-					this._wRpt_MacauToAustralia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToAustralia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToAustralia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_MacauToAustralia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToAustralia_Point_CNY != value))
-				{
-					this._wRpt_MacauToAustralia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToKorea_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToKorea_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_MacauToKorea_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToKorea_Point_HKD != value))
-				{
-					this._wRpt_MacauToKorea_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToKorea_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToKorea_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_MacauToKorea_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToKorea_Point_CNY != value))
-				{
-					this._wRpt_MacauToKorea_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToCambodia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToCambodia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_MacauToCambodia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToCambodia_Point_HKD != value))
-				{
-					this._wRpt_MacauToCambodia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToCambodia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_MacauToCambodia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_MacauToCambodia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_MacauToCambodia_Point_CNY != value))
-				{
-					this._wRpt_MacauToCambodia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToMacau_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToMacau_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_VietnamToMacau_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToMacau_Point_HKD != value))
-				{
-					this._wRpt_VietnamToMacau_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToMacau_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToMacau_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_VietnamToMacau_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToMacau_Point_CNY != value))
-				{
-					this._wRpt_VietnamToMacau_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToManila_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToManila_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_VietnamToManila_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToManila_Point_HKD != value))
-				{
-					this._wRpt_VietnamToManila_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToManila_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToManila_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_VietnamToManila_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToManila_Point_CNY != value))
-				{
-					this._wRpt_VietnamToManila_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToAustralia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToAustralia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_VietnamToAustralia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToAustralia_Point_HKD != value))
-				{
-					this._wRpt_VietnamToAustralia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToAustralia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToAustralia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_VietnamToAustralia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToAustralia_Point_CNY != value))
-				{
-					this._wRpt_VietnamToAustralia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToKorea_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToKorea_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_VietnamToKorea_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToKorea_Point_HKD != value))
-				{
-					this._wRpt_VietnamToKorea_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToKorea_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToKorea_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_VietnamToKorea_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToKorea_Point_CNY != value))
-				{
-					this._wRpt_VietnamToKorea_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToCambodia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToCambodia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_VietnamToCambodia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToCambodia_Point_HKD != value))
-				{
-					this._wRpt_VietnamToCambodia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToCambodia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_VietnamToCambodia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_VietnamToCambodia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_VietnamToCambodia_Point_CNY != value))
-				{
-					this._wRpt_VietnamToCambodia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToMacau_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToMacau_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_AustraliaToMacau_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToMacau_Point_HKD != value))
-				{
-					this._wRpt_AustraliaToMacau_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToMacau_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToMacau_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_AustraliaToMacau_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToMacau_Point_CNY != value))
-				{
-					this._wRpt_AustraliaToMacau_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToManila_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToManila_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_AustraliaToManila_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToManila_Point_HKD != value))
-				{
-					this._wRpt_AustraliaToManila_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToManila_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToManila_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_AustraliaToManila_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToManila_Point_CNY != value))
-				{
-					this._wRpt_AustraliaToManila_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToVietnam_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToVietnam_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_AustraliaToVietnam_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToVietnam_Point_HKD != value))
-				{
-					this._wRpt_AustraliaToVietnam_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToVietnam_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToVietnam_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_AustraliaToVietnam_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToVietnam_Point_CNY != value))
-				{
-					this._wRpt_AustraliaToVietnam_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToKorea_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToKorea_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_AustraliaToKorea_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToKorea_Point_HKD != value))
-				{
-					this._wRpt_AustraliaToKorea_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToKorea_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToKorea_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_AustraliaToKorea_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToKorea_Point_CNY != value))
-				{
-					this._wRpt_AustraliaToKorea_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToCambodia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToCambodia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_AustraliaToCambodia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToCambodia_Point_HKD != value))
-				{
-					this._wRpt_AustraliaToCambodia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToCambodia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_AustraliaToCambodia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_AustraliaToCambodia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_AustraliaToCambodia_Point_CNY != value))
-				{
-					this._wRpt_AustraliaToCambodia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToMacau_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToMacau_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToMacau_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToMacau_Point_HKD != value))
-				{
-					this._wRpt_CambodiaToMacau_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToMacau_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToMacau_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_CambodiaToMacau_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToMacau_Point_CNY != value))
-				{
-					this._wRpt_CambodiaToMacau_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToMacau_Point_USD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToMacau_Point_USD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToMacau_Point_USD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToMacau_Point_USD != value))
-				{
-					this._wRpt_CambodiaToMacau_Point_USD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToManila_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToManila_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToManila_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToManila_Point_HKD != value))
-				{
-					this._wRpt_CambodiaToManila_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToManila_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToManila_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_CambodiaToManila_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToManila_Point_CNY != value))
-				{
-					this._wRpt_CambodiaToManila_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToManila_Point_USD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToManila_Point_USD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToManila_Point_USD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToManila_Point_USD != value))
-				{
-					this._wRpt_CambodiaToManila_Point_USD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToVietnam_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToVietnam_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToVietnam_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToVietnam_Point_HKD != value))
-				{
-					this._wRpt_CambodiaToVietnam_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToVietnam_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToVietnam_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_CambodiaToVietnam_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToVietnam_Point_CNY != value))
-				{
-					this._wRpt_CambodiaToVietnam_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToVietnam_Point_USD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToVietnam_Point_USD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToVietnam_Point_USD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToVietnam_Point_USD != value))
-				{
-					this._wRpt_CambodiaToVietnam_Point_USD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToAustralia_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToAustralia_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToAustralia_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToAustralia_Point_HKD != value))
-				{
-					this._wRpt_CambodiaToAustralia_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToAustralia_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToAustralia_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_CambodiaToAustralia_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToAustralia_Point_CNY != value))
-				{
-					this._wRpt_CambodiaToAustralia_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToAustralia_Point_USD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToAustralia_Point_USD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToAustralia_Point_USD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToAustralia_Point_USD != value))
-				{
-					this._wRpt_CambodiaToAustralia_Point_USD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToKorea_Point_HKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToKorea_Point_HKD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToKorea_Point_HKD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToKorea_Point_HKD != value))
-				{
-					this._wRpt_CambodiaToKorea_Point_HKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToKorea_Point_CNY", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToKorea_Point_CNY
-		{
-			get
-			{
-				return this._wRpt_CambodiaToKorea_Point_CNY;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToKorea_Point_CNY != value))
-				{
-					this._wRpt_CambodiaToKorea_Point_CNY = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToKorea_Point_USD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRpt_CambodiaToKorea_Point_USD
-		{
-			get
-			{
-				return this._wRpt_CambodiaToKorea_Point_USD;
-			}
-			set
-			{
-				if ((this._wRpt_CambodiaToKorea_Point_USD != value))
-				{
-					this._wRpt_CambodiaToKorea_Point_USD = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetRptMDContactNotesResult
 	{
 		
@@ -166414,6 +163842,2758 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wTableAmt_IPad != value))
 				{
 					this._wTableAmt_IPad = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptPointTransferResult
+	{
+		
+		private System.Nullable<int> _wRowNum;
+		
+		private System.Nullable<int> _wIsTotal;
+		
+		private string _wType;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCName;
+		
+		private string _wAgentNo;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_PHP;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_TWD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_PHP;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_TWD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_PHP;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_TWD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_PHP;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_TWD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_PHP;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_TWD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_MacauToManila_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_MacauToManila_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_MacauToVietnam_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_MacauToVietnam_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_MacauToAustralia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_MacauToAustralia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_MacauToKorea_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_MacauToKorea_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_MacauToCambodia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_MacauToCambodia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToMacau_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToMacau_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToManila_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToManila_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToAustralia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToAustralia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToKorea_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToKorea_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToCambodia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToCambodia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToMacau_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToMacau_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToMacau_Point_AUD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToManila_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToManila_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToManila_Point_AUD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToVietnam_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToVietnam_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToVietnam_Point_AUD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToKorea_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToKorea_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToKorea_Point_AUD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToCambodia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToCambodia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToCambodia_Point_AUD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToMacau_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToMacau_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToMacau_Point_USD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToManila_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToManila_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToManila_Point_USD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToVietnam_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToVietnam_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToVietnam_Point_USD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToAustralia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToAustralia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToAustralia_Point_USD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToKorea_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToKorea_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToKorea_Point_USD;
+		
+		public GetRptPointTransferResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRowNum", DbType="Int")]
+		public System.Nullable<int> wRowNum
+		{
+			get
+			{
+				return this._wRowNum;
+			}
+			set
+			{
+				if ((this._wRowNum != value))
+				{
+					this._wRowNum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTotal", DbType="Int")]
+		public System.Nullable<int> wIsTotal
+		{
+			get
+			{
+				return this._wIsTotal;
+			}
+			set
+			{
+				if ((this._wIsTotal != value))
+				{
+					this._wIsTotal = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(1)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentNo", DbType="NVarChar(20)")]
+		public string wAgentNo
+		{
+			get
+			{
+				return this._wAgentNo;
+			}
+			set
+			{
+				if ((this._wAgentNo != value))
+				{
+					this._wAgentNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_ManilaToMacau_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToMacau_Point_HKD != value))
+				{
+					this._wRpt_ManilaToMacau_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_PHP", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_PHP
+		{
+			get
+			{
+				return this._wRpt_ManilaToMacau_Point_PHP;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToMacau_Point_PHP != value))
+				{
+					this._wRpt_ManilaToMacau_Point_PHP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_TWD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_TWD
+		{
+			get
+			{
+				return this._wRpt_ManilaToMacau_Point_TWD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToMacau_Point_TWD != value))
+				{
+					this._wRpt_ManilaToMacau_Point_TWD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_ManilaToMacau_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToMacau_Point_CNY != value))
+				{
+					this._wRpt_ManilaToMacau_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToViet_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_ManilaToViet_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToViet_Point_HKD != value))
+				{
+					this._wRpt_ManilaToViet_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_PHP", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToViet_Point_PHP
+		{
+			get
+			{
+				return this._wRpt_ManilaToViet_Point_PHP;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToViet_Point_PHP != value))
+				{
+					this._wRpt_ManilaToViet_Point_PHP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_TWD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToViet_Point_TWD
+		{
+			get
+			{
+				return this._wRpt_ManilaToViet_Point_TWD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToViet_Point_TWD != value))
+				{
+					this._wRpt_ManilaToViet_Point_TWD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToViet_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_ManilaToViet_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToViet_Point_CNY != value))
+				{
+					this._wRpt_ManilaToViet_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_ManilaToAustralia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToAustralia_Point_HKD != value))
+				{
+					this._wRpt_ManilaToAustralia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_PHP", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_PHP
+		{
+			get
+			{
+				return this._wRpt_ManilaToAustralia_Point_PHP;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToAustralia_Point_PHP != value))
+				{
+					this._wRpt_ManilaToAustralia_Point_PHP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_TWD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_TWD
+		{
+			get
+			{
+				return this._wRpt_ManilaToAustralia_Point_TWD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToAustralia_Point_TWD != value))
+				{
+					this._wRpt_ManilaToAustralia_Point_TWD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_ManilaToAustralia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToAustralia_Point_CNY != value))
+				{
+					this._wRpt_ManilaToAustralia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_ManilaToKorea_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToKorea_Point_HKD != value))
+				{
+					this._wRpt_ManilaToKorea_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_PHP", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_PHP
+		{
+			get
+			{
+				return this._wRpt_ManilaToKorea_Point_PHP;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToKorea_Point_PHP != value))
+				{
+					this._wRpt_ManilaToKorea_Point_PHP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_TWD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_TWD
+		{
+			get
+			{
+				return this._wRpt_ManilaToKorea_Point_TWD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToKorea_Point_TWD != value))
+				{
+					this._wRpt_ManilaToKorea_Point_TWD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_ManilaToKorea_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToKorea_Point_CNY != value))
+				{
+					this._wRpt_ManilaToKorea_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_ManilaToCambodia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToCambodia_Point_HKD != value))
+				{
+					this._wRpt_ManilaToCambodia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_PHP", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_PHP
+		{
+			get
+			{
+				return this._wRpt_ManilaToCambodia_Point_PHP;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToCambodia_Point_PHP != value))
+				{
+					this._wRpt_ManilaToCambodia_Point_PHP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_TWD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_TWD
+		{
+			get
+			{
+				return this._wRpt_ManilaToCambodia_Point_TWD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToCambodia_Point_TWD != value))
+				{
+					this._wRpt_ManilaToCambodia_Point_TWD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_ManilaToCambodia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToCambodia_Point_CNY != value))
+				{
+					this._wRpt_ManilaToCambodia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToManila_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToManila_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_MacauToManila_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToManila_Point_HKD != value))
+				{
+					this._wRpt_MacauToManila_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToManila_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToManila_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_MacauToManila_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToManila_Point_CNY != value))
+				{
+					this._wRpt_MacauToManila_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToVietnam_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToVietnam_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_MacauToVietnam_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToVietnam_Point_HKD != value))
+				{
+					this._wRpt_MacauToVietnam_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToVietnam_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToVietnam_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_MacauToVietnam_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToVietnam_Point_CNY != value))
+				{
+					this._wRpt_MacauToVietnam_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToAustralia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToAustralia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_MacauToAustralia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToAustralia_Point_HKD != value))
+				{
+					this._wRpt_MacauToAustralia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToAustralia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToAustralia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_MacauToAustralia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToAustralia_Point_CNY != value))
+				{
+					this._wRpt_MacauToAustralia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToKorea_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToKorea_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_MacauToKorea_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToKorea_Point_HKD != value))
+				{
+					this._wRpt_MacauToKorea_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToKorea_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToKorea_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_MacauToKorea_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToKorea_Point_CNY != value))
+				{
+					this._wRpt_MacauToKorea_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToCambodia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToCambodia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_MacauToCambodia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToCambodia_Point_HKD != value))
+				{
+					this._wRpt_MacauToCambodia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToCambodia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToCambodia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_MacauToCambodia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToCambodia_Point_CNY != value))
+				{
+					this._wRpt_MacauToCambodia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToMacau_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToMacau_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_VietnamToMacau_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToMacau_Point_HKD != value))
+				{
+					this._wRpt_VietnamToMacau_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToMacau_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToMacau_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_VietnamToMacau_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToMacau_Point_CNY != value))
+				{
+					this._wRpt_VietnamToMacau_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToManila_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToManila_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_VietnamToManila_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToManila_Point_HKD != value))
+				{
+					this._wRpt_VietnamToManila_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToManila_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToManila_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_VietnamToManila_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToManila_Point_CNY != value))
+				{
+					this._wRpt_VietnamToManila_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToAustralia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToAustralia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_VietnamToAustralia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToAustralia_Point_HKD != value))
+				{
+					this._wRpt_VietnamToAustralia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToAustralia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToAustralia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_VietnamToAustralia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToAustralia_Point_CNY != value))
+				{
+					this._wRpt_VietnamToAustralia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToKorea_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToKorea_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_VietnamToKorea_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToKorea_Point_HKD != value))
+				{
+					this._wRpt_VietnamToKorea_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToKorea_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToKorea_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_VietnamToKorea_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToKorea_Point_CNY != value))
+				{
+					this._wRpt_VietnamToKorea_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToCambodia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToCambodia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_VietnamToCambodia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToCambodia_Point_HKD != value))
+				{
+					this._wRpt_VietnamToCambodia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToCambodia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToCambodia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_VietnamToCambodia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToCambodia_Point_CNY != value))
+				{
+					this._wRpt_VietnamToCambodia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToMacau_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToMacau_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToMacau_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToMacau_Point_HKD != value))
+				{
+					this._wRpt_AustraliaToMacau_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToMacau_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToMacau_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_AustraliaToMacau_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToMacau_Point_CNY != value))
+				{
+					this._wRpt_AustraliaToMacau_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToMacau_Point_AUD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToMacau_Point_AUD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToMacau_Point_AUD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToMacau_Point_AUD != value))
+				{
+					this._wRpt_AustraliaToMacau_Point_AUD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToManila_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToManila_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToManila_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToManila_Point_HKD != value))
+				{
+					this._wRpt_AustraliaToManila_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToManila_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToManila_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_AustraliaToManila_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToManila_Point_CNY != value))
+				{
+					this._wRpt_AustraliaToManila_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToManila_Point_AUD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToManila_Point_AUD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToManila_Point_AUD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToManila_Point_AUD != value))
+				{
+					this._wRpt_AustraliaToManila_Point_AUD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToVietnam_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToVietnam_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToVietnam_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToVietnam_Point_HKD != value))
+				{
+					this._wRpt_AustraliaToVietnam_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToVietnam_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToVietnam_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_AustraliaToVietnam_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToVietnam_Point_CNY != value))
+				{
+					this._wRpt_AustraliaToVietnam_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToVietnam_Point_AUD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToVietnam_Point_AUD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToVietnam_Point_AUD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToVietnam_Point_AUD != value))
+				{
+					this._wRpt_AustraliaToVietnam_Point_AUD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToKorea_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToKorea_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToKorea_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToKorea_Point_HKD != value))
+				{
+					this._wRpt_AustraliaToKorea_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToKorea_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToKorea_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_AustraliaToKorea_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToKorea_Point_CNY != value))
+				{
+					this._wRpt_AustraliaToKorea_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToKorea_Point_AUD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToKorea_Point_AUD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToKorea_Point_AUD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToKorea_Point_AUD != value))
+				{
+					this._wRpt_AustraliaToKorea_Point_AUD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToCambodia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToCambodia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToCambodia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToCambodia_Point_HKD != value))
+				{
+					this._wRpt_AustraliaToCambodia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToCambodia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToCambodia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_AustraliaToCambodia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToCambodia_Point_CNY != value))
+				{
+					this._wRpt_AustraliaToCambodia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToCambodia_Point_AUD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToCambodia_Point_AUD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToCambodia_Point_AUD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToCambodia_Point_AUD != value))
+				{
+					this._wRpt_AustraliaToCambodia_Point_AUD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToMacau_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToMacau_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToMacau_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToMacau_Point_HKD != value))
+				{
+					this._wRpt_CambodiaToMacau_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToMacau_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToMacau_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_CambodiaToMacau_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToMacau_Point_CNY != value))
+				{
+					this._wRpt_CambodiaToMacau_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToMacau_Point_USD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToMacau_Point_USD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToMacau_Point_USD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToMacau_Point_USD != value))
+				{
+					this._wRpt_CambodiaToMacau_Point_USD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToManila_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToManila_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToManila_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToManila_Point_HKD != value))
+				{
+					this._wRpt_CambodiaToManila_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToManila_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToManila_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_CambodiaToManila_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToManila_Point_CNY != value))
+				{
+					this._wRpt_CambodiaToManila_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToManila_Point_USD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToManila_Point_USD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToManila_Point_USD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToManila_Point_USD != value))
+				{
+					this._wRpt_CambodiaToManila_Point_USD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToVietnam_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToVietnam_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToVietnam_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToVietnam_Point_HKD != value))
+				{
+					this._wRpt_CambodiaToVietnam_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToVietnam_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToVietnam_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_CambodiaToVietnam_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToVietnam_Point_CNY != value))
+				{
+					this._wRpt_CambodiaToVietnam_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToVietnam_Point_USD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToVietnam_Point_USD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToVietnam_Point_USD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToVietnam_Point_USD != value))
+				{
+					this._wRpt_CambodiaToVietnam_Point_USD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToAustralia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToAustralia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToAustralia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToAustralia_Point_HKD != value))
+				{
+					this._wRpt_CambodiaToAustralia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToAustralia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToAustralia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_CambodiaToAustralia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToAustralia_Point_CNY != value))
+				{
+					this._wRpt_CambodiaToAustralia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToAustralia_Point_USD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToAustralia_Point_USD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToAustralia_Point_USD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToAustralia_Point_USD != value))
+				{
+					this._wRpt_CambodiaToAustralia_Point_USD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToKorea_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToKorea_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToKorea_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToKorea_Point_HKD != value))
+				{
+					this._wRpt_CambodiaToKorea_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToKorea_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToKorea_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_CambodiaToKorea_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToKorea_Point_CNY != value))
+				{
+					this._wRpt_CambodiaToKorea_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToKorea_Point_USD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToKorea_Point_USD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToKorea_Point_USD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToKorea_Point_USD != value))
+				{
+					this._wRpt_CambodiaToKorea_Point_USD = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptMonthlyIntDtlSumResult
+	{
+		
+		private System.Nullable<int> _wRowNum;
+		
+		private System.Nullable<int> _wIsTotal;
+		
+		private string _wType;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCName;
+		
+		private string _wAgentNo;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_PHP;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_TWD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToMacau_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_PHP;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_TWD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToViet_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_PHP;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_TWD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToAustralia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_PHP;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_TWD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToKorea_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_PHP;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_TWD;
+		
+		private System.Nullable<decimal> _wRpt_ManilaToCambodia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_MacauToManila_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_MacauToManila_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_MacauToVietnam_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_MacauToVietnam_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_MacauToAustralia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_MacauToAustralia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_MacauToKorea_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_MacauToKorea_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_MacauToCambodia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_MacauToCambodia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToMacau_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToMacau_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToManila_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToManila_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToAustralia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToAustralia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToKorea_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToKorea_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToCambodia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_VietnamToCambodia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToMacau_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToMacau_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToMacau_Point_AUD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToManila_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToManila_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToManila_Point_AUD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToVietnam_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToVietnam_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToVietnam_Point_AUD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToKorea_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToKorea_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToKorea_Point_AUD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToCambodia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToCambodia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_AustraliaToCambodia_Point_AUD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToMacau_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToMacau_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToMacau_Point_USD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToManila_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToManila_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToManila_Point_USD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToVietnam_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToVietnam_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToVietnam_Point_USD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToAustralia_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToAustralia_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToAustralia_Point_USD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToKorea_Point_HKD;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToKorea_Point_CNY;
+		
+		private System.Nullable<decimal> _wRpt_CambodiaToKorea_Point_USD;
+		
+		public GetRptMonthlyIntDtlSumResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRowNum", DbType="Int")]
+		public System.Nullable<int> wRowNum
+		{
+			get
+			{
+				return this._wRowNum;
+			}
+			set
+			{
+				if ((this._wRowNum != value))
+				{
+					this._wRowNum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTotal", DbType="Int")]
+		public System.Nullable<int> wIsTotal
+		{
+			get
+			{
+				return this._wIsTotal;
+			}
+			set
+			{
+				if ((this._wIsTotal != value))
+				{
+					this._wIsTotal = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(1)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentNo", DbType="NVarChar(20)")]
+		public string wAgentNo
+		{
+			get
+			{
+				return this._wAgentNo;
+			}
+			set
+			{
+				if ((this._wAgentNo != value))
+				{
+					this._wAgentNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_ManilaToMacau_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToMacau_Point_HKD != value))
+				{
+					this._wRpt_ManilaToMacau_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_PHP", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_PHP
+		{
+			get
+			{
+				return this._wRpt_ManilaToMacau_Point_PHP;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToMacau_Point_PHP != value))
+				{
+					this._wRpt_ManilaToMacau_Point_PHP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_TWD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_TWD
+		{
+			get
+			{
+				return this._wRpt_ManilaToMacau_Point_TWD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToMacau_Point_TWD != value))
+				{
+					this._wRpt_ManilaToMacau_Point_TWD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToMacau_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToMacau_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_ManilaToMacau_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToMacau_Point_CNY != value))
+				{
+					this._wRpt_ManilaToMacau_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToViet_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_ManilaToViet_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToViet_Point_HKD != value))
+				{
+					this._wRpt_ManilaToViet_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_PHP", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToViet_Point_PHP
+		{
+			get
+			{
+				return this._wRpt_ManilaToViet_Point_PHP;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToViet_Point_PHP != value))
+				{
+					this._wRpt_ManilaToViet_Point_PHP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_TWD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToViet_Point_TWD
+		{
+			get
+			{
+				return this._wRpt_ManilaToViet_Point_TWD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToViet_Point_TWD != value))
+				{
+					this._wRpt_ManilaToViet_Point_TWD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToViet_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToViet_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_ManilaToViet_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToViet_Point_CNY != value))
+				{
+					this._wRpt_ManilaToViet_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_ManilaToAustralia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToAustralia_Point_HKD != value))
+				{
+					this._wRpt_ManilaToAustralia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_PHP", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_PHP
+		{
+			get
+			{
+				return this._wRpt_ManilaToAustralia_Point_PHP;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToAustralia_Point_PHP != value))
+				{
+					this._wRpt_ManilaToAustralia_Point_PHP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_TWD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_TWD
+		{
+			get
+			{
+				return this._wRpt_ManilaToAustralia_Point_TWD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToAustralia_Point_TWD != value))
+				{
+					this._wRpt_ManilaToAustralia_Point_TWD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToAustralia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToAustralia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_ManilaToAustralia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToAustralia_Point_CNY != value))
+				{
+					this._wRpt_ManilaToAustralia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_ManilaToKorea_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToKorea_Point_HKD != value))
+				{
+					this._wRpt_ManilaToKorea_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_PHP", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_PHP
+		{
+			get
+			{
+				return this._wRpt_ManilaToKorea_Point_PHP;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToKorea_Point_PHP != value))
+				{
+					this._wRpt_ManilaToKorea_Point_PHP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_TWD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_TWD
+		{
+			get
+			{
+				return this._wRpt_ManilaToKorea_Point_TWD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToKorea_Point_TWD != value))
+				{
+					this._wRpt_ManilaToKorea_Point_TWD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToKorea_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToKorea_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_ManilaToKorea_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToKorea_Point_CNY != value))
+				{
+					this._wRpt_ManilaToKorea_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_ManilaToCambodia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToCambodia_Point_HKD != value))
+				{
+					this._wRpt_ManilaToCambodia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_PHP", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_PHP
+		{
+			get
+			{
+				return this._wRpt_ManilaToCambodia_Point_PHP;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToCambodia_Point_PHP != value))
+				{
+					this._wRpt_ManilaToCambodia_Point_PHP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_TWD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_TWD
+		{
+			get
+			{
+				return this._wRpt_ManilaToCambodia_Point_TWD;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToCambodia_Point_TWD != value))
+				{
+					this._wRpt_ManilaToCambodia_Point_TWD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_ManilaToCambodia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_ManilaToCambodia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_ManilaToCambodia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_ManilaToCambodia_Point_CNY != value))
+				{
+					this._wRpt_ManilaToCambodia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToManila_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToManila_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_MacauToManila_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToManila_Point_HKD != value))
+				{
+					this._wRpt_MacauToManila_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToManila_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToManila_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_MacauToManila_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToManila_Point_CNY != value))
+				{
+					this._wRpt_MacauToManila_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToVietnam_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToVietnam_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_MacauToVietnam_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToVietnam_Point_HKD != value))
+				{
+					this._wRpt_MacauToVietnam_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToVietnam_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToVietnam_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_MacauToVietnam_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToVietnam_Point_CNY != value))
+				{
+					this._wRpt_MacauToVietnam_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToAustralia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToAustralia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_MacauToAustralia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToAustralia_Point_HKD != value))
+				{
+					this._wRpt_MacauToAustralia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToAustralia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToAustralia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_MacauToAustralia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToAustralia_Point_CNY != value))
+				{
+					this._wRpt_MacauToAustralia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToKorea_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToKorea_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_MacauToKorea_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToKorea_Point_HKD != value))
+				{
+					this._wRpt_MacauToKorea_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToKorea_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToKorea_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_MacauToKorea_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToKorea_Point_CNY != value))
+				{
+					this._wRpt_MacauToKorea_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToCambodia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToCambodia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_MacauToCambodia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToCambodia_Point_HKD != value))
+				{
+					this._wRpt_MacauToCambodia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_MacauToCambodia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_MacauToCambodia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_MacauToCambodia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_MacauToCambodia_Point_CNY != value))
+				{
+					this._wRpt_MacauToCambodia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToMacau_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToMacau_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_VietnamToMacau_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToMacau_Point_HKD != value))
+				{
+					this._wRpt_VietnamToMacau_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToMacau_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToMacau_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_VietnamToMacau_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToMacau_Point_CNY != value))
+				{
+					this._wRpt_VietnamToMacau_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToManila_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToManila_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_VietnamToManila_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToManila_Point_HKD != value))
+				{
+					this._wRpt_VietnamToManila_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToManila_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToManila_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_VietnamToManila_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToManila_Point_CNY != value))
+				{
+					this._wRpt_VietnamToManila_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToAustralia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToAustralia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_VietnamToAustralia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToAustralia_Point_HKD != value))
+				{
+					this._wRpt_VietnamToAustralia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToAustralia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToAustralia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_VietnamToAustralia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToAustralia_Point_CNY != value))
+				{
+					this._wRpt_VietnamToAustralia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToKorea_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToKorea_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_VietnamToKorea_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToKorea_Point_HKD != value))
+				{
+					this._wRpt_VietnamToKorea_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToKorea_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToKorea_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_VietnamToKorea_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToKorea_Point_CNY != value))
+				{
+					this._wRpt_VietnamToKorea_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToCambodia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToCambodia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_VietnamToCambodia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToCambodia_Point_HKD != value))
+				{
+					this._wRpt_VietnamToCambodia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_VietnamToCambodia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_VietnamToCambodia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_VietnamToCambodia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_VietnamToCambodia_Point_CNY != value))
+				{
+					this._wRpt_VietnamToCambodia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToMacau_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToMacau_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToMacau_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToMacau_Point_HKD != value))
+				{
+					this._wRpt_AustraliaToMacau_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToMacau_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToMacau_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_AustraliaToMacau_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToMacau_Point_CNY != value))
+				{
+					this._wRpt_AustraliaToMacau_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToMacau_Point_AUD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToMacau_Point_AUD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToMacau_Point_AUD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToMacau_Point_AUD != value))
+				{
+					this._wRpt_AustraliaToMacau_Point_AUD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToManila_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToManila_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToManila_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToManila_Point_HKD != value))
+				{
+					this._wRpt_AustraliaToManila_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToManila_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToManila_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_AustraliaToManila_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToManila_Point_CNY != value))
+				{
+					this._wRpt_AustraliaToManila_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToManila_Point_AUD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToManila_Point_AUD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToManila_Point_AUD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToManila_Point_AUD != value))
+				{
+					this._wRpt_AustraliaToManila_Point_AUD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToVietnam_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToVietnam_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToVietnam_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToVietnam_Point_HKD != value))
+				{
+					this._wRpt_AustraliaToVietnam_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToVietnam_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToVietnam_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_AustraliaToVietnam_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToVietnam_Point_CNY != value))
+				{
+					this._wRpt_AustraliaToVietnam_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToVietnam_Point_AUD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToVietnam_Point_AUD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToVietnam_Point_AUD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToVietnam_Point_AUD != value))
+				{
+					this._wRpt_AustraliaToVietnam_Point_AUD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToKorea_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToKorea_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToKorea_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToKorea_Point_HKD != value))
+				{
+					this._wRpt_AustraliaToKorea_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToKorea_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToKorea_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_AustraliaToKorea_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToKorea_Point_CNY != value))
+				{
+					this._wRpt_AustraliaToKorea_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToKorea_Point_AUD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToKorea_Point_AUD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToKorea_Point_AUD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToKorea_Point_AUD != value))
+				{
+					this._wRpt_AustraliaToKorea_Point_AUD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToCambodia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToCambodia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToCambodia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToCambodia_Point_HKD != value))
+				{
+					this._wRpt_AustraliaToCambodia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToCambodia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToCambodia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_AustraliaToCambodia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToCambodia_Point_CNY != value))
+				{
+					this._wRpt_AustraliaToCambodia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_AustraliaToCambodia_Point_AUD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_AustraliaToCambodia_Point_AUD
+		{
+			get
+			{
+				return this._wRpt_AustraliaToCambodia_Point_AUD;
+			}
+			set
+			{
+				if ((this._wRpt_AustraliaToCambodia_Point_AUD != value))
+				{
+					this._wRpt_AustraliaToCambodia_Point_AUD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToMacau_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToMacau_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToMacau_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToMacau_Point_HKD != value))
+				{
+					this._wRpt_CambodiaToMacau_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToMacau_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToMacau_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_CambodiaToMacau_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToMacau_Point_CNY != value))
+				{
+					this._wRpt_CambodiaToMacau_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToMacau_Point_USD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToMacau_Point_USD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToMacau_Point_USD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToMacau_Point_USD != value))
+				{
+					this._wRpt_CambodiaToMacau_Point_USD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToManila_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToManila_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToManila_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToManila_Point_HKD != value))
+				{
+					this._wRpt_CambodiaToManila_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToManila_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToManila_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_CambodiaToManila_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToManila_Point_CNY != value))
+				{
+					this._wRpt_CambodiaToManila_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToManila_Point_USD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToManila_Point_USD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToManila_Point_USD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToManila_Point_USD != value))
+				{
+					this._wRpt_CambodiaToManila_Point_USD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToVietnam_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToVietnam_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToVietnam_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToVietnam_Point_HKD != value))
+				{
+					this._wRpt_CambodiaToVietnam_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToVietnam_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToVietnam_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_CambodiaToVietnam_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToVietnam_Point_CNY != value))
+				{
+					this._wRpt_CambodiaToVietnam_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToVietnam_Point_USD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToVietnam_Point_USD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToVietnam_Point_USD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToVietnam_Point_USD != value))
+				{
+					this._wRpt_CambodiaToVietnam_Point_USD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToAustralia_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToAustralia_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToAustralia_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToAustralia_Point_HKD != value))
+				{
+					this._wRpt_CambodiaToAustralia_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToAustralia_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToAustralia_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_CambodiaToAustralia_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToAustralia_Point_CNY != value))
+				{
+					this._wRpt_CambodiaToAustralia_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToAustralia_Point_USD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToAustralia_Point_USD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToAustralia_Point_USD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToAustralia_Point_USD != value))
+				{
+					this._wRpt_CambodiaToAustralia_Point_USD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToKorea_Point_HKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToKorea_Point_HKD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToKorea_Point_HKD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToKorea_Point_HKD != value))
+				{
+					this._wRpt_CambodiaToKorea_Point_HKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToKorea_Point_CNY", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToKorea_Point_CNY
+		{
+			get
+			{
+				return this._wRpt_CambodiaToKorea_Point_CNY;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToKorea_Point_CNY != value))
+				{
+					this._wRpt_CambodiaToKorea_Point_CNY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRpt_CambodiaToKorea_Point_USD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRpt_CambodiaToKorea_Point_USD
+		{
+			get
+			{
+				return this._wRpt_CambodiaToKorea_Point_USD;
+			}
+			set
+			{
+				if ((this._wRpt_CambodiaToKorea_Point_USD != value))
+				{
+					this._wRpt_CambodiaToKorea_Point_USD = value;
 				}
 			}
 		}
