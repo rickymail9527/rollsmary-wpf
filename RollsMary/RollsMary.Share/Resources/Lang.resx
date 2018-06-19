@@ -27605,7 +27605,6 @@
   <data name="typePOPUPOPERATETABLEHIS_Core" xml:space="preserve">
     <value>報數</value>
   </data>
-
   <data name="txtNonCurYearReturnMCommission" xml:space="preserve">
     <value>非當年已回M佣金</value>
   </data>
@@ -27795,23 +27794,25 @@
 <data name="txtTotalGet" xml:space="preserve">
     <value>總取</value>
   </data>
-<data name="txtInformation" xml:space="preserve">
-  <value>資訊</value>
-</data>
-  <data name="txtWinCReturnM" xml:space="preserve">
-  <value>WIN C回M</value>
-</data>
-    <data name="txtCashChipCardReturnM" xml:space="preserve">
-  <value>現金存卡回M</value>
-</data>
-<data name="txtYearGrandTotal" xml:space="preserve">
-  <value>年累計</value>
-</data>
-<data name="typeRMDWINLOSSRPTV3_REPORT" xml:space="preserve">
+  <data name="txtInformation" xml:space="preserve">
+    <value>資訊</value>
+  </data>
+    <data name="txtWinCReturnM" xml:space="preserve">
+    <value>WIN C回M</value>
+  </data>
+      <data name="txtCashChipCardReturnM" xml:space="preserve">
+    <value>現金存卡回M</value>
+  </data>
+  <data name="txtYearGrandTotal" xml:space="preserve">
+    <value>年累計</value>
+  </data>
+  <data name="typeRMDWINLOSSRPTV3_REPORT" xml:space="preserve">
     <value>MD殺數報表V3</value>
   </data>
-<data name="txtNoGiftRecord" xml:space="preserve">
-<value>沒有禮遇記錄</value>
-</data>
-
+  <data name="txtNoGiftRecord" xml:space="preserve">
+    <value>沒有禮遇記錄</value>
+  </data>
+  <data name="typeCOMPANY_REPORT_Core" xml:space="preserve">
+    <value>報表</value>
+  </data>
 </root>
