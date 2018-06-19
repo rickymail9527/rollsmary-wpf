@@ -262,8 +262,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             int _MDBossFirstRow = CurrRow;
 
             _ws.Cells["F2"].Value = Lang.txt_RptMDBossInfo;
-           // _ws.Cells["F2"].Value = !string.IsNullOrEmpty(LstMDInfo[0].wMDBossName) ? LstMDInfo[0].wMDBossName + " (" + LstMDInfo[0].wMDBossNickName + ")" : "";
-           // _ws.Cells["F3"].Value = Lang.global_txtName;
+            // _ws.Cells["F2"].Value = !string.IsNullOrEmpty(LstMDInfo[0].wMDBossName) ? LstMDInfo[0].wMDBossName + " (" + LstMDInfo[0].wMDBossNickName + ")" : "";
+            // _ws.Cells["F3"].Value = Lang.global_txtName;
             _ws.Cells["G2"].Value = !string.IsNullOrEmpty(LstMDInfo[0].wMDBossName) ? LstMDInfo[0].wMDBossName + " (" + LstMDInfo[0].wMDBossNickName + ")" : "";
 
             if (wBossPhoto != null)
@@ -465,7 +465,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["D" + RelativeCurrRow].Value = FormatAgentInfoAmount(LstMDInfo[0].wULOutstanding_SUM_OD ?? 0);
 
             CurrRow++;
-            _ws.Cells["A" + RelativeCurrRow].Value = Lang.wRealOutstanding_SUM + "(" + Lang.txtULAcc + ")";
+            _ws.Cells["A" + RelativeCurrRow].Value = Lang.wRealOutstanding_SUM + "(" + Lang.txtGLAcc + ")";
             _ws.Cells["C" + RelativeCurrRow].Value = FormatAgentInfoAmount((LstMDInfo[0].wOutstanding_SUM + LstMDInfo[0].wULOutstanding_SUM) ?? 0);
             _ws.Cells["D" + RelativeCurrRow].Value = FormatAgentInfoAmount((LstMDInfo[0].wOutstanding_SUM_OD + LstMDInfo[0].wULOutstanding_SUM_OD) ?? 0);
 
@@ -1479,7 +1479,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     case "ReturnM":
                     case "Cash":
                     case "Marker":
-                        if(pIncludeDecimal == "Y")
+                        if (pIncludeDecimal == "Y")
                             return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
                         else
                             return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
@@ -1489,7 +1489,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         return pValue.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                         break;
                     case "MaxCustCapital":
-                            return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_ONE);
+                        return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_ONE);
                         break;
                     case "WinLossPercert":
                         return pValue.ToString(ConstantString.STR_AMT_FORMAT_ONE) + "%";
