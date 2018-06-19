@@ -460,7 +460,7 @@
             CornerRadius="0,0,4,4">
             <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
                 <Button
-                    Height="32"
+                    Height="36"
                     MinWidth="80"
                     Margin="0,2,8,2"
                     Background="{StaticResource SendButton.Background}"
@@ -475,12 +475,20 @@
                 </Button>
                 <Button
                     Width="80"
-                    Height="32"
+                    Height="36"
                     Margin="0,2,8,2"
                     Background="{StaticResource SendButton.Background}"
-                    Content="{x:Static lang:Lang.global_btnSend}"
                     Foreground="White"
                     Style="{StaticResource StandardButtonStyle}">
+                    <Button.Content>
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock HorizontalAlignment="Center" Text="{x:Static lang:Lang.global_btnSend}" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontSize="12"
+                                Text="Ctrl+Enter" />
+                        </StackPanel>
+                    </Button.Content>
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <i:CallMethodAction

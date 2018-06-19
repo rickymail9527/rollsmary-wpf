@@ -195,6 +195,8 @@ namespace RollsMary.Share.IM.ViewModel {
         }
 
         public void SendMessage(string message) {
+            //var files = __xmpp.GetChatFiles(new[] { Guid.NewGuid().ToString("N") });
+            //return;
             if (__xmpp.IsSessionConflict) {
                 MessageBox.Show(Lang.msgSessionConflict);
                 return;
@@ -217,8 +219,6 @@ namespace RollsMary.Share.IM.ViewModel {
             } else {
                 __xmpp.SendGroupChatMessage(message, XMPPHelper.RoomId_Prefix + __requestNo);
             }
-
-
         }
 
         public IEnumerable<System.Windows.Controls.Image> GetImages(FlowDocument doc) {
@@ -334,7 +334,7 @@ namespace RollsMary.Share.IM.ViewModel {
 
         //    }
         //}
-
+        private int index = 0;
         private void Xmpp_NewGroupChatMessage(User user, string roomid, string message, string[] fileIDs, DateTime stamp) {
             //使用agsXMPP类库后需要调用UI线程
 
@@ -357,7 +357,7 @@ namespace RollsMary.Share.IM.ViewModel {
                     Task.Factory.StartNew(() => {
                         var files = __xmpp.GetChatFiles(fileIDs);
                         if (files != null && files.Count() > 0) {
-                            byte[] binaryData = files.FirstOrDefault().wFileData.ToArray();
+                            byte[] binaryData = files.FirstOrDefault().wFileData;
 
                             using (var mem = new MemoryStream(binaryData)) {
                                 BitmapImage bi = new BitmapImage();

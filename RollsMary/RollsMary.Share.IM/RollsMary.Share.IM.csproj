@@ -123,68 +123,53 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
-    <None Include="Service References\IMChatService\IMService.wsdl" />
-    <None Include="Service References\IMChatService\IMService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IMChatService\IMService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IMChatService\IMService10.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IMChatService\IMService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IMChatService\IMService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IMChatService\IMService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IMChatService\IMService5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IMChatService\IMService6.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IMChatService\IMService7.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IMChatService\IMService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IMChatService\IMService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.EditMessageRp.datasource">
+    <None Include="Service References\IMChatService\IMChatService.wsdl" />
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.ArrayOfEFile.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetChatFilesRp.datasource">
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.ArrayOfOfMessageArchive.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetLastMessageInChatRoomRp.datasource">
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.ArrayOfOfUserReadMessage.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetMessageHistoryInChatRoomRp.datasource">
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.ArrayOfString.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUnreadMessageCountRp.datasource">
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.DeleteMessageResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUserLstForIM_Rp.datasource">
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.EditMessageResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUserReadMessageRp.datasource">
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetChatFilesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUserRoomRp.datasource">
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetLastMessageInChatRoomResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetChatFilesRp.datasource">
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetMessageHistoryInChatRoomResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetUserReadMessageRp.datasource">
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUnreadMessageCountResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUserReadMessageResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetUserRoomResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.ofMessageArchive.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetChatFilesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetUserReadMessageByRoomIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.SetUserReadMessageResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
   </ItemGroup>
@@ -208,10 +193,17 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Resources\Lang.en-GB.resx" />
+    <EmbeddedResource Include="Resources\Lang.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Lang.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
     <WCFMetadataStorage Include="Service References\IMChatService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\IMChatService\IMService.disco" />
+    <None Include="Service References\IMChatService\IMChatService.disco" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\IMChatService\configuration91.svcinfo" />
@@ -224,13 +216,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Resources\Lang.en-GB.resx" />
-    <EmbeddedResource Include="Resources\Lang.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-      <LastGenOutput>Lang.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

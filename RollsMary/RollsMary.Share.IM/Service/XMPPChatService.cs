@@ -519,74 +519,55 @@ namespace RollsMary.Share.IM.Service {
 
         IMChatRepository repository = new IMChatRepository();
         public ofMessageArchive GetLastMessageInChatRoom(string roomid) {
-            var rtn = repository.GetLastMessageInChatRoom(new IMChatService.GetLastMessageInChatRoomRt() { pRoomId = roomid });
-            if (rtn.msg == "OK") {
-                return rtn.wResult;
-            } else {
-                return null;
-            }
+            return repository.GetLastMessageInChatRoom(new IMChatService.GetLastMessageInChatRoomRt() { pRoomId = roomid });
         }
 
         public List<ofMessageArchive> GetMessageHistoryInChatRoom(string roomid) {
-            var rtn = repository.GetMessageHistoryInChatRoom(new IMChatService.GetMessageHistoryInChatRoomRt() { pRoomId = roomid });
-            if (rtn.msg == "OK") {
-                return rtn.wLst.ToList();
-            } else {
-                return null;
-            }
+            return repository.GetMessageHistoryInChatRoom(new IMChatService.GetMessageHistoryInChatRoomRt() { pRoomId = roomid });
         }
 
         public List<ofUserReadMessage> GetUserReadMessage(long userRid, long requestRid) {
-            var rtn = repository.GetUserReadMessage(new IMChatService.GetUserReadMessageRt() { pUserRid = userRid, pRequestRid = requestRid });
-            if (rtn.msg == "OK") {
-                return rtn.wLst.ToList();
-            } else {
-                return null;
-            }
+            return repository.GetUserReadMessage(new IMChatService.GetUserReadMessageRt() { pUserRid = userRid, pRequestRid = requestRid });
         }
 
         public bool SetUserReadMessage(List<ofUserReadMessage> pList) {
-            var rtn = repository.SetUserReadMessage(new SetUserReadMessageRt() { pLst = pList.ToArray() });
-            return rtn.msg == "OK";
+            var list = new ArrayOfOfUserReadMessage();
+            list.AddRange(pList);
+            return repository.SetUserReadMessage(new SetUserReadMessageRt() { pLst = list });
         }
 
         public bool SetUserReadMessageByRoomId(long pRequestRid, string pRequestNo, long pUserRid, string pUserID, string dept) {
             var room = XMPPHelper.GetRoomStr(XMPPHelper.RoomId_Prefix + pRequestNo);
-            var rtn = repository.SetUserReadMessageByRoomId(new SetUserReadMessageByRoomIdRt() { pRequestRid = pRequestRid, pRoomId = room, pUserRid = pUserRid, pUserId = pUserID, pDept = dept });
-            return rtn.msg == "OK";
+            return repository.SetUserReadMessageByRoomId(new SetUserReadMessageByRoomIdRt() { pRequestRid = pRequestRid, pRoomId = room, pUserRid = pUserRid, pUserId = pUserID, pDept = dept });
         }
 
         public int GetUnreadMessageCount(long pRequestRid, long pUserRid, string pRequestNo, string pUserID, string dept) {
             var room = XMPPHelper.GetRoomStr(XMPPHelper.RoomId_Prefix + pRequestNo);
-            var rtn = repository.GetUnreadMessageCount(new GetUnreadMessageCountRt() { pRoomId = room, pRequestRid = pRequestRid, pUserRid = pUserRid, pUserId = pUserID, pDept = dept });
-            return rtn.wCount;
+            return repository.GetUnreadMessageCount(new GetUnreadMessageCountRt() { pRoomId = room, pRequestRid = pRequestRid, pUserRid = pUserRid, pUserId = pUserID, pDept = dept });
+
         }
 
         public List<string> GetUserRoom(string userid) {
-            var rtn = repository.GetUserRoom(new IMChatService.GetUserRoomRt() { pUserID = userid });
-            if (rtn.msg == "OK") {
-                return rtn.wLst.ToList();
-            } else {
-                return null;
-            }
+            return repository.GetUserRoom(new IMChatService.GetUserRoomRt() { pUserID = userid });
         }
 
         public bool EditMessage(string userid, string oldMessage, string newMessage) {
-            var rtn = repository.EditMessage(new EditMessageRt() { pUserID = userid, pOldMessage = oldMessage, pNewMessage = newMessage });
-            return rtn.msg == "OK";
+            return repository.EditMessage(new EditMessageRt() { pUserID = userid, pOldMessage = oldMessage, pNewMessage = newMessage });
+            //return rtn.msg == "OK";
         }
 
         public bool SetChatFiles(IEnumerable<eFile> files) {
-            var rtn = repository.SetChatFiles(new SetChatFilesRt() { pLst = files.ToArray() });
-            return rtn.msg == "OK";
+            var list = new ArrayOfEFile();
+            list.AddRange(files);
+            return repository.SetChatFiles(new SetChatFilesRt() { pLst = list });
         }
 
         public IEnumerable<eFile> GetChatFiles(string[] fileIDs) {
             List<Guid> IDs = new List<Guid>();
             Array.ForEach(fileIDs, (id) => { IDs.Add(Guid.Parse(id)); });
-
-            var rtn = repository.GetChatFiles(new GetChatFilesRt() { pFileIDs = IDs.ToArray() });
-            return rtn.wLst;
+            var list = new ArrayOfGuid();
+            list.AddRange(IDs);
+            return repository.GetChatFiles(new GetChatFilesRt() { pFileIDs = list });
         }
 
         //public Task SendUnicastMessageAsync(string recepient, string msg) {

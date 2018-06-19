@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 15
-VisualStudioVersion = 15.0.27703.2000
+VisualStudioVersion = 14.0.23107.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "RollsMary.Service", "RollsMary.Service", "{7CCA2C00-D0C4-419D-86F4-3C9759A9C517}"
 EndProject
@@ -346,6 +346,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.WebApi.OpAPIPage"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.Share.IM", "RollsMary.Share.IM\RollsMary.Share.IM.csproj", "{8F469513-5E76-4723-922C-FF6B47D853D7}"
 	ProjectSection(ProjectDependencies) = postProject
+		{BA1C801A-46D3-4EB6-8113-9751A57E5587} = {BA1C801A-46D3-4EB6-8113-9751A57E5587}
 		{C4107FA0-3B87-4B37-AC1E-D297801E9558} = {C4107FA0-3B87-4B37-AC1E-D297801E9558}
 	EndProjectSection
 EndProject
@@ -353,6 +354,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.WebAPI.Lyncson", 
 	ProjectSection(ProjectDependencies) = postProject
 		{E39A806B-0999-47FF-9CB4-56D13B10A0E5} = {E39A806B-0999-47FF-9CB4-56D13B10A0E5}
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IM.WebAPI", "IM.WebAPI\IM.WebAPI.csproj", "{BA1C801A-46D3-4EB6-8113-9751A57E5587}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -1214,6 +1217,18 @@ Global
 		{1C54B4C0-6F86-4CAA-AAF2-EA4BF3063F95}.Release|x64.Build.0 = Release|Any CPU
 		{1C54B4C0-6F86-4CAA-AAF2-EA4BF3063F95}.Release|x86.ActiveCfg = Release|Any CPU
 		{1C54B4C0-6F86-4CAA-AAF2-EA4BF3063F95}.Release|x86.Build.0 = Release|Any CPU
+		{BA1C801A-46D3-4EB6-8113-9751A57E5587}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BA1C801A-46D3-4EB6-8113-9751A57E5587}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BA1C801A-46D3-4EB6-8113-9751A57E5587}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{BA1C801A-46D3-4EB6-8113-9751A57E5587}.Debug|x64.Build.0 = Debug|Any CPU
+		{BA1C801A-46D3-4EB6-8113-9751A57E5587}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{BA1C801A-46D3-4EB6-8113-9751A57E5587}.Debug|x86.Build.0 = Debug|Any CPU
+		{BA1C801A-46D3-4EB6-8113-9751A57E5587}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BA1C801A-46D3-4EB6-8113-9751A57E5587}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BA1C801A-46D3-4EB6-8113-9751A57E5587}.Release|x64.ActiveCfg = Release|Any CPU
+		{BA1C801A-46D3-4EB6-8113-9751A57E5587}.Release|x64.Build.0 = Release|Any CPU
+		{BA1C801A-46D3-4EB6-8113-9751A57E5587}.Release|x86.ActiveCfg = Release|Any CPU
+		{BA1C801A-46D3-4EB6-8113-9751A57E5587}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
