@@ -307,7 +307,7 @@ namespace RollsMary.Share.IM.ViewModel {
         }
 
         public void ReferenceMessage(MessageModel msg) {
-            string format = "66\n       {0}\n       [{1}]{2}, {3:yyyy/MM/dd HH:mm}\n—————————————————————————————————\n";
+            string format = "66\n       {0}\n       [{1}]{2}, {3:yyyy/MM/dd HH:mm}\n—————————————————————\n";
             if (!String.IsNullOrWhiteSpace(InputMessage)) {
                 format = "\n" + format;
             }
