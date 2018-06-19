@@ -279,6 +279,11 @@ namespace RollsMary.Marker.ViewModel {
                 wStatus = 'O',
                 wCreditExpiryDate = null
             };
+
+            foreach (var item in CreditTranURemarkOptList) {
+                item.IsSelected = false;
+            }
+
             //UcCompanyVM.wCompNo = LoginInfo.wCompNo;
             if (obj != null) {
                 //vwAgentCredit obj = (vwAgentCredit)ddsCredit.DataView.CurrentItem;
@@ -599,10 +604,6 @@ namespace RollsMary.Marker.ViewModel {
             _rt.bPageSize = 999;
             IsBusy = true;
             try {
-                foreach (var item in CreditTranURemarkOptList) {
-                    item.IsSelected = false;
-                }
-
                 GetAgentCreditRp _a = await __repository.GetAgentCredit(_rt);
                 if (_a.msg == "OK" && _a.wRecordCount > 0) {
                     var obj = _a.wLst.FirstOrDefault();
