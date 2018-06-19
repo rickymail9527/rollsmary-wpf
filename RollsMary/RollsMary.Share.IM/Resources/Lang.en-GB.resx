@@ -123,7 +123,19 @@
   <data name="global_btnUploadImage" xml:space="preserve">
     <value>Upload Image</value>
   </data>
+  <data name="msgImageTooLarge" xml:space="preserve">
+    <value>Photo is too large</value>
+  </data>
+  <data name="msgSessionConflict" xml:space="preserve">
+    <value>The message could not be sent. the account has been logged in another device.</value>
+  </data>
+  <data name="txtCopy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
   <data name="txtPhoto_IM" xml:space="preserve">
     <value>[Photo]</value>
+  </data>
+  <data name="txtRef" xml:space="preserve">
+    <value>Refer</value>
   </data>
 </root>
