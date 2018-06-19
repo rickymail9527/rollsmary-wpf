@@ -31,6 +31,24 @@
                             x:Name="db2_name"
                             Width="150"
                             Text="Rollsmary_0828" />
+
+                        <TextBlock
+                            Width="60"
+                            Margin="5,0"
+                            Text="Case Name" />
+                        <TextBox
+                            x:Name="case_name_in_run"
+                            Width="150"
+                            Text="eTestCase_Jacky" />
+
+                        <TextBlock
+                            Width="80"
+                            Margin="5,0"
+                            Text="Save Per Row" />
+                        <TextBox
+                            x:Name="save_row"
+                            Width="50"
+                            Text="10" />
                     </StackPanel>
 
                     <StackPanel Margin="5,5" Orientation="Horizontal">
@@ -60,6 +78,15 @@
                             Width="150"
                             IsReadOnly="True"
                             Text="0/0" />
+
+                        <TextBlock
+                            Width="80"
+                            Margin="5,0"
+                            Text="Both DB" />
+                        <CheckBox
+                            x:Name="both_case_db"
+                            Width="50"
+                            IsChecked="{Binding IsSelectedBothDB, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}" />
                     </StackPanel>
 
                     <StackPanel
@@ -87,10 +114,58 @@
                             Click="Clean_Click">
                             Clean Log
                         </Button>
+                        <Button
+                            x:Name="run_case"
+                            Width="150"
+                            Margin="5,0"
+                            Click="Run_Case_Click">
+                            Run Case Multi
+                        </Button>
+
+                        <Button
+                            x:Name="run_case_obo"
+                            Width="150"
+                            Margin="5,0"
+                            Click="Run_Case_OBO_Click">
+                            Run Case One By One
+                        </Button>
 
                     </StackPanel>
 
-                    <TabControl>
+                    <StackPanel Margin="5,5" Orientation="Horizontal">
+                        <Border BorderBrush="Black" BorderThickness="2">
+                            <StackPanel>
+                                <TextBlock
+                                    x:Name="db2_label"
+                                    Width="150"
+                                    Text="{Binding ElementName=db2_name, Path=Text, StringFormat={}{0} DB}" />
+                                <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                                    <TextBlock Margin="0,0,10,0" Text="New SP" />
+                                    <CheckBox x:Name="db2_new_sp" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border
+                            x:Name="db1_border"
+                            Margin="10,0"
+                            BorderBrush="Black"
+                            BorderThickness="2"
+                            Visibility="Collapsed">
+                            <StackPanel>
+                                <TextBlock
+                                    x:Name="db1_label"
+                                    Width="150"
+                                    Text="{Binding ElementName=db1_name, Path=Text, StringFormat={}{0} DB}" />
+                                <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
+                                    <TextBlock Margin="0,0,10,0" Text="New SP" />
+                                    <CheckBox x:Name="db1_new_sp" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <TabControl x:Name="tab_control_run">
                         <TabItem Header="Run Multi">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <ListView x:Name="UpdateList" MaxHeight="600">
@@ -301,10 +376,6 @@
                                                 <GridViewColumn.HeaderTemplate>
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal">
-                                                            <!--<CheckBox
-                                                                HorizontalAlignment="Center"
-                                                                Checked="Check_In_Case_Click"
-                                                                Unchecked="Check_In_Case_Click" />-->
                                                             <CheckBox HorizontalAlignment="Center" IsChecked="{Binding IsSelectedAllCase, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}" />
                                                         </StackPanel>
                                                     </DataTemplate>

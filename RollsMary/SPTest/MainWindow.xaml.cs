@@ -11,6 +11,8 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Threading;
 using System.Xml.Linq;
 
@@ -27,10 +29,12 @@ namespace SPTest {
         private int SPCount = 0;
         private string OldListName = string.Empty;
         private bool __isSelectedAllCase;
+        private bool __isSelectedBothDB;
 
         public MainWindow() {
             InitializeComponent();
             CustomTestList.ItemsSource = new List<GetCustomTestListModel>();
+            UpdateDataDict = new Dictionary<string, ObservableCollection<GetUnitTestModel>>();
         }
 
         public bool IsSelectedAllCase {
@@ -38,6 +42,14 @@ namespace SPTest {
             set {
                 __isSelectedAllCase = value;
                 CustomTestListInCase.ItemsSource = CustomTestListInCase.ItemsSource.Cast<GetCustomTestListModel>().Select(q => { q.wIsSelected = __isSelectedAllCase; return q; }).ToList();
+            }
+        }
+
+        public bool IsSelectedBothDB {
+            get { return __isSelectedBothDB; }
+            set {
+                __isSelectedBothDB = value;
+                db1_border.Visibility = __isSelectedBothDB ? Visibility.Visible : Visibility.Collapsed;
             }
         }
 
@@ -140,7 +152,7 @@ namespace SPTest {
 
             con.Open();
 
-
+            string _dummyValue = string.Empty;
             _rtn1 = await Run_OBO(db1_name.Text, version.Text, test_case.Text, 'N'); // New
 
             if (!string.IsNullOrWhiteSpace(db2_name.Text))
@@ -166,6 +178,8 @@ namespace SPTest {
         }
 
         public ObservableCollection<GetUnitTestModel> UpdateData;
+
+        public Dictionary<string, ObservableCollection<GetUnitTestModel>> UpdateDataDict;
 
         private List<GetUnitTestModel> GetTestList(string dbname, string version, string test_case) {
             var _GetUnitTestModel = new List<GetUnitTestModel>();
@@ -211,7 +225,7 @@ namespace SPTest {
             return _GetUnitTestModel;
         }
 
-        private async Task<bool> Run(GetUnitTestModel pData) {
+        private async Task<bool> Run(GetUnitTestModel pData, bool pIsCase = false, string pTableName = "", object pListView = null) {
             try {
 
                 pData.wRemark = "Start...";
@@ -271,17 +285,19 @@ namespace SPTest {
                 pData.wStatus = 'F';
                 pData.wRemark = "db error: " + _ex.Message;
             } finally {
+
                 await System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Send,
                     (ThreadStart)delegate () {
                         LoopCount++;
                         txtLoopCount.Text = LoopCount.ToString() + " / " + SPCount.ToString();
-                        Reset();
-                        SaveData();
+                        Reset(pIsCase, pTableName, pListView);
+                        if (!pIsCase) {
+                            SaveData();
 
-                        if (UpdateData.Where(q => q.task.Status == TaskStatus.Created).Count() > 0) {
-                            UpdateData.Where(q => q.task.Status == TaskStatus.Created).FirstOrDefault().task.Start();
+                            if (UpdateData.Where(q => q.task.Status == TaskStatus.Created).Count() > 0) {
+                                UpdateData.Where(q => q.task.Status == TaskStatus.Created).FirstOrDefault().task.Start();
+                            }
                         }
-
                     }
                 );
             }
@@ -289,11 +305,14 @@ namespace SPTest {
             return false;
         }
 
-
-
-        private void Reset() {
-            UpdateList.ItemsSource = null;
-            UpdateList.ItemsSource = UpdateData.Select(s => new { s.wDBName, s.RowID, s.wSPName, s.wStartTime, s.wEndTime, s.wStatus, s.wRemark });
+        private void Reset(bool pIsCase = false, string pTableName = "", object pListView = null) {
+            if (!pIsCase) {
+                UpdateList.ItemsSource = null;
+                UpdateList.ItemsSource = UpdateData.Select(s => new { s.wDBName, s.RowID, s.wSPName, s.wStartTime, s.wEndTime, s.wStatus, s.wRemark });
+            } else if (pListView != null && pListView is ListView) {
+                (pListView as ListView).ItemsSource = null;
+                (pListView as ListView).ItemsSource = UpdateDataDict[pTableName];
+            }
         }
 
         private void SaveData() {
@@ -374,21 +393,51 @@ namespace SPTest {
             }
         }
 
-        private async Task<bool> Run_OBO(string dbname, string version, string test_case, char tbl) {
+        private async Task<bool> Run_OBO(string dbname, string version = "", string test_case = "", char tbl = 'C', bool pIsCase = false, bool pIsNewSP = false, object pTextBox = null) {
             try {
                 int _cnt = 0;
                 int _idx = 1;
+                int _errorCode = 0;
                 string _running_status = string.Empty;
+                List<GetCustomTestCaseModel> _lstTestCase;
+                List<GetUnitTestModel> _GetUnitTestModel = new List<GetUnitTestModel>();
 
-                var _GetUnitTestModel = await Task.Run(() =>
-                    GetTestList(dbname, version, test_case)
-                );
+                if (!pIsCase) {
+                    _GetUnitTestModel = await Task.Run(() =>
+                        GetTestList(dbname, version, test_case)
+                    );
+                } else {
+                    _lstTestCase = GetCustomTestCase(test_case);
+                    _lstTestCase.ForEach(q => {
+                        _GetUnitTestModel.Add(new GetUnitTestModel() {
+                            RowID = q.RowID ?? 0,
+                            wTestRID = q.RowID ?? 0,
+                            wParamRID = q.RowID ?? 0,
+                            wVersion = string.Empty,
+                            wDBName = db2_name.Text,
+                            wSPName = pIsNewSP ? q.wNewSPName : q.wSPName,
+                            wParams = q.wParams,
+                            wStartTime = null,
+                            wEndTime = null,
+                            wSpentTime = null,
+                            wResponse = null,
+                            wStatus = null,
+                            wRemark = null,
+                            task = null
+                        });
+                    });
+                    con.Open();
+                }
 
                 _cnt = _GetUnitTestModel.Count;
 
                 foreach (var _t in _GetUnitTestModel) {
                     _running_status = string.Format(" ({0}/{1})", _idx++, _cnt);
-                    UpdateLogText.Text += _t.wDBName + " - " + _t.wSPName + _running_status;
+                    if (!pIsCase) {
+                        UpdateLogText.Text += _t.wDBName + " - " + _t.wSPName + _running_status;
+                    } else {
+                        (pTextBox as TextBox).Text += _t.wDBName + " - " + _t.wSPName + _running_status;
+                    }
 
                     if (_t.wParamRID != 0) {
                         try {
@@ -421,17 +470,29 @@ namespace SPTest {
                                 }
                             });
 
-                            UpdateLogText.Text += " - Success" + "\r\n";
+                            if (!pIsCase) {
+                                UpdateLogText.Text += " - Success" + "\r\n";
+                            } else {
+                                (pTextBox as TextBox).Text += " - Success" + "\r\n";
+                            }
 
                         } catch (Exception _ex) {
                             _t.wResponse = _ex.Message;
                             _t.wStatus = 'F';
-                            UpdateLogText.Text += " - Fail - " + _t.wResponse + "\r\n";
+                            if (!pIsCase) {
+                                UpdateLogText.Text += " - Fail - " + _t.wResponse + "\r\n";
+                            } else {
+                                (pTextBox as TextBox).Text += " - Fail - " + _t.wResponse + "\r\n";
+                            }
                         }
                     } else {
                         _t.wResponse = "No Params";
                         _t.wStatus = 'F';
-                        UpdateLogText.Text += " - Fail - No Params" + "\r\n";
+                        if (!pIsCase) {
+                            UpdateLogText.Text += " - Fail - No Params" + "\r\n";
+                        } else {
+                            (pTextBox as TextBox).Text += " - Fail - No Params" + "\r\n";
+                        }
                     }
 
                     //UpdateLogText.ScrollToEnd();
@@ -479,24 +540,37 @@ namespace SPTest {
                         throw new Exception(errMsg.Value.ToString());
                     }
 
-                    if (tbl == 'N')
+                    if (tbl == 'N') {
                         NewDBResult = string.Format("Total: {2}; Success: {0}; Fail: {1}",
                             _GetUnitTestModel.FindAll(m => m.wStatus == 'S').Count,
                             _GetUnitTestModel.FindAll(m => m.wStatus == 'F').Count,
                             _GetUnitTestModel.Count);
-                    if (tbl == 'C')
+                    } else if (tbl == 'C') {
                         CurrentDBResult = string.Format("Total: {2}; Success: {0}; Fail: {1}",
                             _GetUnitTestModel.FindAll(m => m.wStatus == 'S').Count,
                             _GetUnitTestModel.FindAll(m => m.wStatus == 'F').Count,
                             _GetUnitTestModel.Count);
+                    }
 
                     //Retrieve the value of the output parameter
-                    return (int)errCode.Value == 0;
+                    _errorCode = (int)errCode.Value;
                 }
 
+                if (pIsCase && con.State == ConnectionState.Open) {
+                    con.Close();
+                }
 
+                return _errorCode == 0;
             } catch (Exception _ex) {
-                UpdateLogText.Text += "\r\n" + "db error: " + _ex.Message;
+                if (!pIsCase) {
+                    UpdateLogText.Text += "\r\n" + "db error: " + _ex.Message;
+                } else {
+                    (pTextBox as TextBox).Text += "\r\n" + "db error: " + _ex.Message;
+                }
+            } finally {
+                if (pIsCase && con.State == ConnectionState.Open) {
+                    con.Close();
+                }
             }
 
             return false;
@@ -748,6 +822,259 @@ namespace SPTest {
             }
 
             return _rtn;
+        }
+
+        private async void Run_Case_OBO_Click(object sender, RoutedEventArgs e) {
+            int _savePerRow = 0;
+            bool _isBothDB = both_case_db.IsChecked ?? false;
+            bool _isDB1NewSP = db1_new_sp.IsChecked ?? false;
+            bool _isDB2NewSP = db2_new_sp.IsChecked ?? false;
+            string _tableName = string.Empty;
+            string _logContent = string.Empty;
+            bool _rtn1 = true;
+            bool _rtn2 = true;
+
+            if (string.IsNullOrEmpty(case_name_in_run.Text) || string.IsNullOrWhiteSpace(case_name_in_run.Text)) {
+                MessageBox.Show("Please input Case Name in Tab Run.");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(save_row.Text) || !int.TryParse(save_row.Text, out _savePerRow)) {
+                MessageBox.Show("Please input a valid number in Save Per Row");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(db1_name.Text) || string.IsNullOrWhiteSpace(db1_name.Text)) {
+                MessageBox.Show("Please input New DB.");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(db2_name.Text) || string.IsNullOrWhiteSpace(db2_name.Text)) {
+                MessageBox.Show("Please input Current DB.");
+                return;
+            }
+
+            run_btn.IsEnabled = false;
+            run_OBO_btn.IsEnabled = false;
+            clean_btn.IsEnabled = false;
+            run_case.IsEnabled = false;
+            run_case_obo.IsEnabled = false;
+
+            _logContent += (string.IsNullOrEmpty(_logContent) ? "" : "\r\n")
+                + string.Format("Start: {0} | Case Name: {1} | Save Per Row: {2} | Current DB Name: {3}", DateTime.Now.ToString(), case_name_in_run.Text, save_row.Text, db2_name.Text)
+                + ((_isBothDB) ? string.Format(" | New DB Name: {0}", db1_name.Text) : string.Empty)
+                + "\r\n --------------------------------------------------------------------------------------------- \r\n";
+
+            DateTimeStr = DateTime.Now.ToString("yyyyMMddHHmmss");
+            _tableName = "dbo.eCurrentDBResult_" + DateTimeStr.ToString();
+            if (_isBothDB) {
+                _tableName += ", dbo.eNewDBResult_" + DateTimeStr.ToString();
+            }
+            var _itemTextBox = AddNewCaseTab(_tableName, true);
+
+            if (_itemTextBox != null && _itemTextBox is TextBox) {
+                (_itemTextBox as TextBox).Text += _logContent;
+
+                _rtn1 = await Run_OBO(db2_name.Text, test_case: case_name_in_run.Text, tbl: 'C', pIsCase: true, pIsNewSP: _isDB2NewSP, pTextBox: _itemTextBox);
+
+                if (_isBothDB) {
+                    _rtn2 = await Run_OBO(db1_name.Text, test_case: case_name_in_run.Text, tbl: 'N', pIsCase: true, pIsNewSP: _isDB1NewSP, pTextBox: _itemTextBox);
+                }
+
+                if (_rtn1 == true && _rtn2 == true) {
+                    (_itemTextBox as TextBox).Text += "\r\n" + string.Format("New DB - {0} \r\n", NewDBResult) + string.Format("Current DB - {0} \r\n", CurrentDBResult) + "\r\n" + "Finish." + "\r\n";
+                } else {
+                    (_itemTextBox as TextBox).Text += "\r\n" + "Run Fail." + "\r\n";
+                }
+            }
+
+            run_btn.IsEnabled = true;
+            run_OBO_btn.IsEnabled = true;
+            clean_btn.IsEnabled = true;
+            run_case.IsEnabled = true;
+            run_case_obo.IsEnabled = true;
+        }
+
+        private async void Run_Case_Click(object sender, RoutedEventArgs e) {
+            int _savePerRow = 0;
+            bool _isBothDB = both_case_db.IsChecked ?? false;
+            bool _isDB1NewSP = db1_new_sp.IsChecked ?? false;
+            bool _isDB2NewSP = db2_new_sp.IsChecked ?? false;
+            string _tableName = string.Empty;
+            List<GetCustomTestCaseModel> _lstTestCase;
+            ObservableCollection<GetUnitTestModel> _update_list = new ObservableCollection<GetUnitTestModel>();
+            List<GetUnitTestModel> _lstTestCaseToSave = new List<GetUnitTestModel>();
+
+            int _loopCount = 0;
+
+            if (string.IsNullOrEmpty(case_name_in_run.Text) || string.IsNullOrWhiteSpace(case_name_in_run.Text)) {
+                MessageBox.Show("Please input Case Name in Tab Run.");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(save_row.Text) || !int.TryParse(save_row.Text, out _savePerRow)) {
+                MessageBox.Show("Please input a valid number in Save Per Row");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(db1_name.Text) || string.IsNullOrWhiteSpace(db1_name.Text)) {
+                MessageBox.Show("Please input New DB.");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(db2_name.Text) || string.IsNullOrWhiteSpace(db2_name.Text)) {
+                MessageBox.Show("Please input Current DB.");
+                return;
+            }
+
+
+            run_btn.IsEnabled = false;
+            run_OBO_btn.IsEnabled = false;
+            clean_btn.IsEnabled = false;
+            run_case.IsEnabled = false;
+            run_case_obo.IsEnabled = false;
+
+            DateTimeStr = DateTime.Now.ToString("yyyyMMddHHmmss");
+            _lstTestCase = GetCustomTestCase(case_name_in_run.Text);
+            _lstTestCase.ForEach(q => {
+                _update_list.Add(new GetUnitTestModel() {
+                    RowID = q.RowID ?? 0,
+                    wTestRID = q.RowID ?? 0,
+                    wParamRID = q.RowID ?? 0,
+                    wVersion = string.Empty,
+                    wDBName = db2_name.Text,
+                    wSPName = _isDB2NewSP ? q.wNewSPName : q.wSPName,
+                    wParams = q.wParams,
+                    wStartTime = null,
+                    wEndTime = null,
+                    wSpentTime = null,
+                    wResponse = null,
+                    wStatus = null,
+                    wRemark = null,
+                    task = null
+                });
+            });
+            _tableName = "dbo.eCurrentDBResult_" + DateTimeStr.ToString();
+
+            if (_isBothDB) {
+                _lstTestCase.ForEach(q => {
+                    _update_list.Add(new GetUnitTestModel() {
+                        RowID = q.RowID ?? 0,
+                        wTestRID = q.RowID ?? 0,
+                        wParamRID = q.RowID ?? 0,
+                        wVersion = string.Empty,
+                        wDBName = db1_name.Text,
+                        wSPName = _isDB1NewSP ? q.wNewSPName : q.wSPName,
+                        wParams = q.wParams,
+                        wStartTime = null,
+                        wEndTime = null,
+                        wSpentTime = null,
+                        wResponse = null,
+                        wStatus = null,
+                        wRemark = null,
+                        task = null
+                    });
+                });
+                _tableName += ", dbo.eNewDBResult_" + DateTimeStr.ToString();
+            }
+
+            UpdateDataDict.Add(_tableName, _update_list);
+
+            //System.Windows.Application.Current.Dispatcher.Invoke(delegate () { AddNewCaseTab(_tableName, false); });
+            var _itemListView = AddNewCaseTab(_tableName, false);
+            await Task.Delay(1000);
+
+            if (_itemListView != null && _itemListView is ListView && UpdateDataDict[_tableName] != null && UpdateDataDict[_tableName].Count() > 0) {
+                LoopCount = 0;
+                SPCount = UpdateDataDict[_tableName].Count;
+                txtLoopCount.Text = LoopCount.ToString() + " / " + SPCount.ToString();
+
+                foreach (var item in UpdateDataDict[_tableName]) {
+                    if (_loopCount >= _savePerRow) {
+                        Task.WaitAll(_lstTestCaseToSave.Select(q => q.task).ToArray());
+                        SaveDataByCase(_lstTestCaseToSave);
+                        _lstTestCaseToSave.Clear();
+                        _loopCount = 0;
+                    }
+
+                    item.task = new Task(async () => { await Run(item, true, _tableName, _itemListView); });
+                    item.task.Start();
+                    _lstTestCaseToSave.Add(item);
+                    _loopCount++;
+                }
+
+                Task.WaitAll(_lstTestCaseToSave.Select(q => q.task).ToArray());
+                SaveDataByCase(_lstTestCaseToSave);
+                _lstTestCaseToSave.Clear();
+                _loopCount = 0;
+            }
+
+            if (UpdateDataDict[_tableName].All(q => q.wStatus != null)) {
+                MessageBox.Show("Test Finish");
+            }
+
+            run_btn.IsEnabled = true;
+            run_OBO_btn.IsEnabled = true;
+            clean_btn.IsEnabled = true;
+            run_case.IsEnabled = true;
+            run_case_obo.IsEnabled = true;
+        }
+
+        private object AddNewCaseTab(string pTableName, bool pIsOneByOne) {
+            ListView _itemListView;
+            TextBox _itemTextBox;
+            if (!pIsOneByOne) {
+                GridView _gdView = new GridView();
+                _gdView.Columns.Add(new GridViewColumn() { Width = 150, DisplayMemberBinding = new Binding("wDBName"), Header = "DBName" });
+                _gdView.Columns.Add(new GridViewColumn() { Width = 50, DisplayMemberBinding = new Binding("RowID"), Header = "RowID" });
+                _gdView.Columns.Add(new GridViewColumn() { Width = 250, DisplayMemberBinding = new Binding("wSPName"), Header = "wSPName" });
+                _gdView.Columns.Add(new GridViewColumn() { Width = 150, DisplayMemberBinding = new Binding("wStartTime"), Header = "wStartTime" });
+                _gdView.Columns.Add(new GridViewColumn() { Width = 150, DisplayMemberBinding = new Binding("wEndTime"), Header = "wEndTime" });
+                _gdView.Columns.Add(new GridViewColumn() { Width = 50, DisplayMemberBinding = new Binding("wStatus"), Header = "wStatus" });
+                _gdView.Columns.Add(new GridViewColumn() { Width = 400, DisplayMemberBinding = new Binding("wRemark"), Header = "wRemark" });
+
+                Setter _bgF = new Setter() { Property = ListViewItem.BackgroundProperty, Value = System.Windows.Media.Brushes.LightPink };
+                Setter _bgS = new Setter() { Property = ListViewItem.BackgroundProperty, Value = System.Windows.Media.Brushes.LightGreen };
+                DataTrigger _trgF = new DataTrigger() { Binding = new Binding("wStatus"), Value = "F" };
+                DataTrigger _trgS = new DataTrigger() { Binding = new Binding("wStatus"), Value = "S" };
+                _trgF.Setters.Add(_bgF);
+                _trgS.Setters.Add(_bgS);
+                Style _style = new Style(typeof(ListViewItem));
+                _style.Triggers.Add(_trgF);
+                _style.Triggers.Add(_trgS);
+
+                _itemListView = new ListView() {
+                    MaxHeight = 600,
+                    View = _gdView,
+                    ItemsSource = UpdateDataDict[pTableName],
+                    ItemContainerStyle = _style
+                };
+
+                tab_control_run.Items.Add(new TabItem() {
+                    Content = _itemListView,
+                    Header = pTableName
+                });
+                return _itemListView;
+            } else {
+                StackPanel _stackPanel = new StackPanel() { Margin = new Thickness(5) };
+                _itemTextBox = new TextBox() { Height = 600, IsReadOnly = true, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, TextWrapping = TextWrapping.WrapWithOverflow };
+                _stackPanel.Children.Add(_itemTextBox);
+                tab_control_run.Items.Add(new TabItem() {
+                    Content = new ScrollViewer() {
+                        VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                        Content = _stackPanel
+                    },
+                    Header = pTableName
+                });
+                return _itemTextBox;
+            }
+        }
+
+        private void SaveDataByCase(List<GetUnitTestModel> pList) {
+            if (!(pList.Where(q => q.wStatus == null).Count() > 0)) {
+                SaveData(pList.Where(q => q.wDBName == db1_name.Text).ToList(), 'N');
+                SaveData(pList.Where(q => q.wDBName == db2_name.Text).ToList(), 'C');
+            }
         }
     }
 }
