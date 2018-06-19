@@ -156,6 +156,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                     return ExportPDF(__excel);
                 } else {
+                    ExportImage(__excel);
                     return ExportExcelStream(__excel);
                 }
             } catch (Exception ex) {
