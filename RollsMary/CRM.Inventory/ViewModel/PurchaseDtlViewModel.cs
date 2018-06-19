@@ -491,6 +491,8 @@ namespace CRM.Inventory.ViewModel {
                 } else {
                     PurchaseResult.wStatus = 'A';
                 }
+                // 客户订货 如果「到期日」欄位為空，需要預設日期為 --> 當日+90日
+                PurchaseResult.wMaturityDate = string.IsNullOrEmpty(PurchaseResult.wAgentCodeIn) ? null : (PurchaseResult.wMaturityDate?.Date == null || PurchaseResult.wMaturityDate?.Date.ToString("yyyy-MM-dd") == "0001-01-01") ? DateTime.Now.AddDays(90) : PurchaseResult.wMaturityDate;
             } else {
                 PurchaseResult.wStatus = 'A';
                 SelectedPurchaseStatus = PurchaseResult.wPurchaseStatus;

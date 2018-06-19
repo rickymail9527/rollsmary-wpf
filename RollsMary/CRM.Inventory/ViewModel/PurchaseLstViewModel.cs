@@ -418,6 +418,7 @@ namespace CRM.Inventory.ViewModel {
                         item.wInWarehouseName = WarehouseAllLst.Where(v => v.Key == Convert.ToString(item.wInWarehouseRid)).FirstOrDefault()?.Title ?? "";
                         item.wPurchaseTypeName = PurchaseTypeLst.Where(v => v.Key == item.wType).FirstOrDefault()?.Title ?? "";
                         item.wPurchaseStatusName = PurchaseStatusLst.Where(v => v.Key == item.wPurchaseStatus).FirstOrDefault()?.Title ?? "";
+                        item.wMaturityDate = string.IsNullOrEmpty(item.wAgentCodeIn) ? null : (item.wMaturityDate?.Date == null || item.wMaturityDate?.Date.ToString("yyyy-MM-dd") == "0001-01-01") ? DateTime.Now.AddDays(90) : item.wMaturityDate;
                         item.wStockStatus = item.wMaturityDate?.Date == null ? null : DateTime.Now.Date.CompareTo(item.wMaturityDate?.Date) < 0 ? Lang.global_txtNotExpired : Lang.global_txtExpired;
                     }
 
