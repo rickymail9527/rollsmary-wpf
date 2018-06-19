@@ -54,7 +54,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _tempWS.Cells["H" + _rowNumStr].Value = item.wInDateTime == null ? null : ((DateTime)item.wInDateTime).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY + " " + ConstantString.STR_DATE_HOURMIN);
 
                         //OP#17936 [ MD戶口接觸綜合記錄 ] 報表中增加戶口的 離場日期/時間 及 時長(分鐘) 欄  20180410  [GZ-LittleTask]
-                        _tempWS.Cells["I" + _rowNumStr].Value = item.wOutDateTime == null ? null : ((DateTime)item.wInDateTime).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY + " " + ConstantString.STR_DATE_HOURMIN);
+                        _tempWS.Cells["I" + _rowNumStr].Value = item.wOutDateTime == null ? null : ((DateTime)item.wOutDateTime).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY + " " + ConstantString.STR_DATE_HOURMIN);
                         _tempWS.Cells["J" + _rowNumStr].Value = item.wDuration;
                         _tempWS.Cells["K" + _rowNumStr].Value = item.wCapitalAmount;
                         _tempWS.Cells["L" + _rowNumStr].Value = item.wCompCName;
