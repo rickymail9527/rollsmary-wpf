@@ -138,7 +138,7 @@
                                 <TextBlock
                                     x:Name="db2_label"
                                     Width="150"
-                                    Text="{Binding ElementName=db2_name, Path=Text, StringFormat={}{0} DB}" />
+                                    Text="{Binding ElementName=db2_name, Path=Text, StringFormat={}Current DB&#x0a;{0}}" />
                                 <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
                                     <TextBlock Margin="0,0,10,0" Text="New SP" />
                                     <CheckBox x:Name="db2_new_sp" />
@@ -156,7 +156,7 @@
                                 <TextBlock
                                     x:Name="db1_label"
                                     Width="150"
-                                    Text="{Binding ElementName=db1_name, Path=Text, StringFormat={}{0} DB}" />
+                                    Text="{Binding ElementName=db1_name, Path=Text, StringFormat={}New DB&#x0a;{0}}" />
                                 <StackPanel Margin="0,5,0,0" Orientation="Horizontal">
                                     <TextBlock Margin="0,0,10,0" Text="New SP" />
                                     <CheckBox x:Name="db1_new_sp" />
