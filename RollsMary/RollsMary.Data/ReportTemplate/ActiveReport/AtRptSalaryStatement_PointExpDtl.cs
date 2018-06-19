@@ -698,7 +698,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             txtGrandTotalCNY_K.Value = Convert.ToDecimal((txtGrandTotalPointExpCNY_K.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wKorea_CNY ?? 0);
 
             txtGrandTotalHKD_V.Value = Convert.ToDecimal((txtGrandTotalPointExpHKD_V.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wVietnam_HKD ?? 0);
-            txtGrandTotalUSD_C.Value = Convert.ToDecimal((txtGrandTotalPointExpCNY_V.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wVietnam_CNY ?? 0);
+            txtGrandTotalCNY_V.Value = Convert.ToDecimal((txtGrandTotalPointExpCNY_V.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wVietnam_CNY ?? 0);
 
             txtGrandTotalHKD_C.Value = Convert.ToDecimal((txtGrandTotalPointExpHKD_C.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wCambodia_HKD ?? 0);
             txtGrandTotalCNY_C.Value = Convert.ToDecimal((txtGrandTotalPointExpCNY_C.Value ?? 0)) + __deductLst.Where(w => (w.wDataType == "COMM") || w.wDataType == "POINT_DrinkToCash" || w.wDataType == "POINT_PointExpire").Sum(s => s.wCambodia_CNY ?? 0);
