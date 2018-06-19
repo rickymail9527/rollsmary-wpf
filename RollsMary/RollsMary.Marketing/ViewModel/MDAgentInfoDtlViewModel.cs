@@ -2932,8 +2932,8 @@ namespace RollsMary.Marketing.ViewModel {
         private void OnGetAgentMDInfoCommand() {
             //string _IDNo = GetEAgentMDInfoRst.wIDNo;
 
-            //SetLinkAgentMD("N");
-            OnGetInfoByID();
+            SetLinkAgentMD("N");
+            //OnGetInfoByID();
 
         }
 
@@ -3381,7 +3381,7 @@ namespace RollsMary.Marketing.ViewModel {
                 eAgentMDModel _md = new eAgentMDModel() {
                     RowID = pActionType == ActionType.INSERT ? 0 : curRefID,
                     wRefNo = pActionType == ActionType.INSERT ? "" : curRefNo,
-                    wAgentCodeIn = this.UcAgentVM.wAgentCodeIn,
+                    wAgentCodeIn = string.IsNullOrEmpty(this.UcAgentVM.wAgentCodeIn) ? "" : this.UcAgentVM.wAgentCodeIn,
                     wDeptRid = UcTeamMemberVM.SelectedTeam.wDeptRID,
                     wTeamRid = UcTeamMemberVM.SelectedTeam.RowID,
                     wFollowBy = UcTeamMemberVM.SelectedTeamMember.wUsrRID ?? 0,
@@ -3434,7 +3434,7 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_rp != null) {
                     if (_rp.msg == "OK") {
 
-                        if (UcMDPhotoVM.NewPhoto == true) {
+                        if (UcMDPhotoVM.NewPhoto == true && UcMDPhotoVM.wBytePhoto != null) {
                             UcMDPhotoVM.wCategory = FileCategory.AgentMD.ToString();
                             UcMDPhotoVM.wRefTable = "eAgentMD";
                             UcMDPhotoVM.SaveFile(_rp.wResult.RowID.ToString(), UpdateUserRid);
