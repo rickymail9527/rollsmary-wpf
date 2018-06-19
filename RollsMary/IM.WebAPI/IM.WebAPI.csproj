@@ -69,6 +69,7 @@
     <Reference Include="System.EnterpriseServices" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="DBConfigForAll.config" />
     <Content Include="packages.config" />
     <Content Include="DataContext\IM_Server.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
