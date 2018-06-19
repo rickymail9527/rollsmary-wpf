@@ -11,6 +11,7 @@ namespace RollsMary.Share.IM.Service {
         string __IM_EndPointAddress;
         //public const string WCF_USERNAME = "RollsmaryWCFUser";
         //public const string WCF_PASSWORD = "@cs7788";
+        public const int size = 2147483647;
         public IMChatRepository() {
             //if (System.Configuration.ConfigurationManager.AppSettings["UseHttps"] != null) {
             //    __isUseHttps = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UseHttps"].ToString());
@@ -23,6 +24,9 @@ namespace RollsMary.Share.IM.Service {
 
         private IMChatService.MChatServiceSoapClient CreateClient() {
             BasicHttpBinding binding = new BasicHttpBinding();
+            binding.MaxReceivedMessageSize = size;
+            binding.MaxBufferSize = size;
+            binding.MaxBufferPoolSize = size;
             IMChatService.MChatServiceSoapClient _client = new IMChatService.MChatServiceSoapClient(binding, new EndpointAddress(__IM_EndPointAddress + "IMChatService.asmx"));
             return _client;
         }
