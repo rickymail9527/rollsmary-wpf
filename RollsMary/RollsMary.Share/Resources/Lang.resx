@@ -27815,4 +27815,13 @@
   <data name="typeCOMPANY_REPORT_Core" xml:space="preserve">
     <value>報表</value>
   </data>
+
+  <data name="msgPleaseEnterYearMthOrDate" xml:space="preserve">
+    <value>請輸入日期/週期</value>
+  </data>
+
+  <data name="msgCurrCodeSame" xml:space="preserve">
+    <value>兌換貨幣不可相同</value>
+  </data>
+
 </root>
