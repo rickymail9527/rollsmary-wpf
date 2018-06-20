@@ -2720,6 +2720,7 @@ namespace CRM.Data.Infos.Booking {
                 ref _errCode,
                 ref _msg
             ), pRt, ref _msg);
+            pMsg = _msg;
 
             return _lst?.FirstOrDefault();
         }
@@ -3205,6 +3206,7 @@ namespace CRM.Data.Infos.Booking {
                 ref _msg
             ), pRt, ref _msg);
 
+            pMsg = _msg;
             return _lst;
         }
 
@@ -3411,6 +3413,7 @@ namespace CRM.Data.Infos.Booking {
                 ref _msg
             ), pRt, ref _msg);
 
+            pMsg = _msg;
             return _lst;
         }
 
