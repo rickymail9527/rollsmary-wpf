@@ -123,7 +123,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             InsertUpdate_Mode = 'U';
 
                             //update data
-                            GetTipsTranResult TipsTran = _dc.GetTipsTran(pRt.pRowID, 0,null,null,'O').FirstOrDefault();
+                            GetTipsTranResult TipsTran = _dc.GetTipsTran(pRt.pRowID, 0,null,null,'C').FirstOrDefault();
+                            if(TipsTran == null) TipsTran = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'O').FirstOrDefault();
+
+                            if (TipsTran == null) {
+                                _rp.wCode = 999;
+                                _rp.wSuccess = false;
+                                _rp.wMessage = "Row ID not found";
+                                return Json(_rp); ;
+                            }
+
+
                             TipsTran.wRegion = pRt.pLocation;
                             TipsTran.wCurrCode_Org = pRt.pCurrencyCode;
                             TipsTran.wAmount_Org = pRt.pAmount;
@@ -149,8 +159,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 pXML = XElement.Parse(_pXMLStr);
                                 _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
                                 if (errorCode != 0) throw new Exception(errorMsg);
-                            }
-
+                            }  
 
                             //Update TipsTranDtl table -  Staff
                             if (StaffList != null) {
@@ -264,7 +273,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 using (var _dc = new SUNVIPDataContext(__cs_API)) {
 
-                    GetTipsTranResult _Orgdata = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'O').FirstOrDefault();
+                    GetTipsTranResult _Orgdata = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'C').FirstOrDefault(); //only allow closed record to update
                     if(_Orgdata == null) {
                         _rp.wCode = 999;
                         _rp.wSuccess = false;
