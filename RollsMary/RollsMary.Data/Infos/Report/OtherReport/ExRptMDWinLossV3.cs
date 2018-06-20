@@ -88,6 +88,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDWinLossFormV3.xlsx";
             pYear = DateTime.Now.Year.ToString();
             pMonth = DateTime.Now.Month.ToString();
+            if (pMonth.Length == 1) pMonth = "0" + pMonth;
             //int EndYear = DateTime.Now.Year;
 
             try {
@@ -149,6 +150,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     var printOptions = _ws.PrintOptions;
                     printOptions.HorizontalCentered = true;
                     printOptions.VerticalCentered = false;
+                    printOptions.FitToPage = true;
                     printOptions.LeftMargin = 0;
                     printOptions.RightMargin = 0;
                     printOptions.TopMargin = 0;
@@ -690,12 +692,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 Color _backcolor = _MDAssetrow % 2 == 0 ? Color.FromArgb(242, 242, 242) : Color.White;
 
                 _ws.Cells["B" + (CurrRow + 1)].Value = item.wCurrCode == "" ? Lang.txtTotalRateHKD : item.wCurrCName;
-                _ws.Cells["C" + (CurrRow + 1)].Value = ((item.wIOUPenalty ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
-                _ws.Cells["D" + (CurrRow + 1)].Value = ((item.wBAmount ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
-                _ws.Cells["E" + (CurrRow + 1)].Value = ((item.wCapitalAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
-                _ws.Cells["F" + (CurrRow + 1)].Value = ((item.wMthInterestAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
-                _ws.Cells["G" + (CurrRow + 1)].Value = ((item.wHoldChipAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
-                _ws.Cells["H" + (CurrRow + 1)].Value = ((item.wCreditAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
+                _ws.Cells["C" + (CurrRow + 1)].Value = item.wIOUPenalty == 0 ? "-" : ((item.wIOUPenalty ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
+                _ws.Cells["D" + (CurrRow + 1)].Value = item.wBAmount == 0 ? "-" : ((item.wBAmount ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
+                _ws.Cells["E" + (CurrRow + 1)].Value = item.wCapitalAmt == 0 ? "-" : ((item.wCapitalAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
+                _ws.Cells["F" + (CurrRow + 1)].Value = item.wMthInterestAmt == 0 ? "-" : ((item.wMthInterestAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
+                _ws.Cells["G" + (CurrRow + 1)].Value = item.wHoldChipAmt == 0 ? "-" : ((item.wHoldChipAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
+                _ws.Cells["H" + (CurrRow + 1)].Value = item.wCreditAmt == 0 ? "-" : ((item.wCreditAmt ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_THREE);
 
 
                 FormatFreeStyle(_ws, "B", CurrRow, _backcolor, _backcolor, item.wCurrCode == "" ? Color.FromArgb(192, 0, 0) : Color.FromArgb(89, 89, 89),
@@ -1429,18 +1431,18 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         private void setDtlValueToCell(ExcelWorksheet pWS, int pCurRow, string pType, string pMthColVal,
                 GetMDWinDTLResult pGetMDWinDTLResult) {
-            string Rolling = FormatDtlAmountDisplay("Rolling", pGetMDWinDTLResult.wRolling);
-            string WinLoss = FormatDtlAmountDisplay("WinLoss", pGetMDWinDTLResult.wWinLoss);
+            string Rolling = pGetMDWinDTLResult.wRolling == 0 ? "-" : FormatDtlAmountDisplay("Rolling", pGetMDWinDTLResult.wRolling);
+            string WinLoss = pGetMDWinDTLResult.wWinLoss == 0 ? "-" : FormatDtlAmountDisplay("WinLoss", pGetMDWinDTLResult.wWinLoss);
             string WinLossPercert = pGetMDWinDTLResult.wRolling != 0 && pGetMDWinDTLResult.wWinLoss != 0 ?
                     FormatDtlAmountDisplay("WinLossPercert", (pGetMDWinDTLResult.wWinLoss / pGetMDWinDTLResult.wRolling) * -100) : "-";
-            string ReturnM = FormatDtlAmountDisplay("ReturnM", pGetMDWinDTLResult.wReturnM);
-            string ReturnW = FormatDtlAmountDisplay("ReturnW", pGetMDWinDTLResult.wReturnW);
-            string ExpireDue = FormatDtlAmountDisplay("ExpireDue", pGetMDWinDTLResult.wExpireDue);
-            string PlaceCnt = FormatDtlAmountDisplay("PlaceCnt", pGetMDWinDTLResult.wPlaceCnt); ;
-            string MaxCustCapital = FormatDtlAmountDisplay("MaxCustCapital", pGetMDWinDTLResult.wMaxCustCapital); ;
+            string ReturnM = pGetMDWinDTLResult.wReturnM == 0 ? "-" : FormatDtlAmountDisplay("ReturnM", pGetMDWinDTLResult.wReturnM);
+            string ReturnW = pGetMDWinDTLResult.wReturnW == 0 ? "-" : FormatDtlAmountDisplay("ReturnW", pGetMDWinDTLResult.wReturnW);
+            string ExpireDue = pGetMDWinDTLResult.wExpireDue == 0 ? "-" : FormatDtlAmountDisplay("ExpireDue", pGetMDWinDTLResult.wExpireDue);
+            string PlaceCnt = pGetMDWinDTLResult.wMaxCustCapital == 0 ? "-" : FormatDtlAmountDisplay("PlaceCnt", pGetMDWinDTLResult.wPlaceCnt); ;
+            string MaxCustCapital = pGetMDWinDTLResult.wMaxCustCapital == 0 ? "-" : FormatDtlAmountDisplay("MaxCustCapital", pGetMDWinDTLResult.wMaxCustCapital); ;
 
-            string cash = FormatDtlAmountDisplay("Cash", pGetMDWinDTLResult.wCash);
-            string marker = FormatDtlAmountDisplay("Marker", pGetMDWinDTLResult.wMarker);
+            string cash = pGetMDWinDTLResult.wCash == 0 ? "-" : FormatDtlAmountDisplay("Cash", pGetMDWinDTLResult.wCash);
+            string marker = pGetMDWinDTLResult.wMarker == 0 ? "-" : FormatDtlAmountDisplay("Marker", pGetMDWinDTLResult.wMarker);
 
             switch (pType) {
                 case "I":
