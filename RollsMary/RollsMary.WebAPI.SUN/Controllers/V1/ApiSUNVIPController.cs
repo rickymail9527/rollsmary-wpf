@@ -88,32 +88,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             XElement pXML = null;
             string _pXMLStr = "";
             char InsertUpdate_Mode = 'I';
-
             List<GetTipsTranResult> TipsTranLst = new List<GetTipsTranResult>();
-            GetTipsTranResult TipsTran = new GetTipsTranResult() {
-                RowID = 0,
-                wRegion = pRt.pLocation,
-                wCompNo = 0, //no use empty
-                wCageCodeIn = "", //no use empty
-                wDate = DateTime.Now,
-                wShift = ' ', //no use empty
-                wCurDateTime = DateTime.Now,
-                wCrtBy = pRt.pManagerUsrId,
-                wCurrCode_Org = pRt.pCurrencyCode,
-                wAmount_Org = pRt.pAmount,
-                wPayMethod = pRt.pPaymentMethod,
-                wRemark_Org = pRt.pManagerRemark,
-                wRefNo = string.Empty,
-                wCurrCode = string.Empty,
-                wAmount = 0,
-                wRemark = string.Empty,
-                wTranDateTime = null,
-                wTranBy = null,
-                wUpdBy = pRt.pUpdUsrId,
-                wUpdDt = DateTime.Now,
-                wStatus = pRt.pStatus
-
-            };
 
             //agentList
             List<GetTipsTranDtlResult> AgentList = new List<GetTipsTranDtlResult>();
@@ -141,21 +116,24 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
             try {
-
-                //using (var trans = new TransactionScope(
-                //         TransactionScopeOption.Required,
-                //         new TransactionOptions {
-                //             IsolationLevel = IsolationLevel.ReadCommitted
-                //         },
-                //         EnterpriseServicesInteropOption.Automatic)) {
                 using (TransactionScope trans = new TransactionScope()) {
                     using (var _dc = new SUNVIPDataContext(__cs_API)) {
                         if (pRt.pRowID != null) {
                             //update
                             InsertUpdate_Mode = 'U';
 
+                            //update data
+                            GetTipsTranResult TipsTran = _dc.GetTipsTran(pRt.pRowID, 0,null,null,'O').FirstOrDefault();
+                            TipsTran.wRegion = pRt.pLocation;
+                            TipsTran.wCurrCode_Org = pRt.pCurrencyCode;
+                            TipsTran.wAmount_Org = pRt.pAmount;
+                            TipsTran.wPayMethod = pRt.pPaymentMethod;
+                            TipsTran.wRemark_Org = pRt.pManagerRemark;
+                            TipsTran.wUpdBy = pRt.pUpdUsrId;
+                            TipsTran.wUpdDt = DateTime.Now;
+                            TipsTran.wStatus = pRt.pStatus;
+
                             //Update TipsTran table
-                            TipsTran.RowID = pRt.pRowID.GetValueOrDefault();
                             TipsTranLst.Add(TipsTran);
                             _pXMLStr = Transform.ToXML(TipsTranLst).InnerXml;
                             pXML = XElement.Parse(_pXMLStr);
@@ -190,6 +168,31 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         } else {
                             //insert
                             InsertUpdate_Mode = 'I';
+
+                            //insert data
+                            GetTipsTranResult TipsTran = new GetTipsTranResult() {
+                                RowID = 0,
+                                wRegion = pRt.pLocation,
+                                wCompNo = 0, //no use empty
+                                wCageCodeIn = "", //no use empty
+                                wDate = DateTime.Now,
+                                wShift = ' ', //no use empty
+                                wCurDateTime = DateTime.Now,
+                                wCrtBy = pRt.pManagerUsrId,
+                                wCurrCode_Org = pRt.pCurrencyCode,
+                                wAmount_Org = pRt.pAmount,
+                                wPayMethod = pRt.pPaymentMethod,
+                                wRemark_Org = pRt.pManagerRemark,
+                                wRefNo = string.Empty,
+                                wCurrCode = string.Empty,
+                                wAmount = 0,
+                                wRemark = string.Empty,
+                                wTranDateTime = null,
+                                wTranBy = null,
+                                wUpdBy = pRt.pUpdUsrId,
+                                wUpdDt = DateTime.Now,
+                                wStatus = pRt.pStatus
+                            };
 
                             //insert TipsTran table
                             TipsTranLst.Add(TipsTran);
