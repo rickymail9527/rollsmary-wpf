@@ -118,11 +118,18 @@ namespace RollsMary.WebAPI.TG.DataContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNTrip_GetAuthPermission")]
-		public ISingleResult<SUNTrip_GetAuthPermissionResult> SUNTrip_GetAuthPermission([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pUpLvAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] ref System.Nullable<System.DateTime> pExpireDate)
+		public ISingleResult<SUNTrip_GetAuthPermissionResult> SUNTrip_GetAuthPermission([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pUpLvAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pUpLvAgentCodeIn, pDialCode, pTel);
+			return ((ISingleResult<SUNTrip_GetAuthPermissionResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNTrip_GetAuthAccess")]
+		public ISingleResult<SUNTrip_GetAuthAccessResult> SUNTrip_GetAuthAccess([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pUpLvAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] ref System.Nullable<System.DateTime> pExpireDate)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pUpLvAgentCodeIn, pDialCode, pTel, pExpireDate);
 			pExpireDate = ((System.Nullable<System.DateTime>)(result.GetParameterValue(4)));
-			return ((ISingleResult<SUNTrip_GetAuthPermissionResult>)(result.ReturnValue));
+			return ((ISingleResult<SUNTrip_GetAuthAccessResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1964,6 +1971,50 @@ namespace RollsMary.WebAPI.TG.DataContext
 		private string _wValue;
 		
 		public SUNTrip_GetAuthPermissionResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(12) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNTrip_GetAuthAccessResult
+	{
+		
+		private string _wType;
+		
+		private string _wValue;
+		
+		public SUNTrip_GetAuthAccessResult()
 		{
 		}
 		

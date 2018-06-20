@@ -1,4 +1,4 @@
-﻿1.[apiGet].[SUNTrip_GetAuthPermission]
+﻿1.[apiGet].[SUNTrip_GetAuthAccess]
 2.insert data into [mLookUp]
 
 IF NOT EXISTS(SELECT 1 FROM  [dbo].[mLookUp] WHERE wType = 'AG_AUTH_ACCESS')

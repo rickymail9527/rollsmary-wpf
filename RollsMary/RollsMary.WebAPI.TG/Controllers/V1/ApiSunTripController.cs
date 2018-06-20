@@ -111,6 +111,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
         }
 
         //1.4 GetAuthPermission 
+        //1.4 GetAuthPermission 
         [HttpPost]
         public JsonResult<GetAuthPermissionRp> GetAuthPermission([FromBody] GetAuthPermissionRt pRt) {
             string _msg = "";
@@ -122,11 +123,49 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
                 _rtn.wCode = 1000;
                 _rtn.wSuccess = false;
                 _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            }
+            else {
+                try {
+                    using (TGDataContext _dc = new TGDataContext(__cs_API)) {
+                        _rtn.wLst = _dc.SUNTrip_GetAuthPermission(pRt.pAgentCodeInAuth, pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel).ToList();
+                    }
+
+                    _rtn.wCode = _errCode ?? 0;
+                    _rtn.wSuccess = _errCode == 0 ? true : false;
+                    _rtn.wMessage = _errCode == 0 ? "" : _msg;
+                    _rtn.wDatetime = DateTime.UtcNow;
+
+                }
+                catch (Exception _ex) {
+                    _rtn.wCode = 999;
+                    _rtn.wSuccess = false;
+                    _rtn.wMessage = _ex.Message;
+                    _rtn.wDatetime = DateTime.UtcNow;
+                }
+            }
+
+            return Json(_rtn);
+        }
+
+
+
+        //1.4 GetAuthAccess 
+        [HttpPost]
+        public JsonResult<GetAuthAccessRp> GetAuthAccess([FromBody] GetAuthAccessRt pRt) {
+            string _msg = "";
+            int? _errCode = 0;
+
+            GetAuthAccessRp _rtn = new GetAuthAccessRp();
+
+            if (string.IsNullOrWhiteSpace(pRt.pAgentCodeIn) && string.IsNullOrWhiteSpace(pRt.pAgentCodeInAuth) && string.IsNullOrWhiteSpace(pRt.pTel)) {
+                _rtn.wCode = 1000;
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
             } else {
                 try {
                     DateTime? expDate = null;
                     using (TGDataContext _dc = new TGDataContext(__cs_API)) {
-                        _rtn.wLst = _dc.SUNTrip_GetAuthPermission(pRt.pAgentCodeInAuth, pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel,ref expDate).ToList();
+                        _rtn.wLst = _dc.SUNTrip_GetAuthAccess(pRt.pAgentCodeInAuth, pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel,ref expDate).ToList();
                     }
                     _rtn.wExpireDate = expDate;
                     _rtn.wCode = _errCode ?? 0;
