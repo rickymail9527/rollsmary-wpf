@@ -110,18 +110,18 @@ namespace RollsMary.Data.Infos.Report {
                 string apply4 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 4 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
                 string apply5 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 5 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
                 string apply6 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 6 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
-                if (apply1 != "")
-                    _ws.Cells["C10"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply1).FirstOrDefault().Title;
-                if (apply2 != "")
-                    _ws.Cells["C11"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply2).FirstOrDefault().Title;
-                if (apply3 != "")
-                    _ws.Cells["C12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply3).FirstOrDefault().Title;
-                if (apply4 != "")
-                    _ws.Cells["G10"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply4).FirstOrDefault().Title;
-                if (apply5 != "")
-                    _ws.Cells["G11"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply5).FirstOrDefault().Title;
-                if (apply6 != "")
-                    _ws.Cells["G12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply6).FirstOrDefault().Title;
+                if (!string.IsNullOrEmpty(apply1))
+                    _ws.Cells["C10"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply1).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply2))
+                    _ws.Cells["C11"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply2).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply3))
+                    _ws.Cells["C12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply3).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply4))
+                    _ws.Cells["G10"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply4).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply5))
+                    _ws.Cells["G11"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply5).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply6))
+                    _ws.Cells["G12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply6).Select(x => x.Title).FirstOrDefault();
 
                 //申請人資料
                 string wAccountType = (string)(new OptionConverter().Convert(GetEAgentMDLstRst.wAgentLevel, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_All, null));
