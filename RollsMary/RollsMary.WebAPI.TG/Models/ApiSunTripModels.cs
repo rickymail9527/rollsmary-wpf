@@ -39,8 +39,12 @@ namespace RollsMary.WebAPI.TG.Models {
     }
 
     public class GetAuthPermissionRp : SunTripApiResponseBase {
+        [JsonProperty(PropertyName = "wExpireDate")]
+        public DateTime? wExpireDate { get; set; }
         [JsonProperty(PropertyName = "wLst")]
         public List<SUNTrip_GetAuthPermissionResult> wLst { get; set; }
+
+       
     }
 
     public class GetAgentBalRp : SunTripApiResponseBase {

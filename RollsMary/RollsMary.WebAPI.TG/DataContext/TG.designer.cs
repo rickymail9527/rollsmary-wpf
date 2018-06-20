@@ -118,9 +118,10 @@ namespace RollsMary.WebAPI.TG.DataContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNTrip_GetAuthPermission")]
-		public ISingleResult<SUNTrip_GetAuthPermissionResult> SUNTrip_GetAuthPermission([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pUpLvAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel)
+		public ISingleResult<SUNTrip_GetAuthPermissionResult> SUNTrip_GetAuthPermission([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pUpLvAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] ref System.Nullable<System.DateTime> pExpireDate)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pUpLvAgentCodeIn, pDialCode, pTel);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pUpLvAgentCodeIn, pDialCode, pTel, pExpireDate);
+			pExpireDate = ((System.Nullable<System.DateTime>)(result.GetParameterValue(4)));
 			return ((ISingleResult<SUNTrip_GetAuthPermissionResult>)(result.ReturnValue));
 		}
 	}
@@ -1962,8 +1963,6 @@ namespace RollsMary.WebAPI.TG.DataContext
 		
 		private string _wValue;
 		
-		private string _wExpireDate;
-		
 		public SUNTrip_GetAuthPermissionResult()
 		{
 		}
@@ -1996,22 +1995,6 @@ namespace RollsMary.WebAPI.TG.DataContext
 				if ((this._wValue != value))
 				{
 					this._wValue = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpireDate", DbType="VarChar(30)")]
-		public string wExpireDate
-		{
-			get
-			{
-				return this._wExpireDate;
-			}
-			set
-			{
-				if ((this._wExpireDate != value))
-				{
-					this._wExpireDate = value;
 				}
 			}
 		}

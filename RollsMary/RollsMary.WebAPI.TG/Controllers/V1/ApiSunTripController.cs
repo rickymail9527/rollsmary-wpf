@@ -124,10 +124,11 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
                 _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
             } else {
                 try {
+                    DateTime? expDate = null;
                     using (TGDataContext _dc = new TGDataContext(__cs_API)) {
-                        _rtn.wLst = _dc.SUNTrip_GetAuthPermission(pRt.pAgentCodeInAuth, pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel).ToList();
+                        _rtn.wLst = _dc.SUNTrip_GetAuthPermission(pRt.pAgentCodeInAuth, pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel,ref expDate).ToList();
                     }
-
+                    _rtn.wExpireDate = expDate;
                     _rtn.wCode = _errCode ?? 0;
                     _rtn.wSuccess = _errCode == 0 ? true : false;
                     _rtn.wMessage = _errCode == 0 ? "" : _msg;

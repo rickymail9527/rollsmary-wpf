@@ -149,10 +149,10 @@
     <Parameter Name="pUpLvAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pExpireDate" Type="System.DateTime" DbType="DateTime2" Direction="InOut" />
     <ElementType Name="SUNTrip_GetAuthPermissionResult">
       <Column Name="wType" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wValue" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wExpireDate" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
