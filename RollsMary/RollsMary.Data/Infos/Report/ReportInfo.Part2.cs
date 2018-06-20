@@ -1242,6 +1242,21 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+        public List<GetAgentPointExp_V2Result> GetAgentPointExp_V2(string pYearMth, string pAgentCodeIn, string pLineGrp) {
+            List<GetAgentPointExp_V2Result> _rtnList = new List<GetAgentPointExp_V2Result>();
+            int? _rtnCode = null;
+            string _errMessage = string.Empty;
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetAgentPointExp_V2(pYearMth, pAgentCodeIn, pLineGrp, ref _rtnCode, ref _errMessage).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentPointExp_V2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
         public List<GetRptGamblingIOUResult> GetRptGamblingIOU(DateTime? pCurDateFrom, DateTime? pCurDateTo, int? pCompNo,
             string pRefNo, string pCompLocation, string pCompLocationGrp, string pCageCodeIn, string pAgentCodeIn, string pBorrower) {
             List<GetRptGamblingIOUResult> _rtnList = new List<GetRptGamblingIOUResult>();
