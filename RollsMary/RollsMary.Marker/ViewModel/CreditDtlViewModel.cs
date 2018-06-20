@@ -715,7 +715,7 @@ namespace RollsMary.Marker.ViewModel {
                     }
                     #endregion
 
-                    Run_CloseCommand();
+                    Run_CloseCommand(true);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp);
                 }

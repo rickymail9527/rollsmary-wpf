@@ -2064,6 +2064,10 @@ namespace RollsMary.Agent.ViewModel {
                 Load_CreditControlLabel();
             } else if (pFunctionCd == ViewModelCode.AGENTIDENTITYLST.ToString()) {
                 Load_AgentIdentity();
+            } else if (pFunctionCd == ViewModelCode.CREDITDTL && pRtnType == PopupResultType.Success) {
+                if (IsShowCreditStatus_V2Dtl) {
+                    Load_AgentSummary_CreditInfo_V3();
+                }
             }
         }
 
@@ -4131,8 +4135,7 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private void OnShowECommunicationCommand()
-        {
+        private void OnShowECommunicationCommand() {
             AuthorizedModel _Authorized = __Authorized;
             __Authorized = null;
 
@@ -4299,27 +4302,26 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.AGENT_ECOMMUNICATION:
-                 
-                        CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView), "",
-                            new ModelBase()
-                            {
-                                bRowID = AgentSummaryData.RowID,
-                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
-                                bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
-                                bData = AgentSummaryData,
-                                bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION
 
-                            },
-                           true, ActionType.EDIT);
-                    
+                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView), "",
+                        new ModelBase() {
+                            bRowID = AgentSummaryData.RowID,
+                            // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
+                            bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                            bData = AgentSummaryData,
+                            bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION
+
+                        },
+                       true, ActionType.EDIT);
+
                     break;
 
                 case ViewModelCode.AGENT_FOLLOWHISTORY:
                     CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_AgentFollowHistoryView), "",
                            new ModelBase() {
                                bRowID = AgentSummaryData.RowID,
-                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
-                                bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                               // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
+                               bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
                                bFunctionCd = ViewModelCode.AGENT_FOLLOWHISTORY
 
                            },
