@@ -152,23 +152,42 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                             //Update TipsTranDtl table -  Agent
                             if (AgentList != null) {
-                                foreach (GetTipsTranDtlResult agent in AgentList) {
-                                    agent.wTipsTranRowID = pRt.pRowID;
+                                if (AgentList.Count > 0) {
+                                    foreach (GetTipsTranDtlResult agent in AgentList) {
+                                        agent.wTipsTranRowID = pRt.pRowID;
+                                    }
+                                    _pXMLStr = Transform.ToXML(AgentList).InnerXml;
+                                    pXML = XElement.Parse(_pXMLStr);
+                                    _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                                } else {
+                                    //clear agent list
+                                    AgentList.Add(new GetTipsTranDtlResult() {
+                                        wTipsTranRowID = pRt.pRowID
+                                    });
+                                    _pXMLStr = Transform.ToXML(AgentList).InnerXml;
+                                    pXML = XElement.Parse(_pXMLStr);
+                                    _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, 'D', ref errorCode, ref errorMsg).FirstOrDefault();
                                 }
-                                _pXMLStr = Transform.ToXML(AgentList).InnerXml;
-                                pXML = XElement.Parse(_pXMLStr);
-                                _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
                                 if (errorCode != 0) throw new Exception(errorMsg);
-                            }  
+                            } 
 
                             //Update TipsTranDtl table -  Staff
                             if (StaffList != null) {
-                                foreach (GetTipsTranDtlResult staff in StaffList) {
-                                    staff.wTipsTranRowID = pRt.pRowID;
+                                if (StaffList.Count > 0) {
+                                    foreach (GetTipsTranDtlResult staff in StaffList) {
+                                        staff.wTipsTranRowID = pRt.pRowID;
+                                    }
+                                    _pXMLStr = Transform.ToXML(StaffList).InnerXml;
+                                    pXML = XElement.Parse(_pXMLStr);
+                                    _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                                } else {
+                                    StaffList.Add(new GetTipsTranDtlResult() {
+                                        wTipsTranRowID = pRt.pRowID
+                                    });
+                                    _pXMLStr = Transform.ToXML(StaffList).InnerXml;
+                                    pXML = XElement.Parse(_pXMLStr);
+                                    _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, 'D', ref errorCode, ref errorMsg).FirstOrDefault();
                                 }
-                                _pXMLStr = Transform.ToXML(StaffList).InnerXml;
-                                pXML = XElement.Parse(_pXMLStr);
-                                _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
                                 if (errorCode != 0) throw new Exception(errorMsg);
                             }
                             _rp.wResult.wRowid = _rtn_TipsTran.RowID.GetValueOrDefault();
