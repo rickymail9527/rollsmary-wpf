@@ -110,8 +110,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
             return Json(_rtn);
         }
 
-        //1.4 GetAuthPermission 
-        //1.4 GetAuthPermission 
+        //1.3 GetAuthPermission 
         [HttpPost]
         public JsonResult<GetAuthPermissionRp> GetAuthPermission([FromBody] GetAuthPermissionRt pRt) {
             string _msg = "";
@@ -152,12 +151,13 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
         //1.4 GetAuthAccess 
         [HttpPost]
         public JsonResult<GetAuthAccessRp> GetAuthAccess([FromBody] GetAuthAccessRt pRt) {
+            //OP#19654 加入新API: 1.4	Get Auth Permission_New
+            //欄位要求參考20180612 - SUN Trip_API_v4.docx   * Related to: *OP#19652
             string _msg = "";
             int? _errCode = 0;
-
             GetAuthAccessRp _rtn = new GetAuthAccessRp();
 
-            if (string.IsNullOrWhiteSpace(pRt.pAgentCodeIn) && string.IsNullOrWhiteSpace(pRt.pAgentCodeInAuth) && string.IsNullOrWhiteSpace(pRt.pTel)) {
+            if (string.IsNullOrWhiteSpace(pRt.pAgentCodeIn) || string.IsNullOrWhiteSpace(pRt.pAgentCodeInAuth)) {
                 _rtn.wCode = 1000;
                 _rtn.wSuccess = false;
                 _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
