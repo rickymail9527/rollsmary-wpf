@@ -149,10 +149,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 //         },
                 //         EnterpriseServicesInteropOption.Automatic)) {
                 using (TransactionScope trans = new TransactionScope()) {
-
                     using (var _dc = new SUNVIPDataContext(__cs_API)) {
-
-
                         if (pRt.pRowID != null) {
                             //update
                             InsertUpdate_Mode = 'U';
@@ -166,25 +163,27 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             if (errorCode != 0) throw new Exception(errorMsg);
 
                             //Update TipsTranDtl table -  Agent
-                            foreach (GetTipsTranDtlResult agent in AgentList) {
-                                agent.wTipsTranRowID = pRt.pRowID;
+                            if (AgentList != null) {
+                                foreach (GetTipsTranDtlResult agent in AgentList) {
+                                    agent.wTipsTranRowID = pRt.pRowID;
+                                }
+                                _pXMLStr = Transform.ToXML(AgentList).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+                                _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                                if (errorCode != 0) throw new Exception(errorMsg);
                             }
-                            _pXMLStr = Transform.ToXML(AgentList).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
-                            if (errorCode != 0) throw new Exception(errorMsg);
 
 
                             //Update TipsTranDtl table -  Staff
-                            foreach (GetTipsTranDtlResult staff in StaffList) {
-                                staff.wTipsTranRowID = pRt.pRowID;
+                            if (StaffList != null) {
+                                foreach (GetTipsTranDtlResult staff in StaffList) {
+                                    staff.wTipsTranRowID = pRt.pRowID;
+                                }
+                                _pXMLStr = Transform.ToXML(StaffList).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+                                _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                                if (errorCode != 0) throw new Exception(errorMsg);
                             }
-                            _pXMLStr = Transform.ToXML(StaffList).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
-                            if (errorCode != 0) throw new Exception(errorMsg);
-
-
                             _rp.wResult.wRowid = _rtn_TipsTran.RowID.GetValueOrDefault();
                             trans.Complete();
 
@@ -200,22 +199,26 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             if (errorCode != 0) throw new Exception(errorMsg);
 
                             //agentList
-                            foreach (GetTipsTranDtlResult agent in AgentList) {
-                                agent.wTipsTranRowID = _rtn_TipsTran.RowID;
+                            if (AgentList != null) {
+                                foreach (GetTipsTranDtlResult agent in AgentList) {
+                                    agent.wTipsTranRowID = _rtn_TipsTran.RowID;
+                                }
+                                _pXMLStr = Transform.ToXML(AgentList).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+                                _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                                if (errorCode != 0) throw new Exception(errorMsg);
                             }
-                            _pXMLStr = Transform.ToXML(AgentList).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
-                            if (errorCode != 0) throw new Exception(errorMsg);
 
                             //Staff List
-                            foreach (GetTipsTranDtlResult agent in AgentList) {
-                                agent.wTipsTranRowID = _rtn_TipsTran.RowID;
+                            if (StaffList != null) {
+                                foreach (GetTipsTranDtlResult staff in StaffList) {
+                                    staff.wTipsTranRowID = _rtn_TipsTran.RowID;
+                                }
+                                _pXMLStr = Transform.ToXML(StaffList).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+                                _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                                if (errorCode != 0) throw new Exception(errorMsg);
                             }
-                            _pXMLStr = Transform.ToXML(StaffList).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
-                            if (errorCode != 0) throw new Exception(errorMsg);
 
                             _rp.wResult.wRowid = _rtn_TipsTran.RowID.GetValueOrDefault();
                             trans.Complete();
@@ -338,8 +341,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 if (AgentData != null) {
                                     AgentLstFilterDataModel AgentDataConvert = new AgentLstFilterDataModel() {
                                         pAgentCodeIn = AgentData.wAgentCodeIn,
-                                        pAgentCodeDisplay = AgentData.wCName,
-                                        pName = AgentData.wNickName
+                                        pAgentCodeDisplay = AgentData.wAgentCode_Display,
+                                        pName = AgentData.wCName,
+                                        pNickName = AgentData.wNickName
                                     };
                                     AgentDataList.Add(AgentDataConvert);
                                 }
@@ -355,6 +359,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                         pUsrCName = UsrData.wCName,
                                         pUsrEName = UsrData.wName
                                     };
+                                    usrDataList.Add(UsrDataConvert);
                                 }
                             }
                         }
@@ -365,14 +370,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             wLocationName = tipsTranFilter.wRegionTitle,
                             pAgentList = AgentDataList,
                             pStaffList = usrDataList,
-                            pCurrencyCode = tipsTranFilter.wCurrCode,
-                            pAmount = tipsTranFilter.wAmount,
+                            pCurrencyCode = tipsTranFilter.wCurrCode_Org,
+                            pAmount = tipsTranFilter.wAmount_Org,
                             pPaymentMethod = tipsTranFilter.wPaymentMethod,
                             pManagerRemark = tipsTranFilter.wRemark_Org,
                             pManagerUsrId = tipsTranFilter.wCrtBy,
                             pManagerCName = tipsTranFilter.wCrtByCName,
                             pManagerEName = tipsTranFilter.wCrtByName,
                             pRefInvoiceNo = tipsTranFilter.wRefNo,
+                            pRefCurrCode = tipsTranFilter.wCurrCode,
+                            pRefAmount = tipsTranFilter.wAmount,
                             pDepositorRemark = tipsTranFilter.wRemark,
                             pDepsitorUsrID = tipsTranFilter.wTranBy.GetValueOrDefault(),
                             pDepsitorEName = tipsTranFilter.wTranByName,

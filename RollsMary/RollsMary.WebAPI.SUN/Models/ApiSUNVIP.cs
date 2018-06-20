@@ -177,7 +177,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string pName { get; set; }
 
         [JsonProperty(PropertyName = "nickName")]
-        public long pNickName { get; set; }
+        public string pNickName { get; set; }
     }
 
     public class UsrLstFilterDataModel {
@@ -228,6 +228,13 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "managerEName")]
         public string pManagerEName { get; set; }
+
+        [JsonProperty(PropertyName = "refCurrencyCode")]
+        public string pRefCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "refAmount")]
+        public decimal pRefAmount { get; set; }
+
 
         [JsonProperty(PropertyName = "refInvoiceNo")]
         public string pRefInvoiceNo { get; set; }
