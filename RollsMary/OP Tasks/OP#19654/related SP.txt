@@ -1,25 +1,25 @@
-1.[apiGet].[SUNTrip_GetAuthPermission]
+Ôªø1.[apiGet].[SUNTrip_GetAuthPermission]
 2.insert data into [mLookUp]
 
 IF NOT EXISTS(SELECT 1 FROM  [dbo].[mLookUp] WHERE wType = 'AG_AUTH_ACCESS')
 BEGIN
 INSERT INTO [dbo].[mLookUp](wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-SELECT 'AG_AUTH_ACCESS','AU_COMM',1,N'»°”∂','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_STORE',2,N'»°¥Ê¥a','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_IOU',3,N'∫ûŸJøÓ','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_FREE_CAR',4,N'√‚ŸM‹á','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_CHARGED_CAR',5,N' ’ŸM‹á','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_PLACE_EXPENSE_CATE_F',6,N'àˆ√Ê ≥ÜŒ','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_SIGNTHE_BILL',7,N'≤Õèd∫ûÜŒ','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_ROOM',8,N'∑ø','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_BOAT',9,N'¥¨','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_TICKET',10,N'ôC∆±','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_FLIGHT',11,N'÷±…˝ôC','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_SHOW_TICKET',12,N'ÈT∆±','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_CHECKIN_BOOKING',13,N'¡˜Ñ”µ«ôC','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_PRIVATE_PLANE_BOOKING',14,N'ÀΩ»ÀÔwôC','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_VISA',15,N'∫û◊C','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_SHOPPING',16,N'ŸèŒÔ','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_YACHT',17,N'ﬂ[Õß','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
-SELECT 'AG_AUTH_ACCESS','AU_SUN_TRIP',18,N' «∑ÒﬂBΩ”SunTrip','','Y',1,'2018-06-20','',null,'N','Y'  
+SELECT 'AG_AUTH_ACCESS','AU_COMM',1,N'Âèñ‰Ω£','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_STORE',2,N'ÂèñÂ≠òÁ¢º','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_IOU',3,N'Á∞ΩË≤∏Ê¨æ','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_FREE_CAR',4,N'ÂÖçË≤ªËªä','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_CHARGED_CAR',5,N'Êî∂Ë≤ªËªä','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_PLACE_EXPENSE_CATE_F',6,N'Â†¥Èù¢È£üÂñÆ','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_SIGNTHE_BILL',7,N'È§êÂª≥Á∞ΩÂñÆ','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_ROOM',8,N'Êàø','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_BOAT',9,N'Ëàπ','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_TICKET',10,N'Ê©üÁ•®','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_FLIGHT',11,N'Áõ¥ÂçáÊ©ü','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_SHOW_TICKET',12,N'ÈñÄÁ•®','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_CHECKIN_BOOKING',13,N'ÊµÅÂãïÁôªÊ©ü','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_PRIVATE_PLANE_BOOKING',14,N'ÁßÅ‰∫∫È£õÊ©ü','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_VISA',15,N'Á∞ΩË≠â','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_SHOPPING',16,N'Ë≥ºÁâ©','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_YACHT',17,N'ÈÅäËâá','','Y',1,'2018-06-20','',null,'N','Y'   UNION ALL
+SELECT 'AG_AUTH_ACCESS','AU_SUN_TRIP',18,N'ÊòØÂê¶ÈÄ£Êé•SunTrip','','Y',1,'2018-06-20','',null,'N','Y'  
 END
