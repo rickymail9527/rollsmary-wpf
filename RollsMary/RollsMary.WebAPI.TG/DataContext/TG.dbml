@@ -154,21 +154,23 @@
       <Column Name="wValue" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNTrip_GetAgentCommission" Method="SUNTrip_GetAgentCommission">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNTrip_GetAgentCommissionResult">
+      <Column Name="wFinalComm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="apiGet.SUNTrip_GetAuthAccess" Method="SUNTrip_GetAuthAccess">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pUpLvAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pDialCode" Type="System.String" DbType="VarChar(5)" />
     <Parameter Name="pTel" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pExpireDate" Type="System.DateTime" DbType="DateTime2" Direction="InOut" />
+    <Parameter Name="pMsg" Type="System.String" DbType="NVarChar(100)" Direction="InOut" />
+    <Parameter Name="pErrorCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <ElementType Name="SUNTrip_GetAuthAccessResult">
       <Column Name="wType" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wValue" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUNTrip_GetAgentCommission" Method="SUNTrip_GetAgentCommission">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="SUNTrip_GetAgentCommissionResult">
-      <Column Name="wFinalComm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -124,19 +124,21 @@ namespace RollsMary.WebAPI.TG.DataContext
 			return ((ISingleResult<SUNTrip_GetAuthPermissionResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNTrip_GetAuthAccess")]
-		public ISingleResult<SUNTrip_GetAuthAccessResult> SUNTrip_GetAuthAccess([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pUpLvAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] ref System.Nullable<System.DateTime> pExpireDate)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pUpLvAgentCodeIn, pDialCode, pTel, pExpireDate);
-			pExpireDate = ((System.Nullable<System.DateTime>)(result.GetParameterValue(4)));
-			return ((ISingleResult<SUNTrip_GetAuthAccessResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNTrip_GetAgentCommission")]
 		public ISingleResult<SUNTrip_GetAgentCommissionResult> SUNTrip_GetAgentCommission([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<SUNTrip_GetAgentCommissionResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNTrip_GetAuthAccess")]
+		public ISingleResult<SUNTrip_GetAuthAccessResult> SUNTrip_GetAuthAccess([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pUpLvAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] ref System.Nullable<System.DateTime> pExpireDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] ref string pMsg, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrorCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pUpLvAgentCodeIn, pDialCode, pTel, pExpireDate, pMsg, pErrorCode);
+			pExpireDate = ((System.Nullable<System.DateTime>)(result.GetParameterValue(4)));
+			pMsg = ((string)(result.GetParameterValue(5)));
+			pErrorCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
+			return ((ISingleResult<SUNTrip_GetAuthAccessResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -2014,6 +2016,32 @@ namespace RollsMary.WebAPI.TG.DataContext
 		}
 	}
 	
+	public partial class SUNTrip_GetAgentCommissionResult
+	{
+		
+		private System.Nullable<decimal> _wFinalComm;
+		
+		public SUNTrip_GetAgentCommissionResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFinalComm", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wFinalComm
+		{
+			get
+			{
+				return this._wFinalComm;
+			}
+			set
+			{
+				if ((this._wFinalComm != value))
+				{
+					this._wFinalComm = value;
+				}
+			}
+		}
+	}
+	
 	public partial class SUNTrip_GetAuthAccessResult
 	{
 		
@@ -2053,32 +2081,6 @@ namespace RollsMary.WebAPI.TG.DataContext
 				if ((this._wValue != value))
 				{
 					this._wValue = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUNTrip_GetAgentCommissionResult
-	{
-		
-		private System.Nullable<decimal> _wFinalComm;
-		
-		public SUNTrip_GetAgentCommissionResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFinalComm", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wFinalComm
-		{
-			get
-			{
-				return this._wFinalComm;
-			}
-			set
-			{
-				if ((this._wFinalComm != value))
-				{
-					this._wFinalComm = value;
 				}
 			}
 		}
