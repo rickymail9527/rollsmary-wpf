@@ -93,7 +93,7 @@ namespace RollsMary.Data.Infos.Report {
                 _excelSheet++;
                 //MD跟進人
                 _ws.Cells["C3"].Value = GetEAgentMDLstRst.wEditCount;
-                _ws.Cells["E3"].Value = GetEAgentMDLstRst.wRefNo;
+                _ws.Cells["D3"].Value = Lang.txtNumber + " : " + GetEAgentMDLstRst.wRefNo;
                 _ws.Cells["F3"].Value = Lang.txtSupervisor + GetTeamList_Base.wManagerCName;
                 _ws.Cells["H3"].Value = Lang.txtPrintDate + " : " + DateTime.Now.ToString("yyyy/MM/dd");
                 _ws.Cells["C5"].Value = GetEAgentMDLstRst.wFollowByCName;
@@ -209,6 +209,8 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Pictures.Add(wPhoto, PositioningMode.FreeFloating,
                     new AnchorCell(_ws.Columns["F"], _ws.Rows[21], 800000, 25000), 270, 229,
                     ExcelPictureFormat.Jpeg);
+
+                _ws.HorizontalPageBreaks.Add(38);
 
                 //公司資訊
                 if (GetEAgentMDCompInfoRst.wWorkInfo != null)
@@ -481,7 +483,7 @@ namespace RollsMary.Data.Infos.Report {
 
                     var printOptions = _ws.PrintOptions;
                     printOptions.HorizontalCentered = true;
-                    printOptions.VerticalCentered = false;
+                    printOptions.VerticalCentered = true;
                     printOptions.LeftMargin = 0;
                     printOptions.RightMargin = 0;
                     printOptions.TopMargin = 0;
