@@ -1769,6 +1769,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetMDLastCheckInInfoResult> GetMDLastCheckInInfo(string pAgentCodeIn) {
+            try {
+                List<GetMDLastCheckInInfoResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetMDLastCheckInInfo(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetMDLastCheckInInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
     }
 }

@@ -3,15 +3,12 @@ using RollsMary.Share.Helper;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Xml.Linq;
-using RollsMary.Share.Global.OptionLst;
 
 namespace RollsMary.WebAPI.SUN.Models {
 
 
 
-    public class GetAgentSummaryRt
-    {
+    public class GetAgentSummaryRt {
         [JsonProperty(PropertyName = "agent_codein")]
         public string pAgentCodeIn { get; set; }
         [JsonProperty(PropertyName = "yearmth")]
@@ -1944,5 +1941,25 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal? wTotRollAmt { get; set; }
         public decimal? wWinLossHKD { get; set; }
         public decimal? wWinLossRatio { get; set; }
+    }
+
+
+
+
+    //10.1 Get Agent Win Loss 
+    public class AgentWinLossLstV3 : WsMsg {
+
+        public byte[] wImage { get; set; }
+
+
+        public AgentWinLossLstV3() {
+            this.Reset();
+        }
+
+        public override void Reset() {
+            base.Reset();
+            wImage = new byte[0];
+
+        }
     }
 }

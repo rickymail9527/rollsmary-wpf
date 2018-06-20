@@ -14,12 +14,14 @@ using System.Threading.Tasks;
 namespace RollsMary.Data.Infos.Report.OtherReport {
     public class ExRptMDWinLossV3 : BaseExcelReport, IExcelReport {
         private bool _PrintPDF = true;
+        private bool _PrintImage = true;
         private decimal? _pCompAmount = 0;
         private decimal? _pThisMthCompAmount = 0;
 
-        public ExRptMDWinLossV3(NameValueCollection valCollect, bool PrintPDF) {
+        public ExRptMDWinLossV3(NameValueCollection valCollect, String ReturnType) {
             __valCollect = valCollect;
-            _PrintPDF = PrintPDF;
+            _PrintPDF = (ReturnType == "PDF");
+            _PrintImage = (ReturnType == "JPG");
             base.InitParam();
         }
 
@@ -108,8 +110,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 var _Task_MDGift = Task.Run(() => _info.GetRptMDGift(pAgentCodeIn).ToList());
                 var _Task_SuggestCompAmt = Task.Run(() => _info.GetSuggestCompAmount(pAgentCodeIn, pYear + DateTime.Now.Month.ToString(), ref _pCompAmount, ref _pThisMthCompAmount));
                 var _Task_AgentMthBal = Task.Run(() => _info.GetMDWinLossAgentMthBal(pYear, pAgentCodeIn, "").ToList());
-                var _Task_MDAsset = Task.Run(() => _info.GetMDAssetByCurrCode(pAgentCodeIn, "2015", "10").ToList());
-
+                var _Task_MDAsset = Task.Run(() => _info.GetMDAssetByCurrCode(pAgentCodeIn, pYear, pMonth).ToList());
+                var _Task_MDLastCheckIn = Task.Run(() => _info.GetMDLastCheckInInfo(pAgentCodeIn).ToList());
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start DB");
                 Task.WaitAll(_Task_WLInfo, _Task_Credit, _Task_AgentRelation, _Task_MDDtl, _Task_CreditPreset, _Task_MDLabel, _Task_ContactCount, _Task_ContactDtl, _Task_MDGift);
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check END DB");
@@ -125,6 +127,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 List<GetRptMDGiftResult> LstGiftDtl = _Task_MDGift.Result;
                 List<GetMDWinLossAgentMthBalResult> LstAgentMthBal = _Task_AgentMthBal.Result;
                 List<GetMDAssetByCurrCodeResult> LstMDAsset = _Task_MDAsset.Result;
+                GetMDLastCheckInInfoResult LstMDLastCheckIn = _Task_MDLastCheckIn.Result.FirstOrDefault();
 
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start PHOTO");
                 MemoryStream wPhoto = getPhoto(Convert.ToInt64(pAgentCodeIn), FileCategory.AGENT.ToString(), FileType.ID.ToString(), 20, 1);
@@ -138,11 +141,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 ExcelWorksheet _ws = __excel.Worksheets[_excelSheet];
 
                 GenMDSheet(pYear, LstMDInfo, LstMDDtl, LstAgentRelation, LstAgentCredit, LstAgentCreditPreset, LstAgentLabel, LstContactCount, LstContactDtl, LstGiftDtl,
-                    LstAgentMthBal, LstMDAsset, wPhoto, wBossPhoto, _ws);
+                    LstAgentMthBal, LstMDAsset, LstMDLastCheckIn, wPhoto, wBossPhoto, _ws);
 
                 // }
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check END");
-                if (_PrintPDF) {
+                if (_PrintPDF || _PrintImage) {
                     var printOptions = _ws.PrintOptions;
                     printOptions.HorizontalCentered = true;
                     printOptions.VerticalCentered = false;
@@ -153,10 +156,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     printOptions.PaperType = PaperType.A4;
                     printOptions.UseStartPageNumber = false;
 
+                    if (_PrintPDF)
+                        return ExportPDF(__excel);
+                    else
 
-                    return ExportPDF(__excel);
+                        return ExportImage(__excel);
                 } else {
-                    ExportImage(__excel);
+                    //ExportImage(__excel);
                     return ExportExcelStream(__excel);
                 }
             } catch (Exception ex) {
@@ -167,7 +173,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         private void GenMDSheet(string pYear, List<GetRptMDWinLossInfoV2Result> LstMDInfo, List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl, List<GetAgentRelationResult> LstAgentRelation, List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit,
             List<GetAgentCreditPreset_AgentCodeInResult> LstAgentCreditPreset, List<GetRptMDLabelResult> LstAgentLabel, List<GetAgentContactCountResult> LstContactCount,
-            List<GetAgentContactDtlResult> LstContactDtl, List<GetRptMDGiftResult> LstGiftDtl, List<GetMDWinLossAgentMthBalResult> LstAgentMthBal, List<GetMDAssetByCurrCodeResult> LstMDAsset,
+            List<GetAgentContactDtlResult> LstContactDtl, List<GetRptMDGiftResult> LstGiftDtl, List<GetMDWinLossAgentMthBalResult> LstAgentMthBal, List<GetMDAssetByCurrCodeResult> LstMDAsset, GetMDLastCheckInInfoResult LstMDLastCheckIn,
             MemoryStream wPhoto, MemoryStream wBossPhoto, ExcelWorksheet _ws) {
             //Default Width
             _ws.Columns[0].Width = 5500;
@@ -303,8 +309,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             //接觸歷史
             #region 接觸歷史
+
             CurrRow++;
-            _ws.HorizontalPageBreaks.Add(CurrRow);
+            if (!_PrintImage) {
+                _ws.HorizontalPageBreaks.Add(CurrRow);
+            }
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtContactHistory;
@@ -430,41 +439,43 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             CurrRow++;
             int _TravelGiftFirstRow = CurrRow;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtMthCheckIn;
-            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtMthCheckIn;
+            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtNumber + (LstMDLastCheckIn.wRollCount ?? 0).ToString() + Lang.Agent_txtGameType;
 
             _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtCurrentMonth;
             _ws.Cells["G" + (CurrRow + 1)].Value = "($" + (_pThisMthCompAmount ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + ")";
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtLastCheckInDistance;
-            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtLastCheckInDistance;
+            _ws.Cells["C" + (CurrRow + 1)].Value = (LstMDLastCheckIn.wDaysAfterLastCheckIn ?? 0).ToString() + Lang.txtday;
 
             _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtHistoryCount;
             _ws.Cells["G" + (CurrRow + 1)].Value = "$" + (_pCompAmount ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtLastWorkingDay;
-            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtLastWorkingDay;
+            _ws.Cells["C" + (CurrRow + 1)].Value = LstMDLastCheckIn.wDaysAfterLastCheckInDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtHighestCaptial;
-            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtHighestCaptial;
+            _ws.Cells["C" + (CurrRow + 1)].Value = ((LstMDLastCheckIn.wMaxRollingKey ?? 0) / 10000).ToString(ConstantString.STR_TWO_FORMAT) + Lang.global_txt10k;
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtHistoryWinloss;
-            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtHistoryWinloss;
 
-            CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtHistoryWinloss;
-            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtHistoryWinloss;
+            if (LstMDLastCheckIn.wTotalWinLoss < 0)
+                LstMDLastCheckIn.wTotalWinLoss = LstMDLastCheckIn.wTotalWinLoss * -1;
+
+            _ws.Cells["C" + (CurrRow + 1)].Value = ((LstMDLastCheckIn.wTotalWinLoss ?? 0) / 10000).ToString(ConstantString.STR_TWO_FORMAT) + Lang.global_txt10k;
+
+            _ws.Cells["D" + (CurrRow + 1)].Value = Lang.txtCustLoss;
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtHistoryRolling;
-            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtHistoryRolling;
+            _ws.Cells["C" + (CurrRow + 1)].Value = ((LstMDLastCheckIn.wTotalRolling ?? 0) / 10000).ToString(ConstantString.STR_TWO_FORMAT) + Lang.global_txt10k;
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtTotalWinlossRatio;
-            _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtTotalWinlossRatio;
+            _ws.Cells["C" + (CurrRow + 1)].Value = (LstMDLastCheckIn.wTotalWinLossRolling ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
 
 
             FormatTravelGiftDtl(_ws, _TravelGiftFirstRow, CurrRow);
@@ -509,7 +520,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             #region
 
             CurrRow++;
-            _ws.HorizontalPageBreaks.Add(CurrRow);
+            if (!_PrintImage) {
+                _ws.HorizontalPageBreaks.Add(CurrRow);
+            }
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtIOUHistory;
@@ -635,8 +648,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             //資產分佈
             #region
+
             CurrRow++;
-            _ws.HorizontalPageBreaks.Add(CurrRow);
+            if (!_PrintImage) {
+                _ws.HorizontalPageBreaks.Add(CurrRow);
+            }
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtDistributionOfAssets;
@@ -800,8 +816,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             //A
             #region
-            CurrRow++;
-            _ws.HorizontalPageBreaks.Add(CurrRow);
+            if (!_PrintImage) {
+                CurrRow++;
+                _ws.HorizontalPageBreaks.Add(CurrRow);
+            }
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = "A";

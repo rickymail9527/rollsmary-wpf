@@ -27618,5 +27618,7 @@
 <data name="txtNoGiftRecord" xml:space="preserve">
 <value>沒有禮遇記錄</value>
 </data>
-
+<data name="txtCustLoss" xml:space="preserve">
+<value>客下</value>
+</data>
 </root>
