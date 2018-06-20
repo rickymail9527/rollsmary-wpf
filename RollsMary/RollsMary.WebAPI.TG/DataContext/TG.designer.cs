@@ -131,6 +131,13 @@ namespace RollsMary.WebAPI.TG.DataContext
 			pExpireDate = ((System.Nullable<System.DateTime>)(result.GetParameterValue(4)));
 			return ((ISingleResult<SUNTrip_GetAuthAccessResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNTrip_GetAgentCommission")]
+		public ISingleResult<SUNTrip_GetAgentCommissionResult> SUNTrip_GetAgentCommission([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUNTrip_GetAgentCommissionResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNTrip_GetPointBalanceResult
@@ -2046,6 +2053,32 @@ namespace RollsMary.WebAPI.TG.DataContext
 				if ((this._wValue != value))
 				{
 					this._wValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNTrip_GetAgentCommissionResult
+	{
+		
+		private System.Nullable<decimal> _wFinalComm;
+		
+		public SUNTrip_GetAgentCommissionResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFinalComm", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wFinalComm
+		{
+			get
+			{
+				return this._wFinalComm;
+			}
+			set
+			{
+				if ((this._wFinalComm != value))
+				{
+					this._wFinalComm = value;
 				}
 			}
 		}

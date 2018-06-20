@@ -40,6 +40,11 @@ namespace RollsMary.WebAPI.TG.Models {
         [JsonProperty(PropertyName = "Tel")]
         public string pTel { get; set; }
     }
+
+    public class GetAgentCommissionRt {
+        [JsonProperty(PropertyName = "AgentCodeIn")]
+        public string pAgentCodeIn { get; set; }
+    }
     #endregion
 
     #region Response Models 
@@ -52,7 +57,7 @@ namespace RollsMary.WebAPI.TG.Models {
     public class GetAuthPermissionRp : SunTripApiResponseBase {
         public List<SUNTrip_GetAuthPermissionResult> wLst { get; set; }
 
-       
+
     }
 
     public class GetAgentBalRp : SunTripApiResponseBase {
@@ -65,6 +70,13 @@ namespace RollsMary.WebAPI.TG.Models {
         public DateTime? wExpireDate { get; set; }
         [JsonProperty(PropertyName = "wLst")]
         public List<SUNTrip_GetAuthAccessResult> wLst { get; set; }
+
+
+    }
+
+    public class GetAgentCommissionRp : SunTripApiResponseBase {
+        [JsonProperty(PropertyName = "Amount")]
+        public decimal wAmount { get; set; }
 
 
     }

@@ -165,4 +165,10 @@
       <Column Name="wValue" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNTrip_GetAgentCommission" Method="SUNTrip_GetAgentCommission">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNTrip_GetAgentCommissionResult">
+      <Column Name="wFinalComm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
