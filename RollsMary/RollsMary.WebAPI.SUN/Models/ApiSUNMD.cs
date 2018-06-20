@@ -1033,40 +1033,40 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long? RowID { get; set; }
         //[JsonProperty(PropertyName = "wAgentType")]
         //public string wAgentType { get; set; }
-        [JsonProperty(PropertyName = "wRollTranNo")]
+        [JsonProperty(PropertyName = "rollTranNo")]
         public string wTranNo { get; set; }
-        [JsonProperty(PropertyName = "wContactRemark")]
+        [JsonProperty(PropertyName = "contactRemark")]
         public string wContactRemark { get; set; }
-        [JsonProperty(PropertyName = "wOnSiteRemark")]
+        [JsonProperty(PropertyName = "onSiteRemark")]
         public string wOnSiteRemark { get; set; }
         //[JsonProperty(PropertyName = "wFieldIdentity")]
         //public string wFieldIdentity { get; set; }
-        [JsonProperty(PropertyName = "wOnSiteContactBy")]
+        [JsonProperty(PropertyName = "onSiteContactBy")]
         public long? wOnSiteContactBy { get; set; }
-        [JsonProperty(PropertyName = "wFollowBy")]
+        [JsonProperty(PropertyName = "followBy")]
         public long? wMDFollowBy { get; set; }
-        [JsonProperty(PropertyName = "wUpdBy")]
+        [JsonProperty(PropertyName = "updBy")]
         public long wMDUpdBy { get; set; }
 
-        [JsonProperty(PropertyName = "wFollowPublicIP")]
+        [JsonProperty(PropertyName = "followPublicIP")]
         public string wPublicIP { get; set; }
-        [JsonProperty(PropertyName = "wOnsitePublicIP")]
+        [JsonProperty(PropertyName = "onsitePublicIP")]
         public string wOnsitePublicIP { get; set; }
 
-        [JsonProperty(PropertyName = "wFollowLatitude")]
-        public string wLatitude { get; set; }
-        [JsonProperty(PropertyName = "wOnSiteLatitude")]
+        [JsonProperty(PropertyName = "followLatitude")]
+        public string wFollowLatitude { get; set; }
+        [JsonProperty(PropertyName = "onSiteLatitude")]
         public string wOnSiteLatitude { get; set; }
 
-        [JsonProperty(PropertyName = "wLongitude")]
-        public string wLongitude { get; set; }
-        [JsonProperty(PropertyName = "wOnSiteLongitude")]
+        [JsonProperty(PropertyName = "followLongitude")]
+        public string wFollowLongitude { get; set; }
+        [JsonProperty(PropertyName = "onSiteLongitude")]
         public string wOnSiteLongitude { get; set; }
 
-        [JsonProperty(PropertyName = "wAuthIdentity")]
+        [JsonProperty(PropertyName = "authIdentity")]
         public string wAuthIdentity { get; set; }
 
-        [JsonProperty(PropertyName = "wAuthNickname")]
+        [JsonProperty(PropertyName = "authNickname")]
         public string wAuthNickname { get; set; }
 
     }
