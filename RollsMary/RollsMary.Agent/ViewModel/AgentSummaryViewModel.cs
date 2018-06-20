@@ -2064,7 +2064,7 @@ namespace RollsMary.Agent.ViewModel {
                 Load_CreditControlLabel();
             } else if (pFunctionCd == ViewModelCode.AGENTIDENTITYLST.ToString()) {
                 Load_AgentIdentity();
-            } else if (pFunctionCd == ViewModelCode.CREDITDTL && pRtnType == PopupResultType.Success) {
+            } else if (pFunctionCd == ViewModelCode.CREDITDTL) {
                 if (IsShowCreditStatus_V2Dtl) {
                     Load_AgentSummary_CreditInfo_V3();
                 }
