@@ -87,6 +87,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Behavior\ScrollViewerDragMoveBehavior.cs" />
     <Compile Include="Behavior\TextBoxClipboardBehavior.cs" />
     <Compile Include="Helper\BindingProxy.cs" />
     <Compile Include="Helper\DeptLst.cs" />
@@ -112,7 +113,11 @@
     <Compile Include="Service\XMPPChatService.cs" />
     <Compile Include="UserControl\BindableRichTextBox.cs" />
     <Compile Include="ViewModel\MvvmObserver.cs" />
+    <Compile Include="ViewModel\PhotoEnlargeWindowViewModel.cs" />
     <Compile Include="ViewModel\WeChatWindowViewModel.cs" />
+    <Compile Include="View\PhotoEnlargeWindow.xaml.cs">
+      <DependentUpon>PhotoEnlargeWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\WeChatWindow.xaml.cs">
       <DependentUpon>WeChatWindow.xaml</DependentUpon>
     </Compile>
@@ -134,12 +139,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.ArrayOfString.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.DeleteMessageResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.EditMessageResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\IMChatService\RollsMary.Share.IM.IMChatService.GetChatFilesResponse.datasource">
@@ -174,6 +173,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\PhotoEnlargeWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\ShareSkin.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

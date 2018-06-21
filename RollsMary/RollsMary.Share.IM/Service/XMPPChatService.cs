@@ -295,7 +295,7 @@ namespace RollsMary.Share.IM.Service {
             }
         }
 
-        public void SendGroupChatMessageWithFile(string msg, byte[] fileData, string roomid = null) {
+        public void SendGroupChatMessageWithFile(string msg, eFile[] files, string roomid = null) {
             if (roomid != null) {
                 __roomJid = XMPPHelper.GetRoomJid(roomid);
             }
@@ -305,15 +305,11 @@ namespace RollsMary.Share.IM.Service {
                     To = __roomJid,
                     Body = msg
                 };
-                if (fileData != null) {
-                    Guid id = Guid.NewGuid();
-
+                if (files != null && files.Length > 0) {
+                    //Guid id = Guid.NewGuid();
+                    Guid id = files.Select(x => x.wFileDataStreamID).FirstOrDefault();
                     Task.Factory.StartNew(() => {
-                        var flag = SetChatFiles(new[] { new eFile() {
-                            wType = "PHOTO",
-                            wFileDataStreamID = id,
-                            wFileData = fileData
-                        }});
+                        var flag = SetChatFiles(files);
                         if (flag) {
                             message.AddChild(new agsXMPP.protocol.x.data.Data() { Value = id.ToString("N") });
                             __xmppClient.Send(message);
@@ -551,10 +547,10 @@ namespace RollsMary.Share.IM.Service {
             return repository.GetUserRoom(new IMChatService.GetUserRoomRt() { pUserID = userid });
         }
 
-        public bool EditMessage(string userid, string oldMessage, string newMessage) {
-            return repository.EditMessage(new EditMessageRt() { pUserID = userid, pOldMessage = oldMessage, pNewMessage = newMessage });
-            //return rtn.msg == "OK";
-        }
+        //public bool EditMessage(string userid, string oldMessage, string newMessage) {
+        //    return repository.EditMessage(new EditMessageRt() { pUserID = userid, pOldMessage = oldMessage, pNewMessage = newMessage });
+        //    //return rtn.msg == "OK";
+        //}
 
         public bool SetChatFiles(IEnumerable<eFile> files) {
             var list = new ArrayOfEFile();

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 
 namespace IM.WebAPI.RequestModels {
     [DataContract]
-    public class GetUnreadMessageCountRt {
+    public class GetUnreadMessageCountRt : BaseRt {
         [DataMember]
         public long pUserRid { get; set; }
 

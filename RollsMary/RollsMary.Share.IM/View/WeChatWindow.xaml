@@ -46,12 +46,33 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/RollsMary.Share.IM;component/View/ShareSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
-            <!--<helper:FlowDocumentToXamlConverter x:Key="flowDocumentConverter" />-->
             <helper:BindingProxy x:Key="Proxy" Data="{Binding}" />
             <SolidColorBrush x:Key="Window.Background" Color="#FFF2F2F2" />
             <SolidColorBrush x:Key="Window.TitleBackground" Color="#FF2CA2DD" />
             <SolidColorBrush x:Key="SendButton.Background" Color="#FF2BBF60" />
-
+            <ContextMenu x:Key="MessageMenu">
+                <MenuItem
+                    Command="Copy"
+                    Header="{x:Static lang:Lang.txtCopy}"
+                    InputGestureText="{x:Null}" />
+                <MenuItem
+                    Command="{Binding Source={StaticResource Proxy}, Path=Data.ReferenceMessageCommand}"
+                    CommandParameter="{Binding}"
+                    Header="{x:Static lang:Lang.txtRef}" />
+            </ContextMenu>
+            <ContextMenu x:Key="PhotoMenu">
+                <MenuItem
+                    Command="{Binding Source={StaticResource Proxy}, Path=Data.EnlargePhotoCommand}"
+                    CommandParameter="{Binding}"
+                    Header="{x:Static lang:Lang.txtEnlarge}" />
+                <MenuItem
+                    Command="{Binding Source={StaticResource Proxy}, Path=Data.DownloadPhotoCommand}"
+                    CommandParameter="{Binding}"
+                    Header="{x:Static lang:Lang.txtDownload}" />
+            </ContextMenu>
+            <ContextMenu x:Key="DeletePhotoMenu">
+                <MenuItem Command="{Binding Source={StaticResource Proxy}, Path=Data.DeletePhotoCommand}" Header="刪除圖片" />
+            </ContextMenu>
             <Style x:Key="VerticalScrollViewer" TargetType="{x:Type ScrollViewer}">
                 <Setter Property="FocusVisualStyle" Value="{x:Null}" />
                 <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
@@ -226,21 +247,14 @@
                                 Background="{Binding BgColor, TargetNullValue={x:Static Colors.White}}"
                                 CornerRadius="4">
                                 <StackPanel>
-                                    <TextBox Style="{StaticResource ReadOnlyTextBoxStyle}" Text="{Binding Message, Mode=OneWay}">
-                                        <TextBox.ContextMenu>
-                                            <ContextMenu>
-                                                <MenuItem
-                                                    Command="Copy"
-                                                    Header="{x:Static lang:Lang.txtCopy}"
-                                                    InputGestureText="{x:Null}" />
-                                                <MenuItem
-                                                    Command="{Binding Source={StaticResource Proxy}, Path=Data.ReferenceMessageCommand}"
-                                                    CommandParameter="{Binding}"
-                                                    Header="{x:Static lang:Lang.txtRef}" />
-                                            </ContextMenu>
-                                        </TextBox.ContextMenu>
-                                    </TextBox>
-                                    <Image Source="{Binding Image}" Stretch="Uniform" />
+                                    <TextBox
+                                        ContextMenu="{StaticResource MessageMenu}"
+                                        Style="{StaticResource ReadOnlyTextBoxStyle}"
+                                        Text="{Binding Message, Mode=OneWay}" />
+                                    <Image
+                                        ContextMenu="{StaticResource PhotoMenu}"
+                                        Source="{Binding Image}"
+                                        Stretch="Uniform" />
                                     <!--<uc:BindableRichTextBox BindableDocument="{Binding MessageDoc, Mode=OneWay}" Style="{StaticResource ReadOnlyRichTextBoxStyle}">
                                         <uc:BindableRichTextBox.Resources>
                                             <Style TargetType="{x:Type Paragraph}">
@@ -286,21 +300,14 @@
                                 Background="{Binding BgColor, TargetNullValue={x:Static Colors.White}}"
                                 CornerRadius="4">
                                 <StackPanel>
-                                    <TextBox Style="{StaticResource ReadOnlyTextBoxStyle}" Text="{Binding Message, Mode=OneWay}">
-                                        <TextBox.ContextMenu>
-                                            <ContextMenu>
-                                                <MenuItem
-                                                    Command="Copy"
-                                                    Header="{x:Static lang:Lang.txtCopy}"
-                                                    InputGestureText="{x:Null}" />
-                                                <MenuItem
-                                                    Command="{Binding Source={StaticResource Proxy}, Path=Data.ReferenceMessageCommand}"
-                                                    CommandParameter="{Binding}"
-                                                    Header="{x:Static lang:Lang.txtRef}" />
-                                            </ContextMenu>
-                                        </TextBox.ContextMenu>
-                                    </TextBox>
-                                    <Image Source="{Binding Image}" Stretch="Uniform" />
+                                    <TextBox
+                                        ContextMenu="{StaticResource MessageMenu}"
+                                        Style="{StaticResource ReadOnlyTextBoxStyle}"
+                                        Text="{Binding Message, Mode=OneWay}" />
+                                    <Image
+                                        ContextMenu="{StaticResource PhotoMenu}"
+                                        Source="{Binding Image}"
+                                        Stretch="Uniform" />
                                     <!--<uc:BindableRichTextBox BindableDocument="{Binding MessageDoc, Mode=OneWay}" Style="{StaticResource ReadOnlyRichTextBoxStyle}">
                                         <uc:BindableRichTextBox.Resources>
                                             <Style TargetType="{x:Type Paragraph}">
@@ -397,6 +404,7 @@
                 Name="MessageContent"
                 AcceptsReturn="True"
                 AllowDrop="True"
+                ContextMenu="{StaticResource DeletePhotoMenu}"
                 FontSize="14"
                 Text="{Binding InputMessage, UpdateSourceTrigger=PropertyChanged}"
                 TextWrapping="Wrap"
@@ -465,11 +473,16 @@
                     Margin="0,2,8,2"
                     Background="{StaticResource SendButton.Background}"
                     Content="{x:Static lang:Lang.global_btnUploadImage}"
+                    FocusManager.FocusedElement="{Binding ElementName=MessageContent}"
                     Foreground="White"
                     Style="{StaticResource StandardButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <i:CallMethodAction MethodName="UploadImage" TargetObject="{Binding}" />
+                            <ei:ChangePropertyAction
+                                PropertyName="IsEnabled"
+                                TargetObject="{Binding ElementName=MessageContent}"
+                                Value="True" />
                         </i:EventTrigger>
                     </i:Interaction.Triggers>
                 </Button>
