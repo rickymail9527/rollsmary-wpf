@@ -7119,6 +7119,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 		
 		private string _wTheme;
 		
+		private string _wRemark;
+		
 		private System.Nullable<System.DateTime> _wUpdDt;
 		
 		private string _wUpdBy;
@@ -7461,6 +7463,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext
 				if ((this._wTheme != value))
 				{
 					this._wTheme = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(MAX)")]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
 				}
 			}
 		}

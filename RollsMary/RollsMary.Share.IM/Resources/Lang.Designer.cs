@@ -79,11 +79,47 @@ namespace RollsMary.Share.IM.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 圖片太大.
+        /// </summary>
+        public static string msgImageTooLarge {
+            get {
+                return ResourceManager.GetString("msgImageTooLarge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 訊息未能發送，戶口已在另一台裝置登入.
+        /// </summary>
+        public static string msgSessionConflict {
+            get {
+                return ResourceManager.GetString("msgSessionConflict", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 複製.
+        /// </summary>
+        public static string txtCopy {
+            get {
+                return ResourceManager.GetString("txtCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to [圖片].
         /// </summary>
         public static string txtPhoto_IM {
             get {
                 return ResourceManager.GetString("txtPhoto_IM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 引用.
+        /// </summary>
+        public static string txtRef {
+            get {
+                return ResourceManager.GetString("txtRef", resourceCulture);
             }
         }
     }

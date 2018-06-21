@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
@@ -495,7 +496,6 @@ namespace RollsMary.Data.Infos.Report {
             return ms.ToArray();
         }
 
-
         protected byte[] ExportPDF(ExcelFile excelFile, byte[] watermarkPic) {
             string _fileName = __reportName ?? string.Empty + "Report.xlsx";
             MemoryStream ms = new MemoryStream();
@@ -542,6 +542,75 @@ namespace RollsMary.Data.Infos.Report {
 
             return ms.ToArray();
         }
+
+
+        protected byte[] ExportImage(ExcelFile excelFile) {
+
+            string _fileName = __reportName ?? string.Empty + "Report.xlsx";
+            MemoryStream ms = new MemoryStream();
+            var saveOptions = new PdfSaveOptions();
+            saveOptions.SelectionType = SelectionType.EntireFile;
+            excelFile.Save(ms, saveOptions);
+
+
+            Guid myGuid;
+            FrameDimension myDimension;
+            int myPageCount;
+
+            Image _Image;
+
+            _Image = Image.FromStream(ms);
+            myGuid = _Image.FrameDimensionsList[0];
+            myDimension = new FrameDimension(myGuid);
+            Bitmap myBMP;
+
+            myPageCount = _Image.GetFrameCount(myDimension);
+            List<Image> myImages = new List<Image>();
+
+            for (int i = 0; i < myPageCount; i++) {
+                ms = new MemoryStream();
+                _Image.SelectActiveFrame(myDimension, i);
+                _Image.Save(ms, ImageFormat.Bmp);
+                myBMP = new Bitmap(ms);
+                myImages.Add(myBMP);
+                ms.Close();
+            }
+
+            //FileStream fs;
+            //fs.Write(_FilePDF, 0, _FilePDF.Length);
+
+
+            return MergeImg(myImages);
+        }
+
+        private byte[] MergeImg(List<Image> pImgLst) {
+
+            int ImageWidth = pImgLst[0].Width;
+            int ImageHeight = pImgLst[0].Height * pImgLst.Count;
+
+            Bitmap Finalimg = new Bitmap(ImageWidth, ImageHeight);
+            Graphics g = Graphics.FromImage(Finalimg);
+
+
+            int _PointY = 0;
+
+            foreach (var item in pImgLst) {
+                g.DrawImage(item, new Point(0, _PointY));
+                _PointY = _PointY + item.Height;
+            }
+
+            g.Dispose();
+            String jpg3 = @"c:\image3.jpg";
+            Finalimg.Save(jpg3, System.Drawing.Imaging.ImageFormat.Jpeg);
+
+            MemoryStream ms = new MemoryStream();
+            Finalimg.Save(ms, ImageFormat.Jpeg);
+            Finalimg.Dispose();
+
+            return ms.ToArray();
+
+        }
+
 
 
 

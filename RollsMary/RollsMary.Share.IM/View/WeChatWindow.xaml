@@ -12,7 +12,7 @@
     xmlns:uc="clr-namespace:RollsMary.Share.IM.UserControl"
     Title="WeChat"
     Width="600"
-    Height="450"
+    Height="500"
     HorizontalAlignment="Right"
     VerticalAlignment="Bottom"
     AllowDrop="True"
@@ -42,14 +42,12 @@
         </i:EventTrigger>-->
     </i:Interaction.Triggers>
     <Window.Resources>
-
         <ResourceDictionary>
-
             <ResourceDictionary.MergedDictionaries>
-
                 <ResourceDictionary Source="/RollsMary.Share.IM;component/View/ShareSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
-            <helper:FlowDocumentToXamlConverter x:Key="flowDocumentConverter" />
+            <!--<helper:FlowDocumentToXamlConverter x:Key="flowDocumentConverter" />-->
+            <helper:BindingProxy x:Key="Proxy" Data="{Binding}" />
             <SolidColorBrush x:Key="Window.Background" Color="#FFF2F2F2" />
             <SolidColorBrush x:Key="Window.TitleBackground" Color="#FF2CA2DD" />
             <SolidColorBrush x:Key="SendButton.Background" Color="#FF2BBF60" />
@@ -100,9 +98,9 @@
         </Grid.Effect>
         <Grid.RowDefinitions>
             <RowDefinition Height="40" />
-            <RowDefinition Height="*" />
+            <RowDefinition Height="3*" />
             <RowDefinition Height="2" />
-            <RowDefinition Height="100" />
+            <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <!--  Header  -->
@@ -140,6 +138,7 @@
             Style="{StaticResource VerticalScrollViewer}">
             <ListBox ItemsSource="{Binding MessageLst, Mode=OneWay, IsAsync=True}">
                 <ListBox.Resources>
+
                     <Style x:Key="ReadOnlyTextBoxStyle" TargetType="{x:Type TextBox}">
                         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
                         <Setter Property="AcceptsReturn" Value="True" />
@@ -148,7 +147,7 @@
                         <Setter Property="Background" Value="Transparent" />
                         <Setter Property="HorizontalContentAlignment" Value="Left" />
                         <Setter Property="VerticalContentAlignment" Value="Center" />
-                        <Setter Property="IsReadOnly" Value="False" />
+                        <Setter Property="IsReadOnly" Value="True" />
                         <Setter Property="IsReadOnlyCaretVisible" Value="False" />
                         <Setter Property="TextWrapping" Value="Wrap" />
                         <Setter Property="Template">
@@ -227,7 +226,20 @@
                                 Background="{Binding BgColor, TargetNullValue={x:Static Colors.White}}"
                                 CornerRadius="4">
                                 <StackPanel>
-                                    <TextBox Style="{StaticResource ReadOnlyTextBoxStyle}" Text="{Binding Message, Mode=OneWay}" />
+                                    <TextBox Style="{StaticResource ReadOnlyTextBoxStyle}" Text="{Binding Message, Mode=OneWay}">
+                                        <TextBox.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem
+                                                    Command="Copy"
+                                                    Header="{x:Static lang:Lang.txtCopy}"
+                                                    InputGestureText="{x:Null}" />
+                                                <MenuItem
+                                                    Command="{Binding Source={StaticResource Proxy}, Path=Data.ReferenceMessageCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    Header="{x:Static lang:Lang.txtRef}" />
+                                            </ContextMenu>
+                                        </TextBox.ContextMenu>
+                                    </TextBox>
                                     <Image Source="{Binding Image}" Stretch="Uniform" />
                                     <!--<uc:BindableRichTextBox BindableDocument="{Binding MessageDoc, Mode=OneWay}" Style="{StaticResource ReadOnlyRichTextBoxStyle}">
                                         <uc:BindableRichTextBox.Resources>
@@ -274,7 +286,20 @@
                                 Background="{Binding BgColor, TargetNullValue={x:Static Colors.White}}"
                                 CornerRadius="4">
                                 <StackPanel>
-                                    <TextBox Style="{StaticResource ReadOnlyTextBoxStyle}" Text="{Binding Message, Mode=OneWay}" />
+                                    <TextBox Style="{StaticResource ReadOnlyTextBoxStyle}" Text="{Binding Message, Mode=OneWay}">
+                                        <TextBox.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem
+                                                    Command="Copy"
+                                                    Header="{x:Static lang:Lang.txtCopy}"
+                                                    InputGestureText="{x:Null}" />
+                                                <MenuItem
+                                                    Command="{Binding Source={StaticResource Proxy}, Path=Data.ReferenceMessageCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    Header="{x:Static lang:Lang.txtRef}" />
+                                            </ContextMenu>
+                                        </TextBox.ContextMenu>
+                                    </TextBox>
                                     <Image Source="{Binding Image}" Stretch="Uniform" />
                                     <!--<uc:BindableRichTextBox BindableDocument="{Binding MessageDoc, Mode=OneWay}" Style="{StaticResource ReadOnlyRichTextBoxStyle}">
                                         <uc:BindableRichTextBox.Resources>
@@ -370,10 +395,12 @@
 
             <TextBox
                 Name="MessageContent"
+                AcceptsReturn="True"
                 AllowDrop="True"
                 FontSize="14"
                 Text="{Binding InputMessage, UpdateSourceTrigger=PropertyChanged}"
-                TextWrapping="Wrap">
+                TextWrapping="Wrap"
+                VerticalScrollBarVisibility="Auto">
 
                 <i:Interaction.Behaviors>
                     <local:TextBoxClipboardBehavior />
@@ -398,15 +425,15 @@
                         Key="Return"
                         FiredOn="KeyUp"
                         Modifiers="Ctrl">
-                        <i:CallMethodAction MethodName="NewLine" TargetObject="{Binding}" />
-                    </ei:KeyTrigger>
-                    <ei:KeyTrigger Key="Return" FiredOn="KeyUp">
                         <i:CallMethodAction
                             MethodName="SendMessage"
                             Parameter="{Binding ElementName=MessageContent, Path=Text}"
                             TargetObject="{Binding}" />
                     </ei:KeyTrigger>
-                    <ei:KeyTrigger Key="Return" FiredOn="KeyUp">
+                    <ei:KeyTrigger
+                        Key="Return"
+                        FiredOn="KeyUp"
+                        Modifiers="Ctrl">
                         <ei:ChangePropertyAction PropertyName="Text" TargetObject="{Binding ElementName=MessageContent}" />
                         <ei:CallMethodAction MethodName="ScrollToEnd" TargetObject="{Binding ElementName=MessageHistory}" />
                     </ei:KeyTrigger>
@@ -417,7 +444,7 @@
                             <Setter.Value>
                                 <ControlTemplate TargetType="{x:Type TextBox}">
                                     <Border Background="{TemplateBinding Background}">
-                                        <Decorator x:Name="PART_ContentHost" />
+                                        <ScrollViewer x:Name="PART_ContentHost" Background="{TemplateBinding Background}" />
                                     </Border>
                                 </ControlTemplate>
                             </Setter.Value>
@@ -433,14 +460,13 @@
             CornerRadius="0,0,4,4">
             <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
                 <Button
-                    Height="32"
+                    Height="36"
                     MinWidth="80"
-                    Margin="0,4,8,2"
+                    Margin="0,2,8,2"
                     Background="{StaticResource SendButton.Background}"
                     Content="{x:Static lang:Lang.global_btnUploadImage}"
                     Foreground="White"
-                    Style="{StaticResource StandardButtonStyle}"
-                    Visibility="Collapsed">
+                    Style="{StaticResource StandardButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <i:CallMethodAction MethodName="UploadImage" TargetObject="{Binding}" />
@@ -449,12 +475,20 @@
                 </Button>
                 <Button
                     Width="80"
-                    Height="32"
-                    Margin="0,2,8,4"
+                    Height="36"
+                    Margin="0,2,8,2"
                     Background="{StaticResource SendButton.Background}"
-                    Content="{x:Static lang:Lang.global_btnSend}"
                     Foreground="White"
                     Style="{StaticResource StandardButtonStyle}">
+                    <Button.Content>
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock HorizontalAlignment="Center" Text="{x:Static lang:Lang.global_btnSend}" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontSize="12"
+                                Text="Ctrl+Enter" />
+                        </StackPanel>
+                    </Button.Content>
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <i:CallMethodAction

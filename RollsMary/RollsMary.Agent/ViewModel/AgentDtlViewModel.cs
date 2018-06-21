@@ -4417,7 +4417,7 @@ namespace RollsMary.Agent.ViewModel {
                                 _contentChangeStr += "<wtxtAgentIntroducerStaff> \r\n<wtxtFr> " + _oldAgent.wIntroducerStaff + " <wtxtChangeTo> " + _newAgent.wIntroducerStaff + Environment.NewLine;
                             }
                             if (_oldAgent.wIDNo != _newAgent.wIDNo) {
-                                _contentChangeStr += "\r\n<wtxtFr> <wtxtAgent_" + _oldAgent.wIDType + "> " + _oldAgent.wIDNo + " <wtxtChangeTo> <wtxtAgent_" + _newAgent.wIDType + "> " + _newAgent.wIDNo + Environment.NewLine;
+                                _contentChangeStr += "<wtxtAgentID>\r\n<wtxtFr> <wtxtAgent_" + _oldAgent.wIDType + "> " + _oldAgent.wIDNo + " <wtxtChangeTo> <wtxtAgent_" + _newAgent.wIDType + "> " + _newAgent.wIDNo + Environment.NewLine;
                             }
                             if (_oldAgent.wNationality != _newAgent.wNationality) {
                                 _fromValue = _countryList.Where(q => q.wCountryCode == _oldAgent.wNationality).Any() ? _countryList.Where(q => q.wCountryCode == _oldAgent.wNationality).FirstOrDefault().wCName : "";
@@ -4449,6 +4449,18 @@ namespace RollsMary.Agent.ViewModel {
 
                             if (_oldAgent.wLang1 != _newAgent.wLang1) {
                                 _contentChangeStr += "<wtxtAgentLang1> \r\n<wtxtFr> " + "<wtxtAgentLang_" + _oldAgent.wLang1 + ">" + " <wtxtChangeTo> " + "<wtxtAgentLang_" + _newAgent.wLang1 + ">" + Environment.NewLine;
+                            }
+                            //文字訊息
+                            if (_oldAgent.wWrittenLang != _newAgent.wWrittenLang) {
+                                _contentChangeStr += "<wtxtAgentWrittenLang> \r\n<wtxtFr> " + "<wtxtWrittenLang_" + _oldAgent.wWrittenLang + ">" + " <wtxtChangeTo> " + "<wtxtWrittenLang_" + _newAgent.wWrittenLang + ">" + Environment.NewLine;
+                            }
+                            //聯絡方式
+                            if (_oldAgent.wContactMethod != _newAgent.wContactMethod) {
+                                _contentChangeStr += "<wtxtAgentContactMethod> \r\n<wtxtFr> " + "<wtxtwContactMethod_" + _oldAgent.wContactMethod + ">" + " <wtxtChangeTo> " + "<wtxtwContactMethod_" + _newAgent.wContactMethod + ">" + Environment.NewLine;
+                            }
+                            //授權身份
+                            if (_oldAgent.wAuthIdentity != _newAgent.wAuthIdentity) {
+                                _contentChangeStr += "<wtxtAuthIdentity> \r\n<wtxtFr> " + "<wtxtAuthIdentity_" + _oldAgent.wAuthIdentity + ">" + " <wtxtChangeTo> " + "<wtxtAuthIdentity_" + _newAgent.wAuthIdentity + ">" + Environment.NewLine;
                             }
                             if (_oldAgent.wStatus != _newAgent.wStatus) {
                                 string _statusStr = "<wtxtAgentStatus>"; // (__orgAgent.wType == "AGENT") ? "<wtxtAgentStatus>" : "<wtxtAuthoriserStatus>";

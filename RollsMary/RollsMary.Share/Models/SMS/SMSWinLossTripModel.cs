@@ -801,6 +801,15 @@ namespace RollsMary.Share.Models.SMS {
         public long wRelateCustWLTranRID { get; set; }
 
         public string wOrgCurrCode { get; set; }
+
+        public decimal wSuggestCompAmt { get; set; }
+
+        public string wSuggestCompAmtStr {
+            get {
+                return Func.FormatAmtWithBillionString(Func.GetValueByBase(wSuggestCompAmt), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
+            }
+            set { wSuggestCompAmtStr = value; }
+        }
     }
 
     public class ClientDetailModel {
