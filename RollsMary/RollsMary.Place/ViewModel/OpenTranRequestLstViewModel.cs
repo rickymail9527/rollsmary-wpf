@@ -20,6 +20,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace RollsMary.Place.ViewModel {
+
     public class OpenTranRequestLstViewModel : ViewModelBase {
         /// <summary>
         /// Cleanup Action
@@ -37,22 +38,22 @@ namespace RollsMary.Place.ViewModel {
             /**************************************************************/
         }
 
-        private IPlaceRepository __repository;
+        private string __actionKey = string.Empty;
         private string __agentCodeInKey = string.Empty;
         private int? __compNoKey = 0;
         private DateTime? __curDateTimeFromKey = DateTime.MinValue;
         private DateTime? __curDateTimeToKey = DateTime.MaxValue;
-        private string __actionKey = string.Empty;
+        private IPlaceRepository __repository;
         private char? __statusKey = ' ';
 
-        public OpenTranRequestLstViewModel(IPlaceRepository pRepository) {
-            __repository = pRepository;
-        }
-
-        private List<GetOpenTranRequestLstResult> __openTranRequestLst;
-        public List<GetOpenTranRequestLstResult> OpenTranRequestLst {
-            get { return __openTranRequestLst; }
-            set { Set(() => OpenTranRequestLst, ref __openTranRequestLst, value); }
+        private ICommand __confirmCommand;
+        public ICommand ConfirmCommand {
+            get {
+                if (__confirmCommand == null) {
+                    __confirmCommand = new RelayCommand<object>((param) => ConfirmData(param));
+                }
+                return __confirmCommand;
+            }
         }
 
         private List<GetOpenTranRequestDtlLstResult> __openTranRequestDtl;
@@ -61,14 +62,19 @@ namespace RollsMary.Place.ViewModel {
             set { Set(() => OpenTranRequestDtl, ref __openTranRequestDtl, value); }
         }
 
-        private GetOpenTranRequestLstResult __selectedOpenTranRequestData;
-        public GetOpenTranRequestLstResult SelectedOpenTranRequestData {
-            get { return __selectedOpenTranRequestData; }
-            set {
-                Set(() => SelectedOpenTranRequestData, ref __selectedOpenTranRequestData, value);
-                if (__selectedOpenTranRequestData != null) {
-                    LoadOpenTranRequestDtlLst(__selectedOpenTranRequestData.RowID);
+        private List<GetOpenTranRequestLstResult> __openTranRequestLst;
+        public List<GetOpenTranRequestLstResult> OpenTranRequestLst {
+            get { return __openTranRequestLst; }
+            set { Set(() => OpenTranRequestLst, ref __openTranRequestLst, value); }
+        }
+
+        private ICommand __rejectCommand;
+        public ICommand RejectCommand {
+            get {
+                if (__rejectCommand == null) {
+                    __rejectCommand = new RelayCommand<object>((param) => RejectData(param));
                 }
+                return __rejectCommand;
             }
         }
 
@@ -137,10 +143,22 @@ namespace RollsMary.Place.ViewModel {
                         pUcList_ShowType = UcListShowType.ListBox
                     });
 
+                __spvm.UcCompanyVM.wCompNo = 0;
                 __spvm.UcAgentCodeVM.IsPopup = false;
                 __spvm.UcAgentCodeVM.IsShowAgentRemark = false;
 
                 return __spvm;
+            }
+        }
+
+        private GetOpenTranRequestLstResult __selectedOpenTranRequestData;
+        public GetOpenTranRequestLstResult SelectedOpenTranRequestData {
+            get { return __selectedOpenTranRequestData; }
+            set {
+                Set(() => SelectedOpenTranRequestData, ref __selectedOpenTranRequestData, value);
+                if (__selectedOpenTranRequestData != null) {
+                    LoadOpenTranRequestDtlLst(__selectedOpenTranRequestData.RowID);
+                }
             }
         }
 
@@ -157,6 +175,10 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        public OpenTranRequestLstViewModel(IPlaceRepository pRepository) {
+            __repository = pRepository;
+        }
+
         private void _UcPagerVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
@@ -169,16 +191,6 @@ namespace RollsMary.Place.ViewModel {
                     }
 
                     break;
-            }
-        }
-
-        private ICommand __confirmCommand;
-        public ICommand ConfirmCommand {
-            get {
-                if (__confirmCommand == null) {
-                    __confirmCommand = new RelayCommand<object>((param) => ConfirmData(param));
-                }
-                return __confirmCommand;
             }
         }
 
@@ -240,28 +252,26 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private ICommand __rejectCommand;
-        public ICommand RejectCommand {
-            get {
-                if (__rejectCommand == null) {
-                    __rejectCommand = new RelayCommand<object>((param) => RejectData(param));
+        private async void LoadOpenTranRequestDtlLst(long? pRequestRid) {
+            IsBusy2 = true;
+            try {
+                GetOpenTranRequestDtlLstRt _rt = new GetOpenTranRequestDtlLstRt() {
+                    pRequestRid = pRequestRid,
+                    bPageNum = 1,
+                    bPageSize = Int32.MaxValue
+                };
+                GetOpenTranRequestDtlLstRp _rp = await __repository.GetOpenTranRequestDtlLstAsync(_rt);
+
+                if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
+                    OpenTranRequestDtl = _rp.wLst.ToList();
+                } else {
+                    OpenTranRequestDtl = null;
                 }
-                return __rejectCommand;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            } finally {
+                IsBusy2 = false;
             }
-        }
-
-        private async void RejectData(object param) {
-            if (param == null)
-                return;
-
-            GetOpenTranRequestLstResult _item = param as GetOpenTranRequestLstResult;
-            SelectedOpenTranRequestData = _item;
-
-            List<GetOpenTranRequestResult> _lst = new List<GetOpenTranRequestResult>() { Utils.CastWithPropertyNames<GetOpenTranRequestResult>(_item) };
-            _lst.Select(q => { q.wStatus = 'R'; q.RecordState = "U"; return q; }).ToList();
-
-            await SetOpenTranRequest(_lst);
-            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         private async void LoadOpenTranRequestLst() {
@@ -306,25 +316,38 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private async void LoadOpenTranRequestDtlLst(long? pRequestRid) {
-            IsBusy2 = true;
-            try {
-                GetOpenTranRequestDtlLstRt _rt = new GetOpenTranRequestDtlLstRt() {
-                    pRequestRid = pRequestRid,
-                    bPageNum = 1,
-                    bPageSize = Int32.MaxValue
-                };
-                GetOpenTranRequestDtlLstRp _rp = await __repository.GetOpenTranRequestDtlLstAsync(_rt);
+        private async void RejectData(object param) {
+            if (param == null)
+                return;
 
-                if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
-                    OpenTranRequestDtl = _rp.wLst.ToList();
+            GetOpenTranRequestLstResult _item = param as GetOpenTranRequestLstResult;
+            SelectedOpenTranRequestData = _item;
+
+            List<GetOpenTranRequestResult> _lst = new List<GetOpenTranRequestResult>() { Utils.CastWithPropertyNames<GetOpenTranRequestResult>(_item) };
+            _lst.Select(q => { q.wStatus = 'R'; q.RecordState = "U"; return q; }).ToList();
+
+            await SetOpenTranRequest(_lst);
+            Run_Base_Command(CommandLst.SearchCommand);
+        }
+
+        private async Task SetOpenTranRequest(List<GetOpenTranRequestResult> pLst) {
+            IsBusy = true;
+            try {
+                SetOpenTranRequestRt _rt = new SetOpenTranRequestRt() {
+                    pLst = pLst.ToArray(),
+                    bMainCompNo = LoginInfo.wCompNo
+                };
+                SetOpenTranRequestRp _rtn = await __repository.SetOpenTranRequestAsync(_rt);
+
+                if (_rtn.msg == "OK") {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 } else {
-                    OpenTranRequestDtl = null;
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
                 }
             } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _ex.Message);
             } finally {
-                IsBusy2 = false;
+                IsBusy = false;
             }
         }
 
@@ -367,28 +390,6 @@ namespace RollsMary.Place.ViewModel {
             ModuleTitle = "OPENTRANREQUESTLST";
             TitleName = Lang.typeOPENTRANREQUESTLST_Core;
             base.Set_ViewModel();
-        }
-
-        private async Task SetOpenTranRequest(List<GetOpenTranRequestResult> pLst) {
-            IsBusy = true;
-            try {
-                SetOpenTranRequestRt _rt = new SetOpenTranRequestRt() {
-                    pLst = pLst.ToArray(),
-                    bMainCompNo = LoginInfo.wCompNo
-                };
-                SetOpenTranRequestRp _rtn = await __repository.SetOpenTranRequestAsync(_rt);
-
-                if (_rtn.msg == "OK") {
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
-                }
-
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _ex.Message);
-            } finally {
-                IsBusy = false;
-            }
         }
     }
 }
