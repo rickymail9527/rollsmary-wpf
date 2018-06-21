@@ -1554,7 +1554,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_UnqualifiedCommand() {
             //取消按金的日期 不可早於 確認該筆按金時的日期
             if (BookingResultData != null && BookingResultData.wDepositAmt > 0 &&
-                (UcDebitDateVM.wDebitDate < BookingResultData.wDepositDebitDt)) {
+                (Convert.ToDateTime(UcDebitDateVM.wDebitDate).Date < BookingResultData.wDepositDebitDt.Date)) {
                 ShowMessage(DialogType.Caution, Lang.msgCancelDepositError);
                 return;
             }
@@ -2618,7 +2618,7 @@ namespace CRM.Booking.ViewModel {
             RoomBookingDetailsResultData.wHotelRoomRid = this.__selectedRoomid;
             RoomBookingDetailsResultData.wHotelRoomName = this.SelectedRoom?.Title.Split('-').Last().Trim();
             RoomBookingDetailsResultData.wRoomNo = RoomNumber;//用来check 更改时间后 房号是否重复 
-            ModelBase _param = new ModelBase() { bRowID = RoomBookingDetailsResultData.RowID, bMsg = UcStrCounterAndAccountVM.wDepositDebitDate.ToString() + ',' + BookingResultData.wDepositAmt, bData = RoomBookingDetailsResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.CHANGECHECKINDATEDTL };
+            ModelBase _param = new ModelBase() { bRowID = RoomBookingDetailsResultData.RowID, bMsg = UcStrCounterAndAccountVM.wDepositDebitDate.ToString() + ',' + BookingResultData.wDepositAmt + ',' + BookingResultData.wDepositDebitDt, bData = RoomBookingDetailsResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.CHANGECHECKINDATEDTL };
             CreatePopup(typeof(ChangeCheckinDateDtlView), "", _param, true, ActionType.INSERT);
 
             var _roomBooking = _param?.bData as GetRoomBookingDetailsResult;

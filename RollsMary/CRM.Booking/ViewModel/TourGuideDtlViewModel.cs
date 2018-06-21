@@ -1035,8 +1035,8 @@ namespace CRM.Booking.ViewModel {
 
         public override void Run_UnqualifiedCommand() {
             //取消按金的日期 不可早於 確認該筆按金時的日期
-            if (BookingResultData != null && BookingResultData.wDepositAmt > 0 &&
-                (UCDebitDateVM.wDebitDate < BookingResultData.wDepositDebitDt)) {
+            if (__oldBookingResultData != null && __oldBookingResultData.wDepositAmt > 0 &&
+                (Convert.ToDateTime(UCDebitDateVM.wDebitDate).Date < __oldBookingResultData.wDepositDebitDt.Date)) {
                 ShowMessage(DialogType.Caution, Lang.msgCancelDepositError);
                 return;
             }

@@ -765,7 +765,6 @@ namespace CRM.Booking.ViewModel {
                     GetBookingLeadingResult _result = (ParamIn.bData as GetBookingLeadingResult);
                     GetDocumentByRefTableRt.pRefRID = _result.wBookingRid;
                     GetDocumentByRefTableRt.pRefTable = "eBooking";
-                    __oldBookingResult = (GetBookingResult)RollsMary.Share.Utils.CloneObject(BookingResultData);
 
                     //如果該條record是昨天createb，按金 = 0 ,訂單 = 處理中，按金日期= 昨天的日期，但今天再開的時候，就要自動update至今天的日期
                     if (BookingResultData?.wDepositAmt == 0 && BookingLeadingResultData?.wBookingStatus == "P") {
@@ -971,8 +970,8 @@ namespace CRM.Booking.ViewModel {
 
         public override void Run_UnqualifiedCommand() {
             //取消按金的日期 不可早於 確認該筆按金時的日期
-            if (BookingResultData != null && BookingResultData.wDepositAmt > 0 &&
-                (UCDebitDateVM.wDebitDate < BookingResultData.wDepositDebitDt)) {
+            if (__oldBookingResult != null && __oldBookingResult.wDepositAmt > 0 &&
+                (Convert.ToDateTime(UCDebitDateVM.wDebitDate).Date < __oldBookingResult.wDepositDebitDt.Date)) {
                 ShowMessage(DialogType.Caution, Lang.msgCancelDepositError);
                 return;
             }
@@ -1155,6 +1154,7 @@ namespace CRM.Booking.ViewModel {
                 if (_rp.msg == "OK") {
                     if (_rp.wLst?.Length > 0) {
                         BookingResultData = _rp.wLst.First(); // eBooking Record
+                        __oldBookingResult = (GetBookingResult)RollsMary.Share.Utils.CloneObject(BookingResultData);
                         hasError = false;
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);

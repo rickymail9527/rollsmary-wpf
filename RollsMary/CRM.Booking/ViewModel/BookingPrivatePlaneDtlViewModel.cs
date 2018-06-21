@@ -1500,7 +1500,7 @@ namespace CRM.Booking.ViewModel {
                 case "UNQUALIFIED":
                     //取消按金的日期 不可早於 確認該筆按金時的日期
                     if (BookingResultData != null && BookingResultData.wDepositAmt > 0 &&
-                        (UcDebitDateVM.wDebitDate < BookingResultData.wDepositDebitDt)) {
+                        (Convert.ToDateTime(UcDebitDateVM.wDebitDate).Date < BookingResultData.wDepositDebitDt.Date)) {
                         ShowMessage(DialogType.Caution, Lang.msgCancelDepositError);
                         return;
                     }
