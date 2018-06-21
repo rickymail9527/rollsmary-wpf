@@ -27621,4 +27621,11 @@
 <data name="txtCustLoss" xml:space="preserve">
 <value>客下</value>
 </data>
+<data name="txtMDCIOU" xml:space="preserve">
+<value>公可簽額</value>
+</data>
+  <data name="txtTmpAmt" xml:space="preserve">
+<value>臨時額</value>
+</data>
+  
 </root>

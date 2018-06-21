@@ -1,5 +1,6 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
@@ -86,8 +87,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDWinLossFormV3.xlsx";
-            pYear = DateTime.Now.Year.ToString();
-            pMonth = DateTime.Now.Month.ToString();
+            //pYear = DateTime.Now.Year.ToString();
+            //pMonth = DateTime.Now.Month.ToString();
+            pYear = "2015";
+            pMonth = "10";
             if (pMonth.Length == 1) pMonth = "0" + pMonth;
             //int EndYear = DateTime.Now.Year;
 
@@ -113,6 +116,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 var _Task_AgentMthBal = Task.Run(() => _info.GetMDWinLossAgentMthBal(pYear, pAgentCodeIn, "").ToList());
                 var _Task_MDAsset = Task.Run(() => _info.GetMDAssetByCurrCode(pAgentCodeIn, pYear, pMonth).ToList());
                 var _Task_MDLastCheckIn = Task.Run(() => _info.GetMDLastCheckInInfo(pAgentCodeIn).ToList());
+                var _Task_MDPoint = Task.Run(() => _info.GetAgentPointExp_V2(pYear + pMonth, pAgentCodeIn, LoginInfo.wLineGrp).ToList());
+                var _Task_MDCreditHistory = Task.Run(() => _info.GetMDCreditHistory(pYear + pMonth, pAgentCodeIn).ToList());
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start DB");
                 Task.WaitAll(_Task_WLInfo, _Task_Credit, _Task_AgentRelation, _Task_MDDtl, _Task_CreditPreset, _Task_MDLabel, _Task_ContactCount, _Task_ContactDtl, _Task_MDGift);
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check END DB");
@@ -129,6 +134,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 List<GetMDWinLossAgentMthBalResult> LstAgentMthBal = _Task_AgentMthBal.Result;
                 List<GetMDAssetByCurrCodeResult> LstMDAsset = _Task_MDAsset.Result;
                 GetMDLastCheckInInfoResult LstMDLastCheckIn = _Task_MDLastCheckIn.Result.FirstOrDefault();
+                List<GetAgentPointExp_V2Result> LstMDpoint = _Task_MDPoint.Result;
+                List<GetMDCreditHistoryResult> LstMDCreditHistory = _Task_MDCreditHistory.Result;
 
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start PHOTO");
                 MemoryStream wPhoto = getPhoto(Convert.ToInt64(pAgentCodeIn), FileCategory.AGENT.ToString(), FileType.ID.ToString(), 20, 1);
@@ -142,7 +149,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 ExcelWorksheet _ws = __excel.Worksheets[_excelSheet];
 
                 GenMDSheet(pYear, LstMDInfo, LstMDDtl, LstAgentRelation, LstAgentCredit, LstAgentCreditPreset, LstAgentLabel, LstContactCount, LstContactDtl, LstGiftDtl,
-                    LstAgentMthBal, LstMDAsset, LstMDLastCheckIn, wPhoto, wBossPhoto, _ws);
+                    LstAgentMthBal, LstMDAsset, LstMDLastCheckIn, LstMDpoint, LstMDCreditHistory, wPhoto, wBossPhoto, _ws);
 
                 // }
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check END");
@@ -176,7 +183,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         private void GenMDSheet(string pYear, List<GetRptMDWinLossInfoV2Result> LstMDInfo, List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl, List<GetAgentRelationResult> LstAgentRelation, List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit,
             List<GetAgentCreditPreset_AgentCodeInResult> LstAgentCreditPreset, List<GetRptMDLabelResult> LstAgentLabel, List<GetAgentContactCountResult> LstContactCount,
             List<GetAgentContactDtlResult> LstContactDtl, List<GetRptMDGiftResult> LstGiftDtl, List<GetMDWinLossAgentMthBalResult> LstAgentMthBal, List<GetMDAssetByCurrCodeResult> LstMDAsset, GetMDLastCheckInInfoResult LstMDLastCheckIn,
-            MemoryStream wPhoto, MemoryStream wBossPhoto, ExcelWorksheet _ws) {
+            List<GetAgentPointExp_V2Result> LstMDpoint, List<GetMDCreditHistoryResult> LstMDCreditHistory, MemoryStream wPhoto, MemoryStream wBossPhoto, ExcelWorksheet _ws) {
             //Default Width
             _ws.Columns[0].Width = 5500;
             _ws.Columns[1].Width = 6500;
@@ -421,13 +428,27 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 320, HorizontalAlignmentStyle.Center, true, "H");
 
             CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = (LstMDpoint.Where(x => x.wType == "SHARE_POINT_REMAIN" && x.wCurrCode == "HKD").Sum(x => x.wAmount_Share) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            _ws.Cells["C" + (CurrRow + 1)].Value = (LstMDpoint.Where(x => x.wType == "SHARE_POINT_REMAIN" && x.wCurrCode == "CNY").Sum(x => x.wAmount_Share) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            _ws.Cells["D" + (CurrRow + 1)].Value = (LstMDpoint.Where(x => x.wType == "SHARE_POINT_REMAIN" && x.wCurrCode == "PHP").Sum(x => x.wAmount_Share) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDpoint.Where(x => x.wType == "SHARE_POINT_REMAIN" && x.wCurrCode == "TWD").Sum(x => x.wAmount_Share) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            _ws.Cells["F" + (CurrRow + 1)].Value = (LstMDpoint.Where(x => x.wType == "SHARE_POINT_REMAIN" && x.wCurrCode == "AUD").Sum(x => x.wAmount_Share) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            _ws.Cells["G" + (CurrRow + 1)].Value = (LstMDpoint.Where(x => x.wType == "SHARE_POINT_REMAIN" && x.wCurrCode == "KRW").Sum(x => x.wAmount_Share) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            _ws.Cells["H" + (CurrRow + 1)].Value = (LstMDpoint.Where(x => x.wType == "SHARE_POINT_REMAIN" && x.wCurrCode == "USD").Sum(x => x.wAmount_Share) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
             FormatContactPointDtl(_ws, CurrRow, Color.FromArgb(3, 50, 148), true);
-            CurrRow += 2;
 
+            CurrRow += 2;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtNonSharePoint;
             FormatFreeStyle(_ws, "B", CurrRow, Color.White, Color.White, Color.FromArgb(128, 128, 128),
                 600, HorizontalAlignmentStyle.Left, false, "");
             CurrRow++;
+            _ws.Cells["B" + (CurrRow + 1)].Value = (LstMDpoint.Where(x => x.wType == "NON_SHARE_REMAIN" && x.wCurrCode == "HKD").Sum(x => x.wAmount_Share) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            _ws.Cells["C" + (CurrRow + 1)].Value = (LstMDpoint.Where(x => x.wType == "NON_SHARE_REMAIN" && x.wCurrCode == "CNY").Sum(x => x.wAmount_Share) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            _ws.Cells["D" + (CurrRow + 1)].Value = (LstMDpoint.Where(x => x.wType == "NON_SHARE_REMAIN" && x.wCurrCode == "PHP").Sum(x => x.wAmount_Share) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDpoint.Where(x => x.wType == "NON_SHARE_REMAIN" && x.wCurrCode == "TWD").Sum(x => x.wAmount_Share) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            _ws.Cells["F" + (CurrRow + 1)].Value = (LstMDpoint.Where(x => x.wType == "NON_SHARE_REMAIN" && x.wCurrCode == "AUD").Sum(x => x.wAmount_Share) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            _ws.Cells["G" + (CurrRow + 1)].Value = (LstMDpoint.Where(x => x.wType == "NON_SHARE_REMAIN" && x.wCurrCode == "KRW").Sum(x => x.wAmount_Share) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+            _ws.Cells["H" + (CurrRow + 1)].Value = (LstMDpoint.Where(x => x.wType == "NON_SHARE_REMAIN" && x.wCurrCode == "USD").Sum(x => x.wAmount_Share) ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
             FormatContactPointDtl(_ws, CurrRow, Color.FromArgb(148, 138, 84), false);
 
             //前行程資訊
@@ -536,16 +557,24 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                320, HorizontalAlignmentStyle.Right);
 
             CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtIOUYears + " | ";
+            int _year = (LstMDCreditHistory.FirstOrDefault().wPeriod_Mth ?? 0) / 365;
+            int _months = 0;
+            if (_year > 0)
+                _months = ((LstMDCreditHistory.FirstOrDefault().wPeriod_Mth ?? 0) - (_year * 365)) / 12;
+
+
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtIOUYears + " | " + _year + " " + Lang.year + " " + _months + " " + Lang.month;
             FormatFreeStyle(_ws, "B", CurrRow, Color.White, Color.White, Color.FromArgb(0, 112, 192),
                400, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
 
-            _ws.Cells["E" + (CurrRow + 1)].Value = Lang.txtAddAmt;
-            _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtDecreaseAmt;
-            _ws.Cells["G" + (CurrRow + 1)].Value = Lang.txtTempIOU;
-            _ws.Cells["H" + (CurrRow + 1)].Value = Lang.CreditTypeStopM;
+            _ws.Cells["E" + (CurrRow + 1)].Value = Lang.txtAddAmt + " " + LstMDCreditHistory.FirstOrDefault().wCreditIncreaseCnt + Lang.txtTimes;
+            _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtDecreaseAmt + " " + LstMDCreditHistory.FirstOrDefault().wCreditDecreaseCnt + Lang.txtTimes;
+            _ws.Cells["G" + (CurrRow + 1)].Value = Lang.txtTempIOU + " " + LstMDCreditHistory.FirstOrDefault().wCreditPresetCnt + Lang.txtTimes;
+            _ws.Cells["H" + (CurrRow + 1)].Value = Lang.CreditTypeStopM + " " + LstMDCreditHistory.FirstOrDefault().wStopMCnt + Lang.txtTimes;
             FormatFreeStyle(_ws, "E", CurrRow, Color.FromArgb(255, 0, 102), Color.White, Color.White,
                360, HorizontalAlignmentStyle.Left, true, "H");
+            FormatFreeStyle(_ws, "G", CurrRow, Color.FromArgb(255, 0, 102), Color.White, Color.FromArgb(255, 255, 204),
+               360, HorizontalAlignmentStyle.Left);
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtStart;
@@ -554,6 +583,71 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = Lang.wTelbCreditType + "/" + Lang.wAmount;
             FormatFreeStyle(_ws, "B", CurrRow, Color.White, Color.White, Color.FromArgb(128, 128, 128),
                320, HorizontalAlignmentStyle.Center, true, "H");
+
+            foreach (var item in LstMDCreditHistory) {
+                CurrRow++;
+                string _remark = "";
+                Color _backColor = CurrRow % 2 == 0 ? Color.White : Color.FromArgb(242, 242, 242);
+                Color _DateColor = item.wIsFirst == "N" ? Color.FromArgb(89, 89, 89) : Color.FromArgb(0, 112, 192);
+
+                if (item.wURemark == "CIOU") _backColor = Color.FromArgb(255, 255, 204);
+
+                //批額
+                if ((item.wCreditAmtHKD ?? 0) > 0)
+                    _remark = Lang.RollSourceType_CREDIT + " " + ((item.wCreditAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+
+                //U可簽額
+                if ((item.wCreditCapitalAmtHKD ?? 0) > 0) {
+                    if (_remark != "") _remark = _remark + " | ";
+                    _remark = _remark +
+                        item.wURemark == "CIOU" ? Lang.txtMDCIOU + " " + ((item.wCreditCapitalAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT)
+                                                : Lang.RollSourceType_CREDIT + " " + ((item.wCreditCapitalAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                }
+
+                //股本 
+                if ((item.wCapitalAmtHKD ?? 0) > 0) {
+                    if (_remark != "") _remark = _remark + " | ";
+                    _remark = _remark + Lang.global_txtIOUTran_SO + " " + ((item.wCapitalAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                }
+
+                //海外股本
+                if ((item.wForeignCapitalAmtHKD ?? 0) > 0) {
+                    if (_remark != "") _remark = _remark + " | ";
+                    _remark = _remark + Lang.txtCapitalTranC + " " + ((item.wForeignCapitalAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                }
+
+                //娛樂場額 
+                if ((item.wMasterCasinoCreditAmtHKD ?? 0) > 0) {
+                    if (_remark != "") _remark = _remark + " | ";
+                    _remark = _remark + Lang.txtCasinoCreditAmt + " " + ((item.wMasterCasinoCreditAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                }
+
+                //月息 
+                if ((item.wMthInterestAmtHKD ?? 0) > 0) {
+                    if (_remark != "") _remark = _remark + " | ";
+                    _remark = _remark + Lang.wMthInterest + " " + ((item.wMthInterestAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                }
+
+                //臨時額
+                if ((item.wCreditAmtHKD ?? 0) > 0) {
+                    if (_remark != "") _remark = _remark + " | ";
+                    _remark = _remark + item.wURemark == "CIOU" ? "(" + Lang.txtTemp + ") " + Lang.txtMDCIOU + " " + ((item.wCreditAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT)
+                                : Lang.txtTmpAmt + " " + ((item.wCreditAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                }
+
+
+                _ws.Cells["B" + (CurrRow + 1)].Value = item.wCreditStartDate.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+                _ws.Cells["C" + (CurrRow + 1)].Value = item.wCreditEndDate == null ? "" : item.wCreditEndDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+                _ws.Cells["D" + (CurrRow + 1)].Value = item.wCurrCName;
+                _ws.Cells["E" + (CurrRow + 1)].Value = _remark;
+
+                FormatFreeStyle(_ws, "B", CurrRow, _backColor, _backColor, _DateColor, 320, HorizontalAlignmentStyle.Left);
+                FormatFreeStyle(_ws, "C", CurrRow, _backColor, _backColor, _DateColor, 320, HorizontalAlignmentStyle.Left);
+                FormatFreeStyle(_ws, "D", CurrRow, _backColor, _backColor, Color.FromArgb(89, 89, 89), 320, HorizontalAlignmentStyle.Center);
+                FormatFreeStyle(_ws, "E", CurrRow, _backColor, _backColor, Color.FromArgb(89, 89, 89), 320, HorizontalAlignmentStyle.Left, false, "", true, 4, 7);
+
+            }
+
             #endregion
 
             //批額狀態
