@@ -183,7 +183,12 @@ namespace RollsMary.Place.Service {
 
         void Add_ErrorLog(Add_ErrorLogRt pRt);
 
+        Task<GetOpenTranRequestLstRp> GetOpenTranRequestLstAsync(GetOpenTranRequestLstRt pRt);
 
+        Task<GetOpenTranRequestDtlLstRp> GetOpenTranRequestDtlLstAsync(GetOpenTranRequestDtlLstRt pRt);
 
+        Task<GetOpenTranRequestRp> GetOpenTranRequestAsync(GetOpenTranRequestRt pRt);
+
+        Task<SetOpenTranRequestRp> SetOpenTranRequestAsync(SetOpenTranRequestRt pRt);
     }
 }

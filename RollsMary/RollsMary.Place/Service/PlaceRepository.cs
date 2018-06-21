@@ -1594,5 +1594,53 @@ namespace RollsMary.Place.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetOpenTranRequestLstRp> GetOpenTranRequestLstAsync(GetOpenTranRequestLstRt pRt) {
+            GetOpenTranRequestLstRp _rtn = new GetOpenTranRequestLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetOpenTranRequestLstAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetOpenTranRequestDtlLstRp> GetOpenTranRequestDtlLstAsync(GetOpenTranRequestDtlLstRt pRt) {
+            GetOpenTranRequestDtlLstRp _rtn = new GetOpenTranRequestDtlLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetOpenTranRequestDtlLstAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetOpenTranRequestRp> GetOpenTranRequestAsync(GetOpenTranRequestRt pRt) {
+            GetOpenTranRequestRp _rtn = new GetOpenTranRequestRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetOpenTranRequestAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetOpenTranRequestRp> SetOpenTranRequestAsync(SetOpenTranRequestRt pRt) {
+            SetOpenTranRequestRp _rtn = new SetOpenTranRequestRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetOpenTranRequestAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

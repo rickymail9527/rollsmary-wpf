@@ -1,5 +1,6 @@
 ﻿using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using System.Collections.ObjectModel;
 
 namespace RollsMary.Base.Model {
 
@@ -40,5 +41,6 @@ namespace RollsMary.Base.Model {
 
         public long wTelebetWalletRowID { get; set; }
 
+        public ObservableCollection<TransferAgentModel> wTransferAgentData { get; set; }
     }
 }

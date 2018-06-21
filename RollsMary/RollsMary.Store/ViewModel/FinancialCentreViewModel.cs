@@ -13,7 +13,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
-using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Data;
@@ -151,13 +150,28 @@ namespace RollsMary.Store.ViewModel {
                 FinancialServiceType = __DisplayModel.wServiceType.FirstOrDefault();
                 FinancialTranType = __DisplayModel.wTranType.FirstOrDefault();
 
+                // Open Tran Request Change
                 if (__DisplayType == FinancialDisplayType.ALL) {
                     FinancialServiceType = null;
                     AreaType = null;
                     UcAmountVM.wCurrCode = "";
+                    if (((FinancialCentreModel)ParamIn).wFinancialServiceType == "TRANSFER") {
+                        FinancialServiceType = ((FinancialCentreModel)ParamIn).wFinancialServiceType;
+                        UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
+                        UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
+                        UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                        wRemark = ((FinancialCentreModel)ParamIn).wRemark;
+
+                        if (((FinancialCentreModel)ParamIn).wTransferAgentData != null && ((FinancialCentreModel)ParamIn).wTransferAgentData.Count() > 0) {
+                            TransferAgent_Data = ((FinancialCentreModel)ParamIn).wTransferAgentData;
+                        }
+                    }
                 } else {
                     if (ParamIn is FinancialCentreModel) {
                         UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
+                        UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
+                        wRemark = ((FinancialCentreModel)ParamIn).wRemark;
+                        UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                     }
                 }
 
@@ -304,7 +318,6 @@ namespace RollsMary.Store.ViewModel {
                                 __DisplayType = FinancialDisplayType.ALL; // Reset __DisplayType = ALL, 如果佢人手轉去提款時, 可以出晒所有單
                             }
                             break;
-
                     }
                 }
             }
@@ -6018,33 +6031,5 @@ namespace RollsMary.Store.ViewModel {
 
 
 
-    }
-
-    public class TransferAgentModel : INotifyPropertyChanged {
-
-        private string __wAgentCodeIn;
-        private string __wAgentCodeDisplay;
-        private string __wAgentCode;
-        private string __wCName;
-        private string __wCurrCode;
-        private decimal __wAmount;
-        private string __wRemark;
-
-        public string wAgentCodeIn { get { return __wAgentCodeIn; } set { __wAgentCodeIn = value; RaisePropertyChanged("wAgentCodeIn"); } }
-        public string wAgentCodeDisplay { get { return __wAgentCodeDisplay; } set { __wAgentCodeDisplay = value; RaisePropertyChanged("wAgentCodeDisplay"); } }
-        public string wAgentCode { get { return __wAgentCode; } set { __wAgentCode = value; RaisePropertyChanged("wAgentCode"); } }
-        public string wCName { get { return __wCName; } set { __wCName = value; RaisePropertyChanged("wCName"); } }
-        public string wCurrCode { get { return __wCurrCode; } set { __wCurrCode = value; RaisePropertyChanged("wCurrCode"); } }
-        public decimal wAmount { get { return __wAmount; } set { __wAmount = value; RaisePropertyChanged("wAmount"); } }
-        public string wRemark { get { return __wRemark; } set { __wRemark = value; RaisePropertyChanged("wRemark"); } }
-
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
     }
 }

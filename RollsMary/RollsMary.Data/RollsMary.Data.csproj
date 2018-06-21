@@ -2225,10 +2225,14 @@
     <Compile Include="RequestModels\Place\GetCustWinLossRt.cs" />
     <Compile Include="RequestModels\Place\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Place\GetFollowTeamMember_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Place\GetOpenTranRequestDtlLstRt.cs" />
+    <Compile Include="RequestModels\Place\GetOpenTranRequestLstRt.cs" />
+    <Compile Include="RequestModels\Place\GetOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Place\GetRoleFunctionList_ByTypeRt.cs" />
     <Compile Include="RequestModels\Place\GetVersionRt.cs" />
     <Compile Include="RequestModels\Place\SetAgentRt.cs" />
     <Compile Include="RequestModels\Place\SetIpadCrashLogRt.cs" />
+    <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Redis\RedisAgentLastTran.cs" />
     <Compile Include="RequestModels\Report\GetTeamListByUsrIdRt.cs" />
     <Compile Include="RequestModels\Report\GetTeamMemberList_MarketingRt.cs" />

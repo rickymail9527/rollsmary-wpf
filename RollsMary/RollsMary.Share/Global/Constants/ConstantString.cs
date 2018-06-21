@@ -291,4 +291,23 @@ namespace RollsMary.Share.Global.Constants {
         public const string MARKETNG = "MARKETNG";
         public const string DIRECTOR = "DIRECTOR";
     }
+
+    public class OTR_TRANTYPE {
+        public const string PAYCOMM = "PAYCOMM";
+        public const string DEPOSIT = "DEPOSIT";
+        public const string WITHDRAWAL = "WITHDRAWAL";
+        public const string TRANSFER = "TRANSFER";
+        public const string CHECKIN = "CHECKIN";
+        public const string CHECKOUT = "CHECKOUT";
+    }
+
+    public class OTR_ACTION {
+        public const string STORE = "STORE";
+        public const string RETURN_M = "RETURN_M";
+        public const string CASH = "CASH";
+        public const string CASHCHIP = "CASHCHIP";
+        public const string IOU = "IOU";
+        public const string TEMPSTORE = "TEMPSTORE";
+        public const string CHIPB = "CHIPB";
+    }
 }

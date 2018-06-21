@@ -82,6 +82,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helper\GetAgentCodeOrActionTemplate.cs" />
     <Compile Include="Model\CheckQuickTranCustWinLossModel.cs" />
     <Compile Include="Model\CheckSMSCustWinLossModel.cs" />
     <Compile Include="Model\CustWinLossSummaryModel.cs" />
@@ -113,6 +114,7 @@
     <Compile Include="ViewModel\CompWinLossTranRatioDtlViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossTranRatioLstViewModel.cs" />
     <Compile Include="ViewModel\MDContactNotesViewModel.cs" />
+    <Compile Include="ViewModel\OpenTranRequestLstViewModel.cs" />
     <Compile Include="ViewModel\PlaceManagementViewModel.cs" />
     <Compile Include="ViewModel\PlaceCustDtlViewModelV2.cs" />
     <Compile Include="ViewModel\PlaceV2ViewModel.cs" />
@@ -148,6 +150,9 @@
     </Compile>
     <Compile Include="View\MDContactNotesView.xaml.cs">
       <DependentUpon>MDContactNotesView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OpenTranRequestLstView.xaml.cs">
+      <DependentUpon>OpenTranRequestLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\PlaceManagementView.xaml.cs">
       <DependentUpon>PlaceManagementView.xaml</DependentUpon>
@@ -260,54 +265,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService13.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1316.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1317.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1318.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1319.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1320.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1321.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1322.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1323.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1324.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1325.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1326.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1327.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1328.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1329.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1330.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1331.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlaceService\PlaceService14.xsd">
@@ -487,6 +444,15 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetOpenTranRequestDtlLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetOpenTranRequestLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetOpenTranRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetOperateTranDtl_PLACERp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -580,6 +546,9 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetFloorPlanSeatRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetOpenTranRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetPlaceNotifyTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -630,6 +599,10 @@
     <Page Include="View\MDContactNotesView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\OpenTranRequestLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\PlaceManagementView.xaml">
       <SubType>Designer</SubType>

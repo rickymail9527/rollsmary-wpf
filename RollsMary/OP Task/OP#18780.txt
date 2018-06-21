@@ -1,0 +1,738 @@
+spa.SetOpenTranRequest
+spa.SetOpenTranRequestDtl
+spq.GetOpenTranRequest
+spq.GetOpenTranRequestDtl
+spq.GetOpenTranRequestDtlLst
+spq.GetOpenTranRequestLst
+
+INSERT INTO dbo.mFunction
+(
+    wFunctionCd,
+    wParentCd,
+    wNamespace,
+    wActionType,
+    wStatus,
+    wDllName,
+    wSort,
+    wChkStaffCard,
+    wChkActionCode,
+    wChkAuthStaffCard,
+    wChkAuthActionCode,
+    wChkIVR,
+    wIsKeepLog,
+    wReqAgentLock,
+    wDesc
+)
+VALUES
+(   'OPENTRANREQUESTLST', -- wFunctionCd - varchar(40)
+    'PLACE_ROOT', -- wParentCd - varchar(40)
+    'RollsMary.Place.View.OpenTranRequestLstView', -- wNamespace - varchar(100)
+    'MENU', -- wActionType - varchar(15)
+    'A', -- wStatus - char(1)
+    'RollsMary.Place.dll', -- wDllName - varchar(30)
+    9,  -- wSort - int
+    'N', -- wChkStaffCard - char(1)
+    'N', -- wChkActionCode - char(1)
+    'N', -- wChkAuthStaffCard - char(1)
+    'N', -- wChkAuthActionCode - char(1)
+    'N', -- wChkIVR - char(1)
+    'N', -- wIsKeepLog - char(1)
+    'N', -- wReqAgentLock - char(1)
+    N'' -- wDesc - nvarchar(50)
+    );
+
+INSERT INTO dbo.mFunction
+(
+    wFunctionCd,
+    wParentCd,
+    wNamespace,
+    wActionType,
+    wStatus,
+    wDllName,
+    wSort,
+    wChkStaffCard,
+    wChkActionCode,
+    wChkAuthStaffCard,
+    wChkAuthActionCode,
+    wChkIVR,
+    wIsKeepLog,
+    wReqAgentLock,
+    wDesc
+)
+VALUES
+(   'OPENTRANREQUESTLST', -- wFunctionCd - varchar(40)
+    'PLACE_ROOT', -- wParentCd - varchar(40)
+    'RollsMary.Place.View.OpenTranRequestLstView', -- wNamespace - varchar(100)
+    'SEARCH', -- wActionType - varchar(15)
+    'A', -- wStatus - char(1)
+    'RollsMary.Place.dll', -- wDllName - varchar(30)
+    9,  -- wSort - int
+    'N', -- wChkStaffCard - char(1)
+    'N', -- wChkActionCode - char(1)
+    'N', -- wChkAuthStaffCard - char(1)
+    'N', -- wChkAuthActionCode - char(1)
+    'N', -- wChkIVR - char(1)
+    'N', -- wIsKeepLog - char(1)
+    'N', -- wReqAgentLock - char(1)
+    N'' -- wDesc - nvarchar(50)
+    );
+
+INSERT INTO dbo.mFunction
+(
+    wFunctionCd,
+    wParentCd,
+    wNamespace,
+    wActionType,
+    wStatus,
+    wDllName,
+    wSort,
+    wChkStaffCard,
+    wChkActionCode,
+    wChkAuthStaffCard,
+    wChkAuthActionCode,
+    wChkIVR,
+    wIsKeepLog,
+    wReqAgentLock,
+    wDesc
+)
+VALUES
+(   'OPENTRANREQUESTLST', -- wFunctionCd - varchar(40)
+    'PLACE_ROOT', -- wParentCd - varchar(40)
+    'RollsMary.Place.View.OpenTranRequestLstView', -- wNamespace - varchar(100)
+    'RESET', -- wActionType - varchar(15)
+    'A', -- wStatus - char(1)
+    'RollsMary.Place.dll', -- wDllName - varchar(30)
+    9,  -- wSort - int
+    'N', -- wChkStaffCard - char(1)
+    'N', -- wChkActionCode - char(1)
+    'N', -- wChkAuthStaffCard - char(1)
+    'N', -- wChkAuthActionCode - char(1)
+    'N', -- wChkIVR - char(1)
+    'N', -- wIsKeepLog - char(1)
+    'N', -- wReqAgentLock - char(1)
+    N'' -- wDesc - nvarchar(50)
+    );
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+VALUES
+(   1000000001,             -- wRoleRid - bigint
+    10,             -- wCompNo - int
+    '1000000001',            -- wCageCodeIn - varchar(14)
+    'Administrator',            -- wRoleCd - varchar(15)
+    'OPENTRANREQUESTLST',            -- wFunctionCd - varchar(40)
+    'MENU',            -- wActionType - varchar(15)
+    'A',            -- wStatus - char(1)
+    0,             -- wCrtBy - bigint
+    SYSDATETIME(), -- wCrtDt - datetime2(7)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME()  -- wUpdDt - datetime2(7)
+    );
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+VALUES
+(   1000000001,             -- wRoleRid - bigint
+    10,             -- wCompNo - int
+    '1000000001',            -- wCageCodeIn - varchar(14)
+    'Administrator',            -- wRoleCd - varchar(15)
+    'OPENTRANREQUESTLST',            -- wFunctionCd - varchar(40)
+    'SEARCH',            -- wActionType - varchar(15)
+    'A',            -- wStatus - char(1)
+    0,             -- wCrtBy - bigint
+    SYSDATETIME(), -- wCrtDt - datetime2(7)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME()  -- wUpdDt - datetime2(7)
+    );
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+VALUES
+(   1000000001,             -- wRoleRid - bigint
+    10,             -- wCompNo - int
+    '1000000001',            -- wCageCodeIn - varchar(14)
+    'Administrator',            -- wRoleCd - varchar(15)
+    'OPENTRANREQUESTLST',            -- wFunctionCd - varchar(40)
+    'RESET',            -- wActionType - varchar(15)
+    'A',            -- wStatus - char(1)
+    0,             -- wCrtBy - bigint
+    SYSDATETIME(), -- wCrtDt - datetime2(7)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME()  -- wUpdDt - datetime2(7)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_TRANTYPE',            -- wType - varchar(15)
+    'PAYCOMM',            -- wCode - varchar(30)
+    1,             -- wSeqNo - smallint
+    N'出佣',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST - PAYCOMM; 開場/離場類型 - 出佣',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_TRANTYPE',            -- wType - varchar(15)
+    'DEPOSIT',            -- wCode - varchar(30)
+    2,             -- wSeqNo - smallint
+    N'存款',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST - DEPOSIT; 開場/離場類型 - 存款',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_TRANTYPE',            -- wType - varchar(15)
+    'WITHDRAWAL',            -- wCode - varchar(30)
+    3,             -- wSeqNo - smallint
+    N'取款',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST - WITHDRAWAL; 開場/離場類型 - 取款',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_TRANTYPE',            -- wType - varchar(15)
+    'TRANSFER',            -- wCode - varchar(30)
+    4,             -- wSeqNo - smallint
+    N'轉賬',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST - TRANSFER; 開場/離場類型 - 轉賬',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_TRANTYPE',            -- wType - varchar(15)
+    'CHECKIN',            -- wCode - varchar(30)
+    5,             -- wSeqNo - smallint
+    N'開數',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST - CHECKIN; 開場/離場類型 - 開數',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_TRANTYPE',            -- wType - varchar(15)
+    'CHECKOUT',            -- wCode - varchar(30)
+    6,             -- wSeqNo - smallint
+    N'離場',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST - CHECKOUT; 開場/離場類型 - 離場',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_OPERATOR',            -- wType - varchar(15)
+    'CUST',            -- wCode - varchar(30)
+    1,             -- wSeqNo - smallint
+    N'客人',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST OPERATOR - CUST; 開場/離場操作人 - 客人',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_OPERATOR',            -- wType - varchar(15)
+    'OWNER',            -- wCode - varchar(30)
+    2,             -- wSeqNo - smallint
+    N'戶主/受權人',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST OPERATOR - OWNER; 開場/離場操作人 - 戶主/受權人',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_ACTION',            -- wType - varchar(15)
+    'STORE',            -- wCode - varchar(30)
+    1,             -- wSeqNo - smallint
+    N'存款',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST ACTION - STORE; 開場/離場動作 - 存款',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_ACTION',            -- wType - varchar(15)
+    'RETURN_M',            -- wCode - varchar(30)
+    2,             -- wSeqNo - smallint
+    N'回M',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST ACTION - RETURN_M; 開場/離場動作 - 回M',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_ACTION',            -- wType - varchar(15)
+    'CASH',            -- wCode - varchar(30)
+    3,             -- wSeqNo - smallint
+    N'現金',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST ACTION - CASH; 開場/離場動作 - 現金',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_ACTION',            -- wType - varchar(15)
+    'CASHCHIP',            -- wCode - varchar(30)
+    4,             -- wSeqNo - smallint
+    N'現碼',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST ACTION - CASHCHIP; 開場/離場動作 - 現碼',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_ACTION',            -- wType - varchar(15)
+    'IOU',            -- wCode - varchar(30)
+    5,             -- wSeqNo - smallint
+    N'出M',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST ACTION - IOU; 開場/離場動作 - 出M',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_ACTION',            -- wType - varchar(15)
+    'TEMPSTORE',            -- wCode - varchar(30)
+    6,             -- wSeqNo - smallint
+    N'取暫存',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST ACTION - TEMPSTORE; 開場/離場動作 - 取暫存',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTR_ACTION',            -- wType - varchar(15)
+    'CHIPB',            -- wCode - varchar(30)
+    7,             -- wSeqNo - smallint
+    N'存卡',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST ACTION - CHIPB; 開場/離場動作 - 存卡',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTRD_ACTION',            -- wType - varchar(15)
+    'DEPOSIT',            -- wCode - varchar(30)
+    1,             -- wSeqNo - smallint
+    N'存',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST DETAIL ACTION - DEPOSIT; 開場/離場明細動作 - 存',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTRD_ACTION',            -- wType - varchar(15)
+    'WITHDRAWAL',            -- wCode - varchar(30)
+    2,             -- wSeqNo - smallint
+    N'取',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST DETAIL ACTION - WITHDRAWAL; 開場/離場明細動作 - 取',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );
+
+INSERT INTO dbo.mLookUp
+(
+    wType,
+    wCode,
+    wSeqNo,
+    wTitle,
+    wDescr,
+    wActive,
+    wUpdBy,
+    wUpdDt,
+    wUserLineGrp,
+    wParentCode,
+    wCanEdit,
+    wCanSelect
+)
+VALUES
+(   'OTRD_ACTION',            -- wType - varchar(15)
+    'RETURN',            -- wCode - varchar(30)
+    3,             -- wSeqNo - smallint
+    N'回',           -- wTitle - nvarchar(50)
+    N'OPENTRAN REQUEST DETAIL ACTION - RETURN; 開場/離場明細動作 - 回',           -- wDescr - nvarchar(500)
+    'Y',            -- wActive - char(1)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME(), -- wUpdDt - datetime2(7)
+    N'',           -- wUserLineGrp - nvarchar(10)
+    '',            -- wParentCode - varchar(15)
+    'N',            -- wCanEdit - char(1)
+    'Y'             -- wCanSelect - char(1)
+    );

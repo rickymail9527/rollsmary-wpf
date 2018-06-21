@@ -146,6 +146,9 @@
     <Compile Include="Global\OptionLst\EasyBetGameHistTypeLst.cs" />
     <Compile Include="Global\OptionLst\MDApplyOptLst.cs" />
     <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
+    <Compile Include="Global\OptionLst\OpenTranRequestActionLst.cs" />
+    <Compile Include="Global\OptionLst\OpenTranRequestStatusLst.cs" />
+    <Compile Include="Global\OptionLst\OpenTranRequestTranTypeLst.cs" />
     <Compile Include="Global\OptionLst\RateTypeOption.cs" />
     <Compile Include="Global\OptionLst\RelationOptLst.cs" />
     <Compile Include="Global\OptionLst\ScaleOptLst.cs" />
@@ -877,6 +880,7 @@
     <Compile Include="Models\SUNAPP\SUNAppTransferModel.cs" />
     <Compile Include="Models\SysPeriodModel.cs" />
     <Compile Include="Models\SysTableTypeModel.cs" />
+    <Compile Include="Models\TransferAgentModel.cs" />
     <Compile Include="Models\TransferModelExtend.cs" />
     <Compile Include="Models\TypeKeyTaskModel.cs" />
     <Compile Include="Models\RollComboModel.cs" />

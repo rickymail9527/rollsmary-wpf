@@ -1,0 +1,394 @@
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Place.PlaceService;
+using RollsMary.Place.Service;
+using RollsMary.Share;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Controls;
+using System.Windows.Input;
+
+namespace RollsMary.Place.ViewModel {
+    public class OpenTranRequestLstViewModel : ViewModelBase {
+        /// <summary>
+        /// Cleanup Action
+        /// </summary>
+        public override void Cleanup() {
+            //Clean all the vm which u use in this vm
+            if (__UcPagerVM != null) {
+                __UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
+                __UcPagerVM.Cleanup();
+            }
+            __spvm.Cleanup();
+            base.Cleanup();
+            /***************** 一定要加 ************************************/
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<OpenTranRequestLstViewModel>(TypeKey);
+            /**************************************************************/
+        }
+
+        private IPlaceRepository __repository;
+        private string __agentCodeInKey = string.Empty;
+        private int? __compNoKey = 0;
+        private DateTime? __curDateTimeFromKey = DateTime.MinValue;
+        private DateTime? __curDateTimeToKey = DateTime.MaxValue;
+        private string __actionKey = string.Empty;
+        private char? __statusKey = ' ';
+
+        public OpenTranRequestLstViewModel(IPlaceRepository pRepository) {
+            __repository = pRepository;
+        }
+
+        private List<GetOpenTranRequestLstResult> __openTranRequestLst;
+        public List<GetOpenTranRequestLstResult> OpenTranRequestLst {
+            get { return __openTranRequestLst; }
+            set { Set(() => OpenTranRequestLst, ref __openTranRequestLst, value); }
+        }
+
+        private List<GetOpenTranRequestDtlLstResult> __openTranRequestDtl;
+        public List<GetOpenTranRequestDtlLstResult> OpenTranRequestDtl {
+            get { return __openTranRequestDtl; }
+            set { Set(() => OpenTranRequestDtl, ref __openTranRequestDtl, value); }
+        }
+
+        private GetOpenTranRequestLstResult __selectedOpenTranRequestData;
+        public GetOpenTranRequestLstResult SelectedOpenTranRequestData {
+            get { return __selectedOpenTranRequestData; }
+            set {
+                Set(() => SelectedOpenTranRequestData, ref __selectedOpenTranRequestData, value);
+                if (__selectedOpenTranRequestData != null) {
+                    LoadOpenTranRequestDtlLst(__selectedOpenTranRequestData.RowID);
+                }
+            }
+        }
+
+        private SearchPanelViewModel __spvm;
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (__spvm == null) {
+                    __spvm = new SearchPanelViewModel(this.FunctionCd);
+                    __spvm.SearchPanelModel = new List<SearchPanelModel>();
+                }
+
+                __spvm.SearchPanelModel.Add(
+                    new SearchPanelModel {
+                        pName = "pAgentCodeIn",
+                        pControl = SearchControl.AgentCode,
+                        pSeq = 1,
+                        pVisibility = true,
+                        pAgentCode_Text = Lang.global_txtAgent
+                    });
+
+                __spvm.SearchPanelModel.Add(
+                    new SearchPanelModel {
+                        pName = "pCompNo",
+                        pControl = SearchControl.Company,
+                        pSeq = 2,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pCompIsShowAllCompany = true,
+                        pCompIsShowCurrCode = false
+                    });
+
+                __spvm.SearchPanelModel.Add(
+                    new SearchPanelModel {
+                        pName = "pCurDateTime",
+                        pControl = SearchControl.DateTimePeriod,
+                        pSeq = 3,
+                        pVisibility = true,
+                        pDatePeriod_txtDatePeriod = Lang.txtDateTitle,
+                        pDatePeriod_IsShowDateShift = false,
+                        pDatePeriod_IsShowTime = false
+                    });
+
+                __spvm.SearchPanelModel.Add(
+                    new SearchPanelModel {
+                        pName = "pAction",
+                        pControl = SearchControl.UcList1,
+                        pSeq = 4,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = OpenTranRequestTranTypeLst.OptionsAll,
+                        pUcList_ItemListName = Lang.wAction,
+                        pUcList_SelectionMode = SelectionMode.Single,
+                        pUcList_ShowType = UcListShowType.ListBox
+                    });
+
+                __spvm.SearchPanelModel.Add(
+                    new SearchPanelModel {
+                        pName = "pStatus",
+                        pControl = SearchControl.UcList2,
+                        pSeq = 5,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = OpenTranRequestStatusLst.OptionsAll,
+                        pUcList_ItemListName = Lang.txtStatus,
+                        pUcList_SelectionMode = SelectionMode.Single,
+                        pUcList_ShowType = UcListShowType.ListBox
+                    });
+
+                __spvm.UcAgentCodeVM.IsPopup = false;
+                __spvm.UcAgentCodeVM.IsShowAgentRemark = false;
+
+                return __spvm;
+            }
+        }
+
+        private UcPagerViewModel __UcPagerVM;
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (__UcPagerVM == null) {
+                    __UcPagerVM = new UcPagerViewModel();
+                    __UcPagerVM.PageSize = 20;
+                    __UcPagerVM.PageNum = 1;
+                    __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+                }
+                return __UcPagerVM;
+            }
+        }
+
+        private void _UcPagerVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadOpenTranRequestLst();
+                    }
+
+                    break;
+            }
+        }
+
+        private ICommand __confirmCommand;
+        public ICommand ConfirmCommand {
+            get {
+                if (__confirmCommand == null) {
+                    __confirmCommand = new RelayCommand<object>((param) => ConfirmData(param));
+                }
+                return __confirmCommand;
+            }
+        }
+
+        private async void ConfirmData(object param) {
+            if (param == null)
+                return;
+
+            GetOpenTranRequestLstResult _item = param as GetOpenTranRequestLstResult;
+            FinancialDisplayType _displayType = FinancialDisplayType.ALL;
+            ObservableCollection<TransferAgentModel> _transferAgentData = new ObservableCollection<TransferAgentModel>();
+            List<GetOpenTranRequestResult> _lst = new List<GetOpenTranRequestResult>();
+            string _financialServiceType = string.Empty;
+            bool _rtnResult = false;
+
+            SelectedOpenTranRequestData = _item;
+
+            if (_item.wTranType == OTR_TRANTYPE.DEPOSIT && _item.wAction == OTR_ACTION.STORE) {
+                _displayType = FinancialDisplayType.CHIP_I_DEPOSIT;
+            } else if (_item.wTranType == OTR_TRANTYPE.WITHDRAWAL && _item.wAction == OTR_ACTION.CASH) {
+                _displayType = FinancialDisplayType.CHIP_B;
+            } else if (_item.wTranType == OTR_TRANTYPE.WITHDRAWAL && _item.wAction == OTR_ACTION.RETURN_M) {
+                _displayType = FinancialDisplayType.CHIP_I_WITHDRAWAL;
+            } else if (_item.wTranType == OTR_TRANTYPE.TRANSFER) {
+                _financialServiceType = "TRANSFER";
+
+                if (OpenTranRequestDtl != null && OpenTranRequestDtl.Count() > 0) {
+                    OpenTranRequestDtl.ForEach(q => _transferAgentData.Add(new TransferAgentModel() {
+                        wAgentCodeIn = q.wToAgentCodeIn,
+                        wAgentCodeDisplay = q.wAgentCode_Display,
+                        wAgentCode = q.wAgentCode,
+                        wCName = q.wCName,
+                        wCurrCode = _item.wCurrCode,
+                        wAmount = q.wAmount
+                    }));
+                }
+            }
+
+            if ((_item.wTranType == OTR_TRANTYPE.DEPOSIT) ||
+            (_item.wTranType == OTR_TRANTYPE.WITHDRAWAL) ||
+            (_item.wTranType == OTR_TRANTYPE.TRANSFER)) {
+                _rtnResult = CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+                    bAgentCodeIn = _item.wAgentCodeIn,
+                    pDisplayType = _displayType,
+                    wCustomerRID = _item.wCustomerRid,
+                    wAmount = _item.wAmount,
+                    wCurrCode = _item.wCurrCode,
+                    wRemark = _item.wRemark,
+                    wFinancialServiceType = _financialServiceType,
+                    wTransferAgentData = _transferAgentData
+                }, true, ActionType.INSERT, false);
+            }
+
+            if (_rtnResult) {
+                _lst.Add(Utils.CastWithPropertyNames<GetOpenTranRequestResult>(_item));
+                _lst.Select(q => { q.wStatus = 'C'; q.RecordState = "U"; return q; }).ToList();
+
+                await SetOpenTranRequest(_lst);
+                Run_Base_Command(CommandLst.SearchCommand);
+            }
+        }
+
+        private ICommand __rejectCommand;
+        public ICommand RejectCommand {
+            get {
+                if (__rejectCommand == null) {
+                    __rejectCommand = new RelayCommand<object>((param) => RejectData(param));
+                }
+                return __rejectCommand;
+            }
+        }
+
+        private async void RejectData(object param) {
+            if (param == null)
+                return;
+
+            GetOpenTranRequestLstResult _item = param as GetOpenTranRequestLstResult;
+            SelectedOpenTranRequestData = _item;
+
+            List<GetOpenTranRequestResult> _lst = new List<GetOpenTranRequestResult>() { Utils.CastWithPropertyNames<GetOpenTranRequestResult>(_item) };
+            _lst.Select(q => { q.wStatus = 'R'; q.RecordState = "U"; return q; }).ToList();
+
+            await SetOpenTranRequest(_lst);
+            Run_Base_Command(CommandLst.SearchCommand);
+        }
+
+        private async void LoadOpenTranRequestLst() {
+            IsBusy = true;
+            try {
+                GetOpenTranRequestLstRt _rt = new GetOpenTranRequestLstRt() {
+                    pAgentCodeIn = __agentCodeInKey,
+                    pCompNo = __compNoKey,
+                    pCurDateTimeFrom = __curDateTimeFromKey,
+                    pCurDateTimeTo = __curDateTimeToKey,
+                    pAction = __actionKey,
+                    pStatus = __statusKey,
+                    bPageNum = __UcPagerVM.PageNum,
+                    bPageSize = __UcPagerVM.PageSize
+                };
+                GetOpenTranRequestLstRp _rp = await __repository.GetOpenTranRequestLstAsync(_rt);
+
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        OpenTranRequestLst = _rp.wLst.ToList();
+                        SelectedOpenTranRequestData = OpenTranRequestLst.FirstOrDefault();
+                        __UcPagerVM.RecordCount = _rp.wRecordCount ?? 0;
+
+                        if (__spvm != null) {
+                            __spvm.ShowShortSearchPanel();
+                        }
+
+                        LoadOpenTranRequestDtlLst(SelectedOpenTranRequestData.RowID);
+                    } else {
+                        __UcPagerVM.RecordCount = 0;
+                        if (OpenTranRequestLst != null)
+                            OpenTranRequestLst.Clear();
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private async void LoadOpenTranRequestDtlLst(long? pRequestRid) {
+            IsBusy2 = true;
+            try {
+                GetOpenTranRequestDtlLstRt _rt = new GetOpenTranRequestDtlLstRt() {
+                    pRequestRid = pRequestRid,
+                    bPageNum = 1,
+                    bPageSize = Int32.MaxValue
+                };
+                GetOpenTranRequestDtlLstRp _rp = await __repository.GetOpenTranRequestDtlLstAsync(_rt);
+
+                if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
+                    OpenTranRequestDtl = _rp.wLst.ToList();
+                } else {
+                    OpenTranRequestDtl = null;
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            } finally {
+                IsBusy2 = false;
+            }
+        }
+
+        public override void Preload() {
+            Run_Base_Command(CommandLst.SearchCommand);
+            base.Preload();
+        }
+
+        public override void Run_ResetCommand() {
+            __spvm?.Reset();
+
+            Run_Base_Command(CommandLst.SearchCommand);
+            base.Run_ResetCommand();
+        }
+
+        public override void Run_SearchCommand() {
+            SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
+            __agentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
+            __compNoKey = __spvm.UcCompanyVM.wCompNo;
+            if (__spvm.UcDateTimePeriodVM.wFmDate != null) {
+                __curDateTimeFromKey = __spvm.UcDateTimePeriodVM.wFmDate.Value.Date;
+            } else {
+                __curDateTimeFromKey = DateTime.MinValue;
+            }
+            if (__spvm.UcDateTimePeriodVM.wToDate != null) {
+                __curDateTimeToKey = __spvm.UcDateTimePeriodVM.wToDate.Value.Date;
+            } else {
+                __curDateTimeToKey = DateTime.MaxValue;
+            }
+            __actionKey = __spvm.UcList1VM.Key;
+            __statusKey = string.IsNullOrEmpty(__spvm.UcList2VM.Key) ? ' ' : char.Parse(__spvm.UcList2VM.Key);
+            __UcPagerVM.PageNum = 1;
+            base.Run_SearchCommand();
+        }
+
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.OPENTRANREQUESTLST;
+            ModuleTitle = "OPENTRANREQUESTLST";
+            TitleName = Lang.typeOPENTRANREQUESTLST_Core;
+            base.Set_ViewModel();
+        }
+
+        private async Task SetOpenTranRequest(List<GetOpenTranRequestResult> pLst) {
+            IsBusy = true;
+            try {
+                SetOpenTranRequestRt _rt = new SetOpenTranRequestRt() {
+                    pLst = pLst.ToArray(),
+                    bMainCompNo = LoginInfo.wCompNo
+                };
+                SetOpenTranRequestRp _rtn = await __repository.SetOpenTranRequestAsync(_rt);
+
+                if (_rtn.msg == "OK") {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rtn.msg);
+                }
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+    }
+}

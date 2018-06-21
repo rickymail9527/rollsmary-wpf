@@ -2953,5 +2953,78 @@ namespace RollsMary.Data.Infos.Place {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetOpenTranRequestLstResult> GetOpenTranRequestLst(GetOpenTranRequestLstRt pRt, ref string pMsg) {
+            List<GetOpenTranRequestLstResult> _rtnList = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetOpenTranRequestLst(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pCurDateTimeFrom, pRt.pCurDateTimeTo, pRt.pAction, pRt.pStatus, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //  AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetOpenTranRequestDtlLstResult> GetOpenTranRequestDtlLst(GetOpenTranRequestDtlLstRt pRt, ref string pMsg) {
+            List<GetOpenTranRequestDtlLstResult> _rtnList = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetOpenTranRequestDtlLst(pRt.pRequestRid, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //  AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetOpenTranRequestResult> GetOpenTranRequest(GetOpenTranRequestRt pRt, ref string pMsg) {
+            List<GetOpenTranRequestResult> _rtnList = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetOpenTranRequest(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //  AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetOpenTranRequestResult> SetOpenTranRequest(SetOpenTranRequestRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                List<SetOpenTranRequestResult> _rtnLst = new List<SetOpenTranRequestResult>();
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetOpenTranRequestResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetOpenTranRequest(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetOpenTranRequest", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

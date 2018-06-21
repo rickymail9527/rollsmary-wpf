@@ -60,6 +60,7 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<PlaceManagementViewModel>();
                 SimpleIoc.Default.Register<PlaceV2ViewModel>();
                 SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
+                SimpleIoc.Default.Register<OpenTranRequestLstViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<Service.IPlaceRepository, Service.PlaceRepository>();
@@ -90,7 +91,7 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<PlaceManagementViewModel>();
                 SimpleIoc.Default.Register<PlaceV2ViewModel>();
                 SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
-
+                SimpleIoc.Default.Register<OpenTranRequestLstViewModel>();
             }
         }
 
@@ -280,6 +281,13 @@ namespace RollsMary.Place.ViewModel {
             return _vm;
         }
 
+        public static OpenTranRequestLstViewModel OpenTranRequestLstView(string pKey) {
+            string _key = Func.Get_RealKey<OpenTranRequestLstViewModel>(pKey);
+            OpenTranRequestLstViewModel _vm = ServiceLocator.Current.GetInstance<OpenTranRequestLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IPlaceRepository>();
             SimpleIoc.Default.Unregister<LookupCustomerViewModel>();
@@ -308,6 +316,7 @@ namespace RollsMary.Place.ViewModel {
             SimpleIoc.Default.Unregister<PlaceManagementViewModel>();
             SimpleIoc.Default.Unregister<PlaceV2ViewModel>();
             SimpleIoc.Default.Unregister<UcCaptialRollDtlViewModel>();
+            SimpleIoc.Default.Unregister<OpenTranRequestLstViewModel>();
         }
     }
 }

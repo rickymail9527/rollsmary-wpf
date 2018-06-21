@@ -815,6 +815,9 @@
     <Compile Include="ResponseModels\PitPad\SUNCRM_GetAgentRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentQRCodeRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossIPadTableAmtRp.cs" />
+    <Compile Include="ResponseModels\Place\GetOpenTranRequestDtlLstRp.cs" />
+    <Compile Include="ResponseModels\Place\GetOpenTranRequestLstRp.cs" />
+    <Compile Include="ResponseModels\Place\GetOpenTranRequestRp.cs" />
     <Compile Include="ResponseModels\Place\GetRoleFunctionList_ByTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetVersionRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeptNotificationRp.cs" />
@@ -1313,6 +1316,7 @@
     <Compile Include="ResponseModels\Place\SetCustWinLossStaffRp.cs" />
     <Compile Include="ResponseModels\Place\SetFloorPlanSeatRp.cs" />
     <Compile Include="ResponseModels\Place\SetFloorPlanRp.cs" />
+    <Compile Include="ResponseModels\Place\SetOpenTranRequestRp.cs" />
     <Compile Include="ResponseModels\Place\SetPlaceNotifyTranRp.cs" />
     <Compile Include="ResponseModels\Place\SetProcessCustExternalRollRp.cs" />
     <Compile Include="ResponseModels\Place\SetProcessOperatingApprovalRp.cs" />
