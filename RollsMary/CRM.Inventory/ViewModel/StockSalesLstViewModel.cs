@@ -231,6 +231,40 @@ namespace CRM.Inventory.ViewModel {
             this.IsBusy = false;
         }
 
+        public async override void Run_ExportCommand() {
+            try {
+                this.IsBusy = true;
+                GetStockSalesLstRt _rt = new GetStockSalesLstRt() {
+                    pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : Convert.ToInt64(__warehouseKey),
+                    pRefNo = __refnoKey,
+                    pAgentCodeIn = __agentCodeKey,
+                    pDepartmentCode = string.IsNullOrEmpty(__departmentKey) ? "" : __departmentKey,
+                    pWarehouseRidXML = __warehouseRidXMLKeys == null ? null : __warehouseRidXMLKeys.ToArray(),
+                    pSalesFromDt = __fromDate,
+                    pSalesToDt = __toDate,
+                    pPickupFromDt = __pickupFromDt,
+                    pPickupToDt = __pickupToDt,
+                    pSalesStatus = string.IsNullOrEmpty(__salesStatusKey) ? "" : __salesStatusKey,
+                    pLang = LoginInfo.wUsrSysLang,
+                    pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
+                    pIsBorrowGoods = string.IsNullOrEmpty(__borrowGoodsKey) ? ' ' : Convert.ToChar(__borrowGoodsKey),
+                    pPageNum = 1,
+                    pPageSize = int.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
+                };
+                var _btyeData = await Task.Factory.StartNew(() => __repository.GetRptStockSales(_rt));
+                if (_btyeData?.Length > 0) {
+                    Open_Files(_btyeData, FunctionCd, ExportFileType.EXCEL, 0);
+                } else {
+                    this.ShowMessage(DialogType.Error, Lang.global_msgNoRecord);
+                }
+            } catch (Exception e) {
+                this.ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
+        }
+
         public async override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.STOCKSALESLST };
             CreatePopup(typeof(StockSalesDtlView), "", _param, true, ActionType.INSERT);
