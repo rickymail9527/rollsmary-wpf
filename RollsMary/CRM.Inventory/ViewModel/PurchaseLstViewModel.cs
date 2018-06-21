@@ -184,6 +184,43 @@ namespace CRM.Inventory.ViewModel {
             this.IsBusy = false;
         }
 
+        public async override void Run_ExportCommand() {
+            try {
+                this.IsBusy = true;
+                GetPurchaseLstRt _rt = new GetPurchaseLstRt() {
+                    pLotNo = string.IsNullOrEmpty(__lotNoKey) ? "" : __lotNoKey,
+                    pVendorRid = string.IsNullOrEmpty(__vendorKey) ? 0 : Convert.ToInt64(__vendorKey),
+                    pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : Convert.ToInt64(__warehouseKey),
+                    pCategoryRid = string.IsNullOrEmpty(__categoryKey) ? 0 : Convert.ToInt64(__categoryKey),
+                    pAgentCodeIn = __agentCodeKey,
+                    pGuestCodeIn = __guestCodeKey,
+                    pFromDt = __fromDate,
+                    pToDt = __toDate,
+                    pFromExpiryDt = __fromExpiryDt,
+                    pToExpiryDt = __toExpiryDt,
+                    pType = string.IsNullOrEmpty(__pType) ? "" : __pType,
+                    pIsExpired = __pIsExpired,
+                    pPurchaseStatus = string.IsNullOrEmpty(__purchaseStatusKey) ? "" : __purchaseStatusKey,
+                    pDepartmentCode = string.IsNullOrEmpty(__departmentKey) ? "" : __departmentKey,
+                    pWarehouseRidXML = __warehouseRidXMLKeys == null ? null : __warehouseRidXMLKeys.ToArray(),
+                    pLang = LoginInfo.wUsrSysLang,
+                    pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
+                    pPageNum = 1,
+                    pPageSize = int.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
+                };
+                var _rp = await Task.Factory.StartNew(() => __repository.GetRptPurchase(_rt));
+                if (_rp?.Length > 0) {
+                    Open_Files(_rp, FunctionCd, ExportFileType.EXCEL, 0);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgNoRecord);
+                }
+            } catch (Exception e) {
+                this.ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
+        }
         #region Command
         public override void Run_ResetCommand() {
             SearchPanelVM?.Reset();

@@ -19217,6 +19217,18 @@ namespace CRM.Inventory.InventoryService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/CheckIsStockEnough", ReplyAction="http://tempuri.org/IInventoryService/CheckIsStockEnoughResponse")]
         System.Threading.Tasks.Task<CRM.Inventory.InventoryService.CheckIsStockEnoughResponse> CheckIsStockEnoughAsync(CRM.Inventory.InventoryService.CheckIsStockEnoughRequest request);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetRptGetPurchase", ReplyAction="http://tempuri.org/IInventoryService/GetRptGetPurchaseResponse")]
+        byte[] GetRptGetPurchase(CRM.Inventory.InventoryService.GetPurchaseLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetRptGetPurchase", ReplyAction="http://tempuri.org/IInventoryService/GetRptGetPurchaseResponse")]
+        System.Threading.Tasks.Task<byte[]> GetRptGetPurchaseAsync(CRM.Inventory.InventoryService.GetPurchaseLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetRptStockSales", ReplyAction="http://tempuri.org/IInventoryService/GetRptStockSalesResponse")]
+        byte[] GetRptStockSales(CRM.Inventory.InventoryService.GetStockSalesLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetRptStockSales", ReplyAction="http://tempuri.org/IInventoryService/GetRptStockSalesResponse")]
+        System.Threading.Tasks.Task<byte[]> GetRptStockSalesAsync(CRM.Inventory.InventoryService.GetStockSalesLstRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetUsers_ByDept", ReplyAction="http://tempuri.org/IInventoryService/GetUsers_ByDeptResponse")]
         CRM.Inventory.InventoryService.GetUsers_ByDeptRp GetUsers_ByDept(CRM.Inventory.InventoryService.GetUsers_ByDeptRt pRt);
         
@@ -19811,6 +19823,22 @@ namespace CRM.Inventory.InventoryService {
         
         public System.Threading.Tasks.Task<CRM.Inventory.InventoryService.CheckIsStockEnoughResponse> CheckIsStockEnoughAsync(CRM.Inventory.InventoryService.CheckIsStockEnoughRequest request) {
             return base.Channel.CheckIsStockEnoughAsync(request);
+        }
+        
+        public byte[] GetRptGetPurchase(CRM.Inventory.InventoryService.GetPurchaseLstRt pRt) {
+            return base.Channel.GetRptGetPurchase(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<byte[]> GetRptGetPurchaseAsync(CRM.Inventory.InventoryService.GetPurchaseLstRt pRt) {
+            return base.Channel.GetRptGetPurchaseAsync(pRt);
+        }
+        
+        public byte[] GetRptStockSales(CRM.Inventory.InventoryService.GetStockSalesLstRt pRt) {
+            return base.Channel.GetRptStockSales(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<byte[]> GetRptStockSalesAsync(CRM.Inventory.InventoryService.GetStockSalesLstRt pRt) {
+            return base.Channel.GetRptStockSalesAsync(pRt);
         }
         
         public CRM.Inventory.InventoryService.GetUsers_ByDeptRp GetUsers_ByDept(CRM.Inventory.InventoryService.GetUsers_ByDeptRt pRt) {

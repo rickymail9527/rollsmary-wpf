@@ -224,6 +224,7 @@
     <Compile Include="Infos\Report\ExcelReport\CheckBookingExpenseReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\CheckFlightBookingExpenseReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\FerryAllotmentTicketReport.cs" />
+    <Compile Include="Infos\Report\ExcelReport\PurchaseReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\HotelCheckInReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\ServiceCounterLogReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\Share\ExcelReportInfo.cs" />
@@ -234,6 +235,7 @@
     <Compile Include="Infos\Report\ExcelReport\BookingPickupReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\BookingPrivatePlaneReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\BookingShowTicketReport.cs" />
+    <Compile Include="Infos\Report\ExcelReport\StockSalesReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\VoucherReport.cs" />
     <Compile Include="Infos\Report\ReportInfo.cs" />
     <Compile Include="Helpers\Ex_ValueType.cs" />
