@@ -223,5 +223,13 @@ namespace RollsMary.WebAPI.OPDB.WebServices {
             return _webApiInfo.OPAPI_SetCustImage(pRt, ref pMsg);
         }
 
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public void OPAPI_SetOperateTableHis(OPAPI_SetOperateTableHisRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+             _webApiInfo.OPAPI_SetOperateTableHis(pRt, ref pMsg);
+        }
+
     }
 }

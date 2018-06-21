@@ -8971,5 +8971,19 @@ namespace RollsMary.Data.Infos.WebApi {
                 throw new Exception(ex.Message);
             }
         }
+
+        public void OPAPI_SetOperateTableHis(WS_OPDB.OPAPI_SetOperateTableHisRt pRt, ref string pMsg) {
+            try {
+                WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+                _client.OPAPI_SetOperateTableHis(pRt, ref pMsg);
+            }
+            catch (Exception _ex) {
+
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPAPI_SetOperateTableHis", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }
