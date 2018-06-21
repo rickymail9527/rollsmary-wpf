@@ -932,7 +932,7 @@ namespace CRM.Share.ViewModel.UserControls {
             get { return __wCoordinator; }
             set {
                 Set(() => wCoordinator, ref __wCoordinator, value);
-                if (!string.IsNullOrEmpty(value) && IsUser) {
+                if (IsUser) {
                     wUser = wCoordinator;
                 }
             }
