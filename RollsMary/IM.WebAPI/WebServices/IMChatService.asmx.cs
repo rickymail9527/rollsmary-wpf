@@ -15,11 +15,15 @@ namespace IM.WebAPI.WebServices {
     // To allow this Web Service to be called from script, using ASP.NET AJAX, uncomment the following line. 
     // [System.Web.Script.Services.ScriptService]
     public class IMChatService : System.Web.Services.WebService {
-
+        private const string TOKEN = "ACS_IM_SERVICE_UJWS6F9KQZ";
 
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public ofMessageArchive GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt, ref string pMsg) {
+            if (TOKEN != pRt.pToken) {
+                pMsg = "Invalid Token";
+                throw new System.Exception(pMsg);
+            }
             IMInfo _imInfo = new IMInfo();
             ofMessageArchive _rtn = _imInfo.GetLastMessageInChatRoom(pRt, ref pMsg);
             return _rtn;
@@ -28,6 +32,10 @@ namespace IM.WebAPI.WebServices {
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public List<ofMessageArchive> GetMessageHistoryInChatRoom(GetMessageHistoryInChatRoomRt pRt, ref string pMsg) {
+            if (TOKEN != pRt.pToken) {
+                pMsg = "Invalid Token";
+                throw new System.Exception(pMsg);
+            }
             IMInfo _imInfo = new IMInfo();
             List<ofMessageArchive> _rtn = _imInfo.GetMessageHistoryInChatRoom(pRt, ref pMsg);
             return _rtn;
@@ -36,6 +44,10 @@ namespace IM.WebAPI.WebServices {
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public int GetUnreadMessageCount(GetUnreadMessageCountRt pRt, ref string pMsg) {
+            if (TOKEN != pRt.pToken) {
+                pMsg = "Invalid Token";
+                throw new System.Exception(pMsg);
+            }
             IMInfo _imInfo = new IMInfo();
             var _rtn = _imInfo.GetUnreadMessageCount(pRt, ref pMsg);
             return _rtn;
@@ -44,6 +56,10 @@ namespace IM.WebAPI.WebServices {
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public void SetUserReadMessageByRoomId(SetUserReadMessageByRoomIdRt pRt, ref string pMsg) {
+            if (TOKEN != pRt.pToken) {
+                pMsg = "Invalid Token";
+                throw new System.Exception(pMsg);
+            }
             IMInfo _imInfo = new IMInfo();
             _imInfo.SetUserReadMessageByRoomId(pRt, ref pMsg);
         }
@@ -51,6 +67,10 @@ namespace IM.WebAPI.WebServices {
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public void SetUserReadMessage(SetUserReadMessageRt pRt, ref string pMsg) {
+            if (TOKEN != pRt.pToken) {
+                pMsg = "Invalid Token";
+                throw new System.Exception(pMsg);
+            }
             IMInfo _imInfo = new IMInfo();
             _imInfo.SetUserReadMessage(pRt, ref pMsg);
         }
@@ -58,6 +78,10 @@ namespace IM.WebAPI.WebServices {
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public List<ofUserReadMessage> GetUserReadMessage(GetUserReadMessageRt pRt, ref string pMsg) {
+            if (TOKEN != pRt.pToken) {
+                pMsg = "Invalid Token";
+                throw new System.Exception(pMsg);
+            }
             IMInfo _imInfo = new IMInfo();
             var _rtn = _imInfo.GetUserReadMessage(pRt, ref pMsg);
             return _rtn;
@@ -66,28 +90,36 @@ namespace IM.WebAPI.WebServices {
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public List<string> GetUserRoom(GetUserRoomRt pRt, ref string pMsg) {
+            if (TOKEN != pRt.pToken) {
+                pMsg = "Invalid Token";
+                throw new System.Exception(pMsg);
+            }
             IMInfo _imInfo = new IMInfo();
             var _rtn = _imInfo.GetUserRoom(pRt, ref pMsg);
             return _rtn;
         }
 
-        [WebMethod]
-        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public void EditMessage(EditMessageRt pRt, ref string pMsg) {
-            IMInfo _imInfo = new IMInfo();
-            _imInfo.EditMessage(pRt, ref pMsg);
-        }
+        //[WebMethod]
+        //[ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        //public void EditMessage(EditMessageRt pRt, ref string pMsg) {
+        //    IMInfo _imInfo = new IMInfo();
+        //    _imInfo.EditMessage(pRt, ref pMsg);
+        //}
 
-        [WebMethod]
-        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public void DeleteMessage(EditMessageRt pRt, ref string pMsg) {
-            IMInfo _imInfo = new IMInfo();
-            _imInfo.DeleteMessage(pRt, ref pMsg);
-        }
+        //[WebMethod]
+        //[ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        //public void DeleteMessage(EditMessageRt pRt, ref string pMsg) {
+        //    IMInfo _imInfo = new IMInfo();
+        //    _imInfo.DeleteMessage(pRt, ref pMsg);
+        //}
 
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public List<eFile> GetChatFiles(GetChatFilesRt pRt, ref string pMsg) {
+            if (TOKEN != pRt.pToken) {
+                pMsg = "Invalid Token";
+                throw new System.Exception(pMsg);
+            }
             IMInfo _imInfo = new IMInfo();
             var _rtn = _imInfo.GetChatFiles(pRt.pFileIDs, ref pMsg);
             return _rtn;
@@ -96,6 +128,10 @@ namespace IM.WebAPI.WebServices {
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public void SetChatFiles(SetChatFilesRt pRt, ref string pMsg) {
+            if (TOKEN != pRt.pToken) {
+                pMsg = "Invalid Token";
+                throw new System.Exception(pMsg);
+            }
             IMInfo _imInfo = new IMInfo();
             _imInfo.SetChatFiles(pRt, ref pMsg);
         }

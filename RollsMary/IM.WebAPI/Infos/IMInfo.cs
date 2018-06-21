@@ -184,11 +184,11 @@ namespace IM.Data.Infos {
             }
         }
 
-        public List<eFile> GetChatFiles(Guid[] test, ref string pMsg) {
+        public List<eFile> GetChatFiles(Guid[] fileIDs, ref string pMsg) {
             List<eFile> _rtn;
             try {
                 using (IM_DocDataContext _dc = new IM_DocDataContext()) {
-                    _rtn = _dc.eFiles.Where(x => test.Contains(x.wFileDataStreamID)).ToList();
+                    _rtn = _dc.eFiles.Where(x => fileIDs.Contains(x.wFileDataStreamID)).ToList();
                 }
                 pMsg = "OK";
                 return _rtn;
