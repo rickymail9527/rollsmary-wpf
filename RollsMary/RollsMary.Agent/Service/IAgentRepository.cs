@@ -347,7 +347,11 @@ namespace RollsMary.Agent.Service {
 
         Task<GetAgentFollowHistoryRp> GetAgentFollowHistoryAsync(GetAgentFollowHistoryRt pRt);
 
+        Task<GetAgentAuthAccessLstRp> GetAgentAuthAccessLstAsync(GetAgentAuthAccessLstRt pRt);
+
+        Task<SetBaseRp> SetAgentAuthAccess(SetAgentAuthAccessRt pRt);
+    
         Task<GetFollowUserByUsrIdRp> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt);
 
-    }
+   }
 }

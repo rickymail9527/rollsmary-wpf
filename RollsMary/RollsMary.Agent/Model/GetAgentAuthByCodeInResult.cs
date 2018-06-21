@@ -1,5 +1,6 @@
 ﻿using RollsMary.Share.Resources;
 using System;
+using System.Collections.ObjectModel;
 
 namespace RollsMary.Agent.AgentService {
     partial class GetAgentSummary_AgentAuthResult {
@@ -10,5 +11,9 @@ namespace RollsMary.Agent.AgentService {
         public string wAuOtherRemarkStr {
             get { return Lang.txtRelatedRemark + Environment.NewLine + wAuOtherRemark; }
         }
+
+        public ObservableCollection<string> wRoomAuthDataList { get; set; }
+
+        public ObservableCollection<string> wExpAuthDataList { get; set; }
     }
 }

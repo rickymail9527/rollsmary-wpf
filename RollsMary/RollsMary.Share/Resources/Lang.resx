@@ -27499,9 +27499,6 @@
   <data name="txtAgentFollow_StaffID" xml:space="preserve">
     <value>跟進同事員工號碼</value>
   </data>
-  <data name="txtAgentFollow_StaffID" xml:space="preserve">
-    <value>跟進同事員工號碼</value>
-  </data>
   <data name="txtUpdateDateTime" xml:space="preserve">
     <value>更改日期/時間</value>
   </data>
@@ -27538,11 +27535,8 @@
   <data name="txt_msgAgentNotInList" xml:space="preserve">
     <value>AGENT不在列表中</value>
   </data>
- <data name="typeUCAGENTAPPOINTDINNER_Core" xml:space="preserve">
+  <data name="typeUCAGENTAPPOINTDINNER_Core" xml:space="preserve">
     <value>修改指定飯局資料</value>
-  </data>
-  <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
-    <value>VIP跟進人員批量編輯</value>
   </data>
   <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
     <value>VIP跟進人員批量管理</value>
@@ -27559,7 +27553,6 @@
   <data name="txtCRMStatusFINISHED" xml:space="preserve">
     <value>已完結</value>
   </data>
-
   <data name="txtNonCurMthReturnMCommission" xml:space="preserve">
     <value>非當月已回M佣金</value>
   </data>
@@ -27583,6 +27576,36 @@
   </data>
   <data name="msgEndTimeSmallerThanStartTime" xml:space="preserve">
     <value>離場時間不能早於開場時間</value>
+  </data>
+  <data name="txtPersonalAuth" xml:space="preserve">
+    <value>個人授權</value>
+  </data>
+  <data name="txtAu_Boat" xml:space="preserve">
+    <value>船</value>
+  </data>
+  <data name="txtAu_Charged_Car" xml:space="preserve">
+    <value>收費車</value>
+  </data>
+  <data name="txtAu_Free_Car" xml:space="preserve">
+    <value>免費車</value>
+  </data>
+  <data name="txtAu_Place_Expense_Cate_F" xml:space="preserve">
+    <value>場面食單</value>
+  </data>
+  <data name="txtAu_Signthe_Bill" xml:space="preserve">
+    <value>餐廳簽單</value>
+  </data>
+  <data name="txtAu_Sun_Trip" xml:space="preserve">
+    <value>是否連續sun-trip</value>
+  </data>
+  <data name="txtAu_Yacht" xml:space="preserve">
+    <value>遊艇</value>
+  </data>
+  <data name="txtCageAuth" xml:space="preserve">
+    <value>賬房授權</value>
+  </data>
+  <data name="txtExpAuth" xml:space="preserve">
+    <value>消費授權</value>
   </data>
   <data name="txtSMSAgentCode" xml:space="preserve">
     <value>戶口：</value>
