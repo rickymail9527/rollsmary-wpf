@@ -3442,7 +3442,7 @@ namespace RollsMary.Agent.ViewModel {
                         List<GetAgentAuthAccessLstResult> _rtnLst = _rp.wLst.ToList();
                         
                         foreach(GetAgentAuthAccessLstResult _temp in _rtnLst) {
-                            if (_temp.wStatus == 'A') {
+                            if (_temp.wValue == 'Y') {
                                 switch (_temp.wAuTypeCode) {
                                     case "AU_COMM":
                                         AgentAuthAccessResult.wAu_Comm = true;
@@ -4148,7 +4148,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_COMM",
-                                        wStatus = AgentAuthAccessResult.wAu_Comm ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Comm ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4156,7 +4156,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_STORE",
-                                        wStatus = AgentAuthAccessResult.wAu_Store ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Store ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4164,7 +4164,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_IOU",
-                                        wStatus = AgentAuthAccessResult.wAu_IOU ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_IOU ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4172,7 +4172,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_FREE_CAR",
-                                        wStatus = AgentAuthAccessResult.wAu_Free_Car ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Free_Car ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4180,7 +4180,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_CHARGED_CAR",
-                                        wStatus = AgentAuthAccessResult.wAu_Charged_Car ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Charged_Car ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4188,7 +4188,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_PLACE_EXPENSE_CATE_F",
-                                        wStatus = AgentAuthAccessResult.wAu_Place_Expense_Cate_F ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Place_Expense_Cate_F ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4196,7 +4196,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_SIGNTHE_BILL",
-                                        wStatus = AgentAuthAccessResult.wAu_Signthe_Bill ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Signthe_Bill ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4204,7 +4204,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_ROOM",
-                                        wStatus = AgentAuthAccessResult.wAu_Room ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Room ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4212,7 +4212,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_BOAT",
-                                        wStatus = AgentAuthAccessResult.wAu_Boat ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Boat ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4220,7 +4220,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_TICKET",
-                                        wStatus = AgentAuthAccessResult.wAu_Ticket ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Ticket ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4228,7 +4228,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_FLIGHT",
-                                        wStatus = AgentAuthAccessResult.wAu_Flight ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Flight ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4236,7 +4236,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_SHOW_TICKET",
-                                        wStatus = AgentAuthAccessResult.wAu_Show_Ticket ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Show_Ticket ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4244,7 +4244,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_CHECKIN_BOOKING",
-                                        wStatus = AgentAuthAccessResult.wAu_Checkin_Booking ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Checkin_Booking ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4252,7 +4252,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_PRIVATE_PLANE_BOOKING",
-                                        wStatus = AgentAuthAccessResult.wAu_Private_Plane_Booking ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Private_Plane_Booking ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4260,7 +4260,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_VISA",
-                                        wStatus = AgentAuthAccessResult.wAu_Visa ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Visa ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4268,7 +4268,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_SHOPPING",
-                                        wStatus = AgentAuthAccessResult.wAu_Shopping ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Shopping ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4276,7 +4276,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_YACHT",
-                                        wStatus = AgentAuthAccessResult.wAu_Yacht ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Yacht ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
@@ -4284,7 +4284,7 @@ namespace RollsMary.Agent.ViewModel {
                                     _tempAgentAuthAccessLstResult.Add(new GetAgentAuthAccessLstResult() {
                                         wAgentCodeIn = _agentCodeIn,
                                         wAuTypeCode = "AU_SUN_TRIP",
-                                        wStatus = AgentAuthAccessResult.wAu_Sun_Trip ? 'A' : 'T',
+                                        wValue = AgentAuthAccessResult.wAu_Sun_Trip ? 'Y' : 'N',
                                         wUpdBy = _updBy,
                                         wUpdDt = _updDt
                                     });
