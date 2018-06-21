@@ -11752,6 +11752,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 扣數日期 不可早於 確認該筆按金時的日期.
+        /// </summary>
+        public static string msgCancelDepositError {
+            get {
+                return ResourceManager.GetString("msgCancelDepositError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 二級授信合同號與借貸合同號不能共存.
         /// </summary>
         public static string msgCannotExistSameTime_IOUAndCreditContractNo {
@@ -46017,6 +46026,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 場館列表.
+        /// </summary>
+        public static string txtServiceCounterGPSLst {
+            get {
+                return ResourceManager.GetString("txtServiceCounterGPSLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 服務部.
         /// </summary>
         public static string txtServiceDpt {
@@ -63694,6 +63712,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSERVICECOUNTERDTL_Core1 {
             get {
                 return ResourceManager.GetString("typeSERVICECOUNTERDTL_Core1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 場館定位.
+        /// </summary>
+        public static string typeSERVICECOUNTERGPS_Core {
+            get {
+                return ResourceManager.GetString("typeSERVICECOUNTERGPS_Core", resourceCulture);
             }
         }
         

@@ -1035,6 +1035,13 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override async void Run_UnqualifiedCommand() {
+            //取消按金的日期 不可早於 確認該筆按金時的日期
+            if (BookingResult != null && BookingResult.wDepositAmt > 0 &&
+                (UcDebitDateVM.wDebitDate < BookingResult.wDepositDebitDt)) {
+                ShowMessage(DialogType.Caution, Lang.msgCancelDepositError);
+                return;
+            }
+
             if (this.BookingFerryResult?.wBookingRid > 0) {
                 var _result = new GetUnqualifiedResult {
                     wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,

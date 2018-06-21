@@ -64,6 +64,7 @@ namespace CRM.Booking.ViewModel {
         private string __chargeGuid;
         private string __roomDepositDebitDate;
         private string __roomDepositAmt;
+        private string __roomOldDepositDebitDate;
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
@@ -771,10 +772,18 @@ namespace CRM.Booking.ViewModel {
                 string[] strarr = ParamIn.bMsg.Split(',');
                 __roomDepositDebitDate = strarr[0]; //房間按金日期
                 __roomDepositAmt = strarr[1]; //房間按金
+                __roomOldDepositDebitDate = strarr[2];//房間在db的按金日期
+            }
+
+            //添加取消按金日期的判斷
+            if (ParamIn?.bMsg != null && !string.IsNullOrEmpty(__roomOldDepositDebitDate) && Convert.ToDecimal(__roomDepositAmt) > 0
+                && HotelChangeDateCheckInByBookingRoomIdResultData.wDebitDate != null && Convert.ToDateTime(__roomOldDepositDebitDate).Date > Convert.ToDateTime(HotelChangeDateCheckInByBookingRoomIdResultData.wDebitDate).Date) {
+                ShowMessage(DialogType.Caution, Lang.msgCancelDepositError);
+                return false;
             }
 
             if (ParamIn?.bMsg != null && !string.IsNullOrEmpty(__roomDepositDebitDate) && Convert.ToDecimal(__roomDepositAmt) > 0
-                && HotelChangeDateCheckInByBookingRoomIdResultData.wDebitDate != null && Convert.ToDateTime(__roomDepositDebitDate).Date != Convert.ToDateTime(HotelChangeDateCheckInByBookingRoomIdResultData.wDebitDate).Date) {
+            && HotelChangeDateCheckInByBookingRoomIdResultData.wDebitDate != null && Convert.ToDateTime(__roomDepositDebitDate).Date != Convert.ToDateTime(HotelChangeDateCheckInByBookingRoomIdResultData.wDebitDate).Date) {
                 if (MessageBox.Show(Lang.msg_DifferenceDates_IsChangeCheckIn, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
                     if ((HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "GC" || HotelChangeDateCheckInByBookingRoomIdResultData.wPaymentMethod == "RC0") && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                         ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wStaffReqForBooking)));

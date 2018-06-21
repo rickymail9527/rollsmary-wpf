@@ -27472,4 +27472,13 @@
   <data name="typeUCVOUCHERLST_Core" xml:space="preserve">
     <value>消費券管理</value>
   </data>
+  <data name="txtServiceCounterGPSLst" xml:space="preserve">
+    <value>場館列表</value>
+  </data>
+  <data name="typeSERVICECOUNTERGPS_Core" xml:space="preserve">
+    <value>場館定位</value>
+  </data>
+  <data name="msgCancelDepositError" xml:space="preserve">
+    <value>扣數日期 不可早於 確認該筆按金時的日期</value>
+  </data>
 </root>
