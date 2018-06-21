@@ -104,12 +104,7 @@
             <Setter Property="Foreground" Value="White" />
             <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="VerticalAlignment" Value="Center" />
-
         </Style>
-
-
-
-
     </local:BaseCore.Resources>
 
     <StackPanel>
@@ -135,7 +130,6 @@
                                 ToolTip="{x:Static lang:Lang.txtCreateTipsTran}"
                                 
                                 />-->
-
                     </DockPanel>
                 </Border>
                 <Border
@@ -148,6 +142,11 @@
                     Height="1"
                     Margin="5,5,5,5"
                     Background="#0C6ED3" />
+
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="{x:Static lang:Lang.txtTipsTranInfo}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+                </StackPanel>
+                
                 <AdornerDecorator>
                     <StackPanel>
 

@@ -158,6 +158,12 @@ namespace RollsMary.VIP.ViewModel {
             base.Run_SearchCommand();
         }
 
+        public override void Run_ResetCommand() {
+            SearchPanelVM.Reset();
+            LoadData();
+            base.Run_ResetCommand();
+        }
+
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             LoadData();
         }
