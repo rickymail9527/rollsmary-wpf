@@ -343,7 +343,7 @@ namespace RollsMary.Core.ViewModel {
                 try {
                     string[] _strArr = _agentStr.Split('|');
 
-                    if (_strArr.Length == 3) {
+                    if (_strArr.Length >= 3) {
                         string _agentCode = _strArr[0] + _strArr[1];
                         string _agentName = _strArr[2];
 
@@ -482,7 +482,7 @@ namespace RollsMary.Core.ViewModel {
                         //MessageBox.Show(__QRDataResult + "-->" + _decryptedStr);
                         string[] _strArr = _decryptedStr.Split('|');
 
-                        if (_strArr.Length == 3) {
+                        if (_strArr.Length >= 3) {
                             string _agentCode = _strArr[0] + _strArr[1];
                             string _agentName = _strArr[2];
 
