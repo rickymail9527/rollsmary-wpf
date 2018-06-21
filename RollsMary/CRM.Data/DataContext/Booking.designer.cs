@@ -1830,6 +1830,14 @@ namespace CRM.Data.DataContext.BookingDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCrtDt, pReqCounterRidXML, pReqAgentCodeIn, pRegion, pIsRejected, pHotelRequest, pHotelRequestRid, pNumberOfRoom, pStartDate, pFromStartDate, pToStartDate, pCounterRid, pIsAgentHotel, pStatusXML, pSort, pPageSize, pTaskType, pPageNum, pLangCd);
 			return ((ISingleResult<GetHotelBookingRequestResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCashTransferRefNo")]
+		public int GetCashTransferRefNo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] ref string pRefNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo);
+			pRefNo = ((string)(result.GetParameterValue(0)));
+			return ((int)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetCasinoByPersonResult

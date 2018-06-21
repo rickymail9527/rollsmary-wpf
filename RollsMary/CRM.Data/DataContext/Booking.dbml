@@ -6283,4 +6283,8 @@
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetCashTransferRefNo" Method="GetCashTransferRefNo">
+    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(30)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
 </Database>

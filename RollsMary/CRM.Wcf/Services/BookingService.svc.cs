@@ -1804,6 +1804,12 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        public string GetCashTransferRefNo() {
+            var _msg = string.Empty;
+
+            return this.Invoke(_info => _info.GetCashTransferRefNo(), ref _msg);
+        }
         #endregion
 
         public GetTravelAgencyInvoiceRp GetTravelAgencyInvoice(GetTravelAgencyInvoiceRt pRt) {

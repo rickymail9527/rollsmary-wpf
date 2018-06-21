@@ -741,6 +741,7 @@ namespace CRM.Booking.ViewModel {
                 UcAmountVM.wCurrCode = "";
                 TransferGuid = GenGuid("CTC");
                 CashTransferResultData.wCrtDt = DateTime.Now;
+                CashTransferResultData.wRefNo = __repository.GetCashTransferRefNo();
                 if (ParamIn.bData != null && ParamIn.bData is GetBookingByCashTransferResult) {
                     GetBookingByCashTransferResult _r = ParamIn.bData as GetBookingByCashTransferResult;
                     UcOutAgentVM.wAgentCodeIn = CashTransferResultData.wOutAgentCodeIn = _r.wDebitAgentCodeIn;
@@ -1112,7 +1113,7 @@ namespace CRM.Booking.ViewModel {
 
         private bool ConfirmTransfer() {
             if (CashTransferResultData != null)
-                wRemark = string.IsNullOrEmpty(CashTransferResultData.wRefNo) ? CashTransferResultData.wRemark : string.Concat(CashTransferResultData.wRefNo, "\r\n", CashTransferResultData.wRemark);
+                wRemark = CashTransferResultData.wRemark;
             TransferCentreModel pTCM = new TransferCentreModel();
             pTCM.pGUID = CashTransferResultData.wTransferGUID;
             bool _isConfirmTransfer = false;
@@ -1416,7 +1417,11 @@ namespace CRM.Booking.ViewModel {
             string _relatedBookingRefNo = string.Empty;
 
             CashTransferResultData.wCashTransferStatus = "C";
-            CashTransferResultData.wRemark = CashTransferResultData.wRemark ?? string.Empty;
+            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                CashTransferResultData.wRemark = string.IsNullOrEmpty(CashTransferResultData.wRefNo) ? CashTransferResultData.wRemark : string.Concat(CashTransferResultData.wRefNo, "\r\n", CashTransferResultData.wRemark);
+            } else {
+                CashTransferResultData.wRemark = CashTransferResultData.wRemark ?? string.Empty;
+            }
 
             CashTransferResultData.wTransferGUID = ParamIn.bActionType.Equals(ActionType.INSERT) ? TransferGuid : (CashTransferResultData.wTransferGUID ?? string.Empty);
             if (SelectedBookingRefNoLstData != null && SelectedBookingRefNoLstData.Count() > 0) {

@@ -9230,6 +9230,29 @@ namespace CRM.Data.Infos.Booking.Tests {
 
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
+
+        public void GetCashTransferRefNoTest() {
+
+            int iTestCaseSeqNo = 0;
+            DateTime dtStart = DateTime.Now;
+            string sMessage = "";
+            Stopwatch _sw = Stopwatch.StartNew();
+
+            var _rtnList = __info.GetCashTransferRefNo();
+            if (string.IsNullOrEmpty(_rtnList.ToString())) {
+                sMessage = "There is no result output from Stored Procedure [spq].[GetCashTransferRefNo] by testing input.";
+
+                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                   TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, "", JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+                Assert.Fail(sMessage);
+            }
+
+            sMessage = "Test case is passed";
+            __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+                       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, "", JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
+
+            Assert.Pass("Passed ");
+        }
         #endregion
 
         [Test]

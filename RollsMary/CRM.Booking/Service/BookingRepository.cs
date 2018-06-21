@@ -710,6 +710,10 @@ namespace CRM.Booking.Service {
         public GetAgentHoldAmount_ByCurrCode_CRMRp GetAgentHoldAmount_ByCurrCode_CRM(GetAgentHoldAmount_ByCurrCode_CRMRt pRt) {
             return this.Invoke(_client => _client.GetAgentHoldAmount_ByCurrCode_CRM(pRt));
         }
+
+        public string GetCashTransferRefNo() {
+            return this.Invoke(_client => _client.GetCashTransferRefNo());
+        }
         #endregion Cash Transfer
 
         public GetTravelAgencyInvoiceRp GetTravelAgencyInvoice(GetTravelAgencyInvoiceRt pRt) {

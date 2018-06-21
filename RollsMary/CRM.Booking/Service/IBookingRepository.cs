@@ -365,6 +365,8 @@ namespace CRM.Booking.Service {
         GetCashTransferByBookingRp GetCashTransferByBooking(GetCashTransferByBookingRt pRt);
 
         GetAgentHoldAmount_ByCurrCode_CRMRp GetAgentHoldAmount_ByCurrCode_CRM(GetAgentHoldAmount_ByCurrCode_CRMRt pRt);
+
+        string GetCashTransferRefNo();
         #endregion
 
         GetTravelAgencyInvoiceRp GetTravelAgencyInvoice(GetTravelAgencyInvoiceRt pRt);

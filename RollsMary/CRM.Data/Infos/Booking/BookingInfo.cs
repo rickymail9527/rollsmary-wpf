@@ -3361,6 +3361,16 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
+        public string GetCashTransferRefNo() {
+            var _pRefNo = string.Empty;
+            var _msg = string.Empty;
+
+            this.Invoke(crmConnectionString, _dc => _dc.GetCashTransferRefNo(
+                ref _pRefNo
+            ), null, ref _msg);
+
+            return _pRefNo;
+        }
         #endregion
 
         public List<GetTravelAgencyInvoiceResult> GetTravelAgencyInvoice(GetTravelAgencyInvoiceRt pRt, ref string pMsg) {
