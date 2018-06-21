@@ -76,6 +76,7 @@
                             ItemsSource="{Binding TelebetTranLstResult}"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                             ScrollViewer.VerticalScrollBarVisibility="Visible"
+                            SelectedItem="{Binding SelectedTelebetTranLst_Telebet}"
                             SelectionMode="Single">
 
                             <i:Interaction.Triggers>
