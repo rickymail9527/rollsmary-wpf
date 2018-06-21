@@ -1039,7 +1039,7 @@ namespace CRM.Booking.ViewModel {
                             CashTransferDtlData.Clear();
                             SelectedBookingRefNoLstData.Clear();
 
-                            ParamIn.bActionType = ActionType.UPDATE;
+                            PageActionType = ParamIn.bActionType = ActionType.UPDATE;
 
                             LoadCashTransfer(_rowID);
                             LoadCashTransferDtl(_rowID);
