@@ -410,6 +410,12 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override async void Run_Ext3Command() { // 不達標
+            //取消按金的日期 不可早於 確認該筆按金時的日期
+            if (BookingResult != null && BookingResult.wDepositAmt > 0 &&
+                (UcAdditionalExpensesDtlVM.UcDebitDateVM.wDebitDate < BookingResult.wDepositDebitDt)) {
+                ShowMessage(DialogType.Caution, Lang.msgCancelDepositError);
+                return;
+            }
             if (this.BookingResult?.RowID > 0) {
                 var _result = new GetUnqualifiedResult {
                     wAgentCodeIn = UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM.wAgentCodeIn,
@@ -1923,12 +1929,6 @@ namespace CRM.Booking.ViewModel {
             } else if ((string.IsNullOrEmpty(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wDebitAccount)));
                 return false;
-            } else if ((string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wCoordinator))) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wCoordinator)));
-                return false;
-            } else if ((string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wUser))) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wUser)));
-                return false;
             }
 
             string tempStatus = UcAdditionalExpensesDtlVM.BookingStatus;
@@ -1943,6 +1943,13 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 } else if ((!((!string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) ? Convert.ToInt64(UcAdditionalExpensesDtlVM.UcTravelPackageVM.wTravePkgRid) : 0) > 0) && UcAdditionalExpensesDtlVM.UcTravelPackageVM.IsUseTravelPackage)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wServiceCounterAndAccount, " " + Lang.wTravelPackage)));
+                    return false;
+                }
+                if ((string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wCoordinator))) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wCoordinator)));
+                    return false;
+                } else if ((string.IsNullOrWhiteSpace(UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.wUser))) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wUser)));
                     return false;
                 }
             }

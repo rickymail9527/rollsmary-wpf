@@ -376,6 +376,7 @@ namespace CRM.Booking.ViewModel {
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                 IsNotCancelled = true;
                 BookingRestaurantResult.wBookingDt = DateTime.Now;
+                UcStrCounterAndAccountVM.IsUser = true;
 
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 wReservePhoneNo = BookingRestaurantResult.wReservePhoneNo;
@@ -1592,12 +1593,6 @@ namespace CRM.Booking.ViewModel {
             } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.wDebitAccount)));
                 return false;
-            } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wCoordinator))) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.wCoordinator)));
-                return false;
-            } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wUser))) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.wUser)));
-                return false;
             }
             //确认消费时要check確認戶主/授權人
             if (BookingRestaurantResult?.wBookingStatus == "C" && UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wType == "AGENT" && string.IsNullOrEmpty(UcStrCounterAndAccountVM.cmbOwnerText)) {
@@ -1612,6 +1607,13 @@ namespace CRM.Booking.ViewModel {
                 }
                 if ((!((!string.IsNullOrWhiteSpace(UcTravelPackageVM.wTravePkgRid) ? Convert.ToInt64(UcTravelPackageVM.wTravePkgRid) : 0) > 0) && UcTravelPackageVM.IsUseTravelPackage)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.wTravelPackage)));
+                    return false;
+                }
+                if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wCoordinator))) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.wCoordinator)));
+                    return false;
+                } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wUser))) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.wUser)));
                     return false;
                 }
             }

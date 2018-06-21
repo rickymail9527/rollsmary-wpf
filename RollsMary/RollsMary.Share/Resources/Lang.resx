@@ -27499,9 +27499,6 @@
   <data name="txtAgentFollow_StaffID" xml:space="preserve">
     <value>跟進同事員工號碼</value>
   </data>
-  <data name="txtAgentFollow_StaffID" xml:space="preserve">
-    <value>跟進同事員工號碼</value>
-  </data>
   <data name="txtUpdateDateTime" xml:space="preserve">
     <value>更改日期/時間</value>
   </data>
@@ -27538,11 +27535,8 @@
   <data name="txt_msgAgentNotInList" xml:space="preserve">
     <value>AGENT不在列表中</value>
   </data>
- <data name="typeUCAGENTAPPOINTDINNER_Core" xml:space="preserve">
+  <data name="typeUCAGENTAPPOINTDINNER_Core" xml:space="preserve">
     <value>修改指定飯局資料</value>
-  </data>
-  <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
-    <value>VIP跟進人員批量編輯</value>
   </data>
   <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
     <value>VIP跟進人員批量管理</value>
@@ -27559,7 +27553,6 @@
   <data name="txtCRMStatusFINISHED" xml:space="preserve">
     <value>已完結</value>
   </data>
-
   <data name="txtNonCurMthReturnMCommission" xml:space="preserve">
     <value>非當月已回M佣金</value>
   </data>
@@ -27617,7 +27610,6 @@
   <data name="typePOPUPOPERATETABLEHIS_Core" xml:space="preserve">
     <value>報數</value>
   </data>
-
   <data name="txtNonCurYearReturnMCommission" xml:space="preserve">
     <value>非當年已回M佣金</value>
   </data>
@@ -27701,5 +27693,14 @@
   </data>
   <data name="txtPatherCasino" xml:space="preserve">
     <value>賭廳合作顆伴</value>
+  </data>
+  <data name="msgCancelDepositError" xml:space="preserve">
+    <value>扣數日期 不可早於 確認該筆按金時的日期</value>
+  </data>
+  <data name="txtServiceCounterGPSLst" xml:space="preserve">
+    <value>場館列表</value>
+  </data>
+  <data name="typeSERVICECOUNTERGPS_Core" xml:space="preserve">
+    <value>場館定位</value>
   </data>
 </root>

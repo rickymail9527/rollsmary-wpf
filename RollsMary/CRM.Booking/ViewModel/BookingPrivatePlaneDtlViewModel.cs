@@ -1075,6 +1075,7 @@ namespace CRM.Booking.ViewModel {
                     CreaNewPrivatePlaneRoutes();
                     KeepOldBookingObj();
                     KeepOldPrivatePlaneBookingValues();
+                    UcStrCounterAndAccountVM.IsUser = true;
                 } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                     //// Plane Booking
                     //暂时隐藏
@@ -1497,6 +1498,13 @@ namespace CRM.Booking.ViewModel {
         public override void Run_Ext3Command() {
             switch (Ext3ActionType) {
                 case "UNQUALIFIED":
+                    //取消按金的日期 不可早於 確認該筆按金時的日期
+                    if (BookingResultData != null && BookingResultData.wDepositAmt > 0 &&
+                        (UcDebitDateVM.wDebitDate < BookingResultData.wDepositDebitDt)) {
+                        ShowMessage(DialogType.Caution, Lang.msgCancelDepositError);
+                        return;
+                    }
+
                     if (this.BookingResultData?.RowID > 0) {
                         var result = new GetUnqualifiedResult {
                             wAgentCodeIn = UcStrCounterAndAccountVM.wDebitAccount,
@@ -3864,12 +3872,6 @@ namespace CRM.Booking.ViewModel {
             } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingPrivatePlane, " " + Lang.wDebitAccount)));
                 return false;
-            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wCoordinator))) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingPrivatePlane, " " + Lang.wCoordinator)));
-                return false;
-            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser))) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingPrivatePlane, " " + Lang.wUser)));
-                return false;
             }
             //确认消费时要check確認戶主/授權人
             if (ActionBookingPrivatePlaneResultData?.pBookingPrivatePlaneResult?.wBookingStatus == "C" && UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wType == "AGENT" && string.IsNullOrEmpty(UcStrCounterAndAccountVM.cmbOwnerText)) {
@@ -3894,6 +3896,13 @@ namespace CRM.Booking.ViewModel {
 
                 if (PaymentMethod == "GC" && tempStatus != "" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingPrivatePlane, " " + Lang.wStaffReqForBooking)));
+                    return false;
+                }
+                if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wCoordinator))) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingPrivatePlane, " " + Lang.wCoordinator)));
+                    return false;
+                } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser))) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingPrivatePlane, " " + Lang.wUser)));
                     return false;
                 }
             }
