@@ -26158,6 +26158,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 存款備注.
+        /// </summary>
+        public static string txtDepositRemark {
+            get {
+                return ResourceManager.GetString("txtDepositRemark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 存取時間.
         /// </summary>
         public static string txtDepositTime {
@@ -51076,6 +51085,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 水錢資料.
+        /// </summary>
+        public static string txtTipsTranInfo {
+            get {
+                return ResourceManager.GetString("txtTipsTranInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 未存款.
         /// </summary>
         public static string txtTipsTranNotDeposite {
@@ -65746,6 +65764,15 @@ namespace RollsMary.Share.Resources {
         public static string typeTICKETPRICINGLST_Core {
             get {
                 return ResourceManager.GetString("typeTICKETPRICINGLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 更新水錢資料.
+        /// </summary>
+        public static string typeTIPSTRANDTL_Core {
+            get {
+                return ResourceManager.GetString("typeTIPSTRANDTL_Core", resourceCulture);
             }
         }
         

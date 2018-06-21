@@ -150,6 +150,9 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetUsr_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.SetTipsTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\VIPService.wsdl" />
     <None Include="Service References\VIPService\VIPService.xsd">
       <SubType>Designer</SubType>

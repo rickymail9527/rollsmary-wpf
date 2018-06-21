@@ -74,7 +74,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             if (pRt == null) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
-                _rp.wMessage = "No Data";
+                _rp.wMessage = "No Input Data";
+                return Json(_rp);
+            }
+
+            if (pRt.pLocation == null || pRt.pCurrencyCode == null || pRt.pAmount == 0 || pRt.pPaymentMethod == null ||
+                pRt.pPaymentMethod == null || pRt.pManagerRemark == null || pRt.pManagerUsrId == 0 || pRt.pUpdUsrId == 0 ) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = "Please fill in the required fields";
                 return Json(_rp);
             }
 
@@ -92,26 +100,28 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             //agentList
             List<GetTipsTranDtlResult> AgentList = new List<GetTipsTranDtlResult>();
-            foreach (AgentLstDataModel AgentCodeIn in pRt.pAgentList) {
-                GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
-                    RowID = 0,
-                    // wTipsTranRowID = pRt.pRowID,
-                    wType = "AGENT",
-                    wAgentCodeIn = AgentCodeIn.wAgentCodeIn.ToString(),
-                };
-                AgentList.Add(TipsTranDtl);
+            if (pRt.pAgentList != null) {
+                foreach (AgentLstDataModel AgentCodeIn in pRt.pAgentList) {
+                    GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
+                        RowID = 0,
+                        wType = "AGENT",
+                        wAgentCodeIn = AgentCodeIn.wAgentCodeIn.ToString(),
+                    };
+                    AgentList.Add(TipsTranDtl);
+                }
             }
 
             //Staff List
             List<GetTipsTranDtlResult> StaffList = new List<GetTipsTranDtlResult>();
-            foreach (StaffLstDataModel StaffAgentCodeIn in pRt.pStaffList) {
-                GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
-                    RowID = 0,
-                    // wTipsTranRowID = pRt.pRowID,
-                    wType = "STAFF",
-                    wUsrRID = StaffAgentCodeIn.wUsrID
-                };
-                StaffList.Add(TipsTranDtl);
+            if (pRt.pStaffList != null) {
+                foreach (StaffLstDataModel StaffAgentCodeIn in pRt.pStaffList) {
+                    GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
+                        RowID = 0,
+                        wType = "STAFF",
+                        wUsrRID = StaffAgentCodeIn.wUsrID
+                    };
+                    StaffList.Add(TipsTranDtl);
+                }
             }
 
 
@@ -130,7 +140,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 _rp.wCode = 999;
                                 _rp.wSuccess = false;
                                 _rp.wMessage = "Row ID not found";
-                                return Json(_rp); ;
+                                return Json(_rp);
                             }
 
 
@@ -283,6 +293,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return Json(_rp);
             }
 
+            if (pRt.pRowID == 0 || pRt.pRefInvoiceNo == null || pRt.pRefCurrencyCode == null || pRt.pRefAmount == 0 || pRt.pDepositorRemark == null ||
+                pRt.pDepositorUsrId == 0 || pRt.pUpdUsrId == 0) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = "Please fill in the required fields";
+                return Json(_rp);
+            }
+
+
             int? errorCode = 0;
             string errorMsg = "";
 
@@ -341,7 +360,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             GetTipsTranFilterRp _rp = new GetTipsTranFilterRp();
             _rp.wResult = new List<GetTipsTranFilterDataModel>();
 
-            if (pRt.pUsrID == null || pRt.pFromDate == null || pRt.pToDate == null) {
+            if (pRt.pUsrID == null || pRt.pFromDate == DateTime.MinValue || pRt.pToDate == DateTime.MinValue) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
                 _rp.wMessage = "usrId/fromDate/toDate cannnot be null";

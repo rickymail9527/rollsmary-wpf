@@ -2199,6 +2199,7 @@
     <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletTranListRt.cs" />
     <Compile Include="RequestModels\Telebet\SetProcessTelebetAgentWalletTranRt.cs" />
     <Compile Include="RequestModels\Telebet\SetTelebetAgentWalletCashoutRt.cs" />
+    <Compile Include="RequestModels\VIP\SetTipsTranRt.cs" />
     <Compile Include="RequestModels\VIP\GetUsr_ByRowID.cs" />
     <Compile Include="RequestModels\VIP\GetAgent_ByKeyRt.cs" />
     <Compile Include="RequestModels\VIP\GetTipsTranFilterRt.cs" />

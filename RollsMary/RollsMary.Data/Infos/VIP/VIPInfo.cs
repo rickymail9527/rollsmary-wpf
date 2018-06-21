@@ -4,12 +4,14 @@ using RollsMary.Data.DataContext.VIPContext;
 using RollsMary.Data.RequestModels.VIP;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Transactions;
 using System.Web;
 using System.Windows;
 using System.Xml;
@@ -34,10 +36,18 @@ namespace RollsMary.Data.Infos.VIP {
                         rtnData.wVisibleToolTipsAgentLst = Visibility.Collapsed;
                         rtnData.wVisibleToolTipsUsrLst = Visibility.Collapsed;
 
+                       // rtnData.wStatus_display = TipsTranOptLst.OptionsAll.Where(a => a.Key == rtnData.wStatus).Select(a => a.Title).FirstOrDefault();
+                      //  rtnData.wPaymentMethod_display = PaymentMethodOptLst.OptionsAll.Where(a => a.Key == rtnData.wPaymentMethod).Select(a => a.Title).FirstOrDefault();
+
+
+
+                        //handle agent list
                         if (!string.IsNullOrEmpty(rtnData.wAgentLst)) {
                             List<string> AgentLst = rtnData.wAgentLst.Split(',').ToList();
                             rtnData.wAgentLstData = new List<GetTipsTranFilterAgentLst>();
                             rtnData.wAgentLst_Display = new List<string>();
+                            rtnData.wAgentLst_Display_ToolTips_Count = AgentLst.Count - 1;
+
                             foreach (string agentCodeIn in AgentLst) {
                                 GetAgent_ByKeyResult agentdata = _dc.GetAgent_ByKey(agentCodeIn).FirstOrDefault();
                                 if (agentdata != null) {
@@ -50,21 +60,21 @@ namespace RollsMary.Data.Infos.VIP {
                                     rtnData.wAgentLst_Display.Add(agentdata.wAgentCode + " | " + agentdata.wCName);
                                 }
                             }
+                            if (rtnData.wAgentLst_Display.Count() > 1) {
+                                foreach (string AgentLstString in rtnData.wAgentLst_Display.Skip(1)) {
+                                    rtnData.wAgentLst_Display_ToolTips += AgentLstString + Environment.NewLine;
+                                }
+                                rtnData.wVisibleToolTipsAgentLst = Visibility.Visible;
+                            } else rtnData.wVisibleToolTipsAgentLst = Visibility.Collapsed;
                         }
-                        if (rtnData.wAgentLst_Display.Count() > 1) {
-                            foreach (string AgentLstString in rtnData.wAgentLst_Display.Skip(1)) {
-                                rtnData.wAgentLst_Display_ToolTips += AgentLstString + Environment.NewLine;
-                            }
-                            rtnData.wVisibleToolTipsAgentLst = Visibility.Visible;
-                        }
-                        else rtnData.wVisibleToolTipsAgentLst = Visibility.Collapsed;
-
-
-
+                     
+                        //handle user list
                         if (!string.IsNullOrEmpty(rtnData.wUserLst)) {
                             List<string> usrLst = rtnData.wUserLst.Split(',').ToList();
                             rtnData.wUsrLstData = new List<GetTipsTranFilterUsrLst>();
                             rtnData.wUsrLst_Display = new List<string>();
+                            rtnData.wUsrLst_Display_ToolTips_Count = usrLst.Count - 1;
+
                             foreach (string usrRowID in usrLst) {
                                 GetUsr_ByRowIDResult usrData = _dc.GetUsr_ByRowID(Int32.Parse(usrRowID)).FirstOrDefault();
                                 if (usrData != null) {
@@ -129,6 +139,202 @@ namespace RollsMary.Data.Infos.VIP {
                 throw new Exception(_ex.Message);
             }
         }
+
+
+        public SetTipsTranResult SetTipsTran(SetTipsTranRt pRt, bool DepositMode, ref string pMsg) {
+
+            List<SetTipsTranResult> _rtnList = new List<SetTipsTranResult>();
+
+            SetTipsTranResult _rtn_TipsTran = null;
+            SetTipsTranDtlResult _rtn_TipsTranDtl = null;
+            XElement pXML = null;
+            string _pXMLStr = "";
+            char InsertUpdate_Mode = 'I';
+            int? errorCode = 0;
+            string errorMsg = "";
+
+            try {
+                List<GetTipsTranResult> TipsTranLst = new List<GetTipsTranResult>();
+
+                //agentList
+                List<GetTipsTranDtlResult> AgentList = new List<GetTipsTranDtlResult>();
+                foreach (AgentLstDataModel AgentCodeIn in pRt.pAgentList) {
+                    GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
+                        RowID = 0,
+                        // wTipsTranRowID = pRt.pRowID,
+                        wType = "AGENT",
+                        wAgentCodeIn = AgentCodeIn.wAgentCodeIn.ToString(),
+                    };
+                    AgentList.Add(TipsTranDtl);
+                }
+
+                //Staff List
+                List<GetTipsTranDtlResult> StaffList = new List<GetTipsTranDtlResult>();
+                foreach (StaffLstDataModel StaffAgentCodeIn in pRt.pStaffList) {
+                    GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
+                        RowID = 0,
+                        // wTipsTranRowID = pRt.pRowID,
+                        wType = "STAFF",
+                        wUsrRID = StaffAgentCodeIn.wUsrID
+                    };
+                    StaffList.Add(TipsTranDtl);
+                }
+
+                using (TransactionScope trans = new TransactionScope()) {
+                    using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                        if (pRt.pRowID != null) {
+                            //update
+                            InsertUpdate_Mode = 'U';
+
+                            //update data
+                            GetTipsTranResult TipsTran = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'A').FirstOrDefault();
+
+                            if (TipsTran == null) {
+                                throw new Exception("Row ID not found");
+                            }
+
+
+                            TipsTran.wRegion = pRt.pLocation;
+                            TipsTran.wCurrCode_Org = pRt.pCurrencyCode;
+                            TipsTran.wAmount_Org = pRt.pAmount;
+                            TipsTran.wPayMethod = pRt.pPaymentMethod;
+                            TipsTran.wRemark_Org = pRt.pManagerRemark;
+                            TipsTran.wUpdBy = pRt.pUpdUsrId;
+                            TipsTran.wUpdDt = DateTime.Now;
+                            TipsTran.wStatus = pRt.pStatus;
+                            if (DepositMode) {
+                                TipsTran.wRefNo = pRt.pRefInvoiceNo;
+                                TipsTran.wCurrCode = pRt.pRefCurrencyCode;
+                                TipsTran.wAmount = pRt.pRefAmount;
+                                TipsTran.wRemark = pRt.pDepositorRemark;
+                                TipsTran.wTranDateTime = DateTime.Now;
+                                TipsTran.wTranBy = pRt.pDepositorUsrId;
+                                TipsTran.wUpdBy = pRt.pUpdUsrId;
+                                TipsTran.wUpdDt = DateTime.Now;
+                                TipsTran.wStatus = pRt.pStatus;
+                            }
+
+                            //Update TipsTran table
+                            TipsTranLst.Add(TipsTran);
+                            _pXMLStr = Transform.ToXML(TipsTranLst).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _rtn_TipsTran = _dc.SetTipsTran(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                            if (errorCode != 0) throw new Exception(errorMsg);
+
+                            //Update TipsTranDtl table -  Agent
+                            if (AgentList != null) {
+                                if (AgentList.Count > 0) {
+                                    foreach (GetTipsTranDtlResult agent in AgentList) {
+                                        agent.wTipsTranRowID = pRt.pRowID;
+                                    }
+                                    _pXMLStr = Transform.ToXML(AgentList).InnerXml;
+                                    pXML = XElement.Parse(_pXMLStr);
+                                    _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                                } else {
+                                    //clear agent list
+                                    AgentList.Add(new GetTipsTranDtlResult() {
+                                        wTipsTranRowID = pRt.pRowID
+                                    });
+                                    _pXMLStr = Transform.ToXML(AgentList).InnerXml;
+                                    pXML = XElement.Parse(_pXMLStr);
+                                    _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, 'D', ref errorCode, ref errorMsg).FirstOrDefault();
+                                }
+                                if (errorCode != 0) throw new Exception(errorMsg);
+                            }
+
+                            //Update TipsTranDtl table -  Staff
+                            if (StaffList != null) {
+                                if (StaffList.Count > 0) {
+                                    foreach (GetTipsTranDtlResult staff in StaffList) {
+                                        staff.wTipsTranRowID = pRt.pRowID;
+                                    }
+                                    _pXMLStr = Transform.ToXML(StaffList).InnerXml;
+                                    pXML = XElement.Parse(_pXMLStr);
+                                    _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                                } else {
+                                    StaffList.Add(new GetTipsTranDtlResult() {
+                                        wTipsTranRowID = pRt.pRowID
+                                    });
+                                    _pXMLStr = Transform.ToXML(StaffList).InnerXml;
+                                    pXML = XElement.Parse(_pXMLStr);
+                                    _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, 'D', ref errorCode, ref errorMsg).FirstOrDefault();
+                                }
+                                if (errorCode != 0) throw new Exception(errorMsg);
+                            }
+                           // _rp.wResult.wRowid = _rtn_TipsTran.RowID.GetValueOrDefault();
+                            trans.Complete();
+                            return _rtn_TipsTran;
+                        } else {
+                            //insert
+                            InsertUpdate_Mode = 'I';
+
+                            //insert data
+                            GetTipsTranResult TipsTran = new GetTipsTranResult() {
+                                RowID = 0,
+                                wRegion = pRt.pLocation,
+                                wCompNo = 0, //no use empty
+                                wCageCodeIn = "", //no use empty
+                                wDate = DateTime.Now,
+                                wShift = ' ', //no use empty
+                                wCurDateTime = DateTime.Now,
+                                wCrtBy = pRt.pManagerUsrId,
+                                wCurrCode_Org = pRt.pCurrencyCode,
+                                wAmount_Org = pRt.pAmount,
+                                wPayMethod = pRt.pPaymentMethod,
+                                wRemark_Org = pRt.pManagerRemark,
+                                wRefNo = string.Empty,
+                                wCurrCode = string.Empty,
+                                wAmount = 0,
+                                wRemark = string.Empty,
+                                wTranDateTime = null,
+                                wTranBy = null,
+                                wUpdBy = pRt.pUpdUsrId,
+                                wUpdDt = DateTime.Now,
+                                wStatus = pRt.pStatus
+                            };
+
+                            //insert TipsTran table
+                            TipsTranLst.Add(TipsTran);
+                            _pXMLStr = Transform.ToXML(TipsTranLst).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _rtn_TipsTran = _dc.SetTipsTran(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                            if (errorCode != 0) throw new Exception(errorMsg);
+
+                            //agentList
+                            if (AgentList != null) {
+                                foreach (GetTipsTranDtlResult agent in AgentList) {
+                                    agent.wTipsTranRowID = _rtn_TipsTran.RowID;
+                                }
+                                _pXMLStr = Transform.ToXML(AgentList).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+                                _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                                if (errorCode != 0) throw new Exception(errorMsg);
+                            }
+
+                            //Staff List
+                            if (StaffList != null) {
+                                foreach (GetTipsTranDtlResult staff in StaffList) {
+                                    staff.wTipsTranRowID = _rtn_TipsTran.RowID;
+                                }
+                                _pXMLStr = Transform.ToXML(StaffList).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+                                _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                                if (errorCode != 0) throw new Exception(errorMsg);
+                            }
+
+                           // _rp.wResult.wRowid = _rtn_TipsTran.RowID.GetValueOrDefault();
+                            trans.Complete();
+                            return _rtn_TipsTran;
+                        }
+                    }
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTipsTran", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
 
 

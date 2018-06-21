@@ -30,6 +30,15 @@ namespace RollsMary.Data.DataContext.VIPContext {
             set { _wVisibleToolTipsAgentLst = value; }
         }
 
+
+        public string wStatus_display { get; set; }
+        public string wPaymentMethod_display { get; set; }
+
+        public int wAgentLst_Display_ToolTips_Count { get; set; }
+        public int wUsrLst_Display_ToolTips_Count { get; set; }
+
+        public string wAgentLst_Display_ToolTips_Count_display { get; set; }
+        public string wUsrLst_Display_ToolTips_Count_display { get; set; }
     }
 
 

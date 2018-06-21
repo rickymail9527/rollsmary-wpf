@@ -20,8 +20,6 @@
             TargetType="DataGridColumnHeader">
             <Setter Property="FontSize" Value="18" />
             <Setter Property="Height" Value="30" />
-
-
         </Style>
 
         <Style
@@ -30,8 +28,6 @@
             TargetType="DataGridColumnHeader">
             <Setter Property="FontSize" Value="18" />
             <Setter Property="Height" Value="30" />
-
-
         </Style>
 
 
@@ -93,6 +89,25 @@
 
         </Style>
 
+        <Style x:Key="TypeCircleStyle" TargetType="Border" >
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="10,5,10,5"/>
+            <Setter Property="Background" Value="#68c2f9"/>
+
+        </Style>
+
+        <Style x:Key="TypeTextStyle" TargetType="TextBlock">
+            <!--<Setter Property="TextWrapping" Value="Wrap"/>-->
+            <Setter Property="FontSize" Value="9" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+
+        </Style>
+
+
 
 
     </local:BaseCore.Resources>
@@ -106,7 +121,7 @@
                             Margin="10,0,40,0"
                             Style="{StaticResource TextStyle_CRMDashboardListHeader}"
                             Text="{Binding Title}" />
-                        <Button
+                        <!--<Button
                             Margin="10,0,10,0"
                             Command="{Binding VisSearchPanelCommand}"
                             DockPanel.Dock="Right"
@@ -119,7 +134,7 @@
                                 Style="{StaticResource ButtonStyle_ListView_AddNew}"
                                 ToolTip="{x:Static lang:Lang.txtCreateTipsTran}"
                                 
-                                />
+                                />-->
 
                     </DockPanel>
                 </Border>
@@ -154,7 +169,7 @@
                             GridLinesVisibility="None"
                             IsReadOnly="True"
                             ItemContainerStyle="{StaticResource DataGridRow_MD_Local}"
-                            ItemsSource="{Binding DataSet_TipsTran}"
+                            ItemsSource="{Binding DataSet_TipsTran_Display}"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                             ScrollViewer.VerticalScrollBarVisibility="Disabled"
                             SelectedItem="{Binding Path=DataContext.SelectedDataSetAgent, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Mode=TwoWay}"
@@ -163,15 +178,32 @@
 
                             <DataGrid.Columns>
 
-                                <DataGridTextColumn Binding="{Binding wStatus}" Header="{x:Static lang:Lang.txtStatus}">
-                                    <DataGridTextColumn.HeaderStyle>
-                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
-                                            <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                            <Setter Property="CommandParameter" Value="wStatus" />
-                                        </Style>
-
-                                    </DataGridTextColumn.HeaderStyle>
-                                </DataGridTextColumn>
+                                <DataGridTemplateColumn Header="{x:Static lang:Lang.txtStatus}" Width="100" >
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <WrapPanel>
+                                                    <WrapPanel.Resources>
+                                                        <Style BasedOn="{StaticResource BorderStyle_Tag}" TargetType="Border">
+                                                            <Setter Property="BorderThickness" Value="1" />
+                                                            <Setter Property="CornerRadius" Value="3" />
+                                                            <Setter Property="Padding" Value="3" />
+                                                            <Setter Property="Margin" Value="2,0" />
+                                                        </Style>
+                                                    </WrapPanel.Resources>
+                                                    <Border>
+                                                        <Border.Background>
+                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                <GradientStop Offset="0.5" Color="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TipsTranOptLst.Options_Color}}" />
+                                                            </LinearGradientBrush>
+                                                        </Border.Background>
+                                                        <TextBlock Foreground="#FFFFFF" Text="{Binding wStatus_display}" />
+                                                    </Border>
+                                                </WrapPanel>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
 
                                 <DataGridTextColumn Binding="{Binding wRefNo}" Header="{x:Static lang:Lang.wReceiptNo}">
                                     <DataGridTextColumn.HeaderStyle>
@@ -187,7 +219,7 @@
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="{Binding wAgentLst_Display[0]}"  />
-                                                <ToggleButton
+                                                <!--<ToggleButton
                                                     Style="{StaticResource ButtonStyle_ListView_Bell}"
                                                     ToolTip="{Binding wAgentLst_Display_ToolTips}" Visibility="{Binding wVisibleToolTipAgentLst}">
                                                     <ToggleButton.Resources>
@@ -196,8 +228,23 @@
                                                             <Setter Property="Foreground" Value="#6daded" />
                                                         </Style>
                                                     </ToggleButton.Resources>
-                                                </ToggleButton>
+                                                </ToggleButton>-->
 
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" Margin="10,5,10,5" Visibility="{Binding wVisibleToolTipsAgentLst}" >
+                                                <Border VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}" Background="#4A90E2" ToolTip="{Binding wAgentLst_Display_ToolTips}" >
+                                                    <Border.Effect>
+                                                        <DropShadowEffect />
+                                                    </Border.Effect>
+                                                    <TextBlock  Text="{Binding wAgentLst_Display_ToolTips_Count_display}" Style="{StaticResource TypeTextStyle}" Width="10" />
+                                                </Border>
                                             </StackPanel>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
@@ -209,7 +256,7 @@
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal" >
                                                 <TextBlock Text="{Binding wUsrLst_Display[0]}" />
-                                                <ToggleButton
+                                                <!--<ToggleButton
                                                     Style="{StaticResource ButtonStyle_ListView_Bell}"
                                                     ToolTip="{Binding wUsrLst_Display_ToolTips}" Visibility="{Binding wVisibleToolTipUsrLst}">
                                                     <ToggleButton.Resources>
@@ -219,13 +266,31 @@
 
                                                         </Style>
                                                     </ToggleButton.Resources>
-                                                </ToggleButton>
+                                                </ToggleButton>-->
                                             </StackPanel>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                
-                                <DataGridTextColumn Binding="{Binding wPaymentMethod}" Header="{x:Static lang:Lang.txtPaymentMethod}">
+
+
+                                <DataGridTemplateColumn>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" Margin="10,5,10,5" Visibility="{Binding wVisibleToolTipsUsrLst}">
+                                                <Border VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}" Background="#4A90E2" ToolTip="{Binding wUsrLst_Display_ToolTips}" >
+                                                    <Border.Effect>
+                                                        <DropShadowEffect />
+                                                    </Border.Effect>
+                                                    <TextBlock  Text="{Binding wUsrLst_Display_ToolTips_Count_display}" Style="{StaticResource TypeTextStyle}" Width="10" />
+                                                </Border>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+
+
+                                <DataGridTextColumn Binding="{Binding wPaymentMethod_display}" Header="{x:Static lang:Lang.txtPaymentMethod}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -244,7 +309,7 @@
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
 
-                                <DataGridTextColumn Binding="{Binding wAmount_Org}" Header="{x:Static lang:Lang.wTotIOULoanAmount}">
+                                <DataGridTextColumn Binding="{Binding wAmount_Org, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" Header="{x:Static lang:Lang.wTotIOULoanAmount}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -271,7 +336,7 @@
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
 
-                                <DataGridTextColumn Binding="{Binding wCurDateTime}" Header="{x:Static lang:Lang.txtQueryCrtDt}">
+                                <DataGridTextColumn Binding="{Binding wCurDateTime , StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryCrtDt}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -280,7 +345,7 @@
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
 
-                                <DataGridTextColumn Binding="{Binding wUpdDt}" Header="{x:Static lang:Lang.txtLastUpdateDate}">
+                                <DataGridTextColumn Binding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtLastUpdateDate}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -308,17 +373,8 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-
-                              
-                                
-
-
                             </DataGrid.Columns>
-
-
                         </DataGrid>
-
-
                         <Border Style="{StaticResource CRMDashboardBorderStyle_Footer}">
                             <uc:UcPagerView
                                 x:Name="pvSysTable"

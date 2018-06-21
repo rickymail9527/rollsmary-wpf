@@ -25,7 +25,7 @@ namespace RollsMary.VIP.ViewModel {
 
             base.Cleanup();
 
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<TipsTranLstViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<TipsTranDtlViewModel>(TypeKey);
             //  GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<ChartDisplayModelMessage>(this, OnCreatePageFromChart);
         }
 
@@ -33,10 +33,36 @@ namespace RollsMary.VIP.ViewModel {
             __repository = pRepository;
         }
 
+        public override bool Before_SaveCommand() {
+            return base.Before_SaveCommand();
+        }
+
+        public override void Run_SaveCommand() {
+            Save_Data();
+            base.Run_SaveCommand();
+        }
+
+        public override void Run_DelCommand() {
+            Del_Data();
+            base.Run_DelCommand();
+        }
+
         #region "private properties"
         private IVipRepository __repository;
 
         #endregion "private properties"
+
+        private GetTipsTranFilterResult _DataSet_TipsTran_Original;
+        public GetTipsTranFilterResult DataSet_TipsTran_Original {
+            get {
+                if (_DataSet_TipsTran_Original == null) _DataSet_TipsTran_Original = new GetTipsTranFilterResult();
+                return _DataSet_TipsTran_Original;
+            }
+            set {
+                if (_DataSet_TipsTran_Original == null) _DataSet_TipsTran_Original = new GetTipsTranFilterResult();
+                Set(() => DataSet_TipsTran_Original, ref _DataSet_TipsTran_Original, value);
+            }
+        }
 
         private GetTipsTranFilterResult _DataSet_TipsTran;
         public GetTipsTranFilterResult DataSet_TipsTran {
@@ -77,6 +103,15 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
+        private bool _EditMode = false;
+        public bool EditMode {
+            get { return _EditMode; }
+            set {
+                Set(() => EditMode, ref _EditMode, value);
+                RaisePropertyChanged("EditMode");
+
+            }
+        }
 
 
 
@@ -103,6 +138,32 @@ namespace RollsMary.VIP.ViewModel {
             }
             set {
                 Set(() => UcStaffVM, ref _UcStaffVM, value);
+            }
+        }
+
+        private UcStaffViewModel _UcStaffVMDepositor;
+        public UcStaffViewModel UcStaffVMDepositor {
+            get {
+                if (_UcStaffVMDepositor == null) {
+                    _UcStaffVMDepositor = new UcStaffViewModel();
+                }
+                return _UcStaffVMDepositor;
+            }
+            set {
+                Set(() => UcStaffVMDepositor, ref _UcStaffVMDepositor, value);
+            }
+        }
+
+        private UcStaffViewModel _UcStaffVMManager;
+        public UcStaffViewModel UcStaffVMManager {
+            get {
+                if (_UcStaffVMManager == null) {
+                    _UcStaffVMManager = new UcStaffViewModel();
+                }
+                return _UcStaffVMManager;
+            }
+            set {
+                Set(() => UcStaffVMManager, ref _UcStaffVMManager, value);
             }
         }
 
@@ -150,9 +211,6 @@ namespace RollsMary.VIP.ViewModel {
         }
 
 
-
-
-
         #region "public function"
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.TIPSTRANDTL;
@@ -170,101 +228,161 @@ namespace RollsMary.VIP.ViewModel {
                     wCurDateTime = DateTime.Now,
                     wUpdDt = DateTime.Now
                 };
+                EditMode = false;
             } else if (ParamIn.bActionType == ActionType.UPDATE) {
-                if(ParamIn.bData is GetTipsTranFilterResult) {
+                if (ParamIn.bData is GetTipsTranFilterResult) {
                     DataSet_TipsTran = ParamIn.bData as GetTipsTranFilterResult;
+                    DataSet_TipsTran_Original = ParamIn.bData as GetTipsTranFilterResult;
 
-                    if(DataSet_TipsTran.wAgentLstData != null)
-                    foreach(GetTipsTranFilterAgentLst data in DataSet_TipsTran.wAgentLstData) {
-                        GetAgentByAgentCode_UserControlResult converted = new GetAgentByAgentCode_UserControlResult() {
-                            wAgentCodeIn = data.wAgentCodeIn,
-                            wAgentCode = data.wAgentCode,
-                            wCName = data.wCName
-                        };
-                        DataSet_TipsTranAgentLst.Add(converted);
-                    }
+                    if (DataSet_TipsTran.wAgentLstData != null)
+                        foreach (GetTipsTranFilterAgentLst data in DataSet_TipsTran.wAgentLstData) {
+                            GetAgentByAgentCode_UserControlResult converted = new GetAgentByAgentCode_UserControlResult() {
+                                wAgentCodeIn = data.wAgentCodeIn,
+                                wAgentCode = data.wAgentCode,
+                                wCName = data.wCName
+                            };
+                            DataSet_TipsTranAgentLst.Add(converted);
+                        }
 
                     if (DataSet_TipsTran.wUsrLstData != null)
                         foreach (GetTipsTranFilterUsrLst data in DataSet_TipsTran.wUsrLstData) {
-                        GetUsrResult converted = new GetUsrResult() {
-                            RowID =  data.wRowID,
-                            wCName = data.wCName,
-                            wName = data.wName,
-                            wTitle = data.wTitle
-                           
-                        };
-                        DataSet_TipsTranUserLst.Add(converted);
-                    }
+                            GetUsrResult converted = new GetUsrResult() {
+                                RowID = data.wRowID,
+                                wCName = data.wCName,
+                                wName = data.wName,
+                                wTitle = data.wTitle
 
-
+                            };
+                            DataSet_TipsTranUserLst.Add(converted);
+                        }
                 }
+                EditMode = true;
+
+                UcStaffVMDepositor.wDepositor = DataSet_TipsTran.wTranByCName;
+                UcStaffVMDepositor.wUsrRid = DataSet_TipsTran.wTranByUsrID;
+
+                UcStaffVMManager.wDepositor = DataSet_TipsTran.wCrtByCName;
+                UcStaffVMManager.wUsrRid = DataSet_TipsTran.wCrtByUsrID;
+
+                // RaisePropertyChanged("UcStaffVMDepositor");
             }
 
-           // LoadData();
+            // LoadData();
             base.Preload();
         }
 
-
-
         public override void Run_SearchCommand() {
-          //  LoadData(true);
+            //  LoadData(true);
             base.Run_SearchCommand();
         }
         #endregion
 
         #region "private function"
-        //private async void LoadData(bool isSearch = false) {
+        private void Save_Data(bool deleteMode = false) {
+            try {
+                IsBusy = true;
+                SetTipsTranRp _rp = null;
+                SetTipsTranRt _rt = null;
+                //validation
+                if (!deleteMode) //delete mode skip validation
+                    if (
+                        (string.IsNullOrEmpty(DataSet_TipsTran.wRegion)
+                        || string.IsNullOrEmpty(DataSet_TipsTran.wCurrCode_Org)
+                        || DataSet_TipsTran.wAmount_Org == 0
+                        || string.IsNullOrEmpty(DataSet_TipsTran.wPaymentMethod))
+                        ) {
+                        ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
+                        return;
+                    }
 
-        //    try {
-        //        IsBusy = true;
+                //   if (ParamIn.bActionType == ActionType.INSERT) 
+                DataSet_TipsTran.wCrtBy = UpdateUserRid ?? 0;
+                //  else if (ParamIn.bActionType == ActionType.UPDATE) 
+                DataSet_TipsTran.wUpdBy = UpdateUserRid ?? 0;
 
-        //        GetTipsTranFilterRt _rt = new GetTipsTranFilterRt() {
-        //            wYearMth = null,
-        //            wRefNo = null,
-        //            wRegion = null,
-        //            wTipsTranAgentID = 0,
-        //            wTipsTranUsrID = 0,
-        //            wStatus = null
-        //        };
-        //        //if (isSearch) {
-        //        //    string search_YearMth = string.IsNullOrEmpty(_spvm.UcDateVM.wYearMth) ? null : _spvm.UcDateVM.wYearMth;
-        //        //    //string search_RefNo = string.IsNullOrEmpty(_spvm.wText2) ? null : _spvm.UcDateVM.wYearMth;
-        //        //    string search_RefNo = string.IsNullOrEmpty(_spvm.wText2) ? null : _spvm.wText2;
-        //        //    string search_Region = string.IsNullOrEmpty(_spvm.UcList2VM.SelectedValue) ? null : _spvm.UcList2VM.SelectedValue;
-        //        //    string search_AgentID = string.IsNullOrEmpty(_spvm.UcAgentCodeVM.wAgentCodeIn) ? "0" : _spvm.UcAgentCodeVM.wAgentCodeIn;
-        //        //    string search_UserID = string.IsNullOrEmpty(_spvm.UcStaffVM.wUsrRid) ? "0" : _spvm.UcStaffVM.wUsrRid;
-        //        //    string search_Status = string.IsNullOrEmpty(_spvm.UcList1VM.SelectedValue) ? null : _spvm.UcList1VM.SelectedValue;
+                List<AgentLstDataModel> AgentLst = new List<AgentLstDataModel>();
+                List<StaffLstDataModel> StaffLst = new List<StaffLstDataModel>();
 
-        //        //    _rt.wYearMth = search_YearMth;
-        //        //    _rt.wRefNo = search_RefNo;
-        //        //    _rt.wRegion = search_Region;
-        //        //    _rt.wTipsTranAgentID = Int32.Parse(search_AgentID);
-        //        //    _rt.wTipsTranUsrID = Int32.Parse(search_UserID);
-        //        //    _rt.wStatus = search_Status;
-        //        //}
+                if (DataSet_TipsTranAgentLst != null)
+                    foreach (GetAgentByAgentCode_UserControlResult agent in DataSet_TipsTranAgentLst) {
+                        AgentLstDataModel AgentLstData = new AgentLstDataModel() {
+                            wAgentCodeIn = Convert.ToInt64(agent.wAgentCodeIn)
+                        };
+                        AgentLst.Add(AgentLstData);
+                    }
+
+                if (DataSet_TipsTranUserLst != null)
+                    foreach (GetUsrResult staff in DataSet_TipsTranUserLst) {
+                        StaffLstDataModel StaffLstData = new StaffLstDataModel() {
+                            wUsrID = staff.RowID
+                        };
+                        StaffLst.Add(StaffLstData);
+                    }
 
 
+                _rt = new SetTipsTranRt() {
+                    // pAgentCodeIn = DataSet_TipsTran.agent
+                    pRowID = LongToNull(DataSet_TipsTran.RowID),
+                    pLocation = DataSet_TipsTran.wRegion,
+                    pAgentList = AgentLst.ToArray(),
+                    pStaffList = StaffLst.ToArray(),
+                    pCurrencyCode = DataSet_TipsTran.wCurrCode_Org,
+                    pAmount = DataSet_TipsTran.wAmount_Org,
+                    pPaymentMethod = DataSet_TipsTran.wPaymentMethod,
+                    pManagerRemark = DataSet_TipsTran.wRemark_Org,
+                    pManagerUsrId = UcStaffVMManager.wRowId,
+                    pUpdUsrId = DataSet_TipsTran.wUpdBy,
+                    pStatus = 'O'
+                };
 
-        //        GetTipsTranFilterRp _rp = await __repository.GetTipsTranFilter(_rt);
-        //        if (_rp.msg == "OK") {
-        //            if (_rp.wRecordCount > 0) {
-        //                DataSet_TipsTran = new ObservableCollection<GetTipsTranFilterResult>(_rp.wLst);
-        //            } else {
-        //                if (DataSet_TipsTran != null) {
-        //                    DataSet_TipsTran.Clear();
-        //                }
-        //                ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-        //            }
-        //        } else {
-        //            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-        //        }
-        //    } catch (Exception ex) {
-        //        ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-        //    } finally {
-        //        IsBusy = false;
-        //    }
 
-        //}
+                if (EditMode) {
+                    //validaton
+                    if (DataSet_TipsTran.wStatus == 'C' && !deleteMode) {
+                        if (string.IsNullOrEmpty(DataSet_TipsTran.wRefNo)
+                            || string.IsNullOrEmpty(DataSet_TipsTran.wCurrCode)
+                            || DataSet_TipsTran.wAmount == 0
+                            || string.IsNullOrEmpty(DataSet_TipsTran.wRemark)
+                            ) {
+                            ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
+                            return;
+                        }
+                    }
+
+                    _rt.pRefInvoiceNo = DataSet_TipsTran.wRefNo;
+                    _rt.pRefCurrencyCode = DataSet_TipsTran.wCurrCode;
+                    _rt.pRefAmount = DataSet_TipsTran.wAmount;
+                    _rt.pDepositorRemark = DataSet_TipsTran.wRemark;
+                    _rt.pDepositorUsrId = UcStaffVMDepositor.wRowId;
+
+                }
+
+                _rt.pStatus = deleteMode ? 'D' : DataSet_TipsTran.wStatus;
+                _rp = __repository.SetTipsTran(_rt, EditMode);
+
+                if (_rp.msg == "OK") {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    base.Run_CloseCommand();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        private void Del_Data() {
+            Save_Data(true);
+        }
+
+        private long? LongToNull(long val) {
+            if (val == 0)
+                return null;
+            else
+                return val;
+        }
 
         private void AddTipsTranUsrCommandAction() {
             GetUsrResult selectedUsrRowID = UcStaffVM.UsrData;
@@ -277,7 +395,7 @@ namespace RollsMary.VIP.ViewModel {
         private void AddTipsTranAgentCommandAction() {
             GetAgentByAgentCode_UserControlResult data = UcAgentVM.AgentData;
             if (data != null) {
-                if (DataSet_TipsTranAgentLst.Where(a => a.RowID == data.RowID).Count() == 0)
+                if (DataSet_TipsTranAgentLst.Where(a => a.wAgentCodeIn == data.wAgentCodeIn).Count() == 0)
                     DataSet_TipsTranAgentLst.Add(data);
             }
         }

@@ -52,6 +52,19 @@ namespace RollsMary.VIP.Service {
             return _rtn;
         }
 
+        public SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode = false) {
+            SetTipsTranRp _rtn = new SetTipsTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn =  _client.SetTipsTran(pRt, pDepositMode);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
 
 
     }

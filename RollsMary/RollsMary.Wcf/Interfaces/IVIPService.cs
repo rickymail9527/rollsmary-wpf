@@ -23,6 +23,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetUsr_ByRowID")]
         GetUsr_ByRowIDRp GetUsr_ByRowID(GetUsr_ByRowIDRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTipsTran")]
+        SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode);
 
     }
 }

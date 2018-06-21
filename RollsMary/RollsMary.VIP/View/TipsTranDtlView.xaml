@@ -20,22 +20,66 @@
         <DockPanel.Resources>
             <FrameworkElement x:Key="ProxyElement" DataContext="{Binding}" />
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
+            <Style x:Key="TypeCircleStyle" TargetType="Border">
+                <Setter Property="CornerRadius" Value="50" />
+                <Setter Property="Width" Value="60" />
+                <Setter Property="Height" Value="60" />
+                <Setter Property="Margin" Value="10,5,10,5" />
+                <Setter Property="Background" Value="#68c2f9" />
+
+            </Style>
+
+            <Style x:Key="TypeTextStyle" TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="Wrap" />
+
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+
+            </Style>
+
+            <Style x:Key="TextStyle_Header" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Foreground" Value="#347bcc" />
+                <Setter Property="Margin" Value="10,0,0,0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+
+            <Style x:Key="BorderStyle_Header" TargetType="Border">
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="CornerRadius" Value="0,0,0,0" />
+                <Setter Property="MinHeight" Value="30" />
+                <!--<Setter Property="Background" Value="#2ca4de" />-->
+                <Setter Property="Cursor" Value="Arrow" />
+            </Style>
+
         </DockPanel.Resources>
 
 
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
             <AdornerDecorator>
                 <StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="{x:Static lang:Lang.txtTipsTranInfo}" Style="{StaticResource TextStyle_Label_V2}" FontSize="15" />
+                        <DockPanel DockPanel.Dock="Top">
+                            <Border Margin="0,5,0,5" BorderBrush="#347bcc" BorderThickness="0,0,0,2" />
+                        </DockPanel>
+                    </StackPanel>
+
                     <StackPanel x:Name="LayoutRoot" HorizontalAlignment="Left" 
                       b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" Orientation="Horizontal">
                         <DockPanel DockPanel.Dock="Left">
-
                             <StackPanel Orientation="Vertical">
-                                <StackPanel Orientation="Horizontal">
+                                <StackPanel Orientation="Vertical">
                                     <TextBlock Text="{x:Static lang:Lang.txtAgentAccount}" Style="{StaticResource TextStyle_Label_V2}" />
-                                    <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
-                                    <Button Command="{Binding AddTipsTranAgentCommand}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_AddNew}" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
+                                        <Button Command="{Binding AddTipsTranAgentCommand}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_AddNew}" />
+                                    </StackPanel>
                                 </StackPanel>
                                 <b:ListViewEx x:Name="lvCRMUserList" ItemsSource="{Binding DataSet_TipsTranAgentLst}"
                                   SelectionMode="Multiple" 
@@ -68,16 +112,18 @@
                                     </b:ListViewEx.View>
                                 </b:ListViewEx>
 
-                                <StackPanel>
+                                <StackPanel Orientation="Vertical">
                                     <TextBlock Text="{x:Static lang:Lang.txtUsrAccount}" Style="{StaticResource TextStyle_Label_V2}" />
-                                    <uc:UcStaffView DataContext="{Binding UcStaffVM}" />
-                                    <Button Command="{Binding AddTipsTranUsrCommand}" CommandParameter="{Binding}"  Style="{StaticResource ButtonStyle_ListView_AddNew}" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <uc:UcStaffView DataContext="{Binding UcStaffVM}" />
+                                        <Button Command="{Binding AddTipsTranUsrCommand}" CommandParameter="{Binding}"  Style="{StaticResource ButtonStyle_ListView_AddNew}" />
+                                    </StackPanel>
                                 </StackPanel>
                                 <b:ListViewEx ItemsSource="{Binding DataSet_TipsTranUserLst}"
                                   SelectionMode="Multiple" 
                                   ScrollViewer.VerticalScrollBarVisibility="Visible" 
                                   ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                  VerticalAlignment="Stretch"  BorderThickness="1"
+                                  VerticalAlignment="Stretch" 
                                   Height="200" >
 
                                     <!--<i:Interaction.Triggers>
@@ -108,156 +154,156 @@
                             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" >
 
                                 <StackPanel Orientation="Vertical">
-                                    <Grid Margin="10">
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="50"></RowDefinition>
-                                            <RowDefinition Height="50"></RowDefinition>
-                                            <RowDefinition Height="80"></RowDefinition>
-                                            <RowDefinition Height="50"></RowDefinition>
-                                            <RowDefinition Height="50"></RowDefinition>
-                                            <RowDefinition/>
-                                            <RowDefinition/>
-                                        </Grid.RowDefinitions>
+                                    <Border>
+                                        <Grid Margin="10">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="50"></RowDefinition>
+                                                <RowDefinition Height="50"></RowDefinition>
+                                                <RowDefinition Height="80"></RowDefinition>
+                                                <RowDefinition Height="50"></RowDefinition>
+                                                <RowDefinition Height="50"></RowDefinition>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
 
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="200"/>
-                                            <ColumnDefinition Width="200"/>
-                                        </Grid.ColumnDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="200"/>
+                                                <ColumnDefinition Width="200"/>
+                                                <ColumnDefinition Width="200"/>
+                                            </Grid.ColumnDefinitions>
 
-                                        <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="0">
-                                            <TextBlock Text="{x:Static lang:Lang.wPaymentMethod}" Style="{StaticResource TextStyle_Label_V2}" />
-                                            <ComboBox SelectedValue="{Binding DataSet_TipsTran.wPaymentMethod}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:PaymentMethodOptLst.Options}" Width="150" HorizontalAlignment="Left" />
-                                        </StackPanel>
-
-                                        <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="1" >
-                                            <TextBlock Text="{x:Static lang:Lang.txtQueryRegion}" Style="{StaticResource TextStyle_Label_V2}" />
-                                            <ComboBox SelectedValue="{Binding DataSet_TipsTran.wRegion}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:RegionOptLst.Options}" Width="150" HorizontalAlignment="Left" />
-                                        </StackPanel>
-
-
-                                        <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="0">
-                                            <TextBlock Text="{x:Static lang:Lang.wCurrCode}" Style="{StaticResource TextStyle_Label_V2}" />
-                                            <ComboBox SelectedValue="{Binding DataSet_TipsTran.wCurrCode_Org}" DisplayMemberPath="Title" SelectedValuePath="Title" ItemsSource="{x:Static opt:VIPCurrencyLst.Options}" Width="150" HorizontalAlignment="Left" />
-                                        </StackPanel>
-
-                                        <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="1">
-                                            <TextBlock Text="{x:Static lang:Lang.wTotIOULoanAmount}" Style="{StaticResource TextStyle_Label_V2}" />
-                                            <TextBox Text="{Binding Path=DataSet_TipsTran.wAmount_Org, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
-                                        </StackPanel>
-
-                                        <StackPanel Orientation="Vertical" Grid.Row="2" Grid.Column="0"  Grid.ColumnSpan="2" Margin="0,2">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="{x:Static lang:Lang.txtRemark}" Style="{StaticResource TextStyle_Label_V2}" />
-                                                <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                                            <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="0">
+                                                <TextBlock Text="{x:Static lang:Lang.wPaymentMethod}" Style="{StaticResource TextStyle_Label_V2}" />
+                                                <ComboBox SelectedValue="{Binding DataSet_TipsTran.wPaymentMethod}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:PaymentMethodOptLst.Options}" Width="150" HorizontalAlignment="Left" />
                                             </StackPanel>
 
-                                            <TextBox Text="{Binding Path=DataSet_TipsTran.wRemark_Org, Mode=TwoWay}" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
-                                         BorderBrush="LightGray" Width="550" Margin="0,2,0,0" HorizontalAlignment="Left" Height="50" TextWrapping="Wrap"/>
+                                            <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="1" >
+                                                <TextBlock Text="{x:Static lang:Lang.txtQueryRegion}" Style="{StaticResource TextStyle_Label_V2}" />
+                                                <ComboBox SelectedValue="{Binding DataSet_TipsTran.wRegion}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:RegionOptLst.Options}" Width="150" HorizontalAlignment="Left" />
+                                            </StackPanel>
 
-                                            <!--<TextBlock Text="{Binding Path=SpecifyDinnerData.wRemark, Mode=TwoWay}" BorderBrush="LightGray" Width="550" Margin="0,2,0,0" HorizontalAlignment="Left" Height="60" />-->
-                                        </StackPanel>
 
-                                        <StackPanel Orientation="Vertical" Grid.Row="3" Grid.Column="0">
-                                            <TextBlock Text="{x:Static lang:Lang.txtQueryCrtDt}" Style="{StaticResource TextStyle_Label_V2}" />
-                                            <TextBox Text="{Binding Path=DataSet_TipsTran.wCurDateTime, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="false" />
-                                        </StackPanel>
+                                            <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="0">
+                                                <TextBlock Text="{x:Static lang:Lang.wCurrCode}" Style="{StaticResource TextStyle_Label_V2}" />
+                                                <ComboBox SelectedValue="{Binding DataSet_TipsTran.wCurrCode_Org}" DisplayMemberPath="Title" SelectedValuePath="Title" ItemsSource="{x:Static opt:VIPCurrencyLst.Options}" Width="150" HorizontalAlignment="Left" />
+                                            </StackPanel>
 
-                                        <StackPanel Orientation="Vertical" Grid.Row="3" Grid.Column="1">
-                                            <TextBlock Text="{x:Static lang:Lang.wCreateCName}" Style="{StaticResource TextStyle_Label_V2}" />
-                                            <TextBox Text="{Binding Path=DataSet_TipsTran.wCrtByCName, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="false" />
-                                        </StackPanel>
+                                            <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="1">
+                                                <TextBlock Text="{x:Static lang:Lang.wTotIOULoanAmount}" Style="{StaticResource TextStyle_Label_V2}" />
+                                                <TextBox Text="{Binding Path=DataSet_TipsTran.wAmount_Org, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" BorderBrush="LightGray" Margin="0,2,50,0" Height="25" />
+                                            </StackPanel>
 
-                                        <StackPanel Orientation="Vertical" Grid.Row="4" Grid.Column="0">
-                                            <TextBlock Text="{x:Static lang:Lang.txtLastUpdateDate}" Style="{StaticResource TextStyle_Label_V2}" />
-                                            <TextBox Text="{Binding Path=DataSet_TipsTran.wUpdDt, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="false" />
-                                        </StackPanel>
+                                            <StackPanel Orientation="Vertical" Grid.Row="2" Grid.Column="0"  Grid.ColumnSpan="2" Margin="0,2">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{x:Static lang:Lang.txtRemark}" Style="{StaticResource TextStyle_Label_V2}" />
+                                                    <TextBlock Text=":" Style="{StaticResource TextStyle_Label_V2}" Margin="0,0,0,0"/>
+                                                </StackPanel>
 
-                                        <StackPanel Orientation="Vertical" Grid.Row="4" Grid.Column="1">
-                                            <TextBlock Text="{x:Static lang:Lang.txtLastUpdateUsr}" Style="{StaticResource TextStyle_Label_V2}" />
-                                            <TextBox Text="{Binding Path=DataSet_TipsTran.wUpdByCName, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="false" />
-                                        </StackPanel>
+                                                <TextBox Text="{Binding Path=DataSet_TipsTran.wRemark_Org, Mode=TwoWay}" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                                         BorderBrush="LightGray" Width="350" Margin="0,2,0,0" HorizontalAlignment="Left" Height="50" TextWrapping="Wrap"/>
 
-                                        <StackPanel Orientation="Vertical" Grid.Row="5" Grid.Column="0">
-                                            <TextBlock Text="{x:Static lang:Lang.txtManager}" Style="{StaticResource TextStyle_Label_V2}" />
-                                            <TextBox Text="{Binding Path=DataSet_TipsTran.wTranByCName, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="false" />
-                                        </StackPanel>
+                                                <!--<TextBlock Text="{Binding Path=SpecifyDinnerData.wRemark, Mode=TwoWay}" BorderBrush="LightGray" Width="550" Margin="0,2,0,0" HorizontalAlignment="Left" Height="60" />-->
+                                            </StackPanel>
 
-                                    </Grid>
+                                            <StackPanel Orientation="Vertical" Grid.Row="3" Grid.Column="0">
+                                                <TextBlock Text="{x:Static lang:Lang.txtQueryCrtDt}" Style="{StaticResource TextStyle_Label_V2}" />
+                                                <TextBox Text="{Binding Path=DataSet_TipsTran.wCurDateTime, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="false" />
+                                            </StackPanel>
+
+                                            <StackPanel Orientation="Vertical" Grid.Row="3" Grid.Column="1">
+                                                <TextBlock Text="{x:Static lang:Lang.wCreateCName}" Style="{StaticResource TextStyle_Label_V2}" />
+                                                <TextBox Text="{Binding Path=DataSet_TipsTran.wCrtByCName, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="false" />
+                                            </StackPanel>
+
+                                            <StackPanel Orientation="Vertical" Grid.Row="4" Grid.Column="0">
+                                                <TextBlock Text="{x:Static lang:Lang.txtLastUpdateDate}" Style="{StaticResource TextStyle_Label_V2}" />
+                                                <TextBox Text="{Binding Path=DataSet_TipsTran.wUpdDt, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="false" />
+                                            </StackPanel>
+
+                                            <StackPanel Orientation="Vertical" Grid.Row="4" Grid.Column="1">
+                                                <TextBlock Text="{x:Static lang:Lang.txtLastUpdateUsr}" Style="{StaticResource TextStyle_Label_V2}" />
+                                                <TextBox Text="{Binding Path=DataSet_TipsTran.wUpdByCName, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="false" />
+                                            </StackPanel>
+
+                                            <StackPanel Orientation="Vertical" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3">
+                                                <TextBlock Text="{x:Static lang:Lang.txtManager}" Style="{StaticResource TextStyle_Label_V2}" />
+                                                <!--<TextBox Text="{Binding Path=DataSet_TipsTran.wTranByCName, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />-->
+                                                <uc:UcStaffView DataContext="{Binding UcStaffVMManager}" />
+
+                                            </StackPanel>
+
+                                        </Grid>
+                                    </Border>
                                 </StackPanel>
                             </ScrollViewer>
                         </DockPanel>
                     </StackPanel>
 
 
-
-
-                    <StackPanel Orientation="Horizontal">
-                        
-                        
-                        <Grid Margin="10">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="50"></RowDefinition>
-                                <RowDefinition/>
-                                <RowDefinition/>
-                            </Grid.RowDefinitions>
-
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="150"/>
-                                <ColumnDefinition Width="150"/>
-                                <ColumnDefinition Width="150"/>
-                                <ColumnDefinition Width="150"/>
-                                <ColumnDefinition Width="150"/>
-                            </Grid.ColumnDefinitions>
-
-                            <StackPanel Grid.Row="0" Grid.Column="0">
-                                <TextBlock Text="{x:Static lang:Lang.txtDepositInfo}" Style="{StaticResource TextStyle_Label_V2}" Padding="10" />
-                            </StackPanel>
-                            <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="0">
-                                <TextBlock Text="{x:Static lang:Lang.txtDepositCurrency}" Style="{StaticResource TextStyle_Label_V2}" />
-                                <ComboBox SelectedValue="{Binding DataSet_TipsTran.wCurrCode}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:CurrCodeLst.Options}" Width="150" HorizontalAlignment="Left" />
-                            </StackPanel>
-
-                            <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="1">
-                                <TextBlock Text="{x:Static lang:Lang.wTotIOULoanAmount}" Style="{StaticResource TextStyle_Label_V2}" />
-                                <TextBox Text="{Binding Path=DataSet_TipsTran.wAmount, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
-                            </StackPanel>
-
-                            <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="2">
-                                <TextBlock Text="{x:Static lang:Lang.txtInvoiceNo}" Style="{StaticResource TextStyle_Label_V2}" />
-                                <TextBox Text="{Binding Path=DataSet_TipsTran.wRefNo, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />
-                            </StackPanel>
-
-                            <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="3">
-                                <TextBlock Text="{x:Static lang:Lang.global_txtStatus}" Style="{StaticResource TextStyle_Label_V2}" />
-                                <ComboBox SelectedValue="{Binding DataSet_TipsTran.wStatus}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:TipsTranOptLst.Options}" Width="150" HorizontalAlignment="Left" />
-                            </StackPanel>
-
-                            <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="5">
-                                <TextBlock Text="{x:Static lang:Lang.wCustCName}" Style="{StaticResource TextStyle_Label_V2}" />
-                                <!--<ComboBox SelectedValue="{Binding wRole}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:TipsTranOptLst.Options}" Width="150" HorizontalAlignment="Left" />-->
-                            </StackPanel>
-
-                        </Grid>
+                    <StackPanel>
+                        <TextBlock Text="{x:Static lang:Lang.txtDepositInfo}" Style="{StaticResource TextStyle_Label_V2}" FontSize="15" />
+                        <DockPanel DockPanel.Dock="Top">
+                            <Border Margin="0,5,0,5" BorderBrush="#347bcc" BorderThickness="0,0,0,2" />
+                        </DockPanel>
                     </StackPanel>
 
 
-                </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Border>
 
+                            <Grid Margin="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition></RowDefinition>
+                                    <RowDefinition/>
+                                    <RowDefinition />
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="150"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="0">
+                                    <TextBlock Text="{x:Static lang:Lang.txtDepositCurrency}" Style="{StaticResource TextStyle_Label_V2}" />
+                                    <ComboBox SelectedValue="{Binding DataSet_TipsTran.wCurrCode}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:CurrCodeLst.Options}" Width="130" HorizontalAlignment="Left" Height="25" IsEnabled="{Binding EditMode}" />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="1">
+                                    <TextBlock Text="{x:Static lang:Lang.wTotIOULoanAmount}" Style="{StaticResource TextStyle_Label_V2}" />
+                                    <TextBox Text="{Binding Path=DataSet_TipsTran.wAmount, Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" BorderBrush="LightGray" Width="130" Margin="0,2,0,0" HorizontalAlignment="Left" IsEnabled="{Binding EditMode}"   />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="2">
+                                    <TextBlock Text="{x:Static lang:Lang.txtInvoiceNo}" Style="{StaticResource TextStyle_Label_V2}" />
+                                    <TextBox Text="{Binding Path=DataSet_TipsTran.wRefNo, Mode=TwoWay}" BorderBrush="LightGray" Width="130" Margin="0,2,0,0" HorizontalAlignment="Left" IsEnabled="{Binding EditMode}" />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="3" IsEnabled="{Binding EditMode}">
+                                    <TextBlock Text="{x:Static lang:Lang.global_txtStatus}" Style="{StaticResource TextStyle_Label_V2}" />
+                                    <ComboBox SelectedValue="{Binding DataSet_TipsTran.wStatus}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:TipsTranOptLst.Options}" Width="130" HorizontalAlignment="Left" Height="25" />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"  IsEnabled="{Binding EditMode}">
+                                    <TextBlock Text="{x:Static lang:Lang.txtDepositRemark}" Style="{StaticResource TextStyle_Label_V2}" />
+                                    <TextBox Text="{Binding Path=DataSet_TipsTran.wRemark, Mode=TwoWay}" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                                         BorderBrush="LightGray" Width="350" Margin="0,2,0,0" HorizontalAlignment="Left" Height="50" TextWrapping="Wrap"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3"  IsEnabled="{Binding EditMode}">
+                                    <TextBlock Text="{x:Static lang:Lang.wCustCName}" Style="{StaticResource TextStyle_Label_V2}" />
+                                    <!--<ComboBox SelectedValue="{Binding wRole}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:TipsTranOptLst.Options}" Width="150" HorizontalAlignment="Left" />-->
+                                    <uc:UcStaffView DataContext="{Binding UcStaffVMDepositor}" />
+                                </StackPanel>
+
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
             </AdornerDecorator>
-            
         </ScrollViewer>
-
-        <!-- bottom section -->
-        <!--<ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-            <AdornerDecorator>
-                <StackPanel>
-                    <TextBlock Text="{x:Static lang:Lang.txtRemark}" Style="{StaticResource TextStyle_Label_V2}" />
-                </StackPanel>
-            </AdornerDecorator>
-        </ScrollViewer>-->
-
-       
-        
     </DockPanel>
-
 </local:BaseCore>

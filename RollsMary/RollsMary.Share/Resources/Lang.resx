@@ -27744,4 +27744,14 @@
 <data name="txtInvoiceNo" xml:space="preserve">
     <value>單據編號</value>
   </data>
+  <data name="typeTIPSTRANDTL_Core" xml:space="preserve">
+    <value>更新水錢資料</value>
+  </data>
+  <data name="txtTipsTranInfo" xml:space="preserve">
+    <value>水錢資料</value>
+  </data>
+  <data name="txtDepositRemark" xml:space="preserve">
+    <value>存款備注</value>
+  </data>
+
 </root>

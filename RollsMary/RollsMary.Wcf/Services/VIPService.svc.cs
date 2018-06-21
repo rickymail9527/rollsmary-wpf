@@ -60,6 +60,19 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode) {
+            SetTipsTranRp _rp = new SetTipsTranRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wData = _info.SetTipsTran(pRt, pDepositMode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
 
 
 
