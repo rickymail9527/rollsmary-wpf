@@ -1423,7 +1423,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                         UcCRMPhotoVM.wRefRID = AgentSummaryData.RowID;
 
                         Load_AgentLevel();
-                        _UcPagerVM.PageNum = 1;
+                        UcPagerVM.PageNum = 1;
 
 
                         wAgentTypeV2 = AgentSummaryData.wAgentType;
@@ -1435,6 +1435,27 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                         ObservableCollection<GetAgentSummary_AgentAuthResult> AgentSummary_AgentAuthResult = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR").OrderByDescending(q => q.wAuthIdentity == "MDBOSS").ThenBy(q => q.wAuthIdentity));
                         AgentAuthByCodeInDataList = AgentSummary_AgentAuthResult;
+
+                        //turn AuCode To Lang
+                        foreach (var auth in AgentAuthByCodeInDataList) {
+                            auth.wRoomAuthDataList = new ObservableCollection<string>();
+                            if (!string.IsNullOrWhiteSpace(auth.wRoomAuTypeCode)) {
+                                string[] roomAuthList = auth.wRoomAuTypeCode.Split(',');
+                                foreach (var auCode in roomAuthList) {
+                                    auth.wRoomAuthDataList.Add(GetAuthLang(auCode));
+                                }
+                            }
+
+                            auth.wExpAuthDataList = new ObservableCollection<string>();
+                            if (!string.IsNullOrWhiteSpace(auth.wExpAuTypeCode)) {
+                                string[] expAuthList = auth.wExpAuTypeCode.Split(',');
+                                foreach (var auCode in expAuthList) {
+                                    auth.wExpAuthDataList.Add(GetAuthLang(auCode));
+                                }
+                            }
+
+                        }
+
                         if (AgentAuthByCodeInDataList.Where(w => w.wAuthIdentity == "MDBOSS").Any()) {
                             SelectedGetAgentSummary_AgentAuth = AgentAuthByCodeInDataList.Where(w => w.wAuthIdentity == "MDBOSS").FirstOrDefault();
 
@@ -1555,7 +1576,48 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             }
         }
 
-
+        private string GetAuthLang(string code) {
+            switch (code) {
+                case "AU_COMM":
+                    return RollsMary.Share.Resources.Lang.wAuComm;
+                case "AU_STORE":
+                    return RollsMary.Share.Resources.Lang.wAuStore;
+                case "AU_IOU":
+                    return RollsMary.Share.Resources.Lang.wAuIOU;
+                case "AU_FREE_CAR":
+                    return RollsMary.Share.Resources.Lang.txtAu_Free_Car;
+                case "AU_CHARGED_CAR":
+                    return RollsMary.Share.Resources.Lang.txtAu_Charged_Car;
+                case "AU_PLACE_EXPENSE_CATE_F":
+                    return RollsMary.Share.Resources.Lang.txtAu_Place_Expense_Cate_F;
+                case "AU_SIGNTHE_BILL":
+                    return RollsMary.Share.Resources.Lang.txtAu_Signthe_Bill;
+                case "AU_ROOM":
+                    return RollsMary.Share.Resources.Lang.txtRoomNo;
+                case "AU_BOAT":
+                    return RollsMary.Share.Resources.Lang.txtAu_Boat;
+                case "AU_TICKET":
+                    return RollsMary.Share.Resources.Lang.AirTic;
+                case "AU_FLIGHT":
+                    return RollsMary.Share.Resources.Lang.wHelicopter;
+                case "AU_SHOW_TICKET":
+                    return RollsMary.Share.Resources.Lang.ShowTic;
+                case "AU_CHECKIN_BOOKING":
+                    return RollsMary.Share.Resources.Lang.typeCHECK_IN_SERVICE_Core;
+                case "AU_PRIVATE_PLANE_BOOKING":
+                    return RollsMary.Share.Resources.Lang.typePRIVATEPLANETICKET_Core;
+                case "AU_VISA":
+                    return RollsMary.Share.Resources.Lang.wIDType_VISA;
+                case "AU_SHOPPING":
+                    return RollsMary.Share.Resources.Lang.wAuShopping;
+                case "AU_YACHT":
+                    return RollsMary.Share.Resources.Lang.txtAu_Yacht;
+                case "AU_SUN_TRIP":
+                    return RollsMary.Share.Resources.Lang.txtAu_Sun_Trip;
+                default:
+                    return code;
+            }
+        }
 
 
         #endregion public functions
