@@ -1048,12 +1048,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "wUpdBy")]
         public long wMDUpdBy { get; set; }
 
-        [JsonProperty(PropertyName = "wPublicIP")]
+        [JsonProperty(PropertyName = "wFollowPublicIP")]
         public string wPublicIP { get; set; }
         [JsonProperty(PropertyName = "wOnsitePublicIP")]
         public string wOnsitePublicIP { get; set; }
 
-        [JsonProperty(PropertyName = "wLatitude")]
+        [JsonProperty(PropertyName = "wFollowLatitude")]
         public string wLatitude { get; set; }
         [JsonProperty(PropertyName = "wOnSiteLatitude")]
         public string wOnSiteLatitude { get; set; }
@@ -1774,6 +1774,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wAgentType { get; set; }
         [JsonProperty(PropertyName = "theme")]
         public string wTheme { get; set; }
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
         [JsonProperty(PropertyName = "itemList")]
         public List<CategoryItemModel> wCategoryList { get; set; }
         [JsonProperty(PropertyName = "type")]

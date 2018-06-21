@@ -2932,8 +2932,8 @@ namespace RollsMary.Marketing.ViewModel {
         private void OnGetAgentMDInfoCommand() {
             //string _IDNo = GetEAgentMDInfoRst.wIDNo;
 
-            //SetLinkAgentMD("N");
-            OnGetInfoByID();
+            SetLinkAgentMD("N");
+            //OnGetInfoByID();
 
         }
 
@@ -3164,29 +3164,34 @@ namespace RollsMary.Marketing.ViewModel {
                 GetAgentMDTel_Agent.RecordState = pRecordState;
             }
 
-            string[] _urgentDial = UrgentDialCode.Split(',');
+            if (!string.IsNullOrEmpty(UrgentDialCode)) {
+                string[] _urgentDial = UrgentDialCode.Split(',');
 
-            GetAgentMDTel_Urgent.wCountryCode = _urgentDial[0];
-            if (_urgentDial.Count() == 1)
-                GetAgentMDTel_Urgent.wDialCode = _urgentDial[0];
-            else
-                GetAgentMDTel_Urgent.wDialCode = _urgentDial[1];
-
-            string[] _CompDial = CompDialCode.Split(',');
-            GetAgentMDTel_Comp.wCountryCode = _CompDial[0];
-            if (_CompDial.Count() == 1)
-                GetAgentMDTel_Comp.wDialCode = _CompDial[0];
-            else
-                GetAgentMDTel_Comp.wDialCode = _CompDial[1];
-            if (!string.IsNullOrEmpty(AgentDialCode)) {
-                string[] _AgentDial = AgentDialCode.Split(',');
-                GetAgentMDTel_Agent.wCountryCode = _AgentDial[0];
-                if (_CompDial.Count() == 1)
-                    GetAgentMDTel_Agent.wDialCode = _AgentDial[0];
+                GetAgentMDTel_Urgent.wCountryCode = _urgentDial[0];
+                if (_urgentDial.Count() == 1)
+                    GetAgentMDTel_Urgent.wDialCode = _urgentDial[0];
                 else
-                    GetAgentMDTel_Agent.wDialCode = _AgentDial[1];
+                    GetAgentMDTel_Urgent.wDialCode = _urgentDial[1];
             }
 
+            if (!string.IsNullOrEmpty(CompDialCode)) {
+                string[] _CompDial = CompDialCode.Split(',');
+                GetAgentMDTel_Comp.wCountryCode = _CompDial[0];
+
+
+                if (_CompDial.Count() == 1)
+                    GetAgentMDTel_Comp.wDialCode = _CompDial[0];
+                else
+                    GetAgentMDTel_Comp.wDialCode = _CompDial[1];
+                if (!string.IsNullOrEmpty(AgentDialCode)) {
+                    string[] _AgentDial = AgentDialCode.Split(',');
+                    GetAgentMDTel_Agent.wCountryCode = _AgentDial[0];
+                    if (_CompDial.Count() == 1)
+                        GetAgentMDTel_Agent.wDialCode = _AgentDial[0];
+                    else
+                        GetAgentMDTel_Agent.wDialCode = _AgentDial[1];
+                }
+            }
             GetAgentMDTelLst.Add(GetAgentMDTel_Urgent);
             GetAgentMDTelLst.Add(GetAgentMDTel_Comp);
             GetAgentMDTelLst.Add(GetAgentMDTel_Agent);
@@ -3376,7 +3381,7 @@ namespace RollsMary.Marketing.ViewModel {
                 eAgentMDModel _md = new eAgentMDModel() {
                     RowID = pActionType == ActionType.INSERT ? 0 : curRefID,
                     wRefNo = pActionType == ActionType.INSERT ? "" : curRefNo,
-                    wAgentCodeIn = this.UcAgentVM.wAgentCodeIn,
+                    wAgentCodeIn = string.IsNullOrEmpty(this.UcAgentVM.wAgentCodeIn) ? "" : this.UcAgentVM.wAgentCodeIn,
                     wDeptRid = UcTeamMemberVM.SelectedTeam.wDeptRID,
                     wTeamRid = UcTeamMemberVM.SelectedTeam.RowID,
                     wFollowBy = UcTeamMemberVM.SelectedTeamMember.wUsrRID ?? 0,
@@ -3429,7 +3434,7 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_rp != null) {
                     if (_rp.msg == "OK") {
 
-                        if (UcMDPhotoVM.NewPhoto == true) {
+                        if (UcMDPhotoVM.NewPhoto == true && UcMDPhotoVM.wBytePhoto != null) {
                             UcMDPhotoVM.wCategory = FileCategory.AgentMD.ToString();
                             UcMDPhotoVM.wRefTable = "eAgentMD";
                             UcMDPhotoVM.SaveFile(_rp.wResult.RowID.ToString(), UpdateUserRid);

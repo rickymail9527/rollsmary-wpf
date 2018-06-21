@@ -889,7 +889,7 @@ namespace CRM.Booking.ViewModel {
                     OnDeleteBookingTourGuide(pParam.bData as GetBookingTourDetailsByPackageIdResult);
                     break;
 
-                case "PICKUPPASSENGERLIST":
+                case "PICKUPSERVICELST":
                     OnDeleteBookingPickupService(pParam.bData as GetBookingPickUpResult);
                     break;
 
@@ -2779,7 +2779,7 @@ namespace CRM.Booking.ViewModel {
 
         public void DeleteBookingPickupService(GetBookingPickUpResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmCancelBooking, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "PICKUPPASSENGERLIST");
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "PICKUPSERVICELST");
             }
         }
 
@@ -3310,7 +3310,7 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void RemoveVoucher(SeteVoucherResult result) {
+        public void RemoveVoucher(SeteVoucherResult result) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "VOUCHERLST");
             }
@@ -3349,10 +3349,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void OnDeleteVoucher(SeteVoucherResult result) {
-            if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                VoucherLst.Remove(result);
-                result.wStatus = "T";
-            }
+            VoucherLst.Remove(result);
+            result.wStatus = "T";
         }
         #endregion
 

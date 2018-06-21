@@ -921,7 +921,7 @@ namespace CRM.Booking.ViewModel {
             if (!IsPassengerChangingOrder("RF")) {
                 if (MessageBox.Show(Lang.msg_ConfirmRefund, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
                     //如果是因為客戶狀態全部變為退款導致的大單退款，則只需要執行這個邏輯
-                    RefundBooking(false);
+                    RefundBooking(true);
                 }
 
                 //case :先Click取票，未Save，再Click退款，此时应该把取票的相关信息（「已取票」、「取票日期」、「經手人」）都清空，如果已经取票并Save，不清空

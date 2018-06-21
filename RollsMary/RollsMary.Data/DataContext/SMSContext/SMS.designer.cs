@@ -36090,6 +36090,8 @@ namespace RollsMary.Data.DataContext.SMSContext
 		
 		private string _wLikeRemark;
 		
+		private System.Nullable<decimal> _wSuggestCompAmt;
+		
 		public GetSMSCustWinLossTripResult()
 		{
 		}
@@ -37082,6 +37084,22 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wLikeRemark != value))
 				{
 					this._wLikeRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSuggestCompAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wSuggestCompAmt
+		{
+			get
+			{
+				return this._wSuggestCompAmt;
+			}
+			set
+			{
+				if ((this._wSuggestCompAmt != value))
+				{
+					this._wSuggestCompAmt = value;
 				}
 			}
 		}

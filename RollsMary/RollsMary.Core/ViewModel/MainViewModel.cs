@@ -21,7 +21,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper.Converters;
 
 using RollsMary.Share.Helpers.CardReader;
-using RollsMary.Share.IM.Service;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -4110,8 +4109,6 @@ namespace RollsMary.Core.ViewModel {
                     }
                 }
             }
-            var xmpp = XMPPChatService.GetSingleton();
-            xmpp.Logout();
 
             LoginInfo.wIsCounter = false;
 

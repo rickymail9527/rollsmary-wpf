@@ -620,6 +620,22 @@ namespace CRM.Share.ViewModel.Popup {
                         }
                     }
 
+                    //__eSMSLst與__smsMsgLst值必須一樣
+                    // 把__eSMSLst的數據複製到__smsMsgLst
+                    /***********************************************************/
+                    __smsMsgLst.Clear();
+                    foreach (var item in __eSMSLst) {
+                        __smsMsgLst.Add(new RollsMary.Share.Models.SMS.eSMSMessage {
+                            wMessage = item.wMessage,
+                            wRefRowID = 0
+                        });
+                    }
+
+                    foreach (string _l in _lang) {
+                        __smsMsgLst.ForEach(item => item.wLang = _l);
+                    }
+                    /****************************************************************/
+
                     RollsMary.Share.Models.SMS.SetProcessSMSModel _sunRt = new RollsMary.Share.Models.SMS.SetProcessSMSModel() {
                         pDataSMS = __eSMSLst,
                         pDataSMSMsg = __smsMsgLst,
