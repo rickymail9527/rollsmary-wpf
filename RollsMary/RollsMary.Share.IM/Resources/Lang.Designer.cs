@@ -106,6 +106,15 @@ namespace RollsMary.Share.IM.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 刪除圖片.
+        /// </summary>
+        public static string txtDeletePhoto {
+            get {
+                return ResourceManager.GetString("txtDeletePhoto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 下載.
         /// </summary>
         public static string txtDownload {

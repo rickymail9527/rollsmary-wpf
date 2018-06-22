@@ -132,6 +132,9 @@
   <data name="txtCopy" xml:space="preserve">
     <value>Copy</value>
   </data>
+  <data name="txtDeletePhoto" xml:space="preserve">
+    <value>Delete Photo</value>
+  </data>
   <data name="txtDownload" xml:space="preserve">
     <value>Download</value>
   </data>
