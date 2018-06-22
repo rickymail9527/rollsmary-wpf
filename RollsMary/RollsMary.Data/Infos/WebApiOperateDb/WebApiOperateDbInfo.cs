@@ -909,7 +909,7 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                 using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = XElement.Parse(pRt.pXMLStr);
-                    _rtn = _dc.OPAPI_SetOperateTableHis(pXML,pRt.bMainCompNo,pRt.pTestMode,pRt.bNonceToken,pRt.pReturnResultSet,ref pErrCode,ref pMsg).FirstOrDefault();
+                    _rtn = _dc.OPAPI_SetOperateTableHis(pXML,pRt.bMainCompNo,0,pRt.bNonceToken,'N',ref pErrCode,ref pMsg).FirstOrDefault();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -922,12 +922,12 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
             }
         }
 
-        public OPAPI_GetInvoiceInfoResult OPAPI_GetOperateTableHisList(long? pOperateTranRID, ref string pMsg) {
+        public List<OPAPI_GetOperateTableHisListResult> OPAPI_GetOperateTableHisList(OPAPI_GetOperateTableHisListRt pRt, ref string pMsg) {
             try {
-                OPAPI_GetInvoiceInfoResult _return = null;
+                List<OPAPI_GetOperateTableHisListResult> _return = null;
                 using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _return = _dc.OPAPI_GetOperateTableHisList(pRt.RefNo).FirstOrDefault();
+                    _return = _dc.OPAPI_GetOperateTableHisList(pRt.pOperateTranRID).ToList();
                 }
                 pMsg = "OK";
                 return _return;

@@ -2172,6 +2172,7 @@
     <Compile Include="RequestModels\Telebet\SetProcessTelebetAgentWalletTranRt.cs" />
     <Compile Include="RequestModels\Telebet\SetTelebetAgentWalletCashoutRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetInvoiceInfoRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOperateTableHisListRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetCustPhotoByDocumentRt.cs" />
@@ -2688,6 +2689,7 @@
     <Compile Include="RequestModels\WebApiOperateDb\GetDetectFaceRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetIdentifyFaceListRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_SetCustImageRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPAPI_SetOperateTableHisRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetCRMOperateOrForeignCountPeriod_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetOperateRollingForCounterRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetOperateTranDtlRowID_GetCardCodeRt.cs" />
@@ -2729,9 +2731,11 @@
     <Compile Include="RequestModels\WebApi\GetVLineAgentRollingRt.cs" />
     <Compile Include="RequestModels\WebApi\GetVLineAgentLoanRt.cs" />
     <Compile Include="RequestModels\WebApi\LIMO_SetProcessLimoOrderRt.cs" />
+    <Compile Include="RequestModels\WebApi\OPAPI_GetOperateTableHisListRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_SetCustImageRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetOpsCustBlackListInfoRt.cs" />
+    <Compile Include="RequestModels\WebApi\OPAPI_SetOperateTableHisRt.cs" />
     <Compile Include="RequestModels\WebApi\WebAPITestModel.cs" />
     <Compile Include="RequestModels\WebApi\SC_GetCallerInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerWalletInfo_WebApiRt.cs" />
@@ -3549,6 +3553,12 @@
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOperateTableHisListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOperateTableHisListResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -3556,6 +3566,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_SetCustImageResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_SetOperateTableHisResponse1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OpCustBlackListModel.datasource">
@@ -3612,7 +3625,13 @@
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOperateRollingForCounterResult1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOperateTranDtl_PLACEResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOperateTranDtl_PLACEResponse2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOperateTranDtl_PLACEResult1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOperateTranDtl_PLACEResult2.datasource">

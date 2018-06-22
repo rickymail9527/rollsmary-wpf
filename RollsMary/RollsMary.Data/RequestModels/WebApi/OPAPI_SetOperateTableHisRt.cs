@@ -12,11 +12,5 @@ namespace RollsMary.Data.RequestModels.WebApi {
 
         [DataMember]
         public string pXMLStr { get; set; }
-
-        [DataMember]
-        public int? pTestMode { get; set; }
-
-        [DataMember]
-        public char pReturnResultSet { get; set; }
     }
 }

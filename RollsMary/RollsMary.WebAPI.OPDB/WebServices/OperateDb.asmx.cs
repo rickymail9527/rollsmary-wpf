@@ -231,5 +231,13 @@ namespace RollsMary.WebAPI.OPDB.WebServices {
              _webApiInfo.OPAPI_SetOperateTableHis(pRt, ref pMsg);
         }
 
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<OPAPI_GetOperateTableHisListResult> OPAPI_GetOperateTableHisList(OPAPI_GetOperateTableHisListRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            List<OPAPI_GetOperateTableHisListResult> _rtnList = _webApiInfo.OPAPI_GetOperateTableHisList(pRt, ref pMsg);
+            return _rtnList;
+        }
+
     }
 }

@@ -8985,5 +8985,20 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
+        public List<WS_OPDB.OPAPI_GetOperateTableHisListResult> OPAPI_GetOperateTableHisList(WS_OPDB.OPAPI_GetOperateTableHisListRt pRt, ref string pMsg) {
+            List < WS_OPDB.OPAPI_GetOperateTableHisListResult> _rtnLst = new List<WS_OPDB.OPAPI_GetOperateTableHisListResult>();
+            try {
+                WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+                _rtnLst = _client.OPAPI_GetOperateTableHisList(pRt, ref pMsg).ToList();
+                return _rtnLst;
+            }
+            catch (Exception _ex) {
+
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPAPI_GetOperateTableHisList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }
