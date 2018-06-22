@@ -492,7 +492,7 @@ namespace CRM.Inventory.ViewModel {
                     PurchaseResult.wStatus = 'A';
                 }
                 // 客户订货 如果「到期日」欄位為空，需要預設日期為 --> 當日+90日
-                PurchaseResult.wMaturityDate = string.IsNullOrEmpty(PurchaseResult.wAgentCodeIn) ? null : (PurchaseResult.wMaturityDate?.Date == null || PurchaseResult.wMaturityDate?.Date.ToString("yyyy-MM-dd") == "0001-01-01") ? DateTime.Now.AddDays(90) : PurchaseResult.wMaturityDate;
+                PurchaseResult.wMaturityDate = string.IsNullOrEmpty(PurchaseResult.wAgentCodeIn) ? null : (PurchaseResult.wPurchaseStatus == "COMPLETE" && (PurchaseResult.wMaturityDate?.Date == null || PurchaseResult.wMaturityDate?.Date.ToString("yyyy-MM-dd") == "0001-01-01")) ? DateTime.Now.AddDays(90) : PurchaseResult.wMaturityDate;
             } else {
                 PurchaseResult.wStatus = 'A';
                 SelectedPurchaseStatus = PurchaseResult.wPurchaseStatus;
@@ -1070,8 +1070,8 @@ namespace CRM.Inventory.ViewModel {
                 PurchaseResult.wVendorRid = Convert.ToInt64(SelectedVendor);
                 PurchaseResult.wLotNo = SelectedVendor.Substring(0, 2) + SelectedVendor.Substring(SelectedVendor.Length - 4) + "-" + InputLotNo.Replace(" ", "");
                 PurchaseResult.wInWarehouseRid = Convert.ToInt64(SelectedWarehouse);
-                PurchaseResult.wAgentCodeIn = UcAgentVM.wAgentCodeIn ?? "";
-                PurchaseResult.wGuestCodeIn = UcAgentVM_GusetAccount.wAgentCodeIn ?? "";
+                PurchaseResult.wAgentCodeIn = !IsCustomerOrder && SelectedPurchaseStatus == "OPEN" ? "" : UcAgentVM.wAgentCodeIn ?? "";
+                PurchaseResult.wGuestCodeIn = !IsCustomerOrder && SelectedPurchaseStatus == "OPEN" ? "" : UcAgentVM_GusetAccount.wAgentCodeIn ?? "";
                 PurchaseResult.wCurrCode = UcAmountVM.wCurrCode;
                 PurchaseResult.wCurrRate = UcAmountVM.wFxRate;
                 PurchaseResult.wCost = UcAmountVM.wAmount;
