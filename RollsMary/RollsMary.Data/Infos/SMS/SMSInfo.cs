@@ -1648,6 +1648,13 @@ namespace RollsMary.Data.Infos.SMS {
                                 #region SMS_AGENTUPD
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_AGENTUPD.ToString()) {
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                if (_agent.wType == "AUTH") {
+                                    GetAgent_ByKeyResult _upAgent = _dc.GetAgent_ByKey(_agent.wUpLvlAgentCodeIn).FirstOrDefault();
+                                    pRt.pAgentUpdateModel.wAgentAuthCName = pRt.pAgentUpdateModel.wAgentCName;
+                                    pRt.pAgentUpdateModel.wAgentAuthEName = pRt.pAgentUpdateModel.wAgentEName;
+                                    pRt.pAgentUpdateModel.wAgentCName = _upAgent.wCName;
+                                    pRt.pAgentUpdateModel.wAgentEName = _upAgent.wEName;
+                                }
                                 _agentupdate = _dc.GetAgentupdateRowID(_agent.RowID).FirstOrDefault();
                                 //_agentDtl = 
                                 (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUsrID = _agentupdate.wUsrID;

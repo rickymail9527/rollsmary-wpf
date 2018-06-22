@@ -110,6 +110,11 @@ namespace RollsMary.Data.Infos {
                 case "MDAGENTINFO":
                     _rpt = new RptMDAgentInfo(__valCollect);
                     break;
+                // MD - 殺數報表V3 RMDWINLOSSRPTV3
+                case "RMDWINLOSSRPTV3":
+
+                    _rpt = new Report.OtherReport.RptMDWinLossV3(__valCollect);
+                    break;
 
                 #region NoUse In Report
 

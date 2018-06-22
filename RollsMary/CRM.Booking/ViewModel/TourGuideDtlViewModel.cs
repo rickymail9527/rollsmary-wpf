@@ -1300,7 +1300,7 @@ namespace CRM.Booking.ViewModel {
 
         private GetBookingTourGuideRp LoadTourGuideData(long pBookingRid) {
             var _rt = new GetBookingTourGuideRt() {
-                pBookingRid = ParamIn.bRowID,
+                pBookingRid = pBookingRid,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
@@ -2380,7 +2380,7 @@ namespace CRM.Booking.ViewModel {
                 wIsUseBlackCard = BookingTourResultData.wIsUseBlackCard == 'Y' ? 'Y' : 'N'
             };
 
-            ModelBase _param = new ModelBase() { bData = actionBooking, bActionType = ActionType.COPY, bFunctionCd = FunctionCd, bRowID = ParamIn.bRowID };
+            ModelBase _param = new ModelBase() { bData = actionBooking, bActionType = ActionType.COPY, bFunctionCd = FunctionCd };
             CreatePopup(typeof(TourGuideDtlView), string.Empty, _param, true, _param.bActionType);
         }
 

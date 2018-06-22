@@ -774,7 +774,7 @@ namespace CRM.Data.DataContext.IMChatDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_dept", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_dept", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
 		public string dept
 		{
 			get
