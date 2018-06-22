@@ -71,7 +71,7 @@
                     Header="{x:Static lang:Lang.txtDownload}" />
             </ContextMenu>
             <ContextMenu x:Key="DeletePhotoMenu">
-                <MenuItem Command="{Binding Source={StaticResource Proxy}, Path=Data.DeletePhotoCommand}" Header="刪除圖片" />
+                <MenuItem Command="{Binding Source={StaticResource Proxy}, Path=Data.DeletePhotoCommand}" Header="{x:Static lang:Lang.txtDeletePhoto}" />
             </ContextMenu>
             <Style x:Key="VerticalScrollViewer" TargetType="{x:Type ScrollViewer}">
                 <Setter Property="FocusVisualStyle" Value="{x:Null}" />
