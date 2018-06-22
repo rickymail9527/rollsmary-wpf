@@ -8,6 +8,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;

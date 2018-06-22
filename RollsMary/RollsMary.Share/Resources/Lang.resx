@@ -27694,7 +27694,7 @@
   <data name="txtPatherCasino" xml:space="preserve">
     <value>賭廳合作顆伴</value>
   </data>
-  <data name="msgCancelDepositError" xml:space="preserve">
+ <data name="msgCancelDepositError" xml:space="preserve">
     <value>扣數日期 不可早於 確認該筆按金時的日期</value>
   </data>
   <data name="txtServiceCounterGPSLst" xml:space="preserve">
@@ -27702,5 +27702,128 @@
   </data>
   <data name="typeSERVICECOUNTERGPS_Core" xml:space="preserve">
     <value>場館定位</value>
+  </data>
+  <data name="typeCOMPANY_REPORT_Core" xml:space="preserve">
+    <value>報表</value>
+  </data>
+  <data name="typeCPY_REPORT_Core" xml:space="preserve">
+    <value>報表</value>
+  </data>
+  <data name="typeVIP_Core" xml:space="preserve">
+    <value>VIP</value>
+  </data>
+  <data name="typeVIPPERSONLST_Core" xml:space="preserve">
+    <value>VIP客户管理</value>
+  </data>
+  <data name="typeVIPPERSONDTL_Core" xml:space="preserve">
+    <value>VIP客戶資料</value>
+  </data>
+  <data name="typeVIPBIRTHDAY_Core" xml:space="preserve">
+    <value>VIP生日管理</value>
+  </data>
+  <data name="txtVIPAgentCode" xml:space="preserve">
+    <value>戶口號碼</value>
+  </data>
+  <data name="txtVIPAgentCName" xml:space="preserve">
+    <value>戶口名稱</value>
+  </data>
+  <data name="txtVIPPersonName" xml:space="preserve">
+    <value>客戶姓名</value>
+  </data>
+  <data name="txtVIPPersonIdentity" xml:space="preserve">
+    <value>身份</value>
+  </data>
+    <data name="txtVIPAuthorizer" xml:space="preserve">
+    <value>相關授權人</value>
+  </data>
+  <data name="txtVIPAuthorizerIdentity" xml:space="preserve">
+    <value>授權人身份</value>
+  </data>
+  <data name="txtVIPPersonRelationship" xml:space="preserve">
+    <value>關係</value>
+  </data>
+  <data name="txtVIPPersonGender" xml:space="preserve">
+    <value>性別</value>
+  </data>
+  <data name="txtVIPBirthday" xml:space="preserve">
+    <value>出生日期</value>
+  </data>
+  <data name="txtCalendarType" xml:space="preserve">
+    <value>新歷/舊歷</value>
+  </data>
+  <data name="txtSolarCalendarType" xml:space="preserve">
+    <value>新歷</value>
+  </data>
+  <data name="txtLunarCalendarType" xml:space="preserve">
+    <value>舊歷</value>
+  </data>
+  <data name="txtSolarBirthday" xml:space="preserve">
+    <value>慶生日期（新歷）</value>
+  </data>
+  <data name="txtLunarBirthday" xml:space="preserve">
+    <value>慶生日期（舊歷）</value>
+  </data>
+  <data name="txtAgentFollowTeam" xml:space="preserve">
+    <value>組別</value>
+  </data>
+  <data name="txtAgentFollowUsr" xml:space="preserve">
+    <value>跟進人</value>
+  </data>
+  <data name="txtContactWay" xml:space="preserve">
+    <value>聯繫方式</value>
+  </data>
+  <data name="txtTelNumber" xml:space="preserve">
+    <value>電話</value>
+  </data>
+  <data name="txtWhatsappNumber" xml:space="preserve">
+    <value>Whatsapp</value>
+  </data>
+  <data name="txtWeChatNumber" xml:space="preserve">
+    <value>微信號碼</value>
+  </data>
+  <data name="txtWeChatName" xml:space="preserve">
+    <value>微信昵稱</value>
+  </data>
+  <data name="txtIsWeChatVerify" xml:space="preserve">
+    <value>已核實微信</value>
+  </data>
+  <data name="txtPresentGift" xml:space="preserve">
+    <value>是否送禮</value>
+  </data>
+  <data name="txtBudgetRatio" xml:space="preserve">
+    <value>預算比例</value>
+  </data>
+  <data name="txtVIPPerson_Save_Success" xml:space="preserve">
+    <value>VIP客戶資料保存成功</value>
+  </data>
+  <data name="txtBirthdayFollowDept" xml:space="preserve">
+    <value>MD/VIP&#x000D;跟進</value>
+  </data>
+  <data name="txtBirthdayGiftType" xml:space="preserve">
+    <value>是否送禮</value>
+  </data>
+  <data name="txtApprovedStatus" xml:space="preserve">
+    <value>批核狀態</value>
+  </data>
+  <data name="txtBirthdayGiftStatus" xml:space="preserve">
+    <value>送禮狀態</value>
+  </data>
+  <data name="txtBirthday" xml:space="preserve">
+    <value>慶生日期</value>
+  </data>
+  <data name="txtPresetGiftDt" xml:space="preserve">
+    <value>送出日期</value>
+  </data>
+  <data name="txtBirthdaySMSStatus" xml:space="preserve">
+    <value>發信息&#x000D;狀態</value>
+  </data>
+  <data name="txtPushWeChat" xml:space="preserve">
+    <value>微信推&#x000D;送名片</value>
+  </data>
+  <data name="txtRefusedContact" xml:space="preserve">
+    <value>拒絕&#x000D;接觸</value>
+  </data>
+  <data name="txtActionType" xml:space="preserve">
+    <value>操作</value>
   </data>
 </root>

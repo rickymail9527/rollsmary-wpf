@@ -74,6 +74,7 @@
       <HintPath>..\Libs\QRCoder\QRCoder.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
@@ -96,15 +97,30 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
     <Reference Include="WindowsBase" />
+    <Reference Include="WpfControls">
+      <HintPath>..\Libs\WpfControls.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class\CustomHttpBinding.cs" />
-    <Compile Include="Behavior\SortBehavior\SortAdorner.cs" />
-    <Compile Include="Behavior\SortBehavior\SortBehavior.cs" />
-    <Compile Include="Behavior\SortBehavior\SortButton.xaml.cs">
-      <!--<DependentUpon>SortButton.xaml</DependentUpon>-->
+    <Compile Include="CRM\Controls\Calendar.xaml.cs">
+      <DependentUpon>Calendar.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CRM\Controls\PageNavigator.xaml.cs">
+      <DependentUpon>PageNavigator.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CRM\SortBehavior\SortAdorner.cs" />
+    <Compile Include="CRM\SortBehavior\SortBehavior.cs" />
+    <Compile Include="CRM\SortBehavior\SortButton.xaml.cs">
+      <DependentUpon>SortButton.xaml</DependentUpon>
     </Compile>
     <Compile Include="Class\DataList.cs" />
+    <Compile Include="CRM\Skins\CalendarSkin.xaml.cs">
+      <DependentUpon>CalendarSkin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CRM\Skins\ListViewSkin.xaml.cs">
+      <DependentUpon>ListViewSkin.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Global\Constants\SMSTemplateType.cs" />
     <Compile Include="Global\Constants\Enum.cs" />
     <Compile Include="Global\Constants\LangType.cs" />
@@ -212,10 +228,12 @@
     <Compile Include="Global\OptionLst\UCCRMBarAgentPreferenceColorOptLst.cs" />
     <Compile Include="Global\OptionLst\VIPCurrencyLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
+    <Compile Include="Helper\BgWorker.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMInputDatetimeConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMDateTimeOperationConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMGuestAttendVisibilityConverter.cs" />
+    <Compile Include="Helper\Converters\CRM\CRMOptionConverter.cs" />
     <Compile Include="Helper\Converters\LookupConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMBookingStatusConverter.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMCommentTypeLst.cs" />
@@ -724,12 +742,14 @@
     <Compile Include="Helper\Data\DataRowAdapterFactory.cs" />
     <Compile Include="Helper\Data\IDataRowAdapter.cs" />
     <Compile Include="Helper\IActiveReportFormat.cs" />
+    <Compile Include="Helper\IEnumerableUtil.cs" />
     <Compile Include="Helper\PasswordBoxAssistant.cs" />
     <Compile Include="Helper\RemoteMachineModels.cs" />
     <Compile Include="Helper\Report\ExportToExcel.cs" />
     <Compile Include="Helper\RequestException.cs" />
     <Compile Include="Helper\SerialPort\SerialPort.cs" />
     <Compile Include="Helper\Utils.cs" />
+    <Compile Include="Helper\ValidatorUtil.cs" />
     <Compile Include="Helper\WebApiLogUtil.cs" />
     <Compile Include="Helper\WebApiRpMsg.cs" />
     <Compile Include="Helper\XmlUtil.cs" />
@@ -1500,6 +1520,34 @@
     <Resource Include="Resources\Images\CRMBarImage\datepicker-icon.png" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="CRM\Controls\Calendar.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CRM\Controls\PageNavigator.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CRM\SortBehavior\SortButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CRM\Skins\Brush.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CRM\Skins\CalendarSkin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CRM\Skins\ListViewSkin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CRM\Skins\ShareSkin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Themes\Generic.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

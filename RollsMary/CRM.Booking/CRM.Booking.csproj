@@ -113,7 +113,6 @@
     <Compile Include="BookingReceipt\BookingModels\GetBookingReceiptRp.cs" />
     <Compile Include="BookingReceipt\BookingModels\GetBookingReceiptRt.cs" />
     <Compile Include="BookingReceipt\BookingReceipt.cs" />
-    <Compile Include="Helper\BgWorker.cs" />
     <Compile Include="Helper\CalendarUtils.cs" />
     <Compile Include="Helper\DeptRequestRoomHelpViewActivator.cs" />
     <Compile Include="Helper\ItemsControlUtils.cs" />
@@ -124,7 +123,6 @@
     <Compile Include="Helper\OptionLst\RequestRoomStatusLst.cs" />
     <Compile Include="Helper\RoutedEventHandledAction.cs" />
     <Compile Include="Helper\Utils.cs" />
-    <Compile Include="Helper\ValidatorUtil.cs" />
     <Compile Include="Helper\VisualUtils.cs" />
     <Compile Include="Model\AssignedRoomBookingDetailsModel.cs" />
     <Compile Include="Model\DeptRequestRoom\CalendarModel.cs" />

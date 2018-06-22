@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 
-namespace CRM {
+namespace RollsMary.Share.Helper {
     public static class IEnumerableUtil {
         public static IEnumerable<TSource> Foreach<TSource>(this IEnumerable<TSource> source, Action<TSource> action) {
             if (source != null && action != null) {

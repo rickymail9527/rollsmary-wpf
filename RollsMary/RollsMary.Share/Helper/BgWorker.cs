@@ -1,7 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 
-namespace CRM.Booking.Helper {
+namespace RollsMary.Share.Helper {
     public static class BgWorker {
         public static BackgroundWorker DoWork(Action work, Action callback, Action<Exception> exception = null) {
             Exception ex = null;

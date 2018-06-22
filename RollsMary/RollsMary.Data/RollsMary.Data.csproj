@@ -628,7 +628,6 @@
     <Compile Include="Infos\Master\MasterInfo.cs" />
     <Compile Include="Infos\OpCentralDb\OpCentralInfo.cs" />
     <Compile Include="Infos\OperateDb\OperateDbInfo.cs" />
-    <Compile Include="Infos\VIP\VIPInfo.cs" />
     <Compile Include="Infos\ReportOperateDb\ReportOperateDbInfo.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptBalanceSheet_Standard.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptAccountSummary.cs" />
@@ -885,6 +884,7 @@
     <Compile Include="Infos\Telebet\TelebetInfo.cs" />
     <Compile Include="Infos\UpdateClient\UpdateClientInfo.cs" />
     <Compile Include="Infos\UtilInfo.cs" />
+    <Compile Include="Infos\VIP\VIPInfo.cs" />
     <Compile Include="Infos\WebApiOperateDb\WebApiOperateDbInfo.cs" />
     <Compile Include="Infos\WebApi\WebApiInfo.cs" />
     <Compile Include="Infos\WebApi\WebApiInfo_SC.cs" />
@@ -1574,6 +1574,7 @@
     <Compile Include="RequestModels\Accounting\GetVouDtlRt.cs" />
     <Compile Include="RequestModels\Accounting\SetGlCoaRt.cs" />
     <Compile Include="RequestModels\Accounting\SetVoucherReviewStatusRt.cs" />
+    <Compile Include="RequestModels\VIP\ActionBirthdayRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeTranListRt.cs" />
@@ -1678,6 +1679,7 @@
     <Compile Include="RequestModels\Agent\SetAgentFollowInfoRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentIdentityRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_ExpTran_ByExpCategoryRt.cs" />
+    <Compile Include="RequestModels\VIP\GetBirthdayGiftLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetSpecifyDinnerRt.cs" />
     <Compile Include="RequestModels\Marketing\SetSpecifyDinnerRt.cs" />
     <Compile Include="RequestModels\Agent\SetCRMAgentSMSPreferenceRt.cs" />
@@ -2188,6 +2190,11 @@
     <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletTranListRt.cs" />
     <Compile Include="RequestModels\Telebet\SetProcessTelebetAgentWalletTranRt.cs" />
     <Compile Include="RequestModels\Telebet\SetTelebetAgentWalletCashoutRt.cs" />
+    <Compile Include="RequestModels\VIP\GetAgentAuthLstForVIPRt.cs" />
+    <Compile Include="RequestModels\VIP\GetAgentFollowForVIPRt.cs" />
+    <Compile Include="RequestModels\VIP\GetBirthdayLstRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPPersonLstRt.cs" />
+    <Compile Include="RequestModels\VIP\SetVIPPersonRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />
@@ -4586,7 +4593,6 @@
     <Folder Include="DataContext\OperateSMSDbContext\" />
     <Folder Include="Infos\OperateSMSDb\" />
     <Folder Include="Properties\DataSources\" />
-    <Folder Include="RequestModels\VIP\" />
   </ItemGroup>
   <ItemGroup>
     <COMReference Include="ActiveDs">

@@ -110,7 +110,6 @@
     <Compile Include="Global\OptionLst\TravelAgencyList.cs" />
     <Compile Include="Helper\ComparisonExtension.cs" />
     <Compile Include="Helper\ExportExcel.cs" />
-    <Compile Include="Helper\IEnumerableUtil.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Helper\CustomQueryView.cs" />
     <Compile Include="Helper\ValueTypeUtils.cs" />
