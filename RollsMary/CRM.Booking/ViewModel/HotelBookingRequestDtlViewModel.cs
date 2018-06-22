@@ -783,6 +783,7 @@ namespace CRM.Booking.ViewModel {
                     Remark = "";
                 long _currentRowId = 0;
                 StringBuilder _hotelCodeCSV = new StringBuilder();
+                StringBuilder _hotelRidCSV = new StringBuilder();
                 if (ParamIn.bActionType == ActionType.INSERT) {
                     _currentRowId = 0;
                 } else {
@@ -855,7 +856,8 @@ namespace CRM.Booking.ViewModel {
                                 wLine = 0,
                                 wSeqNo = 0,
                                 wTotalProvideRoomQty = 0,
-                                wCrtByCounterRid = LoginInfo.wServiceCounterRid
+                                wCrtByCounterRid = LoginInfo.wServiceCounterRid,
+                                wHotelRid = serviceCounter.wHotelRowID
                             };
                             setHotelBookingRequestDtlResultList.Add(currentSetHotelBookingRequestDtlResult);
                         }
@@ -907,7 +909,8 @@ namespace CRM.Booking.ViewModel {
                                 wLine = (line > 0) ? line : 0,
                                 wSeqNo = (seqNo > 0) ? seqNo : 0,
                                 wTotalProvideRoomQty = serviceCounter.wQuantityApproved,
-                                wCrtByCounterRid = LoginInfo.wServiceCounterRid
+                                wCrtByCounterRid = LoginInfo.wServiceCounterRid,
+                                wHotelRid = serviceCounter.wHotelRowID
                             };
 
                             if (HotelNameLst.Count > 0) {
@@ -921,6 +924,7 @@ namespace CRM.Booking.ViewModel {
 
                     foreach (var hotel in HotelNameLst.Distinct()) {
                         _hotelCodeCSV.Append(hotel.wCode + ",");
+                        _hotelRidCSV.Append(hotel.RowID + ",");
                     }
                 }
 
@@ -943,6 +947,7 @@ namespace CRM.Booking.ViewModel {
                     wStartDt = StartDate.ToString(ConstantString.STR_DATE),
                     RowID = _currentRowId,
                     wHotelCodeSCV = _hotelCodeCSV.ToString(),
+                    wHotelRidSVC = _hotelRidCSV.ToString(),
                     wEndDate = EndDate,
                     wEndDt = EndDate.ToString(ConstantString.STR_DATE),
                     wDayOfStay = DayOfStay,
@@ -1243,6 +1248,7 @@ namespace CRM.Booking.ViewModel {
                         foreach (var item in listStrLineElements) {
                             if (!string.IsNullOrWhiteSpace(item)) {
                                 var hotelName = (from x in HotelNameLst where x.wCode == item select x.wName).FirstOrDefault();
+                                var hotelRid = (from x in HotelNameLst where x.wCode == item select x.RowID).FirstOrDefault();
                                 GetServiceCoutnerListByHotelResult counterDetail = new GetServiceCoutnerListByHotelResult();
                                 counterDetail.RowID = Int64.Parse(serviceCounterId);
                                 counterDetail.wIsCentralServiceCounter = 1;
@@ -1253,6 +1259,7 @@ namespace CRM.Booking.ViewModel {
                                 counterDetail.wHotelAssigned = hotelName;
                                 counterDetail.wStatus = "P";
                                 counterDetail.wIsRejected = "No";
+                                counterDetail.wHotelRowID = hotelRid;
 
                                 if (ServiceCounterLst == null)
                                     ServiceCounterLst = new ObservableCollection<GetServiceCoutnerListByHotelResult>();
@@ -1317,6 +1324,7 @@ namespace CRM.Booking.ViewModel {
                                 if (counterRID.Count > 0) {
                                     foreach (var crid in counterRID) {
                                         var hName = (from x in HotelNameLst where x.wCode == item select x.wName).FirstOrDefault();
+                                        var hRid = (from x in HotelNameLst where x.wCode == item select x.RowID).FirstOrDefault();
                                         var serviceCounterName = (from x in TempServiceCounterLst where x.RowID == crid select x.wName).FirstOrDefault();
                                         GetServiceCoutnerListByHotelResult res = new BookingService.GetServiceCoutnerListByHotelResult() {
                                             wHotelCode = item,
@@ -1325,7 +1333,8 @@ namespace CRM.Booking.ViewModel {
                                             wName = serviceCounterName,
                                             wHotelAssigned = hName,
                                             wStatus = "P", //"In Progress",
-                                            wIsRejected = "No"
+                                            wIsRejected = "No",
+                                            wHotelRowID = hRid
                                         };
                                         ServiceCounterLst.Add(res);
                                     }
@@ -1358,7 +1367,8 @@ namespace CRM.Booking.ViewModel {
                                 wName = serviceCenterCounterName,
                                 wHotelAssigned = item.wName,
                                 wStatus = "P",
-                                wIsRejected = "No"
+                                wIsRejected = "No",
+                                wHotelRowID = item.RowID
                             };
 
                             if (ServiceCounterLst != null) {
@@ -1598,6 +1608,7 @@ namespace CRM.Booking.ViewModel {
                         result.wName = item.ServiceCounterName;
                         result.wCrtByCounterRid = item.wCrtByCounterRid.ToString();
                         result.wHotelCode = item.wCode;
+                        result.wHotelRowID = item.HotelRid;
                         result.wRemark = this.AssignRoomTaskSheetLst?.OrderByDescending(log => log.wCrtDt)
                                                      .Where(log => log.wCounterRid == result.RowID && log.wHotelName == result.wHotelAssigned)
                                                      .Select(log => $"{(string.IsNullOrWhiteSpace(log.wTaskTypeTitle) ? null : $"{Lang.global_txtType}：{log.wTaskTypeTitle}\r\n")}" +

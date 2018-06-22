@@ -33817,6 +33817,9 @@ namespace CRM.Booking.BookingService {
         private string wHotelCodeSCVField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wHotelRidSVCField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsAgentHotelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -34188,6 +34191,19 @@ namespace CRM.Booking.BookingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wHotelRidSVC {
+            get {
+                return this.wHotelRidSVCField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wHotelRidSVCField, value) != true)) {
+                    this.wHotelRidSVCField = value;
+                    this.RaisePropertyChanged("wHotelRidSVC");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wIsAgentHotel {
             get {
                 return this.wIsAgentHotelField;
@@ -34553,6 +34569,9 @@ namespace CRM.Booking.BookingService {
         private long wHotelRequestRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wHotelRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsRejectField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -34673,6 +34692,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.wHotelRequestRidField.Equals(value) != true)) {
                     this.wHotelRequestRidField = value;
                     this.RaisePropertyChanged("wHotelRequestRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wHotelRid {
+            get {
+                return this.wHotelRidField;
+            }
+            set {
+                if ((this.wHotelRidField.Equals(value) != true)) {
+                    this.wHotelRidField = value;
+                    this.RaisePropertyChanged("wHotelRid");
                 }
             }
         }
@@ -90687,6 +90719,9 @@ namespace CRM.Booking.BookingService {
         private string HotelNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long HotelRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char IsRejectedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -90765,6 +90800,19 @@ namespace CRM.Booking.BookingService {
                 if ((object.ReferenceEquals(this.HotelNameField, value) != true)) {
                     this.HotelNameField = value;
                     this.RaisePropertyChanged("HotelName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long HotelRid {
+            get {
+                return this.HotelRidField;
+            }
+            set {
+                if ((this.HotelRidField.Equals(value) != true)) {
+                    this.HotelRidField = value;
+                    this.RaisePropertyChanged("HotelRid");
                 }
             }
         }
