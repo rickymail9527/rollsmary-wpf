@@ -31787,6 +31787,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<char> wIsGrpFirstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsHighly_ValuedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsMDAgentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -31911,6 +31914,9 @@ namespace RollsMary.Place.PlaceService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wShiftField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wShowHighly_ValuedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool wShowMarketLevelTypeField;
@@ -32495,6 +32501,19 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsHighly_Valued {
+            get {
+                return this.wIsHighly_ValuedField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsHighly_ValuedField, value) != true)) {
+                    this.wIsHighly_ValuedField = value;
+                    this.RaisePropertyChanged("wIsHighly_Valued");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wIsMDAgent {
             get {
                 return this.wIsMDAgentField;
@@ -33036,6 +33055,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wShiftField.Equals(value) != true)) {
                     this.wShiftField = value;
                     this.RaisePropertyChanged("wShift");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wShowHighly_Valued {
+            get {
+                return this.wShowHighly_ValuedField;
+            }
+            set {
+                if ((this.wShowHighly_ValuedField.Equals(value) != true)) {
+                    this.wShowHighly_ValuedField = value;
+                    this.RaisePropertyChanged("wShowHighly_Valued");
                 }
             }
         }
