@@ -225,11 +225,24 @@ namespace CRM.Inventory.ViewModel {
             try {
                 this.IsBusy = true;
 
-                if (((ListView)pListView).ItemsSource is ObservableCollection<GetStockInventorySummaryLstResult>) {
+                if (((ListView)pListView).ItemsSource is ObservableCollection<GetStockInventoryTotalLstResult>) {
                     var list = await this.LoadData(1, int.MaxValue);
                     if (list?.Length > 0)
-                        ExportToExcel.ExportFromListView<GetStockInventorySummaryLstResult>(pListView as ListView, list);
+                        ExportToExcel.ExportFromListView<GetStockInventoryTotalLstResult>(pListView as ListView, list);
                 }
+
+                if (((ListView)pListView).ItemsSource is ObservableCollection<GetStockInventorySummaryLstResult>) {
+                    var _rp = await Task.Factory.StartNew(() => this.LoadLotNoData(1, int.MaxValue));
+                    _rp.wLst.Foreach(item => {
+                        item.wWarehouseName = WarehouseLst.FirstOrDefault(x => x.Key == Convert.ToString(item.wWarehouseRid))?.Title ?? string.Empty;
+                        item.wItemName = ItemLst.FirstOrDefault(x => x.Key == Convert.ToString(item.wItemRid))?.Title ?? string.Empty;
+                    });
+                    if (_rp != null && _rp.wLst?.Length > 0)
+                        ExportToExcel.ExportFromListView<GetStockInventorySummaryLstResult>(pListView as ListView, _rp.wLst);
+                }
+
+                base.Run_ListViewExportAllCommand(pListView);
+
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
