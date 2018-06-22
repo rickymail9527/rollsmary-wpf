@@ -1574,6 +1574,7 @@
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeTranListRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeTranV2LstRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAnyTranRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentAuthAccessLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCapitalRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentFollowHistory.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCardInfoRt.cs" />
@@ -1668,6 +1669,7 @@
     <Compile Include="RequestModels\Agent\GetTeamList_AgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetTeamMemberList_AgentRt.cs" />
     <Compile Include="RequestModels\Agent\ProcessAgentTypeImportRt.cs" />
+    <Compile Include="RequestModels\Agent\SetAgentAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentContactMethodRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentContactRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentFollowInfoRt.cs" />
@@ -2152,6 +2154,7 @@
     <Compile Include="RequestModels\Place\GetCustWinLossRt.cs" />
     <Compile Include="RequestModels\Place\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Place\GetFollowTeamMember_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Place\GetRoleFunctionList_ByTypeRt.cs" />
     <Compile Include="RequestModels\Place\GetVersionRt.cs" />
     <Compile Include="RequestModels\Place\SetAgentRt.cs" />
     <Compile Include="RequestModels\Place\SetIpadCrashLogRt.cs" />

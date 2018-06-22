@@ -3563,4 +3563,33 @@
       <Column Name="wLikeRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRoleFunctionList_ByType" Method="GetRoleFunctionList_ByType">
+    <Parameter Name="pUsrId" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pMsg" Type="System.String" DbType="NVarChar(100)" Direction="InOut" />
+    <ElementType Name="GetRoleFunctionList_ByTypeResult">
+      <Column Name="wParentCd" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+      <Column Name="wFunctionCd" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wNamespace" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="wActionType" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wDllName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wSort" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wChkStaffCard" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wChkActionCode" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wChkAuthStaffCard" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wChkAuthActionCode" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wChkIVR" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsKeepLog" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRoleRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wRoleCd" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wReqAgentLock" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

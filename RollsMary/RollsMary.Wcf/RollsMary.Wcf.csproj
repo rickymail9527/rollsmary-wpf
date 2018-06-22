@@ -436,6 +436,7 @@
     <Compile Include="ResponseModels\Agent\GetAdviceLstRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeTranListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeTranV2LstRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentAuthAccessLstRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentCardInfo_MDDListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentCommentSituationByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentContactByAgentCodeInRp.cs" />
@@ -740,6 +741,7 @@
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHis_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentQRCodeRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossIPadTableAmtRp.cs" />
+    <Compile Include="ResponseModels\Place\GetRoleFunctionList_ByTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetVersionRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeptNotificationRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeviceIdentityMappingRp.cs" />

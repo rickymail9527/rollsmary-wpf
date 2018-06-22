@@ -1841,6 +1841,30 @@ namespace RollsMary.WebAPI.SUN.Models {
         }
     }
 
+    public class AgentSavingHistoryV2Model : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "savingAmountHKD")]
+        public decimal wStoreCashChipHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "frozenAmountHKD")]
+        public decimal wFreezeAmtHKD { get; set; }
+
+        [JsonProperty(PropertyName = "savingDetailRecord")]
+        public List<AgentSavingHistoryList> wLst { get; set; }
+
+        [JsonProperty(PropertyName = "totalPageNum")]
+        public int? wTotalPageNum { get; set; }
+
+        public AgentSavingHistoryV2Model() {
+            Code = "";
+            Message = "";
+        }
+    }
+
     public class AgentSavingHistoryList {
         [JsonProperty(PropertyName = "rownum")]
         public int? wRowNum { get; set; }
