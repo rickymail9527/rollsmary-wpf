@@ -188,7 +188,7 @@ namespace CRM.Booking.ViewModel {
                         UcAmountVM.wCurrCode = "";
                     }
                     if (CashTransferResultData != null && !string.IsNullOrEmpty(CashTransferResultData.wRemark)) {
-                        CashTransferResultData.wRemark = string.Empty;
+                        CashTransferResultData.wRemark = CashTransferResultData.wRefNo;
                     }
                     wExchangeFxRate = 1;
                 }
@@ -742,6 +742,7 @@ namespace CRM.Booking.ViewModel {
                 TransferGuid = GenGuid("CTC");
                 CashTransferResultData.wCrtDt = DateTime.Now;
                 CashTransferResultData.wRefNo = __repository.GetCashTransferRefNo();
+                CashTransferResultData.wRemark = string.IsNullOrEmpty(CashTransferResultData.wRefNo) ? CashTransferResultData.wRemark : string.Concat(CashTransferResultData.wRefNo, "\r\n", CashTransferResultData.wRemark);
                 if (ParamIn.bData != null && ParamIn.bData is GetBookingByCashTransferResult) {
                     GetBookingByCashTransferResult _r = ParamIn.bData as GetBookingByCashTransferResult;
                     UcOutAgentVM.wAgentCodeIn = CashTransferResultData.wOutAgentCodeIn = _r.wDebitAgentCodeIn;
@@ -1417,11 +1418,7 @@ namespace CRM.Booking.ViewModel {
             string _relatedBookingRefNo = string.Empty;
 
             CashTransferResultData.wCashTransferStatus = "C";
-            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                CashTransferResultData.wRemark = string.IsNullOrEmpty(CashTransferResultData.wRefNo) ? CashTransferResultData.wRemark : string.Concat(CashTransferResultData.wRefNo, "\r\n", CashTransferResultData.wRemark);
-            } else {
-                CashTransferResultData.wRemark = CashTransferResultData.wRemark ?? string.Empty;
-            }
+            CashTransferResultData.wRemark = CashTransferResultData.wRemark ?? string.Empty;
 
             CashTransferResultData.wTransferGUID = ParamIn.bActionType.Equals(ActionType.INSERT) ? TransferGuid : (CashTransferResultData.wTransferGUID ?? string.Empty);
             if (SelectedBookingRefNoLstData != null && SelectedBookingRefNoLstData.Count() > 0) {
