@@ -1,0 +1,6 @@
+[spa].[SetProcessMDVIPAgentFollowAction]
+[spa].[SetStaffAgentFollow]
+
+table update:
+ALTER TABLE mAgentFollowDtl ALTER COLUMN  wCurDateTime datetime2 NOT NULL
+

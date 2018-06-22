@@ -3002,13 +3002,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetMDAssetByCurrCodeResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAgentFollowHistory")]
-		public ISingleResult<GetRptAgentFollowHistoryResult> GetRptAgentFollowHistory([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth);
-			return ((ISingleResult<GetRptAgentFollowHistoryResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDLastCheckInInfo")]
 		public ISingleResult<GetMDLastCheckInInfoResult> GetMDLastCheckInInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -3030,6 +3023,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth);
 			return ((ISingleResult<GetMDCreditHistoryResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAgentFollowHistory")]
+		public ISingleResult<GetRptAgentFollowHistoryResult> GetRptAgentFollowHistory([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth);
+			return ((ISingleResult<GetRptAgentFollowHistoryResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -45062,7 +45062,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -45384,7 +45384,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -109892,7 +109892,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -118654,7 +118654,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDDoc", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDDoc", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wIDDoc
 		{
 			get
@@ -118670,7 +118670,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPPDoc", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPPDoc", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPPDoc
 		{
 			get
@@ -119490,7 +119490,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc1", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc1", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wDoc1
 		{
 			get
@@ -119506,7 +119506,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc2", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc2", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wDoc2
 		{
 			get
@@ -129886,7 +129886,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -130240,7 +130240,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -166953,194 +166953,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
-	public partial class GetRptAgentFollowHistoryResult
-	{
-		
-		private string _wAgentID;
-		
-		private string _wAgentCode;
-		
-		private string _wAgentName;
-		
-		private string _wYearMth;
-		
-		private string _wType;
-		
-		private string _wStar;
-		
-		private string _wAgentTeamName;
-		
-		private string _wAgentFollowUsrId;
-		
-		private string _wAgentFollowCName;
-		
-		private System.DateTime _wAgentFollowUpdDt;
-		
-		public GetRptAgentFollowHistoryResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentID", DbType="VarChar(14)")]
-		public string wAgentID
-		{
-			get
-			{
-				return this._wAgentID;
-			}
-			set
-			{
-				if ((this._wAgentID != value))
-				{
-					this._wAgentID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(30)")]
-		public string wAgentCode
-		{
-			get
-			{
-				return this._wAgentCode;
-			}
-			set
-			{
-				if ((this._wAgentCode != value))
-				{
-					this._wAgentCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentName", DbType="NVarChar(30)")]
-		public string wAgentName
-		{
-			get
-			{
-				return this._wAgentName;
-			}
-			set
-			{
-				if ((this._wAgentName != value))
-				{
-					this._wAgentName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6)")]
-		public string wYearMth
-		{
-			get
-			{
-				return this._wYearMth;
-			}
-			set
-			{
-				if ((this._wYearMth != value))
-				{
-					this._wYearMth = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="NVarChar(10)")]
-		public string wType
-		{
-			get
-			{
-				return this._wType;
-			}
-			set
-			{
-				if ((this._wType != value))
-				{
-					this._wType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStar", DbType="NVarChar(1) NOT NULL", CanBeNull=false)]
-		public string wStar
-		{
-			get
-			{
-				return this._wStar;
-			}
-			set
-			{
-				if ((this._wStar != value))
-				{
-					this._wStar = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTeamName", DbType="NVarChar(40)")]
-		public string wAgentTeamName
-		{
-			get
-			{
-				return this._wAgentTeamName;
-			}
-			set
-			{
-				if ((this._wAgentTeamName != value))
-				{
-					this._wAgentTeamName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowUsrId", DbType="VarChar(15)")]
-		public string wAgentFollowUsrId
-		{
-			get
-			{
-				return this._wAgentFollowUsrId;
-			}
-			set
-			{
-				if ((this._wAgentFollowUsrId != value))
-				{
-					this._wAgentFollowUsrId = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowCName", DbType="NVarChar(30)")]
-		public string wAgentFollowCName
-		{
-			get
-			{
-				return this._wAgentFollowCName;
-			}
-			set
-			{
-				if ((this._wAgentFollowCName != value))
-				{
-					this._wAgentFollowCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wAgentFollowUpdDt
-		{
-			get
-			{
-				return this._wAgentFollowUpdDt;
-			}
-			set
-			{
-				if ((this._wAgentFollowUpdDt != value))
-				{
-					this._wAgentFollowUpdDt = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetMDLastCheckInInfoResult
 	{
 		
@@ -167826,6 +167638,212 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wIsFirst != value))
 				{
 					this._wIsFirst = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptAgentFollowHistoryResult
+	{
+		
+		private string _wAgentID;
+		
+		private string _wAgentCode;
+		
+		private string _wAgentName;
+		
+		private string _wYearMth;
+		
+		private string _wType;
+		
+		private string _wStar;
+		
+		private string _wAgentTeamName;
+		
+		private string _wAgentFollowUsrId;
+		
+		private string _wAgentFollowCName;
+		
+		private System.DateTime _wAgentFollowUpdDt;
+		
+		private System.DateTime _wAgentFollowCurDt;
+		
+		public GetRptAgentFollowHistoryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentID", DbType="VarChar(14)")]
+		public string wAgentID
+		{
+			get
+			{
+				return this._wAgentID;
+			}
+			set
+			{
+				if ((this._wAgentID != value))
+				{
+					this._wAgentID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(30)")]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentName", DbType="NVarChar(30)")]
+		public string wAgentName
+		{
+			get
+			{
+				return this._wAgentName;
+			}
+			set
+			{
+				if ((this._wAgentName != value))
+				{
+					this._wAgentName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6)")]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="NVarChar(10)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStar", DbType="NVarChar(1) NOT NULL", CanBeNull=false)]
+		public string wStar
+		{
+			get
+			{
+				return this._wStar;
+			}
+			set
+			{
+				if ((this._wStar != value))
+				{
+					this._wStar = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTeamName", DbType="NVarChar(40)")]
+		public string wAgentTeamName
+		{
+			get
+			{
+				return this._wAgentTeamName;
+			}
+			set
+			{
+				if ((this._wAgentTeamName != value))
+				{
+					this._wAgentTeamName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowUsrId", DbType="VarChar(15)")]
+		public string wAgentFollowUsrId
+		{
+			get
+			{
+				return this._wAgentFollowUsrId;
+			}
+			set
+			{
+				if ((this._wAgentFollowUsrId != value))
+				{
+					this._wAgentFollowUsrId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowCName", DbType="NVarChar(30)")]
+		public string wAgentFollowCName
+		{
+			get
+			{
+				return this._wAgentFollowCName;
+			}
+			set
+			{
+				if ((this._wAgentFollowCName != value))
+				{
+					this._wAgentFollowCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wAgentFollowUpdDt
+		{
+			get
+			{
+				return this._wAgentFollowUpdDt;
+			}
+			set
+			{
+				if ((this._wAgentFollowUpdDt != value))
+				{
+					this._wAgentFollowUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowCurDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wAgentFollowCurDt
+		{
+			get
+			{
+				return this._wAgentFollowCurDt;
+			}
+			set
+			{
+				if ((this._wAgentFollowCurDt != value))
+				{
+					this._wAgentFollowCurDt = value;
 				}
 			}
 		}

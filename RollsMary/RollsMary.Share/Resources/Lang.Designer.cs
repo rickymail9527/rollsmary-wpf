@@ -70027,6 +70027,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 建立日期/時間.
+        /// </summary>
+        public static string wCrtDateTime {
+            get {
+                return ResourceManager.GetString("wCrtDateTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 創建部門.
         /// </summary>
         public static string wCrtDept {
