@@ -425,7 +425,8 @@ namespace RollsMary.Data.Infos.Agent {
                     //Redis - check cache
                     try {
                         using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
-                            var _redisServer = _redis.GetServer(RedisConnectionString.Substring(0, RedisConnectionString.IndexOf(',')));
+                            var _endpoints = _redis.GetEndPoints();
+                            var _redisServer = _redis.GetServer(_endpoints.First());
                             IDatabase _redisDB = _redis.GetDatabase(1);
 
                             foreach (string _agentCodeIn in pRt.pAgentRemarkData.Select(q => q.wAgentCodeIn).Distinct()) {
