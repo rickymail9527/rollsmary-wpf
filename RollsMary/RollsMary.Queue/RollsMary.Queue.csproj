@@ -177,6 +177,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>CRM.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\OperateDb.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>OperateDb.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\Queue.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -190,6 +195,7 @@
     <Compile Include="Extend\GetApiLogQueueResult.cs" />
     <Compile Include="Extend\GetQueProcsResult.cs" />
     <Compile Include="Extend\GetSMSAirTicketBookingWait_ReminderResult.cs" />
+    <Compile Include="Extend\GetSMSOperateTableHisResult.cs" />
     <Compile Include="Extend\GetSMSTourGuideBookingResult.cs" />
     <Compile Include="Extend\GetSMSRoomBookingAgency_ReminderResult.cs" />
     <Compile Include="Extend\GetSMSRoomBooking_ReminderResult.cs" />
@@ -298,6 +304,11 @@
       <LastGenOutput>CRM.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
+    <None Include="DataContext\OperateDb.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>OperateDb.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
     <None Include="DataContext\Queue.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>Queue.designer.cs</LastGenOutput>
@@ -310,6 +321,9 @@
     </None>
     <None Include="DataContext\CRM.dbml.layout">
       <DependentUpon>CRM.dbml</DependentUpon>
+    </None>
+    <None Include="DataContext\OperateDb.dbml.layout">
+      <DependentUpon>OperateDb.dbml</DependentUpon>
     </None>
     <EmbeddedResource Include="NLog.config">
       <SubType>Designer</SubType>

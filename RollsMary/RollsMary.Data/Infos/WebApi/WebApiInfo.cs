@@ -9000,5 +9000,23 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
+        public List<OP_GetValue_GetSMSOperateTableHisResult> OP_GetValue_GetSMSOperateTableHis(OP_GetValue_ByTableCodeKeyListRt pRt, ref string pMsg) {
+            List<OP_GetValue_GetSMSOperateTableHisResult> _rtnList = null;
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement _pXml;
+                    string _pXmlStr = Transform.ToXML<OpTableCodeKeyModel>(pRt.pOpTableKeyList).InnerXml;
+                    _pXml = XElement.Parse(_pXmlStr);
+                    _rtnList = _dc.OP_GetValue_GetSMSOperateTableHis(_pXml).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OP_GetValue_GetSMSOperateTableHis", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

@@ -28,12 +28,14 @@ namespace RollsMary.Queue.Infos {
         private string connectionString = string.Empty;
         private string syncConnectionString = string.Empty;
         private string crmConnectionString = string.Empty;
+        private string operateconnectionString = string.Empty;
 
         public QueueInfo() {
             try {
                 connectionString = QueueUtil.RollsMaryConnectionString;
                 syncConnectionString = QueueUtil.RollsMarySyncConnectionString;
                 crmConnectionString = QueueUtil.CRMConnectionString;
+                operateconnectionString = QueueUtil.RollsMary_OperateConnectionString;
                 if (string.IsNullOrEmpty(connectionString)) {
                     connectionString = RollsMary.Queue.Properties.Settings.Default.RollsMaryConnectionString;
                 }
@@ -42,6 +44,9 @@ namespace RollsMary.Queue.Infos {
                 }
                 if (string.IsNullOrEmpty(crmConnectionString)) {
                     crmConnectionString = RollsMary.Queue.Properties.Settings.Default.CRMConnectionString;
+                }
+                if (string.IsNullOrEmpty(operateconnectionString)) {
+                    operateconnectionString = RollsMary.Queue.Properties.Settings.Default.RollsMary_OperateConnectionString;
                 }
             } catch {
             }
@@ -3048,6 +3053,70 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
             return _rtn;
+        }
+
+        public void SetOperateTableHisSMS(string pRefNo) {
+            try {
+                GetSMSOperateTableHisResult _rtn = new GetSMSOperateTableHisResult();
+                int? _rtnCode = 0;
+                string _msg = string.Empty;
+                using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
+                    _rtn = _dc.GetSMSOperateTableHis(pRefNo).FirstOrDefault();
+                    if (_rtn != null) {
+                        List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
+                        //mAgent
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mAgent", wKey = _rtn.wAgentCodeIn });
+
+                        //mLookUp
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mLookUp", wKey = _rtn.wGameSite });
+
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mLookUp", wKey = _rtn.wPlayType });
+
+                        //mCurrency
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mCurrency", wKey = _rtn.wCapitalCurrCode });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mCurrency", wKey = _rtn.wSettleCurrCode });
+
+                        //mSysTablemCurrencyPeriod
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mCurrencyPeriod", wKey = _rtn.wSettleCurrCode });
+
+                        //mSysTable
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_URL" });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPERATE_TABLE_HIS_SMS_GROUPID" });
+
+
+                        Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt();
+                        _valueRt.pOpTableKeyList = _keyList.ToArray();
+
+                        Data.WS_OP.OperateSoapClient _os = new Data.WS_OP.OperateSoapClient();
+                        List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _valueList = _os.OP_GetValue_GetSMSOperateTableHis(_valueRt, ref _msg).ToList();
+                        if(_msg == "OK") {
+                            _rtn.wAgentCName = _valueList.Where(s => s.wKey == _rtn.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wAgentCode_Display = _valueList.Where(s => s.wKey == _rtn.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueSecond).FirstOrDefault();
+                            _rtn.wGameSiteName = _valueList.Where(s => s.wKey == _rtn.wGameSite && s.wTableName == "mLookUp").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wPlayTypeTitle = _valueList.Where(s => s.wKey == _rtn.wPlayType && s.wTableName == "mLookUp").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wCapitalCurrCodeCName = _valueList.Where(s => s.wKey == _rtn.wCapitalCurrCode && s.wTableName == "mCurrency").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wSettleCurrCodeCName = _valueList.Where(s => s.wKey == _rtn.wSettleCurrCode && s.wTableName == "mCurrency").Select(c => c.wValueFirst).FirstOrDefault();
+
+                            string _settleCurrCodeToHKDFxRateStr = _valueList.Where(s => s.wKey == _rtn.wSettleCurrCode && s.wTableName == "mCurrencyPeriod").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wSettleCurrCodeToHKDFxRate = string.IsNullOrEmpty(_settleCurrCodeToHKDFxRateStr) ? 1 : Convert.ToDecimal(_settleCurrCodeToHKDFxRateStr);
+
+                            _rtn.wOperateTableHisSMSUrl = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_URL" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wOperateTableHisSMSGroupID = _valueList.Where(s => s.wKey == "OPERATE_TABLE_HIS_SMS_GROUPID" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+
+                            List<GetSMSOperateTableHisResult> _setList = new List<GetSMSOperateTableHisResult>();
+                            _setList.Add(_rtn);
+                            XElement pXML = null;
+                            string _pXMLStr = Transform.ToXML<GetSMSOperateTableHisResult>(_setList).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _dc.SetProcessOperateTableHisSMS(pXML, pRefNo, ref _rtnCode, ref _msg);
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("SetOperateTableHisSMS_Error", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }
