@@ -9,6 +9,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -243,7 +244,7 @@ namespace CRM.Booking.ViewModel {
 
             this.ResetCustomQuery();
 
-            // 如果ResetCustomQuery已經搜索過一次，就不再進行搜索
+            // 如果ResetCustomQuery（觸發OnSPVMSelectedItemPropertyChanged）已經搜索過一次，就不再進行搜索
             if (!this.__isResetSearchDone)
                 Run_Base_Command(CommandLst.SearchCommand);
         }
@@ -276,7 +277,7 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region PROPERTY CHANGED EVENTS
-        private async void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private async void UcPagerVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
@@ -346,7 +347,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgency.GetTravelPkgTravelAgencyLst(true);
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTravelPkgTravelAgencyLst(true);
         }
         #endregion
 
@@ -357,7 +358,7 @@ namespace CRM.Booking.ViewModel {
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
                     BookingTravelPkgLst = new ObservableCollection<GetBookingTravelPackageLstResult>(list);
-                    UcPagerVM.RecordCount = list.FirstOrDefault()?.wRecordCount ?? 0;
+                    UcPagerVM.RecordCount = list.First().wRecordCount ?? 0;
 
                     SearchPanelVM.ShowShortSearchPanel();
                 } else {
@@ -370,7 +371,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetBookingTravelPackageLstRp LoadData(int pageNum, int pageSize) {
-            var request = new GetBookingTravelPackageLstRt() {
+            var request = new GetBookingTravelPkgLstRt() {
                 pRefNo = __refNoKey,
                 pFromDebitDt = __fromDebitDtKey,
                 pToDebitDt = __toDebitDtKey,
@@ -387,7 +388,7 @@ namespace CRM.Booking.ViewModel {
                 pDestCd = __destCdKey,
                 pPkgTypeCd = __pkgTypeCdKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
@@ -470,7 +471,7 @@ namespace CRM.Booking.ViewModel {
 
         #region PRIVATE FUNCTIONS
         private async void EditBookingTravelPkg(GetBookingTravelPackageLstResult rseult) {
-            ModelBase _param = new ModelBase() {
+            var _param = new ModelBase() {
                 bRowID = rseult.wBookingRid,
                 bActionType = ActionType.UPDATE,
                 bFunctionCd = FunctionCd
@@ -498,7 +499,7 @@ namespace CRM.Booking.ViewModel {
                     } else {
                         this.IsBusy = true;
 
-                        var _rt = new ActionBookingTravelPackageRt() {
+                        var _rt = new ActionBookingTravelPkgRt() {
                             bActionType = 'D',
                             bNonceToken = __nonceGuid,
                             bMainCompNo = LoginInfo.wCompMainNo,
@@ -506,7 +507,7 @@ namespace CRM.Booking.ViewModel {
                         };
 
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
-                        _rt.pBookingTravelPackageResult = SetBookingTravelPackageResult(result, _wUpdBy);
+                        _rt.pBookingTravelPkgResult = SetBookingTravelPackageResult(result, _wUpdBy);
 
                         var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingTravelPackage(_rt, ActionType.DELETE));
                         if (_rp.msg != "OK") {

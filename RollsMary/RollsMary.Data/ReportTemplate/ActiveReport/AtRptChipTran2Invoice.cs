@@ -48,7 +48,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             hWithdraw.Text = __langDict["txtWithdraw"];
             hBalance.Text = __langDict["txtBalance"];
             hCustomer.Text = __langDict["txtCustomer"];
-            hUpdBy.Text = __langDict["txtUpdBy"];
+            //hUpdBy.Text = __langDict["txtUpdBy"];
             // hRemark.Text = __langDict["txtRemark"]; -- R#42805 OP#15760, ´æ´a?”µ±íPDFÒÆ×ß‚äÔ]™Ú  (Branch: GZ-LittleTasks) 20180119
 
             tbChipTotal.Text = __langDict["txtChipTotal"] + ":";
@@ -56,10 +56,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         }
 
         private void detail_Format(object sender, EventArgs e) {
-           if(__pShowUsrId)
-                wUpUserName.DataField = "wUpUserName";
-           else
-                wUpUserName.DataField = "wUpUsrId";
+           //if(__pShowUsrId)
+           //     wUpUserName.DataField = "wUpUserName";
+           //else
+           //     wUpUserName.DataField = "wUpUsrId";
         }
 
         private void pageFooter_Format(object sender, EventArgs e) {

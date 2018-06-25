@@ -337,12 +337,17 @@ namespace RollsMary.Agent.Service {
         Task<GetSMSIntroduceFollowStaffTemplateTypeRp> GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt);
 
         Task<GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp> GetAgentFollowDtl_SMS_WELCOME_LVL4TO9(GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt pRt);
-		
-		Task<ProcessAgentTypeImportRp> ProcessAgentTypeImportAsync(ProcessAgentTypeImportRt pRt);
+
+        Task<ProcessAgentTypeImportRp> ProcessAgentTypeImportAsync(ProcessAgentTypeImportRt pRt);
 
         Task<GetAgentTypeImportListRp> GetAgentTypeImportListAsync(GetAgentTypeImportListRt pRt);
         Task<GetAgentTypeImportDtlRp> GetAgentTypeImportDtlAsync(GetAgentTypeImportDtlRt pRt);
 
         GetCRMBookingSummaryForAgentRp GetCRMBookingSummaryForAgent(GetCRMBookingSummaryForAgentRt pRt);
+
+        Task<GetAgentFollowHistoryRp> GetAgentFollowHistoryAsync(GetAgentFollowHistoryRt pRt);
+
+        Task<GetFollowUserByUsrIdRp> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt);
+
     }
 }

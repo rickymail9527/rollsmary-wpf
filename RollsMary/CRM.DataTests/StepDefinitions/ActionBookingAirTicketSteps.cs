@@ -32,7 +32,7 @@ namespace CRM.DataTests.StepDefinitions {
         private BaseInfo __baseInfo = null;
         private ShareInfo __shareInfo = null;
         private ActionBookingAirTicketRt __actionBookingAirTicketResultData;
-        private GetTicketCollectionResult __ticketCollectionResultData;
+        private GetTicketCollectionByBookingRidResult __ticketCollectionResultData;
         private GetAgentByAgentCode_UserControlResult __agentData;
         List<GetVoucherResult> __getVoucherData;
         private GetTaskSheetResult __taskSheetResultData;
@@ -58,7 +58,7 @@ namespace CRM.DataTests.StepDefinitions {
 
         ObservableCollection<Option> __taskTypeList = new ObservableCollection<Option>();
         ObservableCollection<Option> __subTaskTypeList = new ObservableCollection<Option>();
-        ObservableCollection<GetPassengerDetailsByBookingId_BookingResult> __passengerInfoListData;
+        ObservableCollection<GetPassengerByBookingRidResult> __passengerInfoListData;
 
         List<SetPassengerTravelDocResult> __setPassengerTravelDoc;
         List<UcAirTicketRouteModel> __airRouteLst;
@@ -94,7 +94,7 @@ namespace CRM.DataTests.StepDefinitions {
             this.__actionBookingAirTicketResultData.pBookingResult = new SetBookingResult();
             this.__actionBookingAirTicketResultData.pBookingAirTicketResult = new GetBookingAirTicketResult();
             this.__actionBookingAirTicketResultData.pTicketCollectionResult = new SetTicketCollectionResult();
-            this.__ticketCollectionResultData = new GetTicketCollectionResult();
+            this.__ticketCollectionResultData = new GetTicketCollectionByBookingRidResult();
         }
 
         [Given(@"Load DropDown Data for ActionBookingAirTicket")]
@@ -140,7 +140,7 @@ namespace CRM.DataTests.StepDefinitions {
 
             _msg = "";
             __supplierLst = new ObservableCollection<Option>();
-            var _list9 = __info.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }, ref _msg);
+            var _list9 = __info.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }, ref _msg);
             Assert.IsTrue(AcsUtils.IsOutputMessageOK(_msg), "GetTravelAgencyList error: " + _msg);
             foreach (var item in _list9.Where(obj => obj.wIsAirTic == 'Y'))
                 __supplierLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString(), KeyID = item.RowID });
@@ -150,7 +150,7 @@ namespace CRM.DataTests.StepDefinitions {
         private ObservableCollection<Option> LoadTravelAgency() {
             string _msg = "";
             var travelAgencyList = new ObservableCollection<Option>();
-            var _list = __info.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }, ref _msg);
+            var _list = __info.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp }, ref _msg);
             Assert.IsTrue(AcsUtils.IsOutputMessageOK(_msg), "LoadTravelAgency error: " + _msg);
             foreach (var result in _list.Where(item => item.wIsAirTic == 'Y')) {
                 travelAgencyList.Add(new Option { Title = result.wCode + " - " + result.wName, Key = result.RowID.ToString() });
@@ -375,7 +375,7 @@ namespace CRM.DataTests.StepDefinitions {
             __actionBookingAirTicketResultData.pBookingResult.wUpdBy = LoginInfo.wUserRid ?? 0;
 
             // 航線
-            __actionBookingAirTicketResultData.pAirTicketRoutessResult = GetAirTicketRouteLst();
+            __actionBookingAirTicketResultData.pAirTicketRouteLst = GetAirTicketRouteLst();
             __actionBookingAirTicketResultData.bActionType = 'I';
             __actionBookingAirTicketResultData.bMainCompNo = LoginInfo.wCompMainNo;
             __actionBookingAirTicketResultData.bNonceToken = Guid.NewGuid().ToString();
@@ -460,7 +460,7 @@ namespace CRM.DataTests.StepDefinitions {
 
             __actionBookingAirTicketResultData.pTicketCollectionResult.wBookingRid = __bookingRid ?? 0;
 
-            var _rt = new GetBookingRt() { pBookingId = __bookingRid ?? 0, bIp = LoginInfo.wCurrentIp };
+            var _rt = new GetBookingRt() { pBookingRid = __bookingRid ?? 0, bIp = LoginInfo.wCurrentIp };
             string _msg = "";
             var _booking = __info.GetBooking(_rt, ref _msg).FirstOrDefault();
             Assert.IsNotNull(_booking);
@@ -521,7 +521,7 @@ namespace CRM.DataTests.StepDefinitions {
                     _list.Add(_rt);
 
                 }
-                __actionBookingAirTicketResultData.pVoucherResult = _list;
+                __actionBookingAirTicketResultData.pVoucherLst = _list;
             }
         }
 
@@ -671,8 +671,8 @@ namespace CRM.DataTests.StepDefinitions {
             __ucPassengerInfoModel.Currency = __currencyLst.FirstOrDefault(x => x.Key == __actionBookingAirTicketResultData.pBookingAirTicketResult.wCurrCode)?.Title;
 
             __ucPassengerInfoModel.ReqAgentCodeIn = Convert.ToInt64(__agentData.wAgentCodeIn);
-            __ucPassengerInfoModel.GetPassengerDetailsResult = new CRM.Booking.BookingService.GetPassengerDetailsByBookingId_BookingResult() { wCrtDt = RollsMary.Share.Utils.Now, wStatus = "A", wCrtBy = LoginInfo.wUserRid ?? 0 };
-            __ucPassengerInfoModel.BookingClientStatus = string.Empty;
+            __ucPassengerInfoModel.GetPassengerDetailsResult = new CRM.Booking.BookingService.GetPassengerByBookingRidResult() { wCrtDt = RollsMary.Share.Utils.Now, wStatus = "A", wCrtBy = LoginInfo.wUserRid ?? 0 };
+            __ucPassengerInfoModel.PassengerBookingStatus = string.Empty;
             __ucPassengerInfoModel.GetPassengerDetailsResult.RowID = 0;
 
             __ucPassengerInfoModel.GetPassengerDetailsResult.wPassengerSeqNo = 1;
@@ -704,7 +704,6 @@ namespace CRM.DataTests.StepDefinitions {
             __ucPassengerInfoModel.GetPassengerDetailsResult.wNickname = __clientData.wNickname;
             __ucPassengerInfoModel.GetPassengerDetailsResult.wPersonRole = __clientData.wRole;
             __ucPassengerInfoModel.GetPassengerDetailsResult.wGender = __clientData.wGender;
-            __ucPassengerInfoModel.GetPassengerDetailsResult.wExpiryDt = RollsMary.Share.Utils.Now.AddYears(3);
             // Keep original action for air ticket / heli identification
             __ucPassengerInfoModel.GetPassengerDetailsResult.wPassengerBookingStatus = "P";
             __ucPassengerInfoModel.GetPassengerDetailsResult.wPersonRid = (long)__clientData.RowID;
@@ -722,7 +721,7 @@ namespace CRM.DataTests.StepDefinitions {
             //__ucPassengerInfoModel.GetPassengerDetailsResult.wPersonTravelDocNo = _personTravelDocIDNumbers;
 
             List<CRM.Booking.BookingService.GetAirTicketRouteLstResult> _tmpRouteLst = new List<CRM.Booking.BookingService.GetAirTicketRouteLstResult>();
-            foreach (var _routeItem in __actionBookingAirTicketResultData.pAirTicketRoutessResult) {
+            foreach (var _routeItem in __actionBookingAirTicketResultData.pAirTicketRouteLst) {
                 var _rec = new CRM.Booking.BookingService.GetAirTicketRouteLstResult();
                 RollsMary.Share.Utils.CopyClassProperties(_routeItem, ref _rec);
                 _rec.RowID = _routeItem.RowID;
@@ -732,7 +731,7 @@ namespace CRM.DataTests.StepDefinitions {
 
             __ucPassengerInfoModel.AirTicketRoutesResultList = _tmpRouteLst;
 
-            __ucPassengerInfoModel.BookingClientStatus = "P";
+            __ucPassengerInfoModel.PassengerBookingStatus = "P";
             __setPassengerTravelDoc = AddPersonDoc();
 
 
@@ -818,9 +817,7 @@ namespace CRM.DataTests.StepDefinitions {
 
 
             GetPersonTravelDocListRt _rt = new GetPersonTravelDocListRt() {
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 pStatus = 'A',
                 pPersonRid = __clientData.RowID,
                 pPassengerRid = -1,
@@ -874,9 +871,7 @@ namespace CRM.DataTests.StepDefinitions {
                 Assert.IsTrue(AcsUtils.IsOutputMessageOK(_msg, _errorCode), "SetPersonTravelDoc error: " + _msg);
 
                 _rt = new GetPersonTravelDocListRt() {
-                    bPageNum = 1,
-                    bPageSize = int.MaxValue,
-                    bLangCd = LoginInfo.wUsrSysLang,
+                    pLangCd = LoginInfo.wUsrSysLang,
                     pStatus = 'A',
                     pPersonRid = __clientData.RowID,
                     pPassengerRid = -1,
@@ -921,20 +916,19 @@ namespace CRM.DataTests.StepDefinitions {
             return _list;
         }
 
-        private List<SetPassengerDetailsResult> SetPassengerData(UcPassengerInfoModel pPassengerInfoModelData) {
-            List<SetPassengerDetailsResult> _passengerDetailsList = new List<SetPassengerDetailsResult>();
-            List<GetPassengerDetailsByBookingId_BookingResult> _list = new List<GetPassengerDetailsByBookingId_BookingResult>();
-            var _result = new GetPassengerDetailsByBookingId_BookingResult();
+        private List<GetPassengerDetailsResult> SetPassengerData(UcPassengerInfoModel pPassengerInfoModelData) {
+            var _passengerDetailsList = new List<GetPassengerDetailsResult>();
+            List<GetPassengerByBookingRidResult> _list = new List<GetPassengerByBookingRidResult>();
+            var _result = new GetPassengerByBookingRidResult();
             RollsMary.Share.Utils.CopyClassProperties(pPassengerInfoModelData.GetPassengerDetailsResult, ref _result);
             _list.Add(_result);
             foreach (var result in _list) {
-                SetPassengerDetailsResult _passengerDetailsResult = new SetPassengerDetailsResult();
+                var _passengerDetailsResult = new GetPassengerDetailsResult();
                 _passengerDetailsResult.wBookingRid = result.wBookingRid;
                 _passengerDetailsResult.wRoomBookingRid = -1;
                 _passengerDetailsResult.wCasinoCardRid = -1;
                 _passengerDetailsResult.RowID = result.RowID;
                 _passengerDetailsResult.wPersonRid = result.wPersonRid;
-                _passengerDetailsResult.wPersonTravelDocRid = -1;
                 _passengerDetailsResult.wTakeOffDt = DateTime.MinValue;
                 _passengerDetailsResult.wClientTicketNo = result.wClientTicketNo;
                 _passengerDetailsResult.wStatus = string.IsNullOrEmpty(result.wStatus) ? "A" : result.wStatus;
@@ -944,16 +938,10 @@ namespace CRM.DataTests.StepDefinitions {
                     _passengerDetailsResult.wPassengerBookingStatus = "C";
                 else
                     _passengerDetailsResult.wPassengerBookingStatus = result.wPassengerBookingStatus;
-                _passengerDetailsResult.wAirTicketBookingRid = __actionBookingAirTicketResultData.pBookingAirTicketResult.RowID;
-                _passengerDetailsResult.wAirTicketGroupBookingRid = -1;
                 _passengerDetailsResult.wDestination = string.Empty;
                 _passengerDetailsResult.wRemark = (string.IsNullOrEmpty(result.wRemark) ? string.Empty : result.wRemark);
-                _passengerDetailsResult.wCheckInServiceBookingRid = -1;
                 _passengerDetailsResult.wDepartFlightNo = string.Empty;
-                _passengerDetailsResult.wAirlineId = string.Empty;
-                _passengerDetailsResult.wPrivatePlaneBookingId = -1;
                 _passengerDetailsResult.wRequesterAcc = result.wRequesterAcc > 0 ? result.wRequesterAcc : -1;
-                _passengerDetailsResult.wClientBookingId = -1;
                 _passengerDetailsResult.wUpdBy = LoginInfo.wUserRid ?? 0;
                 _passengerDetailsResult.wUpdDt = RollsMary.Share.Utils.Now;
                 _passengerDetailsResult.wCrtBy = LoginInfo.wUserRid.GetValueOrDefault(-1);
@@ -961,8 +949,6 @@ namespace CRM.DataTests.StepDefinitions {
                 _passengerDetailsResult.wType = BookingType.AIRTICKET.ToString();
                 _passengerDetailsResult.wAmount = result.wAmount;
                 _passengerDetailsResult.wCost = result.wCost;
-                _passengerDetailsResult.wIsValidDateLessThanSixMnth = result.wIsValidDateLessThanSixMnth == '\0' ? 'N' : 'Y';
-                _passengerDetailsResult.wRefRid = result.wRefRid;
                 _passengerDetailsResult.wPassengerSeqNo = result.wPassengerSeqNo;
                 _passengerDetailsResult.wCancelBy = result.wCancelBy;
                 _passengerDetailsResult.wCancelDebitDt = result.wCancelDebitDt;
@@ -972,8 +958,6 @@ namespace CRM.DataTests.StepDefinitions {
                 _passengerDetailsResult.wOtherReason = result.wOtherReason == null ? string.Empty : result.wOtherReason;
                 _passengerDetailsResult.wIsWaiting = result.wIsWaiting;
                 _passengerDetailsResult.wRouteRid = -1;
-                _passengerDetailsResult.wExpiryDt = result.wExpiryDt;
-                _passengerDetailsResult.wOrderNo = string.Empty;
                 _passengerDetailsList.Add(_passengerDetailsResult);
             }
             return _passengerDetailsList;
@@ -982,8 +966,8 @@ namespace CRM.DataTests.StepDefinitions {
         [Then(@"I press save ActionBookingAirTicket again")]
         public void ThenIPressSaveActionBookingAirTicketAgain() {
 
-            __actionBookingAirTicketResultData.pPassengerDetailsResult = SetPassengerData(__ucPassengerInfoModel);
-            __actionBookingAirTicketResultData.pSetPassengerTravelDocResult = __setPassengerTravelDoc;
+            __actionBookingAirTicketResultData.pPassengerLst = SetPassengerData(__ucPassengerInfoModel);
+            __actionBookingAirTicketResultData.pPassengerTravelDocLst = __setPassengerTravelDoc;
 
             string _msg = "";
             int? _errorCode = 0;
@@ -1011,12 +995,12 @@ namespace CRM.DataTests.StepDefinitions {
         [Then(@"I press save ActionBookingAirTicket for canceling")]
         public void ThenIPressSaveActionBookingAirTicketForCanceling() {
             if (new[] { "CL", "UQ" }.Contains(__actionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus)) {
-                __actionBookingAirTicketResultData.pPassengerDetailsResult?.Where(item => item.wStatus == "A").Foreach(item => item.wPassengerBookingStatus = "CL");
+                __actionBookingAirTicketResultData.pPassengerLst?.Where(item => item.wStatus == "A").Foreach(item => item.wPassengerBookingStatus = "CL");
             }
 
             //设置小单取消/退款原因
-            if (__actionBookingAirTicketResultData.pPassengerDetailsResult?.Any() == true) {
-                foreach (var item in __actionBookingAirTicketResultData.pPassengerDetailsResult) {
+            if (__actionBookingAirTicketResultData.pPassengerLst?.Any() == true) {
+                foreach (var item in __actionBookingAirTicketResultData.pPassengerLst) {
                     var passenger = __ucPassengerInfoModel.GetPassengerDetailsResult;
                     if (passenger != null && (passenger.wPassengerBookingStatus == "CL" || passenger.wPassengerBookingStatus == "RF")) {
                         //如果小单没有取消/退款原因，使用大单取消/退款原因
@@ -1045,8 +1029,8 @@ namespace CRM.DataTests.StepDefinitions {
 
             //根据大单改变小单的状态，否则会出现大、小单状态不一致的情况
             //e.g. 新建一张单，保存完成后（此时没有客户）， 完成 --> 不保存 --> 添加客户 --> 保存（大单完成，小单处理中）
-            if (__actionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus != "P" && __actionBookingAirTicketResultData.pPassengerDetailsResult?.Count > 0) {
-                foreach (var item in __actionBookingAirTicketResultData.pPassengerDetailsResult.Where(item => item.wStatus == "A")) {
+            if (__actionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus != "P" && __actionBookingAirTicketResultData.pPassengerLst?.Count > 0) {
+                foreach (var item in __actionBookingAirTicketResultData.pPassengerLst.Where(item => item.wStatus == "A")) {
                     switch (__actionBookingAirTicketResultData.pBookingAirTicketResult.wBookingStatus) {
                         case "CL":
                         case "UQ":

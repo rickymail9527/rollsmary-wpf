@@ -1,0 +1,256 @@
+﻿<base:BaseCore
+    x:Class="RollsMary.VIP.View.PersonDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share">
+    <base:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+        <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
+
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+            <Setter Property="Padding" Value="5,10" />
+            <Setter Property="TextAlignment" Value="Right" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Width" Value="160" />
+        </Style>
+
+        <Style TargetType="{x:Type ComboBoxItem}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                    <Setter Property="IsEnabled" Value="False" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </base:BaseCore.Resources>
+
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay}">
+            <DockPanel LastChildFill="False" Margin="16,16,32,32">
+                <TextBlock
+                    DockPanel.Dock="Top"
+                    Style="{StaticResource TextStyle_ModuleHeader}"
+                    Padding="16"
+                    Text="{x:Static lang:Lang.typeVIPPERSONDTL_Core}" />
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtVIPAgentCode}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <uc:UcAgentView DataContext="{Binding UcAgentVM, Mode=OneTime}" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtVIPPersonName}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <TextBox
+                        Width="200"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{Binding PersonName, Mode=TwoWay}"
+                        IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtVIPPersonIdentity}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <ComboBox
+                        Width="200"
+                        DisplayMemberPath="Title"
+                        SelectedValuePath="Key"
+                        SelectedValue="{Binding PersonIdentityCd}"
+                        ItemsSource="{Binding PersonIdentityLst}"
+                        IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtVIPAuthorizer}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <ComboBox
+                        Width="200"
+                        DisplayMemberPath="Title"
+                        SelectedValuePath="Key"
+                        SelectedValue="{Binding AuthorizerAgentCodeIn}"
+                        SelectedItem="{Binding Authorizer, Mode=OneWayToSource}"
+                        ItemsSource="{Binding AuthorizerLst}"
+                        IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtVIPAuthorizerIdentity}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <TextBox
+                        Width="200"
+                        IsEnabled="False"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{Binding AuthorizerIdentity.Title, Mode=OneWay}" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtVIPPersonRelationship}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <ComboBox
+                        Width="200"
+                        DisplayMemberPath="Title"
+                        SelectedValuePath="Key"
+                        SelectedValue="{Binding RelationshipCd}"
+                        ItemsSource="{Binding RelationshipLst}"
+                        IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtVIPPersonGender}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <ComboBox
+                        Width="200"
+                        DisplayMemberPath="Title"
+                        SelectedValuePath="Key"
+                        SelectedValue="{Binding GenderCd}"
+                        ItemsSource="{Binding GenderLst}"
+                        IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtCalendarType}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <ComboBox
+                        Width="200"
+                        DisplayMemberPath="Title"
+                        SelectedValuePath="Key"
+                        SelectedValue="{Binding CalendarTypeCd}"
+                        ItemsSource="{Binding CalendarTypeLst}" />
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtVIPBirthday}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <TextBox
+                        Width="200"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{Binding Birthday, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
+                        IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtSolarBirthday}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <TextBox Width="200" Style="{StaticResource TextBoxStyle}" Text="{Binding SolarBirthday, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="LostFocus">
+                                <ei:CallMethodAction MethodName="SetLunarBirthday" TargetObject="{Binding}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBox>
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtLunarBirthday}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <TextBox Width="200" Style="{StaticResource TextBoxStyle}" Text="{Binding LunarBirthday, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="LostFocus">
+                                <ei:CallMethodAction MethodName="SetSolarBirthday" TargetObject="{Binding}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBox>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtAgentFollowTeam}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <ComboBox
+                        Width="200"
+                        DisplayMemberPath="Title"
+                        SelectedItem="{Binding FollowTeam}"
+                        ItemsSource="{Binding FollowTeamLst}" />
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtAgentFollowUsr}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <ComboBox
+                        Width="200"
+                        DisplayMemberPath="Title"
+                        SelectedItem="{Binding FollowUsr}"
+                        ItemsSource="{Binding FollowUsrLst}" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtContactWay}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <ComboBox
+                        Width="200"
+                        DisplayMemberPath="Title"
+                        SelectedValuePath="Key"
+                        SelectedValue="{Binding ContactWayCd}"
+                        ItemsSource="{Binding ContactWayLst}" />
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtTelNumber}" />
+                        <Run Text="  " />
+                    </TextBlock>
+                    <TextBox Width="200" Style="{StaticResource TextBoxStyle}" Text="{Binding TelNumber, Mode=TwoWay}" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtWhatsappNumber}" />
+                        <Run Text="  " Foreground="Red" />
+                    </TextBlock>
+                    <TextBox Width="200" Style="{StaticResource TextBoxStyle}" Text="{Binding WhatsappNumber, Mode=TwoWay}" />
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtWeChatName}" />
+                        <Run Text="  " Foreground="Red" />
+                    </TextBlock>
+                    <TextBox Width="200" Style="{StaticResource TextBoxStyle}" Text="{Binding WeChatName, Mode=TwoWay}" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtWeChatNumber}" />
+                        <Run Text="  " Foreground="Red" />
+                    </TextBlock>
+                    <TextBox Width="200" Style="{StaticResource TextBoxStyle}" Text="{Binding WeChatNumber, Mode=TwoWay}" />
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtIsWeChatVerify}" />
+                        <Run Text="  " Foreground="Red" />
+                    </TextBlock>
+                    <CheckBox Width="200" VerticalAlignment="Center" IsChecked="{Binding IsWeChatVerify, Mode=TwoWay}" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtPresentGift}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <CheckBox Width="200" VerticalAlignment="Center" IsChecked="{Binding IsPresentGift, Mode=TwoWay}" />
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.txtBudgetRatio}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <TextBox Width="200" Style="{StaticResource TextBoxStyle}" Text="{Binding BudgetRatio, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="{x:Static lang:Lang.global_txtStatus}" />
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <ComboBox
+                        Width="200"
+                        DisplayMemberPath="Title"
+                        SelectedValuePath="Key"
+                        SelectedValue="{Binding StatusCd}"
+                        ItemsSource="{Binding StatusLst}"
+                        IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
+                </StackPanel>
+            </DockPanel>
+        </DockPanel>
+    </AdornerDecorator>
+</base:BaseCore>

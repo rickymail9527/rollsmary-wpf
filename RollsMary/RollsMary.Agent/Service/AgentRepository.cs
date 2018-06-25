@@ -2967,5 +2967,30 @@ namespace RollsMary.Agent.Service {
                 return _client.GetCRMBookingSummaryForAgent(pRt);
             }
         }
+
+        public async Task<GetAgentFollowHistoryRp> GetAgentFollowHistoryAsync(GetAgentFollowHistoryRt pRt) {
+            GetAgentFollowHistoryRp _rp = new GetAgentFollowHistoryRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentFollowHistoryAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetFollowUserByUsrIdRp> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt) {
+            GetFollowUserByUsrIdRp _rp = new GetFollowUserByUsrIdRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetFollowUserByUsrIdAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
     }
 }

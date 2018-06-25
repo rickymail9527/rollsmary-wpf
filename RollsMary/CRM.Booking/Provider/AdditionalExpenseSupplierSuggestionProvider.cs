@@ -9,7 +9,7 @@ namespace CRM.Booking.Provider {
 
     public class AdditionalExpenseSupplierSuggestionProvider : ISuggestionProvider {
         public AdditionalExpenseSupplierSuggestionProvider() {
-            SupplierLst = CRM.Share.Global.OptionLst.TravelAgency.GetTravelAgencyLst(false);
+            SupplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(false);
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

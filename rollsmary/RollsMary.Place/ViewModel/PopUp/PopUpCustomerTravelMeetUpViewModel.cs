@@ -1042,7 +1042,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 foreach (var item in MeetUpReasonCB.ItemList) {
                     if (item.IsSelected) {
                         MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "Y");
-                    }
+                    } else
+                        MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "N");
                 }
 
                 // 轉介原跟進
@@ -1051,7 +1052,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 foreach (var item in ServiceChoiceCB.ItemList) {
                     if (item.IsSelected) {
                         MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "Y");
-                    }
+                    } else
+                        MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "N");
                 }
                 //本場接觸身份
                 MDContactNotesDtlLst.Where(r => r.wOption == MeetUpAgentTypeKey).ToList().ForEach(r => r.wValue = "Y");
@@ -1060,7 +1062,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 foreach (var item in SwitchedCommCB.ItemList) {
                     if (item.IsSelected) {
                         MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "Y");
-                    }
+                    } else
+                        MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "N");
                 }
                 pDtlLst.AddRange(MDContactNotesDtlLst);
             }
@@ -1078,7 +1081,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 SetBaseRp _rtn = await __repository.SetProcessMDContactNotes(_rt);
                 if (_rtn.msg == "OK") {
 
-                    SendSMS(_rtn.ReturnRowID == 0 ? (_model.wMDContactRID ?? 0) : _rtn.ReturnRowID, _model);
+                    //SendSMS(_rtn.ReturnRowID == 0 ? (_model.wMDContactRID ?? 0) : _rtn.ReturnRowID, _model); //OP#19397不Trigger SMS
 
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     //PopupClose(true);
@@ -1153,6 +1156,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     _smsModel.SMSType = SMSTemplateType.SMS_AGENTTYPE;
                     _smsModel.MainCompNo = LoginInfo.wCompMainNo;
                     _smsModel.ActionType = 'I';
+                    _smsModel.RowID = AgentDtlResult.RowID;
 
                     Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
                     _smsTmp.wAgentCode = AgentDtlResult.wAgentCode;
@@ -1244,15 +1248,16 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         private void OnSaveTravelCommand() {
 
+            //原跟進編輯權限
+            //if (MeetUpAgentTypeKey != OrgMeetUpAgentTypeKey)
+            //    Check_ActionCodeProcess("SAVETRAVEL", new ModelBase() {
+            //        //bActionType = ActionType.SAVE
+            //    }, ViewModelCode.PLACEV2TRAVEL);
+            //else
 
-            if (MeetUpAgentTypeKey != OrgMeetUpAgentTypeKey)
-                Check_ActionCodeProcess("SAVETRAVEL", new ModelBase() {
-                    //bActionType = ActionType.SAVE
-                }, ViewModelCode.PLACEV2TRAVEL);
-            else
-                Check_ActionCodeProcess("EDIT", new ModelBase() {
-                    bActionType = ActionType.EDIT
-                }, ViewModelCode.PLACEV2TRAVEL);
+            Check_ActionCodeProcess("EDIT", new ModelBase() {
+                bActionType = ActionType.EDIT
+            }, ViewModelCode.PLACEV2TRAVEL);
 
             //if (string.IsNullOrEmpty(MeetUpAgentTypeKey)) {
             //    ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtMeetUpAgentType);
@@ -1285,17 +1290,21 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 } else {
                     if (!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn) || IsNickNameEnabled == false) {
 
-                        if (IsVaildSaveContact()) {
-                            SaveMDContact(
-                                ((DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > _ValidMTime))
-                                || SelectedMDType == "A") ? 'N' : 'Y');
+                        //if (IsVaildSaveContact()) {
+                        SaveMDContact(
+                            (
+                                (DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > _ValidMTime) &&
+                                (!string.IsNullOrEmpty(ServiceChoiceCB.SelectItemStr) || !string.IsNullOrEmpty(SwitchedCommCB.SelectItemStr))
+
+                            )
+                            || SelectedMDType == "A") ? 'N' : 'Y');
 
 
-                            if (IsNickNameEnabled == true && AgentDtlResult.wNickName != _OrgNickName)
-                                SaveAgentData();
-                        } else {
-                            ShowMessage(DialogType.Error, Lang.txtMsgUpdateUsrInMDUsrLst);
-                        }
+                        if (IsNickNameEnabled == true && AgentDtlResult.wNickName != _OrgNickName)
+                            SaveAgentData();
+                        //  } else {
+                        //      ShowMessage(DialogType.Error, Lang.txtMsgUpdateUsrInMDUsrLst);
+                        // }
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgFail);
                     }

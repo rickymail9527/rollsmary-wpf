@@ -1,0 +1,17 @@
+CREATE TABLE [dbo].[eBonusPointsSettle]
+(
+[RowID] [bigint] NOT NULL,
+[wCompNo] [int] NOT NULL,
+[wCageCodeIn] [varchar] (14) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wBonusRID] [bigint] NULL,
+[wAmount] [numeric] (18, 4) NULL,
+[wSettleTranNo] [varchar] (15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wSettleInstantTranNo] [varchar] (20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[wUpdBy] [bigint] NULL,
+[wUpdDt] [datetime2] NULL CONSTRAINT [DF__eBonusPoi__wUpdD__25B17ECA] DEFAULT ([dbo].[fnUTC8Now]())
+) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[eBonusPointsSettle] ADD CONSTRAINT [PK_eBonusPointsSettle] PRIMARY KEY NONCLUSTERED  ([RowID]) ON [PRIMARY]
+GO
+CREATE CLUSTERED INDEX [CI_BonusRID] ON [dbo].[eBonusPointsSettle] ([wBonusRID]) ON [PRIMARY]
+GO

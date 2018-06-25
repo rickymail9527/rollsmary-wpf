@@ -13,8 +13,7 @@ using System.Transactions;
 
 namespace CRM.Data.Infos.Share.Tests {
     [TestFixture()]
-    public class ShareInfoTests
-    {
+    public class ShareInfoTests {
         private List<TestCaseModel> __testCaseList = null;
         private ShareInfo __info = null;
         // Store test result and save to DB after all tests finished
@@ -224,13 +223,8 @@ namespace CRM.Data.Infos.Share.Tests {
                         actiontype = ActionType.INSERT;
                         break;
                 }
-                try {
-                    using (TransactionScope scope = new TransactionScope()) {
-                        _rtnList = __info.SetTaskSheet(JsonConvert.DeserializeObject<SetTaskSheet_ShareRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
-                    }
-                } catch (Exception ex) {
-                    _rtnMsg = ex.Message;
-                    _rtnList = new List<SetTaskSheetResult>();
+                using (TransactionScope scope = new TransactionScope()) {
+                    _rtnList = __info.SetTaskSheet(JsonConvert.DeserializeObject<SetTaskSheet_ShareRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                 }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {

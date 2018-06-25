@@ -232,12 +232,23 @@
                             <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisReturnMCommSet, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <ucMkt:UcMDChartReturnMCommSetView DataContext="{Binding UcMDChartReturnMCommSetVM}" />
                             </StackPanel>
+
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAppointDinner, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartAppointDinnerView DataContext="{Binding UcMDChartAppointDinnerVM}" />
+                            </StackPanel>
                             
                         </StackPanel>
 
-                        <StackPanel Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}">
+                         <!-- Agent List V2 -->
+                        <!--<StackPanel Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}">
                             <ucCRM:UCMDAgentListV2View DataContext="{Binding UCMDAgentListVM}" />
+                        </StackPanel>-->
+
+                        <!-- Agent List V3 -->
+                        <StackPanel Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ucCRM:UCMDAgentListV3View DataContext="{Binding UCMDAgentListVM}" />
                         </StackPanel>
+                        
                     </StackPanel>
 
                     <StackPanel>

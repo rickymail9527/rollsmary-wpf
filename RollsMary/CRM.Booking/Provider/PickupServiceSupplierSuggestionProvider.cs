@@ -10,7 +10,7 @@ namespace CRM.Booking.Provider {
     internal class PickupServiceSupplierSuggestionProvider : ISuggestionProvider {
         private IEnumerable<Option> __supplierLst { get; set; }
         public void LoadData() {
-            __supplierLst = CRM.Share.Global.OptionLst.TravelAgency.GetPickupTravelAgencyLst(false);
+            __supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetPickupTravelAgencyLst(false);
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

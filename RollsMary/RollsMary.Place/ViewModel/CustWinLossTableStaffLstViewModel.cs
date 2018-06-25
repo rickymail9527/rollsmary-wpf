@@ -177,6 +177,13 @@ namespace RollsMary.Place.ViewModel {
 
             SetCustWinLossTableStaffRp _rp = await _repository.SetCustWinLossTableStaff(_rt);
             if (_rp.msg == "OK") {
+                _repository.SetQuickTranRequestWithLoginUsrAsync(new SetQuickTranRequestWithLoginUsrRt {
+                    pCompNo = LoginInfo.wCompNo,
+                    bActionType = 'I',
+                    pUsrRIDLst = new long[] { LoginInfo.wUserRid ?? 0 },
+                    pDeviceUID = "",
+                    bMainCompNo = LoginInfo.wCompMainNo
+                });
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 LoadData();
                 SetQuickTranRequest();

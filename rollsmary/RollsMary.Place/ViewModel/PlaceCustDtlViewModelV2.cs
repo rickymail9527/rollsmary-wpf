@@ -1113,7 +1113,8 @@ namespace RollsMary.Place.ViewModel {
 
                         foreach (var _rec in _recWithMaxDT) {
                             foreach (var _wltx in CustWinLossTripLst) {
-                                if (_wltx.wRelateCustWLTranRID == _rec.wRelateCustWLTranRID && _wltx.wEndTime == _rec.wEndTime) {
+                                if (_wltx.wRelateCustWLTranRID == _rec.wRelateCustWLTranRID && _wltx.wEndTime == _rec.wEndTime
+                                    && _wltx.RowID == (CustWinLossData.wLastRowID ?? CustWinLossData.RowID)) {
                                     TripDataList.Add(_wltx.CastWithPropertyNames<Share.Models.SMS.SMSWinLossTripModel>());
                                 }
                             }
@@ -1451,6 +1452,11 @@ namespace RollsMary.Place.ViewModel {
 
             if (CustWinLossData.wStatus == 'C' && CustWinLossData.RowID == 0) {
                 ShowMessage(DialogType.Error, Lang.global_msgMissingCustWinLossOpen);
+                return false;
+            }
+
+            if (CustWinLossData.wStatus == 'C' && __UcDateVM_Out.wDateTime < __UcDateVM_In.wDateTime) {
+                ShowMessage(DialogType.Error, Lang.msgEndTimeSmallerThanStartTime);
                 return false;
             }
 
@@ -2269,27 +2275,34 @@ namespace RollsMary.Place.ViewModel {
                 string _leave = "";
                 int _idx = 1;
 
-                List<ClientDetailModel> _currList = new List<ClientDetailModel>();
-                _currList = TripDataList.Select(s => new ClientDetailModel { wCurrCode = s.wCurrCode, wCapitalRemark = string.Empty, wLeaveRemark = string.Empty }).Distinct().ToList();
+                //List<ClientDetailModel> _currList = new List<ClientDetailModel>();
+                ////_currList = TripDataList.Select(s => new ClientDetailModel { wCurrCode = s.wCurrCode, wCapitalRemark = string.Empty, wLeaveRemark = string.Empty }).Distinct().ToList();
+                //_currList = TripDataList.GroupBy(g => g.wCurrCode).Select(s => new ClientDetailModel { wCurrCode = s.Key, wCapitalRemark = string.Empty, wLeaveRemark = string.Empty }).ToList();
 
-                foreach (var _curr in _currList) {
-                    _curr.wCapitalRemark = string.Join(" + ", TripDataList.Where(m => m.wCurrCode == _curr.wCurrCode).Select(s => s.wCapitalRemark).Where(m => !string.IsNullOrEmpty(m)).ToList());
-                    _curr.wLeaveRemark = string.Join(" + ", TripDataList.Where(m => m.wCurrCode == _curr.wCurrCode).Select(s => s.wLeaveRemark).Where(m => !string.IsNullOrEmpty(m)).ToList());
-                }
+                //foreach (var _curr in _currList) {
+                //    _curr.wCapitalRemark = string.Join(" + ", TripDataList.Where(m => m.wCurrCode == _curr.wCurrCode).Select(s => s.wCapitalRemark).Where(m => !string.IsNullOrEmpty(m)).ToList());
+                //    _curr.wLeaveRemark = string.Join(" + ", TripDataList.Where(m => m.wCurrCode == _curr.wCurrCode).Select(s => s.wLeaveRemark).Where(m => !string.IsNullOrEmpty(m)).ToList());
+                //}
 
-                foreach (var _curr in _currList) {
-                    _cap = _cap + (string.IsNullOrEmpty(_curr.wCapitalRemark) ? "" : _curr.wCurrCode + " : " + _curr.wCapitalRemark + (_idx == _currList.Count ? "" : "\r\n"));
-                    _leave = _leave + (string.IsNullOrEmpty(_curr.wLeaveRemark) ? "" : _curr.wCurrCode + " : " + _curr.wLeaveRemark + (_idx == _currList.Count ? "" : "\r\n"));
+                //foreach (var _curr in _currList) {
+                //    _cap = _cap + (string.IsNullOrEmpty(_curr.wCapitalRemark) ? "" : _curr.wCurrCode + " : " + _curr.wCapitalRemark + (_idx == _currList.Count ? "" : "\r\n"));
+                //    _leave = _leave + (string.IsNullOrEmpty(_curr.wLeaveRemark) ? "" : _curr.wCurrCode + " : " + _curr.wLeaveRemark + (_idx == _currList.Count ? "" : "\r\n"));
 
-                    _idx++;
-                }
+                //    _idx++;
+                //}
 
-                if (wCapitalRemarkChange) {
+                _cap = string.Join(" + ", TripDataList.Where(m => !string.IsNullOrEmpty(m.wCapitalRemark)).Select(s => s.wCapitalRemark));
+                _leave = string.Join(" + ", TripDataList.Where(m => !string.IsNullOrEmpty(m.wLeaveRemark)).Select(s => s.wLeaveRemark));
+
+                _cap += !string.IsNullOrEmpty(_cap) ? " " + CustWinLossData.wCurrCode : "";
+                _leave += !string.IsNullOrEmpty(_leave) ? " " + CustWinLossData.wCurrCode : "";
+
+                if (wCapitalRemarkChange || (wLeaveRemarkChange && PrevStatus == 'C')) {
                     var _rtn = "";
 
                     _rtn = "\r\n<wtxtCapital>" + "：" + _cap;
 
-                    _returnStr += _rtn + Environment.NewLine;
+                    _returnStr += _rtn;
                 }
 
                 if (PrevStatus == 'C') {
@@ -2298,8 +2311,26 @@ namespace RollsMary.Place.ViewModel {
 
                         _rtn = "\r\n" + "<wtxtExitTable>" + "：" + _leave;
 
-                        _returnStr += _rtn + Environment.NewLine;
+                        _returnStr += _rtn;
                     }
+                }
+
+                var _preWinLoss = PreCustWinLossData.wWinLoss ?? 0;
+                var _postWinLoss = PostCustWinLossData.wWinLoss ?? 0;
+                var _winLossDiff = _postWinLoss - _preWinLoss;
+
+                var _ThisWinLoss = TripDataList.Select(s => s.wThisWinLoss).FirstOrDefault();
+
+                if (_winLossDiff != 0) {
+                    string _upDown = "";
+                    if (_ThisWinLoss > 0)
+                        _upDown = "<wtxtWin>";
+                    else if (_ThisWinLoss == 0)
+                        _upDown = "<wtxtDraw>";
+                    else
+                        _upDown = "<wtxtLoss>";
+
+                    _returnStr += "\r\n" + "上下數：" + _upDown + Func.FormatAmtWithBillionString(Func.GetValueByBase(_ThisWinLoss), "HKG", ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + CustWinLossData.wCurrCode + Environment.NewLine;
                 }
 
                 /*

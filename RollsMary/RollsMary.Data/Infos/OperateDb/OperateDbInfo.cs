@@ -4235,5 +4235,76 @@ namespace RollsMary.Data.Infos.OperateDb {
             }
         }
 
+        public List<GetOperateTableHisListResult> GetOperateTableHisList(GetOperateTableHisListRt pRt, ref string pMsg) {
+            List<GetOperateTableHisListResult> _rtnList = new List<GetOperateTableHisListResult>();
+            int? pErrCode = 0;
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetOperateTableHisList(pRt.pOperateTranRID).ToList();
+
+                    if (_rtnList.Count > 0) {
+                        var _keyLst = (from o in _rtnList
+                                       group o by o.wUpdBy into g
+                                       select new WS_OP.OP_GetValue_GetOpUsr_ByKeyListResult { RowID = g.Key }).ToArray();
+
+                        var _getOpUsr_ByKeyListRt = new WS_OP.OP_GetValue_GetOpUsr_ByKeyListRt() { pOpUsrKeyList = _keyLst };
+                        WS_OP.OperateSoapClient _os = new WS_OP.OperateSoapClient();
+                        List<WS_OP.OP_GetValue_GetOpUsr_ByKeyListResult> _OpUsrLst = _os.OP_GetValue_GetOpUsr_ByKeyList(_getOpUsr_ByKeyListRt, ref pMsg).ToList();
+                        if (_OpUsrLst != null && _OpUsrLst.Count > 0) {
+                            _rtnList.ForEach(r => r.wUpdByCName = _OpUsrLst.Where(s => s.RowID == r.wUpdBy).Select(s => s.wCName).FirstOrDefault());
+                        }
+                    }
+                    
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetOperateTableHis_ByRowIDResult GetOperateTableHis_ByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetOperateTableHis_ByRowIDResult _rtn = null;
+            int? pErrCode = 0;
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetOperateTableHis_ByRowID(pRt.RowID).FirstOrDefault();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetOperateTableHis(SetOperateTableHisRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetOperateTableHis_ByRowIDResult>(pRt.pOperateTableHisLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetOperateTableHis(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken,'N', ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

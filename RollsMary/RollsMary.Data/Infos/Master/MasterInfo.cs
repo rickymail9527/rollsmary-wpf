@@ -1875,6 +1875,45 @@ namespace RollsMary.Data.Infos.Master {
                 throw new Exception(_ex.Message);
             }
         }
+        public long SetCurrencyRateBatch(SetCurrencyRateBatchRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+
+            if (pRt == null || pRt.pData == null) {
+                throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
+            }
+
+            //pRt.pData.wCageCodeIn = pRt.bCageCodeIn;
+
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = null;
+                    // string _pXMLStr = Transform.ToXML<RollsMary.Data.Extend.Marketing.GetCurrencyRateResult>(pRt.pData).InnerXml;
+                    string _pXMLStr = Transform.ToXML<GetCurrencyRateResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    //if (pRt.bActionType.ToString() == ConstantString.ACTIONTYPE_INSERT)
+                    //    _dc.SetProcessCurrencyRate(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
+                    //else
+                        _rtnRowId = _dc.SetCurrencyPeriodBatch(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).Count();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
 
     }
 }

@@ -909,6 +909,17 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public async Task<GetBPlayTranDtlRp> GetBPlayTranDtlAsync(GetBPlayTranDtlRt pRt) {
+            GetBPlayTranDtlRp _rtn = new GetBPlayTranDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBPlayTranDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }
 

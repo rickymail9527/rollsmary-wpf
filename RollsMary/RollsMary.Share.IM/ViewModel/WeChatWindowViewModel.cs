@@ -61,14 +61,6 @@ namespace RollsMary.Share.IM.ViewModel {
             }
         }
 
-        //public string __loginInfo_UserId;
-        //public string LoginInfo_UserId {
-        //    get { return __loginInfo_UserId; }
-        //    set {
-        //        SetValue(ref __loginInfo_UserId, value);
-        //    }
-        //}
-
         public FlowDocument __inputDocument;
         public FlowDocument InputDocument {
             get { return __inputDocument; }
