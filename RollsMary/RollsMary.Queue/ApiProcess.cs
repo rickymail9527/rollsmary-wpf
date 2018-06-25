@@ -74,6 +74,8 @@ namespace RollsMary.Queue {
                 CallApi_Sofitel_FxRate(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.LUCKY_DRAW) {
                 CallApi_Lucky_Draw(pData, ref _isFind);
+            }else if(pData.wQueueType == QueueType.SMS_OPSMAN) {
+                CallApi_OpsMan(pData, ref _isFind);
             }
 
             //如果沒找到，再從所有的function 找.
@@ -1037,6 +1039,13 @@ namespace RollsMary.Queue {
                 //SpecialIOUTran
                 pIsFind = true;
                 ProcessCaliApiSpecialIOUTran(pData);
+            }
+        }
+
+        private void CallApi_OpsMan(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wSrc == "MARY") {
+                pIsFind = true;
+                ProcessOpsManSMS(pData);
             }
         }
     }

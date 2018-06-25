@@ -31,3 +31,16 @@ BEGIN
 			 ''  -- wLocationGrp - varchar(15)
 			 )
 END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'OPERATE_TABLE_HIS_SMS_URL')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('OPERATE_TABLE_HIS_SMS_URL', -- wItemCode - varchar(50)
+			 N'OperateTableHis SMS To OpsMAN -Url', -- wDesc - nvarchar(100)
+			 N'https://ops-man.com/api/rtm/v2/article', -- wValue - nvarchar(3000)
+			 'SYS', -- wType - varchar(10)
+			 0, -- wCompNo - int
+			 0, -- wIsEditByUser - smallint
+			 ''  -- wLocationGrp - varchar(15)
+			 )
+END

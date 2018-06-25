@@ -3100,7 +3100,7 @@ namespace RollsMary.Queue.Infos {
                             string _settleCurrCodeToHKDFxRateStr = _valueList.Where(s => s.wKey == _rtn.wSettleCurrCode && s.wTableName == "mCurrencyPeriod").Select(c => c.wValueFirst).FirstOrDefault();
                             _rtn.wSettleCurrCodeToHKDFxRate = string.IsNullOrEmpty(_settleCurrCodeToHKDFxRateStr) ? 1 : Convert.ToDecimal(_settleCurrCodeToHKDFxRateStr);
 
-                            _rtn.wOperateTableHisSMSUrl = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_URL" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wOperateTableHisSMSUrl = _valueList.Where(s => s.wKey == "OPERATE_TABLE_HIS_SMS_URL" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
                             _rtn.wOperateTableHisSMSGroupID = _valueList.Where(s => s.wKey == "OPERATE_TABLE_HIS_SMS_GROUPID" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
 
                             List<GetSMSOperateTableHisResult> _setList = new List<GetSMSOperateTableHisResult>();
