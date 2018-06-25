@@ -135,6 +135,11 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     }
 
+    public class GetMDContactNotesByRollTranNoRt {
+        [JsonProperty(PropertyName = "rollTranNo")]
+        public string pRollTranNo { get; set; }
+    }
+
     public class GetCurActiveRollTranRt_byCompNo {
         [JsonProperty(PropertyName = "compNo")]
         public int? pCompNo { get; set; }

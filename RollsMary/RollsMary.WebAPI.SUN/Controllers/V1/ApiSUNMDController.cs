@@ -1541,14 +1541,24 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         [HttpPost]
         public JsonResult<GetCurActiveRollTranV2Rp> GetCurActiveRollTranV2(GetCurActiveRollTranV2Rt pRt) {
+            int? _compNo = 0;
+            string _rollTranNo = "";
+            string _agentCodeIn = "";
+            string _ipAddress = "";
+            decimal? _latitude = 0;
+            decimal? _longitude = 0;
             string _type = pRt.pType;
-            int? _compNo = pRt.pByCompNo.pCompNo;
-            string _rollTranNo = pRt.pByRollTranNo.pRollTranNo;
-            string _agentCodeIn = pRt.pByAgentCodeIn.pAgentCodeIn;
-            string _ipAddress = pRt.pByIPGPS.pIpAddress;
-            decimal? _latitude = pRt.pByIPGPS.pLatitude;
-            decimal? _longitude = pRt.pByIPGPS.pLongitude;
-
+            if (pRt.pByCompNo != null && pRt.pType == "COMPNO")
+                _compNo = pRt.pByCompNo.pCompNo;
+            if (pRt.pByRollTranNo != null && pRt.pType == "ROLLTRANNO")
+                _rollTranNo = pRt.pByRollTranNo.pRollTranNo ?? "";
+            if (pRt.pByAgentCodeIn != null && pRt.pType == "AGENTCODEIN")
+                _agentCodeIn = pRt.pByAgentCodeIn.pAgentCodeIn ?? "";
+            if (pRt.pByIPGPS != null && pRt.pType == "IPGPS") {
+                _ipAddress = pRt.pByIPGPS.pIpAddress ?? "";
+                _latitude = pRt.pByIPGPS.pLatitude ?? 0;
+                _longitude = pRt.pByIPGPS.pLongitude ?? 0;
+            }
 
 
             GetCurActiveRollTranV2Rp _rp = new GetCurActiveRollTranV2Rp();
@@ -1752,24 +1762,22 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         [HttpPost]
-        public JsonResult<GetMDContactNotesByRollTranNoRp> GetMDContactNotesByRollTranNo(string rollTranNo) {
-
-
+        public JsonResult<GetMDContactNotesByRollTranNoRp> GetMDContactNotesByRollTranNo(GetMDContactNotesByRollTranNoRt pRt) {
 
             GetMDContactNotesByRollTranNoRp _rp = new GetMDContactNotesByRollTranNoRp();
             GetMDContactNotesByRollTranNoResultModel _RstModel = new GetMDContactNotesByRollTranNoResultModel();
             bool _isValid = true;
             try {
 
-                if (String.IsNullOrEmpty(rollTranNo)) {
+                if (String.IsNullOrEmpty(pRt.pRollTranNo)) {
                     _rp.wSuccess = false;
                     _rp.wMessage += "Missing parameter: rollTranNo; ";
                     _isValid = false;
                 }
 
                 if (_isValid) {
-                    var Task1 = new Task<SUNMD_GetMDContactNotesByRowIDResult>(() => SUNMD_GetMDContactNotesByRowID(rollTranNo));
-                    var Task2 = new Task<List<SUNMD_GetMDContactNotesDtlByRowIDResult>>(() => SUNMD_GetMDContactNotesDtlByRowID(rollTranNo).ToList());
+                    var Task1 = new Task<SUNMD_GetMDContactNotesByRowIDResult>(() => SUNMD_GetMDContactNotesByRowID(pRt.pRollTranNo));
+                    var Task2 = new Task<List<SUNMD_GetMDContactNotesDtlByRowIDResult>>(() => SUNMD_GetMDContactNotesDtlByRowID(pRt.pRollTranNo).ToList());
 
 
                     Task1.Start();
@@ -1801,6 +1809,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             });
 
                         }
+                        if (_authModel.Count == 0) {
+                            _authModel.Add(new GetMDContactNotesByRollTranNoAuthModel {
+                                wIdentity = "",
+                                wNickname = ""
+
+                            });
+                        }
 
                         foreach (var item in _lstDtl) {
                             _dtlModel.Add(new GetMDContactNotesByRollTranNoDtlModel {
@@ -1809,6 +1824,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 wTitle = item.wTitle,
                                 wValue = item.wValue
 
+                            });
+                        }
+
+                        if (_dtlModel.Count == 0) {
+                            _dtlModel.Add(new GetMDContactNotesByRollTranNoDtlModel {
+                                wCategory = "",
+                                wOption = "",
+                                wTitle = "",
+                                wValue = ""
                             });
                         }
 

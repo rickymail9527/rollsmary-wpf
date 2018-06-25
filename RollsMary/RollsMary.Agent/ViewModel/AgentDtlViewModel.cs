@@ -112,6 +112,7 @@ namespace RollsMary.Agent.ViewModel {
         private List<GetUsrSMSGroupSetResult> __AppData = new List<GetUsrSMSGroupSetResult>();
         private List<GetCRMAgentSMSPreferenceResult> __SMSCRMData = new List<GetCRMAgentSMSPreferenceResult>();
         private DataList<GetUsrSMSTel_ByAgentCodeInResult> __SMSInputDataList = new DataList<GetUsrSMSTel_ByAgentCodeInResult>();
+        private List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -2168,6 +2169,8 @@ namespace RollsMary.Agent.ViewModel {
             SendSMSToUpLvAgent();
 
             SendSMSToLvl4To9();
+
+            BaseSetSMS(smsModelList);
         }
 
         public override void Run_AddCommand() {
@@ -2198,7 +2201,8 @@ namespace RollsMary.Agent.ViewModel {
 
         private void SendWelcomeSMS() {
             if ((AgentDtlResult != null && !String.IsNullOrWhiteSpace(AgentDtlResult.wAgentCodeIn)) && IsSendSMS == true) {
-                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+                if (smsModelList == null)
+                    smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
                 Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
                 _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
@@ -2207,14 +2211,14 @@ namespace RollsMary.Agent.ViewModel {
                 _smsModel.ActionType = 'I';
                 _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
                 smsModelList.Add(_smsModel);
-                BaseSetSMS(smsModelList);
             }
         }
 
         private void SendAgentFollowUpdSMS(SMSAgentFollowUpdModel _model) {
             Task.Run(async () => {
                 await Task.Delay(1);
-                List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+                if (smsModelList == null)
+                    smsModelList = new List<SetSMSModel>();
 
                 SetSMSModel _smsModel = new SetSMSModel();
                 _smsModel.wAgentCodeIn = _model.wAgentCodeIn;
@@ -2224,7 +2228,6 @@ namespace RollsMary.Agent.ViewModel {
                 _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
                 _smsModel.pSMSAgentFollowUpdModel = _model;
                 smsModelList.Add(_smsModel);
-                BaseSetSMS(smsModelList);
             });
 
         }
@@ -2241,7 +2244,8 @@ namespace RollsMary.Agent.ViewModel {
                     }
 
                     if (_result.wIsNeedSend == "Y") {
-                        List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+                        if (smsModelList == null)
+                            smsModelList = new List<SetSMSModel>();
 
                         SetSMSModel _smsModel = new SetSMSModel();
                         _smsModel.wAgentCodeIn = pAgentCodeIn;
@@ -2251,7 +2255,6 @@ namespace RollsMary.Agent.ViewModel {
                         _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
                         _smsModel.pResult = _result.wTemplateType;
                         smsModelList.Add(_smsModel);
-                        BaseSetSMS(smsModelList);
                     }
 
                 } else {
@@ -2262,7 +2265,8 @@ namespace RollsMary.Agent.ViewModel {
 
         private void SendSMSToUpLvAgent() {
             if ((AgentDtlResult != null && !String.IsNullOrWhiteSpace(AgentDtlResult.wAgentCodeIn)) && IsSendSMS == true) {
-                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+                if (smsModelList == null)
+                    smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
                 Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
                 _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
@@ -2271,7 +2275,6 @@ namespace RollsMary.Agent.ViewModel {
                 _smsModel.ActionType = 'I';
                 _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
                 smsModelList.Add(_smsModel);
-                BaseSetSMS(smsModelList);
             }
         }
 
@@ -2283,7 +2286,8 @@ namespace RollsMary.Agent.ViewModel {
                     });
                     if (_rp.msg == "OK") {
                         if (_rp.wLst.Count() > 0) {
-                            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+                            if (smsModelList == null)
+                                smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
                             Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
                             _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
@@ -2292,7 +2296,6 @@ namespace RollsMary.Agent.ViewModel {
                             _smsModel.ActionType = 'I';
                             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
                             smsModelList.Add(_smsModel);
-                            BaseSetSMS(smsModelList);
                         }
 
                     } else {
@@ -3440,8 +3443,8 @@ namespace RollsMary.Agent.ViewModel {
                 if (_rp.msg == "OK") {
                     if (_rp.wLst.Any()) {
                         List<GetAgentAuthAccessLstResult> _rtnLst = _rp.wLst.ToList();
-                        
-                        foreach(GetAgentAuthAccessLstResult _temp in _rtnLst) {
+
+                        foreach (GetAgentAuthAccessLstResult _temp in _rtnLst) {
                             if (_temp.wValue == 'Y') {
                                 switch (_temp.wAuTypeCode) {
                                     case "AU_COMM":
@@ -3502,7 +3505,7 @@ namespace RollsMary.Agent.ViewModel {
                             }
 
                         }
-                    } 
+                    }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
@@ -4304,7 +4307,7 @@ namespace RollsMary.Agent.ViewModel {
                                     base.Run_CloseCommand(PopupResultType.Success);
                                     Set_CommandEnable(CommandLst.SaveCommand, true);
                                 }
-                                
+
                             } else {
                                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _msg);
                             }
@@ -4316,7 +4319,7 @@ namespace RollsMary.Agent.ViewModel {
                             Set_CommandEnable(CommandLst.SaveCommand, true);
                         }
 
-                        
+
                         //var _result = true;
                         //// Add Photo
                         //if (_rtn.wResult != null) {
@@ -4349,6 +4352,7 @@ namespace RollsMary.Agent.ViewModel {
 
                             //Insert new agent exclude V line and ZU Share Group Agent
                             SendAgentWebPasswordTelebet(AgentDtlResult.wLineGrp, AgentDtlResult.wShareGrp);
+                            BaseSetSMS(smsModelList);
 
                             CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlView", "CREDITDTL_RTN",
                                 new ModelBase {
@@ -4517,7 +4521,8 @@ namespace RollsMary.Agent.ViewModel {
                             }
                             if (!string.IsNullOrEmpty(_contentChangeStr) && IsSendSMS == true) {
                                 List<object> _smsResultList = new List<object>();
-                                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+                                if (smsModelList == null)
+                                    smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
                                 Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
                                 _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
@@ -4541,13 +4546,13 @@ namespace RollsMary.Agent.ViewModel {
                                 _smsModel.pOrgSMSTel = OrgUsrSMSTel_ByUser.Where(m => m.wSMSGrp == "SMS_GRP_ACCOUNT").Select(s => "+" + s.wDialCode + "-" + s.wTel).ToList();
 
                                 smsModelList.Add(_smsModel);
-                                BaseSetSMS(smsModelList);
                             }
                             //可負數帳戶監控 SMS
                             if ((_oldAgent.wStoreNegative != _newAgent.wStoreNegative || (_newAgent.wStoreNegative == 'Y' && _oldAgent.wStoreNegativeAmt != _newAgent.wStoreNegativeAmt))
                                 && IsSendSMS == true) {
                                 List<object> _smsResultList = new List<object>();
-                                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+                                if (smsModelList == null)
+                                    smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
                                 Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
                                 _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
@@ -4568,7 +4573,6 @@ namespace RollsMary.Agent.ViewModel {
                                 _smsModel.pAgnetUpdateModel = _smsTmp;
                                 _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
                                 smsModelList.Add(_smsModel);
-                                BaseSetSMS(smsModelList);
                             }
 
                             SendSMSAgentType(_oldAgent, _newAgent);
@@ -4621,6 +4625,7 @@ namespace RollsMary.Agent.ViewModel {
 
                             //Edit need send web password to agent
                             SendAgentWebPasswordTelebet("", "");
+                            BaseSetSMS(smsModelList);
                         }
 
                         // New Name Card
@@ -4685,7 +4690,8 @@ namespace RollsMary.Agent.ViewModel {
                 _contentChangeStr += GetSMSAgentUpdateContentStr(_org, _new, ref isSendSMS);
 
                 if (isSendSMS) {
-                    List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+                    if (smsModelList == null)
+                        smsModelList = new List<SetSMSModel>();
 
                     SetSMSModel _smsModel = new SetSMSModel();
                     _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
@@ -4707,7 +4713,6 @@ namespace RollsMary.Agent.ViewModel {
                     _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
 
                     smsModelList.Add(_smsModel);
-                    BaseSetSMS(smsModelList);
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
@@ -4719,7 +4724,8 @@ namespace RollsMary.Agent.ViewModel {
             if ((!(pLineGrp == "V" || pShareGrp.StartsWith("ZU"))) && IsSendSMS == true) {
                 if (__IsGenWebPassword) {
                     List<object> _smsResultList = new List<object>();
-                    List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+                    if (smsModelList == null)
+                        smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
                     Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
                     _smsModel.wAgentCodeIn = AgentDtlResult.wAgentCodeIn;
@@ -4728,7 +4734,6 @@ namespace RollsMary.Agent.ViewModel {
                     _smsModel.ActionType = 'I';
                     _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
                     smsModelList.Add(_smsModel);
-                    BaseSetSMS(smsModelList);
                 }
             }
         }
