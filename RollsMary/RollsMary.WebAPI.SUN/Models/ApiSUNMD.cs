@@ -595,6 +595,14 @@ namespace RollsMary.WebAPI.SUN.Models {
         public MDContactNoteDataModel result { get; set; }
     }
 
+    public class GetMDContactNoteOptionListV2Rp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public List<MDContactNoteOptionModel> wFlst { get; set; }
+
+
+    }
+
+
     public class SetProcessMDContactNotesRp : SUNMDApiResponseBase {
         [JsonProperty(PropertyName = "result")]
         public SetTripEventResultModel result { get; set; }
@@ -1110,6 +1118,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "authNickname")]
         public string wAuthNickname { get; set; }
+
+        [JsonProperty(PropertyName = "thisTimeIdentity")]
+        public string wMDAgentType { get; set; }
 
     }
 
@@ -2086,6 +2097,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "authIdentity")]
         public string wAuthIdentity { get; set; }
+
+        [JsonProperty(PropertyName = "thisTimeIdentity")]
+        public string wMDAgentType { get; set; }
 
         [JsonProperty(PropertyName = "authNickname")]
         public string wAuthNickName { get; set; }
