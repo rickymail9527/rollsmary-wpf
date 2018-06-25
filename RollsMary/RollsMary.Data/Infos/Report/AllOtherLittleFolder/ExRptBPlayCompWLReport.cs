@@ -1,0 +1,210 @@
+﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Drawing;
+using System.Linq;
+
+namespace RollsMary.Data.Infos.Report {
+
+    /// <summary>
+    ///  84. 海外系統-->公司上/下數報表
+    ///   Export84RptBPlayCompWLReport
+    /// </summary>
+    public class ExRptBPlayCompWLReport : BaseExcelReport, IExcelReport {
+
+        public ExRptBPlayCompWLReport(NameValueCollection valCollect) {
+            __valCollect = valCollect;
+        }
+
+        public byte[] Export(bool pCompOrCust = false) {
+            DateTime? pFDate = null;
+            DateTime? pTDate = null;
+            string pShowCompWinLoss = "Y";
+            string pShowCustWinLoss = "Y";
+            string pShowType = "";
+            int pIntroduceMode = 0;
+            Int64 pBPlayCompRID = 0;
+            int _sBase = 10000;
+            string pIncludeInfo = "";
+            string pShowEasyBetBOnly = "";
+
+            if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
+            if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
+            if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
+            if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
+            if (__valCollect["pShowCompWinLoss"] is string) pShowCompWinLoss = __valCollect["pShowCompWinLoss"].ToString();
+            if (__valCollect["pShowCustWinLoss"] is string) pShowCustWinLoss = __valCollect["pShowCustWinLoss"].ToString();
+            if (__valCollect["pShowType"] is string) pShowType = __valCollect["pShowType"].ToString();
+            if (__valCollect["pIntroduceMode"] is string) int.TryParse(__valCollect["pIntroduceMode"].ToString(), out pIntroduceMode);
+            if (__valCollect["pBPlayCompRID"] is string) Int64.TryParse(__valCollect["pBPlayCompRID"].ToString(), out pBPlayCompRID);
+            if (__valCollect["pIncludeInfo"] is string) pIncludeInfo = __valCollect["pIncludeInfo"].ToString();
+            if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
+            if (__valCollect["pShowEasyBetBOnly"] is string) pShowEasyBetBOnly = __valCollect["pShowEasyBetBOnly"].ToString();
+
+            string _templatePath = __currDirectory + "ExcelTemplate\\RptBPlayCustWinLossTemp.xlsx";// Server.MapPath("~/ExcelTemplate/RptBPlayCustWinLossTemp.xlsx");
+            try {
+                var rptInfo = new ReportInfo();
+                if (pCompNo == 0)
+                    pCompaniesStr = Lang.global_txtAll;
+                //else if (__wcf.GetMCompany().Where(q => q.wCompNo == pCompNo).Any())
+                //    pCompaniesStr = __wcf.GetMCompany().Where(q => q.wCompNo == pCompNo).First().wCName;
+                else {
+                    var comStr = rptInfo.GetRptFnCompaniesStr(String.Empty, String.Empty, pCompNo, StatusType.ALL);
+                    if (!string.IsNullOrEmpty(comStr)) pCompaniesStr = comStr;
+                }
+                List<GetRptBPlayWinLossCustResult> _lst = rptInfo.GetRptBPlayWinLossCustList(pCompNo, pAgentCodeIn, pFDate, pTDate, pShowCompWinLoss, pShowType, pIntroduceMode, pBPlayCompRID, pShowCustWinLoss, "", "", pLineGrp, pShowEasyBetBOnly).ToList();//2017-05-22 R#30577 加上wLineGrp處理
+                if (!__isMacauTime && _lst.Count() > 0) {
+                    foreach (GetRptBPlayWinLossCustResult _rec in _lst) {
+                        if (_rec.wStartDateTime != null) {
+                            _rec.wStartDateTime = ((DateTime)_rec.wStartDateTime).AddHours(-8).AddHours(__timeZoneDiff);
+                            ((DateTime)_rec.wStartDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_rec.wStartDateTime)) ? 1 : 0);
+                        }
+                    }
+                }
+                __excel = ExcelFile.Load(_templatePath);
+                ExcelWorksheet _ws = __excel.Worksheets[0];
+                //B數系統-->客人上/下數報表
+                _ws.Cells["A1"].Value = __compGroupName + (pCompOrCust ? Lang.txtRBPlayCompWLReport : Lang.txtRBPlayCustWLReport);
+                _ws.Cells["F3"].Value = pShowType == "O" ? Lang.global_txtSettleStatusOutstanding : Lang.txtSettleStatusSettled;
+                _ws.Cells["B3"].Value = Lang.txtFr + ((pFDate == null) ? "" : pFDate.Value.ToString(ConstantString.STR_DATE)) + Lang.global_txtTo + ((pTDate == null) ? "" : pTDate.Value.ToString(ConstantString.STR_DATE));
+                _ws.Cells["S3"].Value = Lang.txtPrintDate + ": " + __localDateTimeNow.ToString("yyyy-MM-dd HH:mm ");
+                _ws.Cells["V3"].Value = __compMainName;
+                _ws.Cells["M3"].Value = pIncludeInfo;
+                int _startRow = 5;
+                string prevAgentCodeIn = "";
+                char[] borderCells = "JKLMNOPQRSTUVWXYZ".ToCharArray();
+                char[] highlightCells = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
+                if (_lst.Count > 0) {
+                    int _rowNum = _startRow;
+                    string _rowNumStr = _rowNum.ToString();
+
+                    foreach (var item in _lst) {
+                        if (item.wRptType == 'B') {//Construct Header
+                            _ws.Cells.GetSubrange("A" + _rowNum.ToString(), "X" + _rowNum.ToString()).Merged = true;
+                            _ws.Cells["A" + _rowNum.ToString()].Style.FillPattern.SetSolid(Color.LightGray);
+                            _ws.Cells["A" + _rowNum.ToString()].Value = String.Format(DbLang.wIntroducer + ": {0} ({1}) - {2}", item.wIntroducerCode_Display, item.wIntroducerCName, item.wGameSiteName);
+                        } else if (item.wRptType == 'D') { // details
+                            if (pShowCompWinLoss == "Y" && item.wSort == 1) {
+                                foreach (var charV in highlightCells) {
+                                    _ws.Cells[charV + _rowNumStr].Style.FillPattern.SetSolid(Color.LightPink);
+                                }
+                                _ws.Cells["AA" + _rowNumStr].Style.FillPattern.SetSolid(Color.LightPink);
+                            }
+                            _ws.Cells["A" + _rowNumStr].Value = (item.wEndDate == null) ? "" : ((DateTime)item.wEndDate).ToString(ConstantString.STR_DATE);
+                            _ws.Cells["B" + _rowNumStr].Value = (item.wStartDateTime == null) ? "" : ((DateTime)item.wStartDateTime).ToString("yy-MM-dd HH:mm");
+                            _ws.Cells["C" + _rowNumStr].Value = item.wRefNo;
+                            _ws.Cells["D" + _rowNumStr].Value = item.wCompCName;
+                            _ws.Cells["E" + _rowNumStr].Value = item.wAgentCode_Display;
+                            _ws.Cells["F" + _rowNumStr].Value = item.wAgentCName;
+                            _ws.Cells["G" + _rowNumStr].Value = item.wCustCName;
+
+                            _ws.Cells["H" + _rowNumStr].Value = item.wCapitalCurrCName;
+
+                            _ws.Cells["I" + _rowNumStr].Value = (item.wCapital == 0) ? 0 : item.wCapital / _sBase;
+                            _ws.Cells["J" + _rowNumStr].Value = item.wCapitalType == "C" ? Lang.wCashBal : Lang.txtTranGroupI;
+
+                            _ws.Cells["K" + _rowNumStr].Value = (item.wTableCheckOutAmt == 0) ? 0 : item.wTableCheckOutAmt / _sBase;
+                            _ws.Cells["L" + _rowNumStr].Value = (item.wWinLoss == 0) ? 0 : item.wWinLoss / _sBase;
+                            _ws.Cells["M" + _rowNumStr].Value = (item.wTips == 0) ? 0 : item.wTips / _sBase;
+                            _ws.Cells["N" + _rowNumStr].Value = (item.wWinLoss == 0) ? 0 : (item.wWinLoss + (item.wTips == 0 ? 0 : item.wTips)) / _sBase;
+
+                            _ws.Cells["O" + _rowNumStr].Value = (item.wRolling == 0) ? 0 : item.wRolling / _sBase;
+                            _ws.Cells["P" + _rowNumStr].Value = item.wCommRate;
+
+                            if (item.wAgentCodeIn != item.wBPlayAgentCodeIn) {
+                                _ws.Cells["Q" + _rowNumStr].Value = (item.wCommission == 0) ? 0 : item.wCommission / _sBase;
+                            } else {
+                                _ws.Cells["R" + _rowNumStr].Value = (item.wCommission == 0) ? 0 : item.wCommission / _sBase;
+                            }
+
+                            _ws.Cells["S" + _rowNumStr].Value = item.wRatio;
+                            _ws.Cells["T" + _rowNumStr].Value = item.wShareRatio;
+
+                            if (item.wAgentCodeIn != item.wBPlayAgentCodeIn) {
+                                _ws.Cells["U" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (item.wCapitalRealWinLoss_Comp + item.wCommission) / _sBase;
+                            } else {
+                                _ws.Cells["U" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (item.wCapitalRealWinLoss_Comp - item.wCommission) / _sBase;
+                            }
+
+                            _ws.Cells["V" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : item.wCapitalRealWinLoss_Comp / _sBase;
+
+                            _ws.Cells["W" + _rowNumStr].Value = item.wSettleCurrCode;
+                            _ws.Cells["X" + _rowNumStr].Value = item.wSettleFxRate;
+
+                            if (item.wAgentCodeIn != item.wBPlayAgentCodeIn) {
+                                _ws.Cells["Y" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : (item.wSettleRealWinLoss_Comp + item.wSettleCommission) / _sBase;
+                            } else {
+                                _ws.Cells["Y" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : (item.wSettleRealWinLoss_Comp - item.wSettleCommission) / _sBase;
+                            }
+
+                            _ws.Cells["Z" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : item.wSettleRealWinLoss_Comp / _sBase;
+
+                            _ws.Cells["AA" + _rowNumStr].Value = item.wRemark ?? "";
+                        } else if (item.wRptType == 'S') { //SubTotal
+                            foreach (var charV in "KLMNOPQRSTUVWXYZ") {
+                                _ws.Cells[charV + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                                _ws.Cells[charV + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Double);
+                            }
+                            _ws.Cells["AA" + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
+                            _ws.Cells["AA" + _rowNumStr].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Double);
+
+                            _ws.Cells.GetSubrange("H" + _rowNum.ToString(), "L" + _rowNum.ToString()).Merged = true;
+                            _ws.Cells["L" + _rowNumStr].Value = String.Format("{0} ({1}) {2}:", item.wIntroducerCode_Display, item.wIntroducerCName, Lang.txtSum);
+                            _ws.Cells["L" + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+
+                            //_ws.Cells["Q" + _rowNumStr].Value = (item.wCapitalRealWinLoss == 0) ? 0 : (decimal)item.wCapitalRealWinLoss / _sBase;
+                            //_ws.Cells["U" + _rowNumStr].Value = (item.wSettleRealWinLoss == 0) ? 0 : (decimal)item.wSettleRealWinLoss / _sBase;
+                            if (pShowCompWinLoss == "Y") {
+                                _ws.Cells["V" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (decimal)item.wCapitalRealWinLoss_Comp / _sBase;
+                                _ws.Cells["Z" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : (decimal)item.wSettleRealWinLoss_Comp / _sBase;
+                            }
+                        } else if (item.wRptType == 'Z') { //GrandTotal
+                            _rowNumStr = _rowNum.ToString();
+                            foreach (var charV in borderCells) {
+                                _ws.Cells[charV + _rowNumStr].Style.FillPattern.SetSolid(Color.LightGreen);
+                            }
+                            _ws.Cells["AA" + _rowNumStr].Style.FillPattern.SetSolid(Color.LightGreen);
+
+                            _ws.Cells["L" + _rowNumStr].Value = Lang.global_txtAll + Lang.txtSum + ":";
+
+                            //_ws.Cells["Q" + _rowNumStr].Value = (item.wCapitalRealWinLoss == 0) ? 0 : (decimal)item.wCapitalRealWinLoss / _sBase;
+                            //_ws.Cells["U" + _rowNumStr].Value = (item.wSettleRealWinLoss == 0) ? 0 : (decimal)item.wSettleRealWinLoss / _sBase;
+                            if (pShowCompWinLoss == "Y") {
+                                _ws.Cells["V" + _rowNumStr].Value = (item.wCapitalRealWinLoss_Comp == 0) ? 0 : (decimal)item.wCapitalRealWinLoss_Comp / _sBase;
+                                _ws.Cells["Z" + _rowNumStr].Value = (item.wSettleRealWinLoss_Comp == 0) ? 0 : (decimal)item.wSettleRealWinLoss_Comp / _sBase;
+                            }
+                        }
+                        _ws.Cells["I" + _rowNumStr].Style.NumberFormat = _ws.Cells["K" + _rowNumStr].Style.NumberFormat = _ws.Cells["L" + _rowNumStr].Style.NumberFormat =
+                        _ws.Cells["M" + _rowNumStr].Style.NumberFormat = _ws.Cells["N" + _rowNumStr].Style.NumberFormat = _ws.Cells["O" + _rowNumStr].Style.NumberFormat =
+                        _ws.Cells["P" + _rowNumStr].Style.NumberFormat = _ws.Cells["Q" + _rowNumStr].Style.NumberFormat = _ws.Cells["R" + _rowNumStr].Style.NumberFormat =
+                        _ws.Cells["S" + _rowNumStr].Style.NumberFormat = _ws.Cells["T" + _rowNumStr].Style.NumberFormat = _ws.Cells["U" + _rowNumStr].Style.NumberFormat =
+                        _ws.Cells["V" + _rowNumStr].Style.NumberFormat = _ws.Cells["X" + _rowNumStr].Style.NumberFormat = _ws.Cells["Y" + _rowNumStr].Style.NumberFormat =
+                        _ws.Cells["Z" + _rowNumStr].Style.NumberFormat =
+                        "_(* #,##0.0###_);_(* (#,##0.0###);_(* -_);_(@_)";
+                        _rowNum++;
+                        if (item.wRptType == 'S') _rowNum++;
+                        _rowNumStr = _rowNum.ToString();
+                        prevAgentCodeIn = item.wAgentCodeIn;
+                    }
+                    _rowNum++;
+                } else {
+                    _ws.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
+                }
+                return ExportExcelStream(__excel);
+            } catch (Exception ex) {
+                AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
+            }
+
+            return __streamArr;
+        }
+
+        public byte[] ExportExcelReport() {
+            return Export(true);
+        }
+    }
+}

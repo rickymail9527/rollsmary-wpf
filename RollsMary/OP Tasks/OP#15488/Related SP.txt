@@ -1,0 +1,18 @@
+﻿[apiGet].[SUNCRM_GetAgentCreditV2]
+[apiGet].[SUNCRM_GetAgentCreditV2MthDtl]
+
+
+
+有關eIOUTranBal部分
+
+step 1: Sync table:   [RollsMary].[dbo].[eIOUTranBal]
+        sp:           [RollsMary].[spa].[SetIOUTranBal]
+
+step 2: 需要Sync eIOUTran和eSpecialIOUTran的數據到eIOUTranBal， 執行sp:[RollsMary].[util].[Sync_IOUTran_Data_To_IOUTranBal]
+	
+	注意1：Sync數據的時候會清空eIOUTranBal的數據，因為所有數據都是需要跟之前的數據有關，所以用時間範圍意義不大
+	注意2：如果Sync數據失敗的話，看一下是否是[RollsMary].[dbo].[eSpecialIOUTran]的wCurrCode is null（這種case正常情況是不是不會有？）
+
+step 3: sp:  [RollsMary].[spa].[SetIOUTran]
+	     [RollsMary].[spa].[SetSpecialIOUTran]
+

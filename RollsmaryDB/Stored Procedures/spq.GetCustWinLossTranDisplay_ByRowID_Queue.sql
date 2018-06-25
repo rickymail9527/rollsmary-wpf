@@ -1,0 +1,114 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [spq].[GetCustWinLossTranDisplay_ByRowID_Queue]
+(
+/* 等於Select * FROM [vwCustWinLossTranDisplay] WHERE RowID= @pRowID */
+	@pRowID Bigint
+)
+AS
+BEGIN
+	SET NOCOUNT ON;
+	WITH cteAgentBal AS (
+		SELECT mab.wAgentCodeIn, mab.wCurrCode, SUM(mab.wStoreCashChip) AS wStoreCashChip, SUM(mab.wMthInterestAmt) AS wMthInterestAmt
+                FROM   dbo.mAgentBal AS mab INNER JOIN
+                        dbo.mCompany AS mc ON mab.wCompNo = mc.wCompNo
+                GROUP BY mab.wAgentCodeIn, mab.wCurrCode
+	),
+	cteAllRollTran AS
+	(
+		Select wAgentCodeIn, wTranNo, wCardCode, wChipCode, wCurrCode, wAgentStaffName, wIsOperateTran, wTelbSessionID, wRefNoBPlay from arch.vwRollTran WITH (nolock)
+		UNION ALL
+		Select wAgentCodeIn, wTranNo, wCardCode, wChipCode, wCurrCode, wAgentStaffName, wIsOperateTran, wTelbSessionID, wRefNoBPlay from dbo.eRollTran WITH (nolock)
+	), 
+	cteAllBplayTran AS
+	(
+	    SELECT RowID, wCapLimitAmt, wAgentCodeIn, wRefNo FROM dbo.eBPlayTran AS ebpt WITH (nolock)
+	    UNION ALL
+	    SELECT RowID, wCapLimitAmt, wAgentCodeIn, wRefNo FROM arch.vwBPlayTran AS vbpt WITH (nolock)
+	),
+	cteAllBplayTranDtl AS
+	(
+	    SELECT RowID, wSeqNo FROM dbo.eBPlayTranDtl AS ebptd WITH (nolock)
+	    UNION ALL
+	    SELECT RowID, wSeqNo FROM arch.vwBPlayTranDtl AS vbptd WITH (nolock)
+	),
+	cteAllBPlayTranAgent AS (
+	   SELECT RowID, wRatio, wBPlayTranRID, wAgentCodeIn FROM dbo.eBPlayTranAgent AS ebpta WITH (nolock)
+	   UNION ALL
+	   SELECT RowID, wRatio, wBPlayTranRID, wAgentCodeIn FROM arch.vwBPlayTranAgent AS vbpta WITH (nolock)
+	),
+	cteAllCreditTran AS (
+		SELECT RowID, wAgentCodeIn, wCurrCode, wCapitalAmt, wStatus, wForeignCapitalAmt, wFxRate FROM dbo.eCreditTran AS ect WITH (nolock)
+		-- UNION ALL
+		-- SELECT RowID, wAgentCodeIn, wCurrCode, wCapitalAmt, wStatus, wForeignCapitalAmt, wFxRate FROM arch.vwCreditTran AS vct WITH (nolock)
+	),
+	cteAllCustWinLossTran AS (
+		SELECT RowID, wCompNo, wCageCodeIn, wCapitalAmt, wCapitalRemark, wLeaveRemark, wStartTime, wEndTime, wRollTranNo, wWinLoss, wFxRate, wDate,
+		wCustRemark, wLikeRemark, wTableCodeIn, wRealStartTime, wRealEndTime, wCurrCode, wStatus, wRemark, wUpdBy, wUpdDt, wRollingAmt, wBatchNo, wCustomerRid, 
+		wOperateType, wPlayType, wAgentType, wRouteSessionID, wRouteUsrID, wMDAgentType
+		FROM dbo.eCustWinLossTran AS ecwlt WITH (nolock)
+		UNION ALL
+		SELECT RowID, wCompNo, wCageCodeIn, wCapitalAmt, wCapitalRemark, wLeaveRemark, wStartTime, wEndTime, wRollTranNo, wWinLoss, wFxRate, wDate,
+		wCustRemark, wLikeRemark, wTableCodeIn, wRealStartTime, wRealEndTime, wCurrCode, wStatus, wRemark, wUpdBy, wUpdDt, wRollingAmt, wBatchNo, wCustomerRid, 
+		wOperateType, wPlayType, wAgentType, wRouteSessionID, wRouteUsrID, wMDAgentType
+		FROM arch.vwCustWinLossTran AS vcwlt WITH (nolock)
+	),
+	cteAllOperateTranDtl AS (
+		SELECT eotd.RowID, eotd.wStatusOperate, eotd.wStatusPlace, eotd.wAmount, eotd.wRolling, eotd.wWinLoss, eotd.wRollTranNo FROM dbo.eOperateTranDtl AS eotd
+	    --  UNION ALL
+	    --  SELECT votd.RowID, votd.wStatusOperate, votd.wStatusPlace, votd.wAmount, votd.wRolling, votd.wWinLoss, votd.wRollTranNo FROM arch.vwOperateTranDtl AS votd
+	),
+	cteAllRollTranDtlBPlay AS (
+		SELECT ertdbp.wTranNo, ertdbp.wBPlayTranDtlRID FROM dbo.eRollTranDtlBPlay AS ertdbp
+		UNION ALL
+		SELECT vrtdbp.wTranNo, vrtdbp.wBPlayTranDtlRID FROM arch.vwRollTranDtlBPlay AS vrtdbp
+	),
+     cteView AS(
+		SELECT   cwt.RowID, c.wLocation AS wCompLocation, c.wLocationGrp AS wCompLocationGrp, cwt.wCompNo, cwt.wCageCodeIn, cwt.wRollTranNo, cwt.wDate, 
+                              ISNULL(mc.wCustCName, N'') AS wCustName, cwt.wCapitalAmt, cwt.wCapitalRemark, cwt.wLeaveRemark, cwt.wCustRemark, cwt.wLikeRemark, cwt.wStartTime, 
+                              cwt.wEndTime, cwt.wWinLoss,cwt.wWinLoss * ISNULL(cwt.wFxRate,1) AS wWinLossHKD, cwt.wTableCodeIn, cwt.wRealStartTime, cwt.wCurrCode, cwt.wFxRate, cwt.wOperateType, cwt.wPlayType, cwt.wRealEndTime, 
+                              cwt.wStatus, cwt.wRemark, cwt.wUpdBy, cwt.wUpdDt, a.wAgentCodeIn, a.wAgentCode, rt.wCardCode, a.wLineGrp, a.wViewGrp, a.wCName AS wAgentCName, 
+                              a.wEName AS wAgentEName, a.wCreateDate, a.wAccountType, a.wSort1, a.wSort2, a.wSort3, ISNULL(ab.wMthInterestAmt, 0) AS wMthInterestAmt, 
+                              ISNULL(ct.wCapitalAmt, 0) AS wShareAmt, ISNULL(ab.wStoreCashChip, 0) AS wStoreCashChip, cwt.wCustomerRid, rt.wAgentStaffName, 
+                              u.wCName AS wUpdByCName, c.wCName AS wCompCName, cwt.wRollingAmt, cwt.wBatchNo, a.wAgentCode_Display, d.wTableCName AS wTableName, 
+                              d.wRoomCName, mc.wEliteCodeIn, rt.wIsOperateTran, otd.RowID AS wOperateTranDtlRID, otd.wStatusOperate AS wOpStatusOperate, 
+                              otd.wStatusPlace AS wOpStatusPlace, otd.wAmount AS wOpAmount, otd.wRolling AS wOpRolling, otd.wWinLoss AS wOpWinLoss, cwt.wRouteUsrID, 
+                            CASE WHEN ISNULL(rt.wTelbSessionID,-1) != -1 THEN CAST(rt.wTelbSessionID AS VARCHAR(35)) ELSE  cwt.wRouteSessionID END AS wRouteSessionID , 
+							rt.wRefNoBPlay, bpd.wSeqNo as wBPlaySeqNo, 
+							  bpa.wRatio AS wBPlayRatio, bp.wCapLimitAmt AS wBPlayCapLimitAmt, 
+							  cwt.wAgentType, rt.wChipCode, cwt.wMDAgentType
+
+		FROM  cteAllCustWinLossTran AS cwt LEFT OUTER JOIN
+                              cteAllRollTran AS rt WITH (nolock) ON cwt.wRollTranNo = rt.wTranNo LEFT OUTER JOIN
+                              dbo.mAgent AS a ON rt.wAgentCodeIn = a.wAgentCodeIn LEFT OUTER JOIN
+                             (SELECT 
+									wAgentCodeIn,
+									SUM(CASE WHEN wCurrCode = 'HKD' THEN wCapitalAmt ELSE 0 END) + SUM(CASE WHEN wCurrCode <> 'HKD' THEN wForeignCapitalAmt * wFxRate ELSE 0 END) AS wCapitalAmt								
+								FROM 
+        							cteAllCreditTran  WITH (NOLOCK)
+								WHERE 
+        							wStatus='O'
+								GROUP BY 
+									wAgentCodeIn) 
+							AS ct ON rt.wAgentCodeIn = ct.wAgentCodeIn LEFT OUTER JOIN
+                              dbo.mUsr AS u WITH (NOLOCK) ON u.RowID = cwt.wUpdBy LEFT OUTER JOIN
+                              dbo.mCompany AS c WITH (NOLOCK) ON c.wCompNo = cwt.wCompNo LEFT OUTER JOIN
+                              dbo.mCustomer AS mc ON cwt.wCustomerRid = mc.RowID LEFT OUTER JOIN
+                              dbo.mTable AS d WITH (NOLOCK) ON d.wTableCodeIn = cwt.wTableCodeIn LEFT OUTER JOIN
+                              cteAgentBal AS ab ON rt.wAgentCodeIn = ab.wAgentCodeIn AND rt.wCurrCode = ab.wCurrCode LEFT OUTER JOIN
+                              cteAllOperateTranDtl AS otd ON otd.wRollTranNo = rt.wTranNo LEFT OUTER JOIN
+							  cteAllRollTranDtlBPlay AS rbp ON rbp.wTranNo = rt.wTranNo LEFT OUTER JOIN
+							  cteAllBPlayTranDtl AS bpd ON bpd.RowID = rbp.wBPlayTranDtlRID LEFT OUTER JOIN
+							  cteAllBPlayTran AS bp ON bp.wRefNo = rt.wRefNoBPlay LEFT OUTER JOIN
+							  cteAllBPlayTranAgent AS bpa ON bpa.wBPlayTranRID = bp.RowID and bpa.wAgentCodeIn = bp.wAgentCodeIn
+	)
+	SELECT * 
+		FROM cteView 
+		WHERE RowID = @pRowID;
+	
+
+END
+
+GO
