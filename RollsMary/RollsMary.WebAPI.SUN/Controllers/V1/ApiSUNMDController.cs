@@ -1822,12 +1822,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
 
                     if (_dtlModel.Count == 0) {
-                        _dtlModel.Add(new GetMDContactNotesByRollTranNoDtlModel {
-                            wCategory = "",
-                            wOption = "",
-                            wTitle = "",
-                            wValue = ""
-                        });
+                        _dtlModel.Add(new GetMDContactNotesByRollTranNoDtlModel() { });
                     }
 
                     _HdrModel.wTranNo = _lstHdr.wRollTranNo;
