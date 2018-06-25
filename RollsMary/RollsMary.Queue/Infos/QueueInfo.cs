@@ -3080,7 +3080,7 @@ namespace RollsMary.Queue.Infos {
                         _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mCurrencyPeriod", wKey = _rtn.wSettleCurrCode });
 
                         //mSysTable
-                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_URL" });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPERATE_TABLE_HIS_SMS_URL" });
                         _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPERATE_TABLE_HIS_SMS_GROUPID" });
 
 
