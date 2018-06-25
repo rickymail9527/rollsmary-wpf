@@ -839,7 +839,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             if (_syncExpRtn.wSuccess) {
                                                 _rtnExpenseRid.Add(_rtn.wRtnStr);
                                             } else {
-                                                break;
+                                                return _rtn;
                                             }
                                         }
                                         _rtn.wRtnStr = _rtnExpenseRid.Aggregate((i, j) => i + "," + j);
