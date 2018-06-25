@@ -1,5 +1,12 @@
-﻿using Microstar.Navigator.MvvmSharp;
+﻿using Microsoft.Win32;
+using Microstar.Navigator.MvvmSharp;
 using System;
+using System.Data.Linq;
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace RollsMary.VIP.ViewModel.Birthday {
     public class BirthdayGiftDtlViewModel : MvvmObserver {
@@ -115,6 +122,76 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         public bool IsEdit {
             get { return __isEdit; }
             set { this.SetValue(ref __isEdit, value); }
+        }
+
+        private string __imageName;
+        public string ImageName {
+            get { return __imageName; }
+            set { this.SetValue(ref __imageName, value); }
+        }
+
+        private Binary __imageData;
+        public Binary ImageData {
+            get { return __imageData; }
+            set {
+                this.SetValue(ref __imageData, value);
+                this.ImageSource = this.ConverteToBitmapImage(value?.ToArray());
+            }
+        }
+
+        private ImageSource __imageSource;
+        public ImageSource ImageSource {
+            get { return __imageSource; }
+            set { this.SetValue(ref __imageSource, value); }
+        }
+
+        public void Image_Loaded(object sender, RoutedEventArgs e) {
+            var _img = sender as Image;
+            if (_img != null) {
+                _img.Source = this.ConverteToBitmapImage(this.ImageData?.ToArray());
+            }
+        }
+
+        private void FileName_Loaded(object sender, RoutedEventArgs e) {
+            var _fileName = sender as TextBlock;
+            if (_fileName != null)
+                _fileName.Text = this.ImageName;
+        }
+
+        private string __fileName = null;
+        private byte[] __imageBuffer = null;
+
+        public void SelectFile(Window Owner, Image Thumbnail, TextBlock FileName) {
+            var ofd = new OpenFileDialog();
+            ofd.Filter = "Imge|*.jpg;*.png;*bmp";
+            ofd.Multiselect = false;
+            if (ofd.ShowDialog(Owner) == true) {
+                __fileName = Path.GetFileName(ofd.FileName);
+                __imageBuffer = File.ReadAllBytes(ofd.FileName);
+
+                FileName.Text = __fileName;
+                Thumbnail.Source = this.ConverteToBitmapImage(__imageBuffer);
+            }
+        }
+
+        private BitmapImage ConverteToBitmapImage(byte[] _fileData) {
+            if (_fileData?.Length > 0) {
+                var ms = new MemoryStream(_fileData);
+                ms.Seek(0, SeekOrigin.Begin);
+                var _img = new BitmapImage();
+                _img.BeginInit();
+                _img.StreamSource = ms;
+                _img.EndInit();
+
+                return _img;
+            } else {
+                return null;
+            }
+        }
+
+        public void SaveImage() {
+            this.ImageName = __fileName;
+            this.ImageData = new Binary(__imageBuffer);
         }
     }
 }

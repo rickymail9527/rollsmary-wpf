@@ -119,6 +119,11 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             get { return __birthdaySourceLst ?? (__birthdaySourceLst = new ObservableCollection<Option>()); }
         }
 
+        private ObservableCollection<Option> __currencyLst;
+        public ObservableCollection<Option> CurrencyLst {
+            get { return __currencyLst ?? (__currencyLst = new ObservableCollection<Option>()); }
+        }
+
         private ObservableCollection<BirthdayDtlViewModel> __birthdayLst;
         public ObservableCollection<BirthdayDtlViewModel> BirthdayLst {
             get { return __birthdayLst ?? (__birthdayLst = new ObservableCollection<BirthdayDtlViewModel>()); }
@@ -164,6 +169,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 IEnumerable<Option> _genderLst = null;
                 IEnumerable<Option> _contactWayLst = null;
                 IEnumerable<Option> _birthdaySourceLst = null;
+                IEnumerable<Option> _currencyLst = null;
 
                 await Task.Run(() => Parallel.Invoke(
                     () => _deptLst = this.__isInitial ? this.LoadDept() : null,
@@ -177,6 +183,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     () => _genderLst = this.__isInitial ? Utils.LoadGender(false) : null,
                     () => _contactWayLst = this.__isInitial ? this.LoadContactWay() : null,
                     () => _birthdaySourceLst = this.__isInitial ? this.LoadBirthdaySource() : null,
+                    () => _currencyLst = this.__isInitial ? this.LoadCurrency() : null,
                     () => _rp = this.LoadVIPPersonBirthday(this.PageVM.PageNum, this.PageVM.PageSize, filters))
                 );
 
@@ -192,6 +199,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 this.LoadGenderCallback(_genderLst, this.__isInitial);
                 this.LoadContactWayCallback(_contactWayLst, this.__isInitial);
                 this.LoadBirthdaySourceCallback(_birthdaySourceLst, this.__isInitial);
+                this.LoadCurrencyCallback(_currencyLst, this.__isInitial);
                 this.LoadVIPPersonBirthdayCallback(_rp, _agentFollowLst);
                 this.SetPage(_rp);
 
@@ -318,6 +326,20 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             if (shouldUpdateLst) {
                 this.ContactWayLst.Clear();
                 this.ContactWayLst.AddRange(cantactWayLst?.Select(item => new Option {
+                    Key = item.Key,
+                    Title = item.Title
+                }));
+            }
+        }
+
+        private IEnumerable<Option> LoadCurrency() {
+            return Utils.GetCRMLookup("BIRTHDAY_CURRENCY", false, false);
+        }
+
+        private void LoadCurrencyCallback(IEnumerable<Option> currencyLst, bool shouldUpdateLst = false) {
+            if (shouldUpdateLst) {
+                this.CurrencyLst.Clear();
+                this.CurrencyLst.AddRange(currencyLst?.Select(item => new Option {
                     Key = item.Key,
                     Title = item.Title
                 }));

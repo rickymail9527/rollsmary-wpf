@@ -27749,19 +27749,19 @@
     <value>出生日期</value>
   </data>
   <data name="txtCalendarType" xml:space="preserve">
-    <value>新歷/舊歷</value>
+    <value>新曆/舊曆</value>
   </data>
   <data name="txtSolarCalendarType" xml:space="preserve">
-    <value>新歷</value>
+    <value>新曆</value>
   </data>
   <data name="txtLunarCalendarType" xml:space="preserve">
-    <value>舊歷</value>
+    <value>舊曆</value>
   </data>
   <data name="txtSolarBirthday" xml:space="preserve">
-    <value>慶生日期（新歷）</value>
+    <value>慶生日期（新曆）</value>
   </data>
   <data name="txtLunarBirthday" xml:space="preserve">
-    <value>慶生日期（舊歷）</value>
+    <value>慶生日期（舊曆）</value>
   </data>
   <data name="txtAgentFollowTeam" xml:space="preserve">
     <value>組別</value>
@@ -27825,5 +27825,32 @@
   </data>
   <data name="txtActionType" xml:space="preserve">
     <value>操作</value>
+  </data>
+  <data name="txtGiftReason" xml:space="preserve">
+    <value>送禮原因</value>
+  </data>
+  <data name="txtPersonSolarBirthday" xml:space="preserve">
+    <value>客人生日</value>
+  </data>
+  <data name="txtPersonLunarBirthday" xml:space="preserve">
+    <value>農曆生日</value>
+  </data>
+  <data name="txtBirthdayGiftBudgetAmt" xml:space="preserve">
+    <value>預算</value>
+  </data>
+  <data name="txtBirthdayGiftTotalAmt" xml:space="preserve">
+    <value>價值</value>
+  </data>
+  <data name="txtBirthdayGift" xml:space="preserve">
+    <value>生日禮物</value>
+  </data>
+  <data name="txtPersonContactWay" xml:space="preserve">
+    <value>客人聯繫方式</value>
+  </data>
+  <data name="txtPersonTelNumber" xml:space="preserve">
+    <value>客人電話</value>
+  </data>
+  <data name="txtBirthdaySource" xml:space="preserve">
+    <value>生日資料來源</value>
   </data>
 </root>

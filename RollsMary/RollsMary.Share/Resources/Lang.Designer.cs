@@ -19529,11 +19529,38 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 生日禮物.
+        /// </summary>
+        public static string txtBirthdayGift {
+            get {
+                return ResourceManager.GetString("txtBirthdayGift", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 預算.
+        /// </summary>
+        public static string txtBirthdayGiftBudgetAmt {
+            get {
+                return ResourceManager.GetString("txtBirthdayGiftBudgetAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 送禮狀態.
         /// </summary>
         public static string txtBirthdayGiftStatus {
             get {
                 return ResourceManager.GetString("txtBirthdayGiftStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 價值.
+        /// </summary>
+        public static string txtBirthdayGiftTotalAmt {
+            get {
+                return ResourceManager.GetString("txtBirthdayGiftTotalAmt", resourceCulture);
             }
         }
         
@@ -19561,6 +19588,15 @@ namespace RollsMary.Share.Resources {
         public static string txtBirthdaySMSStatus {
             get {
                 return ResourceManager.GetString("txtBirthdaySMSStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 生日資料來源.
+        /// </summary>
+        public static string txtBirthdaySource {
+            get {
+                return ResourceManager.GetString("txtBirthdaySource", resourceCulture);
             }
         }
         
@@ -20592,7 +20628,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 新歷/舊歷.
+        ///   Looks up a localized string similar to 新曆/舊曆.
         /// </summary>
         public static string txtCalendarType {
             get {
@@ -29724,7 +29760,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 送客原因.
+        ///   Looks up a localized string similar to 送禮原因.
         /// </summary>
         public static string txtGiftReason {
             get {
@@ -33279,7 +33315,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 慶生日期（舊歷）.
+        ///   Looks up a localized string similar to 慶生日期（舊曆）.
         /// </summary>
         public static string txtLunarBirthday {
             get {
@@ -33288,7 +33324,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 舊歷.
+        ///   Looks up a localized string similar to 舊曆.
         /// </summary>
         public static string txtLunarCalendarType {
             get {
@@ -39884,6 +39920,42 @@ namespace RollsMary.Share.Resources {
         public static string txtPersonalSocialServices {
             get {
                 return ResourceManager.GetString("txtPersonalSocialServices", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人聯繫方式.
+        /// </summary>
+        public static string txtPersonContactWay {
+            get {
+                return ResourceManager.GetString("txtPersonContactWay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 農曆生日.
+        /// </summary>
+        public static string txtPersonLunarBirthday {
+            get {
+                return ResourceManager.GetString("txtPersonLunarBirthday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人生日.
+        /// </summary>
+        public static string txtPersonSolarBirthday {
+            get {
+                return ResourceManager.GetString("txtPersonSolarBirthday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客人電話.
+        /// </summary>
+        public static string txtPersonTelNumber {
+            get {
+                return ResourceManager.GetString("txtPersonTelNumber", resourceCulture);
             }
         }
         
@@ -48501,7 +48573,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 慶生日期（新歷）.
+        ///   Looks up a localized string similar to 慶生日期（新曆）.
         /// </summary>
         public static string txtSolarBirthday {
             get {
@@ -48510,7 +48582,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 新歷.
+        ///   Looks up a localized string similar to 新曆.
         /// </summary>
         public static string txtSolarCalendarType {
             get {

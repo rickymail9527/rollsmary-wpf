@@ -45,6 +45,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __followDeptRid, value); }
         }
 
+        // 部門綁定到客戶頭像顏色，不要刪除此屬性
         private Option __followDept;
         public Option FollowDept {
             get { return __followDept; }
@@ -291,7 +292,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 ContactWay = pResult.wContactWayCd,
                 TelNumber = pResult.wTelNumber,
                 WeChatNumber = pResult.wWeChatNumber,
-                WhatsappNumber = pResult.wWhatsappNumber
+                WhatsappNumber = pResult.wWhatsappNumber,
+                IsEdit = this.IsEdit
             };
         }
 
