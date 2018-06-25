@@ -87,10 +87,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptMDWinLossFormV3.xlsx";
-            //pYear = DateTime.Now.Year.ToString();
-            //pMonth = DateTime.Now.Month.ToString();
-            pYear = "2015";
-            pMonth = "10";
+            pYear = DateTime.Now.Year.ToString();
+            pMonth = DateTime.Now.Month.ToString();
+            //pYear = "2015";
+            //pMonth = "10";
             if (pMonth.Length == 1) pMonth = "0" + pMonth;
             //int EndYear = DateTime.Now.Year;
 
@@ -107,7 +107,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 var _Task_AgentRelation = Task.Run(() => _info.GetAgentRelation(pAgentCodeIn, 'N').ToList());
                 var _Task_Credit = Task.Run(() => _info.GetAgentCreditV2(pAgentCodeIn).ToList());
                 var _Task_MDDtl = Task.Run(() => _info.GetRptMDWinLossMthDtl_ByYear(pAgentCodeIn, pShowSubLevel, pLocation, pYear).ToList());
-                var _Task_CreditPreset = Task.Run(() => _info.GetAgentCreditPreset_AgentCodeIn(pAgentCodeIn).ToList());
+                //var _Task_CreditPreset = Task.Run(() => _info.GetAgentCreditPreset_AgentCodeIn(pAgentCodeIn).ToList());
                 var _Task_MDLabel = Task.Run(() => _info.GetRptMDLabel(pAgentCodeIn).ToList());
                 var _Task_ContactCount = Task.Run(() => _info.GetAgentContactCount(pAgentCodeIn, "zh-tw").ToList());
                 var _Task_ContactDtl = Task.Run(() => _info.GetAgentContactDtl(pAgentCodeIn, 5, "zh-tw").ToList());
@@ -119,14 +119,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 var _Task_MDPoint = Task.Run(() => _info.GetAgentPointExp_V2(pYear + pMonth, pAgentCodeIn, LoginInfo.wLineGrp).ToList());
                 var _Task_MDCreditHistory = Task.Run(() => _info.GetMDCreditHistory(pYear + pMonth, pAgentCodeIn).ToList());
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start DB");
-                Task.WaitAll(_Task_WLInfo, _Task_Credit, _Task_AgentRelation, _Task_MDDtl, _Task_CreditPreset, _Task_MDLabel, _Task_ContactCount, _Task_ContactDtl, _Task_MDGift);
+                Task.WaitAll(_Task_WLInfo, _Task_Credit, _Task_AgentRelation, _Task_MDDtl, _Task_MDLabel, _Task_ContactCount, _Task_ContactDtl, _Task_MDGift);
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check END DB");
 
                 List<GetRptMDWinLossInfoV2Result> LstMDInfo = _Task_WLInfo.Result;
                 List<GetAgentRelationResult> LstAgentRelation = _Task_AgentRelation.Result;
                 List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit = _Task_Credit.Result;
                 List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl = _Task_MDDtl.Result;
-                List<GetAgentCreditPreset_AgentCodeInResult> LstAgentCreditPreset = _Task_CreditPreset.Result;
+                //List<GetAgentCreditPreset_AgentCodeInResult> LstAgentCreditPreset = _Task_CreditPreset.Result;
                 List<GetRptMDLabelResult> LstAgentLabel = _Task_MDLabel.Result;
                 List<GetAgentContactCountResult> LstContactCount = _Task_ContactCount.Result;
                 List<GetAgentContactDtlResult> LstContactDtl = _Task_ContactDtl.Result;
@@ -148,7 +148,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 ExcelWorksheet _ws = __excel.Worksheets[_excelSheet];
 
-                GenMDSheet(pYear, LstMDInfo, LstMDDtl, LstAgentRelation, LstAgentCredit, LstAgentCreditPreset, LstAgentLabel, LstContactCount, LstContactDtl, LstGiftDtl,
+                GenMDSheet(pYear, LstMDInfo, LstMDDtl, LstAgentRelation, LstAgentCredit, LstAgentLabel, LstContactCount, LstContactDtl, LstGiftDtl,
                     LstAgentMthBal, LstMDAsset, LstMDLastCheckIn, LstMDpoint, LstMDCreditHistory, wPhoto, wBossPhoto, _ws);
 
                 // }
@@ -181,7 +181,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         }
 
         private void GenMDSheet(string pYear, List<GetRptMDWinLossInfoV2Result> LstMDInfo, List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl, List<GetAgentRelationResult> LstAgentRelation, List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit,
-            List<GetAgentCreditPreset_AgentCodeInResult> LstAgentCreditPreset, List<GetRptMDLabelResult> LstAgentLabel, List<GetAgentContactCountResult> LstContactCount,
+            List<GetRptMDLabelResult> LstAgentLabel, List<GetAgentContactCountResult> LstContactCount,
             List<GetAgentContactDtlResult> LstContactDtl, List<GetRptMDGiftResult> LstGiftDtl, List<GetMDWinLossAgentMthBalResult> LstAgentMthBal, List<GetMDAssetByCurrCodeResult> LstMDAsset, GetMDLastCheckInInfoResult LstMDLastCheckIn,
             List<GetAgentPointExp_V2Result> LstMDpoint, List<GetMDCreditHistoryResult> LstMDCreditHistory, MemoryStream wPhoto, MemoryStream wBossPhoto, ExcelWorksheet _ws) {
             //Default Width
@@ -557,10 +557,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                320, HorizontalAlignmentStyle.Right);
 
             CurrRow++;
-            int _year = (LstMDCreditHistory.FirstOrDefault().wPeriod_Mth ?? 0) / 365;
+            int _year = (LstMDCreditHistory.FirstOrDefault().wPeriod_Mth ?? 0) / 12;
             int _months = 0;
             if (_year > 0)
-                _months = ((LstMDCreditHistory.FirstOrDefault().wPeriod_Mth ?? 0) - (_year * 365)) / 12;
+                _months = (LstMDCreditHistory.FirstOrDefault().wPeriod_Mth ?? 0) - (_year * 12);
 
 
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtIOUYears + " | " + _year + " " + Lang.year + " " + _months + " " + Lang.month;
