@@ -27244,6 +27244,12 @@ namespace CRM.Booking.BookingService {
         private long wTravelAgencyRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wURLAddressField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wURLTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wUnitAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -27579,6 +27585,32 @@ namespace CRM.Booking.BookingService {
                 if ((this.wTravelAgencyRidField.Equals(value) != true)) {
                     this.wTravelAgencyRidField = value;
                     this.RaisePropertyChanged("wTravelAgencyRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wURLAddress {
+            get {
+                return this.wURLAddressField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wURLAddressField, value) != true)) {
+                    this.wURLAddressField = value;
+                    this.RaisePropertyChanged("wURLAddress");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wURLType {
+            get {
+                return this.wURLTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wURLTypeField, value) != true)) {
+                    this.wURLTypeField = value;
+                    this.RaisePropertyChanged("wURLType");
                 }
             }
         }
@@ -38545,6 +38577,12 @@ namespace CRM.Booking.BookingService {
         private long wTravelAgencyRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wURLAddressField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wURLTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wUnitAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -39013,6 +39051,32 @@ namespace CRM.Booking.BookingService {
                 if ((this.wTravelAgencyRidField.Equals(value) != true)) {
                     this.wTravelAgencyRidField = value;
                     this.RaisePropertyChanged("wTravelAgencyRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wURLAddress {
+            get {
+                return this.wURLAddressField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wURLAddressField, value) != true)) {
+                    this.wURLAddressField = value;
+                    this.RaisePropertyChanged("wURLAddress");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wURLType {
+            get {
+                return this.wURLTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wURLTypeField, value) != true)) {
+                    this.wURLTypeField = value;
+                    this.RaisePropertyChanged("wURLType");
                 }
             }
         }

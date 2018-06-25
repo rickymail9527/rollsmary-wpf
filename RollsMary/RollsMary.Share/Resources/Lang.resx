@@ -23153,7 +23153,7 @@
     <value>消費券價值</value>
   </data>
   <data name="txtGiftReason" xml:space="preserve">
-    <value>送客原因</value>
+    <value>送禮原因</value>
   </data>
   <data name="wIsReceived" xml:space="preserve">
     <value>已接收</value>
@@ -27694,7 +27694,7 @@
   <data name="txtPatherCasino" xml:space="preserve">
     <value>賭廳合作顆伴</value>
   </data>
- <data name="msgCancelDepositError" xml:space="preserve">
+  <data name="msgCancelDepositError" xml:space="preserve">
     <value>扣數日期 不可早於 確認該筆按金時的日期</value>
   </data>
   <data name="txtServiceCounterGPSLst" xml:space="preserve">
@@ -27733,7 +27733,7 @@
   <data name="txtVIPPersonIdentity" xml:space="preserve">
     <value>身份</value>
   </data>
-    <data name="txtVIPAuthorizer" xml:space="preserve">
+  <data name="txtVIPAuthorizer" xml:space="preserve">
     <value>相關授權人</value>
   </data>
   <data name="txtVIPAuthorizerIdentity" xml:space="preserve">
@@ -27797,7 +27797,7 @@
     <value>VIP客戶資料保存成功</value>
   </data>
   <data name="txtBirthdayFollowDept" xml:space="preserve">
-    <value>MD/VIP&#x000D;跟進</value>
+    <value>MD/VIP跟進</value>
   </data>
   <data name="txtBirthdayGiftType" xml:space="preserve">
     <value>是否送禮</value>
@@ -27815,19 +27815,16 @@
     <value>送出日期</value>
   </data>
   <data name="txtBirthdaySMSStatus" xml:space="preserve">
-    <value>發信息&#x000D;狀態</value>
+    <value>發信息狀態</value>
   </data>
   <data name="txtPushWeChat" xml:space="preserve">
-    <value>微信推&#x000D;送名片</value>
+    <value>微信推送名片</value>
   </data>
   <data name="txtRefusedContact" xml:space="preserve">
-    <value>拒絕&#x000D;接觸</value>
+    <value>拒絕接觸</value>
   </data>
   <data name="txtActionType" xml:space="preserve">
     <value>操作</value>
-  </data>
-  <data name="txtGiftReason" xml:space="preserve">
-    <value>送禮原因</value>
   </data>
   <data name="txtPersonSolarBirthday" xml:space="preserve">
     <value>客人生日</value>
@@ -27852,5 +27849,11 @@
   </data>
   <data name="txtBirthdaySource" xml:space="preserve">
     <value>生日資料來源</value>
+  </data>
+  <data name="wURLAddress" xml:space="preserve">
+    <value>URL地址</value>
+  </data>
+  <data name="wURLType" xml:space="preserve">
+    <value>URL類型</value>
   </data>
 </root>
