@@ -9,6 +9,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -442,7 +443,7 @@ namespace CRM.Booking.ViewModel {
                     pStatus = ' ',
                     bPageNum = 1,
                     bPageSize = int.MaxValue,
-                    pwHotelRid = Convert.ToInt64(SearchPanelVM.UcList1VM.Key),
+                    pHotelRid = Convert.ToInt64(SearchPanelVM.UcList1VM.Key),
                     bIp = LoginInfo.wCurrentIp
                 };
 
@@ -495,8 +496,8 @@ namespace CRM.Booking.ViewModel {
                 pHotelRegion = __hotelRegionKey,
                 pAgencyRoom = __agencyRoomKey,
                 pStatus = __statusKey,
-                pSort = SortedCustomQueryColumn,
-                pLangCd = LoginInfo.wUsrSysLang,
+                bSort = SortedCustomQueryColumn,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
                 bIp = LoginInfo.wCurrentIp,
@@ -511,7 +512,7 @@ namespace CRM.Booking.ViewModel {
             GetHotelDailyCheckInRecordResult[] list = null;
 
             if (_rp.msg == "OK") {
-                if (_rp.wRecordCount > 0) {
+                if (_rp.wLst?.Length > 0) {
                     list = _rp.wLst;
 
                     string _sort = UcPagerVM.SortParam ?? "";

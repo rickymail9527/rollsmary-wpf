@@ -1,10 +1,9 @@
 ﻿using CRM.Data.DataContext.BookingDataContext;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-namespace CRM.Wcf.ResponseModels.Booking
-{
+namespace CRM.Wcf.ResponseModels.Booking {
     [DataContract]
-    public class GetPassengerTravelDocsRp : BaseListRp {
+    public class GetPassengerTravelDocsRp : BaseRp {
         [DataMember]
         public List<GetPassengerTravelDocsResult> wLst { get; set; }
     }

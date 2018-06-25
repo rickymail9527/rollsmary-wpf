@@ -2,7 +2,7 @@
 
 namespace IM.WebAPI.RequestModels {
     [DataContract]
-    public class GetUserRoomRt {
+    public class GetUserRoomRt : BaseRt {
         [DataMember]
         public string pUserID { get; set; }
 

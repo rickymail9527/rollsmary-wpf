@@ -8,6 +8,7 @@ using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -137,12 +138,6 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => HotelSuggestionProvider, ref __hotelSuggestionProvider, value); }
         }
 
-        private ActionBookingTravelPackageRt __actionBookingTravelPkgResultData;
-        public ActionBookingTravelPackageRt ActionBookingTravelPkgResultData {
-            get { return __actionBookingTravelPkgResultData ?? (__actionBookingTravelPkgResultData = new ActionBookingTravelPackageRt() { bIp = LoginInfo.wCurrentIp }); }
-            set { Set(() => ActionBookingTravelPkgResultData, ref __actionBookingTravelPkgResultData, value); }
-        }
-
         private bool __isAgentHotel;
         public bool IsAgentHotel {
             get { return __isAgentHotel; }
@@ -269,12 +264,6 @@ namespace CRM.Booking.ViewModel {
         public DateTime? wCancelDate {
             get { return __wCancelDate; }
             set { Set(() => wCancelDate, ref __wCancelDate, value); }
-        }
-
-        private GetHotelBookingRequestDetailsByPkgIdResult __getHotelBookingRequestDetailsByPkgId;
-        public GetHotelBookingRequestDetailsByPkgIdResult GetHotelBookingRequestDetailsByPkgId {
-            get { return __getHotelBookingRequestDetailsByPkgId ?? (__getHotelBookingRequestDetailsByPkgId = new GetHotelBookingRequestDetailsByPkgIdResult()); }
-            set { Set(() => GetHotelBookingRequestDetailsByPkgId, ref __getHotelBookingRequestDetailsByPkgId, value); }
         }
 
         private GetHotelBookingRequestResult __HotelRequestResultData;
@@ -794,6 +783,7 @@ namespace CRM.Booking.ViewModel {
                     Remark = "";
                 long _currentRowId = 0;
                 StringBuilder _hotelCodeCSV = new StringBuilder();
+                StringBuilder _hotelRidCSV = new StringBuilder();
                 if (ParamIn.bActionType == ActionType.INSERT) {
                     _currentRowId = 0;
                 } else {
@@ -813,7 +803,6 @@ namespace CRM.Booking.ViewModel {
                 //long.TryParse(UcStrCounterAndAccountVM.wDebitClientAccount, out _wDebitClientName);
 
                 ActionHotelBookingRequestRt rt = new ActionHotelBookingRequestRt();
-                rt.pResult = new ActionHotelRequestRt() { bIp = LoginInfo.wCurrentIp };
 
                 List<SetHotelBookingRequestDtlResult> setHotelBookingRequestDtlResultList = new List<SetHotelBookingRequestDtlResult>();
                 var createdByCounterRid = LoginInfo.wServiceCounterRid;
@@ -867,7 +856,8 @@ namespace CRM.Booking.ViewModel {
                                 wLine = 0,
                                 wSeqNo = 0,
                                 wTotalProvideRoomQty = 0,
-                                wCrtByCounterRid = LoginInfo.wServiceCounterRid
+                                wCrtByCounterRid = LoginInfo.wServiceCounterRid,
+                                wHotelRid = serviceCounter.wHotelRowID
                             };
                             setHotelBookingRequestDtlResultList.Add(currentSetHotelBookingRequestDtlResult);
                         }
@@ -876,9 +866,6 @@ namespace CRM.Booking.ViewModel {
                     } else {
                         if (ParamIn.bData != null && (ParamIn.bData as GetHotelBookingRequestResult) != null)
                             createdByCounterRid = (ParamIn.bData as GetHotelBookingRequestResult).wCounterRid;
-                        else if (ParamIn.bData != null && (ParamIn.bData as GetHotelBookingRequestDetailsByPkgIdResult) != null) {
-                            createdByCounterRid = (ParamIn.bData as GetHotelBookingRequestDetailsByPkgIdResult).wCounterRid;
-                        }
 
                         foreach (var serviceCounter in ServiceCounterLst) {
                             var line = (from x in AssignedHotelBookingDetails
@@ -922,7 +909,8 @@ namespace CRM.Booking.ViewModel {
                                 wLine = (line > 0) ? line : 0,
                                 wSeqNo = (seqNo > 0) ? seqNo : 0,
                                 wTotalProvideRoomQty = serviceCounter.wQuantityApproved,
-                                wCrtByCounterRid = LoginInfo.wServiceCounterRid
+                                wCrtByCounterRid = LoginInfo.wServiceCounterRid,
+                                wHotelRid = serviceCounter.wHotelRowID
                             };
 
                             if (HotelNameLst.Count > 0) {
@@ -936,6 +924,7 @@ namespace CRM.Booking.ViewModel {
 
                     foreach (var hotel in HotelNameLst.Distinct()) {
                         _hotelCodeCSV.Append(hotel.wCode + ",");
+                        _hotelRidCSV.Append(hotel.RowID + ",");
                     }
                 }
 
@@ -958,6 +947,7 @@ namespace CRM.Booking.ViewModel {
                     wStartDt = StartDate.ToString(ConstantString.STR_DATE),
                     RowID = _currentRowId,
                     wHotelCodeSCV = _hotelCodeCSV.ToString(),
+                    wHotelRidSVC = _hotelRidCSV.ToString(),
                     wEndDate = EndDate,
                     wEndDt = EndDate.ToString(ConstantString.STR_DATE),
                     wDayOfStay = DayOfStay,
@@ -989,8 +979,8 @@ namespace CRM.Booking.ViewModel {
                     wUser = UcStrCounterAndAccountVM.wUser
                 };
 
-                rt.pResult.pSetHotelBookingRequestResult = setHotelBookingRequestResult;
-                rt.pResult.pSetHotelBookingRequestDtlResult = setHotelBookingRequestDtlResultList.ToArray<SetHotelBookingRequestDtlResult>();
+                rt.pHotelRequestResult = setHotelBookingRequestResult;
+                rt.pHotelRequestDtlLst = setHotelBookingRequestDtlResultList.ToArray<SetHotelBookingRequestDtlResult>();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 rt.bIp = LoginInfo.wCurrentIp;
@@ -1128,9 +1118,8 @@ namespace CRM.Booking.ViewModel {
         private bool CheckIsLockEnabled(long pHotelRequestId) {
             if (pHotelRequestId > 0) {
                 var _rt = new GetLockServiceCounterForHotelRequestRt() {
-                    wHotelRequestRid = pHotelRequestId,
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    bPageSize = int.MaxValue,
+                    pHotelRequestRid = pHotelRequestId,
+                    pLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
                 var _rp = __repository.GetLockServiceCounterForHotelRequest(_rt);
@@ -1162,7 +1151,7 @@ namespace CRM.Booking.ViewModel {
 
         private GetAssignedHotelBookingDetailsRp LoadAssignedHotel(long pHotelRequestRid) {
             var _rt = new GetAssignedHotelBookingDetailsRt() {
-                pHotelRequestId = pHotelRequestRid,
+                pHotelRequestRid = pHotelRequestRid,
                 bPageSize = int.MaxValue,
                 bIp = LoginInfo.wCurrentIp
             };
@@ -1179,7 +1168,7 @@ namespace CRM.Booking.ViewModel {
 
                 var _hotelRp = this.LoadHotelData();
                 if (_hotelRp.msg == "OK") {
-                    if (_rp.wRecordCount > 0)
+                    if (_rp.wLst?.Length > 0)
                         lvData = new ObservableCollection<GetHotel_BookingResult>(_hotelRp.wLst);
 
                     var _reqt = new GetHotelRequestPriorityHotelsRt() {
@@ -1259,6 +1248,7 @@ namespace CRM.Booking.ViewModel {
                         foreach (var item in listStrLineElements) {
                             if (!string.IsNullOrWhiteSpace(item)) {
                                 var hotelName = (from x in HotelNameLst where x.wCode == item select x.wName).FirstOrDefault();
+                                var hotelRid = (from x in HotelNameLst where x.wCode == item select x.RowID).FirstOrDefault();
                                 GetServiceCoutnerListByHotelResult counterDetail = new GetServiceCoutnerListByHotelResult();
                                 counterDetail.RowID = Int64.Parse(serviceCounterId);
                                 counterDetail.wIsCentralServiceCounter = 1;
@@ -1269,6 +1259,7 @@ namespace CRM.Booking.ViewModel {
                                 counterDetail.wHotelAssigned = hotelName;
                                 counterDetail.wStatus = "P";
                                 counterDetail.wIsRejected = "No";
+                                counterDetail.wHotelRowID = hotelRid;
 
                                 if (ServiceCounterLst == null)
                                     ServiceCounterLst = new ObservableCollection<GetServiceCoutnerListByHotelResult>();
@@ -1311,7 +1302,7 @@ namespace CRM.Booking.ViewModel {
                     try {
                         GetServiceCoutnerListByHotelRp _u = __repository.GetServiceCoutnerListByHotel(_rt);
                         if (_u.msg == "OK") {
-                            if (_u.wRecordCount > 0) {
+                            if (_u.wLst?.Length > 0) {
                                 GetServiceCoutnerListByHotelResult[] _lst = _u.wLst;
                                 TempServiceCounterLst = new ObservableCollection<GetServiceCoutnerListByHotelResult>(_lst);
                             }
@@ -1333,6 +1324,7 @@ namespace CRM.Booking.ViewModel {
                                 if (counterRID.Count > 0) {
                                     foreach (var crid in counterRID) {
                                         var hName = (from x in HotelNameLst where x.wCode == item select x.wName).FirstOrDefault();
+                                        var hRid = (from x in HotelNameLst where x.wCode == item select x.RowID).FirstOrDefault();
                                         var serviceCounterName = (from x in TempServiceCounterLst where x.RowID == crid select x.wName).FirstOrDefault();
                                         GetServiceCoutnerListByHotelResult res = new BookingService.GetServiceCoutnerListByHotelResult() {
                                             wHotelCode = item,
@@ -1341,7 +1333,8 @@ namespace CRM.Booking.ViewModel {
                                             wName = serviceCounterName,
                                             wHotelAssigned = hName,
                                             wStatus = "P", //"In Progress",
-                                            wIsRejected = "No"
+                                            wIsRejected = "No",
+                                            wHotelRowID = hRid
                                         };
                                         ServiceCounterLst.Add(res);
                                     }
@@ -1374,7 +1367,8 @@ namespace CRM.Booking.ViewModel {
                                 wName = serviceCenterCounterName,
                                 wHotelAssigned = item.wName,
                                 wStatus = "P",
-                                wIsRejected = "No"
+                                wIsRejected = "No",
+                                wHotelRowID = item.RowID
                             };
 
                             if (ServiceCounterLst != null) {
@@ -1545,7 +1539,7 @@ namespace CRM.Booking.ViewModel {
                 };
                 GetServiceCoutnerListByHotelRp _u = __repository.GetServiceCoutnerListByHotel(_rt);
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         GetServiceCoutnerListByHotelResult[] _lst = _u.wLst;
                         ServiceCounterLst = new ObservableCollection<GetServiceCoutnerListByHotelResult>(_lst);
                     }
@@ -1599,7 +1593,7 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadAssignedHotelBookingDetailsCallback(GetAssignedHotelBookingDetailsRp _rp) {
             if (_rp.msg == "OK") {
-                if (_rp.wRecordCount > 0) {
+                if (_rp.wLst?.Length > 0) {
                     ServiceCounterLst = new ObservableCollection<GetServiceCoutnerListByHotelResult>();
                     AssignedHotelBookingDetails = new ObservableCollection<GetAssignedHotelBookingDetailsResult>(_rp.wLst);
 
@@ -1614,6 +1608,7 @@ namespace CRM.Booking.ViewModel {
                         result.wName = item.ServiceCounterName;
                         result.wCrtByCounterRid = item.wCrtByCounterRid.ToString();
                         result.wHotelCode = item.wCode;
+                        result.wHotelRowID = item.HotelRid;
                         result.wRemark = this.AssignRoomTaskSheetLst?.OrderByDescending(log => log.wCrtDt)
                                                      .Where(log => log.wCounterRid == result.RowID && log.wHotelName == result.wHotelAssigned)
                                                      .Select(log => $"{(string.IsNullOrWhiteSpace(log.wTaskTypeTitle) ? null : $"{Lang.global_txtType}：{log.wTaskTypeTitle}\r\n")}" +
@@ -1664,7 +1659,7 @@ namespace CRM.Booking.ViewModel {
                         bIp = LoginInfo.wCurrentIp
                     };
                     GetServiceCounterRp _u = __repository.GetServiceCounter(_rt);
-                    if (_u.msg == "OK" && _u.wRecordCount > 0) {
+                    if (_u.msg == "OK" && _u.wLst?.Length > 0) {
                         __serviceCounterData = new ObservableCollection<GetServiceCounter_BookingResult>(_u.wLst);
                     }
                 } catch (Exception ex) {
@@ -1746,55 +1741,6 @@ namespace CRM.Booking.ViewModel {
                 TabItems = new ObservableCollection<TabItem>();
                 tabControl.Items.Add(TabItems);
             }
-        }
-
-        private async void LoadHotelBookingDetailsByTravelPkg(GetHotelBookingRequestDetailsByPkgIdResult objTravelPackage) {
-            if (objTravelPackage != null) {
-                if ((Char.ToUpper(objTravelPackage.wIsAgentHotel) == 'Y')) {
-                    IsAgentHotel = true;
-                } else {
-                    IsAgentHotel = false;
-                }
-
-                HotelRequestResultData.RowID = objTravelPackage.RowID;
-                Region = objTravelPackage.wRegionCode;
-                if (!string.IsNullOrEmpty(objTravelPackage.wRegionCode) && RegionLst != null && RegionLst.Count > 0) {
-                    SelectedRegion = RegionLst.Where(dl => dl.Key == objTravelPackage.wRegionCode).FirstOrDefault();
-                }
-                DayOfStay = objTravelPackage.wDayOfStay;
-                StartDate = objTravelPackage.wStartDate;
-                EndDate = objTravelPackage.wEndDate;
-                BedType = objTravelPackage.wBedCode;
-                Remark = objTravelPackage.wRemark;
-                Status = objTravelPackage.wStatus;
-                RoomAssigned = objTravelPackage.wRoomAssigned;
-                NumberOfRoom = objTravelPackage.wNumberOfRoom;
-                // UcCreateDateVM.wDate = objTravelPackage.wCrtDt;
-                //UcCreateDateVM.wTime = objTravelPackage.wCrtDt;
-
-                if (!string.IsNullOrEmpty(Region)) {
-                    IsShowHotelPanel = true;
-                }
-
-                await this.LoadAssignedHotelCallback(await Task.Factory.StartNew(() => LoadAssignedHotel(HotelRequestResultData.RowID)));
-                LockUnLockFields(Status);
-            }
-        }
-
-        private void LoadHotelsWithPriorities() {
-            GetHotelRequestPriorityHotelsRt _rt = new GetHotelRequestPriorityHotelsRt() {
-                pHotelRequestRid = HotelRequestResultData.RowID,
-                pLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            };
-            GetHotelRequestPriorityHotelsRp _u = __repository.GetHotelRequestPriorityHotels(_rt);
-            if (_u.msg == "OK") {
-                if (_u.wLst != null && _u.wLst.Count() > 0) {
-                    __hotelRequestPriorityHotelsList = _u.wLst.ToList();
-                }
-            }
-            if (__hotelRequestPriorityHotelsList == null)
-                __hotelRequestPriorityHotelsList = new List<GetHotelRequestPriorityHotelsResult>();
         }
 
         private void LockUnLockFields(string status) {

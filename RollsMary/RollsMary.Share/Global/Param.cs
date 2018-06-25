@@ -140,7 +140,9 @@ namespace RollsMary.Share.Global {
         public static EndpointAddress CRM_IMEndpointAddress { get { return new EndpointAddress(Global.SysInfo.CRM_STR_ENDPOINT + "IMService.svc"); } }
         #endregion
 
-
+        #region VIP
+        public static EndpointAddress VIPEndpointAddress { get { return new EndpointAddress(Global.SysInfo.STR_ENDPOINT + "VIPService.svc"); } }
+        #endregion
 
 
     }

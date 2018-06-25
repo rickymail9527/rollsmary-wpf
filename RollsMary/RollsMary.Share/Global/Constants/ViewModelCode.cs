@@ -258,7 +258,7 @@
         public const string SPECIALAGENTCATEGORYDTL = "SPECIALAGENTCATEGORYDTL";
         public const string SPECIALAGENTCATEGORYLST = "SPECIALAGENTCATEGORYLST";
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
-       
+
         //User Control
         public const string USRDTL = "USRDTL";
 
@@ -1144,5 +1144,9 @@
 
         //CRM 預訂中的消費券
         public const string UCVOUCHERLST = "UCVOUCHERLST";
+
+        // VIP
+        public const string VIPPERSONLST = "VIPPERSONLST";
+        public const string VIPPERSONDTL = "VIPPERSONDTL";
     }
 }

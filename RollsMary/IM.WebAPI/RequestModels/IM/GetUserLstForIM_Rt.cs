@@ -2,7 +2,7 @@
 
 namespace IM.WebAPI.RequestModels {
     [DataContract]
-    public class GetUserLstForIM_Rt {
+    public class GetUserLstForIM_Rt : BaseRt {
         [DataMember]
         public string pDept { get; set; }
 
