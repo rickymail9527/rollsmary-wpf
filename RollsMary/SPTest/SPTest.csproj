@@ -71,12 +71,14 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Helper\Utils.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Models\CompareTestModel.cs" />
     <Compile Include="Models\GetCustomTestCaseModel.cs" />
     <Compile Include="Models\SetCustomTestCaseModel.cs" />
     <Compile Include="Models\GetCustomTestListModel.cs" />
