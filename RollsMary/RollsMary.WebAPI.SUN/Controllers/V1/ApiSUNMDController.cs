@@ -1494,8 +1494,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #endregion
 
-
-        #region GetCurActiveRollTranV2
+        //2.10   Get Current Active Rolling V2
+        #region 
 
         public List<SUNMD_GetCurActiveRollTranV2Result> SUNMD_GetCurActiveRollTranV2(string pType, int? pCompNo, string pRollTranNo, string pAgentCodeIn, string pIpAddress, decimal? pLatitude, decimal? pLongitude) {
             List<SUNMD_GetCurActiveRollTranV2Result> result = null;
@@ -1761,6 +1761,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return result;
         }
 
+        // 2.12   GetMDContactNotesByRollTranNo
         [HttpPost]
         public JsonResult<GetMDContactNotesByRollTranNoRp> GetMDContactNotesByRollTranNo(GetMDContactNotesByRollTranNoRt pRt) {
 
@@ -1788,72 +1789,67 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     SUNMD_GetMDContactNotesByRowIDResult _lstHdr = Task1.Result;
                     List<SUNMD_GetMDContactNotesDtlByRowIDResult> _lstDtl = Task2.Result;
-                    List<GetAgentAuthByCodeInResult> _lstAuth = new List<GetAgentAuthByCodeInResult>();
-
-
-                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
-
-                        _lstAuth = _dc.GetAgentAuthByCodeIn(_lstHdr.wAgentCodeIn, "").ToList();
-
-
-                        List<GetMDContactNotesByRollTranNoAuthModel> _authModel = new List<GetMDContactNotesByRollTranNoAuthModel>();
-                        List<GetMDContactNotesByRollTranNoDtlModel> _dtlModel = new List<GetMDContactNotesByRollTranNoDtlModel>();
-                        GetMDContactNotesByRollTranNoHdrModel _HdrModel = new GetMDContactNotesByRollTranNoHdrModel();
-
-                        foreach (var item in _lstAuth) {
-
-                            _authModel.Add(new GetMDContactNotesByRollTranNoAuthModel {
-                                wIdentity = item.wAuthIdentity,
-                                wNickname = item.wNickName
-
-                            });
-
-                        }
-                        if (_authModel.Count == 0) {
-                            _authModel.Add(new GetMDContactNotesByRollTranNoAuthModel {
-                                wIdentity = "",
-                                wNickname = ""
-
-                            });
-                        }
-
-                        foreach (var item in _lstDtl) {
-                            _dtlModel.Add(new GetMDContactNotesByRollTranNoDtlModel {
-                                wCategory = item.wCategory,
-                                wOption = item.wOption,
-                                wTitle = item.wTitle,
-                                wValue = item.wValue
-
-                            });
-                        }
-
-                        if (_dtlModel.Count == 0) {
-                            _dtlModel.Add(new GetMDContactNotesByRollTranNoDtlModel {
-                                wCategory = "",
-                                wOption = "",
-                                wTitle = "",
-                                wValue = ""
-                            });
-                        }
-
-                        _HdrModel.wTranNo = _lstHdr.wRollTranNo;
-                        _HdrModel.wHasFollowRecord = _lstHdr.wFollowBy == 0 ? 'N' : 'Y';
-                        _HdrModel.wHasOnsiteRecord = _lstHdr.wOnSiteContactBy == 0 ? 'N' : 'Y';
-                        _HdrModel.wContactRemark = _lstHdr.wContactRemark;
-                        _HdrModel.wOnSiteRemark = _lstHdr.wOnSiteRemark;
-                        _HdrModel.wAuthIdentity = _lstHdr.wAuthIdentity;
-                        _HdrModel.wAuthNickName = _lstAuth.Where(x => x.wAuthIdentity == _lstHdr.wAuthIdentity).Select(x => x.wNickName).FirstOrDefault();
-                        _HdrModel.wAuthModel = _authModel;
-
-
-                        _RstModel.wHdrModel = _HdrModel;
-                        _RstModel.wDtlModel = _dtlModel;
 
 
 
+                    List<GetMDContactNotesByRollTranNoAuthModel> _authModel = new List<GetMDContactNotesByRollTranNoAuthModel>();
+                    List<GetMDContactNotesByRollTranNoDtlModel> _dtlModel = new List<GetMDContactNotesByRollTranNoDtlModel>();
+                    GetMDContactNotesByRollTranNoHdrModel _HdrModel = new GetMDContactNotesByRollTranNoHdrModel();
 
 
+                    _authModel.Add(new GetMDContactNotesByRollTranNoAuthModel {
+                        wIdentity = "AGENT",
+                        wNickname = _lstHdr.wNickName
+
+                    });
+
+                    if (!string.IsNullOrEmpty(_lstHdr.wMDAgentCodeIn)) {
+                        _authModel.Add(new GetMDContactNotesByRollTranNoAuthModel {
+                            wIdentity = "MDBOSS",
+                            wNickname = _lstHdr.wMDNickName
+
+                        });
                     }
+
+                    foreach (var item in _lstDtl) {
+                        _dtlModel.Add(new GetMDContactNotesByRollTranNoDtlModel {
+                            wCategory = item.wCategory,
+                            wOption = item.wOption,
+                            wTitle = item.wTitle,
+                            wValue = item.wValue
+
+                        });
+                    }
+
+                    if (_dtlModel.Count == 0) {
+                        _dtlModel.Add(new GetMDContactNotesByRollTranNoDtlModel {
+                            wCategory = "",
+                            wOption = "",
+                            wTitle = "",
+                            wValue = ""
+                        });
+                    }
+
+                    _HdrModel.wTranNo = _lstHdr.wRollTranNo;
+                    _HdrModel.wHasFollowRecord = _lstHdr.wFollowBy == 0 ? 'N' : 'Y';
+                    _HdrModel.wHasOnsiteRecord = _lstHdr.wOnSiteContactBy == 0 ? 'N' : 'Y';
+                    _HdrModel.wContactRemark = _lstHdr.wContactRemark;
+                    _HdrModel.wOnSiteRemark = _lstHdr.wOnSiteRemark;
+                    _HdrModel.wAuthIdentity = _lstHdr.wAuthIdentity;
+                    //_HdrModel.wAuthNickName = _lstAuth.Where(x => x.wAuthIdentity == _lstHdr.wAuthIdentity).Select(x => x.wNickName).FirstOrDefault();
+                    _HdrModel.wAuthNickName = _lstHdr.wAuthIdentity == "MDBOSS" ? _lstHdr.wMDNickName : _lstHdr.wNickName;
+                    _HdrModel.wMDAgentType = _lstHdr.wMDAgentType;
+                    _HdrModel.wAuthModel = _authModel;
+
+
+                    _RstModel.wHdrModel = _HdrModel;
+                    _RstModel.wDtlModel = _dtlModel;
+
+
+
+
+
+                    // }
 
 
 
@@ -1873,7 +1869,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return Json(_rp);
         }
-
+        //2.11   Set MD Contact Note V2
         [HttpPost]
         public JsonResult<SetProcessMDContactNotesV2Rp> SetProcessMDContactNotesV2([FromBody] SetProcessMDContactNotesV2Rt pRt) {
             SetProcessMDContactNotesV2Rp _rp = new SetProcessMDContactNotesV2Rp();
@@ -1920,7 +1916,39 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return Json(_rp);
         }
+
+        //2.13   Get MD Contact Note Option List V2
+        [HttpPost]
+        public JsonResult<GetMDContactNoteOptionListV2Rp> GetMDContactNoteOptionListV2() {
+            GetMDContactNoteOptionListV2Rp _rp = new GetMDContactNoteOptionListV2Rp();
+
+            try {
+                _rp.wFlst = new List<MDContactNoteOptionModel>();
+
+
+                List<SUNMD_GetMDContactNoteOptionListResult> _lst = new List<SUNMD_GetMDContactNoteOptionListResult>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                    _lst = _dc.SUNMD_GetMDContactNoteOptionList().ToList();
+                }
+                if (_lst.Any()) {
+                    _lst.ForEach(e => _rp.wFlst.Add(e.CastWithPropertyNames<MDContactNoteOptionModel>()));
+
+                    _rp.wFlst.RemoveAll(i => i.wType == "MD_TRANFOLLOW" || i.wType == "MD_SWITCHEDCOMM");
+
+                }
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
     }
+
+
+
 
 
 
