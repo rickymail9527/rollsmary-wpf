@@ -1,7 +1,120 @@
 ﻿using Microstar.Navigator.MvvmSharp;
+using System;
 
 namespace RollsMary.VIP.ViewModel.Birthday {
     public class BirthdayGiftDtlViewModel : MvvmObserver {
+        public BirthdayGiftDtlViewModel(long pRowID, long pBirthdayRid, char pActionType) {
+            this.RowID = pRowID;
+            this.BirthdayRid = pBirthdayRid;
+            this.ActionType = pActionType;
+        }
 
+        public long RowID { get; }
+
+        public long BirthdayRid { get; }
+
+        public char ActionType { get; }
+
+        private string __gender;
+        public string Gender {
+            get { return __gender; }
+            set { this.SetValue(ref __gender, value); }
+        }
+
+        private DateTime __birthday;
+        public DateTime Birthday {
+            get { return __birthday; }
+            set { this.SetValue(ref __birthday, value); }
+        }
+
+        private DateTime __solarBirthday;
+        public DateTime SolarBirthday {
+            get { return __solarBirthday; }
+            set { this.SetValue(ref __solarBirthday, value); }
+        }
+
+        private DateTime __lunarBirthday;
+        public DateTime LunarBirthday {
+            get { return __lunarBirthday; }
+            set { this.SetValue(ref __lunarBirthday, value); }
+        }
+
+        private string __giftReason;
+        public string GiftReason {
+            get { return __giftReason; }
+            set { this.SetValue(ref __giftReason, value); }
+        }
+
+        private string __giftDescription;
+        public string GiftDescription {
+            get { return __giftDescription; }
+            set { this.SetValue(ref __giftDescription, value); }
+        }
+
+        private string __currencyCd;
+        public string CurrencyCd {
+            get { return __currencyCd; }
+            set { this.SetValue(ref __currencyCd, value); }
+        }
+
+        private decimal? __budgetAmt;
+        public decimal? BudgetAmt {
+            get { return __budgetAmt; }
+            set { this.SetValue(ref __budgetAmt, value); }
+        }
+
+        private decimal? __totalAmt;
+        public decimal? TotalAmt {
+            get { return __totalAmt; }
+            set { this.SetValue(ref __totalAmt, value); }
+        }
+
+        private string __contactWay;
+        public string ContactWay {
+            get { return __contactWay; }
+            set { this.SetValue(ref __contactWay, value); }
+        }
+
+        private string __telNumber;
+        public string TelNumber {
+            get { return __telNumber; }
+            set { this.SetValue(ref __telNumber, value); }
+        }
+
+        private string __whatsappNumber;
+        public string WhatsappNumber {
+            get { return __whatsappNumber; }
+            set { this.SetValue(ref __whatsappNumber, value); }
+        }
+
+        private string __weChatNumber;
+        public string WeChatNumber {
+            get { return __weChatNumber; }
+            set { this.SetValue(ref __weChatNumber, value); }
+        }
+
+        private string __remark;
+        public string Remark {
+            get { return __remark; }
+            set { this.SetValue(ref __remark, value); }
+        }
+
+        private string __birthdaySource;
+        public string BirthdaySource {
+            get { return __birthdaySource; }
+            set { this.SetValue(ref __birthdaySource, value); }
+        }
+
+        private bool __isEditabled = true;
+        public bool IsEditabled {
+            get { return __isEditabled; }
+            set { this.SetValue(ref __isEditabled, value); }
+        }
+
+        private bool __isEdit;
+        public bool IsEdit {
+            get { return __isEdit; }
+            set { this.SetValue(ref __isEdit, value); }
+        }
     }
 }

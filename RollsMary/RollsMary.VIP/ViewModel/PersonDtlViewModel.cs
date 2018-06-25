@@ -434,7 +434,7 @@ namespace RollsMary.VIP.ViewModel {
 
         private ReadOnlyCollection<GetAgentFollowForVIPResult> LoadAgentFollow(string pAgentCodeIn) {
             var _rt = new GetAgentFollowForVIPRt {
-                pAgentCodeIn = pAgentCodeIn,
+                pAgentCodeIn = new[] { pAgentCodeIn },
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };

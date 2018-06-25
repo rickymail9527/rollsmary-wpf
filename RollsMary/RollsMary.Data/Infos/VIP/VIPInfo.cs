@@ -90,8 +90,10 @@ namespace RollsMary.Data.Infos.VIP {
         }
 
         public List<GetAgentFollowForVIPResult> GetAgentFollowForVIP(GetAgentFollowForVIPRt pRt, ref string pMsg) {
+            var _xmlAgentCodeIn = XElement.Parse($"<DataSet>{(pRt.pAgentCodeIn?.Length > 0 ? string.Join("", pRt.pAgentCodeIn.Select(item => $"<Filter pAgentCodeIn=\"{item}\"/>")) : null)}</DataSet>");
+
             var _lst = this.CRM_Invoke(_dc => _dc.GetAgentFollowForVIP(
-                pRt.pAgentCodeIn,
+                _xmlAgentCodeIn,
                 pRt.pLangCd
             ), pRt, ref pMsg);
 

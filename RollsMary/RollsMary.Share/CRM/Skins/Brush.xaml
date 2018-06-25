@@ -2,11 +2,14 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <SolidColorBrush x:Key="Faded_Blue_FF347BCC" Color="#FF347BCC" />
     <SolidColorBrush x:Key="Faded_Blue_FF00448B" Color="#FF00448B" />
+    <SolidColorBrush x:Key="Faded_Blue_FF569DE5" Color="#FF569DE5" />
     <SolidColorBrush x:Key="Faded_LightBlue_FFB6C7DA" Color="#FFB6C7DA" />
     <SolidColorBrush x:Key="Faded_LightBlue_FFEFF9FF" Color="#FFEFF9FF" />
     <SolidColorBrush x:Key="Faded_LightBlue_FFD1EFFF" Color="#FFD1EFFF"/>
+    <SolidColorBrush x:Key="Faded_LightBlue_FF7EB4EA" Color="#FF7EB4EA"/>
     <SolidColorBrush x:Key="Faded_Gray_FF8F8F8F" Color="#FF8F8F8F" />
     <SolidColorBrush x:Key="Faded_Gray_FFF2F2F2" Color="#FFF2F2F2"/>
+    <SolidColorBrush x:Key="Faded_Gray_FF848484" Color="#FF848484"/>
     <SolidColorBrush x:Key="Faded_LightGray_FFE0E0E0" Color="#FFE0E0E0" />
     <SolidColorBrush x:Key="Faded_Grade_FFE0E0E0" Color="#FFE0E0E0"/>
     <SolidColorBrush x:Key="Faded_Green_FF5BAA00" Color="#FF5BAA00" />
@@ -16,6 +19,7 @@
     <SolidColorBrush x:Key="Faded_Red_FFD0021B" Color="#FFD0021B" />
     <SolidColorBrush x:Key="Faded_Black_FF3A3F4B" Color="#FF3A3F4B" />
     <SolidColorBrush x:Key="Faded_Black_FF4B515F" Color="#FF4B515F" />
+    <SolidColorBrush x:Key="Faded_Cyan_FF4B515F" Color="#FF17b498"/>
 
     <LinearGradientBrush x:Key="Faded_FF2CA4DE_FF347BCC" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Offset="0.05" Color="#FF2CA4DE" />

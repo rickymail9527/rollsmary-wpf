@@ -5,7 +5,7 @@ namespace RollsMary.Data.RequestModels.VIP {
     [DataContract]
     public class GetAgentFollowForVIPRt : BaseRt {
         [DataMember]
-        public string pAgentCodeIn { get; set; }
+        public string[] pAgentCodeIn { get; set; }
 
         [DataMember]
         public string pLangCd { get; set; }

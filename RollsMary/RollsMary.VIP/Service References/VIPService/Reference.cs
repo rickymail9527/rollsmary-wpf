@@ -646,7 +646,7 @@ namespace RollsMary.VIP.VIPService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
+        private string[] pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLangCdField;
@@ -662,7 +662,7 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
+        public string[] pAgentCodeIn {
             get {
                 return this.pAgentCodeInField;
             }
@@ -771,7 +771,7 @@ namespace RollsMary.VIP.VIPService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wActionTypeField;
+        private System.Nullable<char> wActionTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wBirthdayRidField;
@@ -848,12 +848,12 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wActionType {
+        public System.Nullable<char> wActionType {
             get {
                 return this.wActionTypeField;
             }
             set {
-                if ((object.ReferenceEquals(this.wActionTypeField, value) != true)) {
+                if ((this.wActionTypeField.Equals(value) != true)) {
                     this.wActionTypeField = value;
                     this.RaisePropertyChanged("wActionType");
                 }
@@ -1104,9 +1104,6 @@ namespace RollsMary.VIP.VIPService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wActionTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wApprovedStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1131,7 +1128,7 @@ namespace RollsMary.VIP.VIPService {
         private string wGiftTypeCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsLeapYearField;
+        private char wIsLeapMonthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsPushWeChatField;
@@ -1182,19 +1179,6 @@ namespace RollsMary.VIP.VIPService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wActionType {
-            get {
-                return this.wActionTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wActionTypeField, value) != true)) {
-                    this.wActionTypeField = value;
-                    this.RaisePropertyChanged("wActionType");
                 }
             }
         }
@@ -1304,14 +1288,14 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsLeapYear {
+        public char wIsLeapMonth {
             get {
-                return this.wIsLeapYearField;
+                return this.wIsLeapMonthField;
             }
             set {
-                if ((this.wIsLeapYearField.Equals(value) != true)) {
-                    this.wIsLeapYearField = value;
-                    this.RaisePropertyChanged("wIsLeapYear");
+                if ((this.wIsLeapMonthField.Equals(value) != true)) {
+                    this.wIsLeapMonthField = value;
+                    this.RaisePropertyChanged("wIsLeapMonth");
                 }
             }
         }
@@ -2257,6 +2241,9 @@ namespace RollsMary.VIP.VIPService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTeamNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2275,6 +2262,19 @@ namespace RollsMary.VIP.VIPService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
+                }
             }
         }
         
@@ -2393,9 +2393,6 @@ namespace RollsMary.VIP.VIPService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wActionTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2420,7 +2417,13 @@ namespace RollsMary.VIP.VIPService {
         private long wFollowDeptRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wFollowTeamNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wFollowTeamRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wFollowUsrNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wFollowUsrRidField;
@@ -2432,7 +2435,7 @@ namespace RollsMary.VIP.VIPService {
         private string wGiftTypeCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wIsLeapYearField;
+        private char wIsLeapMonthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsPushWeChatField;
@@ -2456,13 +2459,16 @@ namespace RollsMary.VIP.VIPService {
         private string wSMSStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wUpdByField;
+        private string wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wUpdDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wYearField;
+        private long wVIPPersonRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wYearField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -2483,19 +2489,6 @@ namespace RollsMary.VIP.VIPService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wActionType {
-            get {
-                return this.wActionTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wActionTypeField, value) != true)) {
-                    this.wActionTypeField = value;
-                    this.RaisePropertyChanged("wActionType");
                 }
             }
         }
@@ -2605,6 +2598,19 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wFollowTeamName {
+            get {
+                return this.wFollowTeamNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFollowTeamNameField, value) != true)) {
+                    this.wFollowTeamNameField = value;
+                    this.RaisePropertyChanged("wFollowTeamName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wFollowTeamRid {
             get {
                 return this.wFollowTeamRidField;
@@ -2613,6 +2619,19 @@ namespace RollsMary.VIP.VIPService {
                 if ((this.wFollowTeamRidField.Equals(value) != true)) {
                     this.wFollowTeamRidField = value;
                     this.RaisePropertyChanged("wFollowTeamRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wFollowUsrName {
+            get {
+                return this.wFollowUsrNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFollowUsrNameField, value) != true)) {
+                    this.wFollowUsrNameField = value;
+                    this.RaisePropertyChanged("wFollowUsrName");
                 }
             }
         }
@@ -2657,14 +2676,14 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wIsLeapYear {
+        public char wIsLeapMonth {
             get {
-                return this.wIsLeapYearField;
+                return this.wIsLeapMonthField;
             }
             set {
-                if ((this.wIsLeapYearField.Equals(value) != true)) {
-                    this.wIsLeapYearField = value;
-                    this.RaisePropertyChanged("wIsLeapYear");
+                if ((this.wIsLeapMonthField.Equals(value) != true)) {
+                    this.wIsLeapMonthField = value;
+                    this.RaisePropertyChanged("wIsLeapMonth");
                 }
             }
         }
@@ -2761,12 +2780,12 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wUpdBy {
+        public string wUpdBy {
             get {
                 return this.wUpdByField;
             }
             set {
-                if ((this.wUpdByField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.wUpdByField, value) != true)) {
                     this.wUpdByField = value;
                     this.RaisePropertyChanged("wUpdBy");
                 }
@@ -2787,7 +2806,20 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wYear {
+        public long wVIPPersonRid {
+            get {
+                return this.wVIPPersonRidField;
+            }
+            set {
+                if ((this.wVIPPersonRidField.Equals(value) != true)) {
+                    this.wVIPPersonRidField = value;
+                    this.RaisePropertyChanged("wVIPPersonRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wYear {
             get {
                 return this.wYearField;
             }
@@ -2842,7 +2874,10 @@ namespace RollsMary.VIP.VIPService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wActionTypeField;
+        private char wActionTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wBirthdayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wBirthdayRidField;
@@ -2857,13 +2892,22 @@ namespace RollsMary.VIP.VIPService {
         private string wCurrencyCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGenderCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGiftDescriptionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGiftReasonField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wLunarBirthdayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wSolarBirthdayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSourceCdField;
@@ -2910,14 +2954,27 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wActionType {
+        public char wActionType {
             get {
                 return this.wActionTypeField;
             }
             set {
-                if ((object.ReferenceEquals(this.wActionTypeField, value) != true)) {
+                if ((this.wActionTypeField.Equals(value) != true)) {
                     this.wActionTypeField = value;
                     this.RaisePropertyChanged("wActionType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wBirthday {
+            get {
+                return this.wBirthdayField;
+            }
+            set {
+                if ((this.wBirthdayField.Equals(value) != true)) {
+                    this.wBirthdayField = value;
+                    this.RaisePropertyChanged("wBirthday");
                 }
             }
         }
@@ -2975,6 +3032,19 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGenderCd {
+            get {
+                return this.wGenderCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGenderCdField, value) != true)) {
+                    this.wGenderCdField = value;
+                    this.RaisePropertyChanged("wGenderCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wGiftDescription {
             get {
                 return this.wGiftDescriptionField;
@@ -3001,6 +3071,19 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wLunarBirthday {
+            get {
+                return this.wLunarBirthdayField;
+            }
+            set {
+                if ((this.wLunarBirthdayField.Equals(value) != true)) {
+                    this.wLunarBirthdayField = value;
+                    this.RaisePropertyChanged("wLunarBirthday");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wRemark {
             get {
                 return this.wRemarkField;
@@ -3009,6 +3092,19 @@ namespace RollsMary.VIP.VIPService {
                 if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
                     this.wRemarkField = value;
                     this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wSolarBirthday {
+            get {
+                return this.wSolarBirthdayField;
+            }
+            set {
+                if ((this.wSolarBirthdayField.Equals(value) != true)) {
+                    this.wSolarBirthdayField = value;
+                    this.RaisePropertyChanged("wSolarBirthday");
                 }
             }
         }
