@@ -483,9 +483,16 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
-            if (AgentDtlResult.wNationality == "CHN" && !string.IsNullOrEmpty(AgentExtResult_ORG.wProvinceCode) && string.IsNullOrEmpty(UcNationVM.EnteredProvince.wCountryCode)) {
-                ShowMessage(DialogType.Error, Lang.msgAgent_Province_Error);
-                return false;
+            if (AgentExtResult_ORG != null) {
+                if (AgentDtlResult.wNationality == "CHN" && !string.IsNullOrEmpty(AgentExtResult_ORG.wProvinceCode) && string.IsNullOrEmpty(UcNationVM.EnteredProvince.wCountryCode)) {
+                    ShowMessage(DialogType.Error, Lang.msgAgent_Province_Error);
+                    return false;
+                }
+            } else {
+                if (AgentDtlResult.wNationality == "CHN" && string.IsNullOrEmpty(UcNationVM.EnteredProvince.wCountryCode)) {
+                    ShowMessage(DialogType.Error, Lang.msgAgent_Province_Error);
+                    return false;
+                }
             }
 
             return base.Before_SaveCommand();
