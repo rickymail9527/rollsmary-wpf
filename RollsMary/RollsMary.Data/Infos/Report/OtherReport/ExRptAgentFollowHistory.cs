@@ -65,6 +65,8 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["H" + _rowNumStr].Value = _i.wAgentFollowUsrId;
                         _ws.Cells["I" + _rowNumStr].Value = _i.wAgentFollowCName;
                         _ws.Cells["J" + _rowNumStr].Value = _i.wAgentFollowUpdDt;
+                        _ws.Cells["K" + _rowNumStr].Value = _i.wAgentFollowCurDt;
+
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();
                     }
