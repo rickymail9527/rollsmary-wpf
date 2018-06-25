@@ -137,6 +137,7 @@
     <Compile Include="ViewModel\Popup\PopupOperateSectionRatioViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupOperateSettleViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupOperateDtlSMSResendViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupOperateTableHisViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupOpSmsDemoViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupRouteLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupSMSPreviewViewModel.cs" />
@@ -217,6 +218,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupOperateDtlSMSResendView.xaml.cs">
       <DependentUpon>PopupOperateDtlSMSResendView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupOperateTableHisView.xaml.cs">
+      <DependentUpon>PopupOperateTableHisView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupOpSmsDemoView.xaml.cs">
       <DependentUpon>PopupOpSmsDemoView.xaml</DependentUpon>
@@ -347,6 +351,10 @@
     <Page Include="View\Popup\PopupOperateDtlSMSResendView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupOperateTableHisView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupOpSmsDemoView.xaml">
       <SubType>Designer</SubType>
@@ -530,6 +538,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateSMSRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTableHisListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTableHis_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranByRefNoRp.datasource">

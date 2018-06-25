@@ -61032,6 +61032,9 @@ namespace RollsMary.Settlement.SettlementService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wUpdDtField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wValueField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -61233,6 +61236,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wValue {
+            get {
+                return this.wValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wValueField, value) != true)) {
+                    this.wValueField = value;
+                    this.RaisePropertyChanged("wValue");
                 }
             }
         }

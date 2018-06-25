@@ -110,7 +110,7 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
             return Json(_rtn);
         }
 
-        //1.4 GetAuthPermission 
+        //1.3 GetAuthPermission 
         [HttpPost]
         public JsonResult<GetAuthPermissionRp> GetAuthPermission([FromBody] GetAuthPermissionRt pRt) {
             string _msg = "";
@@ -128,6 +128,77 @@ namespace RollsMary.WebAPI.TG.Controllers.V1 {
                         _rtn.wLst = _dc.SUNTrip_GetAuthPermission(pRt.pAgentCodeInAuth, pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel).ToList();
                     }
 
+                    _rtn.wCode = _errCode ?? 0;
+                    _rtn.wSuccess = _errCode == 0 ? true : false;
+                    _rtn.wMessage = _errCode == 0 ? "" : _msg;
+                    _rtn.wDatetime = DateTime.UtcNow;
+
+                } catch (Exception _ex) {
+                    _rtn.wCode = 999;
+                    _rtn.wSuccess = false;
+                    _rtn.wMessage = _ex.Message;
+                    _rtn.wDatetime = DateTime.UtcNow;
+                }
+            }
+
+            return Json(_rtn);
+        }
+
+        //1.4 GetAuthAccess 
+        [HttpPost]
+        public JsonResult<GetAuthAccessRp> GetAuthAccess([FromBody] GetAuthAccessRt pRt) {
+            //OP#19654 加入新API: 1.4	Get Auth Permission_New
+            //欄位要求參考20180612 - SUN Trip_API_v4.docx   * Related to: *OP#19652
+            string _msg = "";
+            int? _errCode = 0;
+            GetAuthAccessRp _rtn = new GetAuthAccessRp();
+
+            if (string.IsNullOrWhiteSpace(pRt.pAgentCodeIn) || string.IsNullOrWhiteSpace(pRt.pAgentCodeInAuth)) {
+                _rtn.wCode = 1000;
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    DateTime? expDate = null;             
+                    
+                    using (TGDataContext _dc = new TGDataContext(__cs_API)) {
+                        _rtn.wLst = _dc.SUNTrip_GetAuthAccess(pRt.pAgentCodeInAuth, pRt.pAgentCodeIn, pRt.pDialCode, pRt.pTel, ref expDate,ref _msg,ref _errCode).ToList();
+                    }
+                    _rtn.wExpireDate = expDate;
+                    _rtn.wCode = _errCode ?? 0;
+                    _rtn.wSuccess = _errCode == 0 ? true : false;
+                    _rtn.wMessage = _errCode == 0 ? "" : _msg;
+                    _rtn.wDatetime = DateTime.UtcNow;
+
+                } catch (Exception _ex) {
+                    _rtn.wCode = 999;
+                    _rtn.wSuccess = false;
+                    _rtn.wMessage = _ex.Message;
+                    _rtn.wDatetime = DateTime.UtcNow;
+                }
+            }
+
+            return Json(_rtn);
+        }
+
+        //1.5	GetAgentCommission 
+        [HttpPost]
+        public JsonResult<GetAgentCommissionRp> GetAgentCommission([FromBody] GetAgentCommissionRt pRt) {
+            //OP#19654 加入新API: 1.5	Get Auth Permission_New
+            //欄位要求參考20180612 - SUN Trip_API_v4.docx   * Related to: *OP#19670
+            string _msg = "";
+            int? _errCode = 0;
+            GetAgentCommissionRp _rtn = new GetAgentCommissionRp();
+
+            if (string.IsNullOrWhiteSpace(pRt.pAgentCodeIn)) {
+                _rtn.wCode = 1000;
+                _rtn.wSuccess = false;
+                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (TGDataContext _dc = new TGDataContext(__cs_API)) {
+                        _rtn.wAmount = _dc.SUNTrip_GetAgentCommission(pRt.pAgentCodeIn).Select(s => s.wFinalComm).FirstOrDefault() ?? 0;
+                    }
                     _rtn.wCode = _errCode ?? 0;
                     _rtn.wSuccess = _errCode == 0 ? true : false;
                     _rtn.wMessage = _errCode == 0 ? "" : _msg;

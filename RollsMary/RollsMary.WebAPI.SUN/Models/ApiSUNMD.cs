@@ -135,6 +135,11 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     }
 
+    public class GetMDContactNotesByRollTranNoRt {
+        [JsonProperty(PropertyName = "rollTranNo")]
+        public string pRollTranNo { get; set; }
+    }
+
     public class GetCurActiveRollTranRt_byCompNo {
         [JsonProperty(PropertyName = "compNo")]
         public int? pCompNo { get; set; }
@@ -1811,6 +1816,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wAgentType { get; set; }
         [JsonProperty(PropertyName = "theme")]
         public string wTheme { get; set; }
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
         [JsonProperty(PropertyName = "itemList")]
         public List<CategoryItemModel> wCategoryList { get; set; }
         [JsonProperty(PropertyName = "type")]

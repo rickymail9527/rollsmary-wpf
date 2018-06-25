@@ -31787,6 +31787,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<char> wIsGrpFirstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsHighly_ValuedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsMDAgentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -31911,6 +31914,9 @@ namespace RollsMary.Place.PlaceService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wShiftField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wShowHighly_ValuedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool wShowMarketLevelTypeField;
@@ -32495,6 +32501,19 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsHighly_Valued {
+            get {
+                return this.wIsHighly_ValuedField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsHighly_ValuedField, value) != true)) {
+                    this.wIsHighly_ValuedField = value;
+                    this.RaisePropertyChanged("wIsHighly_Valued");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wIsMDAgent {
             get {
                 return this.wIsMDAgentField;
@@ -33036,6 +33055,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wShiftField.Equals(value) != true)) {
                     this.wShiftField = value;
                     this.RaisePropertyChanged("wShift");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wShowHighly_Valued {
+            get {
+                return this.wShowHighly_ValuedField;
+            }
+            set {
+                if ((this.wShowHighly_ValuedField.Equals(value) != true)) {
+                    this.wShowHighly_ValuedField = value;
+                    this.RaisePropertyChanged("wShowHighly_Valued");
                 }
             }
         }
@@ -38601,10 +38633,16 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<long> wLastTripRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wLastTripRollingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wLastTripWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLeaveRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLikeRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wMaxRollingKeyField;
@@ -38641,6 +38679,9 @@ namespace RollsMary.Place.PlaceService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStreetField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wThisWinLossField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wTotalAdviceComplaintField;
@@ -39108,6 +39149,19 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wLastTripRolling {
+            get {
+                return this.wLastTripRollingField;
+            }
+            set {
+                if ((this.wLastTripRollingField.Equals(value) != true)) {
+                    this.wLastTripRollingField = value;
+                    this.RaisePropertyChanged("wLastTripRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wLastTripWinLoss {
             get {
                 return this.wLastTripWinLossField;
@@ -39129,6 +39183,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wLeaveRemarkField, value) != true)) {
                     this.wLeaveRemarkField = value;
                     this.RaisePropertyChanged("wLeaveRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLikeRemark {
+            get {
+                return this.wLikeRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLikeRemarkField, value) != true)) {
+                    this.wLikeRemarkField = value;
+                    this.RaisePropertyChanged("wLikeRemark");
                 }
             }
         }
@@ -39285,6 +39352,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wStreetField, value) != true)) {
                     this.wStreetField = value;
                     this.RaisePropertyChanged("wStreet");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wThisWinLoss {
+            get {
+                return this.wThisWinLossField;
+            }
+            set {
+                if ((this.wThisWinLossField.Equals(value) != true)) {
+                    this.wThisWinLossField = value;
+                    this.RaisePropertyChanged("wThisWinLoss");
                 }
             }
         }

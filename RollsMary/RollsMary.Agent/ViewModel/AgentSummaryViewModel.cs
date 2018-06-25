@@ -2064,6 +2064,10 @@ namespace RollsMary.Agent.ViewModel {
                 Load_CreditControlLabel();
             } else if (pFunctionCd == ViewModelCode.AGENTIDENTITYLST.ToString()) {
                 Load_AgentIdentity();
+            } else if (pFunctionCd == ViewModelCode.CREDITDTL) {
+                if (IsShowCreditStatus_V2Dtl) {
+                    Load_AgentSummary_CreditInfo_V3();
+                }
             }
         }
 
@@ -2275,6 +2279,26 @@ namespace RollsMary.Agent.ViewModel {
 
                         AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR").OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
 
+                        //turn AuCode To Lang
+                        foreach (var auth in AgentAuthByCodeInDataList) {
+                            auth.wRoomAuthDataList = new ObservableCollection<string>();
+                            if (!string.IsNullOrWhiteSpace(auth.wRoomAuTypeCode)) {
+                                string[] roomAuthList = auth.wRoomAuTypeCode.Split(',');
+                                foreach (var auCode in roomAuthList) {
+                                    auth.wRoomAuthDataList.Add(GetAuthLang(auCode));
+                                }
+                            }
+
+                            auth.wExpAuthDataList = new ObservableCollection<string>();
+                            if (!string.IsNullOrWhiteSpace(auth.wExpAuTypeCode)) {
+                                string[] expAuthList = auth.wExpAuTypeCode.Split(',');
+                                foreach (var auCode in expAuthList) {
+                                    auth.wExpAuthDataList.Add(GetAuthLang(auCode));
+                                }
+                            }
+
+                        }
+
                         //Update IVR User
                         List<GetAgentSummary_AgentAuthResult> _agentCodeInList = AgentAuthByCodeInDataList.ToList();
                         _agentCodeInList.Add(new GetAgentSummary_AgentAuthResult() {
@@ -2385,6 +2409,49 @@ namespace RollsMary.Agent.ViewModel {
                 }
             } finally {
                 this.IsBusy = false;
+            }
+        }
+
+        private string GetAuthLang(string code) {
+            switch (code) {
+                case "AU_COMM":
+                    return RollsMary.Share.Resources.Lang.wAuComm;
+                case "AU_STORE":
+                    return RollsMary.Share.Resources.Lang.wAuStore;
+                case "AU_IOU":
+                    return RollsMary.Share.Resources.Lang.wAuIOU;
+                case "AU_FREE_CAR":
+                    return RollsMary.Share.Resources.Lang.txtAu_Free_Car;
+                case "AU_CHARGED_CAR":
+                    return RollsMary.Share.Resources.Lang.txtAu_Charged_Car;
+                case "AU_PLACE_EXPENSE_CATE_F":
+                    return RollsMary.Share.Resources.Lang.txtAu_Place_Expense_Cate_F;
+                case "AU_SIGNTHE_BILL":
+                    return RollsMary.Share.Resources.Lang.txtAu_Signthe_Bill;
+                case "AU_ROOM":
+                    return RollsMary.Share.Resources.Lang.txtRoomNo;
+                case "AU_BOAT":
+                    return RollsMary.Share.Resources.Lang.txtAu_Boat;
+                case "AU_TICKET":
+                    return RollsMary.Share.Resources.Lang.AirTic;
+                case "AU_FLIGHT":
+                    return RollsMary.Share.Resources.Lang.wHelicopter;
+                case "AU_SHOW_TICKET":
+                    return RollsMary.Share.Resources.Lang.ShowTic;
+                case "AU_CHECKIN_BOOKING":
+                    return RollsMary.Share.Resources.Lang.typeCHECK_IN_SERVICE_Core;
+                case "AU_PRIVATE_PLANE_BOOKING":
+                    return RollsMary.Share.Resources.Lang.typePRIVATEPLANETICKET_Core;
+                case "AU_VISA":
+                    return RollsMary.Share.Resources.Lang.wIDType_VISA;
+                case "AU_SHOPPING":
+                    return RollsMary.Share.Resources.Lang.wAuShopping;
+                case "AU_YACHT":
+                    return RollsMary.Share.Resources.Lang.txtAu_Yacht;
+                case "AU_SUN_TRIP":
+                    return RollsMary.Share.Resources.Lang.txtAu_Sun_Trip;
+                default:
+                    return code;
             }
         }
 
@@ -4131,8 +4198,7 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private void OnShowECommunicationCommand()
-        {
+        private void OnShowECommunicationCommand() {
             AuthorizedModel _Authorized = __Authorized;
             __Authorized = null;
 
@@ -4299,27 +4365,26 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.AGENT_ECOMMUNICATION:
-                 
-                        CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView), "",
-                            new ModelBase()
-                            {
-                                bRowID = AgentSummaryData.RowID,
-                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
-                                bAgentCodeIn = CreditControlAgent.wAgentCodeIn,
-                                bData = AgentSummaryData,
-                                bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION
 
-                            },
-                           true, ActionType.EDIT);
-                    
+                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView), "",
+                        new ModelBase() {
+                            bRowID = AgentSummaryData.RowID,
+                            // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
+                            bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                            bData = AgentSummaryData,
+                            bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION
+
+                        },
+                       true, ActionType.EDIT);
+
                     break;
 
                 case ViewModelCode.AGENT_FOLLOWHISTORY:
                     CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_AgentFollowHistoryView), "",
                            new ModelBase() {
                                bRowID = AgentSummaryData.RowID,
-                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
-                                bAgentCodeIn = CreditControlAgent.wAgentCodeIn,
+                               // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
+                               bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
                                bFunctionCd = ViewModelCode.AGENT_FOLLOWHISTORY
 
                            },

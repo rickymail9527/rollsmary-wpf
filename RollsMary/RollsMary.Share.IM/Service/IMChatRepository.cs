@@ -1,24 +1,50 @@
-﻿using RollsMary.Base.Service;
-using RollsMary.Share.Global;
+﻿
 using RollsMary.Share.IM.IMChatService;
 using System;
+using System.Collections.Generic;
+using System.ServiceModel;
 
 namespace RollsMary.Share.IM.Service {
     public class IMChatRepository : IIMChatRepository {
 
-        private IMServiceClient CreateClient() {
-            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
-            IMServiceClient _client = new IMServiceClient(_certBaseBinding, ConnectionSet.CRM_IMEndpointAddress);
+        //bool __isUseHttps;
+        string __IM_EndPointAddress;
+        //public const string WCF_USERNAME = "RollsmaryWCFUser";
+        //public const string WCF_PASSWORD = "@cs7788";
+        public const int size = 2147483647;
+        public IMChatRepository() {
+            //if (System.Configuration.ConfigurationManager.AppSettings["UseHttps"] != null) {
+            //    __isUseHttps = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["UseHttps"].ToString());
+            //}
+            if (System.Configuration.ConfigurationManager.AppSettings["IM_EndPointAddress"] != null) {
+                __IM_EndPointAddress = System.Configuration.ConfigurationManager.AppSettings["IM_EndPointAddress"].ToString();
+            }
 
-            RollsMary.Share.Utils.ConfigureCustomBinding<IIMService>(_client);
+        }
+
+        private IMChatService.MChatServiceSoapClient CreateClient() {
+            BasicHttpBinding binding = new BasicHttpBinding();
+            binding.MaxReceivedMessageSize = size;
+            binding.MaxBufferSize = size;
+            binding.MaxBufferPoolSize = size;
+            IMChatService.MChatServiceSoapClient _client = new IMChatService.MChatServiceSoapClient(binding, new EndpointAddress(__IM_EndPointAddress + "IMChatService.asmx"));
             return _client;
         }
 
-        public GetLastMessageInChatRoomRp GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt) {
-            GetLastMessageInChatRoomRp _rtn = new GetLastMessageInChatRoomRp();
+        //public static void ConfigureCustomBinding<T>(ClientBase<T> client) where T : class {
+        //    client.ClientCredentials.UserName.UserName = WCF_USERNAME;
+        //    client.ClientCredentials.UserName.Password = WCF_PASSWORD;
+        //}
+
+        public ofMessageArchive GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt) {
+            ofMessageArchive _rtn = new ofMessageArchive();
+            string pMsg = "";
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetLastMessageInChatRoom(pRt);
+                    _rtn = _client.GetLastMessageInChatRoom(pRt, ref pMsg);
+                    if (pMsg != "OK") {
+                        return null;
+                    }
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -26,11 +52,15 @@ namespace RollsMary.Share.IM.Service {
             return _rtn;
         }
 
-        public GetMessageHistoryInChatRoomRp GetMessageHistoryInChatRoom(GetMessageHistoryInChatRoomRt pRt) {
-            GetMessageHistoryInChatRoomRp _rtn = new GetMessageHistoryInChatRoomRp();
+        public List<ofMessageArchive> GetMessageHistoryInChatRoom(GetMessageHistoryInChatRoomRt pRt) {
+            List<ofMessageArchive> _rtn = new List<ofMessageArchive>();
+            string pMsg = "";
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetMessageHistoryInChatRoom(pRt);
+                    _rtn = _client.GetMessageHistoryInChatRoom(pRt, ref pMsg);
+                    if (pMsg != "OK") {
+                        return null;
+                    }
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -38,11 +68,40 @@ namespace RollsMary.Share.IM.Service {
             return _rtn;
         }
 
-        public SetUserReadMessageRp SetUserReadMessage(SetUserReadMessageRt pRt) {
-            SetUserReadMessageRp _rtn = new SetUserReadMessageRp();
+        public bool SetUserReadMessage(SetUserReadMessageRt pRt) {
+            string pMsg = "";
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.SetUserReadMessage(pRt);
+                    _client.SetUserReadMessage(pRt, ref pMsg);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return pMsg == "OK";
+        }
+
+        public bool SetUserReadMessageByRoomId(SetUserReadMessageByRoomIdRt pRt) {
+            string pMsg = "";
+            using (var _client = CreateClient()) {
+                try {
+                    _client.SetUserReadMessageByRoomId(pRt, ref pMsg);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return pMsg == "OK";
+        }
+
+        public List<ofUserReadMessage> GetUserReadMessage(GetUserReadMessageRt pRt) {
+            List<ofUserReadMessage> _rtn = new List<ofUserReadMessage>();
+            string pMsg = "";
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUserReadMessage(pRt, ref pMsg);
+                    if (pMsg != "OK") {
+                        return null;
+                    }
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -50,11 +109,12 @@ namespace RollsMary.Share.IM.Service {
             return _rtn;
         }
 
-        public SetUserReadMessageRp SetUserReadMessageByRoomId(SetUserReadMessageByRoomIdRt pRt) {
-            SetUserReadMessageRp _rtn = new SetUserReadMessageRp();
+        public int GetUnreadMessageCount(GetUnreadMessageCountRt pRt) {
+            int _rtn = 0;
+            string pMsg = "";
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.SetUserReadMessageByRoomId(pRt);
+                    _rtn = _client.GetUnreadMessageCount(pRt, ref pMsg);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -62,11 +122,15 @@ namespace RollsMary.Share.IM.Service {
             return _rtn;
         }
 
-        public GetUserReadMessageRp GetUserReadMessage(GetUserReadMessageRt pRt) {
-            GetUserReadMessageRp _rtn = new GetUserReadMessageRp();
+        public List<string> GetUserRoom(GetUserRoomRt pRt) {
+            List<string> _rtn = new List<string>();
+            string pMsg = "";
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetUserReadMessage(pRt);
+                    _rtn = _client.GetUserRoom(pRt, ref pMsg);
+                    if (pMsg != "OK") {
+                        return null;
+                    }
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -74,11 +138,27 @@ namespace RollsMary.Share.IM.Service {
             return _rtn;
         }
 
-        public GetUnreadMessageCountRp GetUnreadMessageCount(GetUnreadMessageCountRt pRt) {
-            GetUnreadMessageCountRp _rtn = new GetUnreadMessageCountRp();
+        public bool EditMessage(EditMessageRt pRt) {
+            string pMsg = "";
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetUnreadMessageCount(pRt);
+                    _client.EditMessage(pRt, ref pMsg);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return pMsg == "OK";
+        }
+
+        public List<eFile> GetChatFiles(GetChatFilesRt pRt) {
+            List<eFile> _rtn = new List<eFile>();
+            string pMsg = "";
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetChatFiles(pRt, ref pMsg);
+                    if (pMsg != "OK") {
+                        return null;
+                    }
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -86,28 +166,16 @@ namespace RollsMary.Share.IM.Service {
             return _rtn;
         }
 
-        public GetUserRoomRp GetUserRoom(GetUserRoomRt pRt) {
-            GetUserRoomRp _rtn = new GetUserRoomRp();
+        public bool SetChatFiles(SetChatFilesRt pRt) {
+            string pMsg = "";
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.GetUserRoom(pRt);
+                    _client.SetChatFiles(pRt, ref pMsg);
                 } catch (Exception ex) {
                     throw ex;
                 }
             }
-            return _rtn;
-        }
-
-        public EditMessageRp EditMessage(EditMessageRt pRt) {
-            EditMessageRp _rtn = new EditMessageRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.EditMessage(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
+            return pMsg == "OK";
         }
     }
 }

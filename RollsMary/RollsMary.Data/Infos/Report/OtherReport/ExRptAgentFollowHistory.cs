@@ -30,7 +30,11 @@ namespace RollsMary.Data.Infos.Report {
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptAgentFollowHistory.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptWinLossReward.xlsx");
 
+
             try {
+                if (string.IsNullOrEmpty(pYearMth))
+                    pYearMth = null;
+
                 ReportInfo _info = new ReportInfo();
               //  List<GetRptAgentFollowHistoryResult> AgentFollowHistoryData = _info.GetRptAgentFollowHistory("1000010180", "");
                 List<GetRptAgentFollowHistoryResult> AgentFollowHistoryData = _info.GetRptAgentFollowHistory(pAgentCodeIn, pYearMth);
@@ -56,10 +60,11 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["C" + _rowNumStr].Value = _i.wAgentName;
                         _ws.Cells["D" + _rowNumStr].Value = _i.wType;
                         _ws.Cells["E" + _rowNumStr].Value = _i.wStar;
-                        _ws.Cells["F" + _rowNumStr].Value = _i.wAgentTeamName;
-                        _ws.Cells["G" + _rowNumStr].Value = _i.wAgentFollowUsrId;
-                        _ws.Cells["H" + _rowNumStr].Value = _i.wAgentFollowCName;
-                        _ws.Cells["I" + _rowNumStr].Value = _i.wAgentFollowUpdDt;
+                        _ws.Cells["F" + _rowNumStr].Value = _i.wYearMth;
+                        _ws.Cells["G" + _rowNumStr].Value = _i.wAgentTeamName;
+                        _ws.Cells["H" + _rowNumStr].Value = _i.wAgentFollowUsrId;
+                        _ws.Cells["I" + _rowNumStr].Value = _i.wAgentFollowCName;
+                        _ws.Cells["J" + _rowNumStr].Value = _i.wAgentFollowUpdDt;
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();
                     }

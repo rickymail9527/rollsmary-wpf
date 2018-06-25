@@ -262,54 +262,6 @@
     <None Include="Service References\PlaceService\PlaceService13.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlaceService\PlaceService1316.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1317.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1318.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1319.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1320.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1321.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1322.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1323.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1324.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1325.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1326.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1327.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1328.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1329.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1330.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlaceService\PlaceService1331.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\PlaceService\PlaceService14.xsd">
       <SubType>Designer</SubType>
     </None>

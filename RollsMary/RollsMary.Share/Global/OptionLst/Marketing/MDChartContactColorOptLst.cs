@@ -22,6 +22,8 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
         private static List<Option> __lstContactTypeColor = new List<Option>();
         private static List<Option> __lstComplaintColor = new List<Option>();
         private static List<Option> __lstReturnMCommSetColor = new List<Option>();
+        private static List<Option> __lstReturnMCommSetColor_CurrentMonth = new List<Option>();
+
 
         static MDChartContactColorOptLst() {
             __lstColor.Add(new Option() { Key = "1", Title = "#838383", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#838383")), wDescr = "838383 灰" });
@@ -46,12 +48,18 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
             __lstReturnMCommSetColor.Add(__lstColor[9]);
             __lstReturnMCommSetColor.Add(__lstColor[0]);
 
+            __lstReturnMCommSetColor_CurrentMonth.Add(__lstColor[9]);
+
+
         }
         public static List<Option> OptionsColor { get { return __lstColor; } }
         public static List<Option> OptionsContactTypeColor { get { return __lstContactTypeColor; } }
         public static List<Option> OptionsComplaintColor { get { return __lstComplaintColor; } }
 
         public static List<Option> OptionsReturnMCommSetColor { get { return __lstReturnMCommSetColor; } }
+
+        public static List<Option> OptionsReturnMCommSetColor_CurrentMonth { get { return __lstReturnMCommSetColor_CurrentMonth; } }
+
 
     }
 }

@@ -46,5 +46,12 @@
 &lt;/SerializableConnectionString&gt;</DesignTimeValue>
       <Value Profile="(Default)">Data Source=gz-sql08r2;Initial Catalog=OpenFire;User ID=sa;Password=test</Value>
     </Setting>
+    <Setting Name="CRM_IM_DocConnectionString" Type="(Connection string)" Scope="Application">
+      <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SerializableConnectionString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;ConnectionString&gt;Data Source=gz-pwa\sql2016;Initial Catalog=CRM_IM_Doc;Persist Security Info=True;User ID=crmSA&lt;/ConnectionString&gt;
+&lt;/SerializableConnectionString&gt;</DesignTimeValue>
+      <Value Profile="(Default)">Data Source=gz-pwa\sql2016;Initial Catalog=CRM_IM_Doc;Persist Security Info=True;User ID=crmSA</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

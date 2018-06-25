@@ -8,6 +8,8 @@ using RollsMary.Share.IM.IMChatService;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Documents;
 
 namespace RollsMary.Share.IM.Service {
     public class XMPPChatService {
@@ -18,23 +20,27 @@ namespace RollsMary.Share.IM.Service {
         /// <summary>
         /// 收到群组讯息时
         /// </summary>
-        public event Action<Model.User, string, string, DateTime> NewGroupChatMessage;
+        public event Action<Model.User, string, string, string[], DateTime> NewGroupChatMessage;
+        ///// <summary>
+        ///// 收到群组图片时
+        ///// </summary>
+        //public event Action<Model.User, string, string, FlowDocument, DateTime> NewGroupChatImage;
+        ///// <summary>
+        ///// 新用户进入群组时
+        ///// </summary>
+        //public event Action<Model.User> NewUserEnterRoom;
         /// <summary>
-        /// 收到群组图片时
+        /// 用户离开群组时
         /// </summary>
-        public event Action<Model.User, string, string, DateTime> NewGroupChatImage;
-        /// <summary>
-        /// 新用户进入群组时
-        /// </summary>
-        public event Action<Model.User> NewUserEnterRoom;
-        /// <summary>
-        /// 有邀请时
-        /// </summary>
-        public event Action<string> NewInvitation;
+        public event Action<Model.User, string> UserLeaveRoom;
+        ///// <summary>
+        ///// 有邀请时
+        ///// </summary>
+        //public event Action<string> NewInvitation;
 
-        public event Action<string, int> NewUnreadMessage;
+        //public event Action<string, int> NewUnreadMessage;
 
-        //public event Action<string> OnAuthError;
+        //public event Action OnSessionConflict;
 
         private XmppClientConnection __xmppClient = null;
         private MucManager __mm = null;
@@ -44,6 +50,7 @@ namespace RollsMary.Share.IM.Service {
         private string __userid = null;
         private bool __isInRoom = false;
         private bool __isAuth = false;
+        private bool __isSessionConflict = false;
         private static XMPPChatService __instance = null;
 
         private HashSet<string> __roomInChating = new HashSet<string>();
@@ -73,6 +80,12 @@ namespace RollsMary.Share.IM.Service {
             }
         }
 
+        public bool IsSessionConflict {
+            get {
+                return __isSessionConflict && __xmppClient?.XmppConnectionState == XmppConnectionState.Disconnected;
+            }
+        }
+
         private XMPPChatService() {
             //XMPPHelper.SetLicense();
             __xmppClient = new XmppClientConnection();
@@ -90,8 +103,6 @@ namespace RollsMary.Share.IM.Service {
 
             return __instance;
         }
-
-
 
         //public Task ConnectAsync() {
         //    throw new NotImplementedException();
@@ -116,7 +127,7 @@ namespace RollsMary.Share.IM.Service {
             __xmppClient.OnAuthError += __xmppClient_OnAuthError; ;
             __xmppClient.OnError += __xmppClient_OnError; ;
             __xmppClient.OnMessage += __xmppClient_OnMessage;
-
+            __xmppClient.OnStreamError += __xmppClient_OnStreamError;
             __xmppClient.OnReadXml += __xmppClient_OnReadXml;
             __xmppClient.OnWriteXml += __xmppClient_OnWriteXml;
             __xmppClient.OnSaslStart += __xmppClient_OnSaslStart;
@@ -124,6 +135,13 @@ namespace RollsMary.Share.IM.Service {
             __xmppClient.Open();
 
             //Console.WriteLine("XMPP hashcode: " + __xmppClient.GetHashCode());
+        }
+
+        private void __xmppClient_OnStreamError(object sender, agsXMPP.Xml.Dom.Element e) {
+            //<stream:error xmlns:stream="http://etherx.jabber.org/streams"><conflict xmlns="urn:ietf:params:xml:ns:xmpp-streams" /></stream:error>
+            if (e.HasTag("conflict")) {
+                __isSessionConflict = true;
+            }
         }
 
         private void __xmppClient_OnSaslStart(object sender, agsXMPP.sasl.SaslEventArgs args) {
@@ -145,9 +163,10 @@ namespace RollsMary.Share.IM.Service {
             __xmppClient.OnAuthError -= __xmppClient_OnAuthError; ;
             __xmppClient.OnError -= __xmppClient_OnError; ;
             __xmppClient.OnMessage -= __xmppClient_OnMessage;
-
+            __xmppClient.OnStreamError -= __xmppClient_OnStreamError;
             __xmppClient.OnReadXml -= __xmppClient_OnReadXml;
             __xmppClient.OnWriteXml -= __xmppClient_OnWriteXml;
+            __xmppClient.OnSaslStart -= __xmppClient_OnSaslStart;
             __xmppClient.Close();
             __instance = null;
 
@@ -236,13 +255,11 @@ namespace RollsMary.Share.IM.Service {
             }
         }
 
-        //public void ExitChat() {
-        //    __isInRoom = false;
-        //}
-
-        //public void EnterChat() {
-        //    __isInRoom = true;
-        //}
+        public void ExitAllRoom() {
+            foreach (string roomID in __roomInChating) {
+                ExitRoom(roomID);
+            }
+        }
 
         /// <summary>
         /// 单对单发信息
@@ -278,10 +295,7 @@ namespace RollsMary.Share.IM.Service {
             }
         }
 
-        public void SendGroupChatImage(string base64Str, string roomid = null) {
-            if (base64Str != null && base64Str.Length > (500 * 1000)) {
-                throw new Exception("image too large");
-            }
+        public void SendGroupChatMessageWithFile(string msg, byte[] fileData, string roomid = null) {
             if (roomid != null) {
                 __roomJid = XMPPHelper.GetRoomJid(roomid);
             }
@@ -289,16 +303,77 @@ namespace RollsMary.Share.IM.Service {
                 var message = new Message {
                     Type = MessageType.groupchat,
                     To = __roomJid,
-                    Body = ""
+                    Body = msg
                 };
-                message.AddChild(new agsXMPP.protocol.x.data.Data() { Value = base64Str });
+                if (fileData != null) {
+                    Guid id = Guid.NewGuid();
 
-                //agsXMPP.Factory.ElementFactory.AddElementType
-                __xmppClient.Send(message);
+                    Task.Factory.StartNew(() => {
+                        var flag = SetChatFiles(new[] { new eFile() {
+                            wType = "PHOTO",
+                            wFileDataStreamID = id,
+                            wFileData = fileData
+                        }});
+                        if (flag) {
+                            message.AddChild(new agsXMPP.protocol.x.data.Data() { Value = id.ToString("N") });
+                            __xmppClient.Send(message);
+                        }
+                    });
+                } else {
+                    __xmppClient.Send(message);
+                }
             }
         }
 
+        //public void SendGroupChatMessageWithFile(string msg, Dictionary<Guid, byte[]> dict, string roomid = null) {
+        //    if (roomid != null) {
+        //        __roomJid = XMPPHelper.GetRoomJid(roomid);
+        //    }
+        //    if (__roomJid != null) {
+        //        var message = new Message {
+        //            Type = MessageType.groupchat,
+        //            To = __roomJid,
+        //            Body = msg
+        //        };
+        //        if (dict != null && dict.Count > 0) {
+        //            List<eFile> files = new List<eFile>();
+        //            foreach (var item in dict) {
+        //                files.Add(new eFile() {
+        //                    wType = "PHOTO",
+        //                    wFileDataStreamID = item.Key,
+        //                    wFileData = item.Value
+        //                });
+        //            }
+
+        //            Task.Factory.StartNew(() => {
+        //                var flag = SetChatFiles(files);
+        //                if (flag) {
+        //                    //message.AddChild(new agsXMPP.protocol.x.data.Data() { Value = id.ToString("N") });
+        //                    __xmppClient.Send(message);
+        //                }
+        //            });
+        //        } else {
+        //            __xmppClient.Send(message);
+        //        }
+        //    }
+        //}
+
         private void PresenceCallback(object sender, agsXMPP.protocol.client.Presence pres, object data) {
+            //用户离开chatroom
+            if (pres.Type == PresenceType.unavailable && UserLeaveRoom != null) {
+                var dept = "";
+                var userid = "";
+                var name = "";
+                ProccessMessage(pres.From.Resource, ref dept, ref userid, ref name);
+                UserLeaveRoom(new Model.User() {
+                    Name = name,
+                    UserID = userid,
+                    Dept = dept
+                }, pres.From.User);
+                return;
+            }
+
+
             var mucX = pres.MucUser;
 
             //<item xmlns="http://jabber.org/protocol/muc#user" role="moderator" jid="demo01@davidchen-pc/agsXMPP" affiliation="owner" />
@@ -349,30 +424,29 @@ namespace RollsMary.Share.IM.Service {
                 var name = "";
                 ProccessMessage(msg.From.Resource, ref dept, ref userid, ref name);
 
-
-                //image 
-                if (msg.HasTag(typeof(agsXMPP.protocol.x.data.Data)) && NewGroupChatImage != null) {
+                //image existed
+                if (msg.HasTag(typeof(agsXMPP.protocol.x.data.Data))) {
                     var e = msg.SelectSingleElement(typeof(agsXMPP.protocol.x.data.Data));
                     var xdata = e as agsXMPP.protocol.x.data.Data;
-                    var base64Str = xdata.Value;
+                    var fileIDs = xdata.Value?.Split(',');
 
-                    NewGroupChatImage(new Model.User() {
-                        Name = name,
-                        UserID = userid,
-                        Dept = dept
-                    }, msg.From.User, base64Str, msg.XDelay != null ? msg.XDelay.Stamp : DateTime.Now);
-                } else {
                     NewGroupChatMessage(new Model.User() {
                         Name = name,
                         UserID = userid,
                         Dept = dept
-                    }, msg.From.User, msg.Body, msg.XDelay != null ? msg.XDelay.Stamp : DateTime.Now);
+                    }, msg.From.User, msg.Body, fileIDs, msg.XDelay != null ? msg.XDelay.Stamp : DateTime.Now);
+                } /*else if (msg.Body.Contains("image_")) {
+
+                }*/ else {
+                    NewGroupChatMessage(new Model.User() {
+                        Name = name,
+                        UserID = userid,
+                        Dept = dept
+                    }, msg.From.User, msg.Body, null, msg.XDelay != null ? msg.XDelay.Stamp : DateTime.Now);
                 }
 
             }
         }
-
-
 
         //root
         private void __xmppClient_OnMessage(object sender, agsXMPP.protocol.client.Message msg) {
@@ -387,6 +461,10 @@ namespace RollsMary.Share.IM.Service {
                     Dept = dept
                 }, msg.Body, msg.XDelay != null ? msg.XDelay.Stamp : DateTime.Now);
             }
+        }
+
+        public string ProccessRichMessage(FlowDocument flowDocument) {
+            return new TextRange(flowDocument.ContentStart, flowDocument.ContentEnd).Text;
         }
 
         public void ProccessMessage(string resource, ref string dept, ref string userid, ref string name) {
@@ -436,65 +514,60 @@ namespace RollsMary.Share.IM.Service {
 
         private void __xmppClient_OnLogin(object sender) {
             __isAuth = true;
+            __isSessionConflict = false;
         }
 
         IMChatRepository repository = new IMChatRepository();
         public ofMessageArchive GetLastMessageInChatRoom(string roomid) {
-            var rtn = repository.GetLastMessageInChatRoom(new IMChatService.GetLastMessageInChatRoomRt() { pRoomId = roomid });
-            if (rtn.msg == "OK") {
-                return rtn.wResult;
-            } else {
-                return null;
-            }
+            return repository.GetLastMessageInChatRoom(new IMChatService.GetLastMessageInChatRoomRt() { pRoomId = roomid });
         }
 
         public List<ofMessageArchive> GetMessageHistoryInChatRoom(string roomid) {
-            var rtn = repository.GetMessageHistoryInChatRoom(new IMChatService.GetMessageHistoryInChatRoomRt() { pRoomId = roomid });
-            if (rtn.msg == "OK") {
-                return rtn.wLst.ToList();
-            } else {
-                return null;
-            }
+            return repository.GetMessageHistoryInChatRoom(new IMChatService.GetMessageHistoryInChatRoomRt() { pRoomId = roomid });
         }
 
         public List<ofUserReadMessage> GetUserReadMessage(long userRid, long requestRid) {
-            var rtn = repository.GetUserReadMessage(new IMChatService.GetUserReadMessageRt() { pUserRid = userRid, pRequestRid = requestRid });
-            if (rtn.msg == "OK") {
-                return rtn.wLst.ToList();
-            } else {
-                return null;
-            }
+            return repository.GetUserReadMessage(new IMChatService.GetUserReadMessageRt() { pUserRid = userRid, pRequestRid = requestRid });
         }
 
         public bool SetUserReadMessage(List<ofUserReadMessage> pList) {
-            var rtn = repository.SetUserReadMessage(new SetUserReadMessageRt() { pLst = pList.ToArray() });
-            return rtn.msg == "OK";
+            var list = new ArrayOfOfUserReadMessage();
+            list.AddRange(pList);
+            return repository.SetUserReadMessage(new SetUserReadMessageRt() { pLst = list });
         }
 
-        public bool SetUserReadMessageByRoomId(long pRequestRid, string pRequestNo, long pUserRid, string pUserID) {
+        public bool SetUserReadMessageByRoomId(long pRequestRid, string pRequestNo, long pUserRid, string pUserID, string dept) {
             var room = XMPPHelper.GetRoomStr(XMPPHelper.RoomId_Prefix + pRequestNo);
-            var rtn = repository.SetUserReadMessageByRoomId(new SetUserReadMessageByRoomIdRt() { pRequestRid = pRequestRid, pRoomId = room, pUserRid = pUserRid, pUserId = pUserID });
-            return rtn.msg == "OK";
+            return repository.SetUserReadMessageByRoomId(new SetUserReadMessageByRoomIdRt() { pRequestRid = pRequestRid, pRoomId = room, pUserRid = pUserRid, pUserId = pUserID, pDept = dept });
         }
 
-        public int GetUnreadMessageCount(long pRequestRid, long pUserRid, string pRequestNo, string pUserID) {
+        public int GetUnreadMessageCount(long pRequestRid, long pUserRid, string pRequestNo, string pUserID, string dept) {
             var room = XMPPHelper.GetRoomStr(XMPPHelper.RoomId_Prefix + pRequestNo);
-            var rtn = repository.GetUnreadMessageCount(new GetUnreadMessageCountRt() { pRoomId = room, pRequestRid = pRequestRid, pUserRid = pUserRid, pUserId = pUserID });
-            return rtn.wCount;
+            return repository.GetUnreadMessageCount(new GetUnreadMessageCountRt() { pRoomId = room, pRequestRid = pRequestRid, pUserRid = pUserRid, pUserId = pUserID, pDept = dept });
+
         }
 
         public List<string> GetUserRoom(string userid) {
-            var rtn = repository.GetUserRoom(new IMChatService.GetUserRoomRt() { pUserID = userid });
-            if (rtn.msg == "OK") {
-                return rtn.wLst.ToList();
-            } else {
-                return null;
-            }
+            return repository.GetUserRoom(new IMChatService.GetUserRoomRt() { pUserID = userid });
         }
 
         public bool EditMessage(string userid, string oldMessage, string newMessage) {
-            var rtn = repository.EditMessage(new EditMessageRt() { pUserID = userid, pOldMessage = oldMessage, pNewMessage = newMessage });
-            return rtn.msg == "OK";
+            return repository.EditMessage(new EditMessageRt() { pUserID = userid, pOldMessage = oldMessage, pNewMessage = newMessage });
+            //return rtn.msg == "OK";
+        }
+
+        public bool SetChatFiles(IEnumerable<eFile> files) {
+            var list = new ArrayOfEFile();
+            list.AddRange(files);
+            return repository.SetChatFiles(new SetChatFilesRt() { pLst = list });
+        }
+
+        public IEnumerable<eFile> GetChatFiles(string[] fileIDs) {
+            List<Guid> IDs = new List<Guid>();
+            Array.ForEach(fileIDs, (id) => { IDs.Add(Guid.Parse(id)); });
+            var list = new ArrayOfGuid();
+            list.AddRange(IDs);
+            return repository.GetChatFiles(new GetChatFilesRt() { pFileIDs = list });
         }
 
         //public Task SendUnicastMessageAsync(string recepient, string msg) {
