@@ -2898,7 +2898,36 @@ namespace RollsMary.Data.Infos.Base {
                     }
                 }
             } catch (Exception _ex) {
-                AcsUtils.WriteEvtLog("SetTelebetTranDtl_Base", _ex);
+                AcsUtils.WriteEvtLog("SetTelebetTranAndDtl_Base", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetTelebetTran(GetTelebetTranLstResult pTelebetTranLst, ref int? pErrCode, ref string pMsg) {
+            List<GetTelebetTranDtlResult> _telebetDtlLst = new List<GetTelebetTranDtlResult>();
+            GetTelebetTranDtlResult _telebetDtl = new GetTelebetTranDtlResult();
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    long? _rtnRowId = 0;
+                    List<GetTelebetTranLstResult> _lstHdr = new List<GetTelebetTranLstResult>();
+                    _lstHdr.Add(pTelebetTranLst);
+
+                    XElement pXMLHdr = null;
+                    string _pXMLHdrStr = Transform.ToXML<GetTelebetTranLstResult>(_lstHdr).InnerXml;
+                    pXMLHdr = XElement.Parse(_pXMLHdrStr);
+
+                    //if (pRt.bActionType.ToString() == ConstantString.ACTIONTYPE_INSERT)
+                    _dc.SetTelebetTran(pXMLHdr, 'U', pTelebetTranLst.wCompNo, "", ref pErrCode, ref pMsg, ref _rtnRowId);
+
+                    if (pErrCode != 0 || pMsg != "") {
+                        //Take error log
+                        _dc.WriteApiLog(10, "SetTelebetTran", "", "", "", "", pMsg, 0,
+                            pTelebetTranLst.RowID, "C", DateTime.UtcNow.AddHours(8), "", ref pErrCode, ref pMsg);
+                    }
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetTelebetTran_Base", _ex);
                 throw new Exception(_ex.Message);
             }
         }

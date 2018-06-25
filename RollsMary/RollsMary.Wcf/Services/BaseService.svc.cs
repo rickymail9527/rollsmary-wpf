@@ -178,6 +178,8 @@ namespace RollsMary.Wcf.Services {
                         if (_lst.Any()) {
                             _lst.FirstOrDefault().wSysStage = "202";
 
+                            _info.SetTelebetTran(_lst.FirstOrDefault(), ref _ErrCode, ref _msg);
+
                             SCMv2APIRespModel _v2RespModel = new SCMv2APIRespModel();
                             _v2RespModel = _info.CallPreFundInComplete_EasyBet(pTransferModelExtend.wEasybetData.wTelebetTranDtlRowID, _lst.FirstOrDefault());
                             if (_v2RespModel.errCd == 0) {
