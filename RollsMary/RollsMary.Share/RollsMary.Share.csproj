@@ -153,6 +153,7 @@
     <Compile Include="Global\OptionLst\RoleTargetTypeLst.cs" />
     <Compile Include="Global\OptionLst\SpecialAgentCagegoryOptLst.cs" />
     <Compile Include="Global\OptionLst\SettleInstantCardTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\SpecialDiscountAgentCagegoryOptLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletActionTypeLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletCapitalTypeLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletStatusLst.cs" />

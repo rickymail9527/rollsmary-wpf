@@ -48663,6 +48663,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 特批積分折現戶口.
+        /// </summary>
+        public static string txtSpecialDiscountAgentCagegoryTypeSPECIAL_DISCOUNT_POINT_ACC {
+            get {
+                return ResourceManager.GetString("txtSpecialDiscountAgentCagegoryTypeSPECIAL_DISCOUNT_POINT_ACC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 海外貸款.
         /// </summary>
         public static string txtSpecialMarker_F {
@@ -65341,6 +65350,24 @@ namespace RollsMary.Share.Resources {
         public static string typeSPECIALAGENTCATEGORYLST_Core {
             get {
                 return ResourceManager.GetString("typeSPECIALAGENTCATEGORYLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批積分折現戶口設定記錄.
+        /// </summary>
+        public static string typeSPECIALDISCOUNTAGENTCATEGORYDTL_Core {
+            get {
+                return ResourceManager.GetString("typeSPECIALDISCOUNTAGENTCATEGORYDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批積分折現戶口設定管理.
+        /// </summary>
+        public static string typeSPECIALDISCOUNTAGENTCATEGORYLST_Core {
+            get {
+                return ResourceManager.GetString("typeSPECIALDISCOUNTAGENTCATEGORYLST_Core", resourceCulture);
             }
         }
         
