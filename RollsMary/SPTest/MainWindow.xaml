@@ -52,28 +52,29 @@
                         </Button>
                     </StackPanel>
 
-                    <StackPanel Margin="5">
-                        <DataGrid
-                            x:Name="CustomTestList"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch"
-                            AutoGenerateColumns="False"
-                            ColumnWidth="*"
-                            PreviewKeyDown="Delete_List_Click"
-                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                            ScrollViewer.VerticalScrollBarVisibility="Auto">
-                            <DataGrid.Columns>
-                                <DataGridTextColumn
-                                    Width="50"
-                                    Binding="{Binding Path=RowID}"
-                                    Header="RowID"
-                                    IsReadOnly="True" />
-                                <DataGridTextColumn Binding="{Binding Path=wOperateName}" Header="wOperateName" />
-                                <DataGridTextColumn Binding="{Binding Path=wSPName}" Header="wSPName" />
-                                <DataGridTextColumn Binding="{Binding Path=wNewSPName}" Header="wNewSPName" />
-                            </DataGrid.Columns>
-                        </DataGrid>
-                    </StackPanel>
+                    <DataGrid
+                        x:Name="CustomTestList"
+                        MaxHeight="700"
+                        Margin="5"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        AutoGenerateColumns="False"
+                        ColumnWidth="*"
+                        PreviewKeyDown="Delete_List_Click"
+                        ScrollViewer.CanContentScroll="True"
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                        ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn
+                                Width="50"
+                                Binding="{Binding Path=RowID}"
+                                Header="RowID"
+                                IsReadOnly="True" />
+                            <DataGridTextColumn Binding="{Binding Path=wOperateName}" Header="wOperateName" />
+                            <DataGridTextColumn Binding="{Binding Path=wSPName}" Header="wSPName" />
+                            <DataGridTextColumn Binding="{Binding Path=wNewSPName}" Header="wNewSPName" />
+                        </DataGrid.Columns>
+                    </DataGrid>
                 </StackPanel>
             </TabItem>
             <TabItem Header="Case">
@@ -154,85 +155,97 @@
                         <StackPanel>
                             <TextBlock Margin="0,5" Text="List Result" />
 
-                            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                                <ListView x:Name="CustomTestListInCase" MaxHeight="350">
-                                    <ListView.View>
-                                        <GridView>
-                                            <GridViewColumn Width="50">
-                                                <GridViewColumn.HeaderTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <CheckBox HorizontalAlignment="Center" IsChecked="{Binding IsSelectedAllCase, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}" />
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </GridViewColumn.HeaderTemplate>
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsSelected}" />
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn
-                                                Width="50"
-                                                DisplayMemberBinding="{Binding RowID}"
-                                                Header="RowID" />
-                                            <GridViewColumn
-                                                Width="450"
-                                                DisplayMemberBinding="{Binding wOperateName}"
-                                                Header="wOperateName" />
-                                            <GridViewColumn
-                                                Width="450"
-                                                DisplayMemberBinding="{Binding wSPName}"
-                                                Header="wSPName" />
-                                            <GridViewColumn
-                                                Width="450"
-                                                DisplayMemberBinding="{Binding wNewSPName}"
-                                                Header="wNewSPName" />
-                                        </GridView>
-                                    </ListView.View>
-                                </ListView>
-                            </ScrollViewer>
-                        </StackPanel>
-                    </StackPanel>
-
-                    <StackPanel x:Name="CaseResultStack" Visibility="Collapsed">
-                        <TextBlock Margin="0,5" Text="Case Result" />
-
-                        <ScrollViewer VerticalScrollBarVisibility="Auto">
-                            <ListView x:Name="CustomTestCase" MaxHeight="350">
+                            <ListView
+                                x:Name="CustomTestListInCase"
+                                MaxHeight="300"
+                                ScrollViewer.CanContentScroll="True"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto">
                                 <ListView.View>
                                     <GridView>
+                                        <GridViewColumn Width="50">
+                                            <GridViewColumn.HeaderTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <CheckBox HorizontalAlignment="Center" IsChecked="{Binding IsSelectedAllCase, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </GridViewColumn.HeaderTemplate>
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsSelected}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
                                         <GridViewColumn
                                             Width="50"
                                             DisplayMemberBinding="{Binding RowID}"
                                             Header="RowID" />
                                         <GridViewColumn
-                                            Width="350"
+                                            Width="450"
                                             DisplayMemberBinding="{Binding wOperateName}"
                                             Header="wOperateName" />
                                         <GridViewColumn
-                                            Width="350"
+                                            Width="450"
                                             DisplayMemberBinding="{Binding wSPName}"
                                             Header="wSPName" />
                                         <GridViewColumn
-                                            Width="350"
+                                            Width="450"
                                             DisplayMemberBinding="{Binding wNewSPName}"
                                             Header="wNewSPName" />
-                                        <GridViewColumn
-                                            Width="350"
-                                            DisplayMemberBinding="{Binding wParams}"
-                                            Header="wParams" />
                                     </GridView>
                                 </ListView.View>
                             </ListView>
-                        </ScrollViewer>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel x:Name="CaseResultStack" Visibility="Collapsed">
+                        <TextBlock Margin="0,5" Text="Case Result" />
+                        <ListView
+                            x:Name="CustomTestCase"
+                            MaxHeight="300"
+                            ScrollViewer.CanContentScroll="True"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn
+                                        Width="50"
+                                        DisplayMemberBinding="{Binding RowID}"
+                                        Header="RowID" />
+                                    <GridViewColumn
+                                        Width="350"
+                                        DisplayMemberBinding="{Binding wOperateName}"
+                                        Header="wOperateName" />
+                                    <GridViewColumn
+                                        Width="350"
+                                        DisplayMemberBinding="{Binding wSPName}"
+                                        Header="wSPName" />
+                                    <GridViewColumn
+                                        Width="350"
+                                        DisplayMemberBinding="{Binding wNewSPName}"
+                                        Header="wNewSPName" />
+                                    <GridViewColumn
+                                        Width="350"
+                                        DisplayMemberBinding="{Binding wParams}"
+                                        Header="wParams" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
                     </StackPanel>
                 </StackPanel>
             </TabItem>
             <TabItem Header="Run">
                 <StackPanel>
+                    <StackPanel Margin="5">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Background="Yellow"
+                            Text="!!!!!Only 1000 rows can be fetched in each stored procedure!!!!!" />
+                    </StackPanel>
+
                     <StackPanel Margin="5" Orientation="Horizontal">
                         <TextBlock
                             Width="100"
@@ -399,95 +412,98 @@
                     </StackPanel>
 
                     <StackPanel>
-                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                            <ListView x:Name="CompareTableResult" MaxHeight="350">
-                                <ListView.ItemContainerStyle>
-                                    <Style TargetType="ListViewItem">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding wSameResponse}" Value="N">
-                                                <Setter Property="Background" Value="LightPink" />
-                                            </DataTrigger>
-                                            <DataTrigger Binding="{Binding wSameResponse}" Value="Y">
-                                                <Setter Property="Background" Value="LightGreen" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </ListView.ItemContainerStyle>
-                                <ListView.View>
-                                    <GridView>
-                                        <GridViewColumn>
-                                            <GridViewColumn.HeaderTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <CheckBox
-                                                            HorizontalAlignment="Center"
-                                                            VerticalAlignment="Center"
-                                                            IsChecked="{Binding IsSelectedAllTable, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}" />
-                                                        <Button
-                                                            Margin="5,0,0,0"
-                                                            Click="Export_In_Compare_Click"
-                                                            Content="Export" />
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </GridViewColumn.HeaderTemplate>
-                                            <GridViewColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsSelected}" />
-                                                </DataTemplate>
-                                            </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>
-                                        <GridViewColumn
-                                            Width="50"
-                                            DisplayMemberBinding="{Binding RowID}"
-                                            Header="RowID" />
-                                        <GridViewColumn
-                                            Width="250"
-                                            DisplayMemberBinding="{Binding wSPName}"
-                                            Header="wSPName" />
-                                        <GridViewColumn
-                                            Width="150"
-                                            DisplayMemberBinding="{Binding wCurrentDBName}"
-                                            Header="Database 1" />
-                                        <GridViewColumn
-                                            Width="150"
-                                            DisplayMemberBinding="{Binding wCurrentSpentTime}"
-                                            Header="wDB1SpentTime" />
-                                        <GridViewColumn
-                                            Width="150"
-                                            DisplayMemberBinding="{Binding wCurrentParams}"
-                                            Header="wDB1Params" />
-                                        <GridViewColumn
-                                            Width="150"
-                                            DisplayMemberBinding="{Binding wCurrentResponse}"
-                                            Header="wDB1Response" />
-                                        <GridViewColumn
-                                            Width="150"
-                                            DisplayMemberBinding="{Binding wNewDBName}"
-                                            Header="Database 2" />
-                                        <GridViewColumn
-                                            Width="150"
-                                            DisplayMemberBinding="{Binding wNewSpentTime}"
-                                            Header="wDB2SpentTime" />
-                                        <GridViewColumn
-                                            Width="150"
-                                            DisplayMemberBinding="{Binding wNewParams}"
-                                            Header="wDB2Params" />
-                                        <GridViewColumn
-                                            Width="150"
-                                            DisplayMemberBinding="{Binding wNewResponse}"
-                                            Header="wDB2Response" />
-                                        <GridViewColumn
-                                            Width="150"
-                                            DisplayMemberBinding="{Binding wTimeSpentDiff}"
-                                            Header="wTimeSpentDiff" />
-                                        <GridViewColumn
-                                            Width="150"
-                                            DisplayMemberBinding="{Binding wSameResponse}"
-                                            Header="wSameResponse" />
-                                    </GridView>
-                                </ListView.View>
-                            </ListView>
-                        </ScrollViewer>
+                        <ListView
+                            x:Name="CompareTableResult"
+                            MaxHeight="700"
+                            ScrollViewer.CanContentScroll="True"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding wSameResponse}" Value="N">
+                                            <Setter Property="Background" Value="LightPink" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding wSameResponse}" Value="Y">
+                                            <Setter Property="Background" Value="LightGreen" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn>
+                                        <GridViewColumn.HeaderTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <CheckBox
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        IsChecked="{Binding IsSelectedAllTable, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}" />
+                                                    <Button
+                                                        Margin="5,0,0,0"
+                                                        Click="Export_In_Compare_Click"
+                                                        Content="Export" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.HeaderTemplate>
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsSelected}" />
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn
+                                        Width="50"
+                                        DisplayMemberBinding="{Binding RowID}"
+                                        Header="RowID" />
+                                    <GridViewColumn
+                                        Width="250"
+                                        DisplayMemberBinding="{Binding wSPName}"
+                                        Header="wSPName" />
+                                    <GridViewColumn
+                                        Width="150"
+                                        DisplayMemberBinding="{Binding wCurrentDBName}"
+                                        Header="Database 1" />
+                                    <GridViewColumn
+                                        Width="150"
+                                        DisplayMemberBinding="{Binding wCurrentSpentTime}"
+                                        Header="wDB1SpentTime" />
+                                    <GridViewColumn
+                                        Width="150"
+                                        DisplayMemberBinding="{Binding wCurrentParams}"
+                                        Header="wDB1Params" />
+                                    <GridViewColumn
+                                        Width="150"
+                                        DisplayMemberBinding="{Binding wCurrentResponse}"
+                                        Header="wDB1Response" />
+                                    <GridViewColumn
+                                        Width="150"
+                                        DisplayMemberBinding="{Binding wNewDBName}"
+                                        Header="Database 2" />
+                                    <GridViewColumn
+                                        Width="150"
+                                        DisplayMemberBinding="{Binding wNewSpentTime}"
+                                        Header="wDB2SpentTime" />
+                                    <GridViewColumn
+                                        Width="150"
+                                        DisplayMemberBinding="{Binding wNewParams}"
+                                        Header="wDB2Params" />
+                                    <GridViewColumn
+                                        Width="150"
+                                        DisplayMemberBinding="{Binding wNewResponse}"
+                                        Header="wDB2Response" />
+                                    <GridViewColumn
+                                        Width="150"
+                                        DisplayMemberBinding="{Binding wTimeSpentDiff}"
+                                        Header="wTimeSpentDiff" />
+                                    <GridViewColumn
+                                        Width="150"
+                                        DisplayMemberBinding="{Binding wSameResponse}"
+                                        Header="wSameResponse" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
                     </StackPanel>
                 </StackPanel>
             </TabItem>

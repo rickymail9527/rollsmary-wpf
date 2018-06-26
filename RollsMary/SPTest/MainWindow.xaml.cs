@@ -127,7 +127,7 @@ namespace SPTest {
                 _style.Triggers.Add(_trgS);
 
                 _itemListView = new ListView() {
-                    MaxHeight = 600,
+                    MaxHeight = 580,
                     View = _gdView,
                     Margin = new Thickness(0, 5, 0, 0),
                     ItemsSource = UpdateDataDict[pTableName],
@@ -423,13 +423,16 @@ namespace SPTest {
             }
         }
 
-        private async Task<bool> Run(GetUnitTestModel pData, bool pIsCase = false, string pTableName = "", object pListView = null) {
+        private void Run(GetUnitTestModel pData, bool pIsCase = false, string pTableName = "", object pListView = null) {
             try {
                 pData.wRemark = "Start...";
 
                 if (pData.wParamRID != 0) {
                     try {
                         using (SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString)) {
+
+                            connection.Open();
+
                             using (SqlCommand testcase = new SqlCommand("dbo.ExecuteTestCase", connection)) {
                                 testcase.CommandTimeout = 0;
                                 testcase.CommandType = CommandType.StoredProcedure;
@@ -441,28 +444,26 @@ namespace SPTest {
                                 //var testcaseReader = testcase.ExecuteReader();
 
                                 pData.wStartTime = DateTime.Now;
+
                                 using (SqlDataAdapter da = new SqlDataAdapter(testcase)) {
-                                    DataSet dataset = new DataSet();
-                                    da.Fill(dataset);
-
                                     DataTable _xmlStr = new DataTable();
-                                    if (dataset.Tables.Count > 0)
-                                        _xmlStr = dataset.Tables[0];
+                                    da.Fill(1, 1000, _xmlStr);
 
-                                    if (_xmlStr.Rows.Count < 10000) {
+                                    if (_xmlStr.Rows.Count <= 1000) {
                                         pData.wResponse = JsonConvert.SerializeObject(_xmlStr);
                                     } else {
-                                        pData.wResponse = JsonConvert.SerializeObject(_xmlStr.Rows.Cast<DataRow>().Take(10000));
-                                        throw new Exception("Data To Large");
+                                        throw new Exception("Data Too Large");
                                     }
                                 }
+
                                 pData.wEndTime = DateTime.Now;
 
                                 pData.wSpentTime = pData.wEndTime - pData.wStartTime;
                                 pData.wStatus = 'S';
                             }
-                        }
 
+                            connection.Close();
+                        }
                         pData.wRemark = " - Success";
                     } catch (Exception _ex) {
                         pData.wResponse = _ex.Message;
@@ -478,23 +479,14 @@ namespace SPTest {
                 pData.wStatus = 'F';
                 pData.wRemark = "db error: " + _ex.Message;
             } finally {
-                await System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Send,
+                System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Send,
                     (ThreadStart)delegate () {
                         LoopCount++;
                         txtLoopCount.Text = LoopCount.ToString() + " / " + SPCount.ToString();
                         Reset(pTableName, pListView);
-                        if (!pIsCase) {
-                            SaveData();
-
-                            if (UpdateData.Where(q => q.task.Status == TaskStatus.Created).Count() > 0) {
-                                UpdateData.Where(q => q.task.Status == TaskStatus.Created).FirstOrDefault().task.Start();
-                            }
-                        }
                     }
                 );
             }
-
-            return false;
         }
 
         private async void Run_Case_Click(object sender, RoutedEventArgs e) {
@@ -502,6 +494,8 @@ namespace SPTest {
             bool _isBothDB = both_case_db.IsChecked ?? false;
             bool _isDB1NewSP = db1_new_sp.IsChecked ?? false;
             bool _isDB2NewSP = db2_new_sp.IsChecked ?? false;
+            string _db1_name = db1_name.Text;
+            string _db2_name = db2_name.Text;
             string _tableName = string.Empty;
             List<GetCustomTestCaseModel> _lstTestCase;
             ObservableCollection<GetUnitTestModel> _update_list = new ObservableCollection<GetUnitTestModel>();
@@ -585,29 +579,41 @@ namespace SPTest {
                 LoopCount = 0;
                 SPCount = UpdateDataDict[_tableName].Count;
                 txtLoopCount.Text = LoopCount.ToString() + " / " + SPCount.ToString();
+                await Task.Run(() => {
+                    using (SemaphoreSlim concurrencySemaphore = new SemaphoreSlim(_savePerRow)) {
+                        foreach (var item in UpdateDataDict[_tableName]) {
+                            if (_loopCount >= _savePerRow) {
+                                Task.WaitAll(_lstTestCaseToSave.Select(q => q.task).ToArray());
+                                SaveDataByCase(_lstTestCaseToSave, _db1_name, _db2_name);
+                                _lstTestCaseToSave.Clear();
+                                _loopCount = 0;
+                            }
 
-                foreach (var item in UpdateDataDict[_tableName]) {
-                    if (_loopCount >= _savePerRow) {
-                        Task.WaitAll(_lstTestCaseToSave.Select(q => q.task).ToArray());
-                        SaveDataByCase(_lstTestCaseToSave);
-                        _lstTestCaseToSave.Clear();
-                        _loopCount = 0;
+                            concurrencySemaphore.Wait();
+
+                            item.task = Task.Factory.StartNew(() => {
+                                try {
+                                    Run(item, true, _tableName, _itemListView);
+                                } finally {
+                                    concurrencySemaphore.Release();
+                                }
+                            });
+                            _lstTestCaseToSave.Add(item);
+                            _loopCount++;
+                        }
+
+                        Task.WaitAll(UpdateDataDict[_tableName].Select(q => q.task).ToArray());
                     }
 
-                    item.task = new Task(async () => { await Run(item, true, _tableName, _itemListView); });
-                    item.task.Start();
-                    _lstTestCaseToSave.Add(item);
-                    _loopCount++;
+                    Task.WaitAll(_lstTestCaseToSave.Select(q => q.task).ToArray());
+                    SaveDataByCase(_lstTestCaseToSave, _db1_name, _db2_name);
+                    _lstTestCaseToSave.Clear();
+                    _loopCount = 0;
+                });
+
+                if (UpdateDataDict[_tableName].All(q => q.wStatus != null)) {
+                    MessageBox.Show("Test Finish");
                 }
-
-                Task.WaitAll(_lstTestCaseToSave.Select(q => q.task).ToArray());
-                SaveDataByCase(_lstTestCaseToSave);
-                _lstTestCaseToSave.Clear();
-                _loopCount = 0;
-            }
-
-            if (UpdateDataDict[_tableName].All(q => q.wStatus != null)) {
-                MessageBox.Show("Test Finish");
             }
 
             run_case.IsEnabled = true;
@@ -990,10 +996,10 @@ namespace SPTest {
             }
         }
 
-        private void SaveDataByCase(List<GetUnitTestModel> pList) {
+        private void SaveDataByCase(List<GetUnitTestModel> pList, string pDB1_name, string pDB2_name) {
             if (!(pList.Where(q => q.wStatus == null).Count() > 0)) {
-                SaveData(pList.Where(q => q.wDBName == db2_name.Text).ToList(), 'N');
-                SaveData(pList.Where(q => q.wDBName == db1_name.Text).ToList(), 'C');
+                SaveData(pList.Where(q => q.wDBName == pDB2_name).ToList(), 'N');
+                SaveData(pList.Where(q => q.wDBName == pDB1_name).ToList(), 'C');
             }
         }
 
