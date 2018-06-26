@@ -23153,7 +23153,7 @@
     <value>消費券價值</value>
   </data>
   <data name="txtGiftReason" xml:space="preserve">
-    <value>送客原因</value>
+    <value>送禮原因</value>
   </data>
   <data name="wIsReceived" xml:space="preserve">
     <value>已接收</value>
@@ -27736,7 +27736,7 @@
   <data name="txtTotalMeeting" xml:space="preserve">
     <value>總約見</value>
   </data>
-   <data name="txtTotalContact" xml:space="preserve">
+  <data name="txtTotalContact" xml:space="preserve">
     <value>總接觸</value>
   </data>
   <data name="txtPointBalance" xml:space="preserve">
@@ -27745,16 +27745,16 @@
   <data name="txtTWD" xml:space="preserve">
     <value>台幣</value>
   </data>
-   <data name="txtAUD" xml:space="preserve">
+  <data name="txtAUD" xml:space="preserve">
     <value>澳元</value>
   </data>
-   <data name="txtUSD" xml:space="preserve">
+  <data name="txtUSD" xml:space="preserve">
     <value>美金</value>
   </data>
-   <data name="txtLastTravelInfo" xml:space="preserve">
+  <data name="txtLastTravelInfo" xml:space="preserve">
     <value>前行程資訊</value>
   </data>
-<data name="txtUnitM" xml:space="preserve">
+  <data name="txtUnitM" xml:space="preserve">
     <value>單位(萬)</value>
   </data>
   <data name="txtAvalGitAmount" xml:space="preserve">
@@ -27766,10 +27766,10 @@
   <data name="txtHistoryCount" xml:space="preserve">
     <value>歷史累計</value>
   </data>
- <data name="txtLastWorkingDay" xml:space="preserve">
+  <data name="txtLastWorkingDay" xml:space="preserve">
     <value>最後開工日</value>
-  </data> 
-<data name="txtHighestCaptial" xml:space="preserve">
+  </data>
+  <data name="txtHighestCaptial" xml:space="preserve">
     <value>歷史最高本金</value>
   </data>
   <data name="txtHistoryWinloss" xml:space="preserve">
@@ -27787,13 +27787,10 @@
   <data name="txtUnitD" xml:space="preserve">
     <value>單位(元)</value>
   </data>
-  <data name="txtUnitD" xml:space="preserve">
-    <value>單位(元)</value>
-  </data>
   <data name="txtTotalScore" xml:space="preserve">
     <value>總分</value>
   </data>
-   <data name="txtIOUHistory" xml:space="preserve">
+  <data name="txtIOUHistory" xml:space="preserve">
     <value>批額歷史</value>
   </data>
   <data name="txtIOUYears" xml:space="preserve">
@@ -27814,10 +27811,10 @@
   <data name="txtGlobalCaptial" xml:space="preserve">
     <value>全球股本</value>
   </data>
-<data name="txtNotIncludeTmpCredit" xml:space="preserve">
+  <data name="txtNotIncludeTmpCredit" xml:space="preserve">
     <value>不包臨時額</value>
   </data>
-<data name="txtTotalRateHKD" xml:space="preserve">
+  <data name="txtTotalRateHKD" xml:space="preserve">
     <value>總折港幣</value>
   </data>
   <data name="txtChipCardBalance" xml:space="preserve">
@@ -27826,16 +27823,16 @@
   <data name="txtTotalSaving" xml:space="preserve">
     <value>總存</value>
   </data>
-<data name="txtTotalGet" xml:space="preserve">
+  <data name="txtTotalGet" xml:space="preserve">
     <value>總取</value>
   </data>
   <data name="txtInformation" xml:space="preserve">
     <value>資訊</value>
   </data>
-    <data name="txtWinCReturnM" xml:space="preserve">
+  <data name="txtWinCReturnM" xml:space="preserve">
     <value>WIN C回M</value>
   </data>
-      <data name="txtCashChipCardReturnM" xml:space="preserve">
+  <data name="txtCashChipCardReturnM" xml:space="preserve">
     <value>現金存卡回M</value>
   </data>
   <data name="txtYearGrandTotal" xml:space="preserve">
@@ -27853,7 +27850,7 @@
   <data name="msgCurrCodeSame" xml:space="preserve">
     <value>兌換貨幣不可相同</value>
   </data>
- <data name="msgCancelDepositError" xml:space="preserve">
+  <data name="msgCancelDepositError" xml:space="preserve">
     <value>扣數日期 不可早於 確認該筆按金時的日期</value>
   </data>
   <data name="txtServiceCounterGPSLst" xml:space="preserve">
@@ -27892,7 +27889,7 @@
   <data name="txtVIPPersonIdentity" xml:space="preserve">
     <value>身份</value>
   </data>
-    <data name="txtVIPAuthorizer" xml:space="preserve">
+  <data name="txtVIPAuthorizer" xml:space="preserve">
     <value>相關授權人</value>
   </data>
   <data name="txtVIPAuthorizerIdentity" xml:space="preserve">
@@ -27956,7 +27953,7 @@
     <value>VIP客戶資料保存成功</value>
   </data>
   <data name="txtBirthdayFollowDept" xml:space="preserve">
-    <value>MD/VIP&#x000D;跟進</value>
+    <value>MD/VIP跟進</value>
   </data>
   <data name="txtBirthdayGiftType" xml:space="preserve">
     <value>是否送禮</value>
@@ -27974,19 +27971,16 @@
     <value>送出日期</value>
   </data>
   <data name="txtBirthdaySMSStatus" xml:space="preserve">
-    <value>發信息&#x000D;狀態</value>
+    <value>發信息狀態</value>
   </data>
   <data name="txtPushWeChat" xml:space="preserve">
-    <value>微信推&#x000D;送名片</value>
+    <value>微信推送名片</value>
   </data>
   <data name="txtRefusedContact" xml:space="preserve">
-    <value>拒絕&#x000D;接觸</value>
+    <value>拒絕接觸</value>
   </data>
   <data name="txtActionType" xml:space="preserve">
     <value>操作</value>
-  </data>
-  <data name="txtGiftReason" xml:space="preserve">
-    <value>送禮原因</value>
   </data>
   <data name="txtPersonSolarBirthday" xml:space="preserve">
     <value>客人生日</value>
@@ -28011,5 +28005,11 @@
   </data>
   <data name="txtBirthdaySource" xml:space="preserve">
     <value>生日資料來源</value>
+  </data>
+  <data name="wURLAddress" xml:space="preserve">
+    <value>URL地址</value>
+  </data>
+  <data name="wURLType" xml:space="preserve">
+    <value>URL類型</value>
   </data>
 </root>

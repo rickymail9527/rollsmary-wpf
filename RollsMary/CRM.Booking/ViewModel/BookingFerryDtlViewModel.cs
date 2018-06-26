@@ -676,8 +676,8 @@ namespace CRM.Booking.ViewModel {
                     IsVisURLAddress = Visibility.Visible;
                 } else {
                     IsVisURLAddress = Visibility.Collapsed;
+                    BookingFerryResult.wURLAddress = string.Empty;
                 }
-                BookingFerryResult.wURLAddress = string.Empty;
             }
         }
 
