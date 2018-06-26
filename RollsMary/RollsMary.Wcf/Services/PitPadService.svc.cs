@@ -8,6 +8,7 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Wcf.Interfaces;
+using RollsMary.Wcf.ResponseModels;
 using RollsMary.Wcf.ResponseModels.PitPad;
 using System;
 using System.Collections.Generic;
@@ -1305,6 +1306,45 @@ namespace RollsMary.Wcf.Services {
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        /// <summary>
+        /// 開場完場 查詢Agent Level Bar
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetAgentLevel_PitPadRp GetAgentLevel_PitPad(GetAgentLevel_PitPadRt pRt) {
+            GetAgentLevel_PitPadRp _rp = new GetAgentLevel_PitPadRp();
+
+            string _msg = String.Empty;
+
+            try {
+                PitPadInfo _info = new PitPadInfo();
+                _rp.wLst = _info.GetAgentLevel_PitPad(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetBaseRp SetOpenTranRequest(SetOpenTranRequestRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            int? _errCode = 0;
+            string _msg = String.Empty;
+
+            try {
+                PitPadInfo _info = new PitPadInfo();
+                _info.SetOpenTranRequest_PitPad(pRt, ref _errCode, ref _msg);
+                _rp.ErrCode = _errCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
             }
 
             return _rp;

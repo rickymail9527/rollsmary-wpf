@@ -1,6 +1,7 @@
 ﻿using RollsMary.Data.DataContext.PitPadContext;
 using RollsMary.Data.RequestModels.PitPad;
 using RollsMary.Wcf.Behaviors;
+using RollsMary.Wcf.ResponseModels;
 using RollsMary.Wcf.ResponseModels.PitPad;
 using System.Collections.Generic;
 using System.ServiceModel;
@@ -335,5 +336,14 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentRelation_Display")]
         GetAgentRelation_DisplayRp GetAgentRelation_Display(GetAgentRelation_DisplayRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentLevel_PitPad")]
+        GetAgentLevel_PitPadRp GetAgentLevel_PitPad(GetAgentLevel_PitPadRt pRt);
+
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetOpenTranRequest")]
+        SetBaseRp SetOpenTranRequest(SetOpenTranRequestRt pRt);
     }
 }

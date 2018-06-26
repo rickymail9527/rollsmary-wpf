@@ -747,6 +747,7 @@
     <Compile Include="ResponseModels\PitPad\GetAgentFollowDtl_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\PitPad\GetAgentFollowRp.cs" />
     <Compile Include="ResponseModels\PitPad\GetAgentIdentityLstRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetAgentLevel_PitPadRp.cs" />
     <Compile Include="ResponseModels\PitPad\GetAgentQRCodeRp.cs" />
     <Compile Include="ResponseModels\PitPad\GetAgentRelation_DisplayRp.cs" />
     <Compile Include="ResponseModels\PitPad\GetAgentSummary_AgentAuth_PitPadRp.cs" />

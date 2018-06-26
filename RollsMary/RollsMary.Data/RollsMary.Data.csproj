@@ -2162,6 +2162,7 @@
     <Compile Include="RequestModels\PitPad\GetAgentByKeyRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentFollowRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentIdentityLstRt.cs" />
+    <Compile Include="RequestModels\PitPad\GetAgentLevel_PitPadRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentRelation_DisplayRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentSummary_AgentAuth_PitPadRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentSummary_PitPadRt.cs" />
@@ -2209,6 +2210,7 @@
     <Compile Include="RequestModels\PitPad\SetCustWinLossTranForTableRt.cs" />
     <Compile Include="RequestModels\PitPad\SetFloorPlanSeatRt.cs" />
     <Compile Include="RequestModels\PitPad\SetIpadCrashLogRt.cs" />
+    <Compile Include="RequestModels\PitPad\SetOpenTranRequest_PitPadRt.cs" />
     <Compile Include="RequestModels\PitPad\SetProcessMDContactNotesRt.cs" />
     <Compile Include="RequestModels\PitPad\SetQuickTranRequestRt.cs" />
     <Compile Include="RequestModels\PitPad\SetQuickTranRequestWithLoginUsrRt.cs" />

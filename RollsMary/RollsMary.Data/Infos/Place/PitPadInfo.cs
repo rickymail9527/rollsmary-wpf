@@ -1437,6 +1437,54 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+        public List<GetAgentLevel_PitPadResult> GetAgentLevel_PitPad(GetAgentLevel_PitPadRt pRt, ref string pMsg) {
+            List<GetAgentLevel_PitPadResult> _rtn = null;
 
+            try {
+                using (Place_PitPadDataContext _dc = new Place_PitPadDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetAgentLevel_PitPad(pRt.pAgentCodeIn, pRt.pYearMth).ToList();
+
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetOpenTranRequest_PitPad(SetOpenTranRequestRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (Place_PitPadDataContext _dc = new Place_PitPadDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXMLhdr = null;
+                    if (pRt.pHdrData != null) {
+                        List<GetOpenTranRequestResult> lst = new List<GetOpenTranRequestResult>();
+                        lst.Add(pRt.pHdrData);
+                        string _pXMLStrHdr = Transform.ToXML(lst).InnerXml;
+                        pXMLhdr = XElement.Parse(_pXMLStrHdr);
+                    }
+
+                    XElement pXMLdtl = null;
+                    if (pRt.pDtlData != null) {
+                        string _pXMLStrDtl = Transform.ToXML(pRt.pDtlData).InnerXml;
+                        pXMLdtl = XElement.Parse(_pXMLStrDtl);
+                    }
+
+                    _dc.SetOpenTranRequest_PitPad(pXMLhdr, pXMLdtl, pRt.bMainCompNo, 0, pRt.bNonceToken, null, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetRemark", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }
