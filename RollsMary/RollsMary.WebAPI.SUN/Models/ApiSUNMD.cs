@@ -181,19 +181,19 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     public class SetProcessMDContactNotesRt {
 
-        [JsonProperty(PropertyName = "wMDContactNote")]
+        [JsonProperty(PropertyName = "mdContactNote")]
         public SetMDContactNotesDataModel wHeader { get; set; }
 
-        [JsonProperty(PropertyName = "wMDContactNoteDtl")]
+        [JsonProperty(PropertyName = "mdContactNoteDtl")]
         public List<MDContactNoteDtlDataModel> wDtl { get; set; }
     }
 
     public class SetProcessMDContactNotesV2Rt {
 
-        [JsonProperty(PropertyName = "wMDContactNote")]
+        [JsonProperty(PropertyName = "mdContactNote")]
         public SetMDContactNotesDataV2Model wHeader { get; set; }
 
-        [JsonProperty(PropertyName = "wMDContactNoteDtl")]
+        [JsonProperty(PropertyName = "mdContactNoteDtl")]
         public List<MDContactNoteDtlDataModel> wDtl { get; set; }
     }
 
@@ -1081,16 +1081,14 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class SetMDContactNotesDataV2Model {
         [JsonProperty(PropertyName = "RowID")]
         public long? RowID { get; set; }
-        //[JsonProperty(PropertyName = "wAgentType")]
-        //public string wAgentType { get; set; }
+
         [JsonProperty(PropertyName = "rollTranNo")]
         public string wTranNo { get; set; }
         [JsonProperty(PropertyName = "contactRemark")]
         public string wContactRemark { get; set; }
         [JsonProperty(PropertyName = "onSiteRemark")]
         public string wOnSiteRemark { get; set; }
-        //[JsonProperty(PropertyName = "wFieldIdentity")]
-        //public string wFieldIdentity { get; set; }
+
         [JsonProperty(PropertyName = "onSiteContactBy")]
         public long? wOnSiteContactBy { get; set; }
         [JsonProperty(PropertyName = "followBy")]
@@ -1098,7 +1096,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "updBy")]
         public long wMDUpdBy { get; set; }
 
-        [JsonProperty(PropertyName = "followPublicIP")]
+        [JsonProperty(PropertyName = "PublicIP")]
         public string wPublicIP { get; set; }
         [JsonProperty(PropertyName = "onsitePublicIP")]
         public string wOnsitePublicIP { get; set; }
