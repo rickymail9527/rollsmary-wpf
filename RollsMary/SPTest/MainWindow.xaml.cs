@@ -29,10 +29,8 @@ namespace SPTest {
         private bool __isSelectedAllTable;
         private bool __isSelectedBothDB;
         private SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString);
-        private string CurrentDBResult = "N/A";
         private string DateTimeStr;
         private int LoopCount = 0;
-        private string NewDBResult = string.Empty;
         private int SPCount = 0;
 
         public bool IsSelectedAllCase {
@@ -127,7 +125,7 @@ namespace SPTest {
                 _style.Triggers.Add(_trgS);
 
                 _itemListView = new ListView() {
-                    MaxHeight = 580,
+                    MaxHeight = 500,
                     View = _gdView,
                     Margin = new Thickness(0, 5, 0, 0),
                     ItemsSource = UpdateDataDict[pTableName],
@@ -543,7 +541,8 @@ namespace SPTest {
                     wResponse = null,
                     wStatus = null,
                     wRemark = null,
-                    task = null
+                    task = null,
+                    tbl = 'C'
                 });
             });
             _tableName = "dbo.eCurrentDBResult_" + DateTimeStr.ToString();
@@ -564,7 +563,8 @@ namespace SPTest {
                         wResponse = null,
                         wStatus = null,
                         wRemark = null,
-                        task = null
+                        task = null,
+                        tbl = 'N'
                     });
                 });
                 _tableName += ", dbo.eNewDBResult_" + DateTimeStr.ToString();
@@ -584,7 +584,7 @@ namespace SPTest {
                         foreach (var item in UpdateDataDict[_tableName]) {
                             if (_loopCount >= _savePerRow) {
                                 Task.WaitAll(_lstTestCaseToSave.Select(q => q.task).ToArray());
-                                SaveDataByCase(_lstTestCaseToSave, _db1_name, _db2_name);
+                                SaveDataByCase(_lstTestCaseToSave);
                                 _lstTestCaseToSave.Clear();
                                 _loopCount = 0;
                             }
@@ -606,7 +606,7 @@ namespace SPTest {
                     }
 
                     Task.WaitAll(_lstTestCaseToSave.Select(q => q.task).ToArray());
-                    SaveDataByCase(_lstTestCaseToSave, _db1_name, _db2_name);
+                    SaveDataByCase(_lstTestCaseToSave);
                     _lstTestCaseToSave.Clear();
                     _loopCount = 0;
                 });
@@ -921,15 +921,6 @@ namespace SPTest {
             save_list_btn.IsEnabled = true;
         }
 
-        private void SaveData() {
-            if (!(UpdateData.Where(q => q.wStatus == null).Count() > 0)) {
-                SaveData(UpdateData.Where(q => q.wDBName == db2_name.Text).ToList(), 'N');
-                SaveData(UpdateData.Where(q => q.wDBName == db1_name.Text).ToList(), 'C');
-
-                MessageBox.Show("Test Finish");
-            }
-        }
-
         private void SaveData(List<GetUnitTestModel> pData, char tbl) {
             try {
                 XElement pXML = null;
@@ -975,17 +966,6 @@ namespace SPTest {
                             throw new Exception(errMsg.Value.ToString());
                         }
 
-                        if (tbl == 'N')
-                            NewDBResult = string.Format("Total: {2}; Success: {0}; Fail: {1}",
-                                pData.FindAll(m => m.wStatus == 'S').Count,
-                                pData.FindAll(m => m.wStatus == 'F').Count,
-                                pData.Count);
-                        if (tbl == 'C')
-                            CurrentDBResult = string.Format("Total: {2}; Success: {0}; Fail: {1}",
-                                pData.FindAll(m => m.wStatus == 'S').Count,
-                                pData.FindAll(m => m.wStatus == 'F').Count,
-                                pData.Count);
-
                         //Retrieve the value of the output parameter
                         //return (int)errCode.Value == 0;
                     }
@@ -996,10 +976,10 @@ namespace SPTest {
             }
         }
 
-        private void SaveDataByCase(List<GetUnitTestModel> pList, string pDB1_name, string pDB2_name) {
+        private void SaveDataByCase(List<GetUnitTestModel> pList) {
             if (!(pList.Where(q => q.wStatus == null).Count() > 0)) {
-                SaveData(pList.Where(q => q.wDBName == pDB2_name).ToList(), 'N');
-                SaveData(pList.Where(q => q.wDBName == pDB1_name).ToList(), 'C');
+                SaveData(pList.Where(q => q.tbl == 'N').ToList(), 'N');
+                SaveData(pList.Where(q => q.tbl == 'C').ToList(), 'C');
             }
         }
 

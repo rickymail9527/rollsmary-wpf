@@ -17,5 +17,6 @@ namespace SPTest.Models {
         public Char? wStatus { get; set; }
         public string wRemark { get; set; }
         public Task task { get; set; }
+        public char tbl { get; set; }
     }
 }
