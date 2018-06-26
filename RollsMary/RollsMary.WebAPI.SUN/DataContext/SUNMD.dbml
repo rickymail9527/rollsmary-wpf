@@ -626,22 +626,6 @@
       <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUNMD_GetCurActiveRollTranV2" Method="SUNMD_GetCurActiveRollTranV2">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pLatitude" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pLongitude" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <ElementType Name="SUNMD_GetCurActiveRollTranV2Result">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiSet.SUNMD_SetProcessMDContactNotesV2" Method="SUNMD_SetProcessMDContactNotesV2">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pDtlXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
@@ -707,6 +691,34 @@
       <Column Name="wRegionName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wAssistantDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wApproverDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetCurActiveRollTranV2" Method="SUNMD_GetCurActiveRollTranV2">
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIPAddress" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pLatitude" Type="System.Decimal" DbType="Decimal(11,6)" />
+    <Parameter Name="pLongitude" Type="System.Decimal" DbType="Decimal(11,6)" />
+    <ElementType Name="SUNMD_GetCurActiveRollTranV2Result">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
+      <Column Name="wHasOnsiteRecord" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wHasFollowRecord" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
