@@ -19,12 +19,12 @@ namespace RollsMary.Data.Infos.Report {
         }
 
         public byte[] ExportExcelReport() {
-            string pLocationGrp = "";
+            string pLocationGrp = "mac01";          // base is Macau
             string pGroup = "";
             string pYearMth = "";
             char pStatus = 'A';
 
-            if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
+            //if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
             if (__valCollect["pGroup"] is string) pGroup = __valCollect["pGroup"].ToString();
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
 
@@ -80,7 +80,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
 
-                    List<GetAccountingIncomeResult> _tipsWaterFreqLst = Lst.Where(x => x.wAccountingIncomeItemType == "TIPS_WATER_FREQ").OrderBy(x => x.wSortSeq).ToList();
+                    List<GetAccountingIncomeResult> _tipsWaterFreqLst = Lst.Where(x => x.wAccountingIncomeItemType == "TIPS_WATER_FREQ").OrderBy(x => x.wLocationGrp).ThenBy(x => x.wSortSeq).ToList();
 
                     //賬房 有支援次數
                     var _totalSupFreq = _tipsWaterFreqLst.Sum(x => x.wAmt);
@@ -89,14 +89,14 @@ namespace RollsMary.Data.Infos.Report {
 
                     //賬房 無支援次數
                     decimal _totalNoneSupFreq = 0;
-                    if (Lst.Any(x => x.wAccountingIncomeItemType == "TIPS_WATER")) {
-                        _totalNoneSupFreq = Lst.Where(x => x.wAccountingIncomeItemType == "TIPS_WATER").Select(x => x.wAmt).FirstOrDefault();
+                    if (Lst.Any(x => x.wAccountingIncomeItemType == "TIPS_WATER_FREQ")) {
+                        _totalNoneSupFreq = Lst.Where(x => x.wAccountingIncomeItemCd == "NOSUPPORT_FREQ").Select(x => x.wAmt).FirstOrDefault();
                     }
 
                     #region Temp
                     //total comp count   //
-                    var _totalCompCount = Lst.Where(x => x.wAccountingIncomeItemType == "TIPS_WATER_FREQ").Count();
-                    
+                    var _totalCompCount = Lst.Where(x => x.wAccountingIncomeItemType == "TIPS_WATER_FREQ" && x.wLocationGrp == "mac01").Count();
+
                     //集團水錢每份
                     decimal _compTipsEachAmt = Lst.Where(x => x.wAccountingIncomeItemCd == "GROUP_FOREACH_WATER").Select(x => x.wAmt).FirstOrDefault();
                     //decimal _compTipsEachAmt = 7710;
@@ -111,9 +111,9 @@ namespace RollsMary.Data.Infos.Report {
 
                     //賬房中央及海外隊(水錢)份數
                     //decimal _centralAndOverseaTipsTotal = 134.26M;
-                    decimal _centralAndOverseaTipsTotal = Lst.Where(x => x.wAccountingIncomeItemCd == "CAGE_CENTRE_OVERSEA_CARD").Select(x => x.wAmt).FirstOrDefault();                    
+                    decimal _centralAndOverseaTipsTotal = Lst.Where(x => x.wAccountingIncomeItemCd == "CAGE_CENTRE_OVERSEA_CARD").Select(x => x.wAmt).FirstOrDefault();
                     _ws.Cells["B27"].Value = _centralAndOverseaTipsTotal;
-                    _ws.Cells["G27"].Value = _centralAndOverseaTipsTotal;                  
+                    _ws.Cells["G27"].Value = _centralAndOverseaTipsTotal;
 
                     //貴賓廳海外隊	
                     //decimal _overseaVipTotal = 9;
@@ -127,7 +127,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["B29"].Value = _takeCompTipsTotalAmt;
 
                     //每1次支援水錢
-                    decimal _supTipsEachAmt = _takeCompTipsTotalAmt / (_totalSupFreq + _totalNoneSupFreq);
+                    decimal _supTipsEachAmt = (_totalSupFreq + _totalNoneSupFreq) != 0 ? (_takeCompTipsTotalAmt / (_totalSupFreq + _totalNoneSupFreq)) : 0;
                     _ws.Cells["B33"].Value = _supTipsEachAmt;
 
                     //在各館抽取之(刷咭)總銀碼
@@ -135,17 +135,17 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["G29"].Value = _takeCompCardTotalAmt;
 
                     //刷咭總支援次數
-                    decimal _totalSupCradFreq = _totalSupFreq;
+                    decimal _totalSupCradFreq = _tipsWaterFreqLst.Where(q => q.wLocationGrp == "mac01").Sum(x => x.wAmt);  // _totalSupFreq;
                     _ws.Cells["G30"].Value = _totalSupCradFreq;
 
                     //每1次支援刷咭
-                    decimal _supCardEachAmt = _takeCompCardTotalAmt / _totalSupCradFreq;
+                    decimal _supCardEachAmt = _totalSupCradFreq != 0 ? (_takeCompCardTotalAmt / _totalSupCradFreq) : 0;
                     _ws.Cells["G33"].Value = _supCardEachAmt;
 
                     //各館必須承擔之總(水錢)
                     decimal _eachCompTipsPayTotal = _totalNoneSupFreq * _supTipsEachAmt;
                     _ws.Cells["B30"].Value = _eachCompTipsPayTotal;
-                    _ws.Cells["d30"].Value = _eachCompTipsPayTotal / _totalCompCount;
+                    _ws.Cells["D30"].Value = _eachCompTipsPayTotal / _totalCompCount;
 
                     //各館按支援次數承擔之總(水錢)
                     decimal _compSupTipsTotal = _supTipsEachAmt * _totalSupFreq;
@@ -189,7 +189,12 @@ namespace RollsMary.Data.Infos.Report {
                     // loop 支持次數(賬房)
                     foreach (GetAccountingIncomeResult _tipsWaterFreq in _tipsWaterFreqLst) {
                         //cell style
-                        _ws.Cells[_FreqStartRow, _FreqStartCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(252, 213, 180), Color.FromArgb(252, 213, 180));
+                        if (_tipsWaterFreq.wLocationGrp == "philip02") {
+                            _ws.Cells[_FreqStartRow, _FreqStartCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(216, 228, 188), Color.FromArgb(216, 228, 188));
+                        } else {
+                            _ws.Cells[_FreqStartRow, _FreqStartCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(252, 213, 180), Color.FromArgb(252, 213, 180));
+                        }
+
                         _ws.Cells[_FreqStartRow, _FreqStartCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         _ws.Cells[_FreqStartRow + 1, _FreqStartCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         _ws.Cells[_FreqStartRow, _FreqStartCol].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Medium);
@@ -210,6 +215,8 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_FreqStartRow + 1, _FreqStartCol].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.Medium);
                     _ws.Cells[_FreqStartRow + 1, _FreqStartCol].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.Medium);
 
+                    _ws.Columns[_FreqStartCol].Width = _ws.Columns[_FreqStartCol].Width * 2;
+
                     //sum 
                     _ws.Cells[_FreqStartRow, _FreqStartCol].Value = "支援總次數";
                     _ws.Cells[_FreqStartRow, _FreqStartCol].Style.Font.Weight = ExcelFont.BoldWeight;
@@ -222,6 +229,7 @@ namespace RollsMary.Data.Infos.Report {
                     decimal _sumTipsSupportAmt = 0;
                     decimal _sumTipsVipAmt = 0;
                     decimal _sumTipsTotalAmt = 0;
+                    decimal _sumTipsSupportAmt_philip = 0;
 
                     //cell style
                     _ws.Cells[_TipsStartRow, _TipsStartCol - 1].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(228, 223, 236), Color.FromArgb(228, 223, 236));
@@ -245,7 +253,11 @@ namespace RollsMary.Data.Infos.Report {
                     foreach (GetAccountingIncomeResult _tipsWaterFreq in _tipsWaterFreqLst) {
 
                         //cell style
-                        _ws.Cells[_TipsStartRow, _TipsStartCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(228, 223, 236), Color.FromArgb(228, 223, 236));
+                        if (_tipsWaterFreq.wLocationGrp == "philip02") {
+                            _ws.Cells[_TipsStartRow, _TipsStartCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(216, 228, 188), Color.FromArgb(216, 228, 188));
+                        } else {
+                            _ws.Cells[_TipsStartRow, _TipsStartCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(228, 223, 236), Color.FromArgb(228, 223, 236));
+                        }
                         _ws.Cells[_TipsStartRow, _TipsStartCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         _ws.Cells[_TipsStartRow + 1, _TipsStartCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         _ws.Cells[_TipsStartRow + 2, _TipsStartCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
@@ -256,18 +268,37 @@ namespace RollsMary.Data.Infos.Report {
 
                         //value
                         _ws.Cells[_TipsStartRow, _TipsStartCol].Value = _tipsWaterFreq.wCompName;
-                        _ws.Cells[_TipsStartRow + 1, _TipsStartCol].Value = _eachCompTipsPayTotal / _totalCompCount;
-                        _ws.Cells[_TipsStartRow + 2, _TipsStartCol].Value = _tipsWaterFreq.wAmt * _supTipsEachAmt;
-                        _ws.Cells[_TipsStartRow + 3, _TipsStartCol].Value = _overseaCompPayTipsEachAmt;
-                        _ws.Cells[_TipsStartRow + 4, _TipsStartCol].Value = (_eachCompTipsPayTotal / _totalCompCount) + (_tipsWaterFreq.wAmt * _supTipsEachAmt) + _overseaCompPayTipsEachAmt;
 
+                        if (_tipsWaterFreq.wLocationGrp == "philip02") {
+                            _ws.Cells[_TipsStartRow + 1, _TipsStartCol].Value = 0;
+                            _ws.Cells[_TipsStartRow + 2, _TipsStartCol].Value = _tipsWaterFreq.wAmt * _supTipsEachAmt;
+                            _ws.Cells[_TipsStartRow + 3, _TipsStartCol].Value = 0;
+                            _ws.Cells[_TipsStartRow + 4, _TipsStartCol].Value = (_tipsWaterFreq.wAmt * _supTipsEachAmt);
+                            _sumTipsSupportAmt_philip += _tipsWaterFreq.wAmt * _supTipsEachAmt;
+                        } else {
+                            _ws.Cells[_TipsStartRow + 1, _TipsStartCol].Value = _eachCompTipsPayTotal / _totalCompCount;
+                            _ws.Cells[_TipsStartRow + 2, _TipsStartCol].Value = _tipsWaterFreq.wAmt * _supTipsEachAmt;
+                            _ws.Cells[_TipsStartRow + 3, _TipsStartCol].Value = _overseaCompPayTipsEachAmt;
+                            _ws.Cells[_TipsStartRow + 4, _TipsStartCol].Value = (_eachCompTipsPayTotal / _totalCompCount) + (_tipsWaterFreq.wAmt * _supTipsEachAmt) + _overseaCompPayTipsEachAmt;
+                        }
                         //cell style
                         _ws.Cells[_TipsStartRow + 4, _TipsStartCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(204, 153, 255), Color.FromArgb(204, 153, 255));
 
-                        _sumTipsBasicAmt += _eachCompTipsPayTotal / _totalCompCount;
+                        if (_tipsWaterFreq.wLocationGrp == "mac01") {
+                            _sumTipsBasicAmt += _eachCompTipsPayTotal / _totalCompCount;
+                        }
+
                         _sumTipsSupportAmt += _tipsWaterFreq.wAmt * _supTipsEachAmt;
-                        _sumTipsVipAmt += _overseaCompPayTipsEachAmt;
-                        _sumTipsTotalAmt += (_eachCompTipsPayTotal / _totalCompCount) + (_tipsWaterFreq.wAmt * _supTipsEachAmt) + _overseaCompPayTipsEachAmt;
+
+                        if (_tipsWaterFreq.wLocationGrp == "mac01") {
+                            _sumTipsVipAmt += _overseaCompPayTipsEachAmt;
+                        }
+
+                        if (_tipsWaterFreq.wLocationGrp == "philip02") {
+                            _sumTipsTotalAmt += (_tipsWaterFreq.wAmt * _supTipsEachAmt);
+                        } else {
+                            _sumTipsTotalAmt += (_eachCompTipsPayTotal / _totalCompCount) + (_tipsWaterFreq.wAmt * _supTipsEachAmt) + _overseaCompPayTipsEachAmt;
+                        }
 
                         _TipsStartCol++;
                     }
@@ -304,6 +335,11 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells[_TipsStartRow + 3, _TipsStartCol].Style.Font.Weight = ExcelFont.BoldWeight;
                     _ws.Cells[_TipsStartRow + 4, _TipsStartCol].Value = _sumTipsTotalAmt;
                     _ws.Cells[_TipsStartRow + 4, _TipsStartCol].Style.Font.Weight = ExcelFont.BoldWeight;
+
+                    // Sub-Total
+                    _ws.Cells[_TipsStartRow + 2, _TipsStartCol + 1].Value = _sumTipsBasicAmt + _sumTipsSupportAmt - _sumTipsSupportAmt_philip;
+                    _ws.Cells[_TipsStartRow + 2, _TipsStartCol + 1].Style.Font.Weight = ExcelFont.BoldWeight;
+
                     #endregion
 
                     #region 支援場館 刷咭
@@ -331,7 +367,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
                     //loop 支援場館 刷咭
-                    foreach (GetAccountingIncomeResult _tipsWaterFreq in _tipsWaterFreqLst) {
+                    foreach (GetAccountingIncomeResult _tipsWaterFreq in _tipsWaterFreqLst.Where(q => q.wLocationGrp == "mac01").OrderBy(s => s.wSortSeq).ToList()) {
                         //cell style
                         _ws.Cells[_CardStartRow, _CardStartCol].Style.FillPattern.SetPattern(FillPatternStyle.Solid, Color.FromArgb(183, 222, 232), Color.FromArgb(183, 222, 232));
                         _ws.Cells[_CardStartRow, _CardStartCol].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
@@ -401,14 +437,12 @@ namespace RollsMary.Data.Infos.Report {
                     //CellRange cr = _ws.Cells.GetSubrange("F2", "J8");
                     //cr.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Dashed);
 
-                }
-                else {
+                } else {
                     _ws.Cells["A" + 5].Value = Lang.txtMsgNoRecord;
                 }
 
                 return ExportExcelStream(__excel);
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 //Response.Write(ex.Message);
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
             }

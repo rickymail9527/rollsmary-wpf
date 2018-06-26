@@ -93,7 +93,7 @@ namespace RollsMary.Data.Infos.Report {
                 _excelSheet++;
                 //MD跟進人
                 _ws.Cells["C3"].Value = GetEAgentMDLstRst.wEditCount;
-                _ws.Cells["E3"].Value = GetEAgentMDLstRst.wRefNo;
+                _ws.Cells["D3"].Value = Lang.txtNumber + " : " + GetEAgentMDLstRst.wRefNo;
                 _ws.Cells["F3"].Value = Lang.txtSupervisor + GetTeamList_Base.wManagerCName;
                 _ws.Cells["H3"].Value = Lang.txtPrintDate + " : " + DateTime.Now.ToString("yyyy/MM/dd");
                 _ws.Cells["C5"].Value = GetEAgentMDLstRst.wFollowByCName;
@@ -110,20 +110,20 @@ namespace RollsMary.Data.Infos.Report {
                 string apply4 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 4 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
                 string apply5 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 5 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
                 string apply6 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 6 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
-                if (apply1 != "")
-                    _ws.Cells["C10"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply1).FirstOrDefault().Title;
-                if (apply2 != "")
-                    _ws.Cells["C11"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply2).FirstOrDefault().Title;
-                if (apply3 != "")
-                    _ws.Cells["C12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply3).FirstOrDefault().Title;
-                if (apply4 != "")
-                    _ws.Cells["G10"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply4).FirstOrDefault().Title;
-                if (apply5 != "")
-                    _ws.Cells["G11"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply5).FirstOrDefault().Title;
-                if (apply6 != "")
-                    _ws.Cells["G12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply6).FirstOrDefault().Title;
+                if (!string.IsNullOrEmpty(apply1))
+                    _ws.Cells["C10"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply1).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply2))
+                    _ws.Cells["C11"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply2).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply3))
+                    _ws.Cells["C12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply3).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply4))
+                    _ws.Cells["G10"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply4).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply5))
+                    _ws.Cells["G11"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply5).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply6))
+                    _ws.Cells["G12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply6).Select(x => x.Title).FirstOrDefault();
 
-                _ws.HorizontalPageBreaks.Add(13);
+                //_ws.HorizontalPageBreaks.Add(13);
                 //申請人資料
                 string wAccountType = (string)(new OptionConverter().Convert(GetEAgentMDLstRst.wAgentLevel, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_All, null));
                 string wAgentType = (string)(new OptionConverter().Convert(GetEAgentMDLstRst.wAgentType, new AgentGamblersOptLst().GetType(), AgentGamblersOptLst.Options, null));
@@ -210,6 +210,8 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Pictures.Add(wPhoto, PositioningMode.FreeFloating,
                     new AnchorCell(_ws.Columns["F"], _ws.Rows[21], 800000, 25000), 270, 229,
                     ExcelPictureFormat.Jpeg);
+
+                _ws.HorizontalPageBreaks.Add(38);
 
                 //公司資訊
                 if (GetEAgentMDCompInfoRst.wWorkInfo != null)
@@ -482,7 +484,7 @@ namespace RollsMary.Data.Infos.Report {
 
                     var printOptions = _ws.PrintOptions;
                     printOptions.HorizontalCentered = true;
-                    printOptions.VerticalCentered = false;
+                    printOptions.VerticalCentered = true;
                     printOptions.LeftMargin = 0;
                     printOptions.RightMargin = 0;
                     printOptions.TopMargin = 0;

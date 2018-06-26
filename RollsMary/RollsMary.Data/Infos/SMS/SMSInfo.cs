@@ -333,6 +333,7 @@ namespace RollsMary.Data.Infos.SMS {
                         List<string> ManageSMSTypeList = new List<string>();
                         List<GetSMSAgentFollowResult> _SMSAgentFollow = new List<GetSMSAgentFollowResult>();
                         List<GetSMSAgentAuth_BOSSResult> _SMSAgentAuthBoss = new List<GetSMSAgentAuth_BOSSResult>();
+                        List<GetAgentIdentityLstResult> _AgentIdentityLst = new List<GetAgentIdentityLstResult>();
                         string _custWrittenLang = "zh-TW";
                         string _telStr = "";
                         string _commStr = "";
@@ -1648,6 +1649,13 @@ namespace RollsMary.Data.Infos.SMS {
                                 #region SMS_AGENTUPD
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_AGENTUPD.ToString()) {
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                if (_agent.wType == "AUTH") {
+                                    GetAgent_ByKeyResult _upAgent = _dc.GetAgent_ByKey(_agent.wUpLvlAgentCodeIn).FirstOrDefault();
+                                    pRt.pAgentUpdateModel.wAgentAuthCName = pRt.pAgentUpdateModel.wAgentCName;
+                                    pRt.pAgentUpdateModel.wAgentAuthEName = pRt.pAgentUpdateModel.wAgentEName;
+                                    pRt.pAgentUpdateModel.wAgentCName = _upAgent.wCName;
+                                    pRt.pAgentUpdateModel.wAgentEName = _upAgent.wEName;
+                                }
                                 _agentupdate = _dc.GetAgentupdateRowID(_agent.RowID).FirstOrDefault();
                                 //_agentDtl = 
                                 (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUsrID = _agentupdate.wUsrID;
@@ -1839,6 +1847,9 @@ namespace RollsMary.Data.Infos.SMS {
                                 if (_dataLatest == null)
                                     _dataLatest = new SMSWinLossModel();
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+
+                                //_AgentIdentityLst = _dc.GetAgentIdentityLst(pRt.pAgentCodeIn, 0).ToList();
+
                                 _smsEbolaKey = "WinLossHeader";
                                 _smsEbolaTemplateType = TemplateType.SMS_CUSTWINLOSS_OPEN;
                                 _smsTemplateType = SMSTemplateType.SMS_CUSTWINLOSS_OPEN;
@@ -1896,6 +1907,9 @@ namespace RollsMary.Data.Infos.SMS {
                                     ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION_TEL.ToString());
                                 else
                                     ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_LOCATION.ToString());
+
+                                //OP#18026
+                                ManageSMSTypeList.Add(SMSTemplateType.SMS_PLACE_VIP + pRt.pLocation.ToUpper());
 
                                 if (pRt.pLocation != "macau")
                                     ManageSMSTypeList.Add("SMS_FOREIGN_FOLLOW");

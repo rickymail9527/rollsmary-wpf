@@ -1,0 +1,6 @@
+OP#19953 //2.12   GetMDContactNotesByRollTranNo
+SetMDContactNotes
+GetMDContactNotesLst
+GetMDContactNotesByRollTranNo
+SUNMD_GetMDContactNotesByRowID
+SUNMD_SetProcessMDContactNotesV2
