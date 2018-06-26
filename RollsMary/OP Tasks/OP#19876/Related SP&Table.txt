@@ -11,7 +11,7 @@
 10.[RollsMary_Operate].[spq].[GetSMSOperateTableHis]
 11.[RollsMary_Operate].[spa].[SetProcessOperateTableHisSMS]
 12.[RollsMary_Operate].[spa].[WriteOperateTranDtlStatusHis]
-
+13.[RollsMary_Operate].[dbo].[treOperateTranDtlStatusLog]  (觸發器 ON [dbo].[eOperateTranDtl])
 
 RollsMary
 1.[RollsMary].[apiGet].[OP_GetValue_GetSMSOperateTableHis]
