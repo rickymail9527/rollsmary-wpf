@@ -1,0 +1,13 @@
+Branch Carey_201806
+
+Table: 
+dbo.mCompanyCoverage
+
+Related SP:
+[apiGet].[SUNMD_GetCurActiveRollTranV2]
+[apiGet].[SUNMD_GetCurActiveRollTranV2_Label] 
+[apiGet].[SUNMD_GetCurActiveRollTranV2_Location] 
+[apiGet].[SUNMD_GetCurActiveRollTranV2_RollingKeyDtl]
+
+[spa].[SetCompanyCoverage]
+[apiSet].[SUNMD_SetProcessMDContactNotesV2] 
