@@ -2291,10 +2291,16 @@ namespace RollsMary.Agent.ViewModel {
 
                             auth.wExpAuthDataList = new ObservableCollection<string>();
                             if (!string.IsNullOrWhiteSpace(auth.wExpAuTypeCode)) {
+                                string _expAuthDataStr = string.Empty;
                                 string[] expAuthList = auth.wExpAuTypeCode.Split(',');
                                 foreach (var auCode in expAuthList) {
                                     auth.wExpAuthDataList.Add(GetAuthLang(auCode));
+                                    _expAuthDataStr = _expAuthDataStr + (((Array.IndexOf(expAuthList, auCode) + 1) % 5 == 1) ? "‧ " : " ‧ ") + GetAuthLang(auCode);
+                                    if ((Array.IndexOf(expAuthList, auCode) + 1) / 5 > 0 && (Array.IndexOf(expAuthList, auCode) + 1) % 5 == 0) {
+                                        _expAuthDataStr = _expAuthDataStr + Environment.NewLine;
+                                    }
                                 }
+                                auth.wExpAuthDataStr = _expAuthDataStr;
                             }
 
                         }

@@ -88,7 +88,7 @@ namespace RollsMary.Data.Infos.Report {
                 pShowSubLevelCName = ConstantString.CHECKBOXVALUE_Y;
                 pShowOverDueOnly = "Y";
             }
-            if (pShowSpecial.Contains(SpecialMarkerType.SP_NOSETTLE.ToString()) || pShowSpecial == "") {
+            if (pShowSpecial.Contains(SpecialMarkerType.SP_NOSETTLE.ToString()) || (_pType != "Y" && pShowSpecial == "")) {
                 pShowNonSettle = ConstantString.CHECKBOXVALUE_Y;
             }
 
