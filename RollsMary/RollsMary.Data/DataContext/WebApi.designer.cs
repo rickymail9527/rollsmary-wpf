@@ -4109,6 +4109,13 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			pTotalPageNum = ((System.Nullable<int>)(result.GetParameterValue(4)));
 			return ((ISingleResult<SUNCRM_GetAgentSavingHistoryV2Result>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.OP_GetValue_GetSMSOperateTableHis")]
+		public ISingleResult<OP_GetValue_GetSMSOperateTableHisResult> OP_GetValue_GetSMSOperateTableHis([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML);
+			return ((ISingleResult<OP_GetValue_GetSMSOperateTableHisResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetForeignTourDtlResult
@@ -156568,6 +156575,104 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wRelateAccount != value))
 				{
 					this._wRelateAccount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class OP_GetValue_GetSMSOperateTableHisResult
+	{
+		
+		private string _wTableName;
+		
+		private string _wKey;
+		
+		private string _wValueFirst;
+		
+		private string _wValueSecond;
+		
+		private string _wValueThird;
+		
+		public OP_GetValue_GetSMSOperateTableHisResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableName", DbType="VarChar(30)")]
+		public string wTableName
+		{
+			get
+			{
+				return this._wTableName;
+			}
+			set
+			{
+				if ((this._wTableName != value))
+				{
+					this._wTableName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wKey", DbType="VarChar(50)")]
+		public string wKey
+		{
+			get
+			{
+				return this._wKey;
+			}
+			set
+			{
+				if ((this._wKey != value))
+				{
+					this._wKey = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValueFirst", DbType="NVarChar(100)")]
+		public string wValueFirst
+		{
+			get
+			{
+				return this._wValueFirst;
+			}
+			set
+			{
+				if ((this._wValueFirst != value))
+				{
+					this._wValueFirst = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValueSecond", DbType="NVarChar(100)")]
+		public string wValueSecond
+		{
+			get
+			{
+				return this._wValueSecond;
+			}
+			set
+			{
+				if ((this._wValueSecond != value))
+				{
+					this._wValueSecond = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValueThird", DbType="NVarChar(100)")]
+		public string wValueThird
+		{
+			get
+			{
+				return this._wValueThird;
+			}
+			set
+			{
+				if ((this._wValueThird != value))
+				{
+					this._wValueThird = value;
 				}
 			}
 		}
