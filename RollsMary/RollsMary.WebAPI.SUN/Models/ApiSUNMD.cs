@@ -190,10 +190,10 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     public class SetProcessMDContactNotesV2Rt {
 
-        [JsonProperty(PropertyName = "wMDContactNote")]
+        [JsonProperty(PropertyName = "mdContactNote")]
         public SetMDContactNotesDataV2Model wHeader { get; set; }
 
-        [JsonProperty(PropertyName = "wMDContactNoteDtl")]
+        [JsonProperty(PropertyName = "mdContactNoteDtl")]
         public List<MDContactNoteDtlDataModel> wDtl { get; set; }
     }
 
@@ -1033,16 +1033,16 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "RowID")]
         public long RowID { get; set; }
 
-        [JsonProperty(PropertyName = "wMDContactNotesRid")]
+        [JsonProperty(PropertyName = "mdContactNotesRid")]
         public long wMDContactNotesRid { get; set; }
 
-        [JsonProperty(PropertyName = "wCategory")]
+        [JsonProperty(PropertyName = "category")]
         public string wCategory { get; set; }
 
-        [JsonProperty(PropertyName = "wOption")]
+        [JsonProperty(PropertyName = "option")]
         public string wOption { get; set; }
 
-        [JsonProperty(PropertyName = "wValue")]
+        [JsonProperty(PropertyName = "value")]
         public string wValue { get; set; }
     }
 

@@ -435,13 +435,13 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
-        //private string _OrgMeetUpAgentTypeKey;
-        //public string OrgMeetUpAgentTypeKey {
-        //    get { return _OrgMeetUpAgentTypeKey; }
-        //    set {
-        //        Set(() => OrgMeetUpAgentTypeKey, ref _OrgMeetUpAgentTypeKey, value);
-        //    }
-        //}
+        private string _OrgMeetUpAgentTypeKey;
+        public string OrgMeetUpAgentTypeKey {
+            get { return _OrgMeetUpAgentTypeKey; }
+            set {
+                Set(() => OrgMeetUpAgentTypeKey, ref _OrgMeetUpAgentTypeKey, value);
+            }
+        }
 
         private string _SelectedMDType = "A";
         public string SelectedMDType {
@@ -698,7 +698,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 IsShowTravelList = true;
                 curGetCustWinLossTranByCompV2 = (GetCustWinLossTranByCompV2Result)ParamIn.bData;
 
-                //LoadMDAgentType(curGetCustWinLossTranByCompV2.RowID);
+                LoadMDAgentType(curGetCustWinLossTranByCompV2.RowID);
                 //MeetUpAgentTypeKey = curGetCustWinLossTranByCompV2.wMDAgentType;
                 curGetAgentTripListByRollInTimeRt = new GetAgentTripListByRollInTimeRt {
                     pAgentCodeIn = curGetCustWinLossTranByCompV2.wAgentCodeIn,
@@ -748,26 +748,26 @@ namespace RollsMary.Place.ViewModel.PopUp {
             }
         }
 
-        //private async void LoadMDAgentType(long pRowID) {
+        private async void LoadMDAgentType(long pRowID) {
 
-        //    try {
+            try {
 
-        //        GetCustWinLossTran_MDAgentTypeRp _u = await __repository.GetCustWinLossTran_MDAgentType(pRowID);
-        //        if (_u.msg == "OK") {
-        //            if (_u.wData != null) {
+                GetCustWinLossTran_MDAgentTypeRp _u = await __repository.GetCustWinLossTran_MDAgentType(pRowID);
+                if (_u.msg == "OK") {
+                    if (_u.wData != null) {
 
-        //                MeetUpAgentTypeKey = _u.wData.wMDAgentType;
+                        MeetUpAgentTypeKey = _u.wData.wMDAgentType;
 
-        //            }
-        //        } else {
-        //            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-        //        }
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                }
 
 
-        //    } catch (Exception _ex) {
-        //        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
-        //    }
-        //}
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _ex.Message);
+            }
+        }
 
 
         private async void LoadTravel(GetAgentTripDtlByTranRt _rt) {
@@ -971,8 +971,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                        wStartDateTime=CurAgentTripDtlByTranData.wStartDateTime,
                        wEndDateTime=CurAgentTripDtlByTranData.wEndDateTime,
                        wUpdBy=LoginInfo.wUserRid??0,
-                       RowID =curGetCustWinLossTranByCompV2.RowID//,
-                      // wMDAgentType = pActionType == "SAVETRAVEL" ? MeetUpAgentTypeKey : OrgMeetUpAgentTypeKey
+                       RowID =curGetCustWinLossTranByCompV2.RowID,
+                       wMDAgentType = pActionType == "SAVETRAVEL" ? MeetUpAgentTypeKey : OrgMeetUpAgentTypeKey
                        //wMDAgentType = MeetUpAgentTypeKey
                    }
 

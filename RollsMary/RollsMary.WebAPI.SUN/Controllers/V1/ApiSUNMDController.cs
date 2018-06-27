@@ -1821,9 +1821,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         });
                     }
 
-                    if (_dtlModel.Count == 0) {
-                        _dtlModel.Add(new GetMDContactNotesByRollTranNoDtlModel() { });
-                    }
+                    //if (_dtlModel.Count == 0) {
+                    //    _dtlModel.Add(new GetMDContactNotesByRollTranNoDtlModel() { });
+                    //}
 
                     _HdrModel.wTranNo = _lstHdr.wRollTranNo;
                     _HdrModel.wHasFollowRecord = _lstHdr.wFollowBy == 0 ? 'N' : 'Y';
@@ -1929,7 +1929,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_lst.Any()) {
                     _lst.ForEach(e => _rp.wFlst.Add(e.CastWithPropertyNames<MDContactNoteOptionModel>()));
 
-                    _rp.wFlst.RemoveAll(i => i.wType == "MD_TRANFOLLOW" || i.wType == "MD_SWITCHEDCOMM");
+                    //_rp.wFlst.RemoveAll(i => i.wType == "MD_TRANFOLLOW" || i.wType == "MD_SWITCHEDCOMM");
 
                 }
             } catch (Exception _ex) {
