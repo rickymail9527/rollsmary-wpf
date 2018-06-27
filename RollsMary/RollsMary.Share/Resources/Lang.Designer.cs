@@ -11311,6 +11311,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 機票正在退款，請先保存.
+        /// </summary>
+        public static string msg_saveAirTicketRefundFirst {
+            get {
+                return ResourceManager.GetString("msg_saveAirTicketRefundFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請先儲存訂務內容.
         /// </summary>
         public static string msg_saveBookingDetailBeforeAddingPassangerInfo {
@@ -11424,6 +11433,15 @@ namespace RollsMary.Share.Resources {
         public static string msg_saveHotelBookingFirst {
             get {
                 return ResourceManager.GetString("msg_saveHotelBookingFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 乘客資料改變，請先保存.
+        /// </summary>
+        public static string msg_savePassengerInfoFirst {
+            get {
+                return ResourceManager.GetString("msg_savePassengerInfoFirst", resourceCulture);
             }
         }
         

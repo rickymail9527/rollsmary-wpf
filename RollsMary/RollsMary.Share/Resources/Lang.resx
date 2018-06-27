@@ -28012,4 +28012,10 @@
   <data name="wURLType" xml:space="preserve">
     <value>URL類型</value>
   </data>
+  <data name="msg_saveAirTicketRefundFirst" xml:space="preserve">
+    <value>機票正在退款，請先保存</value>
+  </data>
+  <data name="msg_savePassengerInfoFirst" xml:space="preserve">
+    <value>乘客資料改變，請先保存</value>
+  </data>
 </root>
