@@ -25149,6 +25149,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客下.
+        /// </summary>
+        public static string txtCustLoss {
+            get {
+                return ResourceManager.GetString("txtCustLoss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 名稱.
         /// </summary>
         public static string txtCustName {
@@ -33986,6 +33995,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMDChartType_ReturnMCommission {
             get {
                 return ResourceManager.GetString("txtMDChartType_ReturnMCommission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 公可簽額.
+        /// </summary>
+        public static string txtMDCIOU {
+            get {
+                return ResourceManager.GetString("txtMDCIOU", resourceCulture);
             }
         }
         
@@ -50775,6 +50793,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTllRtnPenalty10K {
             get {
                 return ResourceManager.GetString("txtTllRtnPenalty10K", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 臨時額.
+        /// </summary>
+        public static string txtTmpAmt {
+            get {
+                return ResourceManager.GetString("txtTmpAmt", resourceCulture);
             }
         }
         
@@ -69996,6 +70023,15 @@ namespace RollsMary.Share.Resources {
         public static string wCrtCompNo {
             get {
                 return ResourceManager.GetString("wCrtCompNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 建立日期/時間.
+        /// </summary>
+        public static string wCrtDateTime {
+            get {
+                return ResourceManager.GetString("wCrtDateTime", resourceCulture);
             }
         }
         

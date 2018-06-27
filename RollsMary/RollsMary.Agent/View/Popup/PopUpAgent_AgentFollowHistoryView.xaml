@@ -57,7 +57,7 @@
                     <GridViewColumn Header="{x:Static lang:Lang.txtAgentFollow_StaffID}" DisplayMemberBinding="{Binding wAgentFollowUsrId}"/>
                     <GridViewColumn Header="{x:Static lang:Lang.wStaffFollowed}" DisplayMemberBinding="{Binding wAgentFollowCName}"/>
                     <GridViewColumn Header="{x:Static lang:Lang.txtUpdateDateTime}"  DisplayMemberBinding="{Binding wAgentFollowUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
-
+                    <GridViewColumn Header="{x:Static lang:Lang.wCrtDateTime}"  DisplayMemberBinding="{Binding wAgentFollowCurDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
 
 
                 </GridView>

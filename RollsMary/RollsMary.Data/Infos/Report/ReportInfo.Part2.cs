@@ -1769,6 +1769,51 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetMDLastCheckInInfoResult> GetMDLastCheckInInfo(string pAgentCodeIn) {
+            try {
+                List<GetMDLastCheckInInfoResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetMDLastCheckInInfo(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetMDLastCheckInInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetAgentPointExp_V2Result> GetAgentPointExp_V2(string pYearMth, string pAgentCodeIn, string pLineGrp) {
+            try {
+                List<GetAgentPointExp_V2Result> _return = null;
+                int? pRtnCode = 0;
+                string pErrMessage = "";
+
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetAgentPointExp_V2(pYearMth, pAgentCodeIn, pLineGrp, ref pRtnCode, ref pErrMessage).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetAgentPointExp_V2", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMDCreditHistoryResult> GetMDCreditHistory(string pYearMth, string pAgentCodeIn) {
+            try {
+                List<GetMDCreditHistoryResult> _return = null;
+                int? pRtnCode = 0;
+                string pErrMessage = "";
+
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetMDCreditHistory(pAgentCodeIn, pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetMDCreditHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
     }
 }

@@ -27618,5 +27618,16 @@
 <data name="txtNoGiftRecord" xml:space="preserve">
 <value>沒有禮遇記錄</value>
 </data>
-
+<data name="txtCustLoss" xml:space="preserve">
+<value>客下</value>
+</data>
+<data name="txtMDCIOU" xml:space="preserve">
+<value>公可簽額</value>
+</data>
+  <data name="txtTmpAmt" xml:space="preserve">
+<value>臨時額</value>
+</data>
+  <data name="wCrtDateTime" xml:space="preserve">
+    <value>建立日期/時間</value>
+  </data>
 </root>

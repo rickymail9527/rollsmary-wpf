@@ -88494,6 +88494,8 @@ namespace RollsMary.Data.DataContext.AgentContext
 		
 		private System.DateTime _wAgentFollowUpdDt;
 		
+		private System.DateTime _wAgentFollowCurDt;
+		
 		private string _wAgentFollowYearMth;
 		
 		private System.Nullable<int> _wRecordCount;
@@ -88626,6 +88628,22 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wAgentFollowUpdDt != value))
 				{
 					this._wAgentFollowUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentFollowCurDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wAgentFollowCurDt
+		{
+			get
+			{
+				return this._wAgentFollowCurDt;
+			}
+			set
+			{
+				if ((this._wAgentFollowCurDt != value))
+				{
+					this._wAgentFollowCurDt = value;
 				}
 			}
 		}
