@@ -2643,5 +2643,20 @@ namespace RollsMary.Data.Infos.Settlement {
             return _rtnList;
         }
         #endregion
+
+        public List<GetSettleTranForOpenTranRequestResult> GetSettleTranForOpenTranRequest(GetSettleTranForOpenTranRequestRt pRt, ref string pMsg) {
+            var _result = new List<GetSettleTranForOpenTranRequestResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString_rpt)) {
+                    _result = _dc.GetSettleTranForOpenTranRequest(pRt.pAgentCodeIn, pRt.pYearMthFrom, pRt.pYearMthTo, pRt.pPaidCompNo, pRt.pPaidCageCodeIn, pRt.bPageSize, pRt.bPageNum).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSettleTranForOpenTranRequest", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
     }
 }

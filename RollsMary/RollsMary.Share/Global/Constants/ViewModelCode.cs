@@ -68,6 +68,7 @@
         public const string PLACEV2MEETUP = "PLACEV2MEETUP";
         public const string PLACEV2TRAVEL = "PLACEV2TRAVEL";
         public const string OPENTRANREQUESTLST = "OPENTRANREQUESTLST";
+        public const string POPUPREJECTOPENTRANREQUEST = "POPUPREJECTOPENTRANREQUEST";
 
         public const string AGENTCONTACTLST = "AGENTCONTACTLST";
         public const string AGENTCONTACTDTL = "AGENTCONTACTDTL";
@@ -564,6 +565,8 @@
         public const string SETTLEINSTANTCARDSETLST = "SETTLEINSTANTCARDSETLST";
         public const string POPUPCUSTOMER = "POPUPCUSTOMER";
         public const string SETTLEOUTLINEITEMSETLST = "SETTLEOUTLINEITEMSETLST";
+        public const string POPUPPAYCOMMOPENTRANREQUEST = "POPUPPAYCOMMOPENTRANREQUEST";
+
         //SMSENQUIRY
         //SMS查詢-add
         public const string SMSENQUIRY = "SMSENQUIRY";

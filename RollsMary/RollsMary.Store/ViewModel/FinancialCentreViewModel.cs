@@ -172,6 +172,9 @@ namespace RollsMary.Store.ViewModel {
                         UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
                         wRemark = ((FinancialCentreModel)ParamIn).wRemark;
                         UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                        if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).wFinancialActionType)) {
+                            FinancialActionType = ((FinancialCentreModel)ParamIn).wFinancialActionType;
+                        }
                     }
                 }
 

@@ -1,0 +1,24 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Place.View.PopUp.PopupRejectOpenTranRequestView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typePopupRejectOpenTranRequest_Core}" />
+        </StackPanel>
+        <AdornerDecorator>
+            <StackPanel>
+                <StackPanel Margin="5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRejectOpenTranRequestRemark}" />
+                    <TextBox
+                        MinWidth="250"
+                        Style="{StaticResource TextBoxStyle}"
+                        Text="{Binding OpenTranRequestData.wSysRemark}" />
+                </StackPanel>
+            </StackPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

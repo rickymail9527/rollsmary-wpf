@@ -120,6 +120,7 @@
     <Compile Include="ViewModel\PlaceV2ViewModel.cs" />
     <Compile Include="ViewModel\PopUp\PopUpCustomerAddTravelModel.cs" />
     <Compile Include="ViewModel\PopUp\PopUpCustomerTravelMeetUpViewModel.cs" />
+    <Compile Include="ViewModel\PopUp\PopupRejectOpenTranRequestViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossTranDtlViewModel.cs" />
     <Compile Include="ViewModel\CompWinLossTranLstViewModel.cs" />
@@ -168,6 +169,9 @@
     </Compile>
     <Compile Include="View\PopUp\PopUpCustomerTravelMeetUpView.xaml.cs">
       <DependentUpon>PopUpCustomerTravelMeetUpView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PopUp\PopupRejectOpenTranRequestView.xaml.cs">
+      <DependentUpon>PopupRejectOpenTranRequestView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ShiftUserLstView.xaml.cs">
       <DependentUpon>ShiftUserLstView.xaml</DependentUpon>
@@ -623,6 +627,10 @@
     <Page Include="View\PopUp\PopUpCustomerTravelMeetUpView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PopUp\PopupRejectOpenTranRequestView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\ShiftUserLstView.xaml">
       <Generator>MSBuild:Compile</Generator>

@@ -27644,7 +27644,7 @@
     <value>跟進中</value>
   </data>
   <data name="txtOTRStatus_P" xml:space="preserve">
-    <value>準備中</value>
+    <value>待跟進</value>
   </data>
   <data name="txtOTRStatus_R" xml:space="preserve">
     <value>已拒絕</value>
@@ -27654,5 +27654,14 @@
   </data>
   <data name="txtAgentCodeOrActionTo" xml:space="preserve">
     <value>至戶口/動作</value>
+  </data>
+  <data name="txtRejectOpenTranRequestRemark" xml:space="preserve">
+    <value>拒絕備註</value>
+  </data>
+  <data name="typePopupRejectOpenTranRequest_Core" xml:space="preserve">
+    <value>拒絕備註</value>
+  </data>
+  <data name="typePopupPayCommOpenTranRequest_Core" xml:space="preserve">
+    <value>綜合出糧備註(開場/完場)</value>
   </data>
 </root>

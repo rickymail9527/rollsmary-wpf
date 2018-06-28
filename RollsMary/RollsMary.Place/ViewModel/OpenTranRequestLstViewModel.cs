@@ -4,6 +4,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Place.PlaceService;
 using RollsMary.Place.Service;
+using RollsMary.Place.View.PopUp;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -53,6 +54,16 @@ namespace RollsMary.Place.ViewModel {
                     __confirmCommand = new RelayCommand<object>((param) => ConfirmData(param));
                 }
                 return __confirmCommand;
+            }
+        }
+
+        private ICommand __followCommand;
+        public ICommand FollowCommand {
+            get {
+                if (__followCommand == null) {
+                    __followCommand = new RelayCommand<object>((param) => FollowData(param));
+                }
+                return __followCommand;
             }
         }
 
@@ -203,53 +214,92 @@ namespace RollsMary.Place.ViewModel {
             ObservableCollection<TransferAgentModel> _transferAgentData = new ObservableCollection<TransferAgentModel>();
             List<GetOpenTranRequestResult> _lst = new List<GetOpenTranRequestResult>();
             string _financialServiceType = string.Empty;
+            string _financialActionType = string.Empty;
             bool _rtnResult = false;
 
             SelectedOpenTranRequestData = _item;
 
-            if (_item.wTranType == OTR_TRANTYPE.DEPOSIT && _item.wAction == OTR_ACTION.STORE) {
-                _displayType = FinancialDisplayType.CHIP_I_DEPOSIT;
-            } else if (_item.wTranType == OTR_TRANTYPE.WITHDRAWAL && _item.wAction == OTR_ACTION.CASH) {
-                _displayType = FinancialDisplayType.CHIP_B;
-            } else if (_item.wTranType == OTR_TRANTYPE.WITHDRAWAL && _item.wAction == OTR_ACTION.RETURN_M) {
-                _displayType = FinancialDisplayType.CHIP_I_WITHDRAWAL;
-            } else if (_item.wTranType == OTR_TRANTYPE.TRANSFER) {
-                _financialServiceType = "TRANSFER";
+            switch (_item.wTranType) {
+                case OTR_TRANTYPE.DEPOSIT:
+                case OTR_TRANTYPE.WITHDRAWAL:
+                case OTR_TRANTYPE.TRANSFER:
+                    if (_item.wTranType == OTR_TRANTYPE.DEPOSIT && _item.wAction == OTR_ACTION.STORE) {
+                        _displayType = FinancialDisplayType.CHIP_I_DEPOSIT;
+                    } else if (_item.wTranType == OTR_TRANTYPE.WITHDRAWAL) {
+                        _displayType = FinancialDisplayType.CHIP_B;
 
-                if (OpenTranRequestDtl != null && OpenTranRequestDtl.Count() > 0) {
-                    OpenTranRequestDtl.ForEach(q => _transferAgentData.Add(new TransferAgentModel() {
-                        wAgentCodeIn = q.wToAgentCodeIn,
-                        wAgentCodeDisplay = q.wAgentCode_Display,
-                        wAgentCode = q.wAgentCode,
-                        wCName = q.wCName,
+                        if (_item.wAction == OTR_ACTION.RETURN_M) {
+                            _financialActionType = "REPAYMENT";
+                        }
+                    } else if (_item.wTranType == OTR_TRANTYPE.TRANSFER) {
+                        _financialServiceType = "TRANSFER";
+
+                        if (OpenTranRequestDtl != null && OpenTranRequestDtl.Count() > 0) {
+                            OpenTranRequestDtl.ForEach(q => _transferAgentData.Add(new TransferAgentModel() {
+                                wAgentCodeIn = q.wToAgentCodeIn,
+                                wAgentCodeDisplay = q.wAgentCode_Display,
+                                wAgentCode = q.wAgentCode,
+                                wCName = q.wCName,
+                                wCurrCode = _item.wCurrCode,
+                                wAmount = q.wAmount
+                            }));
+                        }
+                    }
+
+                    _rtnResult = CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+                        bAgentCodeIn = _item.wAgentCodeIn,
+                        pDisplayType = _displayType,
+                        wCustomerRID = _item.wCustomerRid,
+                        wAmount = _item.wAmount,
                         wCurrCode = _item.wCurrCode,
-                        wAmount = q.wAmount
-                    }));
-                }
-            }
-
-            if ((_item.wTranType == OTR_TRANTYPE.DEPOSIT) ||
-            (_item.wTranType == OTR_TRANTYPE.WITHDRAWAL) ||
-            (_item.wTranType == OTR_TRANTYPE.TRANSFER)) {
-                _rtnResult = CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
-                    bAgentCodeIn = _item.wAgentCodeIn,
-                    pDisplayType = _displayType,
-                    wCustomerRID = _item.wCustomerRid,
-                    wAmount = _item.wAmount,
-                    wCurrCode = _item.wCurrCode,
-                    wRemark = _item.wRemark,
-                    wFinancialServiceType = _financialServiceType,
-                    wTransferAgentData = _transferAgentData
-                }, true, ActionType.INSERT, false);
+                        wRemark = _item.wRemark,
+                        wFinancialServiceType = _financialServiceType,
+                        wFinancialActionType = _financialActionType,
+                        wTransferAgentData = _transferAgentData
+                    }, true, ActionType.INSERT, false);
+                    break;
+                case OTR_TRANTYPE.PAYCOMM:
+                    _rtnResult = CreatePopup("RollsMary.Settlement.dll", "RollsMary.Settlement.View.Popup.PopupPayCommOpenTranRequestView", "", new ModelBase() {
+                        bAgentCodeIn = _item.wAgentCodeIn,
+                        bCompNo = _item.wCompNo,
+                        bCageCodeIn = _item.wCageCodeIn
+                    }, true, ActionType.INSERT, false);
+                    break;
             }
 
             if (_rtnResult) {
                 _lst.Add(Utils.CastWithPropertyNames<GetOpenTranRequestResult>(_item));
-                _lst.Select(q => { q.wStatus = 'C'; q.RecordState = "U"; return q; }).ToList();
+                _lst.Select(q => {
+                    q.wStatus = 'C';
+                    q.RecordState = "U";
+                    q.wCageUpdBy = base.UpdateUserRid ?? 0;
+                    q.wCageUpdDt = DateTime.UtcNow.AddHours(8);
+                    return q;
+                }).ToList();
 
                 await SetOpenTranRequest(_lst);
                 Run_Base_Command(CommandLst.SearchCommand);
             }
+        }
+
+        private async void FollowData(object param) {
+            if (param == null)
+                return;
+
+            GetOpenTranRequestLstResult _item = param as GetOpenTranRequestLstResult;
+            SelectedOpenTranRequestData = _item;
+            List<GetOpenTranRequestResult> _lst = new List<GetOpenTranRequestResult>() { Utils.CastWithPropertyNames<GetOpenTranRequestResult>(_item) };
+
+            _lst.Select(q => {
+                q.wStatus = 'O';
+                q.RecordState = "U";
+                q.wCageUpdBy = base.UpdateUserRid ?? 0;
+                q.wCageUpdDt = DateTime.UtcNow.AddHours(8);
+                return q;
+            }).ToList();
+
+            await SetOpenTranRequest(_lst);
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         private async void LoadOpenTranRequestDtlLst(long? pRequestRid) {
@@ -320,14 +370,27 @@ namespace RollsMary.Place.ViewModel {
             if (param == null)
                 return;
 
+            bool _rtnResult = false;
             GetOpenTranRequestLstResult _item = param as GetOpenTranRequestLstResult;
-            SelectedOpenTranRequestData = _item;
 
-            List<GetOpenTranRequestResult> _lst = new List<GetOpenTranRequestResult>() { Utils.CastWithPropertyNames<GetOpenTranRequestResult>(_item) };
-            _lst.Select(q => { q.wStatus = 'R'; q.RecordState = "U"; return q; }).ToList();
+            _rtnResult = CreatePopup(typeof(PopupRejectOpenTranRequestView), "", new ModelBase() { bData = _item }, true);
 
-            await SetOpenTranRequest(_lst);
-            Run_Base_Command(CommandLst.SearchCommand);
+            if (_rtnResult) {
+                SelectedOpenTranRequestData = _item;
+
+                List<GetOpenTranRequestResult> _lst = new List<GetOpenTranRequestResult>() { Utils.CastWithPropertyNames<GetOpenTranRequestResult>(_item) };
+
+                _lst.Select(q => {
+                    q.wStatus = 'R';
+                    q.RecordState = "U";
+                    q.wCageUpdBy = base.UpdateUserRid ?? 0;
+                    q.wCageUpdDt = DateTime.UtcNow.AddHours(8);
+                    return q;
+                }).ToList();
+
+                await SetOpenTranRequest(_lst);
+                Run_Base_Command(CommandLst.SearchCommand);
+            }
         }
 
         private async Task SetOpenTranRequest(List<GetOpenTranRequestResult> pLst) {

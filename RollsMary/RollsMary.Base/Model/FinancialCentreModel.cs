@@ -42,5 +42,7 @@ namespace RollsMary.Base.Model {
         public long wTelebetWalletRowID { get; set; }
 
         public ObservableCollection<TransferAgentModel> wTransferAgentData { get; set; }
+
+        public string wFinancialActionType { get; set; }
     }
 }

@@ -101,6 +101,7 @@
     <Compile Include="ViewModel\GroupMarkerSettleLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopCustomerLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAddSettleInstantCommViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupPayCommOpenTranRequestViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupSettleListViewModel.cs" />
     <Compile Include="ViewModel\SettleInstantCardSetLstViewModel.cs" />
     <Compile Include="ViewModel\SettleInstantLstViewModel.cs" />
@@ -152,6 +153,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupCustomerLstView.xaml.cs">
       <DependentUpon>PopupCustomerLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupPayCommOpenTranRequestView.xaml.cs">
+      <DependentUpon>PopupPayCommOpenTranRequestView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupSettleListView.xaml.cs">
       <DependentUpon>PopupSettleListView.xaml</DependentUpon>
@@ -300,6 +304,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupCustomerLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupPayCommOpenTranRequestView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -727,6 +735,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranExpenseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranForOpenTranRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranInstantBySettleTranNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -831,12 +842,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SettlementService\SettlementService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService94.xsd">
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>

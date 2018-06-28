@@ -1720,5 +1720,17 @@ namespace RollsMary.Settlement.Service {
             }
             return _rtnList;
         }
+
+        public async Task<GetSettleTranForOpenTranRequestRp> GetSettleTranForOpenTranRequest(GetSettleTranForOpenTranRequestRt pRt) {
+            GetSettleTranForOpenTranRequestRp _rtnList = new GetSettleTranForOpenTranRequestRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = await _client.GetSettleTranForOpenTranRequestAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
     }
 }

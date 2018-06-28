@@ -61,6 +61,7 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<PlaceV2ViewModel>();
                 SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
                 SimpleIoc.Default.Register<OpenTranRequestLstViewModel>();
+                SimpleIoc.Default.Register<PopupRejectOpenTranRequestViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<Service.IPlaceRepository, Service.PlaceRepository>();
@@ -92,6 +93,7 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<PlaceV2ViewModel>();
                 SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
                 SimpleIoc.Default.Register<OpenTranRequestLstViewModel>();
+                SimpleIoc.Default.Register<PopupRejectOpenTranRequestViewModel>();
             }
         }
 
@@ -281,9 +283,16 @@ namespace RollsMary.Place.ViewModel {
             return _vm;
         }
 
-        public static OpenTranRequestLstViewModel OpenTranRequestLstView(string pKey) {
+        public static OpenTranRequestLstViewModel OpenTranRequestLst(string pKey) {
             string _key = Func.Get_RealKey<OpenTranRequestLstViewModel>(pKey);
             OpenTranRequestLstViewModel _vm = ServiceLocator.Current.GetInstance<OpenTranRequestLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static PopupRejectOpenTranRequestViewModel PopupRejectOpenTranRequest(string pKey) {
+            string _key = Func.Get_RealKey<PopupRejectOpenTranRequestViewModel>(pKey);
+            PopupRejectOpenTranRequestViewModel _vm = ServiceLocator.Current.GetInstance<PopupRejectOpenTranRequestViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -317,6 +326,7 @@ namespace RollsMary.Place.ViewModel {
             SimpleIoc.Default.Unregister<PlaceV2ViewModel>();
             SimpleIoc.Default.Unregister<UcCaptialRollDtlViewModel>();
             SimpleIoc.Default.Unregister<OpenTranRequestLstViewModel>();
+            SimpleIoc.Default.Unregister<PopupRejectOpenTranRequestViewModel>();
         }
     }
 }

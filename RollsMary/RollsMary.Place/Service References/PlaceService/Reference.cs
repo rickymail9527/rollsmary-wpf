@@ -7983,10 +7983,16 @@ namespace RollsMary.Place.PlaceService {
         private decimal wAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wAuthByField;
+        private System.Nullable<long> wCageAuthByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCageUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wCageUpdDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wCompNoField;
@@ -7999,9 +8005,6 @@ namespace RollsMary.Place.PlaceService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCustomerRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wFollowByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGUIDField;
@@ -8121,14 +8124,14 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wAuthBy {
+        public System.Nullable<long> wCageAuthBy {
             get {
-                return this.wAuthByField;
+                return this.wCageAuthByField;
             }
             set {
-                if ((this.wAuthByField.Equals(value) != true)) {
-                    this.wAuthByField = value;
-                    this.RaisePropertyChanged("wAuthBy");
+                if ((this.wCageAuthByField.Equals(value) != true)) {
+                    this.wCageAuthByField = value;
+                    this.RaisePropertyChanged("wCageAuthBy");
                 }
             }
         }
@@ -8142,6 +8145,32 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wCageCodeInField, value) != true)) {
                     this.wCageCodeInField = value;
                     this.RaisePropertyChanged("wCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCageUpdBy {
+            get {
+                return this.wCageUpdByField;
+            }
+            set {
+                if ((this.wCageUpdByField.Equals(value) != true)) {
+                    this.wCageUpdByField = value;
+                    this.RaisePropertyChanged("wCageUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wCageUpdDt {
+            get {
+                return this.wCageUpdDtField;
+            }
+            set {
+                if ((this.wCageUpdDtField.Equals(value) != true)) {
+                    this.wCageUpdDtField = value;
+                    this.RaisePropertyChanged("wCageUpdDt");
                 }
             }
         }
@@ -8194,19 +8223,6 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wCustomerRidField.Equals(value) != true)) {
                     this.wCustomerRidField = value;
                     this.RaisePropertyChanged("wCustomerRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wFollowBy {
-            get {
-                return this.wFollowByField;
-            }
-            set {
-                if ((this.wFollowByField.Equals(value) != true)) {
-                    this.wFollowByField = value;
-                    this.RaisePropertyChanged("wFollowBy");
                 }
             }
         }
@@ -19283,10 +19299,16 @@ namespace RollsMary.Place.PlaceService {
         private decimal wAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wAuthByField;
+        private System.Nullable<long> wCageAuthByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCageUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wCageUpdDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wCompNoField;
@@ -19302,9 +19324,6 @@ namespace RollsMary.Place.PlaceService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCustomerRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wFollowByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGUIDField;
@@ -19446,14 +19465,14 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wAuthBy {
+        public System.Nullable<long> wCageAuthBy {
             get {
-                return this.wAuthByField;
+                return this.wCageAuthByField;
             }
             set {
-                if ((this.wAuthByField.Equals(value) != true)) {
-                    this.wAuthByField = value;
-                    this.RaisePropertyChanged("wAuthBy");
+                if ((this.wCageAuthByField.Equals(value) != true)) {
+                    this.wCageAuthByField = value;
+                    this.RaisePropertyChanged("wCageAuthBy");
                 }
             }
         }
@@ -19467,6 +19486,32 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wCageCodeInField, value) != true)) {
                     this.wCageCodeInField = value;
                     this.RaisePropertyChanged("wCageCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCageUpdBy {
+            get {
+                return this.wCageUpdByField;
+            }
+            set {
+                if ((this.wCageUpdByField.Equals(value) != true)) {
+                    this.wCageUpdByField = value;
+                    this.RaisePropertyChanged("wCageUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wCageUpdDt {
+            get {
+                return this.wCageUpdDtField;
+            }
+            set {
+                if ((this.wCageUpdDtField.Equals(value) != true)) {
+                    this.wCageUpdDtField = value;
+                    this.RaisePropertyChanged("wCageUpdDt");
                 }
             }
         }
@@ -19532,19 +19577,6 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wCustomerRidField.Equals(value) != true)) {
                     this.wCustomerRidField = value;
                     this.RaisePropertyChanged("wCustomerRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wFollowBy {
-            get {
-                return this.wFollowByField;
-            }
-            set {
-                if ((this.wFollowByField.Equals(value) != true)) {
-                    this.wFollowByField = value;
-                    this.RaisePropertyChanged("wFollowBy");
                 }
             }
         }

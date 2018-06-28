@@ -38717,7 +38717,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 準備中.
+        ///   Looks up a localized string similar to 待跟進.
         /// </summary>
         public static string txtOTRStatus_P {
             get {
@@ -43412,6 +43412,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRejectContact {
             get {
                 return ResourceManager.GetString("txtRejectContact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 拒絕備註.
+        /// </summary>
+        public static string txtRejectOpenTranRequestRemark {
+            get {
+                return ResourceManager.GetString("txtRejectOpenTranRequestRemark", resourceCulture);
             }
         }
         
@@ -61822,6 +61831,24 @@ namespace RollsMary.Share.Resources {
         public static string typePOPUPOPERATETABLEHIS_Core {
             get {
                 return ResourceManager.GetString("typePOPUPOPERATETABLEHIS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 綜合出糧備註(開場/完場).
+        /// </summary>
+        public static string typePopupPayCommOpenTranRequest_Core {
+            get {
+                return ResourceManager.GetString("typePopupPayCommOpenTranRequest_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 拒絕備註.
+        /// </summary>
+        public static string typePopupRejectOpenTranRequest_Core {
+            get {
+                return ResourceManager.GetString("typePopupRejectOpenTranRequest_Core", resourceCulture);
             }
         }
         

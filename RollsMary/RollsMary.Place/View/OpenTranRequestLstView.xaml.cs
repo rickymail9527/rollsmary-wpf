@@ -7,12 +7,12 @@ namespace RollsMary.Place.View {
     /// </summary>
     public partial class OpenTranRequestLstView : BaseCore {
         public OpenTranRequestLstView() {
-            this.DataContext = ViewModelLocator.OpenTranRequestLstView(null);
+            this.DataContext = ViewModelLocator.OpenTranRequestLst(null);
             InitializeComponent();
         }
 
         public OpenTranRequestLstView(string pKey = null) {
-            this.DataContext = ViewModelLocator.OpenTranRequestLstView(pKey);
+            this.DataContext = ViewModelLocator.OpenTranRequestLst(pKey);
             InitializeComponent();
         }
     }

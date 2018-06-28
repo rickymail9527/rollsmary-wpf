@@ -267,5 +267,7 @@ namespace RollsMary.Settlement.Service {
         Task<GetChip_ByCompNoRp> GetChip_ByCompNo(GetChip_ByCompNoRt pRt);
 
         Task<GetOutLineSettleItemSetRp> GetOutLineSettleItemSet(GetOutLineSettleItemSetRt pRt);
+
+        Task<GetSettleTranForOpenTranRequestRp> GetSettleTranForOpenTranRequest(GetSettleTranForOpenTranRequestRt pRt);
     }
 }

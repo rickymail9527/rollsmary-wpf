@@ -15,7 +15,7 @@
         <uc:UcBusyCtrl x:Key="BusyCtrl2" />
         <convert:LookupConverter x:Key="LookupConverter" />
         <convert:YesNoToStringConverter x:Key="YesNoToStringConverter" />
-        <convert:ComparisonConverter x:Key="ComparisonConverter" CompareType="Equals" />
+
     </local:BaseCore.Resources>
     <AdornerDecorator>
         <DockPanel>
@@ -71,23 +71,28 @@
                 SelectionMode="Single">
                 <b:ListViewEx.View>
                     <GridView>
-                        <GridViewColumn Header="{x:Static lang:Lang.txtFollowing}">
+                        <GridViewColumn>
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <CheckBox Margin="5,0,0,0" />
+                                        <Button
+                                            Margin="5,0,0,0"
+                                            Command="{Binding Path=DataContext.FollowCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            Content="{x:Static lang:Lang.txtOTRStatus_O}"
+                                            IsEnabled="{Binding wStatus, Converter={convert:ComparisonConverter CompareType='Equals'}, ConverterParameter='P'}" />
                                         <Button
                                             Margin="5,0,0,0"
                                             Command="{Binding Path=DataContext.ConfirmCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
                                             CommandParameter="{Binding}"
                                             Content="{x:Static lang:Lang.btnApprove}"
-                                            IsEnabled="{Binding wStatus, Converter={StaticResource ComparisonConverter}, ConverterParameter='O'}" />
+                                            IsEnabled="{Binding wStatus, Converter={convert:ComparisonConverter CompareType='Contains'}, ConverterParameter='O,P'}" />
                                         <Button
                                             Margin="5,0,0,0"
                                             Command="{Binding Path=DataContext.RejectCommand, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
                                             CommandParameter="{Binding}"
                                             Content="{x:Static lang:Lang.txtReject}"
-                                            IsEnabled="{Binding wStatus, Converter={StaticResource ComparisonConverter}, ConverterParameter='O'}" />
+                                            IsEnabled="{Binding wStatus, Converter={convert:ComparisonConverter CompareType='Contains'}, ConverterParameter='O,P'}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
@@ -101,7 +106,13 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wShowType}" Header="{x:Static lang:Lang.txtChipType}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrency}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OpenTranRequestStatusLst.Options}}" Header="{x:Static lang:Lang.txtStatus}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtStatus}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Foreground="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OpenTranRequestStatusLst.Options}}" Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OpenTranRequestStatusLst.Options}}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wIsIVR, Converter={StaticResource YesNoToStringConverter}}" Header="{x:Static lang:Lang.txtIsIVR}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.global_txtRemark}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.global_txtUpdBy}" />
