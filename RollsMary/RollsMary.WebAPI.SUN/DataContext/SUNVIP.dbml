@@ -324,6 +324,101 @@
       <Column Name="wAgentLst" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNMD_GetVIPLiveOnSiteRollTranList" Method="SUNMD_GetVIPLiveOnSiteRollTranList">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pUsrId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="SUNMD_GetVIPLiveOnSiteRollTranListResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
+      <Column Name="wInTouchStatus" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wInTouchStatusDesc" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wUpdName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollow" Method="SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollow">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pUsrId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollowResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetVIPLiveOnSiteRollTranList_Label" Method="SUNMD_GetVIPLiveOnSiteRollTranList_Label">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pUsrId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="SUNMD_GetVIPLiveOnSiteRollTranList_LabelResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCode" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wDeptCode_CRM" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wLabelTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetVIPRollTranInTouchList" Method="SUNMD_GetVIPRollTranInTouchList">
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="SUNMD_GetVIPRollTranInTouchListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatusName" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetVIPRollTranInTouchList_Identity" Method="SUNMD_GetVIPRollTranInTouchList_Identity">
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="SUNMD_GetVIPRollTranInTouchList_IdentityResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetVIPRollTranInTouchList_Staff" Method="SUNMD_GetVIPRollTranInTouchList_Staff">
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="SUNMD_GetVIPRollTranInTouchList_StaffResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetVIPTouchOption" Method="SUNMD_GetVIPTouchOption">
+    <ElementType Name="SUNMD_GetVIPTouchOptionResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCode" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wParentCode" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="apiSet.SUNVIP_SetTipsTran" Method="SUNVIP_SetTipsTran">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pDtlXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
