@@ -12327,4 +12327,14 @@
       <Column Name="wRelateAccount" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.OP_GetValue_GetSMSOperateTableHis" Method="OP_GetValue_GetSMSOperateTableHis">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="OP_GetValue_GetSMSOperateTableHisResult">
+      <Column Name="wTableName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wKey" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wValueFirst" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wValueSecond" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wValueThird" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

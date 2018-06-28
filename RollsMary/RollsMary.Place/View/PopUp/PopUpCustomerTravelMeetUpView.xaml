@@ -383,7 +383,30 @@
 
                         </StackPanel>
 
+                        <StackPanel
+                            Grid.Row="0"
+                            Grid.Column="5"
+                            Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtMeetUpAgentType}" />
+                                <TextBlock
+                                    Margin="0,0,0,0"
+                                    Style="{StaticResource TextStyle_Label_V2}"
+                                    Text=":" />
+                            </StackPanel>
+                            <ComboBox
+                                Width="150"
+                                Margin="0,3,0,0"
+                                HorizontalAlignment="Left"
+                                DisplayMemberPath="Title"
+                                IsEnabled="True"
+                                ItemsSource="{x:Static opt:AgentGamblersOptLst.Options}"
+                                SelectedIndex="0"
+                                SelectedValue="{Binding MeetUpAgentTypeKey}"
+                                SelectedValuePath="Key"
+                                Style="{StaticResource CRM_Combobox}" />
 
+                        </StackPanel>
 
                     </Grid>
 
@@ -454,7 +477,7 @@
 
                             </Grid.ColumnDefinitions>
 
-                            <StackPanel
+                            <!--<StackPanel
                                 Grid.Row="0"
                                 Grid.Column="0"
                                 Orientation="Vertical">
@@ -477,7 +500,7 @@
                                     SelectedValuePath="Key"
                                     Style="{StaticResource CRM_Combobox}" />
 
-                            </StackPanel>
+                            </StackPanel>-->
 
                             <StackPanel
                                 Grid.Row="1"

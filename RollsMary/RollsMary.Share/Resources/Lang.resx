@@ -27596,7 +27596,7 @@
     <value>餐廳簽單</value>
   </data>
   <data name="txtAu_Sun_Trip" xml:space="preserve">
-    <value>是否連續sun-trip</value>
+    <value>連結SUNTRIP</value>
   </data>
   <data name="txtAu_Yacht" xml:space="preserve">
     <value>遊艇</value>
