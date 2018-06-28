@@ -1,4 +1,13 @@
 ﻿==============================================================================================
+OP#18225, [查數易] [MD復甦 x ?] [不活躍-90日流失x ?] [不活躍流失x ?] 標籤, David, 28/06/2018
+SP:
+util.CalMDAgentLossRecover
+spq.GetAgentLabel
+Table:
+dbo.mAgentLossRecover
+Data:
+dbo.mAgentLabel
+==============================================================================================
 OP#19258, [SUNPEOPLE] 戶口批量管理 修改跟進人後要有[戶口歸屬變動群組]訊息, David, 27/06/2018
 SP:
 spq.GetSMSMDAgentFollowMovementDtl
