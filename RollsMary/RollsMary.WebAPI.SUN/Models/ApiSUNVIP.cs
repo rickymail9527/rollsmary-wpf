@@ -8,6 +8,8 @@ using System.Xml.Linq;
 namespace RollsMary.WebAPI.SUN.Models {
 
     #region Request Models 
+
+    #region TipsTran 水錢RT
     public class SetTipsTranRecordRt {
         [JsonProperty(PropertyName = "rowid")]
         public long? pRowID { get; set; }
@@ -86,10 +88,103 @@ namespace RollsMary.WebAPI.SUN.Models {
         public char pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
     }
 
+    #endregion
+
+    #region AgentContact RT
+
+    public class setVIPRollTranInTouchRecordRt {
+        [JsonProperty(PropertyName = "rowid")]
+        public long? pRowID { get; set; }
+
+        [JsonProperty(PropertyName = "latitude")]
+        public decimal pLatitude { get; set; }
+
+        [JsonProperty(PropertyName = "longitude")]
+        public decimal pLongitude { get; set; }
+
+        [JsonProperty(PropertyName = "publicIP")]
+        public string pPublicIP { get; set; }
+
+        [JsonProperty(PropertyName = "rollTranNo")]
+        public long pRollTranNo { get; set; }
+
+        [JsonProperty(PropertyName = "recordDatetime")]
+        public DateTime pRecordDatetime { get; set; }
+
+        [JsonProperty(PropertyName = "inTouchAgentIdentityList")]
+        public List<InTouchAgentIdentityDataModel> pInTouchAgentIdentityList { get; set; }
+
+        [JsonProperty(PropertyName = "remark")]
+        public string pRemark { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public string pStatus { get; set; } /*PROCESS = 處理中/COMPLETE = 已完成/CANCEL = 已取消*/
+
+        [JsonProperty(PropertyName = "staffList")]
+        public List<StaffLstDataModel> pStaffList { get; set; }
+
+        [JsonProperty(PropertyName = "updUsrId")]
+        public long pUpdUsrId { get; set; }
+
+    }
+
+    public class setVIPServiceRecordRt {
+        [JsonProperty(PropertyName = "rowid")]
+        public long? pRowID { get; set; }
+
+        [JsonProperty(PropertyName = "latitude")]
+        public decimal pLatitude { get; set; }
+
+        [JsonProperty(PropertyName = "longitude")]
+        public decimal pLongitude { get; set; }
+
+        [JsonProperty(PropertyName = "publicIP")]
+        public string pPublicIP { get; set; }
+
+        [JsonProperty(PropertyName = "recordDatetime")]
+        public DateTime pRecordDatetime { get; set; }
+
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public long pAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "inTouchAgentIdentityList")]
+        public List<InTouchAgentIdentityDataModel> pInTouchAgentIdentityList { get; set; }
+
+        [JsonProperty(PropertyName = "inTouchType")]
+        public string pInTouchType { get; set; }
+
+        [JsonProperty(PropertyName = "servicesCategory")]
+        public string pServicesCategory { get; set; } /*category and subCategory 參考附件*/
+
+        [JsonProperty(PropertyName = "servicesSubCategory")]
+        public string pServicesSubCategory { get; set; } /*category and subCategory 參考附件*/
+
+        [JsonProperty(PropertyName = "compNo")]
+        public int pCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "remark")]
+        public string pRemark { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public string pStatus { get; set; } /*PROCESS = 處理中/COMPLETE = 已完成/CANCEL = 已取消*/
+
+        [JsonProperty(PropertyName = "staffList")]
+        public List<StaffLstDataModel> pStaffList { get; set; }
+
+        [JsonProperty(PropertyName = "rollTranNo")]
+        public long pRollTranNo { get; set; } /*rollTranNo 是當sunpeople 是由場面見客系統生成時, 就會填入這個數據*/
+
+        [JsonProperty(PropertyName = "updUsrId")]
+        public long pUpdUsrId { get; set; }
+    }
 
 
 
     #endregion
+
+
+    #endregion
+
 
     #region Response Models
     public class GetTipsOptionListRp : SUNVIPApiResponseBase {
@@ -123,11 +218,25 @@ namespace RollsMary.WebAPI.SUN.Models {
         public List<GetTipsTranFilterDataModel> wResult { get; set; }
     }
 
-        #endregion
+    //
+    public class setVIPRollTranInTouchRecordRp : SUNVIPApiResponseBase {
 
-        #region Data Models
+        [JsonProperty(PropertyName = "result")]
+        public ResultDataModel wResult { get; set; }
+    }
 
-        public class SUNVIPApiResponseBase {
+    public class setVIPServiceRecordRp : SUNVIPApiResponseBase {
+
+        [JsonProperty(PropertyName = "result")]
+        public ResultDataModel wResult { get; set; }
+    }
+
+
+    #endregion
+
+    #region Data Models
+
+    public class SUNVIPApiResponseBase {
         [JsonProperty(PropertyName = "wMsgNo")]
         public int wCode { get; set; }
 
@@ -158,7 +267,6 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class StaffLstDataModel {
         [JsonProperty(PropertyName = "usrId")]
         public long wUsrID { get; set; }
-
     }
 
     public class ResultDataModel {
@@ -264,6 +372,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
 
     }
+
+    public class InTouchAgentIdentityDataModel {
+        [JsonProperty(PropertyName = "inTouchAgentIdentity")]
+        public string pInTouchAgentIdentity { get; set; }
+    }
+
 
     #endregion
 

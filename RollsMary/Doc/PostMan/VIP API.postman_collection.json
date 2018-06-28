@@ -134,6 +134,37 @@
 			"response": []
 		},
 		{
+			"name": "1.2 SetTipsTran Test Case 3 - input null value",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"rowid\": 99000000010032,  /*null 為 new record, not null 情況是update原有record*/\r\n\t\"location\": null,\r\n\t\"agentList\": [],\r\n\t\"staffList\": [],\r\n\t\"currencyCode\": null,\r\n\t\"amount\": null,\r\n\t\"paymentMethod\": null,\r\n\t\"managerRemark\": null,\r\n\t\"managerUsrId\": null,\r\n\t\"updUsrId\": null,\r\n\t\"status\": null\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/SetTipsTran",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"SetTipsTran"
+					]
+				},
+				"description": "Test update record with null value"
+			},
+			"response": []
+		},
+		{
 			"name": "1.3 SetTipsTran_AfterDeposit Sample",
 			"request": {
 				"method": "POST",
@@ -177,6 +208,37 @@
 				"body": {
 					"mode": "raw",
 					"raw": "{\r\n\t\"rowid\": 0,\r\n\t\"refInvoiceNo\": \"#1234567\",\r\n\t\"refCurrencyCode\": \"HKD\",\r\n\t\"refAmount\": 4854,\r\n\t\"depositorRemark\": \"5000MOP水錢, 節算後為 4854HKD\",\r\n\t\"depositorUsrId\": 1000000244,\r\n\t\"updUsrId\": 1000000244,\r\n\t\"status\": \"C\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/SetTipsTran_AfterDeposit",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"SetTipsTran_AfterDeposit"
+					]
+				},
+				"description": "No Row ID"
+			},
+			"response": []
+		},
+		{
+			"name": "1.3 SetTipsTran_AfterDeposit Test Case 2 - input null value",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"rowid\": 0,\r\n\t\"refInvoiceNo\": null,\r\n\t\"refCurrencyCode\": null,\r\n\t\"refAmount\": null,\r\n\t\"depositorRemark\": null,\r\n\t\"depositorUsrId\": null,\r\n\t\"updUsrId\": null,\r\n\t\"status\": null\r\n}\r\n"
 				},
 				"url": {
 					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/SetTipsTran_AfterDeposit",
@@ -285,6 +347,99 @@
 					]
 				},
 				"description": "From Date and To Date not in range"
+			},
+			"response": []
+		},
+		{
+			"name": "1.4 GetTipsTranFilter Test Case 3 - input null value",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"usrId\": null, \r\n\t\"fromDate\": null, \r\n\t\"toDate\": null,  \r\n\t\"status\": null\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/GetTipsTranFilter",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"GetTipsTranFilter"
+					]
+				},
+				"description": "From Date and To Date not in range"
+			},
+			"response": []
+		},
+		{
+			"name": "1.5 setVIPRollTranInTouchRecord 新建/修改在場接觸記錄",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"rowid\": 99000000010101,\r\n\t\"latitude\": \"1234.5555555\",\r\n\t\"longitude\": \"1234.666666\",\r\n\t\"publicIP\": \"202.1.1.5\",\r\n\t\"rollTranNo\": \"10000000010114\",\r\n\t\"recordDatetime\":\"2018-06-12 12:00:00\",\r\n\t\"inTouchAgentIdentityList\": [{\r\n\t\t\"inTouchAgentIdentity\": \"AUTH\" \r\n\t\t}, {\r\n\t\t\"inTouchAgentIdentity\": \"BOSS\" \r\n\t}],\r\n\t\"remark\": \"問候左幕老兩句\",\r\n\t\"status\": \"NOT_TOUCHED\", /*NOT_TOUCHED = 未接觸, TOUCHED = 已接觸, DONTDISTURB = 不便打擾, LEFT = 已離場*/\r\n\t\"staffList\": [{\r\n\t\t\"usrId\": 1000000234\r\n\t\t}, {\r\n\t\t\"usrId\": 1000000244\r\n\t}],\r\n\t\"updUsrId\": 1000000234\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/setVIPRollTranInTouchRecord",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"setVIPRollTranInTouchRecord"
+					]
+				},
+				"description": "GetTipsOptionList"
+			},
+			"response": []
+		},
+		{
+			"name": "1.6 setVIPServiceRecord 新增/修改服務項目記錄",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"rowid\": 99000000010005, /*if rowid = null 就代表是create新記錄, 有填的情況下是要update 記錄*/\r\n\t\"latitude\": \"1234.8888888\",\r\n\t\"longitude\": \"1234.8888888\",\r\n\t\"publicIP\": \"202.1.1.1\",\r\n\t\"recordDatetime\":\"2018-06-12 12:00:00\",\r\n\t\"agentCodeIn\": \"1000010180\",\r\n\t\"inTouchAgentIdentityList\": [{\r\n\t\t\"inTouchAgentIdentity\": \"AUTH\" \r\n\t\t}, {\r\n\t\t\"inTouchAgentIdentity\": \"BOSS\" \r\n\t\t}],\r\n\t\"inTouchType\": \"ONSITE/PHONE/...\",\r\n\t\"servicesCategory\": \"category\", /*category and subCategory 參考附件*/\r\n\t\"servicesSubCategory\": \"subCategory\",\r\n\t\"compNo\": 10,\r\n\t\"remark\": \"問候左幕老兩句\",\r\n\t\"status\": \"PROCESS\", /*PROCESS = 處理中/COMPLETE = 已完成/CANCEL = 已取消*/\r\n\t\"staffList\": [{\r\n\t\t\"usrId\": 1000000234\r\n\t}, {\r\n\t\t\"usrId\": 1000000244\r\n\t}],\r\n\t\"rollTranNo\": \"10000000010113\", /*rollTranNo 是當sunpeople 是由場面見客系統生成時, 就會填入這個數據*/\r\n\t\"updUsrId\": 1000000234\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/setVIPServiceRecord",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"setVIPServiceRecord"
+					]
+				},
+				"description": "GetTipsOptionList"
 			},
 			"response": []
 		}
