@@ -4704,6 +4704,9 @@ namespace CRM.Inventory.InventoryService {
         private string wPaymentMethodField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wPickupDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRecipientAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5008,6 +5011,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((object.ReferenceEquals(this.wPaymentMethodField, value) != true)) {
                     this.wPaymentMethodField = value;
                     this.RaisePropertyChanged("wPaymentMethod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wPickupDt {
+            get {
+                return this.wPickupDtField;
+            }
+            set {
+                if ((this.wPickupDtField.Equals(value) != true)) {
+                    this.wPickupDtField = value;
+                    this.RaisePropertyChanged("wPickupDt");
                 }
             }
         }
@@ -14485,6 +14501,9 @@ namespace CRM.Inventory.InventoryService {
         private string wPaymentMethodField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wPickupDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRecipientAgentCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -14720,6 +14739,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((object.ReferenceEquals(this.wPaymentMethodField, value) != true)) {
                     this.wPaymentMethodField = value;
                     this.RaisePropertyChanged("wPaymentMethod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wPickupDt {
+            get {
+                return this.wPickupDtField;
+            }
+            set {
+                if ((this.wPickupDtField.Equals(value) != true)) {
+                    this.wPickupDtField = value;
+                    this.RaisePropertyChanged("wPickupDt");
                 }
             }
         }

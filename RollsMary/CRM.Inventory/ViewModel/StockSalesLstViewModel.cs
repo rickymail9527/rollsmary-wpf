@@ -343,7 +343,6 @@ namespace CRM.Inventory.ViewModel {
                     StockSalesLst = new ObservableCollection<GetStockSalesLstResult>(list);
                     StockSalesLst.Foreach(fe => {
                         fe.wIsAllowDel = ((fe.wStatus != 'A' || fe.wSalesStatus == "COMPLETE" || !WarehouseAllLst.Where(q => q.Key == fe.wOutWarehouseRid.ToString()).Any()) ? false : true);
-                        fe.wPickupDt = fe.wSalesStatus == "COMPLETE" || fe.wSalesStatus == "REFUND" ? fe.wSalesDt.ToString("yyyy-MM-dd") : null;
                     });
 
                     __UcPagerVM.RecordCount = StockSalesLst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
