@@ -173,6 +173,10 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "updUsrId")]
         public long pUpdUsrId { get; set; }
+
+        [JsonProperty(PropertyName = "isCrossborder")]
+        public char pIsCrossborder { get; set; }
+
     }
 
 
@@ -299,6 +303,11 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class ResultDataModel {
         [JsonProperty(PropertyName = "rowid")]
         public long wRowid { get; set; }
+    }
+
+    public class InTouchAgentIdentityDataModel {
+        [JsonProperty(PropertyName = "inTouchAgentIdentity")]
+        public string pInTouchAgentIdentity { get; set; }
     }
 
     public class AgentLstFilterDataModel {

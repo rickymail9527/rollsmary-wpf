@@ -65,7 +65,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
-        //1.2 SetTipsTran 建立/修改水錢單記錄
+        //1.2 SetTipsTran 建立/修改水錢單記錄 ([apiSet].[SUNVIP_SetTipsTran] )
         [HttpPost]
         public JsonResult<SetTipsTranRecordRp> SetTipsTran([FromBody]SetTipsTranRecordRt pRt) {
             SetTipsTranRecordRp _rp = new SetTipsTranRecordRp();
@@ -89,12 +89,38 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             int? errorCode = 0;
             string errorMsg = "";
 
-            SetTipsTranResult _rtn_TipsTran = null;
-            SetTipsTranDtlResult _rtn_TipsTranDtl = null;
+            //SetTipsTranResult _rtn_TipsTran = null;
+            //SetTipsTranDtlResult _rtn_TipsTranDtl = null;
+
             XElement pXML = null;
+            XElement pXMLStaffAgentLst = null;
+
             string _pXMLStr = "";
             char InsertUpdate_Mode = 'I';
-            List<GetTipsTranResult> TipsTranLst = new List<GetTipsTranResult>();
+
+            GetTipsTranResult TipsTran = new GetTipsTranResult() {
+                RowID = pRt.pRowID ?? 0,
+                wRegion = pRt.pLocation,
+                wCompNo = 0, //no use empty
+                wCageCodeIn = "", //no use empty
+                wDate = DateTime.Now,
+                wShift = ' ', //no use empty
+                wCurDateTime = DateTime.Now,
+                wCrtBy = pRt.pManagerUsrId,
+                wCurrCode_Org = pRt.pCurrencyCode,
+                wAmount_Org = pRt.pAmount,
+                wPayMethod = pRt.pPaymentMethod,
+                wRemark_Org = pRt.pManagerRemark,
+                wRefNo = string.Empty,
+                wCurrCode = string.Empty,
+                wAmount = 0,
+                wRemark = string.Empty,
+                wTranDateTime = null,
+                wTranBy = null,
+                wUpdBy = pRt.pUpdUsrId,
+                wUpdDt = DateTime.Now,
+                wStatus = pRt.pStatus
+            };
 
             //agentList
             List<GetTipsTranDtlResult> AgentList = new List<GetTipsTranDtlResult>();
@@ -103,11 +129,22 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
                         RowID = 0,
                         wType = "AGENT",
-                        wAgentCodeIn = AgentCodeIn.wAgentCodeIn.ToString(),
+                        wAgentCodeIn = AgentCodeIn.wAgentCodeIn.ToString()
                     };
                     AgentList.Add(TipsTranDtl);
                 }
             }
+
+            if (AgentList.Count == 0) {
+                GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
+                    RowID = -1,
+                    wType = "AGENT",
+                    wAgentCodeIn = ""
+                };
+                AgentList.Add(TipsTranDtl);
+            }
+
+
 
             //Staff List
             List<GetTipsTranDtlResult> StaffList = new List<GetTipsTranDtlResult>();
@@ -122,151 +159,43 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
             }
 
+            if (StaffList.Count == 0) {
+                GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
+                    RowID = -1,
+                    wType = "STAFF",
+                    wUsrRID = 0
+                };
+                StaffList.Add(TipsTranDtl);
+            }
+
+
+
+            if (pRt.pRowID != null) InsertUpdate_Mode = 'U';
 
             try {
-                using (TransactionScope trans = new TransactionScope()) {
-                    using (var _dc = new SUNVIPDataContext(__cs_API)) {
-                        if (pRt.pRowID != null) {
-                            //update
-                            InsertUpdate_Mode = 'U';
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    List<GetTipsTranResult> TipsTranLst = new List<GetTipsTranResult>();
+                    TipsTranLst.Add(TipsTran);
+                    _pXMLStr = Transform.ToXML(TipsTranLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
 
-                            //update data
-                            GetTipsTranResult TipsTran = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'C').FirstOrDefault();
-                            if (TipsTran == null) TipsTran = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'O').FirstOrDefault();
-
-                            if (TipsTran == null) {
-                                _rp.wCode = 999;
-                                _rp.wSuccess = false;
-                                _rp.wMessage = "Row ID not found";
-                                return Json(_rp);
-                            }
+                    List<GetTipsTranDtlResult> TipsTranStaffAgentLst = new List<GetTipsTranDtlResult>();
+                    TipsTranStaffAgentLst.AddRange(AgentList);
+                    TipsTranStaffAgentLst.AddRange(StaffList);
+                    _pXMLStr = Transform.ToXML(TipsTranStaffAgentLst).InnerXml;
+                    pXMLStaffAgentLst = XElement.Parse(_pXMLStr);
 
 
-                            TipsTran.wRegion = pRt.pLocation;
-                            TipsTran.wCurrCode_Org = pRt.pCurrencyCode;
-                            TipsTran.wAmount_Org = pRt.pAmount;
-                            TipsTran.wPayMethod = pRt.pPaymentMethod;
-                            TipsTran.wRemark_Org = pRt.pManagerRemark;
-                            TipsTran.wUpdBy = pRt.pUpdUsrId;
-                            TipsTran.wUpdDt = DateTime.Now;
-                            TipsTran.wStatus = pRt.pStatus;
+                    SUNVIP_SetTipsTranResult result = _dc.SUNVIP_SetTipsTran(pXML, pXMLStaffAgentLst, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
 
-                            //Update TipsTran table
-                            TipsTranLst.Add(TipsTran);
-                            _pXMLStr = Transform.ToXML(TipsTranLst).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            _rtn_TipsTran = _dc.SetTipsTran(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
-                            if (errorCode != 0) throw new Exception(errorMsg);
+                    if (errorCode != 0) throw new Exception(errorMsg);
+                    _rp.wResult.wRowid = result.RowID.GetValueOrDefault();
 
-                            //Update TipsTranDtl table -  Agent
-                            if (AgentList != null) {
-                                if (AgentList.Count > 0) {
-                                    foreach (GetTipsTranDtlResult agent in AgentList) {
-                                        agent.wTipsTranRowID = pRt.pRowID;
-                                    }
-                                    _pXMLStr = Transform.ToXML(AgentList).InnerXml;
-                                    pXML = XElement.Parse(_pXMLStr);
-                                    _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
-                                } else {
-                                    //clear agent list
-                                    AgentList.Add(new GetTipsTranDtlResult() {
-                                        wTipsTranRowID = pRt.pRowID
-                                    });
-                                    _pXMLStr = Transform.ToXML(AgentList).InnerXml;
-                                    pXML = XElement.Parse(_pXMLStr);
-                                    _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, 'D', ref errorCode, ref errorMsg).FirstOrDefault();
-                                }
-                                if (errorCode != 0) throw new Exception(errorMsg);
-                            }
-
-                            //Update TipsTranDtl table -  Staff
-                            if (StaffList != null) {
-                                if (StaffList.Count > 0) {
-                                    foreach (GetTipsTranDtlResult staff in StaffList) {
-                                        staff.wTipsTranRowID = pRt.pRowID;
-                                    }
-                                    _pXMLStr = Transform.ToXML(StaffList).InnerXml;
-                                    pXML = XElement.Parse(_pXMLStr);
-                                    _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
-                                } else {
-                                    StaffList.Add(new GetTipsTranDtlResult() {
-                                        wTipsTranRowID = pRt.pRowID
-                                    });
-                                    _pXMLStr = Transform.ToXML(StaffList).InnerXml;
-                                    pXML = XElement.Parse(_pXMLStr);
-                                    _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, 'D', ref errorCode, ref errorMsg).FirstOrDefault();
-                                }
-                                if (errorCode != 0) throw new Exception(errorMsg);
-                            }
-                            _rp.wResult.wRowid = _rtn_TipsTran.RowID.GetValueOrDefault();
-                            trans.Complete();
-
-                        } else {
-                            //insert
-                            InsertUpdate_Mode = 'I';
-
-                            //insert data
-                            GetTipsTranResult TipsTran = new GetTipsTranResult() {
-                                RowID = 0,
-                                wRegion = pRt.pLocation,
-                                wCompNo = 0, //no use empty
-                                wCageCodeIn = "", //no use empty
-                                wDate = DateTime.Now,
-                                wShift = ' ', //no use empty
-                                wCurDateTime = DateTime.Now,
-                                wCrtBy = pRt.pManagerUsrId,
-                                wCurrCode_Org = pRt.pCurrencyCode,
-                                wAmount_Org = pRt.pAmount,
-                                wPayMethod = pRt.pPaymentMethod,
-                                wRemark_Org = pRt.pManagerRemark,
-                                wRefNo = string.Empty,
-                                wCurrCode = string.Empty,
-                                wAmount = 0,
-                                wRemark = string.Empty,
-                                wTranDateTime = null,
-                                wTranBy = null,
-                                wUpdBy = pRt.pUpdUsrId,
-                                wUpdDt = DateTime.Now,
-                                wStatus = pRt.pStatus
-                            };
-
-                            //insert TipsTran table
-                            TipsTranLst.Add(TipsTran);
-                            _pXMLStr = Transform.ToXML(TipsTranLst).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            _rtn_TipsTran = _dc.SetTipsTran(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
-                            if (errorCode != 0) throw new Exception(errorMsg);
-
-                            //agentList
-                            if (AgentList != null) {
-                                foreach (GetTipsTranDtlResult agent in AgentList) {
-                                    agent.wTipsTranRowID = _rtn_TipsTran.RowID;
-                                }
-                                _pXMLStr = Transform.ToXML(AgentList).InnerXml;
-                                pXML = XElement.Parse(_pXMLStr);
-                                _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
-                                if (errorCode != 0) throw new Exception(errorMsg);
-                            }
-
-                            //Staff List
-                            if (StaffList != null) {
-                                foreach (GetTipsTranDtlResult staff in StaffList) {
-                                    staff.wTipsTranRowID = _rtn_TipsTran.RowID;
-                                }
-                                _pXMLStr = Transform.ToXML(StaffList).InnerXml;
-                                pXML = XElement.Parse(_pXMLStr);
-                                _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
-                                if (errorCode != 0) throw new Exception(errorMsg);
-                            }
-
-                            _rp.wResult.wRowid = _rtn_TipsTran.RowID.GetValueOrDefault();
-                            trans.Complete();
-                        }
-                    }
-                    _rp.wCode = 0;
-                    _rp.wSuccess = true;
-                    _rp.wMessage = "";
                 }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
             } catch (Exception e) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
@@ -637,9 +566,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         [HttpPost]
         public JsonResult<GetVIPRollTranInTouchListRp> GetVIPRollTranInTouchList(GetVIPRollTranInTouchListRt pRt) {
-
-
-
             GetVIPRollTranInTouchListRp _rp = new GetVIPRollTranInTouchListRp();
             List<GetVIPRollTranInTouchListModel> _Model = new List<GetVIPRollTranInTouchListModel>();
 
@@ -935,6 +861,278 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return Json(_rp);
         }
+
+
+
+
+        public char InTouchStatusConverter(string status) {
+            Dictionary<string, char> status_dict = new Dictionary<string, char>();
+            status_dict.Add("NOT_TOUCHED", 'N'); //未接觸
+            status_dict.Add("TOUCHED", 'T'); //已接觸
+            status_dict.Add("DONTDISTURB", 'D'); //不便打擾
+            status_dict.Add("LEFT", 'L'); //已離場
+
+            if (status_dict.ContainsKey(status)) {
+                return status_dict[status];
+            } else return ' ';
+        }
+
+
+        //1.5 setVIPRollTranInTouchRecord 新建/修改在場接觸記錄
+        [HttpPost]
+        public JsonResult<setVIPRollTranInTouchRecordRp> setVIPRollTranInTouchRecord([FromBody]setVIPRollTranInTouchRecordRt pRt) {
+            setVIPRollTranInTouchRecordRp _rp = new setVIPRollTranInTouchRecordRp();
+            _rp.wResult = new ResultDataModel();
+
+            XElement pXML = null;
+            XElement pStaffXML = null;
+            XElement pAgentXML = null;
+
+            string _pXMLStr = "";
+            char InsertUpdate_Mode = 'I';
+            int? errorCode = 0;
+            string errorMsg = "";
+
+
+            if (pRt.pLatitude == 0 || pRt.pLongitude == 0 || pRt.pPublicIP == null || pRt.pRollTranNo == 0 || pRt.pRecordDatetime == DateTime.MinValue ||
+                pRt.pInTouchAgentIdentityList == null || pRt.pRemark == null || pRt.pStatus == null || pRt.pStaffList == null || pRt.pUpdUsrId == 0) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = "Please fill in the required fields";
+                return Json(_rp);
+            }
+
+            GetVIPRollTranInTouchResult InTouchData = new GetVIPRollTranInTouchResult() {
+                RowID = pRt.pRowID ?? 0,
+                wLatitude = pRt.pLatitude,
+                wLongitude = pRt.pLongitude,
+                wPublicIP = pRt.pPublicIP,
+                wRollTranNo = pRt.pRollTranNo.ToString(),
+                // wSeq = pRt.seq
+                wCurDateTime = pRt.pRecordDatetime,
+                wRemark = pRt.pRemark,
+                wStatus = InTouchStatusConverter(pRt.pStatus),
+                wUpdDt = pRt.pRecordDatetime,
+                wUpdBy = pRt.pUpdUsrId
+            };
+
+            if (pRt.pRowID != null) InsertUpdate_Mode = 'U';
+
+            //handle agent list
+            List<GetVIPInTouchAgentIdentityResult> AgentLst = new List<GetVIPInTouchAgentIdentityResult>();
+            foreach (InTouchAgentIdentityDataModel agent in pRt.pInTouchAgentIdentityList) {
+                GetVIPInTouchAgentIdentityResult AgentData = new GetVIPInTouchAgentIdentityResult() {
+                    RowID = 0, //can be ignore
+                    wTableRid = 0, //can be ignore
+                    wTableName = "eVIPRollTranInTouch",
+                    wAuthIdentity = agent.pInTouchAgentIdentity
+                };
+                AgentLst.Add(AgentData);
+            }
+
+            if (AgentLst.Count == 0) {
+                GetVIPInTouchAgentIdentityResult AgentData = new GetVIPInTouchAgentIdentityResult() {
+                    RowID = -1, //can be ignore
+                    wTableRid = 0, //can be ignore
+                    wTableName = "eVIPRollTranInTouch",
+                    wAuthIdentity = ""
+                };
+                AgentLst.Add(AgentData);
+            }
+
+
+            //handle staff lst
+            List<GetVIPServiceStaffResult> StaffLst = new List<GetVIPServiceStaffResult>();
+            foreach (StaffLstDataModel Staff in pRt.pStaffList) {
+                GetVIPServiceStaffResult StaffData = new GetVIPServiceStaffResult() {
+                    RowID = 0, //can be ignore
+                    wTableRid = 0, //can be ignore
+                    wTableName = "eVIPRollTranInTouch",
+                    wUsrRID = Staff.wUsrID
+                };
+                StaffLst.Add(StaffData);
+            }
+
+            if (StaffLst.Count == 0) {
+                GetVIPServiceStaffResult StaffData = new GetVIPServiceStaffResult() {
+                    RowID = -1,
+                    wTableRid = 0,
+                    wTableName = "eVIPRollTranInTouch",
+                    wUsrRID = 0
+                };
+                StaffLst.Add(StaffData);
+            }
+
+
+            try {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+
+                    List<GetVIPRollTranInTouchResult> InTouchLst = new List<GetVIPRollTranInTouchResult>();
+                    InTouchLst.Add(InTouchData);
+
+                    _pXMLStr = Transform.ToXML(InTouchLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+
+
+                    _pXMLStr = Transform.ToXML(AgentLst).InnerXml;
+                    pAgentXML = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(StaffLst).InnerXml;
+                    pStaffXML = XElement.Parse(_pXMLStr);
+
+
+                    SUNVIP_SetVIPRollTranInTouchRecordResult result = _dc.SUNVIP_SetVIPRollTranInTouchRecord(pXML, pAgentXML, pStaffXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                    if (errorCode != 0) throw new Exception(errorMsg);
+                    _rp.wResult.wRowid = result.RowID.GetValueOrDefault();
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+            return Json(_rp);
+        }
+
+        public char ServiceStatusConverter(string status) {
+            Dictionary<string, char> status_dict = new Dictionary<string, char>();
+            status_dict.Add("PROCESS", 'P'); //處理中
+            status_dict.Add("COMPLETE", 'C'); //已完成
+            status_dict.Add("CANCEL", 'D'); //已取消
+
+            if (status_dict.ContainsKey(status)) {
+                return status_dict[status];
+            } else return ' ';
+        }
+
+        //1.6 setVIPServiceRecord 新增/修改服務項目記錄
+        [HttpPost]
+        public JsonResult<setVIPServiceRecordRp> setVIPServiceRecord([FromBody]setVIPServiceRecordRt pRt) {
+            setVIPServiceRecordRp _rp = new setVIPServiceRecordRp();
+            _rp.wResult = new ResultDataModel();
+
+            XElement pXML = null;
+            XElement pStaffXML = null;
+            XElement pAgentXML = null;
+            string _pXMLStr = "";
+            char InsertUpdate_Mode = 'I';
+            int? errorCode = 0;
+            string errorMsg = "";
+
+            if (pRt.pLatitude == 0 || pRt.pLongitude == 0 || pRt.pPublicIP == null || pRt.pRollTranNo == 0 || pRt.pRecordDatetime == DateTime.MinValue ||
+                pRt.pAgentCodeIn == 0 || pRt.pInTouchAgentIdentityList == null ||
+                pRt.pInTouchType == null || pRt.pServicesCategory == null || pRt.pServicesSubCategory == null || pRt.pCompNo == 0 ||
+                pRt.pRemark == null || pRt.pStatus == null || pRt.pStaffList == null || pRt.pRollTranNo == 0 || pRt.pUpdUsrId == 0) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = "Please fill in the required fields";
+                return Json(_rp);
+            }
+
+            GetVIPServiceResult VIPServiceData = new GetVIPServiceResult() {
+                RowID = pRt.pRowID ?? 0,
+                wCompNo = pRt.pCompNo,
+                wLatitude = pRt.pLatitude,
+                wLongitude = pRt.pLongitude,
+                wPublicIP = pRt.pPublicIP,
+                wAgentCodeIn = pRt.pAgentCodeIn.ToString(),
+                wInTouchType = pRt.pInTouchType,
+                wServiceCategory = pRt.pServicesCategory,
+                wServiceSubCategory = pRt.pServicesSubCategory,
+                wRollTranNo = pRt.pRollTranNo.ToString(),
+                wCurDateTime = pRt.pRecordDatetime,
+                wRemark = pRt.pRemark,
+                wStatus = ServiceStatusConverter(pRt.pStatus),
+                wUpdDt = pRt.pRecordDatetime,
+                wUpdBy = pRt.pUpdUsrId,
+                wIsCrossborder = pRt.pIsCrossborder
+            };
+
+            if (pRt.pRowID != null) InsertUpdate_Mode = 'U';
+
+            //handle agent list
+            List<GetVIPInTouchAgentIdentityResult> AgentLst = new List<GetVIPInTouchAgentIdentityResult>();
+            foreach (InTouchAgentIdentityDataModel agent in pRt.pInTouchAgentIdentityList) {
+                GetVIPInTouchAgentIdentityResult AgentData = new GetVIPInTouchAgentIdentityResult() {
+                    RowID = 0, //can be ignore
+                    wTableRid = 0, //can be ignore
+                    wTableName = "eVIPService",
+                    wAuthIdentity = agent.pInTouchAgentIdentity
+                };
+                AgentLst.Add(AgentData);
+            }
+
+            if (AgentLst.Count == 0) {
+                //dummy record for removing existing data
+                GetVIPInTouchAgentIdentityResult AgentData = new GetVIPInTouchAgentIdentityResult() {
+                    RowID = -1,
+                    wTableRid = 0,
+                    wTableName = "eVIPService",
+                    wAuthIdentity = ""
+                };
+                AgentLst.Add(AgentData);
+            }
+
+            //handle staff list
+            List<GetVIPServiceStaffResult> StaffLst = new List<GetVIPServiceStaffResult>();
+            foreach (StaffLstDataModel Staff in pRt.pStaffList) {
+                GetVIPServiceStaffResult StaffData = new GetVIPServiceStaffResult() {
+                    RowID = 0, //can be ignore
+                    wTableRid = 0, //can be ignore
+                    wTableName = "eVIPService",
+                    wUsrRID = Staff.wUsrID
+                };
+                StaffLst.Add(StaffData);
+            }
+
+            if (StaffLst.Count == 0) {
+                //dummy record for removing existing data
+                GetVIPServiceStaffResult StaffData = new GetVIPServiceStaffResult() {
+                    RowID = -1,
+                    wTableRid = 0,
+                    wTableName = "eVIPService",
+                    wUsrRID = 0
+                };
+                StaffLst.Add(StaffData);
+            }
+
+            try {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+
+                    List<GetVIPServiceResult> VIPServiceLst = new List<GetVIPServiceResult>();
+                    VIPServiceLst.Add(VIPServiceData);
+
+                    _pXMLStr = Transform.ToXML(VIPServiceLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(AgentLst).InnerXml;
+                    pAgentXML = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(StaffLst).InnerXml;
+                    pStaffXML = XElement.Parse(_pXMLStr);
+
+                    SUNVIP_SetVIPServiceRecordResult result = _dc.SUNVIP_SetVIPServiceRecord(pXML, pAgentXML, pStaffXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                    if (errorCode != 0) throw new Exception(errorMsg);
+                    _rp.wResult.wRowid = result.RowID.GetValueOrDefault();
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+            return Json(_rp);
+
+        }
+
+
 
     }
 
