@@ -86,8 +86,9 @@ namespace SPTest {
             DataTrigger _trgF = new DataTrigger() { Binding = new Binding("wStatus"), Value = "F" };
             DataTrigger _trgS = new DataTrigger() { Binding = new Binding("wStatus"), Value = "S" };
             Style _style = new Style(typeof(ListViewItem));
-            StackPanel _stackPanel = new StackPanel();
+            DockPanel _dockPanel = new DockPanel();
             StackPanel _innerSPanel = new StackPanel() { Orientation = Orientation.Horizontal };
+            TabItem _item;
 
             if (!pIsOneByOne) {
                 _hdrFactory.SetValue(StackPanel.OrientationProperty, Orientation.Horizontal);
@@ -125,8 +126,8 @@ namespace SPTest {
                 _style.Triggers.Add(_trgS);
 
                 _itemListView = new ListView() {
-                    MaxHeight = 500,
                     View = _gdView,
+                    MaxHeight = System.Windows.SystemParameters.PrimaryScreenHeight,
                     Margin = new Thickness(0, 5, 0, 0),
                     ItemsSource = UpdateDataDict[pTableName],
                     ItemContainerStyle = _style
@@ -138,13 +139,20 @@ namespace SPTest {
                 _innerSPanel.Children.Add(new TextBlock() { Text = "Export Case As ", Margin = new Thickness(5, 0, 0, 0), Width = 100 });
                 _innerSPanel.Children.Add(_exportCaseTextBox);
 
-                _stackPanel.Children.Add(_innerSPanel);
-                _stackPanel.Children.Add(_itemListView);
+                _innerSPanel.SetValue(DockPanel.DockProperty, Dock.Top);
+                _itemListView.SetValue(DockPanel.DockProperty, Dock.Top);
 
-                tab_control_run.Items.Add(new TabItem() {
-                    Content = _stackPanel,
+                _dockPanel.Children.Add(_innerSPanel);
+                _dockPanel.Children.Add(_itemListView);
+
+                _item = new TabItem() {
+                    Content = _dockPanel,
                     Header = pTableName
-                });
+                };
+
+                tab_control_run.Items.Add(_item);
+                tab_control_run.SelectedItem = _item;
+                _item.Focus();
 
                 this.RegisterName(_tag + "_expl", _exportListTextBox);
                 this.RegisterName(_tag + "_expc", _exportCaseTextBox);
@@ -183,7 +191,30 @@ namespace SPTest {
                 return;
             }
 
-            CompareTableResult.ItemsSource = CompareTest(table1_in_compare.Text, table2_in_compare.Text, sp_name_in_compare.Text);
+            if (tsd_symbol.SelectionBoxItem.ToString() != "" &&
+                tsd_symbol.SelectionBoxItem.ToString() != "<=" &&
+                tsd_symbol.SelectionBoxItem.ToString() != "<" &&
+                tsd_symbol.SelectionBoxItem.ToString() != "=" &&
+                tsd_symbol.SelectionBoxItem.ToString() != ">" &&
+                tsd_symbol.SelectionBoxItem.ToString() != ">=") {
+                MessageBox.Show("Please input correct Time Spent Diff symbol.");
+                return;
+            }
+
+            int _timeSpentDiffValue;
+            if (!int.TryParse(tsd_value.Text, out _timeSpentDiffValue)) {
+                MessageBox.Show("Please input correct Time Spent Diff value.");
+                return;
+            }
+
+            if (same_response.SelectionBoxItem.ToString() != "" &&
+                same_response.SelectionBoxItem.ToString() != "Y" &&
+                same_response.SelectionBoxItem.ToString() != "N") {
+                MessageBox.Show("Please input correct Same Response value.");
+                return;
+            }
+
+            CompareTableResult.ItemsSource = CompareTest(table1_in_compare.Text, table2_in_compare.Text, sp_name_in_compare.Text, tsd_symbol.SelectionBoxItem.ToString(), _timeSpentDiffValue, same_response.SelectionBoxItem.ToString());
         }
 
         private void Delete_List_Click(object sender, KeyEventArgs e) {
@@ -1109,7 +1140,7 @@ namespace SPTest {
             }
         }
 
-        public List<CompareTestModel> CompareTest(string pTable1, string pTable2, string pSPName) {
+        public List<CompareTestModel> CompareTest(string pTable1, string pTable2, string pSPName, string pTimeSpentDiffSymbol, int pTimeSpentDiffValue, string pSameResponse) {
             List<CompareTestModel> _rtn = new List<CompareTestModel>();
 
             try {
@@ -1120,7 +1151,11 @@ namespace SPTest {
                     cmd.Parameters.AddWithValue("@pNewResultTable", pTable2);
                     cmd.Parameters.AddWithValue("@pCurrentResultTable", pTable1);
                     cmd.Parameters.AddWithValue("@pSPName", pSPName);
+                    cmd.Parameters.AddWithValue("@pTimeSpentDiffSymbol", pTimeSpentDiffSymbol);
+                    cmd.Parameters.AddWithValue("@pTimeSpentDiffValue", pTimeSpentDiffValue);
+                    cmd.Parameters.AddWithValue("@pSameResponse", pSameResponse);
                     cmd.Parameters.AddWithValue("@pWithNoParams", string.Empty);
+
 
                     var reader = cmd.ExecuteReader();
 

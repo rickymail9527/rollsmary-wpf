@@ -8,6 +8,7 @@
     Title="SP Test"
     Width="1500"
     Height="800"
+    WindowState="Maximized"
     mc:Ignorable="d">
     <Grid>
         <TabControl>
@@ -376,6 +377,33 @@
                             x:Name="sp_name_in_compare"
                             Width="150"
                             Text="" />
+
+                        <TextBlock
+                            Width="150"
+                            Margin="5,0"
+                            Text="Time Spent Diff (In Sec.)" />
+                        <ComboBox x:Name="tsd_symbol" SelectedIndex="0">
+                            <ComboBoxItem Content="" IsSelected="True" />
+                            <ComboBoxItem Content="&lt;" />
+                            <ComboBoxItem Content="&lt;=" />
+                            <ComboBoxItem Content="=" />
+                            <ComboBoxItem Content="&gt;" />
+                            <ComboBoxItem Content="&gt;=" />
+                        </ComboBox>
+                        <TextBox
+                            x:Name="tsd_value"
+                            Width="150"
+                            Text="0" />
+
+                        <TextBlock
+                            Width="100"
+                            Margin="5,0"
+                            Text="Same Response" />
+                        <ComboBox x:Name="same_response">
+                            <ComboBoxItem Content="" IsSelected="True" />
+                            <ComboBoxItem Content="Y" />
+                            <ComboBoxItem Content="N" />
+                        </ComboBox>
                     </StackPanel>
 
                     <StackPanel
@@ -414,7 +442,6 @@
                     <StackPanel>
                         <ListView
                             x:Name="CompareTableResult"
-                            MaxHeight="700"
                             ScrollViewer.CanContentScroll="True"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                             ScrollViewer.VerticalScrollBarVisibility="Auto">
@@ -463,6 +490,14 @@
                                         Header="wSPName" />
                                     <GridViewColumn
                                         Width="150"
+                                        DisplayMemberBinding="{Binding wTimeSpentDiff}"
+                                        Header="wTimeSpentDiff (In Sec.)" />
+                                    <GridViewColumn
+                                        Width="150"
+                                        DisplayMemberBinding="{Binding wSameResponse}"
+                                        Header="wSameResponse" />
+                                    <GridViewColumn
+                                        Width="150"
                                         DisplayMemberBinding="{Binding wCurrentDBName}"
                                         Header="Database 1" />
                                     <GridViewColumn
@@ -493,14 +528,6 @@
                                         Width="150"
                                         DisplayMemberBinding="{Binding wNewResponse}"
                                         Header="wDB2Response" />
-                                    <GridViewColumn
-                                        Width="150"
-                                        DisplayMemberBinding="{Binding wTimeSpentDiff}"
-                                        Header="wTimeSpentDiff" />
-                                    <GridViewColumn
-                                        Width="150"
-                                        DisplayMemberBinding="{Binding wSameResponse}"
-                                        Header="wSameResponse" />
                                 </GridView>
                             </ListView.View>
                         </ListView>
