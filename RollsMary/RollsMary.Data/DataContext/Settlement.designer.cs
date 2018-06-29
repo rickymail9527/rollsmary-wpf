@@ -1464,11 +1464,11 @@ namespace RollsMary.Data.DataContext.SettlementContext
 			return ((ISingleResult<GetSettleTranInstantResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSettleTranForOpenTranRequest")]
-		public ISingleResult<GetSettleTranForOpenTranRequestResult> GetSettleTranForOpenTranRequest([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMthFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMthTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPaidCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pPaidCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSettleTranMthForOpenTranRequest")]
+		public ISingleResult<GetSettleTranMthForOpenTranRequestResult> GetSettleTranMthForOpenTranRequest([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMthFrom, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMthTo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPaidCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pPaidCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMthFrom, pYearMthTo, pPaidCompNo, pPaidCageCodeIn, pPageSize, pPageNum);
-			return ((ISingleResult<GetSettleTranForOpenTranRequestResult>)(result.ReturnValue));
+			return ((ISingleResult<GetSettleTranMthForOpenTranRequestResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -65402,58 +65402,48 @@ namespace RollsMary.Data.DataContext.SettlementContext
 		}
 	}
 	
-	public partial class GetSettleTranForOpenTranRequestResult
+	public partial class GetSettleTranMthForOpenTranRequestResult
 	{
 		
 		private string _wYearMth;
 		
-		private System.Nullable<char> _wShift;
-		
 		private string _wAgentCodeIn;
 		
-		private System.Nullable<char> _wStatus;
+		private char _wStatus;
 		
 		private System.Nullable<int> _wPaidCompNo;
-		
-		private System.Nullable<System.DateTime> _wPaidDate;
-		
-		private string _wPaidShift;
-		
-		private System.Nullable<long> _wPaidBy;
-		
-		private System.Nullable<System.DateTime> _wPaidDt;
-		
-		private System.Nullable<long> _wUpdBy;
-		
-		private System.Nullable<System.DateTime> _wUpdDt;
 		
 		private string _wSettleLineGrp;
 		
 		private string _wRecBy;
 		
-		private string _wRemark;
+		private System.Nullable<long> _wUpdBy;
 		
-		private string _wRemarkCancel;
+		private System.Nullable<System.DateTime> _wUpdDt;
 		
 		private System.Nullable<long> _wCentralUpdBy;
 		
-		private System.Nullable<long> _wAuthBy;
+		private string _wRemark;
 		
-		private string _wIVRAuthBy;
-		
-		private System.Nullable<System.DateTime> _wIVRAuthDt;
+		private string _wPaidCageCodeIn;
 		
 		private System.Nullable<long> _wCustomerRid;
 		
 		private string _wGuid;
 		
+		private System.Nullable<decimal> _wRealCommissionCutoffHKD;
+		
+		private string _wAgentCName;
+		
 		private string _wRecByCName;
 		
-		private System.Nullable<decimal> _wRealCommissionCutoffHKD;
+		private decimal _wIOUAmt;
+		
+		private decimal _wIOUPenaltyAmt;
 		
 		private System.Nullable<int> _wCnt;
 		
-		public GetSettleTranForOpenTranRequestResult()
+		public GetSettleTranMthForOpenTranRequestResult()
 		{
 		}
 		
@@ -65469,22 +65459,6 @@ namespace RollsMary.Data.DataContext.SettlementContext
 				if ((this._wYearMth != value))
 				{
 					this._wYearMth = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShift", DbType="Char(1)")]
-		public System.Nullable<char> wShift
-		{
-			get
-			{
-				return this._wShift;
-			}
-			set
-			{
-				if ((this._wShift != value))
-				{
-					this._wShift = value;
 				}
 			}
 		}
@@ -65505,8 +65479,8 @@ namespace RollsMary.Data.DataContext.SettlementContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1)")]
-		public System.Nullable<char> wStatus
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
 		{
 			get
 			{
@@ -65533,102 +65507,6 @@ namespace RollsMary.Data.DataContext.SettlementContext
 				if ((this._wPaidCompNo != value))
 				{
 					this._wPaidCompNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPaidDate", DbType="Date")]
-		public System.Nullable<System.DateTime> wPaidDate
-		{
-			get
-			{
-				return this._wPaidDate;
-			}
-			set
-			{
-				if ((this._wPaidDate != value))
-				{
-					this._wPaidDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPaidShift", DbType="VarChar(1)")]
-		public string wPaidShift
-		{
-			get
-			{
-				return this._wPaidShift;
-			}
-			set
-			{
-				if ((this._wPaidShift != value))
-				{
-					this._wPaidShift = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPaidBy", DbType="BigInt")]
-		public System.Nullable<long> wPaidBy
-		{
-			get
-			{
-				return this._wPaidBy;
-			}
-			set
-			{
-				if ((this._wPaidBy != value))
-				{
-					this._wPaidBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPaidDt", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wPaidDt
-		{
-			get
-			{
-				return this._wPaidDt;
-			}
-			set
-			{
-				if ((this._wPaidDt != value))
-				{
-					this._wPaidDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
-		public System.Nullable<long> wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
 				}
 			}
 		}
@@ -65665,34 +65543,34 @@ namespace RollsMary.Data.DataContext.SettlementContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(500)")]
-		public string wRemark
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
+		public System.Nullable<long> wUpdBy
 		{
 			get
 			{
-				return this._wRemark;
+				return this._wUpdBy;
 			}
 			set
 			{
-				if ((this._wRemark != value))
+				if ((this._wUpdBy != value))
 				{
-					this._wRemark = value;
+					this._wUpdBy = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemarkCancel", DbType="NVarChar(500)")]
-		public string wRemarkCancel
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wUpdDt
 		{
 			get
 			{
-				return this._wRemarkCancel;
+				return this._wUpdDt;
 			}
 			set
 			{
-				if ((this._wRemarkCancel != value))
+				if ((this._wUpdDt != value))
 				{
-					this._wRemarkCancel = value;
+					this._wUpdDt = value;
 				}
 			}
 		}
@@ -65713,50 +65591,34 @@ namespace RollsMary.Data.DataContext.SettlementContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthBy", DbType="BigInt")]
-		public System.Nullable<long> wAuthBy
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(500)")]
+		public string wRemark
 		{
 			get
 			{
-				return this._wAuthBy;
+				return this._wRemark;
 			}
 			set
 			{
-				if ((this._wAuthBy != value))
+				if ((this._wRemark != value))
 				{
-					this._wAuthBy = value;
+					this._wRemark = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIVRAuthBy", DbType="VarChar(14)")]
-		public string wIVRAuthBy
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPaidCageCodeIn", DbType="VarChar(14)")]
+		public string wPaidCageCodeIn
 		{
 			get
 			{
-				return this._wIVRAuthBy;
+				return this._wPaidCageCodeIn;
 			}
 			set
 			{
-				if ((this._wIVRAuthBy != value))
+				if ((this._wPaidCageCodeIn != value))
 				{
-					this._wIVRAuthBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIVRAuthDt", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wIVRAuthDt
-		{
-			get
-			{
-				return this._wIVRAuthDt;
-			}
-			set
-			{
-				if ((this._wIVRAuthDt != value))
-				{
-					this._wIVRAuthDt = value;
+					this._wPaidCageCodeIn = value;
 				}
 			}
 		}
@@ -65793,6 +65655,38 @@ namespace RollsMary.Data.DataContext.SettlementContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealCommissionCutoffHKD", DbType="Decimal(38,10)")]
+		public System.Nullable<decimal> wRealCommissionCutoffHKD
+		{
+			get
+			{
+				return this._wRealCommissionCutoffHKD;
+			}
+			set
+			{
+				if ((this._wRealCommissionCutoffHKD != value))
+				{
+					this._wRealCommissionCutoffHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecByCName", DbType="NVarChar(50)")]
 		public string wRecByCName
 		{
@@ -65809,18 +65703,34 @@ namespace RollsMary.Data.DataContext.SettlementContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRealCommissionCutoffHKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wRealCommissionCutoffHKD
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUAmt", DbType="Decimal(38,4) NOT NULL")]
+		public decimal wIOUAmt
 		{
 			get
 			{
-				return this._wRealCommissionCutoffHKD;
+				return this._wIOUAmt;
 			}
 			set
 			{
-				if ((this._wRealCommissionCutoffHKD != value))
+				if ((this._wIOUAmt != value))
 				{
-					this._wRealCommissionCutoffHKD = value;
+					this._wIOUAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUPenaltyAmt", DbType="Decimal(38,4) NOT NULL")]
+		public decimal wIOUPenaltyAmt
+		{
+			get
+			{
+				return this._wIOUPenaltyAmt;
+			}
+			set
+			{
+				if ((this._wIOUPenaltyAmt != value))
+				{
+					this._wIOUPenaltyAmt = value;
 				}
 			}
 		}

@@ -2246,7 +2246,7 @@
     <Compile Include="RequestModels\Settlement\GetOutLineSettleItemSetRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLst_ByAgentRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantRollingV3Rt.cs" />
-    <Compile Include="RequestModels\Settlement\GetSettleTranForOpenTranRequestRt.cs" />
+    <Compile Include="RequestModels\Settlement\GetSettleTranMthForOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Settlement\SetSettleInstantV3Rt.cs" />
     <Compile Include="RequestModels\SMS\GetSMSCustwinlossOpenRt.cs" />
     <Compile Include="RequestModels\SMS\GetSMSInventoryPurchaseRt.cs" />

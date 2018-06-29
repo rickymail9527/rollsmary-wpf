@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
@@ -19,13 +20,13 @@
         <AdornerDecorator b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <DockPanel
                 HorizontalAlignment="Left"
-                VerticalAlignment="Center"
+                VerticalAlignment="Top"
                 DockPanel.Dock="Top">
                 <StackPanel>
                     <b:ListViewEx
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Stretch"
-                        ItemsSource="{Binding SettleTranForOpenTranRequestLst}"
+                        ItemsSource="{Binding SettleTranMthForOpenTranRequestLst}"
                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                         SelectionMode="Single">
@@ -48,7 +49,7 @@
                         </b:ListViewEx.View>
                     </b:ListViewEx>
                 </StackPanel>
-                <StackPanel>
+                <StackPanel Visibility="{Binding IsShowSettleRemarkComplexDtlVM, Converter={StaticResource BoolToVisibilityConverter}}">
                     <settlement:SettleRemarkComplexDtlView DataContext="{Binding SettleRemarkComplexDtlVM}" />
                 </StackPanel>
             </DockPanel>

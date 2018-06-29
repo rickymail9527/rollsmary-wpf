@@ -268,6 +268,6 @@ namespace RollsMary.Settlement.Service {
 
         Task<GetOutLineSettleItemSetRp> GetOutLineSettleItemSet(GetOutLineSettleItemSetRt pRt);
 
-        Task<GetSettleTranForOpenTranRequestRp> GetSettleTranForOpenTranRequest(GetSettleTranForOpenTranRequestRt pRt);
+        Task<GetSettleTranMthForOpenTranRequestRp> GetSettleTranMthForOpenTranRequest(GetSettleTranMthForOpenTranRequestRt pRt);
     }
 }

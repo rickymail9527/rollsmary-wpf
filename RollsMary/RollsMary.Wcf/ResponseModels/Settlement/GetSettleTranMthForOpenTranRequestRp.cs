@@ -4,8 +4,8 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Wcf.ResponseModels.Settlement {
     [DataContract]
-    public class GetSettleTranForOpenTranRequestRp : BaseListRp {
+    public class GetSettleTranMthForOpenTranRequestRp : BaseListRp {
         [DataMember]
-        public List<GetSettleTranForOpenTranRequestResult> wLst { get; set; }
+        public List<GetSettleTranMthForOpenTranRequestResult> wLst { get; set; }
     }
 }

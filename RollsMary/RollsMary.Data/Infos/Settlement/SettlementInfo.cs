@@ -2644,16 +2644,16 @@ namespace RollsMary.Data.Infos.Settlement {
         }
         #endregion
 
-        public List<GetSettleTranForOpenTranRequestResult> GetSettleTranForOpenTranRequest(GetSettleTranForOpenTranRequestRt pRt, ref string pMsg) {
-            var _result = new List<GetSettleTranForOpenTranRequestResult>();
+        public List<GetSettleTranMthForOpenTranRequestResult> GetSettleTranMthForOpenTranRequest(GetSettleTranMthForOpenTranRequestRt pRt, ref string pMsg) {
+            var _result = new List<GetSettleTranMthForOpenTranRequestResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString_rpt)) {
-                    _result = _dc.GetSettleTranForOpenTranRequest(pRt.pAgentCodeIn, pRt.pYearMthFrom, pRt.pYearMthTo, pRt.pPaidCompNo, pRt.pPaidCageCodeIn, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _result = _dc.GetSettleTranMthForOpenTranRequest(pRt.pAgentCodeIn, pRt.pYearMthFrom, pRt.pYearMthTo, pRt.pPaidCompNo, pRt.pPaidCageCodeIn, pRt.bPageSize, pRt.bPageNum).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetSettleTranForOpenTranRequest", _ex);
+                AcsUtils.WriteEvtLog("GetSettleTranMthForOpenTranRequest", _ex);
                 throw new Exception(_ex.Message);
             }
             return _result;

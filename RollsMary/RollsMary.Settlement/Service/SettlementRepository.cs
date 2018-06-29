@@ -1721,11 +1721,11 @@ namespace RollsMary.Settlement.Service {
             return _rtnList;
         }
 
-        public async Task<GetSettleTranForOpenTranRequestRp> GetSettleTranForOpenTranRequest(GetSettleTranForOpenTranRequestRt pRt) {
-            GetSettleTranForOpenTranRequestRp _rtnList = new GetSettleTranForOpenTranRequestRp();
+        public async Task<GetSettleTranMthForOpenTranRequestRp> GetSettleTranMthForOpenTranRequest(GetSettleTranMthForOpenTranRequestRt pRt) {
+            GetSettleTranMthForOpenTranRequestRp _rtnList = new GetSettleTranMthForOpenTranRequestRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtnList = await _client.GetSettleTranForOpenTranRequestAsync(pRt);
+                    _rtnList = await _client.GetSettleTranMthForOpenTranRequestAsync(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }

@@ -2102,12 +2102,12 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetSettleTranForOpenTranRequestRp GetSettleTranForOpenTranRequest(GetSettleTranForOpenTranRequestRt pRt) {
-            GetSettleTranForOpenTranRequestRp _rp = new GetSettleTranForOpenTranRequestRp();
+        public GetSettleTranMthForOpenTranRequestRp GetSettleTranMthForOpenTranRequest(GetSettleTranMthForOpenTranRequestRt pRt) {
+            GetSettleTranMthForOpenTranRequestRp _rp = new GetSettleTranMthForOpenTranRequestRp();
             string _msg = string.Empty;
             try {
                 SettlementInfo _info = new SettlementInfo();
-                _rp.wLst = _info.GetSettleTranForOpenTranRequest(pRt, ref _msg);
+                _rp.wLst = _info.GetSettleTranMthForOpenTranRequest(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {

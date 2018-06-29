@@ -2,7 +2,7 @@
 
 namespace RollsMary.Data.RequestModels.Settlement {
     [DataContract]
-    public class GetSettleTranForOpenTranRequestRt : BaseListRt {
+    public class GetSettleTranMthForOpenTranRequestRt : BaseListRt {
         [DataMember]
         public string pAgentCodeIn { get; set; }
 

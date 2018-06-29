@@ -212,10 +212,10 @@ namespace RollsMary.Place.ViewModel {
             GetOpenTranRequestLstResult _item = param as GetOpenTranRequestLstResult;
             FinancialDisplayType _displayType = FinancialDisplayType.ALL;
             ObservableCollection<TransferAgentModel> _transferAgentData = new ObservableCollection<TransferAgentModel>();
-            List<GetOpenTranRequestResult> _lst = new List<GetOpenTranRequestResult>();
+            bool _isRtnResult = false;
             string _financialServiceType = string.Empty;
             string _financialActionType = string.Empty;
-            bool _rtnResult = false;
+            List<GetOpenTranRequestResult> _lst = new List<GetOpenTranRequestResult>();
 
             SelectedOpenTranRequestData = _item;
 
@@ -246,7 +246,7 @@ namespace RollsMary.Place.ViewModel {
                         }
                     }
 
-                    _rtnResult = CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+                    _isRtnResult = CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
                         bAgentCodeIn = _item.wAgentCodeIn,
                         pDisplayType = _displayType,
                         wCustomerRID = _item.wCustomerRid,
@@ -259,15 +259,17 @@ namespace RollsMary.Place.ViewModel {
                     }, true, ActionType.INSERT, false);
                     break;
                 case OTR_TRANTYPE.PAYCOMM:
-                    _rtnResult = CreatePopup("RollsMary.Settlement.dll", "RollsMary.Settlement.View.Popup.PopupPayCommOpenTranRequestView", "", new ModelBase() {
+                    _isRtnResult = CreatePopup("RollsMary.Settlement.dll", "RollsMary.Settlement.View.Popup.PopupPayCommOpenTranRequestView", "POPUPPAYCOMMOPENTRANREQUEST_RTN", new ModelBase() {
                         bAgentCodeIn = _item.wAgentCodeIn,
+                        bActionType = ActionType.EDIT,
+                        bFunctionCd = this.FunctionCd,
                         bCompNo = _item.wCompNo,
                         bCageCodeIn = _item.wCageCodeIn
-                    }, true, ActionType.INSERT, false);
+                    }, true, ActionType.EDIT, false);
                     break;
             }
 
-            if (_rtnResult) {
+            if (_isRtnResult) {
                 _lst.Add(Utils.CastWithPropertyNames<GetOpenTranRequestResult>(_item));
                 _lst.Select(q => {
                     q.wStatus = 'C';

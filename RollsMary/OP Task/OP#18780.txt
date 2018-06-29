@@ -1,3 +1,6 @@
+2018-0629 1507
+spq.GetSettleTranMthForOpenTranRequest
+
 spa.SetOpenTranRequest
 spa.SetOpenTranRequestDtl
 spq.GetOpenTranRequest

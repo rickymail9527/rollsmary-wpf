@@ -16,6 +16,19 @@ namespace RollsMary.Settlement.ViewModel {
     public class SettleRemarkComplexDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
 
         public override void Cleanup() {
+            if (UcAgentCodeVM != null) {
+                _UcAgentCodeVM.Cleanup();
+            }
+            if (UcCustomerVM != null) {
+                __UcCustomerVM.Cleanup();
+            }
+            if (UcCompanyVM != null) {
+                _UcCompanyVM.Cleanup();
+            }
+            if (UcStoreCardVM != null) {
+                _UcStoreCardVM.Cleanup();
+            }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<SettleRemarkComplexDtlViewModel>(TypeKey);
@@ -69,6 +82,14 @@ namespace RollsMary.Settlement.ViewModel {
             get { return __NonComplexSettleTranResult; }
             set {
                 Set(() => NonComplexSettleTranResult, ref __NonComplexSettleTranResult, value);
+            }
+        }
+
+        private GetSettleTranMthForOpenTranRequestResult __SettleTranForOpenTranRequestResult;
+        public GetSettleTranMthForOpenTranRequestResult SettleTranForOpenTranRequestResult {
+            get { return __SettleTranForOpenTranRequestResult; }
+            set {
+                Set(() => SettleTranForOpenTranRequestResult, ref __SettleTranForOpenTranRequestResult, value);
             }
         }
 
@@ -228,6 +249,12 @@ namespace RollsMary.Settlement.ViewModel {
         //public string SaveAndPrintContent { get { return __SaveAndPrintContent; } set { Set(() => SaveAndPrintContent, ref __SaveAndPrintContent, value); } }
         private string __IOUExpireAmountText;
         public string IOUExpireAmountText { get { return __IOUExpireAmountText; } set { Set(() => IOUExpireAmountText, ref __IOUExpireAmountText, value); } }
+
+        private Action<string, PopupResultType, ModelBase> __actionAfterOnChild_Closed;
+        public Action<string, PopupResultType, ModelBase> ActionAfterOnChild_Closed {
+            get { return __actionAfterOnChild_Closed; }
+            set { Set(() => ActionAfterOnChild_Closed, ref __actionAfterOnChild_Closed, value); }
+        }
         #endregion getter and setter
 
         private ObservableCollection<GetSettleTranMgmDtlResult> __SettleData;
@@ -253,6 +280,13 @@ namespace RollsMary.Settlement.ViewModel {
                 __isSettleTranInstantCancelRemark = false;
 
                 NonComplexSettleTranResult = ParamIn.bData as GetSettleTranResult;
+                __Commission = m.Commission;
+                __IOUExpireAmount = m.IOUExpireAmount;
+                __isCentralLogin = m.IsCentralLogin;
+            } else if (ParamIn.bFunctionCd == ViewModelCode.POPUPPAYCOMMOPENTRANREQUEST) {
+                __isSettleTranInstantCancelRemark = false;
+
+                SettleTranForOpenTranRequestResult = ParamIn.bData as GetSettleTranMthForOpenTranRequestResult;
                 __Commission = m.Commission;
                 __IOUExpireAmount = m.IOUExpireAmount;
                 __isCentralLogin = m.IsCentralLogin;
@@ -288,6 +322,11 @@ namespace RollsMary.Settlement.ViewModel {
             }
 
             mSysTableModel rs = SysInfo.mSysTable.Where(q => q.wItemCode == "IS_ENABLE_MTHPAID_SETTLE_EXP").FirstOrDefault();
+
+            //if (ParamIn.bFunctionCd == ViewModelCode.POPUPPAYCOMMOPENTRANREQUEST) {
+            //    UcAgentCodeVM.IsShowAgentRemark = false;
+            //}
+
             if (rs != null && rs.wValue == "Y") {
                 IsSettleCurExpVisibility = Visibility.Visible;
                 LoadSettleTranExpense();
@@ -295,11 +334,11 @@ namespace RollsMary.Settlement.ViewModel {
             } else
                 IsSettleCurExpVisibility = Visibility.Collapsed;
 
-
             __agentCodeIn = m.AgentCodeIn;
             __yearMth = m.YearMth;
             __guid = m.Guid;
             __transferGuid = GenGuid("STP");
+
             this.GetSettleTranMgmDtl();
             this.DefaultInstantCard();
 
@@ -508,6 +547,8 @@ namespace RollsMary.Settlement.ViewModel {
                     _spcm.CentralUpdBy = SettleTranResult.wCentralUpdBy;
                 } else if (ParamIn.bFunctionCd == ViewModelCode.SETTLETRANLST) {
                     _spcm.CentralUpdBy = NonComplexSettleTranResult.wCentralUpdBy;
+                } else if (ParamIn.bFunctionCd == ViewModelCode.POPUPPAYCOMMOPENTRANREQUEST) {
+                    _spcm.CentralUpdBy = SettleTranForOpenTranRequestResult.wCentralUpdBy;
                 }
 
 
@@ -547,11 +588,21 @@ namespace RollsMary.Settlement.ViewModel {
                     bActionType = ParamIn.bActionType,
                     UpdByUserRid = (pRtn == null ? 0 : pRtn.bRowID)
                 };
+            } else if (ParamIn.bFunctionCd == ViewModelCode.POPUPPAYCOMMOPENTRANREQUEST) {
+                ParamOut = new SettleRemarkComplexModel() {
+                    AgentCodeIn = __agentCodeIn,
+                    Guid = __guid,
+                    bData = SettleTranForOpenTranRequestResult,
+                    bActionType = ParamIn.bActionType,
+                    UpdByUserRid = (pRtn == null ? 0 : pRtn.bRowID)
+                };
             }
 
 
-            if (pRtnType == PopupResultType.Success) {
+            if (ParamIn.bFunctionCd != ViewModelCode.POPUPPAYCOMMOPENTRANREQUEST && pRtnType == PopupResultType.Success) {
                 Run_CloseCommand(PopupResultType.Success);
+            } else if (ParamIn.bFunctionCd == ViewModelCode.POPUPPAYCOMMOPENTRANREQUEST && ActionAfterOnChild_Closed != null) {
+                ActionAfterOnChild_Closed.Invoke(pFunctionCd, pRtnType, ParamOut);
             }
         }
 
