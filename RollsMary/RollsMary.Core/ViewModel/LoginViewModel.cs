@@ -915,6 +915,7 @@ namespace RollsMary.Core.ViewModel {
                 GetTelSysysPrefixCode();
                 GetRegionLst();
                 GetPaymentMethodLst();
+                GetInTouchIdentityLst();
                 LoginInfo.wIsCounter = wIsCounter;
                 if (LoginInfo.wIsCounter && string.IsNullOrEmpty(LoginInfo.wDevice)) {
                     Process.Start(AppDomain.CurrentDomain.BaseDirectory + "/RollsMary.Monitor.exe");
@@ -1214,6 +1215,16 @@ namespace RollsMary.Core.ViewModel {
             SysInfo.PaymentMethodList = _converList;
         }
 
+        private async void GetInTouchIdentityLst() {
+            GetmLookUpListRp _u = await __repository.GetmLookUpListAsync(new GetmLookUpListRt() { pType = "ACCT_AUTHTYPE", pUserLineGrp = null });
+
+            List<mLookupModel> _converList = new List<mLookupModel>();
+
+            if (_u.wLst != null)
+                _u.wLst.ToList().ForEach(e => _converList.Add(e.CastWithPropertyNames<mLookupModel>()));
+
+            SysInfo.InTouchIdentityList = _converList;
+        }
 
 
 

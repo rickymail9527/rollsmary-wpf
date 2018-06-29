@@ -23312,6 +23312,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 新增接觸類型.
+        /// </summary>
+        public static string txtCreateInTouchType {
+            get {
+                return ResourceManager.GetString("txtCreateInTouchType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 新增水錢資料.
         /// </summary>
         public static string txtCreateTipsTran {
@@ -26730,6 +26739,15 @@ namespace RollsMary.Share.Resources {
         public static string txtDocument {
             get {
                 return ResourceManager.GetString("txtDocument", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不便打擾.
+        /// </summary>
+        public static string txtDONTDISTURB {
+            get {
+                return ResourceManager.GetString("txtDONTDISTURB", resourceCulture);
             }
         }
         
@@ -31272,6 +31290,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口入場記錄搜尋.
+        /// </summary>
+        public static string txtInTouchRecordSearch {
+            get {
+                return ResourceManager.GetString("txtInTouchRecordSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 推薦人.
         /// </summary>
         public static string txtIntroducer {
@@ -32883,7 +32910,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 尚餘.
+        ///   Looks up a localized string similar to 已離場.
         /// </summary>
         public static string txtLeft {
             get {
@@ -37780,6 +37807,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 未接觸.
+        /// </summary>
+        public static string txtNOT_TOUCHED {
+            get {
+                return ResourceManager.GetString("txtNOT_TOUCHED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 非海外團.
         /// </summary>
         public static string txtNotAbroad {
@@ -40577,6 +40613,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPrevYearTotalRolling {
             get {
                 return ResourceManager.GetString("txtPrevYearTotalRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本金資料.
+        /// </summary>
+        public static string txtPrincipleInformation {
+            get {
+                return ResourceManager.GetString("txtPrincipleInformation", resourceCulture);
             }
         }
         
@@ -46211,6 +46256,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSearchPanelFilter {
             get {
                 return ResourceManager.GetString("txtSearchPanelFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 搜尋結果.
+        /// </summary>
+        public static string txtSearchResult {
+            get {
+                return ResourceManager.GetString("txtSearchResult", resourceCulture);
             }
         }
         
@@ -51875,6 +51929,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTotSettleAmount {
             get {
                 return ResourceManager.GetString("txtTotSettleAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已接觸.
+        /// </summary>
+        public static string txtTOUCHED {
+            get {
+                return ResourceManager.GetString("txtTOUCHED", resourceCulture);
             }
         }
         

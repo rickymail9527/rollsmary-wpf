@@ -26,18 +26,18 @@ namespace RollsMary.Data.Infos.VIP {
 
         public List<GetTipsTranFilterResult> GetTipsTranFilter(GetTipsTranFilterRt pRt, ref string pMsg) {
             List<GetTipsTranFilterResult> _rtnList = new List<GetTipsTranFilterResult>();
-            
+
             try {
                 using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetTipsTranFilter(pRt.wYearMth,pRt.wRefNo,pRt.wRegion,pRt.wTipsTranUsrID,pRt.wTipsTranAgentID,pRt.wStatus,pRt.bPageNum,pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetTipsTranFilter(pRt.wYearMth, pRt.wRefNo, pRt.wRegion, pRt.wTipsTranUsrID, pRt.wTipsTranAgentID, pRt.wStatus, pRt.bPageNum, pRt.bPageSize).ToList();
 
                     foreach (GetTipsTranFilterResult rtnData in _rtnList) {
                         rtnData.wVisibleToolTipsAgentLst = Visibility.Collapsed;
                         rtnData.wVisibleToolTipsUsrLst = Visibility.Collapsed;
 
-                       // rtnData.wStatus_display = TipsTranOptLst.OptionsAll.Where(a => a.Key == rtnData.wStatus).Select(a => a.Title).FirstOrDefault();
-                      //  rtnData.wPaymentMethod_display = PaymentMethodOptLst.OptionsAll.Where(a => a.Key == rtnData.wPaymentMethod).Select(a => a.Title).FirstOrDefault();
+                        // rtnData.wStatus_display = TipsTranOptLst.OptionsAll.Where(a => a.Key == rtnData.wStatus).Select(a => a.Title).FirstOrDefault();
+                        //  rtnData.wPaymentMethod_display = PaymentMethodOptLst.OptionsAll.Where(a => a.Key == rtnData.wPaymentMethod).Select(a => a.Title).FirstOrDefault();
 
 
 
@@ -67,7 +67,7 @@ namespace RollsMary.Data.Infos.VIP {
                                 rtnData.wVisibleToolTipsAgentLst = Visibility.Visible;
                             } else rtnData.wVisibleToolTipsAgentLst = Visibility.Collapsed;
                         }
-                     
+
                         //handle user list
                         if (!string.IsNullOrEmpty(rtnData.wUserLst)) {
                             List<string> usrLst = rtnData.wUserLst.Split(',').ToList();
@@ -91,8 +91,7 @@ namespace RollsMary.Data.Infos.VIP {
                                     rtnData.wUsrLst_Display_ToolTips += UsrLstString + Environment.NewLine;
                                 }
                                 rtnData.wVisibleToolTipsUsrLst = Visibility.Visible;
-                            }
-                            else rtnData.wVisibleToolTipsUsrLst = Visibility.Collapsed;
+                            } else rtnData.wVisibleToolTipsUsrLst = Visibility.Collapsed;
                         }
                     }
 
@@ -261,7 +260,7 @@ namespace RollsMary.Data.Infos.VIP {
                                 }
                                 if (errorCode != 0) throw new Exception(errorMsg);
                             }
-                           // _rp.wResult.wRowid = _rtn_TipsTran.RowID.GetValueOrDefault();
+                            // _rp.wResult.wRowid = _rtn_TipsTran.RowID.GetValueOrDefault();
                             trans.Complete();
                             return _rtn_TipsTran;
                         } else {
@@ -322,7 +321,7 @@ namespace RollsMary.Data.Infos.VIP {
                                 if (errorCode != 0) throw new Exception(errorMsg);
                             }
 
-                           // _rp.wResult.wRowid = _rtn_TipsTran.RowID.GetValueOrDefault();
+                            // _rp.wResult.wRowid = _rtn_TipsTran.RowID.GetValueOrDefault();
                             trans.Complete();
                             return _rtn_TipsTran;
                         }
@@ -335,6 +334,114 @@ namespace RollsMary.Data.Infos.VIP {
             }
         }
 
+        public GetVIPRollTranInTouchResult GetVIPRollTranInTouch(GetVIPRollTranInTouchRt pRt, ref string pMsg) {
+            //search by RowID
+            GetVIPRollTranInTouchResult _rtn = new GetVIPRollTranInTouchResult();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetVIPRollTranInTouch(pRt.pRowID).FirstOrDefault();
+                    pMsg = "OK";
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPRollTranInTouch", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<GetVIPInTouchAgentIdentityResult> GetVIPInTouchAgentIdentity(GetVIPInTouchAgentIdentityRt pRt, ref string pMsg) {
+            List<GetVIPInTouchAgentIdentityResult> _rtn = new List<GetVIPInTouchAgentIdentityResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetVIPInTouchAgentIdentity(0,pRt.pTableRID,null).ToList();
+                    pMsg = "OK";
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPInTouchAgentIdentity", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetVIPServiceStaffResult> GetVIPServiceStaff(GetVIPServiceStaffRt pRt, ref string pMsg) {
+            List<GetVIPServiceStaffResult> _rtn = new List<GetVIPServiceStaffResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetVIPServiceStaff(0, pRt.pTableRID, null).ToList();
+                    pMsg = "OK";
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GeteVIPServiceStaff", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
+
+        public SetVIPRollTranInTouchResult SetVIPRollTranInTouch(SetVIPRollTranInTouchRt pRt, ref string pMsg) {
+            SetVIPRollTranInTouchResult _rtn = new SetVIPRollTranInTouchResult();
+            XElement pXML = null;
+            XElement pStaffXML = null;
+            XElement pAgentXML = null;
+
+            string _pXMLStr = "";
+
+            int? errorCode = 0;
+            string errorMsg = "";
+
+            try {
+                using (TransactionScope scope = new TransactionScope())
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+
+                    _pXMLStr = Transform.ToXML(pRt.RollTranInTouchData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.AgentIdentityData).InnerXml;
+                    pAgentXML = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.StaffData).InnerXml;
+                    pStaffXML = XElement.Parse(_pXMLStr);
+
+                    SetVIPRollTranInTouchResult _rtn_Intouch = _dc.SetVIPRollTranInTouch(pXML, pRt.InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                    if (errorCode != 0) throw new Exception(errorMsg);
+
+                    if (pRt.InsertUpdate_Mode == 'I') {
+                        long InTouchRowID = _rtn_Intouch.RowID.GetValueOrDefault();
+                        foreach (GetVIPServiceStaffResult data in pRt.StaffData) {
+                            data.wTableRid = InTouchRowID;
+                        }
+                        foreach (GetVIPInTouchAgentIdentityResult data in pRt.AgentIdentityData) {
+                            data.wTableRid = InTouchRowID;
+                        }
+                    }
+
+                    SetVIPInTouchAgentIdentityResult _rtn_AgentIdentity = _dc.SetVIPInTouchAgentIdentity(pAgentXML, pRt.InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                    if (errorCode != 0) throw new Exception(errorMsg);
+                    SetVIPServiceStaffResult _rtn_Staff = _dc.SetVIPServiceStaff(pStaffXML, pRt.InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                    if (errorCode != 0) throw new Exception(errorMsg);
+
+                    return _rtn_Intouch;
+                }
+
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetVIPRollTranInTouch", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
 
 

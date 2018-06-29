@@ -28,5 +28,17 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetTipsTran")]
         SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetVIPRollTranInTouch")]
+        SetVIPRollTranInTouchRp SetVIPRollTranInTouch(SetVIPRollTranInTouchRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPRollTranInTouch")]
+        GetVIPRollTranInTouchRp GetVIPRollTranInTouch(GetVIPRollTranInTouchRt pRt);
+
+
+
     }
 }

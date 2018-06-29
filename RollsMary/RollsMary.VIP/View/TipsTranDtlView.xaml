@@ -142,9 +142,9 @@
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
 
-                                            <GridViewColumn Header="{x:Static lang:Lang.txtCRMUsrDisplayName}" DisplayMemberBinding="{Binding wCName}" />
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtShowUsrCName}" DisplayMemberBinding="{Binding wCName}" />
                                             <GridViewColumn Header="{x:Static lang:Lang.txtCRMUsrDisplayName}" DisplayMemberBinding="{Binding wName}" />
-                                            <GridViewColumn Header="{x:Static lang:Lang.txtCRMUsrDisplayName}" DisplayMemberBinding="{Binding wTitle}" />
+                                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtTitle}" DisplayMemberBinding="{Binding wTitle}" />-->
 
                                         </GridView>
                                     </b:ListViewEx.View>

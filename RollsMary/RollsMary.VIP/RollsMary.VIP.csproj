@@ -123,9 +123,13 @@
     </Compile>
     <Compile Include="Service\IVipRepository.cs" />
     <Compile Include="Service\VipRepository.cs" />
+    <Compile Include="ViewModel\RollTranInTouchDtlViewModel.cs" />
     <Compile Include="ViewModel\TipsTranDtlViewModel.cs" />
     <Compile Include="ViewModel\TipsTranLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\RollTranInTouchDtlViewModel.xaml.cs">
+      <DependentUpon>RollTranInTouchDtlViewModel.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\TipsTranDtlView.xaml.cs">
       <DependentUpon>TipsTranDtlView.xaml</DependentUpon>
     </Compile>
@@ -150,7 +154,13 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetUsr_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPRollTranInTouchRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.SetTipsTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.SetVIPRollTranInTouchRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\VIPService.wsdl" />
@@ -194,6 +204,10 @@
     <Folder Include="Model\" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\RollTranInTouchDtlViewModel.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\TipsTranDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

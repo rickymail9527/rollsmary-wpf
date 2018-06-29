@@ -218,6 +218,21 @@ namespace RollsMary.Share.Global {
             set { __PaymentMethodList = value; }
         }
 
+        private static List<mLookupModel> __InTouchIdentityList = null;
+
+        public static List<mLookupModel> InTouchIdentityList {
+            get {
+                if (__InTouchIdentityList == null) {
+                    __InTouchIdentityList = new List<mLookupModel>();
+                    __InTouchIdentityList.Add(new mLookupModel() { wTitle = Resources.Lang.global_txtAll, wCode = "" });
+                }
+                return __InTouchIdentityList;
+            }
+
+            set { __InTouchIdentityList = value; }
+        }
+
+
 
 
         //available options of currency in this system

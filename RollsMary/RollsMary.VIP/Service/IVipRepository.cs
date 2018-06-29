@@ -14,5 +14,9 @@ namespace RollsMary.VIP.Service {
 
         SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode = false);
 
+        Task<GetVIPRollTranInTouchRp> GetVIPRollTranInTouchAsync(GetVIPRollTranInTouchRt pRt);
+
+        SetVIPRollTranInTouchRp SetVIPRollTranInTouch(SetVIPRollTranInTouchRt pRt);
+
     }
 }

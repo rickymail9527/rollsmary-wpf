@@ -27753,5 +27753,32 @@
   <data name="txtDepositRemark" xml:space="preserve">
     <value>存款備注</value>
   </data>
+  <data name="txtInTouchRecordSearch" xml:space="preserve">
+    <value>戶口入場記錄搜尋</value>
+  </data>
+  <data name="txtSearchResult" xml:space="preserve">
+    <value>搜尋結果</value>
+  </data>
+  <data name="txtCreateInTouchType" xml:space="preserve">
+    <value>新增接觸類型</value>
+  </data>
+  <data name="txtPrincipleInformation" xml:space="preserve">
+    <value>本金資料</value>
+  </data>
+  <data name="txtPrincipleInformation" xml:space="preserve">
+    <value>本金資料</value>
+  </data>
+  <data name="txtNOT_TOUCHED" xml:space="preserve">
+    <value>未接觸</value>
+  </data>
+  <data name="txtTOUCHED" xml:space="preserve">
+    <value>已接觸</value>
+  </data>
+  <data name="txtDONTDISTURB" xml:space="preserve">
+    <value>不便打擾</value>
+  </data>
+  <data name="txtLeft" xml:space="preserve">
+    <value>已離場</value>
+  </data>
 
 </root>

@@ -74,6 +74,52 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SetVIPRollTranInTouchRp SetVIPRollTranInTouch(SetVIPRollTranInTouchRt pRt) {
+            SetVIPRollTranInTouchRp _rp = new SetVIPRollTranInTouchRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wData = _info.SetVIPRollTranInTouch(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetVIPRollTranInTouchRp GetVIPRollTranInTouch(GetVIPRollTranInTouchRt pRt) {
+            GetVIPRollTranInTouchRp _rp = new GetVIPRollTranInTouchRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wRollTranInTouch = _info.GetVIPRollTranInTouch(pRt, ref _msg);
+
+
+                if (_rp.wRollTranInTouch != null) {
+                    //agent
+                    GetVIPInTouchAgentIdentityRt _agentIdentityRt = new GetVIPInTouchAgentIdentityRt() {
+                        pTableRID = _rp.wRollTranInTouch.RowID
+                    };
+                    _rp.wAgentIdentityLst = _info.GetVIPInTouchAgentIdentity(_agentIdentityRt, ref _msg).ToList();
+
+                    //staff
+                    GetVIPServiceStaffRt _StaffRt = new GetVIPServiceStaffRt() {
+                        pTableRID = _rp.wRollTranInTouch.RowID
+                    };
+                    _rp.wStaffLst = _info.GetVIPServiceStaff(_StaffRt, ref _msg).ToList();
+                }
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+
+
 
 
 
