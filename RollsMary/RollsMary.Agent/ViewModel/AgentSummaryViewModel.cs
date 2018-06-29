@@ -60,6 +60,11 @@ namespace RollsMary.Agent.ViewModel {
                 __UcAgentLabelVM = null;
             }
 
+            if (__UcAgentLabel_MDRecoverVM != null) {
+                __UcAgentLabel_MDRecoverVM.Cleanup();
+                __UcAgentLabel_MDRecoverVM = null;
+            }
+
             if (__ucAgentIDVM != null) {
                 __ucAgentIDVM.Cleanup();
                 __ucAgentIDVM = null;
@@ -741,6 +746,17 @@ namespace RollsMary.Agent.ViewModel {
                     __UcAgentLabelVM = new UcAgentLabelViewModel();
                 }
                 return __UcAgentLabelVM;
+            }
+        }
+
+        private UcAgentLabelViewModel __UcAgentLabel_MDRecoverVM;
+
+        public UcAgentLabelViewModel UcAgentLabel_MDRecoverVM {
+            get {
+                if (__UcAgentLabel_MDRecoverVM == null) {
+                    __UcAgentLabel_MDRecoverVM = new UcAgentLabelViewModel();
+                }
+                return __UcAgentLabel_MDRecoverVM;
             }
         }
 
@@ -2213,9 +2229,12 @@ namespace RollsMary.Agent.ViewModel {
                 //Load_AgentSummary_FollowGrp(GetAgentSummaryRt.pAgentCodeIn);
                 LoadAgentFollow(GetAgentSummaryRt.pAgentCodeIn);
                 //LoadAgentFollowDtl(GetAgentSummaryRt.pAgentCodeIn);
-                //SetAgentFollowVM();
+                //SetAgentFollowVM();               
                 UcAgentLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
                 UcAgentCreditLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+
+                UcAgentLabel_MDRecoverVM.wType = "AGENTSUMMARY_MD";
+                UcAgentLabel_MDRecoverVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
 
                 Load_AgentRemark();
                 PopUpAgentRemark(GetAgentSummaryRt.pAgentCodeIn);
@@ -4130,8 +4149,7 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private void OnShowECommunicationCommand()
-        {
+        private void OnShowECommunicationCommand() {
             AuthorizedModel _Authorized = __Authorized;
             __Authorized = null;
 
@@ -4298,27 +4316,26 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.AGENT_ECOMMUNICATION:
-                 
-                        CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView), "",
-                            new ModelBase()
-                            {
-                                bRowID = AgentSummaryData.RowID,
-                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
-                                bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
-                                bData = AgentSummaryData,
-                                bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION
 
-                            },
-                           true, ActionType.EDIT);
-                    
+                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView), "",
+                        new ModelBase() {
+                            bRowID = AgentSummaryData.RowID,
+                            // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
+                            bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                            bData = AgentSummaryData,
+                            bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION
+
+                        },
+                       true, ActionType.EDIT);
+
                     break;
 
                 case ViewModelCode.AGENT_FOLLOWHISTORY:
                     CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_AgentFollowHistoryView), "",
                            new ModelBase() {
                                bRowID = AgentSummaryData.RowID,
-                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
-                                bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                               // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
+                               bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
                                bFunctionCd = ViewModelCode.AGENT_FOLLOWHISTORY
 
                            },
