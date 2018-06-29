@@ -67,6 +67,7 @@
     <Reference Include="Acs.Gz.ServiceModel">
       <HintPath>..\RollsMary.Core\bin\Debug\Acs.Gz.ServiceModel.dll</HintPath>
     </Reference>
+    <Reference Include="FontAwesome.WPF, Version=4.5.0.37524, Culture=neutral, PublicKeyToken=0758b07a11a4f466, processorArchitecture=MSIL" />
     <Reference Include="GalaSoft.MvvmLight">
       <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
     </Reference>
@@ -79,6 +80,7 @@
     <Reference Include="Microsoft.Practices.ServiceLocation">
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL" />
     <Reference Include="RollsMary.Base">
       <HintPath>..\RollsMary.Core\bin\Debug\RollsMary.Base.dll</HintPath>
     </Reference>
@@ -89,6 +91,7 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Core" />
@@ -127,6 +130,7 @@
     <Compile Include="ViewModel\TipsTranDtlViewModel.cs" />
     <Compile Include="ViewModel\TipsTranLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="ViewModel\VIPServiceListViewModel.cs" />
     <Compile Include="View\RollTranInTouchDtlViewModel.xaml.cs">
       <DependentUpon>RollTranInTouchDtlViewModel.xaml</DependentUpon>
     </Compile>
@@ -135,6 +139,9 @@
     </Compile>
     <Compile Include="View\TipsTranLstView.xaml.cs">
       <DependentUpon>TipsTranLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\VIPServiceListView.xaml.cs">
+      <DependentUpon>VIPServiceListView.xaml</DependentUpon>
     </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -155,6 +162,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPRollTranInTouchRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPServiceListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPServiceStaffListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.SetTipsTranRp.datasource">
@@ -216,9 +229,25 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\VIPServiceListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.5.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\VIPService\" />
@@ -237,18 +266,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
-      <Visible>False</Visible>
-      <ProductName>Microsoft .NET Framework 4.5.2 %28x86 and x64%29</ProductName>
-      <Install>true</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5 SP1</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

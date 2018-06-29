@@ -30,6 +30,18 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPServiceList")]
+        GetVIPServiceListRp GetVIPServiceList(GetVIPServiceListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPServiceStaffList")]
+        GetVIPServiceStaffListRp GetVIPServiceStaffList(GetVIPServiceStaffListRt pRt);
+
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetVIPRollTranInTouch")]
         SetVIPRollTranInTouchRp SetVIPRollTranInTouch(SetVIPRollTranInTouchRt pRt);
 

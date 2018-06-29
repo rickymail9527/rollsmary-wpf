@@ -258,7 +258,7 @@
         public const string SPECIALAGENTCATEGORYDTL = "SPECIALAGENTCATEGORYDTL";
         public const string SPECIALAGENTCATEGORYLST = "SPECIALAGENTCATEGORYLST";
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
-       
+
         //User Control
         public const string USRDTL = "USRDTL";
 
@@ -1056,6 +1056,7 @@
         //VIP
         public const string TIPSTRANLST = "TIPSTRANLST";
         public const string TIPSTRANDTL = "TIPSTRANDTL";
+        public const string VIPSERVICELST = "VIPSERVICELST";
 
         public const string ROLLTRANINTOUCHDTL = "ROLLTRANINTOUCHDTL";
 

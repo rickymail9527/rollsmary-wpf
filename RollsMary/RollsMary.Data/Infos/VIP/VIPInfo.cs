@@ -1,20 +1,11 @@
 ﻿using AcsFabric.Data.Helper;
-using Newtonsoft.Json;
 using RollsMary.Data.DataContext.VIPContext;
 using RollsMary.Data.RequestModels.VIP;
-using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Global.OptionLst;
-using RollsMary.Share.Models;
-using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Transactions;
-using System.Web;
 using System.Windows;
-using System.Xml;
 using System.Xml.Linq;
 
 
@@ -442,6 +433,42 @@ namespace RollsMary.Data.Infos.VIP {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetVIPServiceListResult> GetVIPServiceList(GetVIPServiceListRt pRt, ref string pMsg) {
+            List<GetVIPServiceListResult> _rtnList = new List<GetVIPServiceListResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVIPServiceList(pRt.pRowID, pRt.pFromDate, pRt.pToDate, pRt.pAgentCodeIn,
+                        pRt.pUsrId, pRt.pStatus).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPServiceList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<GetVIPServiceStaffListResult> GetVIPServiceStaffList(GetVIPServiceStaffListRt pRt, ref string pMsg) {
+            List<GetVIPServiceStaffListResult> _rtnList = new List<GetVIPServiceStaffListResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVIPServiceStaffList(pRt.pTableRowId, pRt.pTableName).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPServiceStaffList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
 
 

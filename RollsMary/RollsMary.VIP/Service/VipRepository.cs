@@ -1,14 +1,11 @@
-﻿using RollsMary.VIP.VIPService;
-using RollsMary.Share.Class;
+﻿using RollsMary.Share.Class;
 using RollsMary.Share.Global;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
+using RollsMary.VIP.VIPService;
 using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace RollsMary.VIP.Service {
-    public class VipRepository: IVipRepository {
+    public class VipRepository : IVipRepository {
         private VIPServiceClient CreateClient() {
             CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             VIPServiceClient _client = new VIPServiceClient(_certBaseBinding, ConnectionSet.VIPEndpointAddress);
@@ -56,7 +53,31 @@ namespace RollsMary.VIP.Service {
             SetTipsTranRp _rtn = new SetTipsTranRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn =  _client.SetTipsTran(pRt, pDepositMode);
+                    _rtn = _client.SetTipsTran(pRt, pDepositMode);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetVIPServiceListRp> GetVIPServiceListAsync(GetVIPServiceListRt pRt) {
+            GetVIPServiceListRp _rtn = new GetVIPServiceListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetVIPServiceListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetVIPServiceStaffListRp> GetVIPServiceStaffListAsync(GetVIPServiceStaffListRt pRt) {
+            GetVIPServiceStaffListRp _rtn = new GetVIPServiceStaffListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetVIPServiceStaffListAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
