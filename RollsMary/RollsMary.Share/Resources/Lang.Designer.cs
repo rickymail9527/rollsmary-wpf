@@ -18061,6 +18061,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 全區.
+        /// </summary>
+        public static string txtAllRegion {
+            get {
+                return ResourceManager.GetString("txtAllRegion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 全部地區.
         /// </summary>
         public static string txtAllRegionTitle {
@@ -35534,6 +35543,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMDWinlossData {
             get {
                 return ResourceManager.GetString("txtMDWinlossData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本戶數據.
+        /// </summary>
+        public static string txtMDWinlossData_NoSubLv {
+            get {
+                return ResourceManager.GetString("txtMDWinlossData_NoSubLv", resourceCulture);
             }
         }
         
