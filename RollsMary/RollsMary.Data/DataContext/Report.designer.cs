@@ -2793,6 +2793,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pLocation, pYearMth, pCurrCode);
 			return ((ISingleResult<GetRptCompWinLossRollingTranResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAccountingShareExpByComp")]
+		public ISingleResult<GetRptAccountingShareExpByCompResult> GetRptAccountingShareExpByComp([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pLocationGrp)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pLocationGrp);
+			return ((ISingleResult<GetRptAccountingShareExpByCompResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptAgentRoveTranResult
@@ -154364,6 +154371,176 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wAmount != value))
 				{
 					this._wAmount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptAccountingShareExpByCompResult
+	{
+		
+		private string _wTranType;
+		
+		private string _wGrp;
+		
+		private string _wGrpName;
+		
+		private System.Nullable<int> _wGrpSeqNo;
+		
+		private System.Nullable<int> _wCompNo;
+		
+		private string _wCompName;
+		
+		private System.Nullable<int> _wSortSeq;
+		
+		private string _wCurrCode;
+		
+		private System.Nullable<decimal> _wAmt;
+		
+		public GetRptAccountingShareExpByCompResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranType", DbType="VarChar(30)")]
+		public string wTranType
+		{
+			get
+			{
+				return this._wTranType;
+			}
+			set
+			{
+				if ((this._wTranType != value))
+				{
+					this._wTranType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGrp", DbType="VarChar(30)")]
+		public string wGrp
+		{
+			get
+			{
+				return this._wGrp;
+			}
+			set
+			{
+				if ((this._wGrp != value))
+				{
+					this._wGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGrpName", DbType="NVarChar(200)")]
+		public string wGrpName
+		{
+			get
+			{
+				return this._wGrpName;
+			}
+			set
+			{
+				if ((this._wGrpName != value))
+				{
+					this._wGrpName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGrpSeqNo", DbType="Int")]
+		public System.Nullable<int> wGrpSeqNo
+		{
+			get
+			{
+				return this._wGrpSeqNo;
+			}
+			set
+			{
+				if ((this._wGrpSeqNo != value))
+				{
+					this._wGrpSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompName", DbType="NVarChar(200)")]
+		public string wCompName
+		{
+			get
+			{
+				return this._wCompName;
+			}
+			set
+			{
+				if ((this._wCompName != value))
+				{
+					this._wCompName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSortSeq", DbType="Int")]
+		public System.Nullable<int> wSortSeq
+		{
+			get
+			{
+				return this._wSortSeq;
+			}
+			set
+			{
+				if ((this._wSortSeq != value))
+				{
+					this._wSortSeq = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmt", DbType="Decimal(18,6)")]
+		public System.Nullable<decimal> wAmt
+		{
+			get
+			{
+				return this._wAmt;
+			}
+			set
+			{
+				if ((this._wAmt != value))
+				{
+					this._wAmt = value;
 				}
 			}
 		}

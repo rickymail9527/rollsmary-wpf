@@ -11514,4 +11514,19 @@
       <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptAccountingShareExpByComp" Method="GetRptAccountingShareExpByComp">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetRptAccountingShareExpByCompResult">
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wGrp" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wGrpName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wGrpSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wSortSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wAmt" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
