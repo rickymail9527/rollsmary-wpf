@@ -95,6 +95,8 @@ namespace RollsMary.Agent.ViewModel {
         private string __currentIVRPwd;
         public object __orgAgent = new GetAgent_ByKeyResult();
         private GetAgent_ByKeyResult __orgAgent2 = new GetAgent_ByKeyResult();
+        //2018-06-29 新授權SMS 原授權信息(未修改前)
+        private AgentAuthAccessModel __orgAgentAuthAccess = new AgentAuthAccessModel();
         private string __wWebPassword = "";
         private bool __IsGenWebPassword = false;
         private char _actionType = 'U';
@@ -1031,7 +1033,12 @@ namespace RollsMary.Agent.ViewModel {
         private GetAgentExtByAgentCodeInResult _agentExtResult_ORG;
 
         public GetAgentExtByAgentCodeInResult AgentExtResult_ORG {
-            get { return _agentExtResult_ORG; }
+            get {
+                if (_agentExtResult_ORG == null) {
+                    _agentExtResult_ORG = new GetAgentExtByAgentCodeInResult();
+                }
+                return _agentExtResult_ORG;
+            }
             set {
                 Set(() => AgentExtResult_ORG, ref _agentExtResult_ORG, value);
             }
@@ -2780,7 +2787,8 @@ namespace RollsMary.Agent.ViewModel {
                             wCode = AgentDtlResult.wNationality ?? "",
                             wCName = AgentDtlResult.wNationalityDesc ?? "",
                             wCountryCode = ""
-                        }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                        },
+                        bFunctionCd = ViewModelCode.POPUPADDRESS
                     };
                     CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeNationality", _cparam);
                     break;
@@ -2795,7 +2803,8 @@ namespace RollsMary.Agent.ViewModel {
                                 wCode = UcNationVM.EnteredProvince.wCountryCode ?? "",
                                 wCName = UcNationVM.EnteredProvince.wCName ?? "",
                                 wCountryCode = UcNationVM.EnteredCountry.wCountryCode ?? ""
-                            }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                            },
+                            bFunctionCd = ViewModelCode.POPUPADDRESS
                         };
                         CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeProvince", _bparam);
                     }
@@ -2807,7 +2816,8 @@ namespace RollsMary.Agent.ViewModel {
                             wCode = AgentExtResult.wPlaceOfIssue ?? "",
                             wCName = AgentExtResult.wPlaceOfIssueDesc ?? "",
                             wCountryCode = ""
-                        }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                        },
+                        bFunctionCd = ViewModelCode.POPUPADDRESS
                     };
                     CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangePlaceOfIssue", _iparam);
                     break;
@@ -2818,7 +2828,8 @@ namespace RollsMary.Agent.ViewModel {
                             wCName = AgentDtlResult.wAddress,
                             //wCountryCode = AgentDtlResult.wNationality ?? ""
                             wCountryCode = UcNationVM.EnteredCountry.wCountryCode ?? ""
-                        }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                        },
+                        bFunctionCd = ViewModelCode.POPUPADDRESS
                     };
                     CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeAddress", _aparam);
                     break;
@@ -2832,7 +2843,8 @@ namespace RollsMary.Agent.ViewModel {
                             wCode = UcNationVM.EnteredProvince.wCountryCode ?? "",
                             wCName = UcNationVM.EnteredProvince.wCName ?? "",
                             wCountryCode = UcNationVM.EnteredCountry.wCountryCode ?? ""
-                        }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                        },
+                        bFunctionCd = ViewModelCode.POPUPADDRESS
                     };
                     CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeAddress", _provinceparam);
                     break;
@@ -2849,7 +2861,8 @@ namespace RollsMary.Agent.ViewModel {
                                 wCName = UcNationVM.EnteredCity.wCName ?? "",
                                 wCountryCode = UcNationVM.EnteredCountry.wCountryCode ?? "",
                                 wRefCode = UcNationVM.EnteredProvince.wCountryCode
-                            }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                            },
+                            bFunctionCd = ViewModelCode.POPUPADDRESS
                         };
                         CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeAddress", _cityparam);
                     }
@@ -2867,7 +2880,8 @@ namespace RollsMary.Agent.ViewModel {
                                 wCName = UcNationVM.EnteredCity.wCName ?? "",
                                 wCountryCode = UcNationVM.EnteredCountry.wCountryCode ?? "",
                                 wRefCode = UcNationVM.EnteredCity.wCountryCode
-                            }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                            },
+                            bFunctionCd = ViewModelCode.POPUPADDRESS
                         };
                         CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeAddress", _cityparam);
                     }
@@ -2881,7 +2895,8 @@ namespace RollsMary.Agent.ViewModel {
                                 wCName = AgentExtResult.wStreetDesc ?? "",
                                 wCountryCode = AgentDtlResult.wNationality ?? "",
                                 wRefCode = AgentExtResult.wCountyCode
-                            }, bFunctionCd = ViewModelCode.POPUPADDRESS
+                            },
+                            bFunctionCd = ViewModelCode.POPUPADDRESS
                         };
                         CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeAddress", _streetparam);
                     }
@@ -3516,6 +3531,9 @@ namespace RollsMary.Agent.ViewModel {
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
+                //2018-06-29 新授權SMS 原授權信息(未修改前)
+                Share.Utils.CopyClassProperties(AgentAuthAccessResult, ref __orgAgentAuthAccess);
+
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
             } finally {
@@ -4479,8 +4497,86 @@ namespace RollsMary.Agent.ViewModel {
                                 _toValue = _agentStatusLst.Where(q => q.Key == _newAgent.wStatus.ToString()).Any() ? _agentStatusLst.Where(q => q.Key == _newAgent.wStatus.ToString()).FirstOrDefault().Title : "";
                                 _contentChangeStr += _statusStr + " \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
                             }
-                            string _oldAuthAction = "";
-                            string _newAuthAction = "";
+
+                            if (_newAgent.wType == "AUTH") {
+                                //2018-06-29 授權新修改SMS模板
+                                //賬房授權
+                                string _oldAccountAuthAction = "";
+                                string _newAccountAuthAction = "";
+
+                                //消費授權
+                                string _oldExpAuthAction = "";
+                                string _newExpAuthAction = "";
+
+                                // _oldAuthAction += _oldAgent.wau_ == 'Y' ? "<wtxtAuComm> " : "";
+                                //賬房授權
+                                _oldAccountAuthAction += __orgAgentAuthAccess.wAu_Comm ? "<wtxtAu_Comm>、" : "";
+                                _oldAccountAuthAction += __orgAgentAuthAccess.wAu_Store ? "<wtxtAu_Store>、" : "";
+                                _oldAccountAuthAction += __orgAgentAuthAccess.wAu_IOU ? "<wtxtAu_IOU>、" : "";
+                                _oldAccountAuthAction += _oldAgent.wAuOther == 'Y' ? ("<wtxtAu_Other>-" + _oldAgent.wAuOtherRemark + "、") : "";
+
+                                _newAccountAuthAction += AgentAuthAccessResult.wAu_Comm ? "<wtxtAu_Comm>、" : "";
+                                _newAccountAuthAction += AgentAuthAccessResult.wAu_Store ? "<wtxtAu_Store>、" : "";
+                                _newAccountAuthAction += AgentAuthAccessResult.wAu_IOU ? "<wtxtAu_IOU>、" : "";
+                                _newAccountAuthAction += _newAgent.wAuOther == 'Y' ? ("<wtxtAu_Other>-" + _newAgent.wAuOtherRemark + "、") : "";
+
+                                //消費
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Free_Car ? "<wtxtAu_Free_Car>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Charged_Car ? "<wtxtAu_Charged_Car>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Place_Expense_Cate_F ? "<wtxtAu_Place_Expense_Cate_F>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Signthe_Bill ? "<wtxtAu_Signthe_Bill>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Room ? "<wtxtAu_Room>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Boat ? "<wtxtAu_Boat>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Ticket ? "<wtxtAu_Ticket>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Flight ? "<wtxtAu_Flight>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Show_Ticket ? "<wtxtAu_Show_Ticket>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Checkin_Booking ? "<wtxtAu_Checkin_Booking>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Private_Plane_Booking ? "<wtxtAu_Private_Plane_Booking>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Visa ? "<wtxtAu_Visa>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Shopping ? "<wtxtAu_Shopping>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Yacht ? "<wtxtAu_Yacht>、" : "";
+                                _oldExpAuthAction += __orgAgentAuthAccess.wAu_Sun_Trip ? "<wtxtAu_Sun_Trip>、" : "";
+                                _oldExpAuthAction += __orgAgentExt.wAuRemark == 'Y' ? ("<wtxtAu_Remark>-" + __orgAgentExt.wAuRemarkValue + "、") : "";
+
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Free_Car ? "<wtxtAu_Free_Car>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Charged_Car ? "<wtxtAu_Charged_Car>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Place_Expense_Cate_F ? "<wtxtAu_Place_Expense_Cate_F>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Signthe_Bill ? "<wtxtAu_Signthe_Bill>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Room ? "<wtxtAu_Room>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Boat ? "<wtxtAu_Boat>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Ticket ? "<wtxtAu_Ticket>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Flight ? "<wtxtAu_Flight>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Show_Ticket ? "<wtxtAu_Show_Ticket>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Checkin_Booking ? "<wtxtAu_Checkin_Booking>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Private_Plane_Booking ? "<wtxtAu_Private_Plane_Booking>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Visa ? "<wtxtAu_Visa>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Shopping ? "<wtxtAu_Shopping>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Yacht ? "<wtxtAu_Yacht>、" : "";
+                                _newExpAuthAction += AgentAuthAccessResult.wAu_Sun_Trip ? "<wtxtAu_Sun_Trip>、" : "";
+                                _newExpAuthAction += AgentExtResult.wAuRemark == 'Y' ? ("<wtxtAu_Remark>-" + AgentExtResult.wAuRemarkValue + "、") : "";
+
+
+                                /*
+                                賬房授權   wtxtCageAuth
+                                消費授權   wtxtExpAuth 
+                                 */
+                                if (_oldAccountAuthAction != _newAccountAuthAction || _oldExpAuthAction != _newExpAuthAction) {
+                                    string _authActionStr = "<wtxtAuthAction>\r\n";
+                                    _contentChangeStr += _authActionStr;
+                                    if (_oldAccountAuthAction != _newAccountAuthAction) {
+                                        _contentChangeStr += "<wtxtCageAuth> <wtxtFr>" + ReplaceLastLetter(_oldAccountAuthAction, "、", "。") + " <wtxtChangeTo> " + ReplaceLastLetter(_newAccountAuthAction, "、", "。");
+                                    }
+                                    if (_oldExpAuthAction != _newExpAuthAction) {
+                                        _contentChangeStr += "<wtxtExpAuth> <wtxtFr>" + ReplaceLastLetter(_oldExpAuthAction, "、", "。") + " <wtxtChangeTo> " + ReplaceLastLetter(_newExpAuthAction, "、", "。");
+
+                                    }
+                                    _contentChangeStr += Environment.NewLine;
+                                }
+                            }
+
+
+                            /*
+                             授權有更改, 所以修改SMS的模板2018-06-29
                             if (_newAgent.wType == "AUTH") {
                                 _oldAuthAction += _oldAgent.wAuComm == 'Y' ? "<wtxtAuComm> " : "";
                                 _oldAuthAction += _oldAgent.wAuExp == 'Y' ? "<wtxtAuExp> " : "";
@@ -4504,6 +4600,8 @@ namespace RollsMary.Agent.ViewModel {
                                     _contentChangeStr += _authActionStr + " \r\n<wtxtFr> " + _oldAuthAction + " <wtxtChangeTo> " + _newAuthAction + Environment.NewLine;
                                 }
                             }
+                            */
+
                             // remark this and send using sp
                             ///*
                             if (_oldAgent.wStoreNegativeAmt != _newAgent.wStoreNegativeAmt) {
@@ -4653,6 +4751,13 @@ namespace RollsMary.Agent.ViewModel {
                 //    ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + Lang.txtMDBoss);
                 //}
             }
+        }
+
+        private string ReplaceLastLetter(string pString, string pOldLastStr, string pNewLastStr) {
+            if (string.IsNullOrEmpty(pString) || pString.Length == 0 || !pString.EndsWith(pOldLastStr)) {
+                return pString;
+            }
+            return pString.Substring(0, pString.Length - 1) + pNewLastStr;
         }
 
         public void SendSMSAgentType(GetAgent_ByKeyResult _orgAgent, GetAgent_ByKeyResult _newAgent) {
