@@ -2,7 +2,6 @@
 using RollsMary.Data.RequestModels.VIP;
 using RollsMary.Wcf.ResponseModels.VIP;
 using System;
-using System.Linq;
 using System.ServiceModel;
 
 namespace RollsMary.Wcf.Services {
@@ -29,14 +28,15 @@ namespace RollsMary.Wcf.Services {
         }
 
         #region VIP客戶
-        public SetVIPPersonRp SetVIPPerson(SetVIPPersonRt pRt) {
-            var _rp = new SetVIPPersonRp();
+        public ActionVIPPersonRp ActionVIPPerson(ActionVIPPersonRt pRt) {
+            var _rp = new ActionVIPPersonRp();
 
+            long? _vipPersonRid = 0;
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            var _lst = this.Invoke(_info => _info.SetVIPPerson(pRt, ref _errCode, ref _msg), ref _msg);
-            _rp.wVIPPersonRid = _lst.FirstOrDefault()?.RowID ?? 0;
+            var _lst = this.Invoke(_info => _info.ActionVIPPerson(pRt, ref _vipPersonRid, ref _errCode, ref _msg), ref _msg);
+            _rp.wVIPPersonRid = _vipPersonRid.GetValueOrDefault(0);
             _rp.ErrCode = _errCode;
             _rp.msg = _msg;
 
@@ -54,6 +54,17 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetVIPPersonAgentByVIPPersonRidRp GetVIPPersonAgentByVIPPersonRid(GetVIPPersonAgentByVIPPersonRidRt pRt) {
+            var _rp = new GetVIPPersonAgentByVIPPersonRidRp();
+
+            var _msg = string.Empty;
+            var _lst = this.Invoke(_info => _info.GetVIPPersonAgentByVIPPersonRid(pRt, ref _msg), ref _msg);
+            _rp.wLst = _lst;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
         public GetAgentAuthLstForVIPRp GetAgentAuthLstForVIP(GetAgentAuthLstForVIPRt pRt) {
             var _rp = new GetAgentAuthLstForVIPRp();
 
@@ -64,23 +75,11 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
-
-        public GetAgentFollowForVIPRp GetAgentFollowForVIP(GetAgentFollowForVIPRt pRt) {
-            var _rp = new GetAgentFollowForVIPRp();
-
-            var _msg = string.Empty;
-            var _lst = this.Invoke(_info => _info.GetAgentFollowForVIP(pRt, ref _msg), ref _msg);
-            _rp.wLst = _lst;
-            _rp.msg = _msg;
-
-            return _rp;
-        }
         #endregion
 
         #region VIP客戶生日
         public ActionBirthdayRp ActionBirthday(ActionBirthdayRt pRt) {
             var _rp = new ActionBirthdayRp();
-
 
             long? _birthdayRid = 0;
             int? _errCode = 0;
@@ -110,6 +109,30 @@ namespace RollsMary.Wcf.Services {
 
             var _msg = string.Empty;
             var _lst = this.Invoke(_info => _info.GetBirthdayGiftLst(pRt, ref _msg), ref _msg);
+            _rp.wLst = _lst;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetAgentFollowForVIPRp GetAgentFollowForVIP(GetAgentFollowForVIPRt pRt) {
+            var _rp = new GetAgentFollowForVIPRp();
+
+            var _msg = string.Empty;
+            var _lst = this.Invoke(_info => _info.GetAgentFollowForVIP(pRt, ref _msg), ref _msg);
+            _rp.wLst = _lst;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+        #endregion
+
+        #region 文檔
+        public GetDocumentForVIPRp GetDocumentForVIP(GetDocumentForVIPRt pRt) {
+            var _rp = new GetDocumentForVIPRp();
+
+            var _msg = string.Empty;
+            var _lst = this.Invoke(_info => _info.GetDocumentForVIP(pRt, ref _msg), ref _msg);
             _rp.wLst = _lst;
             _rp.msg = _msg;
 

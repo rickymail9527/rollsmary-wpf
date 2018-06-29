@@ -9,6 +9,7 @@ using RollsMary.VIP.VIPService;
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -88,6 +89,12 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __personName, value); }
         }
 
+        private string __relationship;
+        public string Relationship {
+            get { return __relationship; }
+            set { this.SetValue(ref __relationship, value); }
+        }
+
         private string __approvedStatus;
         public string ApprovedStatus {
             get { return __approvedStatus; }
@@ -97,7 +104,12 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         private string __giftStatus;
         public string GiftStatus {
             get { return __giftStatus; }
-            set { this.SetValue(ref __giftStatus, value); }
+            set {
+                if (this.SetValue(ref __giftStatus, value)) {
+                    if (value == "Y")
+                        this.PresetGiftDt = DateTime.Today;
+                }
+            }
         }
 
         private string __smsStatus;
@@ -124,8 +136,14 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __isRefusedContact, value); }
         }
 
-        private DateTime __birthday;
-        public DateTime Birthday {
+        private bool __isChineseCalendar;
+        public bool IsChineseCalendar {
+            get { return __isChineseCalendar; }
+            set { this.SetValue(ref __isChineseCalendar, value); }
+        }
+
+        private DateTime? __birthday;
+        public DateTime? Birthday {
             get { return __birthday; }
             set { this.SetValue(ref __birthday, value); }
         }
@@ -276,23 +294,24 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
-        private BirthdayGiftDtlViewModel ConvertToBirthdayGiftModel(GetBirthdayGiftLstResult pResult) {
-            return new BirthdayGiftDtlViewModel(pResult.RowID, this.RowID, pResult.wActionType) {
-                Gender = pResult.wGenderCd,
-                Birthday = pResult.wBirthday,
-                SolarBirthday = pResult.wSolarBirthday,
-                LunarBirthday = pResult.wLunarBirthday,
-                CurrencyCd = pResult.wCurrencyCd,
-                BudgetAmt = pResult.wBudgetAmt,
-                TotalAmt = pResult.wTotalAmt,
-                GiftDescription = pResult.wGiftDescription,
-                GiftReason = pResult.wGiftReason,
-                Remark = pResult.wRemark,
-                BirthdaySource = pResult.wSourceCd,
-                ContactWay = pResult.wContactWayCd,
-                TelNumber = pResult.wTelNumber,
-                WeChatNumber = pResult.wWeChatNumber,
-                WhatsappNumber = pResult.wWhatsappNumber,
+        private BirthdayGiftDtlViewModel ConvertToBirthdayGiftModel(GetBirthdayGiftLstResult result) {
+            return new BirthdayGiftDtlViewModel(result.RowID, this.RowID, result.wDocumentRid, result.wActionType) {
+                GiftReason = result.wGiftReason,
+                Gender = result.wGender,
+                BudgetCurrencyCd = result.wBudgetCurrency,
+                BudgetAmt = result.wBudgetAmt,
+                CostCurrencyCd = result.wCostCurrency,
+                CostAmt = result.wCostAmt,
+                ImageData = result.wDocumentData,
+                ImageName = result.wDocumentName,
+                GiftDescription = result.wGiftDescription,
+                Remark = result.wRemark,
+                ContactWay = result.wContactWay,
+                TelNumber = result.wTelNumber,
+                WeChatNumber = result.wWeChatNumber,
+                WeChatName = result.wWeChatName,
+                WhatsappNumber = result.wWhatsappNumber,
+                BirthdaySource = result.wSource,
                 IsEdit = this.IsEdit
             };
         }
@@ -305,21 +324,43 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         public GetBirthdayGiftResult[] SetBirthdayGiftResult(long pUpdBy) {
             return this.BirthdayGiftLst.Select(item => new GetBirthdayGiftResult {
                 RowID = item.RowID,
-                wBirthdayRid = item.BirthdayRid,
+                wBirthdayRid = this.RowID,
                 wActionType = item.ActionType,
-                wCurrencyCd = item.CurrencyCd,
-                wBudgetAmt = item.BudgetAmt.Value,
-                wTotalAmt = item.TotalAmt.Value,
-                wGiftDescription = item.GiftDescription,
                 wGiftReason = item.GiftReason,
-                wContactWayCd = item.ContactWay,
+                wGiftDescription = item.GiftDescription,
+                wBudgetCurrency = item.BudgetCurrencyCd,
+                wBudgetAmt = item.BudgetAmt.Value,
+                wCostCurrency = item.CostCurrencyCd,
+                wCostAmt = item.CostAmt.Value,
+                wContactWay = item.ContactWay,
                 wTelNumber = item.TelNumber,
                 wWeChatNumber = item.WeChatNumber,
+                wWeChatName = item.WeChatName,
                 wWhatsappNumber = item.WhatsappNumber,
-                wSourceCd = item.BirthdaySource,
                 wRemark = item.Remark,
+                wSource = item.BirthdaySource,
                 wCrtBy = pUpdBy,
                 wCrtDt = DateTime.Now,
+                wUpdBy = pUpdBy,
+                wUpdDt = DateTime.Now,
+                wStatus = 'A',
+            }).ToArray();
+        }
+
+        public GetDocumentForVIPResult[] SetBirthdayGiftImageResult(long pUpdBy) {
+            return this.BirthdayGiftLst.Where(item => !string.IsNullOrWhiteSpace(item.ImageName)).Select(item => new GetDocumentForVIPResult {
+                RowID = item.DocumentRid,
+                wRefRID = item.RowID,
+                wRefTable = "eBirthdayGift",
+                wType = "photo",
+                wDocName = item.ImageName,
+                wDocExt = Path.GetExtension(item.ImageName),
+                wFileData = item.ImageData,
+                wDesc = string.Empty,
+                wCategory = string.Empty,
+                wSysRemark = string.Empty,
+                wCompNo = LoginInfo.wCompNo,
+                wCageCodeIn = LoginInfo.wCageCodeIn,
                 wUpdBy = pUpdBy,
                 wUpdDt = DateTime.Now,
                 wStatus = 'A',

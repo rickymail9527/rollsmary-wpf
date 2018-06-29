@@ -1,6 +1,6 @@
 ﻿using Microsoft.Win32;
 using Microstar.Navigator.MvvmSharp;
-using System;
+using RollsMary.Share.Resources;
 using System.Data.Linq;
 using System.IO;
 using System.Windows;
@@ -10,9 +10,10 @@ using System.Windows.Media.Imaging;
 
 namespace RollsMary.VIP.ViewModel.Birthday {
     public class BirthdayGiftDtlViewModel : MvvmObserver {
-        public BirthdayGiftDtlViewModel(long pRowID, long pBirthdayRid, char pActionType) {
+        public BirthdayGiftDtlViewModel(long pRowID, long pBirthdayRid, long? pDocumentRid, char pActionType) {
             this.RowID = pRowID;
             this.BirthdayRid = pBirthdayRid;
+            this.DocumentRid = pDocumentRid.GetValueOrDefault(0);
             this.ActionType = pActionType;
         }
 
@@ -20,31 +21,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         public long BirthdayRid { get; }
 
+        public long DocumentRid { get; }
+
         public char ActionType { get; }
-
-        private string __gender;
-        public string Gender {
-            get { return __gender; }
-            set { this.SetValue(ref __gender, value); }
-        }
-
-        private DateTime __birthday;
-        public DateTime Birthday {
-            get { return __birthday; }
-            set { this.SetValue(ref __birthday, value); }
-        }
-
-        private DateTime __solarBirthday;
-        public DateTime SolarBirthday {
-            get { return __solarBirthday; }
-            set { this.SetValue(ref __solarBirthday, value); }
-        }
-
-        private DateTime __lunarBirthday;
-        public DateTime LunarBirthday {
-            get { return __lunarBirthday; }
-            set { this.SetValue(ref __lunarBirthday, value); }
-        }
 
         private string __giftReason;
         public string GiftReason {
@@ -52,16 +31,16 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __giftReason, value); }
         }
 
-        private string __giftDescription;
-        public string GiftDescription {
-            get { return __giftDescription; }
-            set { this.SetValue(ref __giftDescription, value); }
+        private string __gender;
+        public string Gender {
+            get { return __gender; }
+            set { this.SetValue(ref __gender, value); }
         }
 
-        private string __currencyCd;
-        public string CurrencyCd {
-            get { return __currencyCd; }
-            set { this.SetValue(ref __currencyCd, value); }
+        private string __budgetCurrencyCd;
+        public string BudgetCurrencyCd {
+            get { return __budgetCurrencyCd; }
+            set { this.SetValue(ref __budgetCurrencyCd, value); }
         }
 
         private decimal? __budgetAmt;
@@ -70,10 +49,28 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __budgetAmt, value); }
         }
 
-        private decimal? __totalAmt;
-        public decimal? TotalAmt {
-            get { return __totalAmt; }
-            set { this.SetValue(ref __totalAmt, value); }
+        private ImageSource __imageSource;
+        public ImageSource ImageSource {
+            get { return __imageSource; }
+            private set { this.SetValue(ref __imageSource, value); }
+        }
+
+        private string __giftDescription;
+        public string GiftDescription {
+            get { return __giftDescription; }
+            set { this.SetValue(ref __giftDescription, value); }
+        }
+
+        private string __costCurrencyCd;
+        public string CostCurrencyCd {
+            get { return __costCurrencyCd; }
+            set { this.SetValue(ref __costCurrencyCd, value); }
+        }
+
+        private decimal? __costAmt;
+        public decimal? CostAmt {
+            get { return __costAmt; }
+            set { this.SetValue(ref __costAmt, value); }
         }
 
         private string __contactWay;
@@ -88,28 +85,34 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __telNumber, value); }
         }
 
-        private string __whatsappNumber;
-        public string WhatsappNumber {
-            get { return __whatsappNumber; }
-            set { this.SetValue(ref __whatsappNumber, value); }
-        }
-
         private string __weChatNumber;
         public string WeChatNumber {
             get { return __weChatNumber; }
             set { this.SetValue(ref __weChatNumber, value); }
         }
 
-        private string __remark;
-        public string Remark {
-            get { return __remark; }
-            set { this.SetValue(ref __remark, value); }
+        private string __weChatName;
+        public string WeChatName {
+            get { return __weChatName; }
+            set { this.SetValue(ref __weChatName, value); }
+        }
+
+        private string __whatsappNumber;
+        public string WhatsappNumber {
+            get { return __whatsappNumber; }
+            set { this.SetValue(ref __whatsappNumber, value); }
         }
 
         private string __birthdaySource;
         public string BirthdaySource {
             get { return __birthdaySource; }
             set { this.SetValue(ref __birthdaySource, value); }
+        }
+
+        private string __remark;
+        public string Remark {
+            get { return __remark; }
+            set { this.SetValue(ref __remark, value); }
         }
 
         private bool __isEditabled = true;
@@ -123,6 +126,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             get { return __isEdit; }
             set { this.SetValue(ref __isEdit, value); }
         }
+
+        #region 上傳圖片
+        private string __fileName = null;
+        private byte[] __imageBuffer = null;
 
         private string __imageName;
         public string ImageName {
@@ -139,12 +146,6 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
-        private ImageSource __imageSource;
-        public ImageSource ImageSource {
-            get { return __imageSource; }
-            set { this.SetValue(ref __imageSource, value); }
-        }
-
         public void Image_Loaded(object sender, RoutedEventArgs e) {
             var _img = sender as Image;
             if (_img != null) {
@@ -152,19 +153,17 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
-        private void FileName_Loaded(object sender, RoutedEventArgs e) {
-            var _fileName = sender as TextBlock;
+        public void FileName_Loaded(object sender, RoutedEventArgs e) {
+            var _fileName = sender as TextBox;
             if (_fileName != null)
                 _fileName.Text = this.ImageName;
         }
 
-        private string __fileName = null;
-        private byte[] __imageBuffer = null;
-
-        public void SelectFile(Window Owner, Image Thumbnail, TextBlock FileName) {
+        public void SelectImage(Window Owner, Image Thumbnail, TextBox FileName) {
             var ofd = new OpenFileDialog();
             ofd.Filter = "Imge|*.jpg;*.png;*bmp";
             ofd.Multiselect = false;
+            ofd.Title = Lang.txtUploadImage;
             if (ofd.ShowDialog(Owner) == true) {
                 __fileName = Path.GetFileName(ofd.FileName);
                 __imageBuffer = File.ReadAllBytes(ofd.FileName);
@@ -172,6 +171,16 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 FileName.Text = __fileName;
                 Thumbnail.Source = this.ConverteToBitmapImage(__imageBuffer);
             }
+        }
+
+        public void SaveImage(bool pIsSave) {
+            if (pIsSave) {
+                this.ImageName = __fileName;
+                this.ImageData = new Binary(__imageBuffer);
+            }
+
+            __fileName = null;
+            __imageBuffer = null;
         }
 
         private BitmapImage ConverteToBitmapImage(byte[] _fileData) {
@@ -188,10 +197,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 return null;
             }
         }
+        #endregion
 
-        public void SaveImage() {
-            this.ImageName = __fileName;
-            this.ImageData = new Binary(__imageBuffer);
-        }
+
     }
 }

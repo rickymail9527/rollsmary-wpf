@@ -3,13 +3,13 @@
 namespace RollsMary.VIP.Service {
     interface IVIPRepository {
         #region VIP客戶
-        SetVIPPersonRp SetVIPPerson(SetVIPPersonRt pRt);
+        ActionVIPPersonRp ActionVIPPerson(ActionVIPPersonRt pRt);
 
         GetVIPPersonLstRp GetVIPPersonLst(GetVIPPersonLstRt pRt);
 
-        GetAgentAuthLstForVIPRp GetAgentAuthLst(GetAgentAuthLstForVIPRt pRt);
+        GetVIPPersonAgentByVIPPersonRidRp GetVIPPersonAgentByVIPPersonRid(GetVIPPersonAgentByVIPPersonRidRt pRt);
 
-        GetAgentFollowForVIPRp GetAgentFollow(GetAgentFollowForVIPRt pRt);
+        GetAgentAuthLstForVIPRp GetAgentAuthLst(GetAgentAuthLstForVIPRt pRt);
         #endregion
 
         #region VIP客戶生日
@@ -18,6 +18,12 @@ namespace RollsMary.VIP.Service {
         GetBirthdayLstRp GetBirthdayLst(GetBirthdayLstRt pRt);
 
         GetBirthdayGiftLstRp GetBirthdayGiftLst(GetBirthdayGiftLstRt pRt);
+
+        GetAgentFollowForVIPRp GetAgentFollow(GetAgentFollowForVIPRt pRt);
+        #endregion
+
+        #region 文檔
+        GetDocumentForVIPRp GetDocumentForVIP(GetDocumentForVIPRt pRt);
         #endregion
     }
 }

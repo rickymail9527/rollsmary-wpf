@@ -33603,15 +33603,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 慶生日期（舊曆）.
-        /// </summary>
-        public static string txtLunarBirthday {
-            get {
-                return ResourceManager.GetString("txtLunarBirthday", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 舊曆.
         /// </summary>
         public static string txtLunarCalendarType {
@@ -40244,24 +40235,6 @@ namespace RollsMary.Share.Resources {
         public static string txtPersonContactWay {
             get {
                 return ResourceManager.GetString("txtPersonContactWay", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 農曆生日.
-        /// </summary>
-        public static string txtPersonLunarBirthday {
-            get {
-                return ResourceManager.GetString("txtPersonLunarBirthday", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 客人生日.
-        /// </summary>
-        public static string txtPersonSolarBirthday {
-            get {
-                return ResourceManager.GetString("txtPersonSolarBirthday", resourceCulture);
             }
         }
         
@@ -48897,15 +48870,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 慶生日期（新曆）.
-        /// </summary>
-        public static string txtSolarBirthday {
-            get {
-                return ResourceManager.GetString("txtSolarBirthday", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 新曆.
         /// </summary>
         public static string txtSolarCalendarType {
@@ -53456,6 +53420,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 上傳圖片.
+        /// </summary>
+        public static string txtUploadImage {
+            get {
+                return ResourceManager.GetString("txtUploadImage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 護照.
         /// </summary>
         public static string txtUploadPassport {
@@ -54176,7 +54149,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 微信昵稱.
+        ///   Looks up a localized string similar to 微信暱稱.
         /// </summary>
         public static string txtWeChatName {
             get {

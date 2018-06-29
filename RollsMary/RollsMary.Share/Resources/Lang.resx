@@ -27865,6 +27865,18 @@
   <data name="typeCPY_REPORT_Core" xml:space="preserve">
     <value>報表</value>
   </data>
+  <data name="wURLAddress" xml:space="preserve">
+    <value>URL地址</value>
+  </data>
+  <data name="wURLType" xml:space="preserve">
+    <value>URL類型</value>
+  </data>
+  <data name="msg_saveAirTicketRefundFirst" xml:space="preserve">
+    <value>機票正在退款，請先保存</value>
+  </data>
+  <data name="msg_savePassengerInfoFirst" xml:space="preserve">
+    <value>乘客資料改變，請先保存</value>
+  </data>
   <data name="typeVIP_Core" xml:space="preserve">
     <value>VIP</value>
   </data>
@@ -27913,11 +27925,8 @@
   <data name="txtLunarCalendarType" xml:space="preserve">
     <value>舊曆</value>
   </data>
-  <data name="txtSolarBirthday" xml:space="preserve">
-    <value>慶生日期（新曆）</value>
-  </data>
-  <data name="txtLunarBirthday" xml:space="preserve">
-    <value>慶生日期（舊曆）</value>
+  <data name="txtBirthday" xml:space="preserve">
+    <value>慶生日期</value>
   </data>
   <data name="txtAgentFollowTeam" xml:space="preserve">
     <value>組別</value>
@@ -27938,7 +27947,7 @@
     <value>微信號碼</value>
   </data>
   <data name="txtWeChatName" xml:space="preserve">
-    <value>微信昵稱</value>
+    <value>微信暱稱</value>
   </data>
   <data name="txtIsWeChatVerify" xml:space="preserve">
     <value>已核實微信</value>
@@ -27982,12 +27991,6 @@
   <data name="txtActionType" xml:space="preserve">
     <value>操作</value>
   </data>
-  <data name="txtPersonSolarBirthday" xml:space="preserve">
-    <value>客人生日</value>
-  </data>
-  <data name="txtPersonLunarBirthday" xml:space="preserve">
-    <value>農曆生日</value>
-  </data>
   <data name="txtBirthdayGiftBudgetAmt" xml:space="preserve">
     <value>預算</value>
   </data>
@@ -28006,16 +28009,7 @@
   <data name="txtBirthdaySource" xml:space="preserve">
     <value>生日資料來源</value>
   </data>
-  <data name="wURLAddress" xml:space="preserve">
-    <value>URL地址</value>
-  </data>
-  <data name="wURLType" xml:space="preserve">
-    <value>URL類型</value>
-  </data>
-  <data name="msg_saveAirTicketRefundFirst" xml:space="preserve">
-    <value>機票正在退款，請先保存</value>
-  </data>
-  <data name="msg_savePassengerInfoFirst" xml:space="preserve">
-    <value>乘客資料改變，請先保存</value>
+  <data name="txtUploadImage" xml:space="preserve">
+    <value>上傳圖片</value>
   </data>
 </root>

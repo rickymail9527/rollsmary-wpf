@@ -1,5 +1,7 @@
-﻿using RollsMary.Base.ViewModel;
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share.CRM.Utils;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
@@ -9,14 +11,13 @@ using RollsMary.VIP.Helper;
 using RollsMary.VIP.Service;
 using RollsMary.VIP.VIPService;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Input;
 
 namespace RollsMary.VIP.ViewModel {
     public sealed class PersonDtlViewModel : MvvmObserver {
@@ -52,15 +53,20 @@ namespace RollsMary.VIP.ViewModel {
             set { this.SetValue(ref __personIdentityCd, value); }
         }
 
+        private string __genderCd;
+        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtVIPPersonGender))]
+        public string GenderCd {
+            get { return __genderCd; }
+            set { this.SetValue(ref __genderCd, value); }
+        }
+
         private string __authorizerAgentCodeIn;
-        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtVIPAuthorizer))]
         public string AuthorizerAgentCodeIn {
             get { return __authorizerAgentCodeIn; }
             set { this.SetValue(ref __authorizerAgentCodeIn, value); }
         }
 
         private Option __authorizer;
-        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtVIPAuthorizer))]
         public Option Authorizer {
             get { return __authorizer; }
             set {
@@ -73,29 +79,38 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         private Option __authorizerIdentity;
-        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtVIPAuthorizerIdentity))]
         public Option AuthorizerIdentity {
             get { return __authorizerIdentity; }
             private set { this.SetValue(ref __authorizerIdentity, value); }
         }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtVIPAuthorizerIdentity))]
         private string AuthorizerIdentityCd {
             get { return AuthorizerIdentity?.Key; }
         }
 
         private string __relationshipCd;
-        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtVIPPersonRelationship))]
         public string RelationshipCd {
             get { return __relationshipCd; }
             set { this.SetValue(ref __relationshipCd, value); }
         }
 
-        private string __genderCd;
-        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtVIPPersonGender))]
-        public string GenderCd {
-            get { return __genderCd; }
-            set { this.SetValue(ref __genderCd, value); }
+        private string __otherRelationship;
+        public string OtherRelationship {
+            get { return __otherRelationship; }
+            set { this.SetValue(ref __otherRelationship, value); }
+        }
+
+        // 出生日期
+        private DateTime? __birthdate;
+        [Required(ErrorMessage = nameof(Lang.txtVIPBirthday))]
+        public DateTime? BirthDate {
+            get { return __birthdate == DateTime.MinValue ? null : __birthdate; }
+            set {
+                this.SetValue(ref __birthdate, value);
+                if (value != null && this.Birthday == null) {
+                    this.Birthday = value;
+                }
+            }
         }
 
         private string __calendarTypeCd;
@@ -105,56 +120,12 @@ namespace RollsMary.VIP.ViewModel {
             set { this.SetValue(ref __calendarTypeCd, value); }
         }
 
+        // 慶生日期
         private DateTime? __birthday;
-        [Required(ErrorMessage = nameof(Lang.txtVIPBirthday))]
+        [Required(ErrorMessage = nameof(Lang.txtBirthday))]
         public DateTime? Birthday {
             get { return __birthday == DateTime.MinValue ? null : __birthday; }
             set { this.SetValue(ref __birthday, value); }
-        }
-
-        private DateTime? __solarBirthday;
-        [Required(ErrorMessage = nameof(Lang.txtSolarBirthday))]
-        public DateTime? SolarBirthday {
-            get { return __solarBirthday == DateTime.MinValue ? null : __solarBirthday; }
-            set { this.SetValue(ref __solarBirthday, value); }
-        }
-
-        private DateTime? __lunarBirthday;
-        [Required(ErrorMessage = nameof(Lang.txtLunarBirthday))]
-        public DateTime? LunarBirthday {
-            get { return __lunarBirthday == DateTime.MinValue ? null : __lunarBirthday; }
-            set { this.SetValue(ref __lunarBirthday, value); }
-        }
-
-        [Required(ErrorMessage = nameof(Lang.txtAgentFollowTeam))]
-        [Range(1, long.MaxValue, ErrorMessage = nameof(Lang.txtAgentFollowTeam))]
-        public long? FollowTeamRid {
-            get { return FollowTeam?.KeyID; }
-        }
-
-        private Option __followTeam;
-        [Required(ErrorMessage = nameof(Lang.txtAgentFollowTeam))]
-        public Option FollowTeam {
-            get { return __followTeam; }
-            set {
-                this.SetValue(ref __followTeam, value);
-
-                var _lst = this.AgentFollowLst?.Where(item => item.wTeamRid == value?.KeyID).Select(item => new Option { KeyID = item.wUsrRid, Title = item.wUsrName }).ToList();
-                this.FollowUsrLst = _lst?.Count > 0 ? new ReadOnlyCollection<Option>(_lst) : null;
-            }
-        }
-
-        [Required(ErrorMessage = nameof(Lang.txtAgentFollowUsr))]
-        [Range(1, long.MaxValue, ErrorMessage = nameof(Lang.txtAgentFollowUsr))]
-        public long? FollowUsrRid {
-            get { return FollowUsr?.KeyID; }
-        }
-
-        private Option __followUsr;
-        [Required(ErrorMessage = nameof(Lang.txtAgentFollowUsr))]
-        public Option FollowUsr {
-            get { return __followUsr; }
-            set { this.SetValue(ref __followUsr, value); }
         }
 
         private string __contactWayCd;
@@ -233,12 +204,6 @@ namespace RollsMary.VIP.ViewModel {
             set { this.SetValue(ref __personIdentityLst, value); }
         }
 
-        private ReadOnlyCollection<Option> __authorizerLst;
-        public ReadOnlyCollection<Option> AuthorizerLst {
-            get { return __authorizerLst; }
-            set { this.SetValue(ref __authorizerLst, value); }
-        }
-
         private ReadOnlyCollection<Option> __relationshipLst;
         public ReadOnlyCollection<Option> RelationshipLst {
             get { return __relationshipLst; }
@@ -263,33 +228,33 @@ namespace RollsMary.VIP.ViewModel {
             set { this.SetValue(ref __contactWayLst, value); }
         }
 
-        private ReadOnlyCollection<GetAgentFollowForVIPResult> __agentFollowLst;
-        public ReadOnlyCollection<GetAgentFollowForVIPResult> AgentFollowLst {
-            get { return __agentFollowLst; }
-            private set {
-                this.SetValue(ref __agentFollowLst, value);
-
-                var _lst = value?.GroupBy(item => new { item.wTeamRid, item.wTeamName }).Select(item => new Option { KeyID = item.Key.wTeamRid, Title = item.Key.wTeamName }).ToList();
-                this.FollowTeamLst = _lst?.Count > 0 ? new ReadOnlyCollection<Option>(_lst) : null;
-            }
-        }
-
-        private ReadOnlyCollection<Option> __followTeamLst;
-        public ReadOnlyCollection<Option> FollowTeamLst {
-            get { return __followTeamLst; }
-            set { this.SetValue(ref __followTeamLst, value); }
-        }
-
-        private ReadOnlyCollection<Option> __followUsrLst;
-        public ReadOnlyCollection<Option> FollowUsrLst {
-            get { return __followUsrLst; }
-            set { this.SetValue(ref __followUsrLst, value); }
-        }
-
         private ReadOnlyCollection<Option> __statusLst;
         public ReadOnlyCollection<Option> StatusLst {
             get { return __statusLst; }
             set { this.SetValue(ref __statusLst, value); }
+        }
+
+        private ReadOnlyCollection<Option> __authorizerLst;
+        public ReadOnlyCollection<Option> AuthorizerLst {
+            get { return __authorizerLst; }
+            set { this.SetValue(ref __authorizerLst, value); }
+        }
+
+        private ObservableCollection<GetVIPPersonAgentByVIPPersonRidResult> __relateAgentLst;
+        public ObservableCollection<GetVIPPersonAgentByVIPPersonRidResult> RelateAgentLst {
+            get { return __relateAgentLst ?? (__relateAgentLst = new ObservableCollection<GetVIPPersonAgentByVIPPersonRidResult>()); }
+        }
+        #endregion
+
+        #region ICOMMAND
+        private ICommand __removeRelateAgentCommand;
+        public ICommand RemoveRelateAgentCommand {
+            get { return __removeRelateAgentCommand ?? (__removeRelateAgentCommand = new RelayCommand<GetVIPPersonAgentByVIPPersonRidResult>(RemoveRelateAgent)); }
+        }
+
+        private ICommand __selectedRelateAgentCommand;
+        public ICommand SelectedRelateAgentCommand {
+            get { return __selectedRelateAgentCommand ?? (__selectedRelateAgentCommand = new RelayCommand<GetVIPPersonAgentByVIPPersonRidResult>(SelectedRelateAgent)); }
         }
         #endregion
 
@@ -319,6 +284,7 @@ namespace RollsMary.VIP.ViewModel {
                 this.PersonIdentityCd = this.PersonIdentityLst?.FirstOrDefault()?.Key;
                 this.ContactWayCd = this.ContactWayLst?.FirstOrDefault()?.Key;
                 this.StatusCd = this.StatusLst?.FirstOrDefault()?.Key;
+                this.CalendarTypeCd = this.CalendarTypeLst?.FirstOrDefault()?.Key;
             } else if (ParamIn.bActionType == ActionType.UPDATE) {
                 this.pActionType = 'U';
 
@@ -326,7 +292,7 @@ namespace RollsMary.VIP.ViewModel {
                 if (_result == null) {
                     base.PopupClose();
                 } else {
-                    await Task.Run(() => this.UcAgentVM.wAgentCodeIn = _result.wAgentCodeIn);
+                    await this.LoadRelateAgent(_result.RowID);
 
                     this.UpdateVIPPersonData(_result);
                 }
@@ -405,7 +371,7 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         private ReadOnlyCollection<Option> LoadRelationship() {
-            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_RELATIONSHIP", false));
+            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_RELATIONSHIP"));
         }
 
         private ReadOnlyCollection<Option> LoadContactWay() {
@@ -431,66 +397,88 @@ namespace RollsMary.VIP.ViewModel {
 
             return _lst?.Count > 0 ? new ReadOnlyCollection<Option>(_lst) : null;
         }
+        #endregion
 
-        private ReadOnlyCollection<GetAgentFollowForVIPResult> LoadAgentFollow(string pAgentCodeIn) {
-            var _rt = new GetAgentFollowForVIPRt {
-                pAgentCodeIn = new[] { pAgentCodeIn },
+        #region LoadData
+        private async Task LoadRelateAgent(long pVIPPersonRid) {
+            var _rt = new GetVIPPersonAgentByVIPPersonRidRt {
+                pVIPPersonRid = pVIPPersonRid,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-            var _rp = string.IsNullOrWhiteSpace(pAgentCodeIn) ? null : __repository.GetAgentFollow(_rt);
 
-            var _lst = _rp?.wLst;
+            var _rp = await Task.Run(() => pVIPPersonRid <= 0 ? null : __repository.GetVIPPersonAgentByVIPPersonRid(_rt));
 
-            return _lst?.Length > 0 ? new ReadOnlyCollection<GetAgentFollowForVIPResult>(_lst) : null;
+            this.RelateAgentLst.Clear();
+            this.RelateAgentLst.AddRange(_rp?.wLst);
         }
         #endregion
 
         #region Save Result
-        private SetVIPPersonRp SaveResult(long pUpdBy) {
+        private ActionVIPPersonRp SaveResult(long pUpdBy) {
             try {
                 // 如果沒有經手人，拋出異常
                 if (pUpdBy <= 0)
                     throw new ArgumentException(Lang.global_msgMissActionCode);
 
-                var _rt = new SetVIPPersonRt {
+                var _rt = new ActionVIPPersonRt {
                     pVIPPersonLst = SetVIPPersonResult(pUpdBy),
+                    pVIPPersonAgentLst = SetVIPPersonAgentResult(pUpdBy),
                     bActionType = this.pActionType,
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                return __repository.SetVIPPerson(_rt);
+                return __repository.ActionVIPPerson(_rt);
             } catch (Exception e) {
-                return new SetVIPPersonRp { msg = e.Message };
+                return new ActionVIPPersonRp { msg = e.Message };
             }
         }
 
         private GetVIPPersonResult[] SetVIPPersonResult(long pUpdBy) {
+            bool _isLunar = this.CalendarTypeCd == "Lunar";
+            DateTime _birthday = this.Birthday.Value;
+            int _year = 0;
+            int _month = 0;
+            int _day = 0;
+            bool _isLeapMonth = false;
+            // 农历
+            if (_isLunar) {
+                ChineseCalendar.GetLunarDay(_birthday, out _year, out _month, out _day, out _isLeapMonth);
+            }
+            // 新历 
+            else {
+                _year = _birthday.Year;
+                _month = _birthday.Month;
+                _day = _birthday.Day;
+                _isLeapMonth = false; // 新历冇闰月
+            }
+
             return new[] {
                 new GetVIPPersonResult {
                     RowID = this.VIPPersonRid,
-                    wAgentCodeIn = this.AgentCodeIn,
+                    wPersonName = this.PersonName,
+                    wPersonIdentity = this.PersonIdentityCd,
+                    wGender = this.GenderCd,
                     wAuthorizerAgentCodeIn = this.AuthorizerAgentCodeIn,
                     wAuthorizerIdentity = this.AuthorizerIdentityCd,
-                    wBirthday = this.Birthday.Value.Date,
-                    wLunarBirthday = this.LunarBirthday.Value.Date,
-                    wSolarBirthday = this.SolarBirthday.Value.Date,
-                    wBudgetRatio = this.BudgetRatio.Value,
+                    wRelationship = this.RelationshipCd,
+                    wOtherRelationship = this.OtherRelationship,
+                    wBirthDate = this.BirthDate.Value.Date,
                     wCalendarType = this.CalendarTypeCd,
-                    wContactWayCd = this.ContactWayCd,
-                    wFollowTeamRid = this.FollowTeamRid.Value,
-                    wFollowUsrRid = this.FollowUsrRid.Value,
-                    wGenderCd = this.GenderCd,
-                    wIsPresentGift = this.IsPresentGift ? 'Y' : 'N',
-                    wIsWeChatVerify = this.IsWeChatVerify ? 'Y' : 'N',
-                    wPersonIdentity = this.PersonIdentityCd,
-                    wPersonName = this.PersonName,
-                    wRelationshipCd = this.RelationshipCd,
+                    wYear = _year,
+                    wMonth = _month,
+                    wDay = _day,
+                    wIsLeapMonth = _isLeapMonth ? 'Y' : 'N',
+                    wContactWay = this.ContactWayCd,
                     wTelNumber = this.TelNumber,
                     wWhatsappNumber = this.WhatsappNumber,
                     wWeChatName = this.WeChatName,
                     wWeChatNumber = this.WeChatNumber,
+                    wBudgetRatio = this.BudgetRatio.Value,
+                    wIsPresentGift = this.IsPresentGift ? 'Y' : 'N',
+                    wIsWeChatVerify = this.IsWeChatVerify ? 'Y' : 'N',
+                    wIsAuthorizer = 'N',
                     wStatus = this.StatusCd[0],
                     wCrtBy = pUpdBy,
                     wCrtDt = DateTime.Now,
@@ -499,101 +487,101 @@ namespace RollsMary.VIP.ViewModel {
                 }
             };
         }
-        #endregion
 
-        #region Event method
-        public void SetLunarBirthday() {
-            if (SolarBirthday != null && SolarBirthday != DateTime.MinValue) {
-                var calendar = new ChineseLunisolarCalendar();
-                try {
-                    this.LunarBirthday = new DateTime(
-                        calendar.GetYear(SolarBirthday.Value),
-                        calendar.GetMonth(SolarBirthday.Value),
-                        calendar.GetDayOfMonth(SolarBirthday.Value));
-                } catch {
-                    ShowMessage(DialogType.Error, Lang.txtDateRange + "：" + calendar.MinSupportedDateTime.ToString("yyyy-MM-dd") + Lang.txtTo + calendar.MaxSupportedDateTime.ToString("yyyy-MM-dd"));
-
-                    this.SolarBirthday = null;
-                    this.LunarBirthday = null;
-                }
-            }
-        }
-
-        public void SetSolarBirthday() {
-            if (LunarBirthday != null && LunarBirthday != DateTime.MinValue) {
-                var calendar = new ChineseLunisolarCalendar();
-                try {
-                    this.SolarBirthday = calendar.ToDateTime(
-                        LunarBirthday.Value.Year,
-                        LunarBirthday.Value.Month,
-                        LunarBirthday.Value.Day,
-                        0, 0, 0, 0);
-                } catch {
-                    ShowMessage(DialogType.Error, Lang.txtDateRange + "：" + calendar.MinSupportedDateTime.ToString("yyyy-MM-dd") + Lang.txtTo + calendar.MaxSupportedDateTime.ToString("yyyy-MM-dd"));
-
-                    this.SolarBirthday = null;
-                    this.LunarBirthday = null;
-                }
-            }
+        private GetVIPPersonAgentResult[] SetVIPPersonAgentResult(long pUpdBy) {
+            return this.RelateAgentLst.Select(item => new GetVIPPersonAgentResult {
+                RowID = item.RowID,
+                wVIPPersonRid = this.VIPPersonRid,
+                wAgentCodeIn = item.wAgentCodeIn,
+                wIsMainAgent = item.wIsMainAgent,
+                wActionType = item.RowID > 0 ? 'U' : 'I',
+                wStatus = 'A',
+                wCrtBy = pUpdBy,
+                wCrtDt = DateTime.Now,
+                wUpdBy = pUpdBy,
+                wUpdDt = DateTime.Now
+            }).ToArray();
         }
         #endregion
 
         private void UcAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case nameof(UcAgentVM.AgentData):
-                    this.AuthorizerLst = this.LoadAgentAuth(UcAgentVM.AgentData.wAgentCodeIn);
-                    this.AgentFollowLst = this.LoadAgentFollow(UcAgentVM.AgentData.wAgentCodeIn);
+                    this.AuthorizerLst = this.LoadAgentAuth(UcAgentVM.AgentData?.wAgentCodeIn);
+                    this.AddAndSetRelateAgent();
                     break;
                 default:
                     break;
             }
         }
 
-        private void UpdateVIPPersonData(GetVIPPersonLstResult pResult) {
-            this.VIPPersonRid = pResult.RowID;
-            this.PersonName = pResult.wPersonName;
-            this.PersonIdentityCd = pResult.wPersonIdentity;
-            this.AuthorizerAgentCodeIn = pResult.wAuthorizerAgentCodeIn;
-            this.AuthorizerIdentity = new Option { Key = pResult.wAuthorizerIdentity, Title = this.AgentIdentityLst.FirstOrDefault(item => item.Key == pResult.wAuthorizerIdentity)?.Title };
-            this.RelationshipCd = pResult.wRelationshipCd;
-            this.GenderCd = pResult.wGenderCd;
-            this.CalendarTypeCd = pResult.wCalendarType;
-            this.Birthday = pResult.wBirthday;
-            this.SolarBirthday = pResult.wSolarBirthday;
-            this.LunarBirthday = pResult.wLunarBirthday;
+        private void AddAndSetRelateAgent() {
+            if (!string.IsNullOrWhiteSpace(UcAgentVM.AgentData?.wAgentCodeIn)) {
+                string _agentCodeIn = UcAgentVM.AgentData.wAgentCodeIn;
+                string _agentCode_Display = UcAgentVM.AgentData.wAgentCode_Display;
+                string _agentName = string.Compare(LoginInfo.wUsrSysLang, "zh-TW", true) == 0 ? UcAgentVM.AgentData.wCName : UcAgentVM.AgentData.wEName;
+                GetVIPPersonAgentByVIPPersonRidResult _result = this.RelateAgentLst.FirstOrDefault(item => item.wAgentCodeIn == _agentCodeIn);
+                if (_result == null) {
+                    _result = new GetVIPPersonAgentByVIPPersonRidResult {
+                        RowID = 0,
+                        wVIPPersonRid = this.VIPPersonRid,
+                        wAgentCodeIn = _agentCodeIn,
+                        wAgentCode_Display = _agentCode_Display,
+                        wAgentName = _agentName,
+                        wIsMainAgent = 'N',
+                        wStatus = 'A',
+                        wUpdBy = 0,
+                        wUpdDt = DateTime.Now
+                    };
 
-            // 如果組別不在當月，Insert一條記錄，此記錄為ReadOnly
-            var _team = this.FollowTeamLst?.FirstOrDefault(item => item.KeyID == pResult.wFollowTeamRid);
-            if (_team == null) {
-                _team = new Option { KeyID = pResult.wFollowTeamRid, Title = pResult.wFollowTeamName, IsEnabled = false };
+                    this.RelateAgentLst.Add(_result);
+                }
 
-                var _lst = this.FollowTeamLst?.ToList() ?? new List<Option>();
-                _lst.Insert(0, _team);
-                this.FollowTeamLst = new ReadOnlyCollection<Option>(_lst);
+                _result.wIsMainAgent = 'Y';
+
+            } else {
+                this.RelateAgentLst.Foreach(item => item.wIsMainAgent = 'N');
             }
-            this.FollowTeam = _team;
+        }
 
-            // 如果跟進人不在當月，Insert一條記錄，此記錄為ReadOnly
-            var _usr = this.FollowUsrLst?.FirstOrDefault(item => item.KeyID == pResult.wFollowUsrRid);
-            if (_usr == null) {
-                _usr = new Option { KeyID = pResult.wFollowUsrRid, Title = pResult.wFollowUsrName, IsEnabled = false };
+        private void UpdateVIPPersonData(GetVIPPersonLstResult result) {
+            this.UcAgentVM.wAgentCodeIn = this.RelateAgentLst.FirstOrDefault(item => item.wIsMainAgent == 'Y')?.wAgentCodeIn;
+            this.VIPPersonRid = result.RowID;
+            this.PersonName = result.wPersonName;
+            this.PersonIdentityCd = result.wPersonIdentity;
+            this.GenderCd = result.wGender;
+            this.AuthorizerAgentCodeIn = result.wAuthorizerAgentCodeIn;
+            this.AuthorizerIdentity = new Option { Key = result.wAuthorizerIdentity, Title = this.AgentIdentityLst.FirstOrDefault(item => item.Key == result.wAuthorizerIdentity)?.Title };
+            this.RelationshipCd = result.wRelationship;
+            this.OtherRelationship = result.wOtherRelationship;
+            this.BirthDate = result.wBirthDate;
+            this.CalendarTypeCd = result.wCalendarType;
+            this.Birthday = result.wCalendarType != "Lunar" ? new DateTime(result.wYear, result.wMonth, result.wDay) : ChineseCalendar.GetSolarDate(result.wYear, result.wMonth, result.wDay, result.wIsLeapMonth == 'Y');
+            this.ContactWayCd = result.wContactWay;
+            this.TelNumber = result.wTelNumber;
+            this.WhatsappNumber = result.wWhatsappNumber;
+            this.WeChatName = result.wWeChatName;
+            this.WeChatNumber = result.wWeChatNumber;
+            this.IsWeChatVerify = result.wIsWeChatVerify == 'Y';
+            this.IsPresentGift = result.wIsPresentGift == 'Y';
+            this.IsAuthorizer = result.wIsAuthorizer == 'Y';
+            this.BudgetRatio = result.wBudgetRatio;
+            this.StatusCd = result.wStatus.ToString();
+        }
 
-                var _lst = this.FollowUsrLst?.ToList() ?? new List<Option>();
-                _lst.Insert(0, _usr);
-                this.FollowUsrLst = new ReadOnlyCollection<Option>(_lst);
+        private void RemoveRelateAgent(GetVIPPersonAgentByVIPPersonRidResult result) {
+            if (result != null) {
+                this.RelateAgentLst.Remove(result);
+
+                if (result.wAgentCodeIn == UcAgentVM.AgentData?.wAgentCodeIn)
+                    this.UcAgentVM.wAgentCodeIn = null;
             }
-            this.FollowUsr = _usr;
+        }
 
-            this.ContactWayCd = pResult.wContactWayCd;
-            this.TelNumber = pResult.wTelNumber;
-            this.WhatsappNumber = pResult.wWhatsappNumber;
-            this.WeChatName = pResult.wWeChatName;
-            this.WeChatNumber = pResult.wWeChatNumber;
-            this.IsWeChatVerify = pResult.wIsWeChatVerify == 'Y';
-            this.IsPresentGift = pResult.wIsPresentGift == 'Y';
-            this.IsAuthorizer = pResult.wIsAuthorizer == 'Y';
-            this.BudgetRatio = pResult.wBudgetRatio;
-            this.StatusCd = pResult.wStatus.ToString();
+        private void SelectedRelateAgent(GetVIPPersonAgentByVIPPersonRidResult result) {
+            if (result != null && result.wAgentCodeIn != UcAgentVM.AgentData?.wAgentCodeIn) {
+                this.UcAgentVM.wAgentCodeIn = result.wAgentCodeIn;
+            }
         }
     }
 }

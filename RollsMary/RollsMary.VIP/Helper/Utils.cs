@@ -45,8 +45,8 @@ namespace RollsMary.VIP.Helper {
 
         public static ReadOnlyCollection<Option> LoadGender(bool pShowCodeTile = true) {
             return new ReadOnlyCollection<Option>(new[] {
-                new Option { Key = "Male", Title = (pShowCodeTile ? "Male - " : "") + Lang.txtSexOptM},
-                new Option { Key = "Female", Title = (pShowCodeTile ? "Femal - " : "") + Lang.txtSexOptF },
+                new Option { Key = "M", Title = (pShowCodeTile ? "Male - " : "") + Lang.txtSexOptM},
+                new Option { Key = "F", Title = (pShowCodeTile ? "Femal - " : "") + Lang.txtSexOptF },
             });
         }
     }

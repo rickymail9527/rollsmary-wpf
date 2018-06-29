@@ -393,7 +393,7 @@ namespace RollsMary.Share.CRM.Controls {
 
             //返回农历日
             private static string GetLunisolarDay(int day) {
-                if (1 <= day && day <= 31) {
+                if (1 <= day && day < 31) {
                     if (day != 20 && day != 30) {
                         return string.Concat(days1[(day - 1) / 10], days[(day - 1) % 10]);
                     } else {
@@ -413,6 +413,7 @@ namespace RollsMary.Share.CRM.Controls {
 
                 bool isleap = false;
 
+                // 闰月，多一个月，大于等于闰月，应该要减一个月
                 if (leapMonth > 0) {
                     if (leapMonth == month) {
                         //闰月
@@ -427,7 +428,7 @@ namespace RollsMary.Share.CRM.Controls {
                 var _month = GetLunisolarMonth(month);
 
                 if (_day == "初一")
-                    return string.Concat(isleap ? "（闰）" : string.Empty, _month, "月");
+                    return string.Concat(isleap ? "(閏)" : string.Empty, _month, "月");
                 else
                     return _day;
             }

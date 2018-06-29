@@ -1682,6 +1682,7 @@
     <Compile Include="RequestModels\Agent\SetAgentFollowInfoRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentIdentityRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_ExpTran_ByExpCategoryRt.cs" />
+    <Compile Include="RequestModels\VIP\ActionVIPPersonRt.cs" />
     <Compile Include="RequestModels\VIP\GetBirthdayGiftLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetSpecifyDinnerRt.cs" />
     <Compile Include="RequestModels\Marketing\SetSpecifyDinnerRt.cs" />
@@ -2197,8 +2198,9 @@
     <Compile Include="RequestModels\VIP\GetAgentAuthLstForVIPRt.cs" />
     <Compile Include="RequestModels\VIP\GetAgentFollowForVIPRt.cs" />
     <Compile Include="RequestModels\VIP\GetBirthdayLstRt.cs" />
+    <Compile Include="RequestModels\VIP\GetDocumentForVIPRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPPersonAgentByVIPPersonRidRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPPersonLstRt.cs" />
-    <Compile Include="RequestModels\VIP\SetVIPPersonRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />

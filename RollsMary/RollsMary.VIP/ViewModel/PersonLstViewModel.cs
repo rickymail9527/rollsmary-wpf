@@ -2,8 +2,10 @@
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share.CRM.Utils;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.VIP.Helper;
@@ -301,6 +303,21 @@ namespace RollsMary.VIP.ViewModel {
             if (_rp.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
                     _lst = _rp.wLst;
+                    _lst.Foreach(item => {
+                        if (item.wRelationship != "999")
+                            item.wRelationshipName = this.RelationshipLst.FirstOrDefault(x => x.Key == item.wRelationship)?.Title;
+                        else
+                            item.wRelationshipName = item.wOtherRelationship;
+
+                        if (item.wCalendarType == "Lunar") {
+                            var _solarDt = ChineseCalendar.GetSolarDate(item.wYear, item.wMonth, item.wDay, item.wIsLeapMonth == 'Y');
+                            if (_solarDt != null)
+                                item.wBirthday = ChineseCalendar.GetLunarYearMonthDay(_solarDt.Value);
+                        } else {
+                            item.wBirthday = new DateTime(item.wYear, item.wMonth, item.wDay).ToString(ConstantString.STR_DATE);
+                        }
+
+                    });
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }

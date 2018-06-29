@@ -1,4 +1,5 @@
 ﻿using RollsMary.Base.ViewModel;
+using RollsMary.Share.CRM.Utils;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -11,7 +12,6 @@ using RollsMary.VIP.VIPService;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -36,27 +36,15 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                                 break;
                         }
                     };
-
                 }
                 return __pageVM;
             }
         }
 
-        private DateTime __solarBirthday;
-        public DateTime SolarBirthday {
-            get { return __solarBirthday; }
-            set { this.SetValue(ref __solarBirthday, value); }
-        }
-
-        public DateTime LunarBirthday {
-            get {
-                var __chineseCalendar = new ChineseLunisolarCalendar();
-                int _year = __chineseCalendar.GetYear(this.SolarBirthday);
-                int _month = __chineseCalendar.GetMonth(this.SolarBirthday);
-                int _day = __chineseCalendar.GetDayOfMonth(this.SolarBirthday);
-
-                return new DateTime(_year, _month, _day);
-            }
+        private DateTime __birthday;
+        public DateTime Birthday {
+            get { return __birthday; }
+            set { this.SetValue(ref __birthday, value); }
         }
 
         private ObservableCollection<Option> __deptLst;
@@ -67,6 +55,11 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         private ObservableCollection<Option> __giftTypeLst;
         public ObservableCollection<Option> GiftTypeLst {
             get { return __giftTypeLst ?? (__giftTypeLst = new ObservableCollection<Option>()); }
+        }
+
+        private ObservableCollection<Option> __relationshipLst;
+        public ObservableCollection<Option> RelationshipLst {
+            get { return __relationshipLst ?? (__relationshipLst = new ObservableCollection<Option>()); }
         }
 
         private ObservableCollection<Option> __approvedStatusLst;
@@ -134,7 +127,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         public void SetBirthday(DateTime pBirthday) {
-            this.SolarBirthday = pBirthday;
+            this.Birthday = pBirthday;
 
             this.LoadData();
         }
@@ -161,6 +154,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 IEnumerable<Option> _deptLst = null;
                 IEnumerable<Option> _giftTypeLst = null;
                 IEnumerable<Option> _giftTypeColorLst = null;
+                IEnumerable<Option> _relationshipLst = null;
                 IEnumerable<Option> _approvedStatusLst = null;
                 IEnumerable<Option> _giftStatusLst = null;
                 IEnumerable<Option> _smsStatusLst = null;
@@ -175,6 +169,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     () => _deptLst = this.__isInitial ? this.LoadDept() : null,
                     () => _giftTypeLst = this.__isInitial ? this.LoadGiftType() : null,
                     () => _giftTypeColorLst = this.__isInitial ? this.LoadGiftTypeColor() : null,
+                    () => _relationshipLst = this.__isInitial ? this.LoadRelationship() : null,
                     () => _approvedStatusLst = this.__isInitial ? this.LoadApprovedStatus() : null,
                     () => _giftStatusLst = this.__isInitial ? this.LoadGiftStatus() : null,
                     () => _smsStatusLst = this.__isInitial ? this.LoadSMSStatus() : null,
@@ -191,6 +186,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
                 this.LoadDeptCallback(_deptLst, this.__isInitial);
                 this.LoadGiftTypeCallback(_giftTypeLst, _giftTypeColorLst, this.__isInitial);
+                this.LoadRelationshipCallback(_relationshipLst, this.__isInitial);
                 this.LoadApprovedStatusCallback(_approvedStatusLst, this.__isInitial);
                 this.LoadGiftStatusCallback(_giftStatusLst, this.__isInitial);
                 this.LoadSMSStatusCallback(_smsStatusLst, this.__isInitial);
@@ -238,6 +234,17 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     Title = item.Title,
                     Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(giftTypeColorLst?.FirstOrDefault(x => x.Key == item.Key)?.Title ?? "#000000"))
                 }));
+            }
+        }
+
+        private IEnumerable<Option> LoadRelationship() {
+            return Utils.GetCRMLookup("VIP_PERSON_RELATIONSHIP", false, false);
+        }
+
+        private void LoadRelationshipCallback(IEnumerable<Option> relationshipLst, bool shouldUpdateLst = false) {
+            if (shouldUpdateLst) {
+                this.RelationshipLst.Clear();
+                this.RelationshipLst.AddRange(relationshipLst?.Select(item => new Option { Key = item.Key, Title = item.Title }));
             }
         }
 
@@ -374,8 +381,15 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         private GetBirthdayLstRp LoadVIPPersonBirthday(int pPageNum, int pPageSize, string[] filters) {
             try {
-                var _solarBirthday = $"pSolarBirthday=\"{this.SolarBirthday.ToString("yyyy-MM-dd")}\"";
-                var _lunarBirthday = $"pLunarBirthday=\"{this.LunarBirthday.ToString("yyyy-MM-dd")}\"";
+                int _year = 0;
+                int _month = 0;
+                int _day = 0;
+                bool _isLeapMonth = false;
+                // 农历
+                ChineseCalendar.GetLunarDay(this.Birthday, out _year, out _month, out _day, out _isLeapMonth);
+
+                var _solarBirthday = $"pSolarYear=\"{this.Birthday.Year}\" pSolarMonth=\"{this.Birthday.Month}\" pSolarDay=\"{this.Birthday.Day}\"";
+                var _lunarBirthday = $"pLunarYear=\"{_year}\" pLunarMonth=\"{_month}\" pLunarDay=\"{_day}\" pIsLeapMonth=\"{(_isLeapMonth ? 'Y' : 'N')}\"";
 
                 string pFilterXML = $"<Filter {_solarBirthday} {_lunarBirthday} {(filters?.Length > 0 ? string.Join(" ", filters.Where(filter => !string.IsNullOrWhiteSpace(filter))) : null)} />";
                 var _rt = new GetBirthdayLstRt {
@@ -408,27 +422,39 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
-        private BirthdayDtlViewModel ConvertToBirthdayModel(GetBirthdayLstResult pResult, GetAgentFollowForVIPResult[] pAgentFollowLst) {
-            var _birthday = new BirthdayDtlViewModel(pResult.RowID, pResult.wVIPPersonRid, pResult.wYear, pResult.wIsLeapMonth) {
-                FollowDeptRid = pResult.wFollowDeptRid,
-                GiftTypeCd = pResult.wGiftTypeCd,
-                AgentCodeIn = pResult.wAgentCodeIn,
-                AgentCode_Display = pResult.wAgentCode_Display,
-                AgentName = pResult.wAgentName,
-                AgentIdentity = pResult.wAgentIdentity,
-                PersonName = pResult.wPersonName,
-                ApprovedStatus = pResult.wApprovedStatus,
-                GiftStatus = pResult.wGiftStatus,
-                Birthday = pResult.wBirthday,
-                PresetGiftDt = pResult.wPresetGiftDt,
-                SMSStatus = pResult.wSMSStatus,
-                IsPushWeChat = pResult.wIsPushWeChat == 'Y',
-                Region = pResult.wRegionCd,
-                IsRefusedContact = pResult.wIsRefusedContact,
-                UpdBy = pResult.wUpdBy,
-                UpdDt = pResult.wUpdDt
+        private BirthdayDtlViewModel ConvertToBirthdayModel(GetBirthdayLstResult result, GetAgentFollowForVIPResult[] pAgentFollowLst) {
+            var _birthday = new BirthdayDtlViewModel(result.RowID, result.wVIPPersonRid, result.wYear, result.wIsLeapMonth) {
+                FollowDeptRid = result.wFollowDeptRid,
+                GiftTypeCd = result.wGiftType,
+                AgentCodeIn = result.wAgentCodeIn,
+                AgentCode_Display = result.wAgentCode_Display,
+                AgentName = result.wAgentName,
+                AgentIdentity = result.wAgentIdentity,
+                PersonName = result.wPersonName,
+                Relationship = result.wRelationship,
+                ApprovedStatus = result.wApprovedStatus,
+                GiftStatus = result.wGiftStatus,
+                IsChineseCalendar = result.wCalendarType == "Lunar",
+                PresetGiftDt = result.wPresetGiftDt,
+                SMSStatus = result.wSMSStatus,
+                IsPushWeChat = result.wIsPushWeChat == 'Y',
+                Region = result.wRegion,
+                IsRefusedContact = result.wIsRefusedContact,
+                UpdBy = result.wUpdBy,
+                UpdDt = result.wUpdDt
             };
 
+            // 庆生日期
+            if (_birthday.IsChineseCalendar) {
+                _birthday.Birthday = ChineseCalendar.GetSolarDate(result.wBirthdayYear, result.wBirthdayMonth, result.wBirthdayDay, result.wIsLeapMonth == 'Y');
+            } else {
+                _birthday.Birthday = new DateTime(result.wBirthdayYear, result.wBirthdayMonth, result.wBirthdayDay);
+            }
+
+            // VIP客户关系
+            _birthday.Relationship = this.RelationshipLst.FirstOrDefault(item => item.Key == result.wRelationship)?.Title ?? result.wRelationship;
+
+            #region 戶口跟進組別、跟進人
             // 戶口跟進組別、跟進人
             {
                 var _lst = pAgentFollowLst?.Where(item => item.wAgentCodeIn == _birthday.AgentCodeIn).ToArray();
@@ -436,9 +462,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
 
             // 如果組別不在當月，Insert一條記錄，此記錄為ReadOnly
-            var _team = _birthday.FollowTeamLst?.FirstOrDefault(item => item.KeyID == pResult.wFollowTeamRid);
+            var _team = _birthday.FollowTeamLst?.FirstOrDefault(item => item.KeyID == result.wFollowTeamRid);
             if (_team == null) {
-                _team = new Option { KeyID = pResult.wFollowTeamRid, Title = pResult.wFollowTeamName, IsEnabled = false };
+                _team = new Option { KeyID = result.wFollowTeamRid, Title = result.wFollowTeamName, IsEnabled = false };
 
                 var _lst = _birthday.FollowTeamLst?.ToList() ?? new List<Option>();
                 _lst.Insert(0, _team);
@@ -447,15 +473,16 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             _birthday.FollowTeam = _team;
 
             // 如果跟進人不在當月，Insert一條記錄，此記錄為ReadOnly
-            var _usr = _birthday.FollowUsrLst?.FirstOrDefault(item => item.KeyID == pResult.wFollowUsrRid);
+            var _usr = _birthday.FollowUsrLst?.FirstOrDefault(item => item.KeyID == result.wFollowUsrRid);
             if (_usr == null) {
-                _usr = new Option { KeyID = pResult.wFollowUsrRid, Title = pResult.wFollowUsrName, IsEnabled = false };
+                _usr = new Option { KeyID = result.wFollowUsrRid, Title = result.wFollowUsrName, IsEnabled = false };
 
                 var _lst = _birthday.FollowUsrLst?.ToList() ?? new List<Option>();
                 _lst.Insert(0, _usr);
                 _birthday.FollowUsrLst = new ReadOnlyCollection<Option>(_lst);
             }
             _birthday.FollowUsr = _usr;
+            #endregion
 
             return _birthday;
         }
@@ -545,6 +572,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 var _rt = new ActionBirthdayRt {
                     pBirthdayLst = this.SetBirthdayResult(pBirthday, pUpdBy),
                     pBirthdayGiftLst = pBirthday.SetBirthdayGiftResult(pUpdBy),
+                    pBirthdayGiftImgLst = pBirthday.SetBirthdayGiftImageResult(pUpdBy),
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bIp = LoginInfo.wCurrentIp
                 };
@@ -562,11 +590,11 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     wVIPPersonRid = pBirthday.VIPPersonRid,
                     wYear = pBirthday.Year,
                     wIsLeapMonth = pBirthday.IsLeapMonth,
-                    wGiftTypeCd = pBirthday.GiftTypeCd,
+                    wGiftType = pBirthday.GiftTypeCd,
                     wIsPushWeChat = pBirthday.IsPushWeChat ? 'Y' : 'N',
                     wIsRefusedContact = pBirthday.IsRefusedContact,
                     wPresetGiftDt = pBirthday.PresetGiftDt,
-                    wRegionCd = pBirthday.Region,
+                    wRegion = pBirthday.Region,
                     wFollowDeptRid = pBirthday.FollowDeptRid,
                     wFollowTeamRid = pBirthday.FollowTeamRid.Value,
                     wFollowUsrRid = pBirthday.FollowUsrRid.Value,

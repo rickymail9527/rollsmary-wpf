@@ -55,23 +55,17 @@
                         <!--  身份  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wPersonIdentity, Converter={StaticResource PersonIdentityConverter}}" Header="{x:Static lang:Lang.txtVIPPersonIdentity}" />
                         <!--  關係  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wRelationshipCd, Converter={StaticResource RelationshipConverter}}" Header="{x:Static lang:Lang.txtVIPPersonRelationship}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wRelationshipName}" Header="{x:Static lang:Lang.txtVIPPersonRelationship}" />
                         <!--  性別  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wGenderCd, Converter={StaticResource GenderConverter}}" Header="{x:Static lang:Lang.txtVIPPersonGender}" />
-                        <!--  生日日期  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wBirthday, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtVIPBirthday}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wGender, Converter={StaticResource GenderConverter}}" Header="{x:Static lang:Lang.txtVIPPersonGender}" />
+                        <!--  出生日期  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtVIPBirthday}" />
                         <!--  新歷/舊歷  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wCalendarType, Converter={StaticResource CalendarTypeConverter}}" Header="{x:Static lang:Lang.txtCalendarType}"/>
-                        <!--  慶生日期（新歷）  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wSolarBirthday, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtSolarBirthday}" />
-                        <!--  慶生日期（舊歷）  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wLunarBirthday, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtLunarBirthday}" />
-                        <!--  組別  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wFollowTeamName}" Header="{x:Static lang:Lang.txtAgentFollowTeam}" />
-                        <!--  跟進人  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wFollowUsrName}" Header="{x:Static lang:Lang.txtAgentFollowUsr}" />
+                        <!--  慶生日期 -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wBirthday}" Header="{x:Static lang:Lang.txtBirthday}" />
                         <!--  聯繫方式  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wContactWayCd, Converter={StaticResource ContactWayConverter}}" Header="{x:Static lang:Lang.txtContactWay}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wContactWay, Converter={StaticResource ContactWayConverter}}" Header="{x:Static lang:Lang.txtContactWay}" />
                         <!--  電話  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wTelNumber}" Header="{x:Static lang:Lang.txtTelNumber}" />
                         <!--  Whatsapp  -->

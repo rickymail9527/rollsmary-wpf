@@ -10,8 +10,8 @@ namespace RollsMary.Wcf.Interfaces {
         #region VIP客戶
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetVIPPerson")]
-        SetVIPPersonRp SetVIPPerson(SetVIPPersonRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/ActionVIPPerson")]
+        ActionVIPPersonRp ActionVIPPerson(ActionVIPPersonRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
@@ -20,13 +20,13 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAuthLstForVIP")]
-        GetAgentAuthLstForVIPRp GetAgentAuthLstForVIP(GetAgentAuthLstForVIPRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPPersonAgentByVIPPersonRid")]
+        GetVIPPersonAgentByVIPPersonRidRp GetVIPPersonAgentByVIPPersonRid(GetVIPPersonAgentByVIPPersonRidRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowForVIP")]
-        GetAgentFollowForVIPRp GetAgentFollowForVIP(GetAgentFollowForVIPRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAuthLstForVIP")]
+        GetAgentAuthLstForVIPRp GetAgentAuthLstForVIP(GetAgentAuthLstForVIPRt pRt);
         #endregion
 
         #region VIP客戶生日
@@ -44,6 +44,18 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBirthdayGiftLst")]
         GetBirthdayGiftLstRp GetBirthdayGiftLst(GetBirthdayGiftLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowForVIP")]
+        GetAgentFollowForVIPRp GetAgentFollowForVIP(GetAgentFollowForVIPRt pRt);
+        #endregion
+
+        #region 文檔
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentForVIP")]
+        GetDocumentForVIPRp GetDocumentForVIP(GetDocumentForVIPRt pRt);
         #endregion
     }
 }

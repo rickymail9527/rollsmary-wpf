@@ -70,6 +70,7 @@
   <ItemGroup>
     <Compile Include="Helper\InstanceActivatorExtension.cs" />
     <Compile Include="Helper\Utils.cs" />
+    <Compile Include="Model\GetVIPPersonLstResult.cs" />
     <Compile Include="ViewModel\Birthday\BirthdayDtlViewModel.cs" />
     <Compile Include="ViewModel\Birthday\BirthdayGiftDtlViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
@@ -132,6 +133,9 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.ActionBirthdayRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.ActionVIPPersonRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetAgentAuthLstForVIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -144,10 +148,13 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetBirthdayLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonLstRp1.datasource">
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetDocumentForVIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.SetVIPPersonRp1.datasource">
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonAgentByVIPPersonRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonLstRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\VIPService.wsdl" />
@@ -176,6 +183,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\VIPService\VIPService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\VIPService\VIPService9.xsd">
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>
