@@ -621,6 +621,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string cage_code_in { get; set; }
         public string cage_name { get; set; }
         //public string capital_remark { get; set; }
+        public string type { get; set; }
         public List<CustWinLossRemarkLst> capital_remark { get; set; }
         public AgentSummaryPlace() {
             capital_remark = new List<CustWinLossRemarkLst>();
@@ -636,6 +637,7 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class RollingCageTotalLst {
         public string currency_code { get; set; }
         public decimal rolling { get; set; }
+        public string type { get; set; }
     }
     // 3.2   Get Agent In House Summary By Cage (戶口動態 -ALL)
     public class AgentSummaryPlaceByCageLst : WsMsg {
