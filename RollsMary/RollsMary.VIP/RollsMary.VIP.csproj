@@ -131,8 +131,8 @@
     <Compile Include="ViewModel\TipsTranLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="ViewModel\VIPServiceListViewModel.cs" />
-    <Compile Include="View\RollTranInTouchDtlViewModel.xaml.cs">
-      <DependentUpon>RollTranInTouchDtlViewModel.xaml</DependentUpon>
+    <Compile Include="View\RollTranInTouchDtlView.xaml.cs">
+      <DependentUpon>RollTranInTouchDtlView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TipsTranDtlView.xaml.cs">
       <DependentUpon>TipsTranDtlView.xaml</DependentUpon>
@@ -217,7 +217,7 @@
     <Folder Include="Model\" />
   </ItemGroup>
   <ItemGroup>
-    <Page Include="View\RollTranInTouchDtlViewModel.xaml">
+    <Page Include="View\RollTranInTouchDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

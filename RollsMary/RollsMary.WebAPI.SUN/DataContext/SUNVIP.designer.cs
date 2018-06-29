@@ -180,13 +180,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			return ((ISingleResult<SUNVIP_SetTipsTranResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetVIPRollTranInTouch")]
-		public ISingleResult<GetVIPRollTranInTouchResult> GetVIPRollTranInTouch([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
-			return ((ISingleResult<GetVIPRollTranInTouchResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetVIPInTouchAgentIdentity")]
 		public ISingleResult<GetVIPInTouchAgentIdentityResult> GetVIPInTouchAgentIdentity([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pTablename)
 		{
@@ -224,6 +217,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
 			return ((ISingleResult<GetVIPServiceResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetVIPRollTranInTouch")]
+		public ISingleResult<GetVIPRollTranInTouchResult> GetVIPRollTranInTouch([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<GetVIPRollTranInTouchResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -6223,230 +6223,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 		}
 	}
 	
-	public partial class GetVIPRollTranInTouchResult
-	{
-		
-		private long _RowID;
-		
-		private decimal _wLatitude;
-		
-		private decimal _wLongitude;
-		
-		private string _wPublicIP;
-		
-		private string _wRollTranNo;
-		
-		private int _wSeq;
-		
-		private System.DateTime _wCurDateTime;
-		
-		private string _wRemark;
-		
-		private char _wStatus;
-		
-		private System.DateTime _wUpdDt;
-		
-		private long _wUpdBy;
-		
-		private string _wUpdByCName;
-		
-		public GetVIPRollTranInTouchResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLatitude", DbType="Decimal(11,6) NOT NULL")]
-		public decimal wLatitude
-		{
-			get
-			{
-				return this._wLatitude;
-			}
-			set
-			{
-				if ((this._wLatitude != value))
-				{
-					this._wLatitude = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLongitude", DbType="Decimal(11,6) NOT NULL")]
-		public decimal wLongitude
-		{
-			get
-			{
-				return this._wLongitude;
-			}
-			set
-			{
-				if ((this._wLongitude != value))
-				{
-					this._wLongitude = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPublicIP", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string wPublicIP
-		{
-			get
-			{
-				return this._wPublicIP;
-			}
-			set
-			{
-				if ((this._wPublicIP != value))
-				{
-					this._wPublicIP = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollTranNo", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wRollTranNo
-		{
-			get
-			{
-				return this._wRollTranNo;
-			}
-			set
-			{
-				if ((this._wRollTranNo != value))
-				{
-					this._wRollTranNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeq", DbType="Int NOT NULL")]
-		public int wSeq
-		{
-			get
-			{
-				return this._wSeq;
-			}
-			set
-			{
-				if ((this._wSeq != value))
-				{
-					this._wSeq = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCurDateTime
-		{
-			get
-			{
-				return this._wCurDateTime;
-			}
-			set
-			{
-				if ((this._wCurDateTime != value))
-				{
-					this._wCurDateTime = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
-		public string wRemark
-		{
-			get
-			{
-				return this._wRemark;
-			}
-			set
-			{
-				if ((this._wRemark != value))
-				{
-					this._wRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30)")]
-		public string wUpdByCName
-		{
-			get
-			{
-				return this._wUpdByCName;
-			}
-			set
-			{
-				if ((this._wUpdByCName != value))
-				{
-					this._wUpdByCName = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetVIPInTouchAgentIdentityResult
 	{
 		
@@ -6693,6 +6469,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 		private long _wUpdBy;
 		
 		private char _wIsCrossborder;
+		
+		private System.Nullable<char> _wIsAPI;
 		
 		public GetVIPServiceResult()
 		{
@@ -6950,6 +6728,282 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				if ((this._wIsCrossborder != value))
 				{
 					this._wIsCrossborder = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAPI", DbType="Char(1)")]
+		public System.Nullable<char> wIsAPI
+		{
+			get
+			{
+				return this._wIsAPI;
+			}
+			set
+			{
+				if ((this._wIsAPI != value))
+				{
+					this._wIsAPI = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetVIPRollTranInTouchResult
+	{
+		
+		private long _RowID;
+		
+		private decimal _wLatitude;
+		
+		private decimal _wLongitude;
+		
+		private string _wPublicIP;
+		
+		private string _wRollTranNo;
+		
+		private int _wSeq;
+		
+		private System.DateTime _wCurDateTime;
+		
+		private string _wRemark;
+		
+		private char _wStatus;
+		
+		private System.DateTime _wUpdDt;
+		
+		private long _wUpdBy;
+		
+		private System.Nullable<int> _wCompNo;
+		
+		private System.Nullable<char> _wIsAPI;
+		
+		private string _wUpdByCName;
+		
+		public GetVIPRollTranInTouchResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLatitude", DbType="Decimal(11,6) NOT NULL")]
+		public decimal wLatitude
+		{
+			get
+			{
+				return this._wLatitude;
+			}
+			set
+			{
+				if ((this._wLatitude != value))
+				{
+					this._wLatitude = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLongitude", DbType="Decimal(11,6) NOT NULL")]
+		public decimal wLongitude
+		{
+			get
+			{
+				return this._wLongitude;
+			}
+			set
+			{
+				if ((this._wLongitude != value))
+				{
+					this._wLongitude = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPublicIP", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wPublicIP
+		{
+			get
+			{
+				return this._wPublicIP;
+			}
+			set
+			{
+				if ((this._wPublicIP != value))
+				{
+					this._wPublicIP = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollTranNo", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wRollTranNo
+		{
+			get
+			{
+				return this._wRollTranNo;
+			}
+			set
+			{
+				if ((this._wRollTranNo != value))
+				{
+					this._wRollTranNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeq", DbType="Int NOT NULL")]
+		public int wSeq
+		{
+			get
+			{
+				return this._wSeq;
+			}
+			set
+			{
+				if ((this._wSeq != value))
+				{
+					this._wSeq = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCurDateTime
+		{
+			get
+			{
+				return this._wCurDateTime;
+			}
+			set
+			{
+				if ((this._wCurDateTime != value))
+				{
+					this._wCurDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		public string wRemark
+		{
+			get
+			{
+				return this._wRemark;
+			}
+			set
+			{
+				if ((this._wRemark != value))
+				{
+					this._wRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAPI", DbType="Char(1)")]
+		public System.Nullable<char> wIsAPI
+		{
+			get
+			{
+				return this._wIsAPI;
+			}
+			set
+			{
+				if ((this._wIsAPI != value))
+				{
+					this._wIsAPI = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30)")]
+		public string wUpdByCName
+		{
+			get
+			{
+				return this._wUpdByCName;
+			}
+			set
+			{
+				if ((this._wUpdByCName != value))
+				{
+					this._wUpdByCName = value;
 				}
 			}
 		}

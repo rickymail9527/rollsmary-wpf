@@ -913,7 +913,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wRemark = pRt.pRemark,
                 wStatus = InTouchStatusConverter(pRt.pStatus),
                 wUpdDt = pRt.pRecordDatetime,
-                wUpdBy = pRt.pUpdUsrId
+                wUpdBy = pRt.pUpdUsrId,
+                wIsAPI = 'Y'
             };
 
             if (pRt.pRowID != null) InsertUpdate_Mode = 'U';
@@ -1049,7 +1050,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wStatus = ServiceStatusConverter(pRt.pStatus),
                 wUpdDt = pRt.pRecordDatetime,
                 wUpdBy = pRt.pUpdUsrId,
-                wIsCrossborder = pRt.pIsCrossborder
+                wIsCrossborder = pRt.pIsCrossborder,
+                wIsAPI = 'Y'
             };
 
             if (pRt.pRowID != null) InsertUpdate_Mode = 'U';

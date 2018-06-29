@@ -424,6 +424,7 @@ namespace RollsMary.Data.Infos.VIP {
                     SetVIPServiceStaffResult _rtn_Staff = _dc.SetVIPServiceStaff(pStaffXML, pRt.InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
                     if (errorCode != 0) throw new Exception(errorMsg);
 
+                    scope.Complete();
                     return _rtn_Intouch;
                 }
 

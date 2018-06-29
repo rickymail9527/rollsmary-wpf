@@ -15,7 +15,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using RollsMary.Base.BaseService;
-
+using RollsMary.Share.Global;
+using RollsMary.Share.Models;
 
 namespace RollsMary.VIP.ViewModel {
     public class RollTranInTouchDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -334,6 +335,60 @@ namespace RollsMary.VIP.ViewModel {
             try {
                 IsBusy = true;
 
+                DataSet_RollTranInTouch.wIsAPI = 'F';
+                DataSet_RollTranInTouch.wCompNo = LoginInfo.wCompNo;
+                DataSet_RollTranInTouch.wLatitude = 0;
+                DataSet_RollTranInTouch.wLongitude = 0;
+                DataSet_RollTranInTouch.wPublicIP = "";
+                DataSet_RollTranInTouch.wUpdBy = UpdateUserRid ?? 0;
+
+                //update staff list
+                DataSet_Staff = new List<GetVIPServiceStaffResult>();
+                foreach (GetUsrResult user in DataSet_UserLst) {
+                    GetVIPServiceStaffResult data = new GetVIPServiceStaffResult() {
+                        RowID = 0,
+                        wTableRid = DataSet_RollTranInTouch.RowID,
+                        wTableName = "eVIPRollTranInTouch",
+                        wUsrRID = user.RowID
+                    };
+                    DataSet_Staff.Add(data);
+                }
+
+                //update agent identity list
+                DataSet_InTouchAgentIdentity = new List<GetVIPInTouchAgentIdentityResult>();
+                List<string> AgentIdentityLst = InTouchAgentIdentity.SelectItemStr.Split('\n').ToList();
+                foreach(string AgentIdentity in AgentIdentityLst) {
+                    if (string.IsNullOrEmpty(AgentIdentity)) break;
+                    string AgentIdentityKey = InTouchIdentityOptList.Options.Where(a => a.Title == AgentIdentity).Select(a => a.Key).FirstOrDefault();
+                    GetVIPInTouchAgentIdentityResult data = new GetVIPInTouchAgentIdentityResult() {
+                        RowID = 0,
+                        wTableRid = DataSet_RollTranInTouch.RowID,
+                        wTableName = "eVIPRollTranInTouch",
+                        wAuthIdentity = AgentIdentityKey
+                    };
+                    DataSet_InTouchAgentIdentity.Add(data);
+                }
+
+
+                List<GetVIPRollTranInTouchResult> InTouch = new List<GetVIPRollTranInTouchResult>();
+                InTouch.Add(DataSet_RollTranInTouch);
+
+                SetVIPRollTranInTouchRt _rt = new SetVIPRollTranInTouchRt() {
+                    RollTranInTouchData = InTouch.ToArray(),
+                    StaffData = DataSet_Staff.ToArray(),
+                    AgentIdentityData = DataSet_InTouchAgentIdentity.ToArray(),
+
+                    InsertUpdate_Mode = 'U'
+                };
+
+                SetVIPRollTranInTouchRp _rp = __repository.SetVIPRollTranInTouch(_rt);
+
+                if (_rp.msg == "OK") {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    base.Run_CloseCommand();
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);

@@ -174,7 +174,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "updUsrId")]
         public long pUpdUsrId { get; set; }
 
-        [JsonProperty(PropertyName = "isCrossborder")]
+        [JsonProperty(PropertyName = "XBR")]
         public char pIsCrossborder { get; set; }
 
     }
