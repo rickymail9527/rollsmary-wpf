@@ -22,12 +22,15 @@ namespace RollsMary.VIP.ViewModel {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<TipsTranLstViewModel>();
                 SimpleIoc.Default.Register<TipsTranDtlViewModel>();
+                SimpleIoc.Default.Register<VIPServiceListViewModel>();
+
 
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IVipRepository, Service.VipRepository>();
                 SimpleIoc.Default.Register<TipsTranLstViewModel>();
                 SimpleIoc.Default.Register<TipsTranDtlViewModel>();
+                SimpleIoc.Default.Register<VIPServiceListViewModel>();
 
             }
 
@@ -48,6 +51,15 @@ namespace RollsMary.VIP.ViewModel {
         }
 
 
+        public static VIPServiceListViewModel VIPServiceListView(string pKey) {
+            string _key = Func.Get_RealKey<VIPServiceListViewModel>(pKey);
+            VIPServiceListViewModel _vm = ServiceLocator.Current.GetInstance<VIPServiceListViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -55,6 +67,7 @@ namespace RollsMary.VIP.ViewModel {
             SimpleIoc.Default.Unregister<Service.IVipRepository>();
             SimpleIoc.Default.Unregister<TipsTranLstViewModel>();
             SimpleIoc.Default.Unregister<TipsTranDtlViewModel>();
+            SimpleIoc.Default.Unregister<VIPServiceListViewModel>();
         }
 
 

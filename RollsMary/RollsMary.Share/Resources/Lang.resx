@@ -27753,5 +27753,20 @@
   <data name="txtDepositRemark" xml:space="preserve">
     <value>存款備注</value>
   </data>
-
+  <data name="typeVIPSERVICELST_Core" xml:space="preserve">
+    <value>服務記錄</value>
+  </data>
+  <data name="txtTouchType" xml:space="preserve">
+    <value>接觸途徑</value>
+  </data>
+  <data name="txtServiceType1" xml:space="preserve">
+    <value>服務類型1</value>
+  </data>
+<data name="txtServiceType2" xml:space="preserve">
+    <value>服務類型2</value>
+  </data>
+<data name="txtCrossBorder" xml:space="preserve">
+    <value>跨境</value>
+  </data>
+  
 </root>

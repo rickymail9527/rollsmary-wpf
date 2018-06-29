@@ -74,6 +74,39 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetVIPServiceListRp GetVIPServiceList(GetVIPServiceListRt pRt) {
+            GetVIPServiceListRp _rp = new GetVIPServiceListRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetVIPServiceList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetVIPServiceStaffListRp GetVIPServiceStaffList(GetVIPServiceStaffListRt pRt) {
+            GetVIPServiceStaffListRp _rp = new GetVIPServiceStaffListRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetVIPServiceStaffList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
 
 
 

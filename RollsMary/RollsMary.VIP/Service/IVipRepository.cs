@@ -1,8 +1,4 @@
 ﻿using RollsMary.VIP.VIPService;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
-using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace RollsMary.VIP.Service {
@@ -13,6 +9,10 @@ namespace RollsMary.VIP.Service {
         Task<GetUsr_ByRowIDRp> GetUsr_ByRowIDAsync(GetUsr_ByRowIDRt pRt);
 
         SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode = false);
+
+        Task<GetVIPServiceListRp> GetVIPServiceListAsync(GetVIPServiceListRt pRt);
+
+        Task<GetVIPServiceStaffListRp> GetVIPServiceStaffListAsync(GetVIPServiceStaffListRt pRt);
 
     }
 }
