@@ -50,7 +50,7 @@ namespace CRM.Share.ViewModel {
         private IShareRepository __repository;
         private GetTaskSheetResult __oldTaskSheetResult;
         private GetTaskSheetTypeLst_ShareResult[] __taskSheetTypeLst;
-        private List<RollsMary.Base.BaseService.GetUser_UserControlResult> __UsrDataFullLst;
+        private UcUserViewModel UcUserVM_FollowByCopy;
         private bool __isFirstLoad = true;
         #endregion
 
@@ -657,34 +657,29 @@ namespace CRM.Share.ViewModel {
                 case "wDeptCd":
                     LoadTaskType();
 
+                    if (UcUserVM_FollowByCopy == null)
+                        UcUserVM_FollowByCopy = (UcUserViewModel)RollsMary.Share.Utils.CloneObject(UcUserVM);
+                    if (TaskSheetResult?.wDeptCd != null && TaskSheetResult.wDeptCd != "") {
+                        UcUserVM.UsrDataFullLst = UcUserVM_FollowByCopy.UsrDataFullLst.Where(x => x.wDept == TaskSheetResult.wDeptCd).ToList();
+                    } else {
+                        UcUserVM.UsrDataFullLst = UcUserVM_FollowByCopy.UsrDataFullLst;
+                    }
+
                     if (!__isFirstLoad)
                         UcUserVM.SetUsrData(0);
 
-                    if (UcUserVM != null) {
-
-                        if (__UsrDataFullLst == null || __UsrDataFullLst.Count <= 0) {
-                            __UsrDataFullLst = new List<RollsMary.Base.BaseService.GetUser_UserControlResult>();
-                            foreach (var result in UcUserVM.UsrDataFullLst) {
-                                var _rc = new RollsMary.Base.BaseService.GetUser_UserControlResult();
-                                _rc = Utils.CastWithPropertyNames<RollsMary.Base.BaseService.GetUser_UserControlResult>(result);
-                                __UsrDataFullLst.Add(_rc);
-                            }
-                        }
-
-                        UcUserVM.UsrDataFullLst = __UsrDataFullLst?.Where(item => item.wDept.ToLower() == TaskSheetResult.wDeptCd.ToLower()).ToList();
-                    }
                     break;
             }
         }
 
         private void UcUserVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-            if (e.PropertyName == "wDeptCd") {
-                if (DepartmentLst?.Any(q => q.Key == UcUserVM.wDeptCd) == true) {
-                    TaskSheetResult.wDeptCd = UcUserVM.wDeptCd;
-                } else {
-                    TaskSheetResult.wDeptCd = LoginInfo.wDept;
-                }
-            }
+            //if (e.PropertyName == "wDeptCd") {
+            //    if (DepartmentLst?.Any(q => q.Key == UcUserVM.wDeptCd) == true) {
+            //        //TaskSheetResult.wDeptCd = UcUserVM.wDeptCd;
+            //    } else {
+            //        TaskSheetResult.wDeptCd = LoginInfo.wDept;
+            //    }
+            //}
         }
         #endregion
 
