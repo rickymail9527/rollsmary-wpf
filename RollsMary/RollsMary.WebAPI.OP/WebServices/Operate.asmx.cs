@@ -406,5 +406,13 @@ namespace RollsMary.WebAPI.OP.WebServices {
             int _rtn = _webApiInfo.OP_SetExt_EOPTranDtlSection(pRt, ref pMsg);
             return _rtn;
         }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<OP_GetValue_GetSMSOperateTableHisResult> OP_GetValue_GetSMSOperateTableHis(OP_GetValue_ByTableCodeKeyListRt pRt, ref string pMsg) {
+            Data.Infos.WebApi.WebApiInfo _webApiInfo = new Data.Infos.WebApi.WebApiInfo();
+            List<OP_GetValue_GetSMSOperateTableHisResult> _rtnList = _webApiInfo.OP_GetValue_GetSMSOperateTableHis(pRt, ref pMsg);
+            return _rtnList;
+        }
     }
 }
