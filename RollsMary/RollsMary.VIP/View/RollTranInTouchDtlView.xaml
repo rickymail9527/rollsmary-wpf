@@ -142,13 +142,15 @@
                         <DockPanel DockPanel.Dock="Top">
                             <Border Margin="0,5,0,5" BorderBrush="#347bcc" BorderThickness="0,0,0,2" />
                         </DockPanel>
-                        <StackPanel>
+                        <StackPanel Orientation="Horizontal">
                             <uc:UcAgentView DataContext="{Binding UcAgentVMSearch}" />
+                            <Button Command="{Binding SearchRollTranCommand}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_AddNew}" />
+                            
                         </StackPanel>
                     </StackPanel>
 
                     <!-- 搜尋結果-->
-                    <StackPanel>
+                    <StackPanel Visibility="{Binding SearchVisibility}">
                         <StackPanel>
                             <TextBlock Text="{x:Static lang:Lang.txtSearchResult}" Style="{StaticResource TextStyle_Label_V2}" FontSize="15" />
                             <DockPanel DockPanel.Dock="Top">
@@ -174,79 +176,108 @@
                             ItemContainerStyle="{StaticResource DataGridRow_MD_Local}"
                             ItemsSource="{Binding DataSet_RollTran}"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                            ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
                             SelectedItem="{Binding Path=DataContext.SelectedDataSetAgent, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Mode=TwoWay}"
                             SelectionMode="Single"
                             SelectionUnit="FullRow">
 
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Binding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtArea}">
+
+                                    <DataGridTemplateColumn >
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel>
+                                                    <CheckBox IsChecked="{Binding wRollTranChecked}"  
+                                                              Command="{Binding DataContext.CheckedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                CommandParameter="{Binding}"  
+                                                              Style="{StaticResource CheckBoxStyle_CRM}" 
+                                                              />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    
+                                    <DataGridTextColumn Binding="{Binding wCompanyCName}" Header="{x:Static lang:Lang.txtArea}">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                                 <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                                <Setter Property="CommandParameter" Value="wUpdByCName" />
+                                                <Setter Property="CommandParameter" Value="wCompanyCName" />
                                             </Style>
                                         </DataGridTextColumn.HeaderStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTextColumn Binding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtCRMPlace}">
+                                    <DataGridTextColumn Binding="{Binding wCageCName}" Header="{x:Static lang:Lang.txtCRMPlace}">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                                 <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                                <Setter Property="CommandParameter" Value="wUpdByCName" />
+                                                <Setter Property="CommandParameter" Value="wCageCName" />
                                             </Style>
                                         </DataGridTextColumn.HeaderStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTextColumn Binding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wAccountId}">
+                                    <DataGridTextColumn Binding="{Binding wAgentCode_Display}" Header="{x:Static lang:Lang.wAccountId}">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                                 <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                                <Setter Property="CommandParameter" Value="wUpdByCName" />
+                                                <Setter Property="CommandParameter" Value="wAgentCode_Display" />
                                             </Style>
                                         </DataGridTextColumn.HeaderStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTextColumn Binding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtAccountIdentify}">
+                                    <DataGridTextColumn Binding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wAgentName}">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                                 <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                                <Setter Property="CommandParameter" Value="wUpdByCName" />
+                                                <Setter Property="CommandParameter" Value="wAgentCName" />
                                             </Style>
                                         </DataGridTextColumn.HeaderStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTextColumn Binding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtPrincipleInformation}">
+                                    <DataGridTextColumn Binding="{Binding wAgentIdentity}" Header="{x:Static lang:Lang.txtAccountIdentify}">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                                 <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                                <Setter Property="CommandParameter" Value="wUpdByCName" />
+                                                <Setter Property="CommandParameter" Value="wAgentIdentity" />
                                             </Style>
                                         </DataGridTextColumn.HeaderStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTextColumn Binding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wInDateTime}">
+                                    <DataGridTextColumn Binding="{Binding wWinLoss}" Header="{x:Static lang:Lang.txtPrincipleInformation}">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                                 <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                                <Setter Property="CommandParameter" Value="wUpdByCName" />
+                                                <Setter Property="CommandParameter" Value="wWinLoss" />
                                             </Style>
                                         </DataGridTextColumn.HeaderStyle>
                                     </DataGridTextColumn>
 
-
+                                    <DataGridTextColumn Binding="{Binding wInDateTime}" Header="{x:Static lang:Lang.wInDateTime}">
+                                        <DataGridTextColumn.HeaderStyle>
+                                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
+                                                <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                                <Setter Property="CommandParameter" Value="wInDateTime" />
+                                            </Style>
+                                        </DataGridTextColumn.HeaderStyle>
+                                    </DataGridTextColumn>
                                 </DataGrid.Columns>
                             </DataGrid>
+                            <Border Style="{StaticResource CRMDashboardBorderStyle_Footer}">
+                                <uc:UcPagerView
+                                x:Name="pvSysTable"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                DataContext="{Binding UcPagerVM}" />
+                            </Border>
                         </StackPanel>
                     </StackPanel>
 
-                <StackPanel>
+                    <!-- 接觸類型-->
+                    <StackPanel>
                         <StackPanel>
-                            <TextBlock Text="{x:Static lang:Lang.txtCreateInTouchType}" Style="{StaticResource TextStyle_Label_V2}" FontSize="15" />
+                            <TextBlock Text="{Binding InTouchType}" Style="{StaticResource TextStyle_Label_V2}" FontSize="15" />
                             <DockPanel DockPanel.Dock="Top">
                                 <Border Margin="0,5,0,5" BorderBrush="#347bcc" BorderThickness="0,0,0,2" />
                             </DockPanel>
-                            <!-- 新增接觸類型-->
                             <StackPanel Orientation="Horizontal">
 
                                 <StackPanel Orientation="Vertical">

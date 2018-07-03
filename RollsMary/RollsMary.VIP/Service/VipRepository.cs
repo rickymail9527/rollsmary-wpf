@@ -109,6 +109,18 @@ namespace RollsMary.VIP.Service {
             return _rtn;
         }
 
+        public async Task<GetVIPRollTranRp> GetVIPRollTranAsync(GetVIPRollTranRt pRt) {
+            GetVIPRollTranRp _rtn = new GetVIPRollTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetVIPRollTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
 
 
 

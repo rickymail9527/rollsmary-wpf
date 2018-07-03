@@ -17,6 +17,7 @@ using System.Windows.Input;
 using RollsMary.Base.BaseService;
 using RollsMary.Share.Global;
 using RollsMary.Share.Models;
+using System.Windows;
 
 namespace RollsMary.VIP.ViewModel {
     public class RollTranInTouchDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -39,29 +40,66 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         public override void Run_SaveCommand() {
-            Save_Data();
+
+
+
+
+            if (EditMode) {
+                Save_Data();
+            } else {
+                string selectedRollTranID = "";
+                if (DataSet_RollTran.Where(a => a.wRollTranChecked == true).Count() != 1) {
+                    ShowMessage(DialogType.Error, "Please select one Roll Tran");
+                    return;
+                } else {
+                    selectedRollTranID = DataSet_RollTran.Where(a => a.wRollTranChecked == true).Select(a => a.wTranNo).FirstOrDefault();
+                }
+                Save_Data(selectedRollTranID);
+            }
+
+
+
             base.Run_SaveCommand();
         }
 
         public override void Run_DelCommand() {
-       //     Del_Data();
+            //     Del_Data();
             base.Run_DelCommand();
         }
 
         #region "private properties"
         private IVipRepository __repository;
+
+
+        private string _sort = "_Desc";
+        public string Sort { get { return _sort; } set { Set(() => Sort, ref _sort, value); } }
+
         #endregion "private properties"
 
 
         #region Dataset
-        private GetTipsTranFilterResult _DataSet_RollTran;
-        public GetTipsTranFilterResult DataSet_RollTran {
+
+        private ObservableCollection<GetVIPRollTranResult> _DataSet_RollTran_Full;
+        public ObservableCollection<GetVIPRollTranResult> DataSet_RollTran_Full {
             get {
-                if (_DataSet_RollTran == null) _DataSet_RollTran = new GetTipsTranFilterResult();
+                if (_DataSet_RollTran_Full == null) _DataSet_RollTran_Full = new ObservableCollection<GetVIPRollTranResult>();
+                return _DataSet_RollTran_Full;
+            }
+            set {
+                if (_DataSet_RollTran_Full == null) _DataSet_RollTran_Full = new ObservableCollection<GetVIPRollTranResult>();
+                Set(() => DataSet_RollTran_Full, ref _DataSet_RollTran_Full, value);
+                RaisePropertyChanged("DataSet_RollTran_Full");
+            }
+        }
+
+        private ObservableCollection<GetVIPRollTranResult> _DataSet_RollTran;
+        public ObservableCollection<GetVIPRollTranResult> DataSet_RollTran {
+            get {
+                if (_DataSet_RollTran == null) _DataSet_RollTran = new ObservableCollection<GetVIPRollTranResult>();
                 return _DataSet_RollTran;
             }
             set {
-                if (_DataSet_RollTran == null) _DataSet_RollTran = new GetTipsTranFilterResult();
+                if (_DataSet_RollTran == null) _DataSet_RollTran = new ObservableCollection<GetVIPRollTranResult>();
                 Set(() => DataSet_RollTran, ref _DataSet_RollTran, value);
                 RaisePropertyChanged("DataSet_RollTran");
             }
@@ -121,6 +159,17 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
+        private RelayCommand<object> __SetSortingCommand;
+
+        public RelayCommand<object> SetSortingCommand {
+            get {
+                if (__SetSortingCommand == null) {
+                    __SetSortingCommand = new RelayCommand<object>((param) => OnSetSortingCommand(param));
+                }
+                return __SetSortingCommand;
+            }
+        }
+
         #endregion
 
         //private ObservableCollection<GetAgentByAgentCode_UserControlResult> _DataSet_TipsTranAgentLst;
@@ -142,9 +191,30 @@ namespace RollsMary.VIP.ViewModel {
             get { return _EditMode; }
             set {
                 Set(() => EditMode, ref _EditMode, value);
+                SearchVisibility = EditMode ? Visibility.Collapsed : Visibility.Visible;
+                InTouchType = EditMode ? Lang.txtEditInTouchType : Lang.txtCreateInTouchType;
                 RaisePropertyChanged("EditMode");
             }
         }
+
+        private Visibility _SearchVisibility = Visibility.Collapsed;
+        public Visibility SearchVisibility {
+            get { return _SearchVisibility; }
+            set {
+                Set(() => SearchVisibility, ref _SearchVisibility, value);
+                RaisePropertyChanged("SearchVisibility");
+            }
+        }
+
+        private string _InTouchType = "";
+        public string InTouchType {
+            get { return _InTouchType; }
+            set {
+                Set(() => InTouchType, ref _InTouchType, value);
+                RaisePropertyChanged("InTouchType");
+            }
+        }
+
 
         private UcAgentViewModel _UcAgentVMSearch;
         public UcAgentViewModel UcAgentVMSearch {
@@ -161,7 +231,7 @@ namespace RollsMary.VIP.ViewModel {
         }
 
 
-       
+
 
         private UcStaffViewModel _UcStaffVMSearch;
         public UcStaffViewModel UcStaffVMSearch {
@@ -200,6 +270,24 @@ namespace RollsMary.VIP.ViewModel {
             //set { Set(() => ServiceChoiceCB, ref __ServiceChoiceCB, value); }
         }
 
+
+        private UcPagerViewModel _UcPagerVM;
+
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (_UcPagerVM == null) {
+                    _UcPagerVM = new UcPagerViewModel();
+                    _UcPagerVM.UseNewStyle = true;
+                    //_UcPagerVM.PageSize = 40;
+                    _UcPagerVM.PageSize = 10;
+                    _UcPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
+                }
+                return _UcPagerVM;
+            }
+        }
+
+
+
         private void __InTouchAgentIdentity_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "SelectedItem":
@@ -237,6 +325,27 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
+        private ICommand __SearchRollTranCommand;
+        public ICommand SearchRollTranCommand {
+            get {
+                if (__SearchRollTranCommand == null) {
+                    __SearchRollTranCommand = new RelayCommand<object>((param) => SearchRollTranCommandAction());
+                }
+                return __SearchRollTranCommand;
+            }
+        }
+
+        private ICommand _CheckedCommand;
+        public ICommand CheckedCommand {
+            get {
+                if (_CheckedCommand == null) {
+                    _CheckedCommand = new RelayCommand<object>((param) => OnCheckedCommand(param));
+                }
+                return _CheckedCommand;
+            }
+        }
+
+
 
         #region "public function"
         public override void Set_ViewModel() {
@@ -248,54 +357,22 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         public override void Preload() {
-            Load_Data(99000000010101);
-            // Run_Base_Command(CommandLst.SearchCommand);
 
-            //if (ParamIn.bActionType == ActionType.INSERT) {
-            //    DataSet_TipsTran = new GetTipsTranFilterResult() {
-            //        wCurDateTime = DateTime.Now,
-            //        wUpdDt = DateTime.Now
-            //    };
-            //    EditMode = false;
-            //} else if (ParamIn.bActionType == ActionType.UPDATE) {
-            //    if (ParamIn.bData is GetTipsTranFilterResult) {
-            //        DataSet_TipsTran = ParamIn.bData as GetTipsTranFilterResult;
-            //        DataSet_TipsTran_Original = ParamIn.bData as GetTipsTranFilterResult;
+           // long wRollTranInTouchRid = 99000000010108;
+            long wRollTranInTouchRid = 0;
 
-            //        if (DataSet_TipsTran.wAgentLstData != null)
-            //            foreach (GetTipsTranFilterAgentLst data in DataSet_TipsTran.wAgentLstData) {
-            //                GetAgentByAgentCode_UserControlResult converted = new GetAgentByAgentCode_UserControlResult() {
-            //                    wAgentCodeIn = data.wAgentCodeIn,
-            //                    wAgentCode = data.wAgentCode,
-            //                    wCName = data.wCName
-            //                };
-            //                DataSet_TipsTranAgentLst.Add(converted);
-            //            }
+            if (wRollTranInTouchRid != 0) {
+                //update data
+                EditMode = true;
+                Load_Data(wRollTranInTouchRid);
+            }else {
+                //insert data
+                EditMode = false;
+                DataSet_RollTranInTouch = new GetVIPRollTranInTouchResult();
+                DataSet_InTouchAgentIdentity = new List<GetVIPInTouchAgentIdentityResult>();
+                DataSet_Staff = new List<GetVIPServiceStaffResult>();
+            }
 
-            //        if (DataSet_TipsTran.wUsrLstData != null)
-            //            foreach (GetTipsTranFilterUsrLst data in DataSet_TipsTran.wUsrLstData) {
-            //                GetUsrResult converted = new GetUsrResult() {
-            //                    RowID = data.wRowID,
-            //                    wCName = data.wCName,
-            //                    wName = data.wName,
-            //                    wTitle = data.wTitle
-
-            //                };
-            //                DataSet_TipsTranUserLst.Add(converted);
-            //            }
-            //    }
-            //    EditMode = true;
-
-            //    UcStaffVMDepositor.wDepositor = DataSet_TipsTran.wTranByCName;
-            //    UcStaffVMDepositor.wUsrRid = DataSet_TipsTran.wTranByUsrID;
-
-            //    UcStaffVMManager.wDepositor = DataSet_TipsTran.wCrtByCName;
-            //    UcStaffVMManager.wUsrRid = DataSet_TipsTran.wCrtByUsrID;
-
-            // RaisePropertyChanged("UcStaffVMDepositor");
-            //}
-
-            // LoadData();
             //base.Preload();
         }
 
@@ -304,6 +381,28 @@ namespace RollsMary.VIP.ViewModel {
             base.Run_SearchCommand();
         }
         #endregion
+
+        private async void Load_RollTranData(long pAgentCodeIn) {
+            try {
+                IsBusy = true;
+                GetVIPRollTranRt _rt = new GetVIPRollTranRt() {
+                    pAgendCodeIn = pAgentCodeIn,
+                    pPageNum = 1,
+                    pPageSize = 99999999
+                };
+                GetVIPRollTranRp _rp = await __repository.GetVIPRollTranAsync(_rt);
+
+                if (_rp.msg == "OK") {
+                    DataSet_RollTran = DataSet_RollTran_Full = new ObservableCollection<GetVIPRollTranResult>(_rp.wLst);
+                    UcPagerVM.RecordCount = _rp.wRecordCount.GetValueOrDefault();
+                    DataSetFilter(DataSet_RollTran_Full);
+                }
+            } catch (Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
 
         private async void Load_Data(long wRollTranInTouchRollId) {
             try {
@@ -331,81 +430,87 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         #region "private function"
-        private void Save_Data() {
+        private void Save_Data(string RollTranInTouchID = null) {
             try {
+
                 IsBusy = true;
+                char InsertUpdate_Mode = ' ';
+                if (EditMode) {
+                    DataSet_RollTranInTouch.wIsAPI = 'F';
+                    DataSet_RollTranInTouch.wCompNo = LoginInfo.wCompNo;
+                    DataSet_RollTranInTouch.wLatitude = 0;
+                    DataSet_RollTranInTouch.wLongitude = 0;
+                    DataSet_RollTranInTouch.wPublicIP = "";
+                    DataSet_RollTranInTouch.wUpdBy = UpdateUserRid ?? 0;
+                    DataSet_RollTranInTouch.wUpdDt = DateTime.Now;
+                    InsertUpdate_Mode = 'U';
+                } else if(RollTranInTouchID != null) {
+                    DataSet_RollTranInTouch.wRollTranNo = RollTranInTouchID;
+                    DataSet_RollTranInTouch.wIsAPI = 'F';
+                    DataSet_RollTranInTouch.wCompNo = LoginInfo.wCompNo;
+                    DataSet_RollTranInTouch.wLatitude = 0;
+                    DataSet_RollTranInTouch.wLongitude = 0;
+                    DataSet_RollTranInTouch.wPublicIP = "";
+                    DataSet_RollTranInTouch.wCurDateTime = DateTime.Now;
+                    DataSet_RollTranInTouch.wUpdBy = UpdateUserRid ?? 0;
+                    DataSet_RollTranInTouch.wUpdDt = DateTime.Now;
+                    InsertUpdate_Mode = 'I';
+                }
 
-                DataSet_RollTranInTouch.wIsAPI = 'F';
-                DataSet_RollTranInTouch.wCompNo = LoginInfo.wCompNo;
-                DataSet_RollTranInTouch.wLatitude = 0;
-                DataSet_RollTranInTouch.wLongitude = 0;
-                DataSet_RollTranInTouch.wPublicIP = "";
-                DataSet_RollTranInTouch.wUpdBy = UpdateUserRid ?? 0;
+                    //update staff list
+                    DataSet_Staff = new List<GetVIPServiceStaffResult>();
+                    foreach (GetUsrResult user in DataSet_UserLst) {
+                        GetVIPServiceStaffResult data = new GetVIPServiceStaffResult() {
+                            RowID = 0,
+                            wTableRid = DataSet_RollTranInTouch.RowID,
+                            wTableName = "eVIPRollTranInTouch",
+                            wUsrRID = user.RowID
+                        };
+                        DataSet_Staff.Add(data);
+                    }
 
-                //update staff list
-                DataSet_Staff = new List<GetVIPServiceStaffResult>();
-                foreach (GetUsrResult user in DataSet_UserLst) {
-                    GetVIPServiceStaffResult data = new GetVIPServiceStaffResult() {
-                        RowID = 0,
-                        wTableRid = DataSet_RollTranInTouch.RowID,
-                        wTableName = "eVIPRollTranInTouch",
-                        wUsrRID = user.RowID
+                    //update agent identity list
+                    DataSet_InTouchAgentIdentity = new List<GetVIPInTouchAgentIdentityResult>();
+                    List<string> AgentIdentityLst = InTouchAgentIdentity.SelectItemStr.Split('\n').ToList();
+                    foreach (string AgentIdentity in AgentIdentityLst) {
+                        if (string.IsNullOrEmpty(AgentIdentity)) break;
+                        string AgentIdentityKey = InTouchIdentityOptList.Options.Where(a => a.Title == AgentIdentity).Select(a => a.Key).FirstOrDefault();
+                        GetVIPInTouchAgentIdentityResult data = new GetVIPInTouchAgentIdentityResult() {
+                            RowID = 0,
+                            wTableRid = DataSet_RollTranInTouch.RowID,
+                            wTableName = "eVIPRollTranInTouch",
+                            wAuthIdentity = AgentIdentityKey
+                        };
+                        DataSet_InTouchAgentIdentity.Add(data);
+                    }
+
+
+                    List<GetVIPRollTranInTouchResult> InTouch = new List<GetVIPRollTranInTouchResult>();
+                    InTouch.Add(DataSet_RollTranInTouch);
+
+                    SetVIPRollTranInTouchRt _rt = new SetVIPRollTranInTouchRt() {
+                        RollTranInTouchData = InTouch.ToArray(),
+                        StaffData = DataSet_Staff.ToArray(),
+                        AgentIdentityData = DataSet_InTouchAgentIdentity.ToArray(),
+
+                        InsertUpdate_Mode = InsertUpdate_Mode
                     };
-                    DataSet_Staff.Add(data);
-                }
 
-                //update agent identity list
-                DataSet_InTouchAgentIdentity = new List<GetVIPInTouchAgentIdentityResult>();
-                List<string> AgentIdentityLst = InTouchAgentIdentity.SelectItemStr.Split('\n').ToList();
-                foreach(string AgentIdentity in AgentIdentityLst) {
-                    if (string.IsNullOrEmpty(AgentIdentity)) break;
-                    string AgentIdentityKey = InTouchIdentityOptList.Options.Where(a => a.Title == AgentIdentity).Select(a => a.Key).FirstOrDefault();
-                    GetVIPInTouchAgentIdentityResult data = new GetVIPInTouchAgentIdentityResult() {
-                        RowID = 0,
-                        wTableRid = DataSet_RollTranInTouch.RowID,
-                        wTableName = "eVIPRollTranInTouch",
-                        wAuthIdentity = AgentIdentityKey
-                    };
-                    DataSet_InTouchAgentIdentity.Add(data);
-                }
+                    SetVIPRollTranInTouchRp _rp = __repository.SetVIPRollTranInTouch(_rt);
 
-
-                List<GetVIPRollTranInTouchResult> InTouch = new List<GetVIPRollTranInTouchResult>();
-                InTouch.Add(DataSet_RollTranInTouch);
-
-                SetVIPRollTranInTouchRt _rt = new SetVIPRollTranInTouchRt() {
-                    RollTranInTouchData = InTouch.ToArray(),
-                    StaffData = DataSet_Staff.ToArray(),
-                    AgentIdentityData = DataSet_InTouchAgentIdentity.ToArray(),
-
-                    InsertUpdate_Mode = 'U'
-                };
-
-                SetVIPRollTranInTouchRp _rp = __repository.SetVIPRollTranInTouch(_rt);
-
-                if (_rp.msg == "OK") {
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    base.Run_CloseCommand();
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-                }
+                    if (_rp.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        base.Run_CloseCommand();
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                    }
+                
 
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
                 IsBusy = false;
             }
-        }
-
-        private void Del_Data() {
-
-        }
-
-        private long? LongToNull(long val) {
-            if (val == 0)
-                return null;
-            else
-                return val;
         }
 
         private void AddUsrCommandAction() {
@@ -429,33 +534,84 @@ namespace RollsMary.VIP.ViewModel {
             //set agent identity list
             foreach (GetVIPInTouchAgentIdentityResult agent in DataSet_InTouchAgentIdentity) {
                 string AuthIdentityDisplay = Share.Global.OptionLst.InTouchIdentityOptList.Options.Where(a => a.Key == agent.wAuthIdentity).Select(a => a.Title).FirstOrDefault();
-                InTouchAgentIdentity.SelectItemStr += AuthIdentityDisplay +  "\n";
+                InTouchAgentIdentity.SelectItemStr += AuthIdentityDisplay + "\n";
             }
-
-
-            
             //set staff follow list
-            foreach(GetVIPServiceStaffResult staff in DataSet_Staff) {
+            foreach (GetVIPServiceStaffResult staff in DataSet_Staff) {
                 GetUsr_ByRowIDRt _rt = new GetUsr_ByRowIDRt() {
                     pRowID = staff.wUsrRID
                 };
 
-                GetUsr_ByRowIDRp _rp =  await __repository.GetUsr_ByRowIDAsync(_rt);
+                GetUsr_ByRowIDRp _rp = await __repository.GetUsr_ByRowIDAsync(_rt);
                 GetUsr_ByRowIDResult return_usr_data = _rp.wLst.FirstOrDefault();
                 GetUsrResult usrData = new GetUsrResult() {
                     RowID = return_usr_data.RowID,
                     wCName = return_usr_data.wCName,
                     wName = return_usr_data.wName
                 };
-              
+
                 DataSet_UserLst.Add(usrData);
             }
-
-          
         }
-     
 
+        private void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (e.PropertyName == "SortParam")
+                Sort = _UcPagerVM.SortParam;
 
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    DataSetFilter(DataSet_RollTran_Full, true);
+                    break;
+            }
+        }
+
+        private void DataSetFilter(ObservableCollection<GetVIPRollTranResult> pDataSet_RollTran_FULL, bool pIsReload = false) {
+            if (pDataSet_RollTran_FULL != null) {
+
+                var sortkey = typeof(GetVIPRollTranResult).GetProperty(Sort.Replace("_Desc", ""));
+
+                if (sortkey == null) {
+                    sortkey = typeof(GetVIPRollTranResult).GetProperty("wInDateTime");
+                }
+
+                if (Sort.Contains("_Desc")) {
+                    DataSet_RollTran = new ObservableCollection<GetVIPRollTranResult>(pDataSet_RollTran_FULL.OrderByDescending(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
+                } else {
+                    DataSet_RollTran = new ObservableCollection<GetVIPRollTranResult>(pDataSet_RollTran_FULL.OrderBy(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
+                }
+
+                // SelectedDataSetAgent = DataSet_TipsTran.FirstOrDefault();
+            }
+        }
+
+        private void SearchRollTranCommandAction() {
+            GetAgentByAgentCode_UserControlResult data = UcAgentVMSearch.AgentData;
+            if (data != null) {
+                Load_RollTranData(Convert.ToInt64(data.wAgentCodeIn));
+            }
+        }
+
+        private void OnSetSortingCommand(object pData) {
+
+            if (pData.ToString() == this.Sort.Replace("_Desc", "")) {
+                if (this.Sort.Contains("_Desc"))
+                    this.Sort = pData.ToString();
+                else
+                    this.Sort = pData.ToString() + "_Desc";
+
+            } else {
+                this.Sort = pData.ToString();
+            }
+
+            DataSetFilter(DataSet_RollTran_Full, true);
+        }
+
+        private void OnCheckedCommand(object obj) {
+            var _list = (GetVIPRollTranResult)obj;
+            _list.wRollTranChecked = !_list.wRollTranChecked;
+        }
 
         #endregion
     }

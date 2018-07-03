@@ -400,13 +400,9 @@ namespace RollsMary.Data.Infos.VIP {
                     _pXMLStr = Transform.ToXML(pRt.RollTranInTouchData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
 
-                    _pXMLStr = Transform.ToXML(pRt.AgentIdentityData).InnerXml;
-                    pAgentXML = XElement.Parse(_pXMLStr);
-
-                    _pXMLStr = Transform.ToXML(pRt.StaffData).InnerXml;
-                    pStaffXML = XElement.Parse(_pXMLStr);
 
                     SetVIPRollTranInTouchResult _rtn_Intouch = _dc.SetVIPRollTranInTouch(pXML, pRt.InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+
                     if (errorCode != 0) throw new Exception(errorMsg);
 
                     if (pRt.InsertUpdate_Mode == 'I') {
@@ -418,6 +414,13 @@ namespace RollsMary.Data.Infos.VIP {
                             data.wTableRid = InTouchRowID;
                         }
                     }
+
+                    _pXMLStr = Transform.ToXML(pRt.AgentIdentityData).InnerXml;
+                    pAgentXML = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.StaffData).InnerXml;
+                    pStaffXML = XElement.Parse(_pXMLStr);
+
 
                     SetVIPInTouchAgentIdentityResult _rtn_AgentIdentity = _dc.SetVIPInTouchAgentIdentity(pAgentXML, pRt.InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
                     if (errorCode != 0) throw new Exception(errorMsg);
@@ -470,7 +473,22 @@ namespace RollsMary.Data.Infos.VIP {
             }
         }
 
+        public List<GetVIPRollTranResult> GetVIPRollTran(GetVIPRollTranRt pRt, ref string pMsg) {
+            List<GetVIPRollTranResult> _rtnList = new List<GetVIPRollTranResult>();
 
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVIPRollTran(pRt.pAgendCodeIn,pRt.pPageNum,pRt.pPageSize).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPRollTran", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
 
     }

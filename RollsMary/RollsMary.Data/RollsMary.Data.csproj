@@ -606,6 +606,7 @@
     <Compile Include="Extend\Telebet\GetCustomer_ByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSGroupSet_TelbResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSTel_ByUser_TelbResult.cs" />
+    <Compile Include="Extend\VIP\GetVIPRollTranResult.cs" />
     <Compile Include="Extend\VIP\GetTipsTranFilterResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetCustPhotoByDocumentResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateCapitalByMonthlyResult.cs" />
@@ -2199,6 +2200,7 @@
     <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletTranListRt.cs" />
     <Compile Include="RequestModels\Telebet\SetProcessTelebetAgentWalletTranRt.cs" />
     <Compile Include="RequestModels\Telebet\SetTelebetAgentWalletCashoutRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPRollTranRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceListRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceStaffListRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceStaffRt.cs" />
