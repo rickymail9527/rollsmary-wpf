@@ -27664,4 +27664,7 @@
   <data name="typePopupPayCommOpenTranRequest_Core" xml:space="preserve">
     <value>綜合出糧備註(開場/完場)</value>
   </data>
+  <data name="txtCashIn" xml:space="preserve">
+    <value>現金存入</value>
+  </data>
 </root>

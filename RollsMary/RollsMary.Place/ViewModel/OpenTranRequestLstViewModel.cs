@@ -215,6 +215,7 @@ namespace RollsMary.Place.ViewModel {
             bool _isRtnResult = false;
             string _financialServiceType = string.Empty;
             string _financialActionType = string.Empty;
+            string _bType = string.Empty;
             List<GetOpenTranRequestResult> _lst = new List<GetOpenTranRequestResult>();
 
             SelectedOpenTranRequestData = _item;
@@ -225,6 +226,10 @@ namespace RollsMary.Place.ViewModel {
                 case OTR_TRANTYPE.TRANSFER:
                     if (_item.wTranType == OTR_TRANTYPE.DEPOSIT && _item.wAction == OTR_ACTION.STORE) {
                         _displayType = FinancialDisplayType.CHIP_I_DEPOSIT;
+                    } else if (_item.wTranType == OTR_TRANTYPE.DEPOSIT && _item.wAction == OTR_ACTION.RETURN_M) {
+                        _displayType = FinancialDisplayType.CHIP_B;
+                        _financialActionType = "REPAYMENT";
+                        _bType = "CASHIN";
                     } else if (_item.wTranType == OTR_TRANTYPE.WITHDRAWAL) {
                         _displayType = FinancialDisplayType.CHIP_B;
 
@@ -255,7 +260,8 @@ namespace RollsMary.Place.ViewModel {
                         wRemark = _item.wRemark,
                         wFinancialServiceType = _financialServiceType,
                         wFinancialActionType = _financialActionType,
-                        wTransferAgentData = _transferAgentData
+                        wTransferAgentData = _transferAgentData,
+                        bType = _bType,
                     }, true, ActionType.INSERT, false);
                     break;
                 case OTR_TRANTYPE.PAYCOMM:

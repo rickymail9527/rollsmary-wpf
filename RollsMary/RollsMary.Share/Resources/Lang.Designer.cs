@@ -21312,6 +21312,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 現金存入.
+        /// </summary>
+        public static string txtCashIn {
+            get {
+                return ResourceManager.GetString("txtCashIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 現金借貸單.
         /// </summary>
         public static string txtCashIOU {
