@@ -16,6 +16,7 @@ using RollsMary.Data.RequestModels.Core;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
@@ -37,7 +38,7 @@ namespace CRM.DataTests.StepDefinitions {
         private GetAgentByAgentCode_UserControlResult __agentData;
         private GetRoomBookingDetailsResult __getRoomBookingResult;
         private Data.DataContext.ShareContext.GetAgentAuthList_ByAgentCodeInResult __accountOwner;
-        GetPassengerDetailsByBookingId_BookingResult[] __relatedPassengerBookingTicketNo;
+        GetPassengerByBookingRidResult[] __relatedPassengerBookingTicketNo;
         private GetUnqualifiedResult __unqualifiedResultData; //= new GetUnqualifiedResult();
         private GetTaskSheetResult __taskSheetResultData;
         ObservableCollection<VoucherDetails> __voucherLstData;
@@ -103,10 +104,10 @@ namespace CRM.DataTests.StepDefinitions {
             _msg = "";
             var _rt = new GetExpenseTypeRt() {
                 pName = null,
-                pwCode = null,
+                pCode = null,
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
-                pwExpenseCategory = null,
+                pExpenseCategory = null,
                 pStatus = "A",
                 bIp = LoginInfo.wCurrentIp
             };
@@ -123,7 +124,7 @@ namespace CRM.DataTests.StepDefinitions {
             _msg = "";
             var _rt3 = new GetTravelAgencyListRt() {
                 pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
             var _list3 = __info.GetTravelAgencyList(_rt3, ref _msg);
@@ -163,7 +164,7 @@ namespace CRM.DataTests.StepDefinitions {
 
             //Load expType
             _msg = "";
-            var _list7 = __info.GetExpenseType(new GetExpenseTypeRt() { pName = null, pwCode = null, bPageSize = int.MaxValue, pwExpenseCategory = null, pStatus = "A", bIp = LoginInfo.wCurrentIp }, ref _msg);
+            var _list7 = __info.GetExpenseType(new GetExpenseTypeRt() { pName = null, pCode = null, bPageSize = int.MaxValue, pExpenseCategory = null, pStatus = "A", bIp = LoginInfo.wCurrentIp }, ref _msg);
             Assert.IsTrue(_list7 != null && _list7.Count > 0, "GetExpenseType: no data loaded");
 
             foreach (GetExpenseType_BookingResult _result in _list7.Where(obj => obj.wStatus == 'A')) {
@@ -186,7 +187,7 @@ namespace CRM.DataTests.StepDefinitions {
 
             if (expenseTypeRid > 0) {
                 var _rt = new GetExpenseSubtypeRt() {
-                    wExpenseTypeId = expenseTypeRid,
+                    pExpenseTypeId = expenseTypeRid,
                     bPageNum = 1,
                     bPageSize = int.MaxValue,
                     bIp = LoginInfo.wCurrentIp
@@ -304,7 +305,7 @@ namespace CRM.DataTests.StepDefinitions {
             __actionAdditionalExpensesResultData.pAdditionalExpenseResult.wExpAmt = 100;
 
             __actionAdditionalExpensesResultData.pAdditionalExpenseResult.wExpenseType = __expenseList.OrderBy(x => x.Key).Select(x => x.KeyID ?? 0).FirstOrDefault();
-           // __actionAdditionalExpensesResultData.pAdditionalExpenseResult.wExpenseTypeName = __expenseList.OrderBy(x => x.Key).Select(x => x.Title).FirstOrDefault();
+            // __actionAdditionalExpensesResultData.pAdditionalExpenseResult.wExpenseTypeName = __expenseList.OrderBy(x => x.Key).Select(x => x.Title).FirstOrDefault();
             var subTypes = LoadExpenseSubType(__actionAdditionalExpensesResultData.pAdditionalExpenseResult.wExpenseType);
 
             if (subTypes.Count > 0) {
@@ -388,8 +389,8 @@ namespace CRM.DataTests.StepDefinitions {
             string _msg = "";
             GetAdditionalExpenseByBookingRidRt pRt = new GetAdditionalExpenseByBookingRidRt();
             pRt.pBookingRid = __bookingRid ?? 0;
-            List< GetAdditionalExpenseByBookingRidResult> _rtnList =  __info.GetAdditionalExpenseByBookingRid(pRt, ref _msg);
-            Assert.IsTrue(_rtnList.Count >0, "ActionAccountRelationshipsAnalysis error: " + _msg);
+            List<GetAdditionalExpenseByBookingRidResult> _rtnList = __info.GetAdditionalExpenseByBookingRid(pRt, ref _msg);
+            Assert.IsTrue(_rtnList.Count > 0, "ActionAccountRelationshipsAnalysis error: " + _msg);
             __actionAdditionalExpensesResultData.pAdditionalExpenseResult.RowID = _rtnList[0].RowID;
             __actionAdditionalExpensesResultData.pAdditionalExpenseResult.wOldBookingStatus = _rtnList[0].wBookingStatus;
         }
@@ -687,7 +688,7 @@ namespace CRM.DataTests.StepDefinitions {
 
         private void LoadBookingData() {
             var _rt = new GetBookingRt() {
-                pBookingId = __bookingRid ?? 0,
+                pBookingRid = __bookingRid ?? 0,
                 bIp = LoginInfo.wCurrentIp
             };
             string _msg = "";
@@ -751,13 +752,13 @@ namespace CRM.DataTests.StepDefinitions {
         //}
 
         private void LoadVoucherData() {
-            var _rt = new GeteVoucherRt() {
-                pwBookingRid = __bookingRid ?? 0,
+            var _rt = new GetVoucherByBookingRidRt() {
+                pBookingRid = __bookingRid ?? 0,
                 bIp = LoginInfo.wCurrentIp
             };
 
             string _msg = "";
-            var _list = __info.GeteVoucher(_rt, ref _msg);
+            var _list = __info.GetVoucherByBookingRid(_rt, ref _msg);
             Assert.IsTrue(AcsUtils.IsOutputMessageOK(_msg), "GeteVoucher error: " + _msg);
             if (_list?.Count > 0) {
                 __voucherLstData = new ObservableCollection<VoucherDetails>(_list.Select(item =>
@@ -901,9 +902,7 @@ namespace CRM.DataTests.StepDefinitions {
 
         private void LoadRoomBookingData(long pRoomBookingRid) {
             var _rt = new GetRoomBookingDetailsRt() {
-                bLangCd = LoginInfo.wUsrSysLang,
-                bPageNum = 1,
-                bPageSize = int.MaxValue,
+                pLangCd = LoginInfo.wUsrSysLang,
                 pRoomBookingRID = pRoomBookingRid,
                 bIp = LoginInfo.wCurrentIp
             };

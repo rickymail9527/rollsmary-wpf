@@ -132,6 +132,15 @@
   <data name="txtCopy" xml:space="preserve">
     <value>複製</value>
   </data>
+  <data name="txtDeletePhoto" xml:space="preserve">
+    <value>刪除圖片</value>
+  </data>
+  <data name="txtDownload" xml:space="preserve">
+    <value>下載</value>
+  </data>
+  <data name="txtEnlarge" xml:space="preserve">
+    <value>放大</value>
+  </data>
   <data name="txtPhoto_IM" xml:space="preserve">
     <value>[圖片]</value>
   </data>

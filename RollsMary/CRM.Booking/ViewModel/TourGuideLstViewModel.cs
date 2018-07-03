@@ -9,6 +9,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -87,12 +88,6 @@ namespace CRM.Booking.ViewModel {
                 }
                 return __ucPagerVM;
             }
-        }
-
-        private ActionBookingFerryResult __actionBookingTourResultData;
-        public ActionBookingFerryResult ActionBookingTourResultData {
-            get { return __actionBookingTourResultData; }
-            set { Set(() => ActionBookingTourResultData, ref __actionBookingTourResultData, value); }
         }
 
         private ActionBookingTourRt __actionTourBookingResultData;
@@ -359,7 +354,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgency.GetTourGuideTravelAgencyLst(true);
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(true);
         }
 
         private async Task LoadData() {
@@ -397,7 +392,7 @@ namespace CRM.Booking.ViewModel {
                 pOrderNo = __orderNoKey,
                 pPaymentMethod = __paymentMethodKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bPageNum = pPageNum,
                 bPageSize = pPageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
@@ -518,9 +513,9 @@ namespace CRM.Booking.ViewModel {
 
                 ActionTourBookingResultData = new ActionBookingTourRt();
                 ActionTourBookingResultData.pBookingTourResult = new GetBookingTourGuideResult();
-                ActionTourBookingResultData.pAdditionalExpenses = new List<AdditionalExpensesResult>().ToArray();
-                ActionTourBookingResultData.pVoucherResult = new List<SeteVoucherResult>().ToArray();
-                ActionTourBookingResultData.pVoucherResult = VoucherLstData.ToArray();
+                //ActionTourBookingResultData.pAdditionalExpenses = new List<AdditionalExpensesResult>().ToArray();
+                ActionTourBookingResultData.pVoucherLst = new List<SeteVoucherResult>().ToArray();
+                ActionTourBookingResultData.pVoucherLst = VoucherLstData.ToArray();
 
                 ActionTourBookingResultData.pBookingResult = new SetBookingResult();
                 ActionTourBookingResultData.pBookingResult.RowID = result.wBookingRid;
@@ -550,16 +545,16 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async Task LoadVoucher(long pBookingRid) {
-            var _rt = new GeteVoucherRt() {
-                pwBookingRid = pBookingRid,
+            var _rt = new GetVoucherByBookingRidRt() {
+                pBookingRid = pBookingRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Factory.StartNew(() => __repository.GeteVoucher(_rt));
+            var _rp = await Task.Factory.StartNew(() => __repository.GetVoucherByBookingRid(_rt));
             this.VoucherLstData = LoadVocherCallback(_rp?.wLst);
         }
 
-        private ObservableCollection<SeteVoucherResult> LoadVocherCallback(IEnumerable<GeteVoucherResult> list) {
+        private ObservableCollection<SeteVoucherResult> LoadVocherCallback(IEnumerable<GetVoucherByBookingRidResult> list) {
             return list?.Any() != true ? new ObservableCollection<SeteVoucherResult>() : new ObservableCollection<SeteVoucherResult>(
                 list.Select(item => new SeteVoucherResult {
                     RowID = item.RowID,

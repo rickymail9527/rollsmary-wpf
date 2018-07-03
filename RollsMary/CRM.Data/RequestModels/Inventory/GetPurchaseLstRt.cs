@@ -35,6 +35,14 @@ namespace CRM.Data.RequestModels.Inventory {
         public int? pPageNum { get; set; }
         [DataMember]
         public int? pPageSize { get; set; }
+        [DataMember]
+        public string pType { get; set; }
+        [DataMember]
+        public DateTime? pFromExpiryDt { get; set; }
+        [DataMember]
+        public DateTime? pToExpiryDt { get; set; }
+        [DataMember]
+        public string pIsExpired { get; set; }
 
     }
 }

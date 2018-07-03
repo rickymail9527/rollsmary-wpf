@@ -1,6 +1,4 @@
-﻿using CRM.Data.DataContext.BookingDataContext;
-using CRM.Wcf.ResponseModels;
-using System.Collections.Generic;
+﻿using CRM.Wcf.ResponseModels;
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
@@ -8,8 +6,6 @@ namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class ActionBookingFerryRp : BaseRp {
         [DataMember]
-        public List<ActionBookingFerryResult> wLst { get; set; }
-        [DataMember]
-        public long wBookingId { get; set; }
+        public long wBookingRid { get; set; }
     }
 }

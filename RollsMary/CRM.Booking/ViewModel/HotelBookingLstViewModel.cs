@@ -8,6 +8,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -292,7 +293,7 @@ namespace CRM.Booking.ViewModel {
                 pToStartDate = __toStartDateKey,
                 pFromEndDate = __fromEndDateKey,
                 pToEndDate = __toEndDateKey,
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bPageNum = pPageNum,
                 bPageSize = pPageSize,
                 pBookingStatus = SearchPanelVM.UcList3VM.Key?.Trim(),

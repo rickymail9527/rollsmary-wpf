@@ -15,15 +15,24 @@ namespace RollsMary.Share.IM.IMChatService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetLastMessageInChatRoomRt", Namespace="http://tempuri.org/")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BaseRt", Namespace="http://tempuri.org/")]
     [System.SerializableAttribute()]
-    public partial class GetLastMessageInChatRoomRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.IM.IMChatService.GetMessageHistoryInChatRoomRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.IM.IMChatService.GetUnreadMessageCountRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.IM.IMChatService.SetUserReadMessageByRoomIdRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.IM.IMChatService.SetUserReadMessageRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.IM.IMChatService.GetUserReadMessageRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.IM.IMChatService.GetUserRoomRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.IM.IMChatService.GetChatFilesRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.IM.IMChatService.SetChatFilesRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.IM.IMChatService.GetLastMessageInChatRoomRt))]
+    public partial class BaseRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRoomIdField;
+        private string pTokenField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -36,184 +45,14 @@ namespace RollsMary.Share.IM.IMChatService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public string pRoomId {
+        public string pToken {
             get {
-                return this.pRoomIdField;
+                return this.pTokenField;
             }
             set {
-                if ((object.ReferenceEquals(this.pRoomIdField, value) != true)) {
-                    this.pRoomIdField = value;
-                    this.RaisePropertyChanged("pRoomId");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ofMessageArchive", Namespace="http://tempuri.org/")]
-    [System.SerializableAttribute()]
-    public partial class ofMessageArchive : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        private System.Nullable<long> messageIDField;
-        
-        private long conversationIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string fromJIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string fromJIDResourceField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string toJIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string toJIDResourceField;
-        
-        private long sentDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string stanzaField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string bodyField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
-        public System.Nullable<long> messageID {
-            get {
-                return this.messageIDField;
-            }
-            set {
-                if ((this.messageIDField.Equals(value) != true)) {
-                    this.messageIDField = value;
-                    this.RaisePropertyChanged("messageID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true, Order=1)]
-        public long conversationID {
-            get {
-                return this.conversationIDField;
-            }
-            set {
-                if ((this.conversationIDField.Equals(value) != true)) {
-                    this.conversationIDField = value;
-                    this.RaisePropertyChanged("conversationID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=2)]
-        public string fromJID {
-            get {
-                return this.fromJIDField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.fromJIDField, value) != true)) {
-                    this.fromJIDField = value;
-                    this.RaisePropertyChanged("fromJID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=3)]
-        public string fromJIDResource {
-            get {
-                return this.fromJIDResourceField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.fromJIDResourceField, value) != true)) {
-                    this.fromJIDResourceField = value;
-                    this.RaisePropertyChanged("fromJIDResource");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=4)]
-        public string toJID {
-            get {
-                return this.toJIDField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.toJIDField, value) != true)) {
-                    this.toJIDField = value;
-                    this.RaisePropertyChanged("toJID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=5)]
-        public string toJIDResource {
-            get {
-                return this.toJIDResourceField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.toJIDResourceField, value) != true)) {
-                    this.toJIDResourceField = value;
-                    this.RaisePropertyChanged("toJIDResource");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true, Order=6)]
-        public long sentDate {
-            get {
-                return this.sentDateField;
-            }
-            set {
-                if ((this.sentDateField.Equals(value) != true)) {
-                    this.sentDateField = value;
-                    this.RaisePropertyChanged("sentDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=7)]
-        public string stanza {
-            get {
-                return this.stanzaField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.stanzaField, value) != true)) {
-                    this.stanzaField = value;
-                    this.RaisePropertyChanged("stanza");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=8)]
-        public string body {
-            get {
-                return this.bodyField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.bodyField, value) != true)) {
-                    this.bodyField = value;
-                    this.RaisePropertyChanged("body");
+                if ((object.ReferenceEquals(this.pTokenField, value) != true)) {
+                    this.pTokenField = value;
+                    this.RaisePropertyChanged("pToken");
                 }
             }
         }
@@ -232,23 +71,10 @@ namespace RollsMary.Share.IM.IMChatService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetMessageHistoryInChatRoomRt", Namespace="http://tempuri.org/")]
     [System.SerializableAttribute()]
-    public partial class GetMessageHistoryInChatRoomRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+    public partial class GetMessageHistoryInChatRoomRt : RollsMary.Share.IM.IMChatService.BaseRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRoomIdField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public string pRoomId {
@@ -262,32 +88,13 @@ namespace RollsMary.Share.IM.IMChatService {
                 }
             }
         }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.CollectionDataContractAttribute(Name="ArrayOfOfMessageArchive", Namespace="http://tempuri.org/", ItemName="ofMessageArchive")]
-    [System.SerializableAttribute()]
-    public class ArrayOfOfMessageArchive : System.Collections.Generic.List<RollsMary.Share.IM.IMChatService.ofMessageArchive> {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetUnreadMessageCountRt", Namespace="http://tempuri.org/")]
     [System.SerializableAttribute()]
-    public partial class GetUnreadMessageCountRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+    public partial class GetUnreadMessageCountRt : RollsMary.Share.IM.IMChatService.BaseRt {
         
         private long pUserRidField;
         
@@ -301,16 +108,6 @@ namespace RollsMary.Share.IM.IMChatService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pDeptField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
         
         [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
         public long pUserRid {
@@ -376,25 +173,13 @@ namespace RollsMary.Share.IM.IMChatService {
                 }
             }
         }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetUserReadMessageByRoomIdRt", Namespace="http://tempuri.org/")]
     [System.SerializableAttribute()]
-    public partial class SetUserReadMessageByRoomIdRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+    public partial class SetUserReadMessageByRoomIdRt : RollsMary.Share.IM.IMChatService.BaseRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRoomIdField;
@@ -408,16 +193,6 @@ namespace RollsMary.Share.IM.IMChatService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pDeptField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public string pRoomId {
@@ -483,38 +258,16 @@ namespace RollsMary.Share.IM.IMChatService {
                 }
             }
         }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetUserReadMessageRt", Namespace="http://tempuri.org/")]
     [System.SerializableAttribute()]
-    public partial class SetUserReadMessageRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+    public partial class SetUserReadMessageRt : RollsMary.Share.IM.IMChatService.BaseRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Share.IM.IMChatService.ArrayOfOfUserReadMessage pLstField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
         
         [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
         public RollsMary.Share.IM.IMChatService.ArrayOfOfUserReadMessage pLst {
@@ -528,13 +281,133 @@ namespace RollsMary.Share.IM.IMChatService {
                 }
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetUserReadMessageRt", Namespace="http://tempuri.org/")]
+    [System.SerializableAttribute()]
+    public partial class GetUserReadMessageRt : RollsMary.Share.IM.IMChatService.BaseRt {
         
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        private long pUserRidField;
         
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+        private long pRequestRidField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
+        public long pUserRid {
+            get {
+                return this.pUserRidField;
+            }
+            set {
+                if ((this.pUserRidField.Equals(value) != true)) {
+                    this.pUserRidField = value;
+                    this.RaisePropertyChanged("pUserRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true, Order=1)]
+        public long pRequestRid {
+            get {
+                return this.pRequestRidField;
+            }
+            set {
+                if ((this.pRequestRidField.Equals(value) != true)) {
+                    this.pRequestRidField = value;
+                    this.RaisePropertyChanged("pRequestRid");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetUserRoomRt", Namespace="http://tempuri.org/")]
+    [System.SerializableAttribute()]
+    public partial class GetUserRoomRt : RollsMary.Share.IM.IMChatService.BaseRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pUserIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string pUserID {
+            get {
+                return this.pUserIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pUserIDField, value) != true)) {
+                    this.pUserIDField = value;
+                    this.RaisePropertyChanged("pUserID");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetChatFilesRt", Namespace="http://tempuri.org/")]
+    [System.SerializableAttribute()]
+    public partial class GetChatFilesRt : RollsMary.Share.IM.IMChatService.BaseRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.IM.IMChatService.ArrayOfGuid pFileIDsField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public RollsMary.Share.IM.IMChatService.ArrayOfGuid pFileIDs {
+            get {
+                return this.pFileIDsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pFileIDsField, value) != true)) {
+                    this.pFileIDsField = value;
+                    this.RaisePropertyChanged("pFileIDs");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetChatFilesRt", Namespace="http://tempuri.org/")]
+    [System.SerializableAttribute()]
+    public partial class SetChatFilesRt : RollsMary.Share.IM.IMChatService.BaseRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.IM.IMChatService.ArrayOfEFile pLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public RollsMary.Share.IM.IMChatService.ArrayOfEFile pLst {
+            get {
+                return this.pLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLstField, value) != true)) {
+                    this.pLstField = value;
+                    this.RaisePropertyChanged("pLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetLastMessageInChatRoomRt", Namespace="http://tempuri.org/")]
+    [System.SerializableAttribute()]
+    public partial class GetLastMessageInChatRoomRt : RollsMary.Share.IM.IMChatService.BaseRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRoomIdField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
+        public string pRoomId {
+            get {
+                return this.pRoomIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRoomIdField, value) != true)) {
+                    this.pRoomIdField = value;
+                    this.RaisePropertyChanged("pRoomId");
+                }
             }
         }
     }
@@ -637,239 +510,6 @@ namespace RollsMary.Share.IM.IMChatService {
                 if ((object.ReferenceEquals(this.deptField, value) != true)) {
                     this.deptField = value;
                     this.RaisePropertyChanged("dept");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetUserReadMessageRt", Namespace="http://tempuri.org/")]
-    [System.SerializableAttribute()]
-    public partial class GetUserReadMessageRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        private long pUserRidField;
-        
-        private long pRequestRidField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
-        public long pUserRid {
-            get {
-                return this.pUserRidField;
-            }
-            set {
-                if ((this.pUserRidField.Equals(value) != true)) {
-                    this.pUserRidField = value;
-                    this.RaisePropertyChanged("pUserRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true, Order=1)]
-        public long pRequestRid {
-            get {
-                return this.pRequestRidField;
-            }
-            set {
-                if ((this.pRequestRidField.Equals(value) != true)) {
-                    this.pRequestRidField = value;
-                    this.RaisePropertyChanged("pRequestRid");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetUserRoomRt", Namespace="http://tempuri.org/")]
-    [System.SerializableAttribute()]
-    public partial class GetUserRoomRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pUserIDField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public string pUserID {
-            get {
-                return this.pUserIDField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pUserIDField, value) != true)) {
-                    this.pUserIDField = value;
-                    this.RaisePropertyChanged("pUserID");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.CollectionDataContractAttribute(Name="ArrayOfString", Namespace="http://tempuri.org/", ItemName="string")]
-    [System.SerializableAttribute()]
-    public class ArrayOfString : System.Collections.Generic.List<string> {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EditMessageRt", Namespace="http://tempuri.org/")]
-    [System.SerializableAttribute()]
-    public partial class EditMessageRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pOldMessageField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pUserIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pNewMessageField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public string pOldMessage {
-            get {
-                return this.pOldMessageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pOldMessageField, value) != true)) {
-                    this.pOldMessageField = value;
-                    this.RaisePropertyChanged("pOldMessage");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public string pUserID {
-            get {
-                return this.pUserIDField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pUserIDField, value) != true)) {
-                    this.pUserIDField = value;
-                    this.RaisePropertyChanged("pUserID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=2)]
-        public string pNewMessage {
-            get {
-                return this.pNewMessageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pNewMessageField, value) != true)) {
-                    this.pNewMessageField = value;
-                    this.RaisePropertyChanged("pNewMessage");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetChatFilesRt", Namespace="http://tempuri.org/")]
-    [System.SerializableAttribute()]
-    public partial class GetChatFilesRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.IM.IMChatService.ArrayOfGuid pFileIDsField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public RollsMary.Share.IM.IMChatService.ArrayOfGuid pFileIDs {
-            get {
-                return this.pFileIDsField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pFileIDsField, value) != true)) {
-                    this.pFileIDsField = value;
-                    this.RaisePropertyChanged("pFileIDs");
                 }
             }
         }
@@ -1068,15 +708,36 @@ namespace RollsMary.Share.IM.IMChatService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetChatFilesRt", Namespace="http://tempuri.org/")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ofMessageArchive", Namespace="http://tempuri.org/")]
     [System.SerializableAttribute()]
-    public partial class SetChatFilesRt : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class ofMessageArchive : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
+        private System.Nullable<long> messageIDField;
+        
+        private long conversationIDField;
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.IM.IMChatService.ArrayOfEFile pLstField;
+        private string fromJIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string fromJIDResourceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string toJIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string toJIDResourceField;
+        
+        private long sentDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string stanzaField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string bodyField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1088,15 +749,119 @@ namespace RollsMary.Share.IM.IMChatService {
             }
         }
         
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false)]
-        public RollsMary.Share.IM.IMChatService.ArrayOfEFile pLst {
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
+        public System.Nullable<long> messageID {
             get {
-                return this.pLstField;
+                return this.messageIDField;
             }
             set {
-                if ((object.ReferenceEquals(this.pLstField, value) != true)) {
-                    this.pLstField = value;
-                    this.RaisePropertyChanged("pLst");
+                if ((this.messageIDField.Equals(value) != true)) {
+                    this.messageIDField = value;
+                    this.RaisePropertyChanged("messageID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true, Order=1)]
+        public long conversationID {
+            get {
+                return this.conversationIDField;
+            }
+            set {
+                if ((this.conversationIDField.Equals(value) != true)) {
+                    this.conversationIDField = value;
+                    this.RaisePropertyChanged("conversationID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=2)]
+        public string fromJID {
+            get {
+                return this.fromJIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.fromJIDField, value) != true)) {
+                    this.fromJIDField = value;
+                    this.RaisePropertyChanged("fromJID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=3)]
+        public string fromJIDResource {
+            get {
+                return this.fromJIDResourceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.fromJIDResourceField, value) != true)) {
+                    this.fromJIDResourceField = value;
+                    this.RaisePropertyChanged("fromJIDResource");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=4)]
+        public string toJID {
+            get {
+                return this.toJIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.toJIDField, value) != true)) {
+                    this.toJIDField = value;
+                    this.RaisePropertyChanged("toJID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=5)]
+        public string toJIDResource {
+            get {
+                return this.toJIDResourceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.toJIDResourceField, value) != true)) {
+                    this.toJIDResourceField = value;
+                    this.RaisePropertyChanged("toJIDResource");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true, Order=6)]
+        public long sentDate {
+            get {
+                return this.sentDateField;
+            }
+            set {
+                if ((this.sentDateField.Equals(value) != true)) {
+                    this.sentDateField = value;
+                    this.RaisePropertyChanged("sentDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=7)]
+        public string stanza {
+            get {
+                return this.stanzaField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.stanzaField, value) != true)) {
+                    this.stanzaField = value;
+                    this.RaisePropertyChanged("stanza");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=8)]
+        public string body {
+            get {
+                return this.bodyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.bodyField, value) != true)) {
+                    this.bodyField = value;
+                    this.RaisePropertyChanged("body");
                 }
             }
         }
@@ -1109,6 +874,20 @@ namespace RollsMary.Share.IM.IMChatService {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.CollectionDataContractAttribute(Name="ArrayOfOfMessageArchive", Namespace="http://tempuri.org/", ItemName="ofMessageArchive")]
+    [System.SerializableAttribute()]
+    public class ArrayOfOfMessageArchive : System.Collections.Generic.List<RollsMary.Share.IM.IMChatService.ofMessageArchive> {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.CollectionDataContractAttribute(Name="ArrayOfString", Namespace="http://tempuri.org/", ItemName="string")]
+    [System.SerializableAttribute()]
+    public class ArrayOfString : System.Collections.Generic.List<string> {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -1156,18 +935,6 @@ namespace RollsMary.Share.IM.IMChatService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetUserRoom", ReplyAction="*")]
         System.Threading.Tasks.Task<RollsMary.Share.IM.IMChatService.GetUserRoomResponse> GetUserRoomAsync(RollsMary.Share.IM.IMChatService.GetUserRoomRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/EditMessage", ReplyAction="*")]
-        RollsMary.Share.IM.IMChatService.EditMessageResponse EditMessage(RollsMary.Share.IM.IMChatService.EditMessageRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/EditMessage", ReplyAction="*")]
-        System.Threading.Tasks.Task<RollsMary.Share.IM.IMChatService.EditMessageResponse> EditMessageAsync(RollsMary.Share.IM.IMChatService.EditMessageRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteMessage", ReplyAction="*")]
-        RollsMary.Share.IM.IMChatService.DeleteMessageResponse DeleteMessage(RollsMary.Share.IM.IMChatService.DeleteMessageRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/DeleteMessage", ReplyAction="*")]
-        System.Threading.Tasks.Task<RollsMary.Share.IM.IMChatService.DeleteMessageResponse> DeleteMessageAsync(RollsMary.Share.IM.IMChatService.DeleteMessageRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/GetChatFiles", ReplyAction="*")]
         RollsMary.Share.IM.IMChatService.GetChatFilesResponse GetChatFiles(RollsMary.Share.IM.IMChatService.GetChatFilesRequest request);
@@ -1681,142 +1448,6 @@ namespace RollsMary.Share.IM.IMChatService {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class EditMessageRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="EditMessage", Namespace="http://tempuri.org/", Order=0)]
-        public RollsMary.Share.IM.IMChatService.EditMessageRequestBody Body;
-        
-        public EditMessageRequest() {
-        }
-        
-        public EditMessageRequest(RollsMary.Share.IM.IMChatService.EditMessageRequestBody Body) {
-            this.Body = Body;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Namespace="http://tempuri.org/")]
-    public partial class EditMessageRequestBody {
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=0)]
-        public RollsMary.Share.IM.IMChatService.EditMessageRt pRt;
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=1)]
-        public string pMsg;
-        
-        public EditMessageRequestBody() {
-        }
-        
-        public EditMessageRequestBody(RollsMary.Share.IM.IMChatService.EditMessageRt pRt, string pMsg) {
-            this.pRt = pRt;
-            this.pMsg = pMsg;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class EditMessageResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="EditMessageResponse", Namespace="http://tempuri.org/", Order=0)]
-        public RollsMary.Share.IM.IMChatService.EditMessageResponseBody Body;
-        
-        public EditMessageResponse() {
-        }
-        
-        public EditMessageResponse(RollsMary.Share.IM.IMChatService.EditMessageResponseBody Body) {
-            this.Body = Body;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Namespace="http://tempuri.org/")]
-    public partial class EditMessageResponseBody {
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=0)]
-        public string pMsg;
-        
-        public EditMessageResponseBody() {
-        }
-        
-        public EditMessageResponseBody(string pMsg) {
-            this.pMsg = pMsg;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class DeleteMessageRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="DeleteMessage", Namespace="http://tempuri.org/", Order=0)]
-        public RollsMary.Share.IM.IMChatService.DeleteMessageRequestBody Body;
-        
-        public DeleteMessageRequest() {
-        }
-        
-        public DeleteMessageRequest(RollsMary.Share.IM.IMChatService.DeleteMessageRequestBody Body) {
-            this.Body = Body;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Namespace="http://tempuri.org/")]
-    public partial class DeleteMessageRequestBody {
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=0)]
-        public RollsMary.Share.IM.IMChatService.EditMessageRt pRt;
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=1)]
-        public string pMsg;
-        
-        public DeleteMessageRequestBody() {
-        }
-        
-        public DeleteMessageRequestBody(RollsMary.Share.IM.IMChatService.EditMessageRt pRt, string pMsg) {
-            this.pRt = pRt;
-            this.pMsg = pMsg;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class DeleteMessageResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="DeleteMessageResponse", Namespace="http://tempuri.org/", Order=0)]
-        public RollsMary.Share.IM.IMChatService.DeleteMessageResponseBody Body;
-        
-        public DeleteMessageResponse() {
-        }
-        
-        public DeleteMessageResponse(RollsMary.Share.IM.IMChatService.DeleteMessageResponseBody Body) {
-            this.Body = Body;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Namespace="http://tempuri.org/")]
-    public partial class DeleteMessageResponseBody {
-        
-        [System.Runtime.Serialization.DataMemberAttribute(EmitDefaultValue=false, Order=0)]
-        public string pMsg;
-        
-        public DeleteMessageResponseBody() {
-        }
-        
-        public DeleteMessageResponseBody(string pMsg) {
-            this.pMsg = pMsg;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class GetChatFilesRequest {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Name="GetChatFiles", Namespace="http://tempuri.org/", Order=0)]
@@ -2173,60 +1804,6 @@ namespace RollsMary.Share.IM.IMChatService {
             inValue.Body.pRt = pRt;
             inValue.Body.pMsg = pMsg;
             return ((RollsMary.Share.IM.IMChatService.IMChatServiceSoap)(this)).GetUserRoomAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        RollsMary.Share.IM.IMChatService.EditMessageResponse RollsMary.Share.IM.IMChatService.IMChatServiceSoap.EditMessage(RollsMary.Share.IM.IMChatService.EditMessageRequest request) {
-            return base.Channel.EditMessage(request);
-        }
-        
-        public void EditMessage(RollsMary.Share.IM.IMChatService.EditMessageRt pRt, ref string pMsg) {
-            RollsMary.Share.IM.IMChatService.EditMessageRequest inValue = new RollsMary.Share.IM.IMChatService.EditMessageRequest();
-            inValue.Body = new RollsMary.Share.IM.IMChatService.EditMessageRequestBody();
-            inValue.Body.pRt = pRt;
-            inValue.Body.pMsg = pMsg;
-            RollsMary.Share.IM.IMChatService.EditMessageResponse retVal = ((RollsMary.Share.IM.IMChatService.IMChatServiceSoap)(this)).EditMessage(inValue);
-            pMsg = retVal.Body.pMsg;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<RollsMary.Share.IM.IMChatService.EditMessageResponse> RollsMary.Share.IM.IMChatService.IMChatServiceSoap.EditMessageAsync(RollsMary.Share.IM.IMChatService.EditMessageRequest request) {
-            return base.Channel.EditMessageAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<RollsMary.Share.IM.IMChatService.EditMessageResponse> EditMessageAsync(RollsMary.Share.IM.IMChatService.EditMessageRt pRt, string pMsg) {
-            RollsMary.Share.IM.IMChatService.EditMessageRequest inValue = new RollsMary.Share.IM.IMChatService.EditMessageRequest();
-            inValue.Body = new RollsMary.Share.IM.IMChatService.EditMessageRequestBody();
-            inValue.Body.pRt = pRt;
-            inValue.Body.pMsg = pMsg;
-            return ((RollsMary.Share.IM.IMChatService.IMChatServiceSoap)(this)).EditMessageAsync(inValue);
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        RollsMary.Share.IM.IMChatService.DeleteMessageResponse RollsMary.Share.IM.IMChatService.IMChatServiceSoap.DeleteMessage(RollsMary.Share.IM.IMChatService.DeleteMessageRequest request) {
-            return base.Channel.DeleteMessage(request);
-        }
-        
-        public void DeleteMessage(RollsMary.Share.IM.IMChatService.EditMessageRt pRt, ref string pMsg) {
-            RollsMary.Share.IM.IMChatService.DeleteMessageRequest inValue = new RollsMary.Share.IM.IMChatService.DeleteMessageRequest();
-            inValue.Body = new RollsMary.Share.IM.IMChatService.DeleteMessageRequestBody();
-            inValue.Body.pRt = pRt;
-            inValue.Body.pMsg = pMsg;
-            RollsMary.Share.IM.IMChatService.DeleteMessageResponse retVal = ((RollsMary.Share.IM.IMChatService.IMChatServiceSoap)(this)).DeleteMessage(inValue);
-            pMsg = retVal.Body.pMsg;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        System.Threading.Tasks.Task<RollsMary.Share.IM.IMChatService.DeleteMessageResponse> RollsMary.Share.IM.IMChatService.IMChatServiceSoap.DeleteMessageAsync(RollsMary.Share.IM.IMChatService.DeleteMessageRequest request) {
-            return base.Channel.DeleteMessageAsync(request);
-        }
-        
-        public System.Threading.Tasks.Task<RollsMary.Share.IM.IMChatService.DeleteMessageResponse> DeleteMessageAsync(RollsMary.Share.IM.IMChatService.EditMessageRt pRt, string pMsg) {
-            RollsMary.Share.IM.IMChatService.DeleteMessageRequest inValue = new RollsMary.Share.IM.IMChatService.DeleteMessageRequest();
-            inValue.Body = new RollsMary.Share.IM.IMChatService.DeleteMessageRequestBody();
-            inValue.Body.pRt = pRt;
-            inValue.Body.pMsg = pMsg;
-            return ((RollsMary.Share.IM.IMChatService.IMChatServiceSoap)(this)).DeleteMessageAsync(inValue);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]

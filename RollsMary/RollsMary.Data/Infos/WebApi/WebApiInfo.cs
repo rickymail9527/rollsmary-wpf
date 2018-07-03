@@ -8971,5 +8971,52 @@ namespace RollsMary.Data.Infos.WebApi {
                 throw new Exception(ex.Message);
             }
         }
+
+        public void OPAPI_SetOperateTableHis(WS_OPDB.OPAPI_SetOperateTableHisRt pRt, ref string pMsg) {
+            try {
+                WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+                _client.OPAPI_SetOperateTableHis(pRt, ref pMsg);
+            }
+            catch (Exception _ex) {
+
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPAPI_SetOperateTableHis", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<WS_OPDB.OPAPI_GetOperateTableHisListResult> OPAPI_GetOperateTableHisList(WS_OPDB.OPAPI_GetOperateTableHisListRt pRt, ref string pMsg) {
+            List < WS_OPDB.OPAPI_GetOperateTableHisListResult> _rtnLst = new List<WS_OPDB.OPAPI_GetOperateTableHisListResult>();
+            try {
+                WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+                _rtnLst = _client.OPAPI_GetOperateTableHisList(pRt, ref pMsg).ToList();
+                return _rtnLst;
+            }
+            catch (Exception _ex) {
+
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPAPI_GetOperateTableHisList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<OP_GetValue_GetSMSOperateTableHisResult> OP_GetValue_GetSMSOperateTableHis(OP_GetValue_ByTableCodeKeyListRt pRt, ref string pMsg) {
+            List<OP_GetValue_GetSMSOperateTableHisResult> _rtnList = null;
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement _pXml;
+                    string _pXmlStr = Transform.ToXML<OpTableCodeKeyModel>(pRt.pOpTableKeyList).InnerXml;
+                    _pXml = XElement.Parse(_pXmlStr);
+                    _rtnList = _dc.OP_GetValue_GetSMSOperateTableHis(_pXml).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OP_GetValue_GetSMSOperateTableHis", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

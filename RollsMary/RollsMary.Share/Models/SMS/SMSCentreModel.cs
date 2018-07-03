@@ -76,16 +76,16 @@ namespace RollsMary.Share.Models.SMS {
                         rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
                 }
                 //轉換
-                foreach (string currKey in wStoreChangeAmtDict.Keys) {
-                    if (!string.IsNullOrEmpty(rtnStr))
-                        rtnStr += "  ";
-                    rtnStr += "(";
-                    if (wStoreChangeAmtDict[currKey] > 0)
-                        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
-                    else if (wStoreChangeAmtDict[currKey] < 0)
-                        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
-                    rtnStr += ")";
-                }
+                //foreach (string currKey in wStoreChangeAmtDict.Keys) {
+                //    if (!string.IsNullOrEmpty(rtnStr))
+                //        rtnStr += "  ";
+                //    rtnStr += "(";
+                //    if (wStoreChangeAmtDict[currKey] > 0)
+                //        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                //    else if (wStoreChangeAmtDict[currKey] < 0)
+                //        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                //    rtnStr += ")";
+                //}
                 return rtnStr;
             }
             set { wChipBAmountStr = value; }
