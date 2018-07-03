@@ -106,6 +106,8 @@ namespace CRM.Inventory.Service {
 
         #endregion
 
+        byte[] GetRptPurchase(GetPurchaseLstRt pRt);
+        byte[] GetRptStockSales(GetStockSalesLstRt pRt);
         void CheckIsStockEnough(long pRowID, string pType, ref bool? pResult);
 
         #region User Maser

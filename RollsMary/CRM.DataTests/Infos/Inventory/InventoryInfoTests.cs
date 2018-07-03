@@ -345,7 +345,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
             if (_mismatchColList.Count() > 0)
                 Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-             
+
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
@@ -1325,7 +1325,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
                     Assert.Fail(sMessage);
                 }
-               
+
                 //Check if key field is NULL. 
                 if (_rtnList[0].RecordState == null || _rtnList[0].RowID == 0 || _rtnList[0].wItemRid == 0 || _rtnList[0].wStockAdjustmentRid == 0 || _rtnList[0].wItemRid == 0) {
                     sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetStockAdjustmentDtlLst] is null.";
@@ -1422,7 +1422,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
 
                 using (TransactionScope scope = new TransactionScope()) {
-                   _rtnList = __info.SetStockAdjustment(JsonConvert.DeserializeObject<SetStockAdjustmentRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
+                    _rtnList = __info.SetStockAdjustment(JsonConvert.DeserializeObject<SetStockAdjustmentRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
                 }
 
 
@@ -1950,22 +1950,12 @@ namespace CRM.Data.Infos.Inventory.Tests {
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
-                List<SetStockSalesDtlResult> _rtnList;
                 DateTime dtStart = DateTime.Now;
                 string _rtnMsg = "";
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
-                try {
-                    using (TransactionScope scope = new TransactionScope()) {
-                        _rtnList = __info.SetStockSalesDtl(JsonConvert.DeserializeObject<SetStockSalesDtlRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
-                    }
-                }
-                catch(Exception ex) {
-                    _rtnList = new List<SetStockSalesDtlResult>();
-                    sMessage = ex.Message;
-                }
-                
-                
+
+                List<SetStockSalesDtlResult> _rtnList = __info.SetStockSalesDtl(JsonConvert.DeserializeObject<SetStockSalesDtlRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -1997,15 +1987,13 @@ namespace CRM.Data.Infos.Inventory.Tests {
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
-                List<SetStockSalesItemResult> _rtnList;
                 DateTime dtStart = DateTime.Now;
                 string _rtnMsg = "";
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
-                using (TransactionScope scope = new TransactionScope()) {
-                    _rtnList = __info.SetStockSalesItem(JsonConvert.DeserializeObject<SetStockSalesItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
-                }
+
+                List<SetStockSalesItemResult> _rtnList = __info.SetStockSalesItem(JsonConvert.DeserializeObject<SetStockSalesItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -2213,9 +2201,9 @@ namespace CRM.Data.Infos.Inventory.Tests {
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
                     Assert.Fail(sMessage);
                 }
-             
+
                 //Check if key field is NULL.
-                if (_rtnList[0].RowID == 0 || _rtnList[0].RecordState == null || _rtnList[0].wStockMovementDtlRid == 0 || _rtnList[0].wPurchaseRid == 0 ) {
+                if (_rtnList[0].RowID == 0 || _rtnList[0].RecordState == null || _rtnList[0].wStockMovementDtlRid == 0 || _rtnList[0].wPurchaseRid == 0) {
                     sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetStockMovementItem].";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2265,7 +2253,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
                     Assert.Fail(sMessage);
                 }
-               
+
                 //Check if key field is NULL.
                 if (_rtnList[0].RowID == 0 || _rtnList[0].RecordState == null || _rtnList[0].wStockMovementDtlRid == 0 || _rtnList[0].wPurchaseRid == 0) {
                     sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetStockMovementItemLst] by testing input.";
@@ -2464,8 +2452,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetStockAdjustmentDtlLstByItemResult> _rtnList = __info.GetStockAdjustmentDtlLstByItem(JsonConvert.DeserializeObject<GetStockAdjustmentDtlLstByItemRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2474,8 +2461,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetStockAdjustmentDtlLstByItem] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2520,8 +2506,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetStockMovementDtlLstByItemResult> _rtnList = __info.GetStockMovementDtlLstByItem(JsonConvert.DeserializeObject<GetStockMovementDtlLstByItemRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2530,8 +2515,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetStockMovementDtlLstByItem] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2567,7 +2551,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
         [Test()]
         public void GetStockSalesDtlLstByItemTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetStockSalesDtlLstByItem").ToList();
-            int iTestCaseSeqNo = 0; 
+            int iTestCaseSeqNo = 0;
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -2576,8 +2560,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetStockSalesDtlLstByItemResult> _rtnList = __info.GetStockSalesDtlLstByItem(JsonConvert.DeserializeObject<GetStockSalesDtlLstByItemRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2586,8 +2569,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetStockSalesDtlLstByItem] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2634,8 +2616,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetItemSerialLstResult> _rtnList = __info.GetItemSerialLst(JsonConvert.DeserializeObject<GetItemSerialLstRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2644,8 +2625,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetItemSerialLst] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2690,8 +2670,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetUsers_ByDeptResult> _rtnList = __info.GetUsers_ByDept(JsonConvert.DeserializeObject<GetUsers_ByDeptRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2700,8 +2679,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetUsers_ByDept] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2746,8 +2724,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetStockSalesDtlResult> _rtnList = __info.GetStockSalesDtl(JsonConvert.DeserializeObject<GetStockSalesDtlRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2756,8 +2733,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetStockSalesDtl] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2802,8 +2778,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetStockSalesItemLstByItemResult> _rtnList = __info.GetStockSalesItemLstByItem(JsonConvert.DeserializeObject<GetStockSalesItemLstByItemRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2812,8 +2787,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetStockSalesItemLstByItem] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2861,8 +2835,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetStockSalesItemLstByAgentResult> _rtnList = __info.GetStockSalesItemLstByAgent(JsonConvert.DeserializeObject<GetStockSalesItemLstByAgentRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2871,8 +2844,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetStockSalesItemLstByAgent] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2900,7 +2872,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
             //if (_mismatchColList.Count() > 0)
             //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-            
+
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
@@ -2916,8 +2888,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetStockInventorySummaryLstResult> _rtnList = __info.GetStockInventorySummaryLst(JsonConvert.DeserializeObject<GetStockInventorySummaryLstRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2926,8 +2897,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetStockInventorySummaryLst] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -2978,22 +2948,17 @@ namespace CRM.Data.Infos.Inventory.Tests {
                 int? _errCode = -1;
                 Stopwatch _sw = Stopwatch.StartNew();
 
-                try
-                {
-                    using (TransactionScope scope = new TransactionScope())
-                    {
+                try {
+                    using (TransactionScope scope = new TransactionScope()) {
                         _rtnList = __info.SetStockMovement(JsonConvert.DeserializeObject<SetStockMovementRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
                     }
-                }
-                catch(Exception ex)
-                {
+                } catch (Exception ex) {
                     _rtnMsg = ex.Message;
                     _rtnList = new List<SetStockMovementResult>();
                 }
-                
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -3031,8 +2996,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
                 List<SetStockMovementDtlResult> _rtnList = __info.SetStockMovementDtl(JsonConvert.DeserializeObject<SetStockMovementDtlRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -3068,8 +3032,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
 
                 List<SetStockMovementItemResult> _rtnList = __info.SetStockMovementItem(JsonConvert.DeserializeObject<SetStockMovementItemRt>(_t.wInputJson), ref _errCode, ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -3095,8 +3058,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
         /// This function will run after a test is finished. One test one call.
         /// </summary>
         [NUnit.Framework.TearDown]
-        public void AfterEachTest()
-        {
+        public void AfterEachTest() {
             // Some tests may not have test case. Insert to  __testresultlist if no test case           
             if (TestContext.CurrentContext.Result.Message == "Passed: 0Test(s)")
                 __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, DateTime.Now, DateTime.Now, 0, TestContext.CurrentContext.Test.ClassName,
@@ -3109,8 +3071,7 @@ namespace CRM.Data.Infos.Inventory.Tests {
         /// This function will run after all selected test in this class is finished.
         /// </summary>
         [NUnit.Framework.OneTimeTearDown]
-        public void AfterAllTest()
-        {
+        public void AfterAllTest() {
             //Save result to DB.
             Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["CRM.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString);
         }

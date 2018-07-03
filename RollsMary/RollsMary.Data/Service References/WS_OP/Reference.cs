@@ -437,6 +437,15 @@ namespace RollsMary.Data.WS_OP {
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OP_SetExt_EOPTranDtlSection", ReplyAction="*")]
         System.Threading.Tasks.Task<RollsMary.Data.WS_OP.OP_SetExt_EOPTranDtlSectionResponse> OP_SetExt_EOPTranDtlSectionAsync(RollsMary.Data.WS_OP.OP_SetExt_EOPTranDtlSectionRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OP_GetValue_GetSMSOperateTableHis", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(BaseRt))]
+        RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResponse OP_GetValue_GetSMSOperateTableHis(RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OP_GetValue_GetSMSOperateTableHis", ReplyAction="*")]
+        System.Threading.Tasks.Task<RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResponse> OP_GetValue_GetSMSOperateTableHisAsync(RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisRequest request);
     }
     
     /// <remarks/>
@@ -481,6 +490,94 @@ namespace RollsMary.Data.WS_OP {
             set {
                 this.wAgentCodeInField = value;
                 this.RaisePropertyChanged("wAgentCodeIn");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OP_GetValue_GetSMSOperateTableHisResult : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string wTableNameField;
+        
+        private string wKeyField;
+        
+        private string wValueFirstField;
+        
+        private string wValueSecondField;
+        
+        private string wValueThirdField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string wTableName {
+            get {
+                return this.wTableNameField;
+            }
+            set {
+                this.wTableNameField = value;
+                this.RaisePropertyChanged("wTableName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string wKey {
+            get {
+                return this.wKeyField;
+            }
+            set {
+                this.wKeyField = value;
+                this.RaisePropertyChanged("wKey");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public string wValueFirst {
+            get {
+                return this.wValueFirstField;
+            }
+            set {
+                this.wValueFirstField = value;
+                this.RaisePropertyChanged("wValueFirst");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string wValueSecond {
+            get {
+                return this.wValueSecondField;
+            }
+            set {
+                this.wValueSecondField = value;
+                this.RaisePropertyChanged("wValueSecond");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string wValueThird {
+            get {
+                return this.wValueThirdField;
+            }
+            set {
+                this.wValueThirdField = value;
+                this.RaisePropertyChanged("wValueThird");
             }
         }
         
@@ -7963,6 +8060,8 @@ namespace RollsMary.Data.WS_OP {
         
         private bool bIsOperateNewDbFlowField;
         
+        private string bClientRtDtField;
+        
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
         public string bTraceID {
@@ -8140,6 +8239,18 @@ namespace RollsMary.Data.WS_OP {
             set {
                 this.bIsOperateNewDbFlowField = value;
                 this.RaisePropertyChanged("bIsOperateNewDbFlow");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=15)]
+        public string bClientRtDt {
+            get {
+                return this.bClientRtDtField;
+            }
+            set {
+                this.bClientRtDtField = value;
+                this.RaisePropertyChanged("bClientRtDt");
             }
         }
         
@@ -11650,6 +11761,46 @@ namespace RollsMary.Data.WS_OP {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OP_GetValue_GetSMSOperateTableHis", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OP_GetValue_GetSMSOperateTableHisRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt pRt;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OP_GetValue_GetSMSOperateTableHisRequest() {
+        }
+        
+        public OP_GetValue_GetSMSOperateTableHisRequest(RollsMary.Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt pRt, string pMsg) {
+            this.pRt = pRt;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OP_GetValue_GetSMSOperateTableHisResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OP_GetValue_GetSMSOperateTableHisResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult[] OP_GetValue_GetSMSOperateTableHisResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OP_GetValue_GetSMSOperateTableHisResponse() {
+        }
+        
+        public OP_GetValue_GetSMSOperateTableHisResponse(RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult[] OP_GetValue_GetSMSOperateTableHisResult, string pMsg) {
+            this.OP_GetValue_GetSMSOperateTableHisResult = OP_GetValue_GetSMSOperateTableHisResult;
+            this.pMsg = pMsg;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface OperateSoapChannel : RollsMary.Data.WS_OP.OperateSoap, System.ServiceModel.IClientChannel {
     }
@@ -12529,6 +12680,24 @@ namespace RollsMary.Data.WS_OP {
         
         public System.Threading.Tasks.Task<RollsMary.Data.WS_OP.OP_SetExt_EOPTranDtlSectionResponse> OP_SetExt_EOPTranDtlSectionAsync(RollsMary.Data.WS_OP.OP_SetExt_EOPTranDtlSectionRequest request) {
             return base.Channel.OP_SetExt_EOPTranDtlSectionAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResponse RollsMary.Data.WS_OP.OperateSoap.OP_GetValue_GetSMSOperateTableHis(RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisRequest request) {
+            return base.Channel.OP_GetValue_GetSMSOperateTableHis(request);
+        }
+        
+        public RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult[] OP_GetValue_GetSMSOperateTableHis(RollsMary.Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt pRt, ref string pMsg) {
+            RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisRequest inValue = new RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisRequest();
+            inValue.pRt = pRt;
+            inValue.pMsg = pMsg;
+            RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResponse retVal = ((RollsMary.Data.WS_OP.OperateSoap)(this)).OP_GetValue_GetSMSOperateTableHis(inValue);
+            pMsg = retVal.pMsg;
+            return retVal.OP_GetValue_GetSMSOperateTableHisResult;
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResponse> OP_GetValue_GetSMSOperateTableHisAsync(RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisRequest request) {
+            return base.Channel.OP_GetValue_GetSMSOperateTableHisAsync(request);
         }
     }
 }

@@ -2,7 +2,7 @@
 
 namespace IM.WebAPI.RequestModels {
     [DataContract]
-    public class EditMessageRt {
+    public class EditMessageRt : BaseRt {
 
         [DataMember]
         public string pOldMessage { get; set; }

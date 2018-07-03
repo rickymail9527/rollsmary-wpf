@@ -74,6 +74,8 @@ namespace RollsMary.Queue {
                 CallApi_Sofitel_FxRate(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.LUCKY_DRAW) {
                 CallApi_Lucky_Draw(pData, ref _isFind);
+            }else if(pData.wQueueType == QueueType.SMS_OPSMAN) {
+                CallApi_OpsMan(pData, ref _isFind);
             }
 
             //如果沒找到，再從所有的function 找.
@@ -714,6 +716,24 @@ namespace RollsMary.Queue {
                     }
                     ProcessRollexWelcomeSMS(pAgentCodeIn);
                     break;
+                case "OPERATETABLEHISSMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pRefNo = "";
+                        DateTime pSMSDate = DateTime.MinValue;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pRefNo")) {
+                                pRefNo = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        ProcessOperateTableHisSMS(pRefNo);
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
             }
         }
 
@@ -1019,6 +1039,13 @@ namespace RollsMary.Queue {
                 //SpecialIOUTran
                 pIsFind = true;
                 ProcessCaliApiSpecialIOUTran(pData);
+            }
+        }
+
+        private void CallApi_OpsMan(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wSrc == "MARY") {
+                pIsFind = true;
+                ProcessOpsManSMS(pData);
             }
         }
     }

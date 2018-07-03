@@ -1,9 +1,13 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class GetDeptRoomCalendarSummaryRt : BaseListRt {
+    public class GetDeptRoomCalendarSummaryRt : BaseRt {
         [DataMember]
         public string pFilterXML { get; set; }
+
+        [DataMember]
+        public string pLangCd { get; set; }
     }
 }

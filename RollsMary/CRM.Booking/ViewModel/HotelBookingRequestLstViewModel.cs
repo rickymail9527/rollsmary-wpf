@@ -288,7 +288,7 @@ namespace CRM.Booking.ViewModel {
 
                     var request = new GetHotelRequestDtlLstRt {
                         pHotelRequestRids = string.Join(",", GetHotelBookingRequestLst.Select(item => item.RowID)),
-                        bLangCd = LoginInfo.wUsrSysLang,
+                        pLangCd = LoginInfo.wUsrSysLang,
                         bIp = LoginInfo.wCurrentIp
                     };
                     //獲取選中查詢的所有查詢結果
@@ -319,7 +319,6 @@ namespace CRM.Booking.ViewModel {
                                 StringBuilder _hotelRids = new StringBuilder();
 
                                 ActionHotelBookingRequestRt rt = new ActionHotelBookingRequestRt();
-                                rt.pResult = new ActionHotelRequestRt();
                                 List<SetHotelBookingRequestDtlResult> setHotelBookingRequestDtlResultList = new List<SetHotelBookingRequestDtlResult>();
                                 List<string> requestRefNoLst = new List<string>();
                                 foreach (var hotelRequestDtl in GetHotelBookingRequestLst.Where(x => x.wIsSelected == true && x.wIsEligibleForReject == true)) {
@@ -343,14 +342,14 @@ namespace CRM.Booking.ViewModel {
                                     } else {
                                         //Check whether hotel exists for login service counter:
                                         GetAssignedHotelBookingDetailsRt _rt = new GetAssignedHotelBookingDetailsRt() {
-                                            pHotelRequestId = hotelRequestDtl.RowID,
+                                            pHotelRequestRid = hotelRequestDtl.RowID,
                                             bPageSize = int.MaxValue,
                                             bIp = LoginInfo.wCurrentIp
                                         };
                                         GetAssignedHotelBookingDetailsRp _u = await Task.Factory.StartNew(() => __repository.GetAssignedHotelBookingDetails(_rt));
                                         ObservableCollection<GetAssignedHotelBookingDetailsResult> AssignedHotelBookingDetails = null;
                                         if (_u.msg == "OK") {
-                                            if (_u.wRecordCount > 0) {
+                                            if (_u.wLst?.Length > 0) {
                                                 GetAssignedHotelBookingDetailsResult[] _lst = _u.wLst;
                                                 AssignedHotelBookingDetails = new ObservableCollection<GetAssignedHotelBookingDetailsResult>(_lst);
                                             }
@@ -404,8 +403,8 @@ namespace CRM.Booking.ViewModel {
                                     wUpdDt = RollsMary.Share.Utils.Now,
                                     wCounterRid = LoginInfo.wServiceCounterRid
                                 };
-                                rt.pResult.pSetHotelBookingRequestResult = setHotelBookingRequestResult;
-                                rt.pResult.pSetHotelBookingRequestDtlResult = setHotelBookingRequestDtlResultList.ToArray<SetHotelBookingRequestDtlResult>();
+                                rt.pHotelRequestResult = setHotelBookingRequestResult;
+                                rt.pHotelRequestDtlLst = setHotelBookingRequestDtlResultList.ToArray<SetHotelBookingRequestDtlResult>();
                                 rt.bActionType = ActionType.DELETE.ToString().ToCharArray()[0];
                                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                                 rt.bIp = LoginInfo.wCurrentIp;
@@ -537,7 +536,6 @@ namespace CRM.Booking.ViewModel {
 
                         StringBuilder _hotelRids = new StringBuilder();
                         ActionHotelBookingRequestRt rt = new ActionHotelBookingRequestRt();
-                        rt.pResult = new ActionHotelRequestRt();
                         List<SetHotelBookingRequestDtlResult> setHotelBookingRequestDtlResultList = new List<SetHotelBookingRequestDtlResult>();
                         List<string> requestRefNoLst = new List<string>();
                         foreach (var hotelRequestDtl in GetHotelBookingRequestLst.Where(x => x.wIsSelected == true && x.wIsEligibleForReject == true)) {
@@ -562,7 +560,7 @@ namespace CRM.Booking.ViewModel {
                             } else {
                                 //Check whether hotel exists for login service counter:
                                 GetAssignedHotelBookingDetailsRt _rt = new GetAssignedHotelBookingDetailsRt() {
-                                    pHotelRequestId = hotelRequestDtl.RowID,
+                                    pHotelRequestRid = hotelRequestDtl.RowID,
                                     bPageSize = int.MaxValue,
                                     bIp = LoginInfo.wCurrentIp
                                 };
@@ -620,8 +618,8 @@ namespace CRM.Booking.ViewModel {
                             wUpdDt = RollsMary.Share.Utils.Now,
                             wCounterRid = LoginInfo.wServiceCounterRid
                         };
-                        rt.pResult.pSetHotelBookingRequestResult = setHotelBookingRequestResult;
-                        rt.pResult.pSetHotelBookingRequestDtlResult = setHotelBookingRequestDtlResultList.ToArray();
+                        rt.pHotelRequestResult = setHotelBookingRequestResult;
+                        rt.pHotelRequestDtlLst = setHotelBookingRequestDtlResultList.ToArray();
                         rt.bActionType = ActionType.DELETE.ToString()[0];
                         rt.bMainCompNo = LoginInfo.wCompMainNo;
                         rt.bIp = LoginInfo.wCurrentIp;
@@ -654,9 +652,8 @@ namespace CRM.Booking.ViewModel {
 
         private bool CheckIsLockEnabled(long hotelRequestId) {
             GetLockServiceCounterForHotelRequestRt _rt = new GetLockServiceCounterForHotelRequestRt() {
-                wHotelRequestRid = hotelRequestId,
-                bLangCd = LoginInfo.wUsrSysLang,
-                bPageSize = int.MaxValue,
+                pHotelRequestRid = hotelRequestId,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
             GetLockServiceCounterForHotelRequestRp _u = __repository.GetLockServiceCounterForHotelRequest(_rt);
@@ -856,7 +853,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetHotelBookingRequestRp LoadData(int pageNum, int pageSize) {
-            var request = new GetHotelBookingRequestDtlRt() {
+            var request = new GetHotelBookingRequestRt() {
                 pCrtDt = __crtDtKey,
                 pReqCounterRidXML = __reqCounterRidXMLKeys.ToArray(),
                 pReqAgentCodeIn = __reqAgentCodeInKey,
@@ -870,7 +867,7 @@ namespace CRM.Booking.ViewModel {
                 pCounterRid = LoginInfo.wServiceCounterRid,
                 pIsAgentHotel = __isAgentHotelKey,
                 pStatusXML = __statusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 pTaskType = __taskTypeKey,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
@@ -882,14 +879,14 @@ namespace CRM.Booking.ViewModel {
                 pToStartDt = __toStartDateKey?.ToString(ConstantString.STR_DATETIME)
             };
 
-            return __repository.GetHotelBookingRequestDtl(request);
+            return __repository.GetHotelBookingRequest(request);
         }
 
         private GetHotelBookingRequestResult[] LoadDataCallback(GetHotelBookingRequestRp response) {
             GetHotelBookingRequestResult[] list = null;
 
             if (response.msg == "OK") {
-                if (response.wRecordCount > 0) {
+                if (response.wLst?.Length > 0) {
                     list = response.wLst;
                     string _sort = __ucPagerVM.SortParam ?? "";
                     if (!string.IsNullOrEmpty(_sort)) {

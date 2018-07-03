@@ -522,7 +522,7 @@ namespace RollsMary.BPlay.ViewModel {
         public bool IsSourceCurrCodeEnable {
             get {
                 if (BPlayTranDtlData != null) {
-                    return BPlayTranDtlData.wRateType == 'M' && IsRateTypeEnable;
+                    return BPlayTranDtlData.wRateType == 'M' && IsRateTypeEnable && CompCurrCodeSource.Count() > 0;
                 } else {
                     return false;
                 }
@@ -791,6 +791,8 @@ namespace RollsMary.BPlay.ViewModel {
 
                     BPlayTranDtlData.wSourceCurrCode = this.CompCurrCodeSource.Select(x => x.wCurrCode).FirstOrDefault();
 
+
+                    RaisePropertyChanged("IsSourceCurrCodeEnable");
                     if (IsRateTypeEnable) {
                         BPlayTranDtlData.wIsStoreLocal = 'N';
                     }
@@ -1150,7 +1152,7 @@ namespace RollsMary.BPlay.ViewModel {
 
                 String _AgentCode = _u.wLst.Where(q => q.wType == "CUST").FirstOrDefault().wAgentCode;
 
-                string[] _mthcomm = new string[] { "MTHCOMM", "MTHCOMMRTN" };
+                string[] _mthcomm = new string[] { "MTHCOMM", "MTHCOMMRTN", "LVLMTHCOMM" };
 
                 //Update Name 月結
                 if (_u.wLst.Where(q => _mthcomm.Contains(q.wType)).Any()) {

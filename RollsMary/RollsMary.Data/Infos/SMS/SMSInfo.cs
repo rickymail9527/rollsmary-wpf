@@ -333,6 +333,7 @@ namespace RollsMary.Data.Infos.SMS {
                         List<string> ManageSMSTypeList = new List<string>();
                         List<GetSMSAgentFollowResult> _SMSAgentFollow = new List<GetSMSAgentFollowResult>();
                         List<GetSMSAgentAuth_BOSSResult> _SMSAgentAuthBoss = new List<GetSMSAgentAuth_BOSSResult>();
+                        List<GetAgentIdentityLstResult> _AgentIdentityLst = new List<GetAgentIdentityLstResult>();
                         string _custWrittenLang = "zh-TW";
                         string _telStr = "";
                         string _commStr = "";
@@ -1846,6 +1847,9 @@ namespace RollsMary.Data.Infos.SMS {
                                 if (_dataLatest == null)
                                     _dataLatest = new SMSWinLossModel();
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+
+                                //_AgentIdentityLst = _dc.GetAgentIdentityLst(pRt.pAgentCodeIn, 0).ToList();
+
                                 _smsEbolaKey = "WinLossHeader";
                                 _smsEbolaTemplateType = TemplateType.SMS_CUSTWINLOSS_OPEN;
                                 _smsTemplateType = SMSTemplateType.SMS_CUSTWINLOSS_OPEN;
