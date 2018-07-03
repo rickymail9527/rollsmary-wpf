@@ -644,6 +644,13 @@ namespace RollsMary.Data.DataContext.SMSContext
 			pTripRid = ((System.Nullable<long>)(result.GetParameterValue(2)));
 			return ((ISingleResult<GetSMSCustWinLossTripResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSAgentIdentityLst")]
+		public ISingleResult<GetSMSAgentIdentityLstResult> GetSMSAgentIdentityLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pDeptRid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDeptRid);
+			return ((ISingleResult<GetSMSAgentIdentityLstResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class CheckGetTelFromCRMResult
@@ -36905,6 +36912,68 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wOnSiteRemark != value))
 				{
 					this._wOnSiteRemark = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSAgentIdentityLstResult
+	{
+		
+		private string _wType;
+		
+		private string _wValue;
+		
+		private string _wTitle;
+		
+		public GetSMSAgentIdentityLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(50)")]
+		public string wTitle
+		{
+			get
+			{
+				return this._wTitle;
+			}
+			set
+			{
+				if ((this._wTitle != value))
+				{
+					this._wTitle = value;
 				}
 			}
 		}

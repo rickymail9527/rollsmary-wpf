@@ -50968,6 +50968,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 未過期額.
+        /// </summary>
+        public static string txtTotalAgentMarkerNonOverdue {
+            get {
+                return ResourceManager.GetString("txtTotalAgentMarkerNonOverdue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 借貸率.
         /// </summary>
         public static string txtTotalAgentMarkerRate {
@@ -51144,6 +51153,15 @@ namespace RollsMary.Share.Resources {
         public static string txtTotalInterestM {
             get {
                 return ResourceManager.GetString("txtTotalInterestM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 總借未收額.
+        /// </summary>
+        public static string txtTotalIOUOutstandingAmt {
+            get {
+                return ResourceManager.GetString("txtTotalIOUOutstandingAmt", resourceCulture);
             }
         }
         

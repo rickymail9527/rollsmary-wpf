@@ -2012,16 +2012,23 @@ namespace RollsMary.Data.Infos.SMS {
                                 #region SMS_ROLLING_CASH
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_ROLLING_CASH.ToString()) {
                                 _SMSRollingCash = _dc.GetSMSRollingCash(pRt.pRowID).Select(s => s.CastWithPropertyNames<SMSRollingCashModel>()).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
+                                _agent = _dc.GetAgent_ByKey(_SMSRollingCash.wAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
-                                _AgentIOUOutStanding = _dc.GetAgentIOUOutstandingHKD(_SMSRollingCash.wAgentcodeIn).FirstOrDefault();
-                                _SMSLineBPlayList = _dc.GetSMSLineBPlay(_SMSRollingCash.wAgentcodeIn, _SMSRollingCash.wBPlayRefNo).ToList();
-                                _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(_SMSRollingCash.wAgentcodeIn).ToList();
-                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", _SMSRollingCash.wAgentcodeIn, "", _SMSRollingCash.wBPlayRefNo, "").ToList();
+                                _AgentIOUOutStanding = _dc.GetAgentIOUOutstandingHKD(_SMSRollingCash.wAgentCodeIn).FirstOrDefault();
+                                _SMSLineBPlayList = _dc.GetSMSLineBPlay(_SMSRollingCash.wAgentCodeIn, _SMSRollingCash.wBPlayRefNo).ToList();
+                                _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(_SMSRollingCash.wAgentCodeIn).ToList();
+                                _SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", _SMSRollingCash.wAgentCodeIn, "", _SMSRollingCash.wBPlayRefNo, "").ToList();
                                 _SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
                                 _noUplevelFlow = false;
                                 _SMSRollingCash.wOutStandingAmt = _AgentIOUOutStanding.wTotOutstandingHKD ?? 0;
                                 _SMSRollingCash.wHasIOU = "Y";
+
+                                _SMSRollingCash.wAgentIdentityList = _dc.GetSMSAgentIdentityLst(pRt.pAgentCodeIn, 0).Where(m => m.wValue == "Y").Select(s => "[" + s.wTitle + "]").ToList();
+
+                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), 0, pRt.pAgentCodeIn, "", "N").ToList();
+                                _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
+                                _SMSRollingCash.wSMSAgentFollowList = _agentFollowLst;
+
                                 //if ((_AgentIOUOutStanding.wTotOutstandingHKD ?? 0) > 0) {
                                 //    //_SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", _SMSRollingCash.wBPlayRefNo, "").ToList();
                                 //    //_SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
@@ -2031,7 +2038,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 //} else {
                                 //    _SMSRollingCash.wHasIOU = "Y";
                                 //}
-                                _SMSRollingCash.wAgentLine = _dc.GetAgentShareGrp(_SMSRollingCash.wAgentcodeIn).FirstOrDefault().wAgentLine;
+                                _SMSRollingCash.wAgentLine = _dc.GetAgentShareGrp(_SMSRollingCash.wAgentCodeIn).FirstOrDefault().wAgentLine;
                                 _smsEbolaKey = "Rolling";
                                 _smsEbolaTemplateType = TemplateType.SMS_ROLLING_CASH;
                                 _smsTemplateType = SMSTemplateType.SMS_ROLLING_CASH;
