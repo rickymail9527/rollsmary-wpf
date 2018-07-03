@@ -231,7 +231,7 @@ namespace RollsMary.Data.Infos.Report {
                         bool _isYellow = false;
                         bool _isFirstCurrency = true;
                         int _tempStartRowNum_Currency = 0;
-
+                        int _tempStartColNum_TTRolling = 0;
                         headerCol = 0;
 
                         foreach (GetRptAccountingShareExpByCompResult _curr in _lstMisc.Where(q => q.wTranType == "DTL_CURRENCY").OrderBy(s => s.wSortSeq).ToList()) {
@@ -279,6 +279,8 @@ namespace RollsMary.Data.Infos.Report {
                                 _selectRange.Merged = true;
                                 _selectRange.Value = _lstMisc.Where(q => q.wTranType == "DTL_ROLLING_TOTAL").Select(s => s.wGrpName).FirstOrDefault();
                                 _selectRange.Style = _tmpStyle;
+
+                                _tempStartColNum_TTRolling = headerCol;
                             }
 
                             // Top Main Data  by currency 
@@ -343,7 +345,7 @@ namespace RollsMary.Data.Infos.Report {
                                 if (_isFirstCurrency) {
                                     headerCol++;
                                     // Ratio
-                                    _value = _lstMisc.Where(q => q.wTranType == "DTL_ROLL_RATIO_BY_COMP" && q.wCurrCode == _curr.wCurrCode && q.wCompNo == _complst.wCompNo).Select(s => s.wAmt).FirstOrDefault() / _specialBaseUnit ?? 0;
+                                    _value = _lstMisc.Where(q => q.wTranType == "DTL_ROLL_RATIO_BY_COMP" && q.wCurrCode == "HKD" && q.wCompNo == _complst.wCompNo).Select(s => s.wAmt).FirstOrDefault() / _specialBaseUnit ?? 0;
                                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                                     _ws.Cells[_tempStartRowNum, headerCol].Value = _value;
                                     _ws.Cells[_tempStartRowNum, headerCol].Style.NumberFormat = "0.00%";
@@ -354,7 +356,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
                                     headerCol++;
-                                    _value = _lstMisc.Where(q => q.wTranType == "DTL_ROLLING_BY_COMP" && q.wCurrCode == _curr.wCurrCode && q.wCompNo == _complst.wCompNo).Select(s => s.wAmt).FirstOrDefault() ?? 0;
+                                    _value = _lstMisc.Where(q => q.wTranType == "DTL_ROLLING_BY_COMP" && q.wCurrCode == "HKD" && q.wCompNo == _complst.wCompNo).Select(s => s.wAmt).FirstOrDefault() ?? 0;
                                     // Rolling in HKD
                                     _ws.Cells[_tempStartRowNum, headerCol].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                                     _ws.Cells[_tempStartRowNum, headerCol].Value = _value;
@@ -390,6 +392,20 @@ namespace RollsMary.Data.Infos.Report {
                             _mrgdRange.Value = _curr.wCurrCode;
                             _mrgdRange.Style = _tmpCellStyle;
 
+
+                            if (_isFirstCurrency) {
+                                _tempStartRowNum++;
+                                decimal _ttAmt = 0;
+                                _ttAmt = _lstMisc.Where(q => q.wTranType == "DTL_ROLLING_TOTAL").Select(s => s.wAmt).FirstOrDefault() ?? 0;
+
+                                _ws.Cells[_tempStartRowNum, _tempStartColNum_TTRolling].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                                _ws.Cells[_tempStartRowNum, _tempStartColNum_TTRolling].Value = _ttAmt;
+                                _ws.Cells[_tempStartRowNum, _tempStartColNum_TTRolling].Style.NumberFormat = "#,##0_ ;[Red]-#,##0 ";
+                                _ws.Cells[_tempStartRowNum, _tempStartColNum_TTRolling].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.None);
+                                _ws.Cells[_tempStartRowNum, _tempStartColNum_TTRolling].Style.Borders.SetBorders(MultipleBorders.Bottom, Color.Black, LineStyle.None);
+                                _ws.Cells[_tempStartRowNum, _tempStartColNum_TTRolling].Style.Borders.SetBorders(MultipleBorders.Left, Color.Black, LineStyle.None);
+                                _ws.Cells[_tempStartRowNum, _tempStartColNum_TTRolling].Style.Borders.SetBorders(MultipleBorders.Right, Color.Black, LineStyle.None);
+                            }
                             _isFirstCurrency = false;
                             _tempStartRowNum += 3;
                         }
