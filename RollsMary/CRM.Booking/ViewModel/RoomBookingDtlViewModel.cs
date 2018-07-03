@@ -3726,6 +3726,9 @@ namespace CRM.Booking.ViewModel {
                 BookingResultData.wStaffTelephone = pActionRoomBookingData.pBookingResult.wStaffTelephone;
                 BookingResultData.wOwnerAuthTelephone = pActionRoomBookingData.pBookingResult.wOwnerAuthTelephone;
                 BookingResultData.wDepositAmt = 0;
+                BookingResultData.wCoordinator = pActionRoomBookingData.pBookingResult.wCoordinator;
+                BookingResultData.wIsUser = pActionRoomBookingData.pBookingResult.wIsUser;
+                BookingResultData.wUser = pActionRoomBookingData.pBookingResult.wUser;
                 await UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,
                         BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker,
                         BookingResultData.wAssBookerTel, BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment,

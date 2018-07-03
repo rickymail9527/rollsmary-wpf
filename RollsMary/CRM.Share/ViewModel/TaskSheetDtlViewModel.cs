@@ -689,19 +689,21 @@ namespace CRM.Share.ViewModel {
                 ObservableCollection<Option> _serviceCountLst = null;
                 ObservableCollection<Option> _companyLst = null;
                 ObservableCollection<Option> _taskSheetStatusLst = null;
-
+                UcUserViewModel _ucUserVM_FollowByCopy = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                         () => _serviceCountLst = this.LoadServiceCounter(),
                         () => _companyLst = this.LoadCompany(),
                         () => _taskSheetStatusLst = this.LoadTaskSheetStatus(),
-                        () => this.LoadTaskTypeLst());
+                        () => this.LoadTaskTypeLst(),
+                        () => _ucUserVM_FollowByCopy = (UcUserViewModel)RollsMary.Share.Utils.CloneObject(UcUserVM));
                 });
 
                 ServiceCounterLst = _serviceCountLst;
                 CompanyLst = _companyLst;
                 TaskSheetStatusLst = _taskSheetStatusLst;
+                UcUserVM_FollowByCopy = _ucUserVM_FollowByCopy;
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
@@ -797,6 +799,13 @@ namespace CRM.Share.ViewModel {
 
                         TaskSheetResult = _rp.wLst;
 
+                        if (__isFirstLoad && UcUserVM_FollowByCopy != null) {
+                            if (TaskSheetResult?.wDeptCd != null && TaskSheetResult.wDeptCd != "") {
+                                UcUserVM.UsrDataFullLst = UcUserVM_FollowByCopy.UsrDataFullLst.Where(x => x.wDept == TaskSheetResult.wDeptCd).ToList();
+                            } else {
+                                UcUserVM.UsrDataFullLst = UcUserVM_FollowByCopy.UsrDataFullLst;
+                            }
+                        }
                         UcUserVM.SetUsrData(TaskSheetResult.wUsrRid);
                         UcAgentVM.wAgentCodeIn = TaskSheetResult.wRelateAgentCodeIn;
 
