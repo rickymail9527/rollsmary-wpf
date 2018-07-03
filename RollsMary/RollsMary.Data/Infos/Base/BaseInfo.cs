@@ -27,6 +27,7 @@ namespace RollsMary.Data.Infos.Base {
     public partial class BaseInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
 
@@ -1644,7 +1645,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetAgentSummaryCredit_UpLvl_Dtl_V3Result> GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_UpLvl_Dtl_V3Result> _rtnList = new List<GetAgentSummaryCredit_UpLvl_Dtl_V3Result>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_CreditSummary)) {
                     _rtnList = _dc.GetAgentSummaryCredit_UpLvl_Dtl_V3(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pType, pRt.pMode, pRt.pCurrCode).ToList();
                 }
                 pMsg = "OK";
