@@ -1072,13 +1072,6 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			return ((ISingleResult<GetRoleFunctionList_ByTypeResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOpenTranRequestDtlLst")]
-		public ISingleResult<GetOpenTranRequestDtlLstResult> GetOpenTranRequestDtlLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestRid, pPageNum, pPageSize);
-			return ((ISingleResult<GetOpenTranRequestDtlLstResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetOpenTranRequest")]
 		public ISingleResult<SetOpenTranRequestResult> SetOpenTranRequest([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -1100,6 +1093,13 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCompNo, pCurDateTimeFrom, pCurDateTimeTo, pAction, pStatus, pPageNum, pPageSize);
 			return ((ISingleResult<GetOpenTranRequestLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOpenTranRequestDtlLst")]
+		public ISingleResult<GetOpenTranRequestDtlLstResult> GetOpenTranRequestDtlLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestRid, pPageNum, pPageSize);
+			return ((ISingleResult<GetOpenTranRequestDtlLstResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -33790,7 +33790,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -34030,7 +34030,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -34128,7 +34128,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -47195,230 +47195,6 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		}
 	}
 	
-	public partial class GetOpenTranRequestDtlLstResult
-	{
-		
-		private long _RowID;
-		
-		private long _wRequestRid;
-		
-		private string _wToAgentCodeIn;
-		
-		private string _wAction;
-		
-		private decimal _wAmount;
-		
-		private long _wUpdBy;
-		
-		private System.DateTime _wUpdDt;
-		
-		private string _wAgentCode_Display;
-		
-		private string _wAgentCode;
-		
-		private string _wCName;
-		
-		private string _RecordState;
-		
-		private System.Nullable<int> _wRecordCount;
-		
-		public GetOpenTranRequestDtlLstResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRequestRid", DbType="BigInt NOT NULL")]
-		public long wRequestRid
-		{
-			get
-			{
-				return this._wRequestRid;
-			}
-			set
-			{
-				if ((this._wRequestRid != value))
-				{
-					this._wRequestRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wToAgentCodeIn
-		{
-			get
-			{
-				return this._wToAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wToAgentCodeIn != value))
-				{
-					this._wToAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAction", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string wAction
-		{
-			get
-			{
-				return this._wAction;
-			}
-			set
-			{
-				if ((this._wAction != value))
-				{
-					this._wAction = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wAmount
-		{
-			get
-			{
-				return this._wAmount;
-			}
-			set
-			{
-				if ((this._wAmount != value))
-				{
-					this._wAmount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
-		public long wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
-		public string wAgentCode_Display
-		{
-			get
-			{
-				return this._wAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wAgentCode_Display != value))
-				{
-					this._wAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
-		public string wAgentCode
-		{
-			get
-			{
-				return this._wAgentCode;
-			}
-			set
-			{
-				if ((this._wAgentCode != value))
-				{
-					this._wAgentCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordState", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string RecordState
-		{
-			get
-			{
-				return this._RecordState;
-			}
-			set
-			{
-				if ((this._RecordState != value))
-				{
-					this._RecordState = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SetOpenTranRequestResult
 	{
 		
@@ -48502,6 +48278,230 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wCageUpdDt != value))
 				{
 					this._wCageUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
+		public System.Nullable<int> wRecordCount
+		{
+			get
+			{
+				return this._wRecordCount;
+			}
+			set
+			{
+				if ((this._wRecordCount != value))
+				{
+					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetOpenTranRequestDtlLstResult
+	{
+		
+		private long _RowID;
+		
+		private long _wRequestRid;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAction;
+		
+		private decimal _wAmount;
+		
+		private long _wUpdBy;
+		
+		private System.DateTime _wUpdDt;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAgentCode;
+		
+		private string _wCName;
+		
+		private string _RecordState;
+		
+		private System.Nullable<int> _wRecordCount;
+		
+		public GetOpenTranRequestDtlLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRequestRid", DbType="BigInt NOT NULL")]
+		public long wRequestRid
+		{
+			get
+			{
+				return this._wRequestRid;
+			}
+			set
+			{
+				if ((this._wRequestRid != value))
+				{
+					this._wRequestRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAction", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wAction
+		{
+			get
+			{
+				return this._wAction;
+			}
+			set
+			{
+				if ((this._wAction != value))
+				{
+					this._wAction = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wAmount
+		{
+			get
+			{
+				return this._wAmount;
+			}
+			set
+			{
+				if ((this._wAmount != value))
+				{
+					this._wAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RecordState", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string RecordState
+		{
+			get
+			{
+				return this._RecordState;
+			}
+			set
+			{
+				if ((this._RecordState != value))
+				{
+					this._RecordState = value;
 				}
 			}
 		}

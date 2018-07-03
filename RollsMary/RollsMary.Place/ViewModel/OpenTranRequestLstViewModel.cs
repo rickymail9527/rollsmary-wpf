@@ -45,6 +45,7 @@ namespace RollsMary.Place.ViewModel {
         private DateTime? __curDateTimeFromKey = DateTime.MinValue;
         private DateTime? __curDateTimeToKey = DateTime.MaxValue;
         private IPlaceRepository __repository;
+
         private char? __statusKey = ' ';
 
         private ICommand __confirmCommand;
@@ -67,14 +68,14 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private List<GetOpenTranRequestDtlLstResult> __openTranRequestDtl;
-        public List<GetOpenTranRequestDtlLstResult> OpenTranRequestDtl {
+        private DataList<GetOpenTranRequestDtlLstResult> __openTranRequestDtl;
+        public DataList<GetOpenTranRequestDtlLstResult> OpenTranRequestDtl {
             get { return __openTranRequestDtl; }
             set { Set(() => OpenTranRequestDtl, ref __openTranRequestDtl, value); }
         }
 
-        private List<GetOpenTranRequestLstResult> __openTranRequestLst;
-        public List<GetOpenTranRequestLstResult> OpenTranRequestLst {
+        private DataList<GetOpenTranRequestLstResult> __openTranRequestLst;
+        public DataList<GetOpenTranRequestLstResult> OpenTranRequestLst {
             get { return __openTranRequestLst; }
             set { Set(() => OpenTranRequestLst, ref __openTranRequestLst, value); }
         }
@@ -240,14 +241,16 @@ namespace RollsMary.Place.ViewModel {
                         _financialServiceType = "TRANSFER";
 
                         if (OpenTranRequestDtl != null && OpenTranRequestDtl.Count() > 0) {
-                            OpenTranRequestDtl.ForEach(q => _transferAgentData.Add(new TransferAgentModel() {
-                                wAgentCodeIn = q.wToAgentCodeIn,
-                                wAgentCodeDisplay = q.wAgentCode_Display,
-                                wAgentCode = q.wAgentCode,
-                                wCName = q.wCName,
-                                wCurrCode = _item.wCurrCode,
-                                wAmount = q.wAmount
-                            }));
+                            foreach (var q in OpenTranRequestDtl) {
+                                _transferAgentData.Add(new TransferAgentModel() {
+                                    wAgentCodeIn = q.wAgentCodeIn,
+                                    wAgentCodeDisplay = q.wAgentCode_Display,
+                                    wAgentCode = q.wAgentCode,
+                                    wCName = q.wCName,
+                                    wCurrCode = _item.wCurrCode,
+                                    wAmount = q.wAmount
+                                });
+                            }
                         }
                     }
 
@@ -264,6 +267,7 @@ namespace RollsMary.Place.ViewModel {
                         bType = _bType,
                     }, true, ActionType.INSERT, false);
                     break;
+
                 case OTR_TRANTYPE.PAYCOMM:
                     _isRtnResult = CreatePopup("RollsMary.Settlement.dll", "RollsMary.Settlement.View.Popup.PopupPayCommOpenTranRequestView", "POPUPPAYCOMMOPENTRANREQUEST_RTN", new ModelBase() {
                         bAgentCodeIn = _item.wAgentCodeIn,
@@ -321,9 +325,11 @@ namespace RollsMary.Place.ViewModel {
                 GetOpenTranRequestDtlLstRp _rp = await __repository.GetOpenTranRequestDtlLstAsync(_rt);
 
                 if (_rp.msg == "OK" && _rp.wRecordCount > 0) {
-                    OpenTranRequestDtl = _rp.wLst.ToList();
+                    OpenTranRequestDtl = new DataList<GetOpenTranRequestDtlLstResult>(_rp.wLst);
                 } else {
-                    OpenTranRequestDtl = null;
+                    if (OpenTranRequestDtl != null) {
+                        OpenTranRequestDtl.Clear();
+                    }
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -349,9 +355,9 @@ namespace RollsMary.Place.ViewModel {
 
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
-                        OpenTranRequestLst = _rp.wLst.ToList();
+                        OpenTranRequestLst = new DataList<GetOpenTranRequestLstResult>(_rp.wLst);
                         SelectedOpenTranRequestData = OpenTranRequestLst.FirstOrDefault();
-                        __UcPagerVM.RecordCount = _rp.wRecordCount ?? 0;
+                        __UcPagerVM.RecordCount = OpenTranRequestLst.Select(q => q.wRecordCount).FirstOrDefault() ?? 0;
 
                         if (__spvm != null) {
                             __spvm.ShowShortSearchPanel();
@@ -360,8 +366,14 @@ namespace RollsMary.Place.ViewModel {
                         LoadOpenTranRequestDtlLst(SelectedOpenTranRequestData.RowID);
                     } else {
                         __UcPagerVM.RecordCount = 0;
-                        if (OpenTranRequestLst != null)
+
+                        if (OpenTranRequestLst != null) {
                             OpenTranRequestLst.Clear();
+                        }
+                        if (OpenTranRequestDtl != null) {
+                            OpenTranRequestDtl.Clear();
+                        }
+                        __UcPagerVM.RecordCount = 0;
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {

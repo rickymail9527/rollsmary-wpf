@@ -2962,7 +2962,7 @@ namespace RollsMary.Data.Infos.Place {
 
                     _rtnList = _dc.GetOpenTranRequestLst(pRt.pAgentCodeIn, pRt.pCompNo, pRt.pCurDateTimeFrom, pRt.pCurDateTimeTo, pRt.pAction, pRt.pStatus, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
-                pMsg = "OK";
+                pMsg = "";
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -2979,7 +2979,7 @@ namespace RollsMary.Data.Infos.Place {
 
                     _rtnList = _dc.GetOpenTranRequestDtlLst(pRt.pRequestRid, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
-                pMsg = "OK";
+                pMsg = "";
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
@@ -2996,7 +2996,7 @@ namespace RollsMary.Data.Infos.Place {
 
                     _rtnList = _dc.GetOpenTranRequest(pRt.pRowID).ToList();
                 }
-                pMsg = "OK";
+                pMsg = "";
                 return _rtnList;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;

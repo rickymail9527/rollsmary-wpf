@@ -12,7 +12,7 @@ namespace RollsMary.Place.Helper {
 
             try {
                 if (_itemContainer != null) {
-                    if (!string.IsNullOrEmpty(_itemContainer.wToAgentCodeIn)) {
+                    if (!string.IsNullOrEmpty(_itemContainer.wAgentCodeIn)) {
                         return _element.FindResource("Template_AgentCode") as DataTemplate;
                     } else if (!string.IsNullOrEmpty(_itemContainer.wAction)) {
                         return _element.FindResource("Template_AgentCodeOrActionTo") as DataTemplate;
