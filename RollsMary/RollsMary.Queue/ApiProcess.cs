@@ -1,6 +1,7 @@
 ﻿using RollsMary.Data.Infos.Report;
 using RollsMary.Queue.DataContext;
 using RollsMary.Queue.Helper;
+using RollsMary.Queue.Model;
 using System;
 using System.Collections.Generic;
 
@@ -74,7 +75,7 @@ namespace RollsMary.Queue {
                 CallApi_Sofitel_FxRate(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.LUCKY_DRAW) {
                 CallApi_Lucky_Draw(pData, ref _isFind);
-            }else if(pData.wQueueType == QueueType.SMS_OPSMAN) {
+            } else if (pData.wQueueType == QueueType.SMS_OPSMAN) {
                 CallApi_OpsMan(pData, ref _isFind);
             }
 
@@ -732,6 +733,35 @@ namespace RollsMary.Queue {
                         __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                     }
 
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
+                case "OPSTOTALWINLOSSROLLINGBYDATESMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        OpsTotalWinLossRollingDateParamModel _param = new OpsTotalWinLossRollingDateParamModel();
+                        string _type = "";
+                        string _thisDayStartDateTimeStr = "";
+                        string _thisDayEndDateTimeStr = "";
+
+                        //@pThisDayStartDateTime = '2018-07-03', @pThisDayEndDateTime = '2018-07-04', @pType = 'ByDate'
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pThisDayStartDateTime")) {
+                                _thisDayStartDateTimeStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pThisDayEndDateTime")) {
+                                _thisDayEndDateTimeStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pType")) {
+                                _type = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        _param.wThisDayStartDateTime = Convert.ToDateTime(_thisDayStartDateTimeStr);
+                        _param.wThisDayEndDateTime = Convert.ToDateTime(_thisDayEndDateTimeStr);
+                        _param.wType = _type;
+                        ProcessOpsTotalWinLossRollingByDateSMS(_param);
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
                     __info.UpdateQueProcs(pData.RowID, "Success", "C");
                     break;
             }

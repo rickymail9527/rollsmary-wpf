@@ -2,6 +2,7 @@
 using RollsMary.Data.Infos.SMS;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
+using RollsMary.Queue.Model;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
@@ -938,7 +939,7 @@ namespace RollsMary.Queue {
             pRt.bMainCompNo = 95;
             try {
                 __info.SetTransferSMS(pRt, ref pMsg);
-                    
+
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
             }
@@ -1032,6 +1033,15 @@ namespace RollsMary.Queue {
             try {
                 __info.SetOperateTableHisSMS(pRefNo);
 
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        //OP#20207   OPSMAN 營運總匯SMS 6/29
+        public void ProcessOpsTotalWinLossRollingByDateSMS(OpsTotalWinLossRollingDateParamModel pDateParam) {
+            try {
+                __info.SetOpsTotalWinLossRollingByDateSMS(pDateParam);
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
             }

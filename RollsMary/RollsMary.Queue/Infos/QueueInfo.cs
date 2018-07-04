@@ -4,6 +4,7 @@ using RollsMary.Data;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
 using RollsMary.Queue.Helper;
+using RollsMary.Queue.Model;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -3040,8 +3041,8 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-		
-		public GetSMSAccountStructureResult GetSMSAccountStructure(string pAgentCodeIn) {
+
+        public GetSMSAccountStructureResult GetSMSAccountStructure(string pAgentCodeIn) {
             GetSMSAccountStructureResult _rtn = new GetSMSAccountStructureResult();
 
             try {
@@ -3090,7 +3091,7 @@ namespace RollsMary.Queue.Infos {
 
                         Data.WS_OP.OperateSoapClient _os = new Data.WS_OP.OperateSoapClient();
                         List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _valueList = _os.OP_GetValue_GetSMSOperateTableHis(_valueRt, ref _msg).ToList();
-                        if(_msg == "OK") {
+                        if (_msg == "OK") {
                             _rtn.wAgentCName = _valueList.Where(s => s.wKey == _rtn.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault();
                             _rtn.wAgentCode_Display = _valueList.Where(s => s.wKey == _rtn.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueSecond).FirstOrDefault();
                             _rtn.wIntroAgentCName = _valueList.Where(s => s.wKey == _rtn.wIntroducer && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault();
@@ -3118,6 +3119,40 @@ namespace RollsMary.Queue.Infos {
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("SetOperateTableHisSMS_Error", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        //2018-07-03 OP#20207   OPSMAN 營運總匯SMS 6/29
+        public void SetOpsTotalWinLossRollingByDateSMS(OpsTotalWinLossRollingDateParamModel pDateParam) {
+            try {
+                int? _rtnCode = 0;
+                string _msg = string.Empty;
+                using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
+                    Data.WS_OP.OperateSoapClient _os = new Data.WS_OP.OperateSoapClient();
+                    Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResult _settlePeriod = _os.OP_GetOpsSettlePeriod_ByDateTime(pDateParam.wThisDayEndDateTime, ref _msg).FirstOrDefault();
+                    if (_msg == "OK") {
+                        if (_settlePeriod == null) {
+                            _settlePeriod = new Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResult() { wStartDateTime = DateTime.Now, wEndDateTime = DateTime.Now };
+                        }
+                        pDateParam.wThisMonthStartDateTime = _settlePeriod.wStartDateTime ?? DateTime.Now;
+                        pDateParam.wThisMonthEndDateTime = _settlePeriod.wEndDateTime ?? DateTime.Now;
+
+                        List<OpsTotalWinLossRollingDateParamModel> _setParamList = new List<OpsTotalWinLossRollingDateParamModel>();
+                        _setParamList.Add(pDateParam);
+                        XElement pXML = null;
+                        string _pXMLStr = Transform.ToXML<OpsTotalWinLossRollingDateParamModel>(_setParamList).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
+                        _dc.SetProcessOpsTotalWinLossRollingByDateSMS(pXML, ref _rtnCode, ref _msg);
+
+                    } else {
+                        throw new Exception(_msg);
+                    }
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("SetOpsTotalWinLossRollingByDateSMS_Error", _ex);
                 throw new Exception(_ex.Message);
             }
         }
