@@ -755,8 +755,13 @@ namespace RollsMary.Queue {
                                 _type = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
-                        _param.wThisDayStartDateTime = Convert.ToDateTime(_thisDayStartDateTimeStr);
-                        _param.wThisDayEndDateTime = Convert.ToDateTime(_thisDayEndDateTimeStr);
+                        if (!string.IsNullOrEmpty(_thisDayStartDateTimeStr)) {
+                            _param.wThisDayStartDateTime = Convert.ToDateTime(_thisDayStartDateTimeStr);
+                        }
+                        if (!string.IsNullOrEmpty(_thisDayEndDateTimeStr)) {
+                            _param.wThisDayEndDateTime = Convert.ToDateTime(_thisDayEndDateTimeStr);
+                        }
+
                         _param.wType = _type;
                         ProcessOpsTotalWinLossRollingByDateSMS(_param);
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
@@ -836,8 +841,12 @@ namespace RollsMary.Queue {
             if (pData.wApiName == ENUM_API_NAME.sms_sunpeople.ToString()) {
                 pIsFind = true;
                 ProcessSunPeopleSMS(pData);
+            } else if (pData.wApiName == ENUM_API_NAME.OpsTotalWinLossRollingToOpsMan.ToString()) {
+                pIsFind = true;
+                ProcessOpsTotalWinLossRollingSMS(pData);
             }
         }
+
 
         private void CallApi_Sms_SunSMS(GetApiLogQueueResult pData, ref bool pIsFind) {
             if (pData.wApiName == ENUM_API_NAME.sms_sunsms.ToString()) {

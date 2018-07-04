@@ -3131,7 +3131,7 @@ namespace RollsMary.Queue.Infos {
                 string _msg = string.Empty;
                 using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
                     Data.WS_OP.OperateSoapClient _os = new Data.WS_OP.OperateSoapClient();
-                    Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResult _settlePeriod = _os.OP_GetOpsSettlePeriod_ByDateTime(pDateParam.wThisDayEndDateTime, ref _msg).FirstOrDefault();
+                    Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResult _settlePeriod = _os.OP_GetOpsSettlePeriod_ByDateTime(pDateParam.wThisDayEndDateTime ?? DateTime.Now, ref _msg).FirstOrDefault();
                     string _OpsManGroupID = string.Empty;
                     string _OpsUrl = string.Empty;
 
@@ -3155,7 +3155,7 @@ namespace RollsMary.Queue.Infos {
                         List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _valueList = _os.OP_GetValue_GetSMSOperateTableHis(_valueRt, ref _msg).ToList();
                         if (_msg == "OK") {
                             pDateParam.wOpsManSMSUrl = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_URL" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
-                            pDateParam.wOpsManSMSGroupID = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_GROUPID" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+                            pDateParam.wOpsManSMSGroupID = _valueList.Where(s => s.wKey == "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
 
                             List<OpsTotalWinLossRollingDateParamModel> _setParamList = new List<OpsTotalWinLossRollingDateParamModel>();
                             _setParamList.Add(pDateParam);
