@@ -3132,11 +3132,8 @@ namespace RollsMary.Queue.Infos {
                 using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
                     Data.WS_OP.OperateSoapClient _os = new Data.WS_OP.OperateSoapClient();
                     Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResult _settlePeriod = _os.OP_GetOpsSettlePeriod_ByDateTime(pDateParam.wThisDayEndDateTime, ref _msg).FirstOrDefault();
-
                     string _OpsManGroupID = string.Empty;
                     string _OpsUrl = string.Empty;
-                    Data.WS_OP.OP_GetSysTable_ByItemCodeRt _GetSysTable_ByItemCodeRt = new Data.WS_OP.OP_GetSysTable_ByItemCodeRt() { pItemCode = "SMS_SUNPEOPLE_OPSMAN_GROUPID" };
-                    _OpsManGroupID = _os.OP_GetSysTable_ByItemCode(_GetSysTable_ByItemCodeRt, ref _msg).ToList().Select(s => s.wValue).FirstOrDefault();
 
                     if (_msg == "OK") {
                         if (_settlePeriod == null) {
