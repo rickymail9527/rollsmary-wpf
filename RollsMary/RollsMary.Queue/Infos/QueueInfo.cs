@@ -3132,19 +3132,43 @@ namespace RollsMary.Queue.Infos {
                 using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
                     Data.WS_OP.OperateSoapClient _os = new Data.WS_OP.OperateSoapClient();
                     Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResult _settlePeriod = _os.OP_GetOpsSettlePeriod_ByDateTime(pDateParam.wThisDayEndDateTime, ref _msg).FirstOrDefault();
+
+                    string _OpsManGroupID = string.Empty;
+                    string _OpsUrl = string.Empty;
+                    Data.WS_OP.OP_GetSysTable_ByItemCodeRt _GetSysTable_ByItemCodeRt = new Data.WS_OP.OP_GetSysTable_ByItemCodeRt() { pItemCode = "SMS_SUNPEOPLE_OPSMAN_GROUPID" };
+                    _OpsManGroupID = _os.OP_GetSysTable_ByItemCode(_GetSysTable_ByItemCodeRt, ref _msg).ToList().Select(s => s.wValue).FirstOrDefault();
+
                     if (_msg == "OK") {
                         if (_settlePeriod == null) {
                             _settlePeriod = new Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResult() { wStartDateTime = DateTime.Now, wEndDateTime = DateTime.Now };
                         }
+
                         pDateParam.wThisMonthStartDateTime = _settlePeriod.wStartDateTime ?? DateTime.Now;
                         pDateParam.wThisMonthEndDateTime = _settlePeriod.wEndDateTime ?? DateTime.Now;
 
-                        List<OpsTotalWinLossRollingDateParamModel> _setParamList = new List<OpsTotalWinLossRollingDateParamModel>();
-                        _setParamList.Add(pDateParam);
-                        XElement pXML = null;
-                        string _pXMLStr = Transform.ToXML<OpsTotalWinLossRollingDateParamModel>(_setParamList).InnerXml;
-                        pXML = XElement.Parse(_pXMLStr);
-                        _dc.SetProcessOpsTotalWinLossRollingByDateSMS(pXML, ref _rtnCode, ref _msg);
+                        List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
+                        //mSysTable
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_URL" });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_GROUPID" });
+
+
+                        Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt();
+                        _valueRt.pOpTableKeyList = _keyList.ToArray();
+
+                        List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _valueList = _os.OP_GetValue_GetSMSOperateTableHis(_valueRt, ref _msg).ToList();
+                        if (_msg == "OK") {
+                            pDateParam.wOpsManSMSUrl = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_URL" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+                            pDateParam.wOpsManSMSGroupID = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_GROUPID" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+
+                            List<OpsTotalWinLossRollingDateParamModel> _setParamList = new List<OpsTotalWinLossRollingDateParamModel>();
+                            _setParamList.Add(pDateParam);
+                            XElement pXML = null;
+                            string _pXMLStr = Transform.ToXML<OpsTotalWinLossRollingDateParamModel>(_setParamList).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _dc.SetProcessOpsTotalWinLossRollingByDateSMS(pXML, ref _rtnCode, ref _msg);
+                        } else {
+                            throw new Exception(_msg);
+                        }
 
                     } else {
                         throw new Exception(_msg);

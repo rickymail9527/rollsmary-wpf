@@ -1044,6 +1044,7 @@ namespace RollsMary.Queue {
                 __info.SetOpsTotalWinLossRollingByDateSMS(pDateParam);
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
             }
         }
     }

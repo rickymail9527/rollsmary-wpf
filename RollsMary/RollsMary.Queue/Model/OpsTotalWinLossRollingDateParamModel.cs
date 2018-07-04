@@ -10,5 +10,9 @@ namespace RollsMary.Queue.Model {
         public DateTime wThisMonthStartDateTime { get; set; }
         public DateTime wThisMonthEndDateTime { get; set; }
         public string wType { get; set; }
+
+        public string wOpsManSMSUrl { get; set; }
+
+        public string wOpsManSMSGroupID { get; set; }
     }
 }
