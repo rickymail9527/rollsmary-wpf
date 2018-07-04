@@ -1836,7 +1836,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _HdrModel.wOnSiteRemark = _lstHdr.wOnSiteRemark;
                     _HdrModel.wAuthIdentity = _lstHdr.wAuthIdentity;
                     //_HdrModel.wAuthNickName = _lstAuth.Where(x => x.wAuthIdentity == _lstHdr.wAuthIdentity).Select(x => x.wNickName).FirstOrDefault();
-                    _HdrModel.wAuthNickName = _lstHdr.wAuthIdentity == "MDBOSS" ? _lstHdr.wMDNickName : _lstHdr.wNickName;
+                    _HdrModel.wAuthNickName = _lstHdr.wAuthIdentity == "MDBOSS" ? _lstHdr.wMDNickName : (_lstHdr.wAuthIdentity == "AGENT" ? _lstHdr.wNickName : "");
                     _HdrModel.wMDAgentType = _lstHdr.wMDAgentType;
                     _HdrModel.wAuthModel = _authModel;
 
