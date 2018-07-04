@@ -383,7 +383,7 @@
 
                         </StackPanel>
 
-                        <StackPanel
+                        <!--<StackPanel
                             Grid.Row="0"
                             Grid.Column="5"
                             Orientation="Vertical">
@@ -406,7 +406,7 @@
                                 SelectedValuePath="Key"
                                 Style="{StaticResource CRM_Combobox}" />
 
-                        </StackPanel>
+                        </StackPanel>-->
 
                     </Grid>
 
@@ -477,7 +477,7 @@
 
                             </Grid.ColumnDefinitions>
 
-                            <!--<StackPanel
+                            <StackPanel
                                 Grid.Row="0"
                                 Grid.Column="0"
                                 Orientation="Vertical">
@@ -500,7 +500,7 @@
                                     SelectedValuePath="Key"
                                     Style="{StaticResource CRM_Combobox}" />
 
-                            </StackPanel>-->
+                            </StackPanel>
 
                             <StackPanel
                                 Grid.Row="1"
