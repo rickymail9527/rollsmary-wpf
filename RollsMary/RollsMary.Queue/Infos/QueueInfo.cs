@@ -3146,7 +3146,7 @@ namespace RollsMary.Queue.Infos {
                         List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
                         //mSysTable
                         _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_URL" });
-                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_GROUPID" });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" });
 
 
                         Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt();
