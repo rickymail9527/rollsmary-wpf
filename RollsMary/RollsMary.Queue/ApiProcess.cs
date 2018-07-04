@@ -737,7 +737,8 @@ namespace RollsMary.Queue {
                     break;
                 case "OPSTOTALWINLOSSROLLINGBYDATESMS":
                     try {
-                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        //因為日期有空格 ,所以不能Replace pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        pData.wSpParam = pData.wSpParam.Trim();
                         spParamLst = pData.wSpParam.Split(',');
                         OpsTotalWinLossRollingDateParamModel _param = new OpsTotalWinLossRollingDateParamModel();
                         string _type = "";
