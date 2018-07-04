@@ -28012,4 +28012,13 @@
   <data name="txtBirthdaySource" xml:space="preserve">
     <value>生日資料來源</value>
   </data>
+  <data name="txtSpecialDiscountAgentCagegoryTypeSPECIAL_DISCOUNT_POINT_ACC" xml:space="preserve">
+    <value>特批積分折現戶口</value>
+  </data>
+  <data name="typeSPECIALDISCOUNTAGENTCATEGORYDTL_Core" xml:space="preserve">
+    <value>特批積分折現戶口設定記錄</value>
+  </data>
+  <data name="typeSPECIALDISCOUNTAGENTCATEGORYLST_Core" xml:space="preserve">
+    <value>特批積分折現戶口設定管理</value>
+  </data>
 </root>
