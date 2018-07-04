@@ -183,6 +183,13 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLstUpdDt);
 			return ((ISingleResult<LIMO_GetCustomerIdentityResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.LIMO_GetServiceCounter")]
+		public ISingleResult<LIMO_GetServiceCounterResult> LIMO_GetServiceCounter([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pUpdDt)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUpdDt);
+			return ((ISingleResult<LIMO_GetServiceCounterResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class LIMO_SetExpTranResult
@@ -3608,6 +3615,194 @@ namespace RollsMary.WebAPI.LIMO.DataContext
 				if ((this._wRemark != value))
 				{
 					this._wRemark = value;
+				}
+			}
+		}
+	}
+	
+	public partial class LIMO_GetServiceCounterResult
+	{
+		
+		private string _CounterCd;
+		
+		private string _CounterName;
+		
+		private int _SeqNo;
+		
+		private System.DateTime _DateCreated;
+		
+		private long _CreatedBy;
+		
+		private System.DateTime _DateUpdated;
+		
+		private long _UpdatedBy;
+		
+		private int _State;
+		
+		private int _CompNo;
+		
+		private System.Nullable<int> _SmsRoomId;
+		
+		public LIMO_GetServiceCounterResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CounterCd", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string CounterCd
+		{
+			get
+			{
+				return this._CounterCd;
+			}
+			set
+			{
+				if ((this._CounterCd != value))
+				{
+					this._CounterCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CounterName", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string CounterName
+		{
+			get
+			{
+				return this._CounterName;
+			}
+			set
+			{
+				if ((this._CounterName != value))
+				{
+					this._CounterName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SeqNo", DbType="Int NOT NULL")]
+		public int SeqNo
+		{
+			get
+			{
+				return this._SeqNo;
+			}
+			set
+			{
+				if ((this._SeqNo != value))
+				{
+					this._SeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DateCreated", DbType="DateTime2 NOT NULL")]
+		public System.DateTime DateCreated
+		{
+			get
+			{
+				return this._DateCreated;
+			}
+			set
+			{
+				if ((this._DateCreated != value))
+				{
+					this._DateCreated = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="BigInt NOT NULL")]
+		public long CreatedBy
+		{
+			get
+			{
+				return this._CreatedBy;
+			}
+			set
+			{
+				if ((this._CreatedBy != value))
+				{
+					this._CreatedBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DateUpdated", DbType="DateTime2 NOT NULL")]
+		public System.DateTime DateUpdated
+		{
+			get
+			{
+				return this._DateUpdated;
+			}
+			set
+			{
+				if ((this._DateUpdated != value))
+				{
+					this._DateUpdated = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedBy", DbType="BigInt NOT NULL")]
+		public long UpdatedBy
+		{
+			get
+			{
+				return this._UpdatedBy;
+			}
+			set
+			{
+				if ((this._UpdatedBy != value))
+				{
+					this._UpdatedBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_State", DbType="Int NOT NULL")]
+		public int State
+		{
+			get
+			{
+				return this._State;
+			}
+			set
+			{
+				if ((this._State != value))
+				{
+					this._State = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CompNo", DbType="Int NOT NULL")]
+		public int CompNo
+		{
+			get
+			{
+				return this._CompNo;
+			}
+			set
+			{
+				if ((this._CompNo != value))
+				{
+					this._CompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SmsRoomId", DbType="Int")]
+		public System.Nullable<int> SmsRoomId
+		{
+			get
+			{
+				return this._SmsRoomId;
+			}
+			set
+			{
+				if ((this._SmsRoomId != value))
+				{
+					this._SmsRoomId = value;
 				}
 			}
 		}
