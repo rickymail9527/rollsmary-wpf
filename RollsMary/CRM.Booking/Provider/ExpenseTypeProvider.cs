@@ -15,7 +15,7 @@ namespace CRM.Booking.Provider {
         public ExpenseTypeProvider() {
             List<Option> _expenseList = new List<Option>();
             IBookingRepository _shareRepository = new BookingRepository();
-            GetExpenseTypeRp _expenseType = _shareRepository.GetExpenseType(new GetExpenseTypeRt() { pName = null, pwCode = null, bPageSize = int.MaxValue, pwExpenseCategory = null, pStatus = "A", bIp = LoginInfo.wCurrentIp });
+            GetExpenseTypeRp _expenseType = _shareRepository.GetExpenseType(new GetExpenseTypeRt() { pName = null, pCode = null, bPageSize = int.MaxValue, pExpenseCategory = null, pStatus = "A", bIp = LoginInfo.wCurrentIp });
 
             List<GetExpenseType_BookingResult> _expenseTypeList = _expenseType.wLst.ToList();
 

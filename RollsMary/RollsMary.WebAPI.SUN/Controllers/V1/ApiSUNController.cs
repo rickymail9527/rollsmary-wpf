@@ -1536,7 +1536,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
                     bool _firstOrDefault = false;
                     List<RollingCageTotalLst> _rollingCageTotal = new List<RollingCageTotalLst>();
-                    List<SUN_GetAgentInHouseSummaryResult> _resultLst = _dc_api.SUN_GetAgentInHouseSummary(_rp.agent_codein, _rp.date, _rp.company_no, _rp.cage_codein, 0, 10000).ToList();
+                    List<SUN_GetAgentInHouseSummaryResult> _resultLst = _dc_api.SUN_GetAgentInHouseSummary(_rp.agent_codein, _rp.date, _rp.company_no, _rp.cage_codein, 0, 10000,_rp.type).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0 || _resultLst.Where(q => q.wCompNo > 0).Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1564,7 +1564,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     foreach (SUN_GetAgentInHouseSummaryResult _m in _resultLst.Where(q => q.wCompNo == 0 && q.RowID == 0)) {
                         _rollingCageTotal.Add(new RollingCageTotalLst() {
                             currency_code = _m.wCurrCode,
-                            rolling = (decimal)_m.wRoll
+                            rolling = (decimal)_m.wRoll,
+                            type = _m.wType
                         });
                     }
                     _rtn.rolling_cage_total = _rollingCageTotal;
@@ -1615,7 +1616,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             customer_count = _m.wCustomerCount ?? 0,
                             cage_code_in_TT = _m.wCageCodeIn_TT,
                             cage_code_in = _m.wCageCodeIn,
-                            cage_name = _m.wCageCName
+                            cage_name = _m.wCageCName,
+                            type = _m.wType
                         });
                     }
 

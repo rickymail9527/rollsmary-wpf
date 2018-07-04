@@ -2,6 +2,7 @@
 using RollsMary.Share.Models;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
+
 namespace CRM.Data.RequestModels.Booking {
     public class ActionBookingPickUpRt : BaseRt {
         [DataMember]
@@ -11,15 +12,12 @@ namespace CRM.Data.RequestModels.Booking {
         public GetBookingPickUpResult pBookingPickUpResult { get; set; }
 
         [DataMember]
-        public List<SetPassengerDetailsResult> pPassengerDetailsResult { get; set; }
+        public List<GetPassengerDetailsResult> pPassengerLst { get; set; }
 
         [DataMember]
-        public List<SetPassengerTravelDocResult> pSetPassengerTravelDocResult { get; set; }
+        public List<SetPassengerTravelDocResult> pPassengerTravelDocLst { get; set; }
 
         [DataMember]
-        public List<SeteVoucherResult> pVoucherResult { get; set; }
-
-        [DataMember]
-        public List<AdditionalExpensesResult> pAdditionalExpenses { get; set; }
+        public List<SeteVoucherResult> pVoucherLst { get; set; }
     }
 }

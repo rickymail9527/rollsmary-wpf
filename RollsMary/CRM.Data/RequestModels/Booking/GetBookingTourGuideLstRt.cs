@@ -45,7 +45,6 @@ namespace CRM.Data.RequestModels.Booking {
         [DataMember]
         public string pOrderNo { get; set; }
 
-
         [DataMember]
         public string pPaymentMethod { get; set; }
 
@@ -53,12 +52,11 @@ namespace CRM.Data.RequestModels.Booking {
         public List<MultipleSelection<string>> pBookingStatusXML { get; set; }
 
         [DataMember]
-        public string pSort { get; set; }
-        [DataMember]
         public string pFromDebitDate { get; set; }
 
         [DataMember]
         public string pToDebitDate { get; set; }
+
         [DataMember]
         public string pStartDate { get; set; }
 

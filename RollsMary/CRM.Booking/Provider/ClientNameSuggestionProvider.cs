@@ -6,7 +6,7 @@ using System.Linq;
 using WpfControls.Editors;
 
 namespace CRM.Booking.Provider {
-    class ClientNameSuggestionProvider : ISuggestionProvider {
+    public class ClientNameSuggestionProvider : ISuggestionProvider {
         public ClientNameSuggestionProvider(IEnumerable<Option> clientLst) {
             this.ClientLst = clientLst;
         }

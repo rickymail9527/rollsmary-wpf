@@ -5,10 +5,12 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel.UserControls {
@@ -173,15 +175,15 @@ namespace CRM.Booking.ViewModel.UserControls {
                 GetCashTransferByBookingRt _rt = new GetCashTransferByBookingRt() {
                     pOutAgentCodeIn = __outAgentCodeIn,
                     pCrtDt = __crtDt,
-                    pLangCd = LoginInfo.wUsrSysLang,
-                    pPageNum = 1,
-                    pPageSize = Int32.MaxValue,
+                    bPageNum = 1,
+                    bPageSize = int.MaxValue,
+                    bLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetCashTransferByBookingRp _u = await __repository.GetCashTransferByBookingAsync(_rt);
+                var _u = await Task.Factory.StartNew(() => __repository.GetCashTransferByBooking(_rt));
 
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         CashTransferByBookingData = new DataList<GetCashTransferByBookingResult>(_u.wLst);
 
                         if (CashTransferDtlData != null && CashTransferDtlData.Count() > 0) {
@@ -214,15 +216,15 @@ namespace CRM.Booking.ViewModel.UserControls {
                 GetCashTransferDtlLstRt _rt = new GetCashTransferDtlLstRt() {
                     pCashTransferRid = 0,
                     pBookingRid = __bookingRid,
-                    pLangCd = LoginInfo.wUsrSysLang,
-                    pPageNum = 1,
-                    pPageSize = Int32.MaxValue,
+                    bPageNum = 1,
+                    bPageSize = int.MaxValue,
+                    bLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetCashTransferDtlLstRp _u = await __repository.GetCashTransferDtlLstAsync(_rt);
+                var _u = await Task.Factory.StartNew(() => __repository.GetCashTransferDtlLst(_rt));
 
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         CashTransferDtlData = new DataList<GetCashTransferDtlLstResult>(_u.wLst);
                     } else {
                         if (CashTransferDtlData != null)
@@ -244,12 +246,12 @@ namespace CRM.Booking.ViewModel.UserControls {
                 _rt.bNonceToken = __nonceGuid;
                 _rt.pCashTransferRid = 0; // parameter CashTransferRid should be empty
                 _rt.bIp = LoginInfo.wCurrentIp;
-                SetCashTransferDtlRp _rp = await __repository.SetCashTransferDtlAsync(_rt);
+                SetCashTransferDtlRp _rp = await Task.Factory.StartNew(() => __repository.SetCashTransferDtl(_rt));
 
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "UC Related Cash Transfer", ParamIn.bActionType.ToString(), _rp.msg));
                 } else {
-                    if (_rp.wRecordCount > 0) {
+                    if (_rp.wLst?.Length > 0) {
                         CashTransferDtlData.Clear();
                         CashTransferByBookingData.Clear();
                         SelectedCashTransferByBookingData.Clear();

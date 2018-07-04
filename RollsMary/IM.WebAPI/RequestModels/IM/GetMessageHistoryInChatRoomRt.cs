@@ -2,7 +2,7 @@
 
 namespace IM.WebAPI.RequestModels {
     [DataContract]
-    public class GetMessageHistoryInChatRoomRt {
+    public class GetMessageHistoryInChatRoomRt : BaseRt {
         [DataMember]
         public string pRoomId { get; set; }
 

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 
 namespace IM.WebAPI.RequestModels {
     [DataContract]
-    public class SetUserReadMessageByRoomIdRt {
+    public class SetUserReadMessageByRoomIdRt : BaseRt {
 
         [DataMember]
         public string pRoomId { get; set; }

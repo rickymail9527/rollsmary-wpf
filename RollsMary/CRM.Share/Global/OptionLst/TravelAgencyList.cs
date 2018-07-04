@@ -1,6 +1,7 @@
 ﻿using CRM.Share.Service;
 using CRM.Share.ShareService;
 using RollsMary.Share.Global;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.ObjectModel;
@@ -8,7 +9,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 
 namespace CRM.Share.Global.OptionLst {
-    public static class TravelAgency {
+    public static class TravelAgencyList {
         private static GetTravelAgencyListForShareResult[] __travelAgencyLst;
 
         [MethodImpl(MethodImplOptions.Synchronized)]

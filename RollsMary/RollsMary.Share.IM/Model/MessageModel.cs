@@ -1,6 +1,8 @@
 ﻿
+using RollsMary.Share.IM.IMChatService;
 using RollsMary.Share.IM.ViewModel;
 using System;
+using System.Collections.Generic;
 using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -12,7 +14,9 @@ namespace RollsMary.Share.IM.Model {
             this.MessageType = messageType;
         }
 
-        public Guid Key { get; set; }
+        public string[] PhotoIDs { get; set; }
+
+        public IEnumerable<eFile> Files { get; set; }
 
         public string UserId { get; }
 

@@ -100,6 +100,7 @@
     </Compile>
     <Compile Include="Infos\IMInfo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RequestModels\BaseRt.cs" />
     <Compile Include="RequestModels\IM\EditMessageRt.cs" />
     <Compile Include="RequestModels\IM\GetChatFilesRt.cs" />
     <Compile Include="RequestModels\IM\GetLastMessageInChatRoomRt.cs" />

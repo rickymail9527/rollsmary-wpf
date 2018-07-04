@@ -191,7 +191,7 @@ namespace CRM.Booking.ViewModel {
             };
 
             try {
-                var _rp = await __repository.GetRoomBookingLstAsync(_rt);
+                var _rp = await Task.Factory.StartNew(() => __repository.GetRoomBookingLst(_rt));
                 if (_rp?.msg == "OK") {
                     if (_rp.wLst?.Length > 0) {
                         var result = _rp.wLst.FirstOrDefault();
