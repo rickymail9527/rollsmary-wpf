@@ -302,7 +302,7 @@
                             <TextBox
                                 Width="220"
                                 Margin="5,0,0,0"
-                                IsEnabled="True"
+                                IsEnabled="{Binding IsEnable}"
                                 PreviewTextInput="NumberValidationTextBox"
                                 Style="{StaticResource TextBoxStyle}"
                                 Text="{Binding TotalAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}" />
