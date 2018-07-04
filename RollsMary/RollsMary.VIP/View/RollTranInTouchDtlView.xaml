@@ -15,126 +15,124 @@
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         mc:Ignorable="d ignore">
-
     <DockPanel>
-        <DockPanel.Resources>
-            <FrameworkElement x:Key="ProxyElement" DataContext="{Binding}" />
-            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <DockPanel.Resources>
+                <FrameworkElement x:Key="ProxyElement" DataContext="{Binding}" />
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
 
-            <Style x:Key="TypeCircleStyle" TargetType="Border">
-                <Setter Property="CornerRadius" Value="50" />
-                <Setter Property="Width" Value="60" />
-                <Setter Property="Height" Value="60" />
-                <Setter Property="Margin" Value="10,5,10,5" />
-                <Setter Property="Background" Value="#68c2f9" />
+                <Style x:Key="TypeCircleStyle" TargetType="Border">
+                    <Setter Property="CornerRadius" Value="50" />
+                    <Setter Property="Width" Value="60" />
+                    <Setter Property="Height" Value="60" />
+                    <Setter Property="Margin" Value="10,5,10,5" />
+                    <Setter Property="Background" Value="#68c2f9" />
 
-            </Style>
+                </Style>
 
-            <Style x:Key="TypeTextStyle" TargetType="TextBlock">
-                <Setter Property="TextWrapping" Value="Wrap" />
+                <Style x:Key="TypeTextStyle" TargetType="TextBlock">
+                    <Setter Property="TextWrapping" Value="Wrap" />
 
-                <Setter Property="FontSize" Value="12" />
-                <Setter Property="Foreground" Value="White" />
-                <Setter Property="HorizontalAlignment" Value="Center" />
-                <Setter Property="VerticalAlignment" Value="Center" />
+                    <Setter Property="FontSize" Value="12" />
+                    <Setter Property="Foreground" Value="White" />
+                    <Setter Property="HorizontalAlignment" Value="Center" />
+                    <Setter Property="VerticalAlignment" Value="Center" />
 
-            </Style>
+                </Style>
 
-            <Style x:Key="TextStyle_Header" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="18" />
-                <Setter Property="FontWeight" Value="Bold" />
-                <Setter Property="Foreground" Value="#347bcc" />
-                <Setter Property="Margin" Value="10,0,0,0" />
-                <Setter Property="VerticalAlignment" Value="Center" />
-            </Style>
+                <Style x:Key="TextStyle_Header" TargetType="TextBlock">
+                    <Setter Property="FontSize" Value="18" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                    <Setter Property="Foreground" Value="#347bcc" />
+                    <Setter Property="Margin" Value="10,0,0,0" />
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                </Style>
 
-            <Style x:Key="BorderStyle_Header" TargetType="Border">
-                <Setter Property="BorderThickness" Value="0" />
-                <Setter Property="CornerRadius" Value="0,0,0,0" />
-                <Setter Property="MinHeight" Value="30" />
-                <!--<Setter Property="Background" Value="#2ca4de" />-->
-                <Setter Property="Cursor" Value="Arrow" />
-            </Style>
+                <Style x:Key="BorderStyle_Header" TargetType="Border">
+                    <Setter Property="BorderThickness" Value="0" />
+                    <Setter Property="CornerRadius" Value="0,0,0,0" />
+                    <Setter Property="MinHeight" Value="30" />
+                    <!--<Setter Property="Background" Value="#2ca4de" />-->
+                    <Setter Property="Cursor" Value="Arrow" />
+                </Style>
 
-            <Style
+                <Style
             x:Key="DataGridColumnHeader_MD_Filter_Local"
             BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}"
             TargetType="DataGridColumnHeader">
-                <Setter Property="FontSize" Value="18" />
-                <Setter Property="Height" Value="30" />
-            </Style>
+                    <Setter Property="FontSize" Value="18" />
+                    <Setter Property="Height" Value="30" />
+                </Style>
 
-            <Style
+                <Style
             x:Key="DataGridColumnHeader_MD_Local"
             BasedOn="{StaticResource DataGridColumnHeader_MD}"
             TargetType="DataGridColumnHeader">
-                <Setter Property="FontSize" Value="18" />
-                <Setter Property="Height" Value="30" />
-            </Style>
+                    <Setter Property="FontSize" Value="18" />
+                    <Setter Property="Height" Value="30" />
+                </Style>
 
 
 
-            <Style
+                <Style
             x:Key="DataGridCell_MD_Local"
             BasedOn="{StaticResource DataGridCell_MD}"
             TargetType="DataGridCell">
-                <Setter Property="FontSize" Value="13" />
+                    <Setter Property="FontSize" Value="13" />
 
-            </Style>
+                </Style>
 
-            <Style
+                <Style
             x:Key="DataGridRow_MD_Local"
             BasedOn="{StaticResource DataGridRow_MD}"
             TargetType="DataGridRow">
-                <Setter Property="Height" Value="30" />
+                    <Setter Property="Height" Value="30" />
 
-            </Style>
+                </Style>
 
-            <Style
+                <Style
             x:Key="ToolTipStyle"
             BasedOn="{StaticResource {x:Type ToolTip}}"
             TargetType="ToolTip">
-                <Setter Property="BorderBrush" Value="#682626" />
-                <Setter Property="Background" Value="#e1d3d3" />
+                    <Setter Property="BorderBrush" Value="#682626" />
+                    <Setter Property="Background" Value="#e1d3d3" />
 
-            </Style>
-            <Style
+                </Style>
+                <Style
             x:Key="ListBoxItemStyle_Summary"
             BasedOn="{StaticResource {x:Type ListBoxItem}}"
             TargetType="ListBoxItem">
-                <Setter Property="Width" Value="Auto" />
-                <Setter Property="Height" Value="Auto" />
-                <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Width" Value="Auto" />
+                    <Setter Property="Height" Value="Auto" />
+                    <Setter Property="Background" Value="Transparent" />
 
-                <Style.Triggers>
-                    <MultiTrigger>
-                        <MultiTrigger.Conditions>
-                            <Condition Property="IsEnabled" Value="True" />
-                            <Condition Property="IsSelected" Value="True" />
-                        </MultiTrigger.Conditions>
-                        <MultiTrigger.Setters>
-                            <Setter Property="Background" Value="Transparent" />
-                            <Setter Property="Foreground" Value="{StaticResource Brush_Foreground_ListBoxSelected}" />
-                        </MultiTrigger.Setters>
-                    </MultiTrigger>
-                    <MultiTrigger>
-                        <MultiTrigger.Conditions>
-                            <Condition Property="IsEnabled" Value="False" />
-                            <Condition Property="IsSelected" Value="True" />
-                        </MultiTrigger.Conditions>
-                        <MultiTrigger.Setters>
-                            <Setter Property="Background" Value="{StaticResource DisabledBrush}" />
-                            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}" />
-                        </MultiTrigger.Setters>
-                    </MultiTrigger>
-                </Style.Triggers>
+                    <Style.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsEnabled" Value="True" />
+                                <Condition Property="IsSelected" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <MultiTrigger.Setters>
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="Foreground" Value="{StaticResource Brush_Foreground_ListBoxSelected}" />
+                            </MultiTrigger.Setters>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsEnabled" Value="False" />
+                                <Condition Property="IsSelected" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <MultiTrigger.Setters>
+                                <Setter Property="Background" Value="{StaticResource DisabledBrush}" />
+                                <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}" />
+                            </MultiTrigger.Setters>
+                        </MultiTrigger>
+                    </Style.Triggers>
 
-            </Style>
+                </Style>
 
-        </DockPanel.Resources>
+            </DockPanel.Resources>
 
-
-        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
             <AdornerDecorator>
                 <StackPanel>
                     <StackPanel>
@@ -204,7 +202,7 @@
                                     <DataGridTextColumn Binding="{Binding wCompanyCName}" Header="{x:Static lang:Lang.txtArea}">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
-                                                <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                                <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
                                                 <Setter Property="CommandParameter" Value="wCompanyCName" />
                                             </Style>
                                         </DataGridTextColumn.HeaderStyle>
@@ -213,7 +211,7 @@
                                     <DataGridTextColumn Binding="{Binding wCageCName}" Header="{x:Static lang:Lang.txtCRMPlace}">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
-                                                <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                                <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
                                                 <Setter Property="CommandParameter" Value="wCageCName" />
                                             </Style>
                                         </DataGridTextColumn.HeaderStyle>
@@ -222,7 +220,7 @@
                                     <DataGridTextColumn Binding="{Binding wAgentCode_Display}" Header="{x:Static lang:Lang.wAccountId}" Width="100">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
-                                                <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                                <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
                                                 <Setter Property="CommandParameter" Value="wAgentCode_Display" />
                                             </Style>
                                         </DataGridTextColumn.HeaderStyle>
@@ -231,7 +229,7 @@
                                     <DataGridTextColumn Binding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wAgentName}" Width="100">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
-                                                <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                                <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
                                                 <Setter Property="CommandParameter" Value="wAgentCName" />
                                             </Style>
                                         </DataGridTextColumn.HeaderStyle>
@@ -240,20 +238,11 @@
                                     <DataGridTextColumn Binding="{Binding wAgentIdentity}" Header="{x:Static lang:Lang.txtAccountIdentify}" Width="100">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
-                                                <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                                <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
                                                 <Setter Property="CommandParameter" Value="wAgentIdentity" />
                                             </Style>
                                         </DataGridTextColumn.HeaderStyle>
                                     </DataGridTextColumn>
-
-                                    <!--<DataGridTextColumn Binding="{Binding wRollingKey_Display}" Header="{x:Static lang:Lang.txtPrincipleInformation}">
-                                        <DataGridTextColumn.HeaderStyle>
-                                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
-                                                <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
-                                                <Setter Property="CommandParameter" Value="wWinLoss" />
-                                            </Style>
-                                        </DataGridTextColumn.HeaderStyle>
-                                    </DataGridTextColumn>-->
 
                                     <DataGridTemplateColumn Header="{x:Static lang:Lang.txtPrincipleInformation}" Width="200">
                                         <DataGridTemplateColumn.CellTemplate>
@@ -280,7 +269,7 @@
                                     <DataGridTextColumn Binding="{Binding wInDateTime}" Header="{x:Static lang:Lang.wInDateTime}">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
-                                                <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
+                                                <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
                                                 <Setter Property="CommandParameter" Value="wInDateTime" />
                                             </Style>
                                         </DataGridTextColumn.HeaderStyle>
