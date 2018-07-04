@@ -1,0 +1,14 @@
+spq.GetVIPInTouchAgentIdentity
+spa.SetVIPInTouchAgentIdentity
+
+spq.GetVIPServiceStaff
+spa.SetVIPServiceStaff
+
+spq.GetVIPService
+spa.SetVIPService
+
+spq.GetVIPRollTranInTouch
+spa.SetVIPRollTranInTouch
+
+
+[spq].[GetVIPRollTran]
