@@ -48,10 +48,10 @@ namespace RollsMary.Data.DataContext.VIPContext {
         private bool _wArrowDownVisible = false;
         public bool wArrowDownVisible {
             get {
-                if (wWinLoss <= 0)
-                    _wArrowDownVisible =  false;
-                else
+                if (wWinLoss < 0)
                     _wArrowDownVisible =  true;
+                else
+                    _wArrowDownVisible =  false;
 
                 return _wArrowDownVisible;
             }

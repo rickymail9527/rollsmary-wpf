@@ -36817,6 +36817,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 只可選擇一條Rolling數.
+        /// </summary>
+        public static string txtMsgOnlyOneRollingRecordIsAllowed {
+            get {
+                return ResourceManager.GetString("txtMsgOnlyOneRollingRecordIsAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to *超額消費會在月息扣除.
         /// </summary>
         public static string txtMsgOverSpentExpRem {

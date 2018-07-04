@@ -27798,5 +27798,8 @@
   <data name="txtEditInTouchType" xml:space="preserve">
     <value>修改接觸類型</value>
   </data>
+  <data name="txtMsgOnlyOneRollingRecordIsAllowed" xml:space="preserve">
+    <value>只可選擇一條Rolling數</value>
+  </data>
   
 </root>

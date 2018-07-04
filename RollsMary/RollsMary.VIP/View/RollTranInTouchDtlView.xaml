@@ -219,7 +219,7 @@
                                         </DataGridTextColumn.HeaderStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTextColumn Binding="{Binding wAgentCode_Display}" Header="{x:Static lang:Lang.wAccountId}">
+                                    <DataGridTextColumn Binding="{Binding wAgentCode_Display}" Header="{x:Static lang:Lang.wAccountId}" Width="100">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                                 <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -228,7 +228,7 @@
                                         </DataGridTextColumn.HeaderStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTextColumn Binding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wAgentName}">
+                                    <DataGridTextColumn Binding="{Binding wAgentCName}" Header="{x:Static lang:Lang.wAgentName}" Width="100">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                                 <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -237,7 +237,7 @@
                                         </DataGridTextColumn.HeaderStyle>
                                     </DataGridTextColumn>
 
-                                    <DataGridTextColumn Binding="{Binding wAgentIdentity}" Header="{x:Static lang:Lang.txtAccountIdentify}">
+                                    <DataGridTextColumn Binding="{Binding wAgentIdentity}" Header="{x:Static lang:Lang.txtAccountIdentify}" Width="100">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                                 <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
@@ -261,10 +261,13 @@
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock  Text="{Binding wRollingKey_Display}" />
 
-
+                                                    
+                                                    
                                                     <StackPanel Orientation="Horizontal">
+                                                        <TextBlock  Text="  " />
                                                         <Polygon Points="0,15 10,15, 5,5" Stroke="Black" Fill="Green" Visibility="{Binding wArrowUPVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
                                                         <Polygon Points="0,5 10,5, 5,15" Stroke="Black" Fill="Red" Visibility="{Binding wArrowDownVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                        <TextBlock  Text="  " />
                                                     </StackPanel>
                                                    
                                                     <TextBlock  Text="{Binding wWinLoss}"  />

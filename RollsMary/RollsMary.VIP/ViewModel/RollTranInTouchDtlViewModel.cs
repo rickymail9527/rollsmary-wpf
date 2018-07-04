@@ -40,25 +40,18 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         public override void Run_SaveCommand() {
-
-
-
-
             if (EditMode) {
                 Save_Data();
             } else {
                 string selectedRollTranID = "";
                 if (DataSet_RollTran.Where(a => a.wRollTranChecked == true).Count() != 1) {
-                    ShowMessage(DialogType.Error, "Please select one Roll Tran");
+                    ShowMessage(DialogType.Error, Lang.txtMsgOnlyOneRollingRecordIsAllowed);
                     return;
                 } else {
                     selectedRollTranID = DataSet_RollTran.Where(a => a.wRollTranChecked == true).Select(a => a.wTranNo).FirstOrDefault();
                 }
                 Save_Data(selectedRollTranID);
             }
-
-
-
             base.Run_SaveCommand();
         }
 
