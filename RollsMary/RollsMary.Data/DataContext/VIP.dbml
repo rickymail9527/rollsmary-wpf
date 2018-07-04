@@ -471,7 +471,7 @@
     </ElementType>
   </Function>
   <Function Name="spq.GetVIPRollTran" Method="GetVIPRollTran">
-    <Parameter Name="pAgendCodeIn" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pAgendCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
     <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
     <ElementType Name="GetVIPRollTranResult">
@@ -481,8 +481,11 @@
       <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wRollingKey" Type="System.String" DbType="NVarChar(38)" CanBeNull="true" />
-      <Column Name="wAgentIdentity" Type="System.String" DbType="NVarChar(68)" CanBeNull="true" />
+      <Column Name="wCurrencyCode" Type="System.String" DbType="NVarChar(1)" CanBeNull="true" />
+      <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wRollingKey" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wWinLoss" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />

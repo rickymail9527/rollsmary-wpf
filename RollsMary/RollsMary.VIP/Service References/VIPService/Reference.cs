@@ -1099,7 +1099,7 @@ namespace RollsMary.VIP.VIPService {
     public partial class GetVIPRollTranRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long pAgendCodeInField;
+        private string pAgendCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int pPageNumField;
@@ -1108,7 +1108,7 @@ namespace RollsMary.VIP.VIPService {
         private int pPageSizeField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long pAgendCodeIn {
+        public string pAgendCodeIn {
             get {
                 return this.pAgendCodeInField;
             }
@@ -6136,9 +6136,6 @@ namespace RollsMary.VIP.VIPService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool _wRollTranCheckedField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6148,10 +6145,22 @@ namespace RollsMary.VIP.VIPService {
         private string wAgentIdentityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wArrowDownVisibleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wArrowUPVisibleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCageCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCompanyCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrencyCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wInDateTimeField;
@@ -6164,6 +6173,15 @@ namespace RollsMary.VIP.VIPService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRollingKeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRollingKey_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShowTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTitleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTranNoField;
@@ -6190,19 +6208,6 @@ namespace RollsMary.VIP.VIPService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool _wRollTranChecked {
-            get {
-                return this._wRollTranCheckedField;
-            }
-            set {
-                if ((this._wRollTranCheckedField.Equals(value) != true)) {
-                    this._wRollTranCheckedField = value;
-                    this.RaisePropertyChanged("_wRollTranChecked");
                 }
             }
         }
@@ -6247,6 +6252,45 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentType {
+            get {
+                return this.wAgentTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentTypeField, value) != true)) {
+                    this.wAgentTypeField = value;
+                    this.RaisePropertyChanged("wAgentType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wArrowDownVisible {
+            get {
+                return this.wArrowDownVisibleField;
+            }
+            set {
+                if ((this.wArrowDownVisibleField.Equals(value) != true)) {
+                    this.wArrowDownVisibleField = value;
+                    this.RaisePropertyChanged("wArrowDownVisible");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wArrowUPVisible {
+            get {
+                return this.wArrowUPVisibleField;
+            }
+            set {
+                if ((this.wArrowUPVisibleField.Equals(value) != true)) {
+                    this.wArrowUPVisibleField = value;
+                    this.RaisePropertyChanged("wArrowUPVisible");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCageCName {
             get {
                 return this.wCageCNameField;
@@ -6268,6 +6312,19 @@ namespace RollsMary.VIP.VIPService {
                 if ((object.ReferenceEquals(this.wCompanyCNameField, value) != true)) {
                     this.wCompanyCNameField = value;
                     this.RaisePropertyChanged("wCompanyCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrencyCode {
+            get {
+                return this.wCurrencyCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrencyCodeField, value) != true)) {
+                    this.wCurrencyCodeField = value;
+                    this.RaisePropertyChanged("wCurrencyCode");
                 }
             }
         }
@@ -6320,6 +6377,45 @@ namespace RollsMary.VIP.VIPService {
                 if ((object.ReferenceEquals(this.wRollingKeyField, value) != true)) {
                     this.wRollingKeyField = value;
                     this.RaisePropertyChanged("wRollingKey");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRollingKey_Display {
+            get {
+                return this.wRollingKey_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRollingKey_DisplayField, value) != true)) {
+                    this.wRollingKey_DisplayField = value;
+                    this.RaisePropertyChanged("wRollingKey_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShowType {
+            get {
+                return this.wShowTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShowTypeField, value) != true)) {
+                    this.wShowTypeField = value;
+                    this.RaisePropertyChanged("wShowType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTitle {
+            get {
+                return this.wTitleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTitleField, value) != true)) {
+                    this.wTitleField = value;
+                    this.RaisePropertyChanged("wTitle");
                 }
             }
         }

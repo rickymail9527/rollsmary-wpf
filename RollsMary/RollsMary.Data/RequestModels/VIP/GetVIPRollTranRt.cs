@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace RollsMary.Data.RequestModels.VIP {
     public class GetVIPRollTranRt : BaseListRt {
         [DataMember]
-        public long pAgendCodeIn { get; set; }
+        public string pAgendCodeIn { get; set; }
         [DataMember]
         public int pPageNum { get; set; }
         [DataMember]

@@ -221,7 +221,7 @@ namespace RollsMary.VIP.ViewModel {
             get {
                 if (_UcAgentVMSearch == null) {
                     _UcAgentVMSearch = new UcAgentViewModel();
-                    // _UcStaffVM.PropertyChanged += _UcStaffVM_PropertyChanged;
+                    _UcAgentVMSearch.PropertyChanged += UcAgentVMSearch_PropertyChanged;
                 }
                 return _UcAgentVMSearch;
             }
@@ -382,7 +382,7 @@ namespace RollsMary.VIP.ViewModel {
         }
         #endregion
 
-        private async void Load_RollTranData(long pAgentCodeIn) {
+        private async void Load_RollTranData(string pAgentCodeIn) {
             try {
                 IsBusy = true;
                 GetVIPRollTranRt _rt = new GetVIPRollTranRt() {
@@ -394,6 +394,8 @@ namespace RollsMary.VIP.ViewModel {
 
                 if (_rp.msg == "OK") {
                     DataSet_RollTran = DataSet_RollTran_Full = new ObservableCollection<GetVIPRollTranResult>(_rp.wLst);
+
+
                     UcPagerVM.RecordCount = _rp.wRecordCount.GetValueOrDefault();
                     DataSetFilter(DataSet_RollTran_Full);
                 }
@@ -435,6 +437,15 @@ namespace RollsMary.VIP.ViewModel {
 
                 IsBusy = true;
                 char InsertUpdate_Mode = ' ';
+
+                //validation
+                if (string.IsNullOrEmpty(DataSet_RollTranInTouch.wRemark) || DataSet_RollTranInTouch.wStatus == '\0' || string.IsNullOrEmpty(InTouchAgentIdentity.SelectItemStr) ||
+                    DataSet_UserLst.Count == 0) {
+                    ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
+                    return;
+                }
+
+
                 if (EditMode) {
                     DataSet_RollTranInTouch.wIsAPI = 'F';
                     DataSet_RollTranInTouch.wCompNo = LoginInfo.wCompNo;
@@ -589,7 +600,7 @@ namespace RollsMary.VIP.ViewModel {
         private void SearchRollTranCommandAction() {
             GetAgentByAgentCode_UserControlResult data = UcAgentVMSearch.AgentData;
             if (data != null) {
-                Load_RollTranData(Convert.ToInt64(data.wAgentCodeIn));
+                Load_RollTranData(data.wAgentCodeIn);
             }
         }
 
@@ -612,6 +623,26 @@ namespace RollsMary.VIP.ViewModel {
             var _list = (GetVIPRollTranResult)obj;
             _list.wRollTranChecked = !_list.wRollTranChecked;
         }
+
+        private void UcAgentVMSearch_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+
+
+            switch (e.PropertyName) {
+
+                case "wAgentCodeIn":
+                    //if (UcAgentVMSearch.UsrData != null) {
+                    //    string searchstring = UcStaffVM.UsrData.wCName;
+                    //    Load_UserList(UcDepartmentVM.SelectedDepartment.KeyID.GetValueOrDefault(), UcDepartmentVM.SelectedTeam.RowID, searchstring);
+                    //} else
+                    //    Load_UserList(UcDepartmentVM.SelectedDepartment.KeyID.GetValueOrDefault(), UcDepartmentVM.SelectedTeam.RowID, "");
+                    GetAgentByAgentCode_UserControlResult data = UcAgentVMSearch.AgentData;
+                    if (data != null) {
+                        Load_RollTranData(data.wAgentCodeIn);
+                    }
+                    break;
+            }
+        }
+
 
         #endregion
     }
