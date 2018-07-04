@@ -3066,6 +3066,7 @@ namespace RollsMary.Queue.Infos {
                         List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
                         //mAgent
                         _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mAgent", wKey = _rtn.wAgentCodeIn });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mAgent", wKey = _rtn.wIntroducer });
 
                         //mLookUp
                         _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mLookUp", wKey = _rtn.wGameSite });
@@ -3092,6 +3093,8 @@ namespace RollsMary.Queue.Infos {
                         if(_msg == "OK") {
                             _rtn.wAgentCName = _valueList.Where(s => s.wKey == _rtn.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault();
                             _rtn.wAgentCode_Display = _valueList.Where(s => s.wKey == _rtn.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueSecond).FirstOrDefault();
+                            _rtn.wIntroAgentCName = _valueList.Where(s => s.wKey == _rtn.wIntroducer && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wIntroAgentCode_Display = _valueList.Where(s => s.wKey == _rtn.wIntroducer && s.wTableName == "mAgent").Select(c => c.wValueSecond).FirstOrDefault();
                             _rtn.wGameSiteName = _valueList.Where(s => s.wKey == _rtn.wGameSite && s.wTableName == "mLookUp").Select(c => c.wValueFirst).FirstOrDefault();
                             _rtn.wPlayTypeTitle = _valueList.Where(s => s.wKey == _rtn.wPlayType && s.wTableName == "mLookUp").Select(c => c.wValueFirst).FirstOrDefault();
                             _rtn.wCapitalCurrCodeCName = _valueList.Where(s => s.wKey == _rtn.wCapitalCurrCode && s.wTableName == "mCurrency").Select(c => c.wValueFirst).FirstOrDefault();

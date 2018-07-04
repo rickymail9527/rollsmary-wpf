@@ -92,6 +92,8 @@ namespace RollsMary.Queue.DataContext
 		
 		private string _wSettleCurrCode;
 		
+		private string _wIntroducer;
+		
 		public GetSMSOperateTableHisResult()
 		{
 		}
@@ -172,6 +174,22 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wSettleCurrCode != value))
 				{
 					this._wSettleCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIntroducer", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wIntroducer
+		{
+			get
+			{
+				return this._wIntroducer;
+			}
+			set
+			{
+				if ((this._wIntroducer != value))
+				{
+					this._wIntroducer = value;
 				}
 			}
 		}

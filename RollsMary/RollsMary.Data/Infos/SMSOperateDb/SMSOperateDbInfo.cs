@@ -596,6 +596,13 @@ namespace RollsMary.Data.Infos.SMSOperateDb {
                         }
                         //End send manage sms for sunpeople opsman
 
+
+                        //Begin 2018-07-04 OP#20297,營運管理層報數信息優化第一點:如營運數[結算]時實時用新格式 #19876 發送到group 
+                        if (pRt.pSMSType == SMSTemplateType.SMS_OPERATE_RM_SETTLE_CU && !pIsSMSPreview) {
+                            _dc.SetProcessOperateSettleSMSToOpsMan(_OperateCustIntroduceStatus.wRefNo, ref pMsg);
+                        }
+                        //End 2018-07-04 OP#20297
+
                         #endregion
                         #endregion set sms ebola
 
