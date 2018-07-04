@@ -27801,5 +27801,20 @@
   <data name="txtMsgOnlyOneRollingRecordIsAllowed" xml:space="preserve">
     <value>只可選擇一條Rolling數</value>
   </data>
-  
+  <data name="txtModRecord" xml:space="preserve">
+    <value>操作記錄</value>
+  </data>
+  <data name="txtRecordStaff" xml:space="preserve">
+    <value>記錄員工</value>
+  </data>
+  <data name="txtInputStaff" xml:space="preserve">
+    <value>輸入員工</value>
+  </data>
+
+  <data name="typeVIPSERVICEPOP_Core" xml:space="preserve">
+    <value>修改服務記錄</value>
+  </data>
+  <data name="typeVIPSERVICEPOP_Add" xml:space="preserve">
+    <value>新增服務記錄</value>
+  </data>
 </root>

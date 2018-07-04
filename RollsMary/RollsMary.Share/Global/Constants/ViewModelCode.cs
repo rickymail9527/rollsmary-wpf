@@ -1057,6 +1057,8 @@
         public const string TIPSTRANLST = "TIPSTRANLST";
         public const string TIPSTRANDTL = "TIPSTRANDTL";
         public const string VIPSERVICELST = "VIPSERVICELST";
+        public const string VIPSERVICEPOP = "VIPSERVICEPOP";
+
 
         public const string ROLLTRANINTOUCHDTL = "ROLLTRANINTOUCHDTL";
 

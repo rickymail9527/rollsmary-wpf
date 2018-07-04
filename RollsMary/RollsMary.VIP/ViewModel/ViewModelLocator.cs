@@ -2,6 +2,7 @@
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.Share.Global;
+using RollsMary.VIP.ViewModel.PopUp;
 
 namespace RollsMary.VIP.ViewModel {
     /// <summary>
@@ -23,8 +24,9 @@ namespace RollsMary.VIP.ViewModel {
                 SimpleIoc.Default.Register<TipsTranLstViewModel>();
                 SimpleIoc.Default.Register<TipsTranDtlViewModel>();
                 SimpleIoc.Default.Register<VIPServiceListViewModel>();
-
                 SimpleIoc.Default.Register<RollTranInTouchDtlViewModel>();
+                SimpleIoc.Default.Register<VIPServicePopUpViewModel>();
+
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IVipRepository, Service.VipRepository>();
@@ -32,6 +34,7 @@ namespace RollsMary.VIP.ViewModel {
                 SimpleIoc.Default.Register<TipsTranDtlViewModel>();
                 SimpleIoc.Default.Register<RollTranInTouchDtlViewModel>();
                 SimpleIoc.Default.Register<VIPServiceListViewModel>();
+                SimpleIoc.Default.Register<VIPServicePopUpViewModel>();
 
             }
 
@@ -66,6 +69,13 @@ namespace RollsMary.VIP.ViewModel {
             return _vm;
         }
 
+        public static VIPServicePopUpViewModel VIPServicePopUpView(string pKey) {
+            string _key = Func.Get_RealKey<VIPServicePopUpViewModel>(pKey);
+            VIPServicePopUpViewModel _vm = ServiceLocator.Current.GetInstance<VIPServicePopUpViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
 
 
         /// <summary>
@@ -76,7 +86,7 @@ namespace RollsMary.VIP.ViewModel {
             SimpleIoc.Default.Unregister<TipsTranLstViewModel>();
             SimpleIoc.Default.Unregister<TipsTranDtlViewModel>();
             SimpleIoc.Default.Unregister<RollTranInTouchDtlViewModel>();
-
+            SimpleIoc.Default.Unregister<VIPServicePopUpViewModel>();
             SimpleIoc.Default.Unregister<VIPServiceListViewModel>();
         }
 

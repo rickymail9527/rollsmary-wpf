@@ -31056,6 +31056,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 輸入員工.
+        /// </summary>
+        public static string txtInputStaff {
+            get {
+                return ResourceManager.GetString("txtInputStaff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 所輸入總數.
         /// </summary>
         public static string txtInputTotal {
@@ -36155,6 +36164,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMissingNationErrMsg {
             get {
                 return ResourceManager.GetString("txtMissingNationErrMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 操作記錄.
+        /// </summary>
+        public static string txtModRecord {
+            get {
+                return ResourceManager.GetString("txtModRecord", resourceCulture);
             }
         }
         
@@ -43520,6 +43538,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRecordNumberTitle {
             get {
                 return ResourceManager.GetString("txtRecordNumberTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 記錄員工.
+        /// </summary>
+        public static string txtRecordStaff {
+            get {
+                return ResourceManager.GetString("txtRecordStaff", resourceCulture);
             }
         }
         
@@ -66396,6 +66423,24 @@ namespace RollsMary.Share.Resources {
         public static string typeVIPSERVICELST_Core {
             get {
                 return ResourceManager.GetString("typeVIPSERVICELST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新增服務記錄.
+        /// </summary>
+        public static string typeVIPSERVICEPOP_Add {
+            get {
+                return ResourceManager.GetString("typeVIPSERVICEPOP_Add", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 修改服務記錄.
+        /// </summary>
+        public static string typeVIPSERVICEPOP_Core {
+            get {
+                return ResourceManager.GetString("typeVIPSERVICEPOP_Core", resourceCulture);
             }
         }
         

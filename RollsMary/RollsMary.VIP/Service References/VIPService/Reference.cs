@@ -5525,10 +5525,10 @@ namespace RollsMary.VIP.VIPService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> RowIDField;
+        private bool IsShowLogField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string SerSubCatTitleField;
+        private System.Nullable<long> RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCNameField;
@@ -5567,6 +5567,9 @@ namespace RollsMary.VIP.VIPService {
         private string wSerCatTitleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSerSubCatTitleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wServStatusTitleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5601,6 +5604,19 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsShowLog {
+            get {
+                return this.IsShowLogField;
+            }
+            set {
+                if ((this.IsShowLogField.Equals(value) != true)) {
+                    this.IsShowLogField = value;
+                    this.RaisePropertyChanged("IsShowLog");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<long> RowID {
             get {
                 return this.RowIDField;
@@ -5609,19 +5625,6 @@ namespace RollsMary.VIP.VIPService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string SerSubCatTitle {
-            get {
-                return this.SerSubCatTitleField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.SerSubCatTitleField, value) != true)) {
-                    this.SerSubCatTitleField = value;
-                    this.RaisePropertyChanged("SerSubCatTitle");
                 }
             }
         }
@@ -5778,6 +5781,19 @@ namespace RollsMary.VIP.VIPService {
                 if ((object.ReferenceEquals(this.wSerCatTitleField, value) != true)) {
                     this.wSerCatTitleField = value;
                     this.RaisePropertyChanged("wSerCatTitle");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSerSubCatTitle {
+            get {
+                return this.wSerSubCatTitleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSerSubCatTitleField, value) != true)) {
+                    this.wSerSubCatTitleField = value;
+                    this.RaisePropertyChanged("wSerSubCatTitle");
                 }
             }
         }

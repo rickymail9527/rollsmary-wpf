@@ -126,11 +126,15 @@
     </Compile>
     <Compile Include="Service\IVipRepository.cs" />
     <Compile Include="Service\VipRepository.cs" />
+    <Compile Include="ViewModel\PopUp\VIPServicePopUpViewModel.cs" />
     <Compile Include="ViewModel\RollTranInTouchDtlViewModel.cs" />
     <Compile Include="ViewModel\TipsTranDtlViewModel.cs" />
     <Compile Include="ViewModel\TipsTranLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="ViewModel\VIPServiceListViewModel.cs" />
+    <Compile Include="View\PopUp\VIPServicePopUpView.xaml.cs">
+      <DependentUpon>VIPServicePopUpView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\RollTranInTouchDtlView.xaml.cs">
       <DependentUpon>RollTranInTouchDtlView.xaml</DependentUpon>
     </Compile>
@@ -220,6 +224,10 @@
     <Folder Include="Model\" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\PopUp\VIPServicePopUpView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\RollTranInTouchDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
