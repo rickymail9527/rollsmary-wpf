@@ -270,6 +270,12 @@ namespace CRM.Booking.ViewModel.UserControls {
             set { Set(() => IsVisaPassenger, ref __isVisaPassenger, value); }
         }
 
+        private bool __isVisaAmountEnable;
+        public bool IsVisaAmountEnable {
+            get { return __isVisaAmountEnable; }
+            set { Set(() => IsVisaAmountEnable, ref __isVisaAmountEnable, value); }
+        }
+
         private ObservableCollection<Option> __visaApplicationStatusLst;
         public ObservableCollection<Option> VisaApplicationStatusLst {
             get { return __visaApplicationStatusLst; }
@@ -2058,6 +2064,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     IsAirTicketNoEnable = true;
                     UcRouteDtlVM.IsEnableAirRoute = false;
                     UcRouteDtlVM.IsEnableAirTravelClass = true;
+                    IsVisaAmountEnable = true;
                     break;
 
                 case "C":
@@ -2072,6 +2079,8 @@ namespace CRM.Booking.ViewModel.UserControls {
                     else
                         UcRouteDtlVM.IsEnableAirTravelClass = true;
 
+                    if (PassengerInfo.BookingType == BookingType.VISA)
+                        IsVisaAmountEnable = false;
                     break;
 
                 case "RF":
@@ -2087,6 +2096,9 @@ namespace CRM.Booking.ViewModel.UserControls {
                     UcRouteDtlVM.IsEnableAirTravelClass = false;
                     UcDebitDateVM.IsCancelReasonEnable = true;
                     UcDebitDateVM.IsCancelVisible = true;
+
+                    if (PassengerInfo.BookingType == BookingType.VISA)
+                        IsVisaAmountEnable = false;
                     break;
 
                 case "CO":
@@ -2097,6 +2109,9 @@ namespace CRM.Booking.ViewModel.UserControls {
                     UcRouteDtlVM.IsEnableAirRoute = true;
                     if (PassengerInfo.BookingType == BookingType.AIRTICKET)
                         UcRouteDtlVM.IsEnableAirTravelClass = true;
+
+                    if (PassengerInfo.BookingType == BookingType.VISA)
+                        IsVisaAmountEnable = false;
                     break;
             }
 
