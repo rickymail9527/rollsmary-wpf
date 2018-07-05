@@ -157,6 +157,8 @@ namespace RollsMary.Agent.ViewModel {
                 if (__agentSummaryView == null) {
                     __agentSummaryView = new View.AgentSummaryView();
 
+
+
                     if (__agentSummaryView.DataContext != null)
                         ((AgentSummaryViewModel)__agentSummaryView.DataContext).TypeKey = TypeKey;
                 }
@@ -387,7 +389,7 @@ namespace RollsMary.Agent.ViewModel {
             }
             if (!IsLoadedSummary) {
                 this.AgentSummaryViewModel.GetAgentSummaryRt = this.GetAgentSummaryRt;
-                this.AgentSummaryViewModel.Load_AgentSummary();
+                this.AgentSummaryViewModel.Load_AgentSummary(base.UpdateUserRid);
                 __PageAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn;
                 IsLoadedSummary = true;
             }

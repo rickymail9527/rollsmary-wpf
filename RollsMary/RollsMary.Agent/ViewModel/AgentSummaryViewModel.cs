@@ -2050,7 +2050,7 @@ namespace RollsMary.Agent.ViewModel {
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
 
             if (pFunctionCd == ViewModelCode.AGENTDTL.ToString() && pRtnType == PopupResultType.Success) {
-                Load_AgentSummary();
+                Load_AgentSummary(base.UpdateUserRid);
                 Load_CreditControlLabel();
                 Load_Files();
             } else if (pFunctionCd == ViewModelCode.AGENTDTL.ToString() && pRtnType == PopupResultType.Cancel) {
@@ -2060,7 +2060,7 @@ namespace RollsMary.Agent.ViewModel {
             } else if (pFunctionCd == ViewModelCode.SETTLEINSTANT && pRtnType == PopupResultType.Success && IsShowPointsStatusDtl) {
                 LoadPointsStatus();
             } else if (pFunctionCd == ViewModelCode.AGENTEXT && pRtnType == PopupResultType.Success) {
-                Load_AgentSummary();
+                Load_AgentSummary(base.UpdateUserRid);
                 Load_CreditControlLabel();
             } else if (pFunctionCd == ViewModelCode.AGENTIDENTITYLST.ToString()) {
                 Load_AgentIdentity();
@@ -2137,7 +2137,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public override void Run_SearchCommand() {
             ShowLst = null;
-            Load_AgentSummary();
+            Load_AgentSummary(base.UpdateUserRid);
             Load_CreditControlLabel();
             Load_AgentRemark();
             ReloadShowLst();
@@ -2210,27 +2210,11 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        public async void Load_AgentSummary() {
+        public async void Load_AgentSummary(long? pUpdateUserRid) {
             try {
-                //Async Load before Await.....
-                Load_AgentTypeRatio(GetAgentSummaryRt.pAgentCodeIn);
-                //Load_AgentSummary_FollowGrp(GetAgentSummaryRt.pAgentCodeIn);
-                LoadAgentFollow(GetAgentSummaryRt.pAgentCodeIn);
-                //LoadAgentFollowDtl(GetAgentSummaryRt.pAgentCodeIn);
-                //SetAgentFollowVM();
-                UcAgentLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
-                UcAgentCreditLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
-
-                Load_AgentRemark();
-                PopUpAgentRemark(GetAgentSummaryRt.pAgentCodeIn);
-
-                Load_AgentIdentity();
-                LoadIVRStatus(GetAgentSummaryRt.pAgentCodeIn);
-                //------------------------------------------------------------------------
-
                 this.IsBusy = true;
                 //Get agent general info
-
+                GetAgentSummaryRt.bUsrId = pUpdateUserRid.ToString();
                 var _Task_agentSummaryRp = __repository.GetAgentSummary(GetAgentSummaryRt);
                 var _Task_agentAuthRp = __repository.GetAgentAuthByCodeIn(new GetAgentAuthByCodeInRt() {
                     pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn,
@@ -2252,6 +2236,22 @@ namespace RollsMary.Agent.ViewModel {
 
                 if (_agentSummaryRp.msg == "OK") {
                     GetAgentSummaryResult _rtn = _agentSummaryRp.wData;
+
+                    //Async Load before Await.....
+                    Load_AgentTypeRatio(GetAgentSummaryRt.pAgentCodeIn);
+                    //Load_AgentSummary_FollowGrp(GetAgentSummaryRt.pAgentCodeIn);
+                    LoadAgentFollow(GetAgentSummaryRt.pAgentCodeIn);
+                    //LoadAgentFollowDtl(GetAgentSummaryRt.pAgentCodeIn);
+                    //SetAgentFollowVM();
+                    UcAgentLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                    UcAgentCreditLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+
+                    Load_AgentRemark();
+                    PopUpAgentRemark(GetAgentSummaryRt.pAgentCodeIn);
+
+                    Load_AgentIdentity();
+                    LoadIVRStatus(GetAgentSummaryRt.pAgentCodeIn);
+                    //------------------------------------------------------------------------
 
                     if (_rtn != null) {
                         GetAgentSummaryRt.pAgentCodeIn = _rtn.wAgentCodeIn;
@@ -2411,6 +2411,7 @@ namespace RollsMary.Agent.ViewModel {
 
                     }
                 } else {
+                    ShowCRMTopBar = ShowCRMRightBar = ShowCRMTopBarV2 = ShowCRMRightBarV2 = false;
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _agentSummaryRp.msg);
                 }
             } finally {
