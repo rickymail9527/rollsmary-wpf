@@ -3122,9 +3122,9 @@ namespace CRM.Booking.ViewModel {
             if (HotelCheckInListData != null && HotelCheckInListData.Count > 0) {
                 if (UseAgencyAllotment) {
                     if (!(new[] { "CL", "UQ", "C", "RF" }.Contains(__originalBookingStatus))) {
-                        TotalCost = HotelCheckInListData.Sum(x => x.wCost);
                         TotalAmount = HotelCheckInListData.Sum(x => x.wPrice);
                     }
+                    TotalCost = HotelCheckInListData.Sum(x => x.wCost);//成本開放在任何的狀態下都可以修改, 而且修改後要update 大單的總成本
                 } else {
                     if (RoomBookingDetailsResultData.wBookingStatus == "C") {
                         TotalCost = HotelCheckInListData.Sum(x => x.wCost);
