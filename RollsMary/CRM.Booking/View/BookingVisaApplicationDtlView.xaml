@@ -437,7 +437,7 @@
                                                     <Button
                                                         Command="{Binding Path=DataContext.DeletePassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
                                                         CommandParameter="{Binding}"
-                                                        IsEnabled="{Binding wStatus, Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}"
+                                                        IsEnabled="{Binding wPassengerBookingStatus, Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}"
                                                         Style="{StaticResource ButtonStyle_ListView_Del}" />
                                                 </StackPanel>
                                             </DataTemplate>
