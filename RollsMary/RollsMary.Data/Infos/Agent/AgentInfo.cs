@@ -23,6 +23,7 @@ namespace RollsMary.Data.Infos.Agent {
     public class AgentInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
 
         public List<GetAgentSummary_ExistResult> GetAgentSummary_Exist(GetAgentSummaryRt pRt, ref string pMsg) {
@@ -1592,7 +1593,7 @@ namespace RollsMary.Data.Infos.Agent {
             List<GetAgentSummary_AmountByCurrCodeResult> _rtnList = new List<GetAgentSummary_AmountByCurrCodeResult>();
 
             try {
-                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_CreditSummary)) {
                     _dc.CommandTimeout = 300;
 
                     _rtnList = _dc.GetAgentSummary_AmountByCurrCode(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pCardCodeIn, pRt.pShowCommDrink, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn).ToList();
