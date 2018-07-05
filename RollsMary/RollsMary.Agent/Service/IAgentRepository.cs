@@ -350,8 +350,10 @@ namespace RollsMary.Agent.Service {
         Task<GetAgentAuthAccessLstRp> GetAgentAuthAccessLstAsync(GetAgentAuthAccessLstRt pRt);
 
         Task<SetBaseRp> SetAgentAuthAccess(SetAgentAuthAccessRt pRt);
-    
+
         Task<GetFollowUserByUsrIdRp> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt);
 
-   }
+        GetExpTranSummaryByAgentCageRp GetExpTranSummaryByAgentCage(GetExpTranSummaryByAgentCageRt pRt);
+        Task<GetExpTran_DtlRp> GetExpTran_DtlTask(GetExpTran_DtlRt pRt);
+    }
 }
