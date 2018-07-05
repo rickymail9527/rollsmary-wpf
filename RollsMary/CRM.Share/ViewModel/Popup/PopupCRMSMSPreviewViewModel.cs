@@ -41,6 +41,11 @@ namespace CRM.Share.ViewModel.Popup {
         private string __Guid = string.Empty;
         private string __agentCodeIn = "";
 
+        // Send SunPeople需要用到戶口，SMS不需要
+        // 保存一份緩存 
+        GetAgentByAgentCodeResult __agent;
+        private string AgentCodeDisplayName => __agent == null ? null : $"{Lang.txtSMSAgentCode}{__agent.wAgentCode} {__agent.wCName}";
+
         public PopupCRMSMSPreviewViewModel() {
             //SendCommand = new RelayCommand(OnSendCommand);
             //CancelCommand = new RelayCommand(OnCancelCommand);
@@ -405,12 +410,13 @@ namespace CRM.Share.ViewModel.Popup {
 
 
                     wMessage = _sms.wMessage;
-                    GetAgentByAgentCodeResult _agent = new GetAgentByAgentCodeResult();
-                    _agent.wCName = _sms.wAgentCName;
-                    _agent.wEName = _sms.wAgentEName;
-                    _agent.wAgentCodeIn = _sms.wAgentCodeIn;
-                    _agent.wAgentCode = _sms.wAgentCode;
-                    _agent.wTelSMS = _sms.wTelNo;
+                    __agent = new GetAgentByAgentCodeResult() {
+                        wCName = _sms.wAgentCName,
+                        wEName = _sms.wAgentEName,
+                        wAgentCodeIn = _sms.wAgentCodeIn,
+                        wAgentCode = _sms.wAgentCode,
+                        wTelSMS = _sms.wTelNo
+                    };
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgErrSMS + ex.Message);
@@ -565,7 +571,7 @@ namespace CRM.Share.ViewModel.Popup {
                         wLineGrp = LoginInfo.wLineGrp,
                         wDate = DateTime.UtcNow.AddHours(8),
                         wCurDateTime = DateTime.UtcNow.AddHours(8),
-                        wMessage = wMessage,
+                        wMessage = $"{this.AgentCodeDisplayName}\r\n{wMessage}",
                         wSendGrp = _names,
                         wAgentLevel = 99,
                         wRelatedAgentCodeIn = "",
@@ -613,6 +619,22 @@ namespace CRM.Share.ViewModel.Popup {
                             _agentTel.wLang = _l;
                         }
                     }
+
+                    //__eSMSLst與__smsMsgLst值必須一樣
+                    // 把__eSMSLst的數據複製到__smsMsgLst
+                    /***********************************************************/
+                    __smsMsgLst.Clear();
+                    foreach (var item in __eSMSLst) {
+                        __smsMsgLst.Add(new RollsMary.Share.Models.SMS.eSMSMessage {
+                            wMessage = item.wMessage,
+                            wRefRowID = 0
+                        });
+                    }
+
+                    foreach (string _l in _lang) {
+                        __smsMsgLst.ForEach(item => item.wLang = _l);
+                    }
+                    /****************************************************************/
 
                     RollsMary.Share.Models.SMS.SetProcessSMSModel _sunRt = new RollsMary.Share.Models.SMS.SetProcessSMSModel() {
                         pDataSMS = __eSMSLst,

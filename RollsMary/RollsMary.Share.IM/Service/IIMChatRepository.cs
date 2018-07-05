@@ -1,21 +1,26 @@
 ﻿using RollsMary.Share.IM.IMChatService;
+using System.Collections.Generic;
 
 namespace RollsMary.Share.IM.Service {
     public interface IIMChatRepository {
-        GetLastMessageInChatRoomRp GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt);
+        ofMessageArchive GetLastMessageInChatRoom(GetLastMessageInChatRoomRt pRt);
 
-        GetMessageHistoryInChatRoomRp GetMessageHistoryInChatRoom(GetMessageHistoryInChatRoomRt pRt);
+        List<ofMessageArchive> GetMessageHistoryInChatRoom(GetMessageHistoryInChatRoomRt pRt);
 
-        SetUserReadMessageRp SetUserReadMessage(SetUserReadMessageRt pRt);
+        bool SetUserReadMessage(SetUserReadMessageRt pRt);
 
-        GetUserReadMessageRp GetUserReadMessage(GetUserReadMessageRt pRt);
+        bool SetUserReadMessageByRoomId(SetUserReadMessageByRoomIdRt pRt);
 
-        SetUserReadMessageRp SetUserReadMessageByRoomId(SetUserReadMessageByRoomIdRt pRt);
+        List<ofUserReadMessage> GetUserReadMessage(GetUserReadMessageRt pRt);
 
-        GetUnreadMessageCountRp GetUnreadMessageCount(GetUnreadMessageCountRt pRt);
+        int GetUnreadMessageCount(GetUnreadMessageCountRt pRt);
 
-        GetUserRoomRp GetUserRoom(GetUserRoomRt pRt);
+        List<string> GetUserRoom(GetUserRoomRt pRt);
 
-        EditMessageRp EditMessage(EditMessageRt pRt);
+        //bool EditMessage(EditMessageRt pRt);
+
+        List<eFile> GetChatFiles(GetChatFilesRt pRt);
+
+        bool SetChatFiles(SetChatFilesRt pRt);
     }
 }

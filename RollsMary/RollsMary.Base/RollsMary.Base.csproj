@@ -444,6 +444,7 @@
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMRightBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMBar\UcCRMTopBarViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentListV2ViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentListV3ViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDAgentTripListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\CRMDashboard\UCMDNewAssignListViewModel.cs" />
@@ -785,6 +786,9 @@
     </Compile>
     <Compile Include="View\UserControls\CRMDashboard\UCMDAgentListView.xaml.cs">
       <DependentUpon>UCMDAgentListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\CRMDashboard\UCMDAgentListViewV3.xaml.cs">
+      <DependentUpon>UCMDAgentListViewV3.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\CRMDashboard\UCMDAgentTripListView.xaml.cs">
       <DependentUpon>UCMDAgentTripListView.xaml</DependentUpon>
@@ -1275,6 +1279,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\UserControls\CRMDashboard\UCMDAgentListViewV2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\CRMDashboard\UCMDAgentListViewV3.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

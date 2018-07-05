@@ -7,6 +7,7 @@ using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.IM.Helper;
 using RollsMary.Share.IM.Service;
 using RollsMary.Share.Resources;
@@ -389,6 +390,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 IMChatNickName = name + ": ";
                 IMChatDept = dept;
                 IMChatMessage = msg.body;
+
+                if (msg.stanza != null && msg.stanza.Contains("jabber:x:data")) {
+                    IMChatMessage += RollsMary.Share.IM.Resources.Lang.txtPhoto_IM;
+                }
             }
             //IMChatNickName = "test";
         }

@@ -833,6 +833,12 @@
     <None Include="Service References\SettlementService\SettlementService9.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\SettlementService\SettlementService92.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService94.xsd">
+      <SubType>Designer</SubType>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config">

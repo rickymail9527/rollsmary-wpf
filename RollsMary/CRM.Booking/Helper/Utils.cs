@@ -1,16 +1,13 @@
 ﻿using CRM.Booking.BookingService;
-using CRM.Booking.Service;
 using CRM.Share.Model;
 using CRM.Share.ViewModel.UserControls;
 using Newtonsoft.Json;
 using RollsMary.Share.Global;
 using RollsMary.Share.Models;
-using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
 
 namespace CRM.Booking.Helper {
 
@@ -35,11 +32,11 @@ namespace CRM.Booking.Helper {
             return _usedVoucherNo;
         }
 
-        public static List<VoucherDetails> GetVoucherLst(GeteVoucherRp eVoucherLst) {
+        public static List<VoucherDetails> GetVoucherLst(GetVoucherByBookingRidRp eVoucherLst) {
             List<VoucherDetails> _voucherDetailLst = new List<VoucherDetails>();
             if (eVoucherLst != null && eVoucherLst.wLst != null) {
                 VoucherDetails _vd;
-                foreach (GeteVoucherResult item in eVoucherLst.wLst) {
+                foreach (var item in eVoucherLst.wLst) {
                     _vd = new VoucherDetails();
                     _vd.RowID = item.RowID;
                     _vd.wBookingRid = item.wBookingRid;
@@ -63,13 +60,6 @@ namespace CRM.Booking.Helper {
                 }
             }
             return _voucherDetailLst;
-        }
-
-        public static bool IsExistWithoutSave() {
-            if (MessageBox.Show(Lang.msgConfirmExitWithoutSave, Lang.global_txtAskConfirm, MessageBoxButton.YesNo).Equals(MessageBoxResult.Yes))
-                return true;
-            else
-                return false;
         }
 
         public static ObservableCollection<Option> GetLookupList(string pType, bool pEmptyOption = true, bool pIsShowCodeTitle = true) {
@@ -107,26 +97,6 @@ namespace CRM.Booking.Helper {
 
         #region Additional Expenses
 
-        public static ObservableCollection<SeteVoucherResult> LoadVoucherForDelete(long pBookingRid, IBookingRepository pRepository) {
-            ObservableCollection<SeteVoucherResult> _voucherLstData = new ObservableCollection<SeteVoucherResult>();
-            GeteVoucherRp _eVoucherLst = pRepository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
-            if (_eVoucherLst.wRecordCount > 0) {
-                SeteVoucherResult rt;
-                foreach (GeteVoucherResult item in _eVoucherLst.wLst.ToList()) {
-                    rt = new SeteVoucherResult();
-                    rt.RowID = item.RowID;
-                    rt.wBookingRid = item.wBookingRid;
-                    rt.wVoucherRid = item.wVoucherRid;
-                    rt.wStatus = "T";
-                    rt.wUpdBy = item.wUpdBy;
-                    _voucherLstData.Add(rt);
-                }
-            } else {
-                _voucherLstData = new ObservableCollection<SeteVoucherResult>();
-            }
-            return _voucherLstData;
-        }
-
         public static void SetAdditionalExpensesDetailsForDelete(AdditionalExpensesDetails result, ref ActionBookingAdditionalExpensesRt actionAdditionalExpensesResult) {
             actionAdditionalExpensesResult.pAdditionalExpenseResult = new GetAdditionalExpenseResult();
             actionAdditionalExpensesResult.pAdditionalExpenseResult.RowID = result.RowID;
@@ -143,6 +113,7 @@ namespace CRM.Booking.Helper {
             actionAdditionalExpensesResult.pBookingResult.RowID = result.wBookingRefRid;
             actionAdditionalExpensesResult.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
             actionAdditionalExpensesResult.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+            actionAdditionalExpensesResult.pBookingResult.wBookingStatus = "DL";
         }
 
         public static AdditionalExpenseServiceCounter SetAdditionalExpensesServiceCounter(UcStrCounterAndAccountViewModel pUcStrCounterAndAccountVM,

@@ -111,7 +111,7 @@
             this.txtReferStaff = new DataDynamics.ActiveReports.TextBox();
             this.label14 = new DataDynamics.ActiveReports.Label();
             this.label15 = new DataDynamics.ActiveReports.Label();
-            this.txtExpAutoTransfer = new DataDynamics.ActiveReports.TextBox();
+            this.txtFollowStaff = new DataDynamics.ActiveReports.TextBox();
             this.label16 = new DataDynamics.ActiveReports.Label();
             this.label17 = new DataDynamics.ActiveReports.Label();
             this.label18 = new DataDynamics.ActiveReports.Label();
@@ -256,7 +256,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtReferStaff)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label14)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label15)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtExpAutoTransfer)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtFollowStaff)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label16)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label17)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label18)).BeginInit();
@@ -1179,7 +1179,7 @@
             this.txtReferStaff,
             this.label14,
             this.label15,
-            this.txtExpAutoTransfer,
+            this.txtFollowStaff,
             this.label16,
             this.label17,
             this.label18,
@@ -1449,9 +1449,8 @@
             this.label14.Left = 3.562002F;
             this.label14.Name = "label14";
             this.label14.Style = "font-family: PMingLiU; text-align: left; vertical-align: bottom";
-            this.label14.Text = "已接受消費自動轉賬 ：";
+            this.label14.Text = "跟進員工 ：";
             this.label14.Top = 2.274F;
-            this.label14.Visible = false;
             this.label14.Width = 1.645F;
             // 
             // label15
@@ -1465,16 +1464,15 @@
             this.label15.Top = 2.274F;
             this.label15.Width = 1.645F;
             // 
-            // txtExpAutoTransfer
+            // txtFollowStaff
             // 
-            this.txtExpAutoTransfer.Height = 0.2F;
-            this.txtExpAutoTransfer.Left = 5.207F;
-            this.txtExpAutoTransfer.Name = "txtExpAutoTransfer";
-            this.txtExpAutoTransfer.Style = "font-family: PMingLiU; vertical-align: bottom";
-            this.txtExpAutoTransfer.Text = null;
-            this.txtExpAutoTransfer.Top = 2.274F;
-            this.txtExpAutoTransfer.Visible = false;
-            this.txtExpAutoTransfer.Width = 1.918F;
+            this.txtFollowStaff.Height = 0.2F;
+            this.txtFollowStaff.Left = 5.207F;
+            this.txtFollowStaff.Name = "txtFollowStaff";
+            this.txtFollowStaff.Style = "font-family: PMingLiU; vertical-align: bottom";
+            this.txtFollowStaff.Text = null;
+            this.txtFollowStaff.Top = 2.274F;
+            this.txtFollowStaff.Width = 1.918F;
             // 
             // label16
             // 
@@ -2235,7 +2233,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtReferStaff)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label14)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label15)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtExpAutoTransfer)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtFollowStaff)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label16)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label17)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label18)).EndInit();
@@ -2359,7 +2357,7 @@
         private DataDynamics.ActiveReports.TextBox txtReferStaff;
         private DataDynamics.ActiveReports.Label label14;
         private DataDynamics.ActiveReports.Label label15;
-        private DataDynamics.ActiveReports.TextBox txtExpAutoTransfer;
+        private DataDynamics.ActiveReports.TextBox txtFollowStaff;
         private DataDynamics.ActiveReports.Label label16;
         private DataDynamics.ActiveReports.Label label17;
         private DataDynamics.ActiveReports.Label label18;

@@ -9,6 +9,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -504,8 +505,7 @@ namespace CRM.Master.ViewModel {
                             wCrtDt = DateTime.Now,
                             wCrtBy = base.UpdateUserRid ?? 0,
                             wUpdBy = base.UpdateUserRid ?? 0,
-                            wUpdDt = DateTime.Now,
-                            wDepartment = result.wDepartment
+                            wUpdDt = DateTime.Now
                         },
                         pAllotmentHotelDtlResults = new SetAllotmentHotelDtlResult[0]
                     },

@@ -470,6 +470,20 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        //private UCMDAgentListV3ViewModel _UCMDAgentListVM;
+        //public UCMDAgentListV3ViewModel UCMDAgentListVM {
+        //    get {
+        //        if (_UCMDAgentListVM == null) {
+        //            _UCMDAgentListVM = new UCMDAgentListV3ViewModel() {
+        //                VisSearchPanel = System.Windows.Visibility.Visible
+        //            };
+        //            _UCMDAgentListVM.PropertyChanged += UCMDAgentListVM_PropertyChanged;
+        //        }
+        //        return _UCMDAgentListVM;
+        //    }
+        //}
+
+
         private UcMDChartLocationViewModel _UcMDChartLocationVM;
         public UcMDChartLocationViewModel UcMDChartLocationVM {
             get {
@@ -888,7 +902,7 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-      
+
 
         private async Task LoadinitManageContact() {
             string _completeStr = string.Empty;
@@ -1078,7 +1092,7 @@ namespace RollsMary.Marketing.ViewModel {
                 pTeamRID = TeamRID
             };
 
-       
+
 
             try {
                 //UcMDChartTopInfoVM.DinningBusy = true;
@@ -1086,8 +1100,8 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
                     AppointDinnerList = _u.wLst.ToList();
 
-                   this.UcMDChartTopInfoVM.wAppointDinner_Complete = AppointDinnerList.Where(a=>a.wGroupCode == Enum.GetName(typeof(MDChartAppointDinner), 0)).Select(a=>a.wGroupAgentCnt).FirstOrDefault();
-                   this.UcMDChartTopInfoVM.wAppointDinner_Incomplete = AppointDinnerList.Where(a => a.wGroupCode == Enum.GetName(typeof(MDChartAppointDinner), 1)).Select(a => a.wGroupAgentCnt).FirstOrDefault();
+                    this.UcMDChartTopInfoVM.wAppointDinner_Complete = AppointDinnerList.Where(a => a.wGroupCode == Enum.GetName(typeof(MDChartAppointDinner), 0)).Select(a => a.wGroupAgentCnt).FirstOrDefault();
+                    this.UcMDChartTopInfoVM.wAppointDinner_Incomplete = AppointDinnerList.Where(a => a.wGroupCode == Enum.GetName(typeof(MDChartAppointDinner), 1)).Select(a => a.wGroupAgentCnt).FirstOrDefault();
                 }
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -1570,13 +1584,13 @@ namespace RollsMary.Marketing.ViewModel {
 
             try {
                 UcMDChartAppointDinnerVM.IsBusy = true;
-               await LoadInitAppointDinner();
+                await LoadInitAppointDinner();
 
                 UcMDChartAppointDinnerVM.LoadData(AppointDinnerList);
 
                 if (UcMDChartAppointDinnerVM.ResultList != null && UcMDChartAppointDinnerVM.ResultList.Count > 0) {
                     _agentList = UcMDChartAppointDinnerVM.ResultList.Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
-               
+
                     _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
 
                     UCMDAgentListVM.AgentListStr = _agentList;
@@ -1726,24 +1740,34 @@ namespace RollsMary.Marketing.ViewModel {
             string _rtn = Lang.txtMDAgentList;
 
             if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Month")) {
+                if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Month_0")) {
+                    _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Month_0", "");
+                    return Lang.txtRepayMarkerCommissionRate + " - " + _rtn.Substring(0, 4) + "年" + _rtn.Substring(4, 2) + "月";
+                }
+
                 if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Month_1")) {
                     _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Month_1", "");
-                    return Lang.txtRepayMarkerCommissionRate + _rtn.Substring(0, 4) + "年" + _rtn.Substring(4, 2) + "月";
+                    return Lang.txtRepayMarkerCommissionRate + " - " + _rtn.Substring(0, 4) + "年" + _rtn.Substring(4, 2) + "月";
                 }
-                if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Month")) {
-                    _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Month", "");
-                    return Lang.txtRepayMarkerCommissionRate + _rtn.Substring(0, 4) + "年" + _rtn.Substring(4, 2) + "月";
+                if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Month_2")) {
+                    _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Month_2", "");
+                    return Lang.txtRepayMarkerCommissionRate + " - " + _rtn.Substring(0, 4) + "年" + _rtn.Substring(4, 2) + "月";
                 }
             }
 
             if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Year")) {
+                if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Year_0")) {
+                    _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Year_0", "");
+                    return Lang.txtRepayMarkerCommissionRate + " - " + _rtn + "年";
+                }
+
                 if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Year_1")) {
                     _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Year_1", "");
-                    return Lang.txtRepayMarkerCommissionRate + _rtn + "年";
+                    return Lang.txtRepayMarkerCommissionRate + " - " + _rtn + "年";
                 }
-                if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Year")) {
-                    _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Year", "");
-                    return Lang.txtRepayMarkerCommissionRate + _rtn + "年";
+                if (wGroupTypeCode.Contains("MDChartReturnMCommSet_Year_2")) {
+                    _rtn = wGroupTypeCode.Replace("MDChartReturnMCommSet_Year_2", "");
+                    return Lang.txtRepayMarkerCommissionRate + " - " + _rtn + "年";
                 }
             }
 
@@ -2432,10 +2456,10 @@ namespace RollsMary.Marketing.ViewModel {
                     _rtn = Lang.txtEntertainType;
                     break;
                 case "APPOINTDINNERFINISHED":
-                    _rtn = Lang.txtAppointDinnerOverview + Lang.Action_Complete;
+                    _rtn = Lang.txtAppointDinnerOverview + " - " + Lang.Action_Complete;
                     break;
                 case "APPOINTDINNERUNFINISHED":
-                    _rtn = Lang.txtAppointDinnerOverview + Lang.txtInComplete;
+                    _rtn = Lang.txtAppointDinnerOverview + " - " + Lang.txtInComplete;
                     break;
 
                 default:

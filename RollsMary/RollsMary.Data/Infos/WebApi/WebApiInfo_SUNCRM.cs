@@ -870,6 +870,26 @@ namespace RollsMary.Data.Infos.WebApi {
         }
 
 
+        public List<SUNCRM_GetAgentSavingHistoryV2Result> SUNCRM_GetAgentSavingHistoryV2(string pAgentCodeIn, DateTime? pCutOffDate, int pPageIndex, int? pPageSize, ref int? pTotalPageNum, ref string pMsg) {
+            List<SUNCRM_GetAgentSavingHistoryV2Result> _rtnList = new List<SUNCRM_GetAgentSavingHistoryV2Result>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = 180;
+                    pMsg = "";
+                    _rtnList = _dc.SUNCRM_GetAgentSavingHistoryV2(pAgentCodeIn, pCutOffDate, pPageIndex, pPageSize, ref pTotalPageNum).ToList();
+                    pMsg = "OK";
+
+                }
+
+            }
+            catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentSavingHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
 
 
     }

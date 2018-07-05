@@ -690,6 +690,10 @@ namespace RollsMary.Data.Infos {
                 case "RMDWINLOSSRPTV2":
                     _rpt = new ExRptMDWinLossV2(__valCollect);
                     break;
+                // MD - 殺數報表V3 RMDWINLOSSRPTV3
+                case "RMDWINLOSSRPTV3":
+                    _rpt = new ExRptMDWinLossV3(__valCollect, false);
+                    break;
                 // MD - 客戶數據表 
                 case "RAGENTDATARPT":
                     _rpt = new ExRptAgentData(__valCollect);
@@ -1092,7 +1096,7 @@ namespace RollsMary.Data.Infos {
 
                 //股東盈虧報表
                 case "RSHAREHOLDERPROFITANDLOSSREPORT":
-                    _rpt = new ExRptShareholderProfitAndLossReport(__valCollect);                    
+                    _rpt = new ExRptShareholderProfitAndLossReport(__valCollect);
                     break;
 
                 //各線轉碼報表
@@ -1292,6 +1296,20 @@ namespace RollsMary.Data.Infos {
                     break;
 
                 #endregion
+
+                #region MD戶口歷史跟進人
+                case "RAGENTFOLLOWHISTORYRPT":
+                    _rpt = new ExRptAgentFollowHistory(__valCollect);
+                    break;
+                #endregion
+
+                #region MD約會/接觸報表
+                case "RMDCONTACTTRANLSTRPT":
+                    _rpt = new ExRptMDContactTranList(__valCollect);
+                    break;
+                #endregion
+
+
 
                 default:
                     //PrintTest("Error Param");

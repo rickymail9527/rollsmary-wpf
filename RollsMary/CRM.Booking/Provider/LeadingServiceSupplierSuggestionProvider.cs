@@ -12,7 +12,7 @@ namespace CRM.Booking.Provider {
         private static IEnumerable<Option> __supplierLst;
 
         public void LoadData() {
-            __supplierLst = CRM.Share.Global.OptionLst.TravelAgency.GetLeadingTravelAgencyLst(false);
+            __supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetLeadingTravelAgencyLst(false);
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

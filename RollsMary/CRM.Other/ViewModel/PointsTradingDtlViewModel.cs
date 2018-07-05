@@ -8,6 +8,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -670,7 +671,7 @@ namespace CRM.Other.ViewModel {
             ObservableCollection<Option> sList = new ObservableCollection<Option>();
             if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
                 foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "POINTS_TRADING_TYPE"))
-                    sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
+                    sList.Add(new Option { Title = result.wTitle, Key = result.wCode });
             }
             return sList;
         }

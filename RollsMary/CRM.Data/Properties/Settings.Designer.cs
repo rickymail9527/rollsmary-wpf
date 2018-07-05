@@ -26,8 +26,8 @@ namespace CRM.Data.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=Rollsmary;Persist Security Info=True;User ID=" +
-            "sa;Password=781401314")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=gz-pwa\\sql2016;Initial Catalog=Rollsmary;Persist Security Info=True;U" +
+            "ser ID=crmSA")]
         public string RollsMaryConnectionString {
             get {
                 return ((string)(this["RollsMaryConnectionString"]));
@@ -37,8 +37,8 @@ namespace CRM.Data.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa;Pas" +
-            "sword=781401314")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=gz-pwa\\sql2016;Initial Catalog=CRM;Persist Security Info=True;User ID" +
+            "=crmSA")]
         public string CRMConnectionString {
             get {
                 return ((string)(this["CRMConnectionString"]));
@@ -81,10 +81,22 @@ namespace CRM.Data.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=gz-sql08r2;Initial Catalog=OpenFire;User ID=sa;Password=test")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=gz-pwa\\sql2016;Initial Catalog=CRM_IM;Persist Security Info=True;User" +
+            " ID=crmSA")]
         public string IMConnectionString {
             get {
                 return ((string)(this["IMConnectionString"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=gz-pwa\\sql2016;Initial Catalog=CRM_IM_Doc;Persist Security Info=True;" +
+            "User ID=crmSA")]
+        public string CRM_IM_DocConnectionString {
+            get {
+                return ((string)(this["CRM_IM_DocConnectionString"]));
             }
         }
     }

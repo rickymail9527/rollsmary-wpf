@@ -8,6 +8,8 @@ namespace CRM.Data.RequestModels.Other {
         [DataMember]
         public string pTradingStatus { get; set; }
         [DataMember]
+        public string pTradingType { get; set; }
+        [DataMember]
         public System.DateTime? pFromDateTime { get; set; }
         [DataMember]
         public System.DateTime? pToDateTime { get; set; }

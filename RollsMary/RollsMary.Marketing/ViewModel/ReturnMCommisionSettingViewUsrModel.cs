@@ -20,6 +20,9 @@ namespace RollsMary.Marketing.ViewModel {
 
         public override void Cleanup() {
             __spvm.Cleanup();
+            _UcDepartmentVM.Cleanup();
+            _UcStaffVM.Cleanup();
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ReturnMCommisionSettingUsrViewModel>(TypeKey);
@@ -40,17 +43,6 @@ namespace RollsMary.Marketing.ViewModel {
             ModuleTitle = Lang.typeRETURNMCOMMISSIONSETTING_USR_Core;
             TitleName = Lang.typeRETURNMCOMMISSIONSETTING_USR_Core;
             base.Set_ViewModel();
-        }
-
-        private bool _IstbTeamNameEnable;
-
-        public bool IstbTeamNameEnable {
-            get { return _IstbTeamNameEnable; }
-            set {
-                Set(() => IstbTeamNameEnable, ref _IstbTeamNameEnable, value);
-                RaisePropertyChanged();
-                RaisePropertyChanged("IstbTeamNameEnable");
-            }
         }
 
         #region Command

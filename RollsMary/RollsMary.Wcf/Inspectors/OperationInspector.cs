@@ -101,7 +101,21 @@ namespace RollsMary.Wcf.Inspectors {
             //_log.Log(theEvent);
 
             //--Write DB Log
-            string _params = (inputs != null && inputs.Length > 0) ? JsonConvert.SerializeObject(inputs) : "";
+            string _params = "";
+
+            try {
+                if (inputs != null && inputs.Length > 0) {
+                    ((Share.Models.BaseRt)inputs[0]).bTraceID = null;
+                    ((Share.Models.BaseRt)inputs[0]).bIp = null;
+                    ((Share.Models.BaseRt)inputs[0]).bClientRtDt = null;
+                    _params = JsonConvert.SerializeObject(inputs);
+                }
+            } catch (Exception) {
+                if (inputs != null && inputs.Length > 0) {
+                    _params = JsonConvert.SerializeObject(inputs);
+                }
+            }
+
             new Task(() => {
                 WriteRequestLog(__threadID, "REQUEST", string.Empty, operationName, _params, _params.Length, new TimeSpan(), _requestCommonObj?.bTraceID, _requestCommonObj?.bIp, _requestCommonObj?.bClientRtDt ?? new DateTime(1, 1, 1));
             }).Start();

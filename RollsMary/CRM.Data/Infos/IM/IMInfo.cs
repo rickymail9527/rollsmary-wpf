@@ -10,6 +10,7 @@ namespace CRM.Data.Infos.IM {
     public class IMInfo {
         private string crmConnectionString = CRM.Data.Properties.Settings.Default.CRMConnectionString;
         private string imConnectionString = CRM.Data.Properties.Settings.Default.IMConnectionString;
+        private string imdocConnectionString = CRM.Data.Properties.Settings.Default.CRM_IM_DocConnectionString;
         public List<GetUserLstForIMResult> GetUserLstForIM(GetUserLstForIM_Rt pRt, ref string pMsg) {
             List<GetUserLstForIMResult> _rtnList = null;
             try {
@@ -66,10 +67,10 @@ namespace CRM.Data.Infos.IM {
             try {
                 using (IM_ServerDataContext _dc = new IM_ServerDataContext(imConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    var readMsgIDs = _dc.ofUserReadMessages.Where(x => x.userID == pRt.pUserRid && x.requestRID == pRt.pRequestRid).Select(x => x.messageID);
+                    var readMsgIDs = _dc.ofUserReadMessages.Where(x => x.dept == pRt.pDept && x.requestRID == pRt.pRequestRid).Select(x => x.messageID).Distinct();
                     var totalMsgCount = _dc.ofMessageArchives.Where(x => x.toJID == pRt.pRoomId
                                             && !readMsgIDs.Contains(x.messageID ?? 0)
-                                            && x.fromJID != null && x.fromJID.Substring(0, x.fromJID.IndexOf('@')) != pRt.pUserId).Count();
+                                            && x.fromJID != null && x.toJIDResource.Substring(0, x.toJIDResource.IndexOf('_')) != pRt.pDept).Count();
                     _rtn = totalMsgCount;
                 }
                 pMsg = "OK";
@@ -92,7 +93,7 @@ namespace CRM.Data.Infos.IM {
 
                     var objs = new List<ofUserReadMessage>();
                     foreach (var id in msgIDs) {
-                        objs.Add(new ofUserReadMessage() { userID = pRt.pUserRid, requestRID = pRt.pRequestRid, messageID = id ?? 0 });
+                        objs.Add(new ofUserReadMessage() { userID = pRt.pUserRid, requestRID = pRt.pRequestRid, messageID = id ?? 0, dept = pRt.pDept });
                     }
                     _dc.ofUserReadMessages.InsertAllOnSubmit(objs);
                     _dc.SubmitChanges();
@@ -189,6 +190,42 @@ namespace CRM.Data.Infos.IM {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("EditMessage", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<eFile> GetChatFiles(GetChatFilesRt pRt, ref string pMsg) {
+            List<eFile> _rtn;
+            try {
+                using (IM_DocDataContext _dc = new IM_DocDataContext(imdocConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.eFiles.Where(x => pRt.pFileIDs.Contains(x.wFileDataStreamID)).ToList();
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetChatFiles", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetChatFiles(SetChatFilesRt pRt, ref string pMsg) {
+            try {
+                using (IM_DocDataContext _dc = new IM_DocDataContext(imdocConnectionString)) {
+                    foreach (var item in pRt.pLst) {
+                        item.wCrtDt = DateTime.Now;
+                        item.wUpdDt = DateTime.Now;
+                        item.wDocName = item.wDocName ?? "";
+                        item.wDocExt = item.wDocExt ?? "";
+
+                        item.wStatus = 'A';
+                    }
+                    _dc.eFiles.InsertAllOnSubmit(pRt.pLst);
+                    _dc.SubmitChanges();
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetChatFiles", _ex);
                 throw new Exception(_ex.Message);
             }
         }

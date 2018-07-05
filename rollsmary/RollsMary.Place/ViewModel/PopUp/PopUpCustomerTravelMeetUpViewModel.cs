@@ -870,6 +870,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     if (_u.wRecordCount > 0) {
                         MDContactNotesData = _u.wLst.FirstOrDefault();
                         AuthIdentityKey = MDContactNotesData.wAuthIdentity;
+                        MeetUpAgentTypeKey = MDContactNotesData.wMDAgentType;
                     }
                     LoadMDContactNotesDtl(new GetMDContactNotesDtlLstRt {
 
@@ -1016,6 +1017,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 _model.wOnSiteRemark = MDContactNotesData.wOnSiteRemark ?? string.Empty;
                 _model.wTranNo = curGetRollTranInForPlaceByCageV2.wTranNo;
                 _model.wIsValid = pIsValid;
+                _model.wMDAgentType = MeetUpAgentTypeKey;
                 //改為現在SELECT 了 MD 駐場接觸, 就用SAVE 的經手人 放進去,
                 // MD 原跟進接觸 同一樣
                 // 用SAVE 資料的經手人 密碼 去UPDATE
@@ -1042,7 +1044,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 foreach (var item in MeetUpReasonCB.ItemList) {
                     if (item.IsSelected) {
                         MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "Y");
-                    }
+                    } else
+                        MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "N");
                 }
 
                 // 轉介原跟進
@@ -1051,7 +1054,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 foreach (var item in ServiceChoiceCB.ItemList) {
                     if (item.IsSelected) {
                         MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "Y");
-                    }
+                    } else
+                        MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "N");
                 }
                 //本場接觸身份
                 MDContactNotesDtlLst.Where(r => r.wOption == MeetUpAgentTypeKey).ToList().ForEach(r => r.wValue = "Y");
@@ -1060,7 +1064,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 foreach (var item in SwitchedCommCB.ItemList) {
                     if (item.IsSelected) {
                         MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "Y");
-                    }
+                    } else
+                        MDContactNotesDtlLst.Where(r => r.wOption == item.Key).ToList().ForEach(r => r.wValue = "N");
                 }
                 pDtlLst.AddRange(MDContactNotesDtlLst);
             }
@@ -1245,15 +1250,16 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
         private void OnSaveTravelCommand() {
 
+            //原跟進編輯權限
+            //if (MeetUpAgentTypeKey != OrgMeetUpAgentTypeKey)
+            //    Check_ActionCodeProcess("SAVETRAVEL", new ModelBase() {
+            //        //bActionType = ActionType.SAVE
+            //    }, ViewModelCode.PLACEV2TRAVEL);
+            //else
 
-            if (MeetUpAgentTypeKey != OrgMeetUpAgentTypeKey)
-                Check_ActionCodeProcess("SAVETRAVEL", new ModelBase() {
-                    //bActionType = ActionType.SAVE
-                }, ViewModelCode.PLACEV2TRAVEL);
-            else
-                Check_ActionCodeProcess("EDIT", new ModelBase() {
-                    bActionType = ActionType.EDIT
-                }, ViewModelCode.PLACEV2TRAVEL);
+            Check_ActionCodeProcess("EDIT", new ModelBase() {
+                bActionType = ActionType.EDIT
+            }, ViewModelCode.PLACEV2TRAVEL);
 
             //if (string.IsNullOrEmpty(MeetUpAgentTypeKey)) {
             //    ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtMeetUpAgentType);
@@ -1286,17 +1292,21 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 } else {
                     if (!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn) || IsNickNameEnabled == false) {
 
-                        if (IsVaildSaveContact()) {
-                            SaveMDContact(
-                                ((DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > _ValidMTime))
-                                || SelectedMDType == "A") ? 'N' : 'Y');
+                        //if (IsVaildSaveContact()) {
+                        SaveMDContact(
+                            (
+                                (DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > _ValidMTime) &&
+                                (!string.IsNullOrEmpty(ServiceChoiceCB.SelectItemStr) || !string.IsNullOrEmpty(SwitchedCommCB.SelectItemStr))
+
+                            )
+                            || SelectedMDType == "A") ? 'N' : 'Y');
 
 
-                            if (IsNickNameEnabled == true && AgentDtlResult.wNickName != _OrgNickName)
-                                SaveAgentData();
-                        } else {
-                            ShowMessage(DialogType.Error, Lang.txtMsgUpdateUsrInMDUsrLst);
-                        }
+                        if (IsNickNameEnabled == true && AgentDtlResult.wNickName != _OrgNickName)
+                            SaveAgentData();
+                        //  } else {
+                        //      ShowMessage(DialogType.Error, Lang.txtMsgUpdateUsrInMDUsrLst);
+                        // }
                     } else {
                         ShowMessage(DialogType.Error, Lang.global_msgFail);
                     }
