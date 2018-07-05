@@ -199,6 +199,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Columns[11].Width = 5500;
             _ws.Columns[12].Width = 5500;
 
+            if (pShowSubLevel == "N") _ws.Cells["B1"].Value = "[" + Lang.txtMDWinlossData_NoSubLv + "]";
+            if (pLocation == "")
+                _ws.Cells["D1"].Value = "[" + Lang.txtAllRegion + "]";
+            else
+                _ws.Cells["D1"].Value = "[" + Share.Utils.GetLangByKey("txt" + pLocation) + "]";
+
+
+
             //戶口
             #region
             _ws.Cells["B2"].Value = LstMDInfo[0].wAgentCode_Old.ToString() + " " + LstMDInfo[0].wCName.ToString() + " (" + LstMDInfo[0].wNickName.ToString() + ")";
@@ -634,6 +642,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _remark = _remark + item.wURemark == "CIOU" ? "(" + Lang.txtTemp + ") " + Lang.txtMDCIOU + " " + ((item.wCreditAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT)
                                 : Lang.txtTmpAmt + " " + ((item.wCreditAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                 }
+
+                if (item.wIsFirst == "Y") _remark = _remark + " | " + Lang.txtFirst;
 
 
                 _ws.Cells["B" + (CurrRow + 1)].Value = item.wCreditStartDate.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
