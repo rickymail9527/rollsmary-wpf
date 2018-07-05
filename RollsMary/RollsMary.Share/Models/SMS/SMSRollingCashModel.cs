@@ -26,7 +26,7 @@ namespace RollsMary.Share.Models.SMS {
 
         public System.Nullable<System.DateTime> wUpdDt { get; set; }
 
-        public string wAgentCodeIn { get; set; }
+        public string wAgentcodeIn { get; set; }
 
         public string wUsrId { get; set; }
 
@@ -124,7 +124,7 @@ namespace RollsMary.Share.Models.SMS {
                 string _rtnStr = "";
 
                 if (wAgentIdentityList.Count > 0) {
-                    _rtnStr = string.Join("\r\n      ", wAgentIdentityList);
+                    _rtnStr = string.Join("\r\n         ", wAgentIdentityList);
 
                     _rtnStr += " \r\n";
                 }
