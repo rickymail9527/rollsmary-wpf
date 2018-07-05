@@ -18,8 +18,17 @@
       <Column Name="wIntroducer" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetOpsTotalWinLossRollingPeriodCodeInByDate" Method="GetOpsTotalWinLossRollingPeriodCodeInByDate">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="GetOpsTotalWinLossRollingPeriodCodeInByDateResult">
+      <Column Name="wPeriodCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spa.SetProcessOpsTotalWinLossRollingByDateSMS" Method="SetProcessOpsTotalWinLossRollingByDateSMS">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pFxRateXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />

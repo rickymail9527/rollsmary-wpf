@@ -3143,26 +3143,57 @@ namespace RollsMary.Queue.Infos {
                         pDateParam.wThisMonthStartDateTime = _settlePeriod.wStartDateTime ?? DateTime.Now;
                         pDateParam.wThisMonthEndDateTime = _settlePeriod.wEndDateTime ?? DateTime.Now;
 
-                        List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
-                        //mSysTable
-                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_URL" });
-                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" });
+                        //取Period &  匯率
+                        List<OpsTotalWinLossRollingDateParamModel> _setParamListPeriod = new List<OpsTotalWinLossRollingDateParamModel>();
+                        _setParamListPeriod.Add(pDateParam);
+                        XElement pXMLPeriod = null;
+                        string _pXMLStrPeriod = Transform.ToXML<OpsTotalWinLossRollingDateParamModel>(_setParamListPeriod).InnerXml;
+                        pXMLPeriod = XElement.Parse(_pXMLStrPeriod);
+
+                        List<GetOpsTotalWinLossRollingPeriodCodeInByDateResult> __rtnPeriodCodeInList = _dc.GetOpsTotalWinLossRollingPeriodCodeInByDate(pXMLPeriod, ref _rtnCode, ref _msg).ToList();
+                        if (AcsUtils.IsOutputMessageOK(_msg, _rtnCode)) {
 
 
-                        Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt();
-                        _valueRt.pOpTableKeyList = _keyList.ToArray();
+                            List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
+                            //mSysTable
+                            _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_URL" });
+                            _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" });
 
-                        List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _valueList = _os.OP_GetValue_GetSMSOperateTableHis(_valueRt, ref _msg).ToList();
-                        if (_msg == "OK") {
-                            pDateParam.wOpsManSMSUrl = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_URL" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
-                            pDateParam.wOpsManSMSGroupID = _valueList.Where(s => s.wKey == "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+                            if (__rtnPeriodCodeInList != null && __rtnPeriodCodeInList.Count() > 0) {
+                                foreach (var item in __rtnPeriodCodeInList) {
+                                    _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mCurrencyPeriod", wKey = item.wPeriodCodeIn });
+                                }
 
-                            List<OpsTotalWinLossRollingDateParamModel> _setParamList = new List<OpsTotalWinLossRollingDateParamModel>();
-                            _setParamList.Add(pDateParam);
-                            XElement pXML = null;
-                            string _pXMLStr = Transform.ToXML<OpsTotalWinLossRollingDateParamModel>(_setParamList).InnerXml;
-                            pXML = XElement.Parse(_pXMLStr);
-                            _dc.SetProcessOpsTotalWinLossRollingByDateSMS(pXML, ref _rtnCode, ref _msg);
+                            }
+
+                            Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt();
+                            _valueRt.pOpTableKeyList = _keyList.ToArray();
+
+                            List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _valueList = _os.OP_GetValue_GetSMSOperateTableHis(_valueRt, ref _msg).ToList();
+                            if (_msg == "OK") {
+                                pDateParam.wOpsManSMSUrl = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_URL" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+                                pDateParam.wOpsManSMSGroupID = _valueList.Where(s => s.wKey == "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+
+                                List<OpsCurrencyPeriodParamModel> _rateList = new List<OpsCurrencyPeriodParamModel>();
+                                List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _rtnRateLst = _valueList.Where(s => s.wTableName == "mCurrencyPeriod").ToList();
+                                foreach (var item in _rtnRateLst) {
+                                    decimal _rate = 0;
+                                    decimal.TryParse(item.wValueThird, out _rate);
+                                    _rateList.Add(new OpsCurrencyPeriodParamModel() { wPeriodCodeIn = item.wKey, wYearMth = item.wValueFirst, wCurrCode = item.wValueSecond, wFxRate = _rate });
+                                }
+                                List<OpsTotalWinLossRollingDateParamModel> _setParamList = new List<OpsTotalWinLossRollingDateParamModel>();
+                                _setParamList.Add(pDateParam);
+                                XElement pXML = null;
+                                string _pXMLStr = Transform.ToXML<OpsTotalWinLossRollingDateParamModel>(_setParamList).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+
+                                XElement _pRateXML = null;
+                                string _pRateXMLStr = Transform.ToXML<OpsCurrencyPeriodParamModel>(_rateList).InnerXml;
+                                _pRateXML = XElement.Parse(_pRateXMLStr);
+                                _dc.SetProcessOpsTotalWinLossRollingByDateSMS(pXML, _pRateXML, ref _rtnCode, ref _msg);
+                            } else {
+                                throw new Exception(_msg);
+                            }
                         } else {
                             throw new Exception(_msg);
                         }
