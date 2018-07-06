@@ -5070,5 +5070,68 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return _rtn;
         }
+
+
+        public NameValueCollection ValCollect {
+            get {
+                return __valCollect;
+            }
+            set {
+                __valCollect = value;
+            }
+        }
+
+        [HttpPost]
+        public AgentWinLossLstV3 GetRptMDWinLossInfoV3(string pData) {
+            AgentWinLossLstV3 _rtn = new AgentWinLossLstV3();
+
+            bool _isValid = true;
+            try {
+                SUN_GetAgentMDWinLossRt _rt = JsonConvert.DeserializeObject<SUN_GetAgentMDWinLossRt>(pData);
+                //Checking parameters
+                if (_rt != null) {
+                    if (String.IsNullOrEmpty(_rt.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rt.showsublevel)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: showsublevel; ";
+                        _isValid = false;
+                    }
+                    if (!string.IsNullOrEmpty(_rt.agent_codein)) {
+                        List<GetAgentByCodeInResult> _agentInfo = _dc_api.GetAgentByCodeIn(_rt.agent_codein).ToList();
+                        if (_agentInfo.Count == 0) {
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Agent Not Found;";
+                            _isValid = false;
+                        }
+                    }
+                }
+
+                if (_isValid) {
+                    ValCollect["pAgentCodeIn"] = _rt.agent_codein;
+                    ValCollect["pShowSubLevel"] = _rt.showsublevel;
+                    _rtn.wImage = new Data.Infos.Report.OtherReport.ExRptMDWinLossV3(ValCollect, "JPG").ExportExcelReport();
+
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+
+
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+
+            return _rtn;
+
+
+
+        }
     }
 }

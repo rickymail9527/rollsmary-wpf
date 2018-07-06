@@ -297,12 +297,20 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <uc:UcAgentLabelView Margin="5" DataContext="{Binding UcAgentLabelVM}" />
+                    <uc:UcAgentLabelView
+                        Grid.Row="0"
+                        Margin="5"
+                        DataContext="{Binding UcAgentLabelVM}" />
                     <uc:UcAgentCreditLabelView
                         Grid.Row="1"
                         Margin="5"
                         DataContext="{Binding UcAgentCreditLabelVM}" />
+                    <uc:UcAgentLabelView
+                        Grid.Row="2"
+                        Margin="5"
+                        DataContext="{Binding UcAgentLabel_MDRecoverVM}" />
                 </Grid>
                 <!--  未設密碼  -->
                 <!--

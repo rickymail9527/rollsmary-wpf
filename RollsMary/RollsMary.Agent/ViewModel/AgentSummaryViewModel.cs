@@ -60,6 +60,11 @@ namespace RollsMary.Agent.ViewModel {
                 __UcAgentLabelVM = null;
             }
 
+            if (__UcAgentLabel_MDRecoverVM != null) {
+                __UcAgentLabel_MDRecoverVM.Cleanup();
+                __UcAgentLabel_MDRecoverVM = null;
+            }
+
             if (__ucAgentIDVM != null) {
                 __ucAgentIDVM.Cleanup();
                 __ucAgentIDVM = null;
@@ -741,6 +746,17 @@ namespace RollsMary.Agent.ViewModel {
                     __UcAgentLabelVM = new UcAgentLabelViewModel();
                 }
                 return __UcAgentLabelVM;
+            }
+        }
+
+        private UcAgentLabelViewModel __UcAgentLabel_MDRecoverVM;
+
+        public UcAgentLabelViewModel UcAgentLabel_MDRecoverVM {
+            get {
+                if (__UcAgentLabel_MDRecoverVM == null) {
+                    __UcAgentLabel_MDRecoverVM = new UcAgentLabelViewModel();
+                }
+                return __UcAgentLabel_MDRecoverVM;
             }
         }
 
@@ -2246,6 +2262,9 @@ namespace RollsMary.Agent.ViewModel {
                     UcAgentLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
                     UcAgentCreditLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
 
+					UcAgentLabel_MDRecoverVM.wType = "AGENTSUMMARY_MD";
+                	UcAgentLabel_MDRecoverVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+				
                     Load_AgentRemark();
                     PopUpAgentRemark(GetAgentSummaryRt.pAgentCodeIn);
 

@@ -3040,8 +3040,8 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-		
-		public GetSMSAccountStructureResult GetSMSAccountStructure(string pAgentCodeIn) {
+
+        public GetSMSAccountStructureResult GetSMSAccountStructure(string pAgentCodeIn) {
             GetSMSAccountStructureResult _rtn = new GetSMSAccountStructureResult();
 
             try {
@@ -3117,6 +3117,20 @@ namespace RollsMary.Queue.Infos {
                 Data.AcsUtils.WriteEvtLog("SetOperateTableHisSMS_Error", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public GetSMSMDAgentFollowMovementDtlResult GetSMSMDAgentFollowMovementDtl(long RowID) {
+            GetSMSMDAgentFollowMovementDtlResult _rtn = new GetSMSMDAgentFollowMovementDtlResult();
+
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtn = _dc.GetSMSMDAgentFollowMovementDtl(RowID).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
         }
     }
 }

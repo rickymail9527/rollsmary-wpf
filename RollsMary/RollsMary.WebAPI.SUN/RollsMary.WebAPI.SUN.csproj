@@ -115,6 +115,7 @@
       <LastGenOutput>SUN.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="ExcelTemplate\RptMDWinLossFormV3.xlsx" />
     <Content Include="DataContext\SUNVIP.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>SUNVIP.designer.cs</LastGenOutput>
