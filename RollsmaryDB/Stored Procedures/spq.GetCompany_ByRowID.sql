@@ -1,0 +1,26 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [spq].[GetCompany_ByRowID] 
+(
+	@pRowID Bigint
+)
+AS
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
+
+	SELECT c.RowID, c.wCompNo, c.wCName, c.wEName, c.wShortName, c.wSortSeq, c.wCurrCode, c.wLocation, c.wStatus, c.wTerminateDate, c.wCageCount, c.wDrinkGrp, 
+           c.wMapCompNo, c.wMain, c.wUpdBy, c.wUpdDt, c.wLastUpDt, c.wLastDownDt, c.wLastDownRowID, c.wUserGrp, c.wSmsStaff, c.wRoomId, c.wTel, c.wNotForRolling, 
+           c.wHavePlaceStaff, c.wSmsStaffCage, c.wEmail, c.wCurrCodeAvailable, country.wCName AS wLocationCName, curr.wCName AS wCurrCodeCName, 
+           p.wCName AS wUpdCName, p.wName AS wUpdEName, c.wHaveStaff, c.wRollingSeq, c.wLocationCode, c.wLocationGrp, c.wTimeZoneId, c.wEmailMemberDept
+		FROM dbo.mCompany AS c LEFT OUTER JOIN
+			 dbo.mCountry AS country ON c.wLocation = country.wCountryCode LEFT OUTER JOIN
+			 dbo.mCurrency AS curr ON c.wCurrCode = curr.wCurrCode LEFT OUTER JOIN
+			 dbo.mUsr AS p ON p.RowID = c.wUpdBy
+		WHERE c.RowID = @pRowID;
+END
+
+GO

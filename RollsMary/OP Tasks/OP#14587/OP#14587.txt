@@ -1,0 +1,16 @@
+SP:
+spq.GetTelebetTranDtl
+spq.GetTelebetTranDtl_ByGuid
+spq.GetTelebetTranDtl_ByRowID
+spq.GetTelebetTranDtlLst_ByRowID
+spq.GetTelebetTranDtlLst_Telebet
+spa.SetProcessTelebetTran
+spa.SetTelebetExchange
+spa.SetTelebetFundOut
+spa.SetTelebetTranDtl
+
+view:
+[arch].[vwTelebetTranDtl]
+
+Table:
+Select * from mFlowSet where RowID in (84,94,148,83,95,149)

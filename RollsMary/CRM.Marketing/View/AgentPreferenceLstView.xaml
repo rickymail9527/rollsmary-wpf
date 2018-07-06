@@ -1,0 +1,364 @@
+﻿<local:BaseCore
+    x:Class="CRM.Marketing.View.AgentPreferenceLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:helper="clr-namespace:CRM.Marketing.MarketingService"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+                <Style x:Key="RadioButtonStyle" TargetType="TextBlock">
+                    <Setter Property="FontSize" Value="16" />
+                    <Setter Property="TextAlignment" Value="Right" />
+                    <Setter Property="HorizontalAlignment" Value="Center" />
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                    <Setter Property="TextWrapping" Value="Wrap" />
+                    <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                </Style>
+                <Style
+                    x:Key="TabHeaderStyle"
+                    BasedOn="{StaticResource LabelStyle}"
+                    TargetType="TextBlock">
+                    <Setter Property="FontSize" Value="20" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                </Style>
+                <convert:CRMStringYOrNToBoolConverter x:Key="CRMStringYOrNToBoolConverter" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+
+        <!--  Page Title Name  -->
+        <TextBlock
+            Margin="0,5"
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{x:Static lang:Lang.typeCRM_AgentPreferenceLST_Core}" />
+
+        <StackPanel DockPanel.Dock="Top">
+            <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
+        </StackPanel>
+
+        <StackPanel
+            Margin="60,5"
+            DockPanel.Dock="Top"
+            Orientation="Horizontal">
+            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentPerson}" />
+            <ComboBox
+                x:Name="cbAgentPerson"
+                Width="200"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                DisplayMemberPath="Title"
+                ItemsSource="{Binding AgentPersonLst}"
+                SelectedValue="{Binding AgentPerson, Mode=TwoWay}"
+                SelectedValuePath="Key">
+                <ComboBox.ItemContainerStyle>
+                    <Style TargetType="{x:Type ComboBoxItem}">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Width="200" Text="{Binding Title}" />
+                                        <TextBlock Width="150" Text="{Binding wDescr}" />
+                                    </StackPanel>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ComboBox.ItemContainerStyle>
+            </ComboBox>
+        </StackPanel>
+
+        <AdornerDecorator>
+            <DockPanel Margin="0,30,0,0">
+                <TabControl
+                    Name="tabControl"
+                    ItemsSource="{Binding TabControlLst}"
+                    TabStripPlacement="Top">
+
+                    <!--  Handle Tab Item Header  -->
+                    <TabControl.Resources>
+                        <Style TargetType="TabItem">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type TabItem}">
+                                        <Border
+                                            Name="tabBorder"
+                                            Background="#FFFFFF"
+                                            BorderBrush="#008CFF"
+                                            CornerRadius="4,4,0,0">
+                                            <ContentPresenter x:Name="ContentSite" Margin="5">
+                                                <ContentPresenter.Content>
+                                                    <StackPanel DataContext="{Binding Element}">
+                                                        <TextBlock
+                                                            x:Name="tabItemLabel"
+                                                            Style="{StaticResource TabHeaderStyle}"
+                                                            Text="{Binding wPreferenceCName}"
+                                                            TextAlignment="Center" />
+                                                    </StackPanel>
+                                                </ContentPresenter.Content>
+                                                <ContentPresenter.LayoutTransform>
+                                                    <RotateTransform Angle="360" />
+                                                </ContentPresenter.LayoutTransform>
+                                            </ContentPresenter>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="tabBorder" Property="Background" Value="#008CFF" />
+                                                <Setter TargetName="tabItemLabel" Property="Foreground" Value="#FFFFFF" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </TabControl.Resources>
+
+                    <!--  Handle different controls in Tab content  -->
+                    <TabControl.ContentTemplate>
+                        <DataTemplate>
+                            <Border
+                                Name="tabBorder"
+                                Background="#FFFFFF"
+                                BorderBrush="{StaticResource LowlightBrush}"
+                                BorderThickness="1">
+                                <ScrollViewer
+                                    x:Name="ScrollViewer"
+                                    CanContentScroll="True"
+                                    HorizontalScrollBarVisibility="Disabled"
+                                    VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl Name="TabContentFrame" ItemsSource="{Binding ContentLst}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel>
+
+                                                    <!--  Topic Template  -->
+                                                    <TextBlock
+                                                        Margin="3"
+                                                        Style="{StaticResource TextStyle_Header_Sub}"
+                                                        Text="{Binding Element.wPreferenceCName}" />
+
+                                                    <!--  Handle controls under topic  -->
+                                                    <ItemsControl
+                                                        Name="TabContentUnderFrame"
+                                                        Padding="50,0,0,0"
+                                                        ItemsSource="{Binding ContentLst}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <ContentControl
+                                                                    x:Name="TabControlContent"
+                                                                    Margin="5,10"
+                                                                    Content="{Binding Element}">
+                                                                    <ContentControl.Resources>
+                                                                        <!--  Default Template  -->
+                                                                        <DataTemplate x:Key="DefaultTemplate" />
+
+                                                                        <!--  TextBox Template  -->
+                                                                        <DataTemplate x:Key="TextBoxTemplate">
+                                                                            <StackPanel
+                                                                                HorizontalAlignment="Left"
+                                                                                VerticalAlignment="Bottom"
+                                                                                Orientation="Horizontal">
+                                                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding wPreferenceCName}" />
+                                                                                <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding DataContext.ElementValue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ContentControl}, Mode=TwoWay}" />
+                                                                            </StackPanel>
+                                                                        </DataTemplate>
+
+                                                                        <!--  CheckBox Template  -->
+                                                                        <DataTemplate x:Key="CheckBoxTemplate">
+                                                                            <StackPanel Orientation="Horizontal">
+                                                                                <Grid>
+                                                                                    <Grid.ColumnDefinitions>
+                                                                                        <ColumnDefinition Width="Auto" />
+                                                                                        <ColumnDefinition Width="*" />
+                                                                                    </Grid.ColumnDefinitions>
+                                                                                    <TextBlock
+                                                                                        Grid.Column="0"
+                                                                                        HorizontalAlignment="Center"
+                                                                                        VerticalAlignment="Top"
+                                                                                        Style="{StaticResource LabelStyle}"
+                                                                                        Text="{Binding wPreferenceCName}" />
+                                                                                    <ListBox Grid.Column="1" ItemsSource="{Binding DataContext.ContentLst, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ContentControl}}">
+                                                                                        <ListBox.Resources>
+                                                                                            <Style TargetType="{x:Type ListBoxItem}">
+                                                                                                <Setter Property="Template">
+                                                                                                    <Setter.Value>
+                                                                                                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                                                                            <ContentPresenter x:Name="ListBoxContentForCheckBox" Content="{Binding Element}">
+                                                                                                                <ContentPresenter.Resources>
+                                                                                                                    <!--  General Check Box Template  -->
+                                                                                                                    <DataTemplate x:Key="GeneralCheckBoxTemplate">
+                                                                                                                        <StackPanel>
+                                                                                                                            <CheckBox
+                                                                                                                                x:Name="GeneralCheckBoxItem"
+                                                                                                                                Width="165"
+                                                                                                                                Margin="5,0"
+                                                                                                                                Content="{Binding wPreferenceCName}"
+                                                                                                                                IsChecked="{Binding DataContext.ElementValue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ContentControl}, Converter={StaticResource CRMStringYOrNToBoolConverter}, ConverterParameter='GeneralCheckBoxItem', Mode=TwoWay}"
+                                                                                                                                Style="{StaticResource CheckBoxTextStyle}" />
+                                                                                                                        </StackPanel>
+                                                                                                                    </DataTemplate>
+
+                                                                                                                    <!--  General Check Box Template  -->
+                                                                                                                    <DataTemplate x:Key="CheckBoxwithTextBlockTemplate">
+                                                                                                                        <StackPanel>
+                                                                                                                            <CheckBox
+                                                                                                                                x:Name="CheckBoxwithTextBlockItem"
+                                                                                                                                Width="165"
+                                                                                                                                Margin="5,0"
+                                                                                                                                IsChecked="{Binding DataContext.ElementValue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ContentControl}, Converter={StaticResource CRMStringYOrNToBoolConverter}, ConverterParameter='CheckBoxwithTextBlockTemplate', Mode=TwoWay}"
+                                                                                                                                Style="{StaticResource CheckBoxTextStyle}">
+                                                                                                                                <CheckBox.Content>
+                                                                                                                                    <DockPanel>
+                                                                                                                                        <TextBlock Style="{StaticResource RadioButtonStyle}" Text="{Binding wPreferenceCName}" />
+                                                                                                                                        <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding DataContext.ElementValue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ContentControl, AncestorLevel=2}, Mode=TwoWay}" />
+                                                                                                                                    </DockPanel>
+                                                                                                                                </CheckBox.Content>
+                                                                                                                            </CheckBox>
+                                                                                                                        </StackPanel>
+                                                                                                                    </DataTemplate>
+                                                                                                                </ContentPresenter.Resources>
+                                                                                                                <ContentPresenter.ContentTemplateSelector>
+                                                                                                                    <helper:GetCheckBoxOrRadioButtonTemplate />
+                                                                                                                </ContentPresenter.ContentTemplateSelector>
+                                                                                                            </ContentPresenter>
+                                                                                                        </ControlTemplate>
+                                                                                                    </Setter.Value>
+                                                                                                </Setter>
+                                                                                            </Style>
+                                                                                        </ListBox.Resources>
+                                                                                        <ListBox.ItemsPanel>
+                                                                                            <ItemsPanelTemplate>
+                                                                                                <UniformGrid Columns="4" />
+                                                                                            </ItemsPanelTemplate>
+                                                                                        </ListBox.ItemsPanel>
+                                                                                    </ListBox>
+                                                                                </Grid>
+                                                                            </StackPanel>
+                                                                        </DataTemplate>
+
+                                                                        <!--  RadioButton Template  -->
+                                                                        <DataTemplate x:Key="RadioButtonTemplate">
+                                                                            <StackPanel Orientation="Horizontal">
+                                                                                <Grid>
+                                                                                    <Grid.ColumnDefinitions>
+                                                                                        <ColumnDefinition Width="Auto" />
+                                                                                        <ColumnDefinition Width="*" />
+                                                                                    </Grid.ColumnDefinitions>
+                                                                                    <TextBlock
+                                                                                        Name="RadioButtonGroupName"
+                                                                                        Grid.Column="0"
+                                                                                        HorizontalAlignment="Center"
+                                                                                        VerticalAlignment="Top"
+                                                                                        Style="{StaticResource LabelStyle}"
+                                                                                        Text="{Binding wPreferenceCName}" />
+                                                                                    <ListBox Grid.Column="1" ItemsSource="{Binding DataContext.ContentLst, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ContentControl}}">
+                                                                                        <ListBox.Resources>
+                                                                                            <Style TargetType="{x:Type ListBoxItem}">
+                                                                                                <Setter Property="Template">
+                                                                                                    <Setter.Value>
+                                                                                                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                                                                            <ContentPresenter x:Name="ListBoxContentForRadioButton" Content="{Binding Element}">
+                                                                                                                <ContentPresenter.Resources>
+                                                                                                                    <!--  General Radio Button Template  -->
+                                                                                                                    <DataTemplate x:Key="GeneralRadioButtonTemplate">
+                                                                                                                        <StackPanel
+                                                                                                                            Width="165"
+                                                                                                                            HorizontalAlignment="Left"
+                                                                                                                            VerticalAlignment="Center">
+                                                                                                                            <RadioButton
+                                                                                                                                Name="GeneralRadioButtonItem"
+                                                                                                                                Margin="5,0"
+                                                                                                                                GroupName="{Binding DataContext.Element.wPreferenceCd, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ContentControl, AncestorLevel=3}}"
+                                                                                                                                IsChecked="{Binding DataContext.ElementValue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ContentControl}, Converter={StaticResource CRMStringYOrNToBoolConverter}, ConverterParameter='GeneralRadioButtonItem', Mode=TwoWay}">
+                                                                                                                                <RadioButton.Content>
+                                                                                                                                    <DockPanel>
+                                                                                                                                        <TextBlock Style="{StaticResource RadioButtonStyle}" Text="{Binding wPreferenceCName}" />
+                                                                                                                                    </DockPanel>
+                                                                                                                                </RadioButton.Content>
+                                                                                                                            </RadioButton>
+                                                                                                                        </StackPanel>
+                                                                                                                    </DataTemplate>
+
+                                                                                                                    <!--  Radio Button with TextBlock Template  -->
+                                                                                                                    <DataTemplate x:Key="RadioButtonwithTextBlockTemplate">
+                                                                                                                        <StackPanel
+                                                                                                                            Width="165"
+                                                                                                                            HorizontalAlignment="Left"
+                                                                                                                            VerticalAlignment="Center">
+                                                                                                                            <RadioButton
+                                                                                                                                Name="RadioButtonwithTextBlockItem"
+                                                                                                                                Margin="5,0"
+                                                                                                                                GroupName="{Binding DataContext.Element.wPreferenceCName, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ContentControl, AncestorLevel=3}}"
+                                                                                                                                IsChecked="{Binding DataContext.ElementValue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ContentControl}, Converter={StaticResource CRMStringYOrNToBoolConverter}, ConverterParameter='RadioButtonwithTextBlockItem'}">
+                                                                                                                                <RadioButton.Content>
+                                                                                                                                    <DockPanel>
+                                                                                                                                        <TextBlock Style="{StaticResource RadioButtonStyle}" Text="{Binding wPreferenceCName}" />
+                                                                                                                                        <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding DataContext.ElementValue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ContentControl, AncestorLevel=2}, Mode=TwoWay}" />
+                                                                                                                                    </DockPanel>
+                                                                                                                                </RadioButton.Content>
+                                                                                                                            </RadioButton>
+                                                                                                                        </StackPanel>
+                                                                                                                    </DataTemplate>
+                                                                                                                </ContentPresenter.Resources>
+                                                                                                                <ContentPresenter.ContentTemplateSelector>
+                                                                                                                    <helper:GetCheckBoxOrRadioButtonTemplate />
+                                                                                                                </ContentPresenter.ContentTemplateSelector>
+                                                                                                            </ContentPresenter>
+                                                                                                        </ControlTemplate>
+                                                                                                    </Setter.Value>
+                                                                                                </Setter>
+                                                                                            </Style>
+                                                                                        </ListBox.Resources>
+                                                                                        <ListBox.ItemsPanel>
+                                                                                            <ItemsPanelTemplate>
+                                                                                                <UniformGrid Columns="4" />
+                                                                                            </ItemsPanelTemplate>
+                                                                                        </ListBox.ItemsPanel>
+                                                                                    </ListBox>
+                                                                                </Grid>
+                                                                            </StackPanel>
+                                                                        </DataTemplate>
+                                                                    </ContentControl.Resources>
+
+                                                                    <!--  Determine which control should be used.  -->
+                                                                    <ContentControl.ContentTemplateSelector>
+                                                                        <helper:GetTabControlElementsTemplate />
+                                                                    </ContentControl.ContentTemplateSelector>
+                                                                </ContentControl>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <WrapPanel
+                                                                    MaxWidth="1200"
+                                                                    HorizontalAlignment="Left"
+                                                                    VerticalAlignment="Top" />
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Border>
+                        </DataTemplate>
+                    </TabControl.ContentTemplate>
+                </TabControl>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>	

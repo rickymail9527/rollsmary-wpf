@@ -1,0 +1,217 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.Popup.PopupIVRView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:helper="clr-namespace:RollsMary.Share.Helper;assembly=RollsMary.Share"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+        xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
+        mc:Ignorable="d ignore">
+
+    <StackPanel>
+        <StackPanel.Resources>
+            <converter:HideMismatchedStrConverter x:Key="HideMismatchedStrConverter" />
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <converter:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+        </StackPanel.Resources>
+        <DockPanel>
+            <StackPanel Visibility="{Binding VisByPass}" DockPanel.Dock="Top">
+                <Button Content="{x:Static lang:Lang.btnTempByPassAgentAuth}" HorizontalAlignment="Stretch" Margin="0,0,0,5" Command="{Binding ByPassCommand}" />
+            </StackPanel>
+
+            <StackPanel DockPanel.Dock="Left">
+                <StackPanel Visibility="{Binding VisLivePWD}" Margin="0,0,0,5" Width="auto">
+                    <TextBlock Text="{x:Static lang:Lang.txtLivePasswordInput}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="{x:Static lang:Lang.wIVRPwd}" Style="{StaticResource LabelStyle}" />
+                        <PasswordBox x:Name="tbIVRPwd"
+                             helper:PasswordBoxAssistant.BindPassword="true"
+                             helper:PasswordBoxAssistant.BoundPassword="{Binding IVRPwd}"
+                             MaxLength="10" Style="{StaticResource PwdBoxStyle}" />
+                        <Button  Content="{Binding StartRemoteInputIVRPwdStr}" MinWidth="100"  Margin="5,0,0,0" Command="{Binding RemoteInputCommand}" CommandParameter="IVRPWD" />
+                    </StackPanel>
+                    <StackPanel  Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding VisResetPWD}">
+                        <TextBlock Text="{x:Static lang:Lang.wNewPwd}"  Style="{StaticResource LabelStyle}" />
+                        <PasswordBox x:Name="tbNewPwd"
+                             helper:PasswordBoxAssistant.BindPassword="true"
+                             helper:PasswordBoxAssistant.BoundPassword="{Binding NewPwd}"
+                             MaxLength="10" Style="{StaticResource PwdBoxStyle}" />
+                        <Button Content="{Binding StartRemoteInputNewPwdStr}" MinWidth="100" Margin="5,0,0,0"  Command="{Binding RemoteInputCommand}" CommandParameter="NEWPWD" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding VisResetPWD}">
+                        <TextBlock Text="{x:Static lang:Lang.wConfPwd}" Style="{StaticResource LabelStyle}" />
+                        <PasswordBox x:Name="tbConfPwd"
+                             helper:PasswordBoxAssistant.BindPassword="true"
+                             helper:PasswordBoxAssistant.BoundPassword="{Binding ConfPwd}"
+                             MaxLength="10" Style="{StaticResource PwdBoxStyle}" />
+                        <Button Content="{Binding StartRemoteInputConfPwdStr}" MinWidth="100" Margin="5,0,0,0"  Command="{Binding RemoteInputCommand}" CommandParameter="CONFPWD" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="216,0,0,0">
+                        <Button Content="{x:Static lang:Lang.global_txtAskConfirm}" Command="{Binding SubmitPWDCommand}">
+                            <Button.CommandParameter>
+                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                    <Binding ElementName="tbIVRPwd" />
+                                    <Binding ElementName="tbNewPwd" />
+                                    <Binding ElementName="tbConfPwd" />
+                                </MultiBinding>
+                            </Button.CommandParameter>
+                        </Button>
+                        <Button Content="{x:Static lang:Lang.global_btnCancel}" Command="{Binding CancelCommand}" Margin="5,0,0,0" />
+                        <Button Content="{x:Static lang:Lang.btnCancelLivePassword}" Command="{Binding ChangeMethodCommand}" CommandParameter="TEL" Margin="5,0,0,0"
+                        Visibility="{Binding IsIVRQueue, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}" />
+                        <Button Content="{x:Static lang:Lang.btnCancelLivePassword}" Command="{Binding ChangeMethodQueueCommand}" CommandParameter="TEL" Margin="5,0,0,0"
+                        Visibility="{Binding IsIVRQueue, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
+                        <Button Content="{x:Static lang:Lang.btnCancelLivePassword}" Command="{Binding SwitchCiscoLiveCommand}" CommandParameter="TEL" Margin="5,0,0,0"
+                        Visibility="{Binding AllowCiscoIVR, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
+                        <Button Content="{Binding AppAuthBtnStr}" IsEnabled="{Binding AllowAppIVRAction}" Command="{Binding AppAuthCommand}" Margin="5,0,0,0" Visibility="{Binding IsAppAuthEnable}" />
+                        <Button Content="{Binding Ipad3BOAuthBtnStr}" IsEnabled="{Binding AllowAppIVRAction}" Command="{Binding Ipad3BOAuthCommand}" Margin="5,0,0,0" Visibility="{Binding IsIpad3BOAuthEnable}" />
+                        <Button Content="{x:Static lang:Lang.btnAPPIPAD3BOAuth}" IsEnabled="{Binding AllowAppIVRAction}" Command="{Binding AppIpad3BOAuthCommand}" Margin="5,0,0,0" Visibility="{Binding IsAppiPadAuthEnable}" />
+                        <Button Content="{x:Static lang:Lang.btnVIP3BOAuth}" IsEnabled="{Binding AllowAppIVRAction}" Command="{Binding VIP3BOAuthCommand}" Margin="5,0,0,0" Visibility="{Binding IsVIP3BOAuthEnable}" />
+                        <Button Content="{x:Static lang:Lang.txtAppIVRHistory}" IsEnabled="{Binding IsEnableEdit}" Command="{Binding ShowAppIVRProcessHistoryCommand}" Margin="5,0,0,0"  Visibility="{Binding IsAppAuthEnable}" />
+                        <Button Content="{x:Static lang:Lang.typeIVRACTIONVERIFYREQUEST_Core}" Command="{Binding IVRActionVerifyRequestCommand}" Margin="5,0,0,0"  Visibility="{Binding IsIVRActionVerifyRequestEnable}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5"  Visibility="{Binding VisIVR}">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding AllowCiscoIVR, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}">
+                        <TextBlock Text="{x:Static lang:Lang.wExt}"  Style="{StaticResource LabelStyle}" />
+                        <TextBox Text="{Binding wExt}" Style="{StaticResource TextBoxStyle}" IsEnabled="{Binding IsEdit}" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="{x:Static lang:Lang.txtPreferLang}" Style="{StaticResource LabelStyle}" />
+                        <ComboBox DisplayMemberPath="Title" SelectedValuePath="Key" SelectedValue="{Binding wIVRLang}" IsEnabled="{Binding IsEdit}" ItemsSource="{x:Static opt:AgentLangLst.Options}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,5">
+                        <Button Margin="5,0,0,0" IsEnabled="{Binding IsEnableEdit}" Command="{Binding EditCommand}">
+                            <Image Source="/RollsMary.Share;Component/Resources/images/icoEdit_small.png" Width="15" />
+                        </Button>
+                        <Button Content="{x:Static lang:Lang.global_txtAskConfirm}" Margin="5,0,0,0" IsEnabled="{Binding IsEdit}" Command="{Binding SubmitEditCommand}"
+                        Visibility="{Binding IsIVRQueue, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}" />
+                        <Button Content="{x:Static lang:Lang.global_txtAskConfirm}" Margin="5,0,0,0" IsEnabled="{Binding IsEdit}" Command="{Binding SubmitEditQueueCommand}"
+                        Visibility="{Binding IsIVRQueue, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
+                        <Button Content="{x:Static lang:Lang.global_txtAskConfirm}" Margin="5,0,0,0" IsEnabled="{Binding IsEdit}" Command="{Binding EditTelExtOutCommand}"
+                        Visibility="{Binding AllowCiscoIVR, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
+                        <Button Content="{x:Static lang:Lang.global_btnCancel}" Margin="5,0,0,0" Command="{Binding CancelCommand}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,5">
+                        <TextBlock Text="{Binding txtInfo}" VerticalAlignment="Center" Width="140" />
+                        <TextBlock Text="{Binding CiscoCurrTelExt}" VerticalAlignment="Center" Width="65" Margin="5,0,0,0" />
+                        <Button Content="{x:Static lang:Lang.btnCheckIVRAuth}" IsEnabled="{Binding IsEnableEdit}" Command="{Binding CheckTelPWDCommand}" Margin="0,0,0,0"
+                        Visibility="{Binding IsIVRQueue, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}" />
+                        <Button Content="{x:Static lang:Lang.btnCheckIVRAuth}" IsEnabled="{Binding IsEnableEdit}" Command="{Binding CheckTelPWDQueueCommand}" Margin="5,0,0,0"
+                        Visibility="{Binding IsIVRQueue, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
+                        <Button Content="{x:Static lang:Lang.btnShowIVRResult}" IsEnabled="{Binding IsEnableEdit}" Command="{Binding ShowIVRResultCommand}" Margin="5,0,0,0"
+                        Visibility="{Binding IsIVRQueue, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
+                        <Button Content="{x:Static lang:Lang.btnShowIVRResult}" IsEnabled="{Binding IsEnableEdit}" Command="{Binding ShowCiscoProcessHistoryCommand}" Margin="5,0,0,0"
+                        Visibility="{Binding AllowCiscoIVR, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
+                        <Button Content="{x:Static lang:Lang.txtAppIVRHistory}" IsEnabled="{Binding IsEnableEdit}" Command="{Binding ShowAppIVRProcessHistoryCommand}" Margin="5,0,0,0"
+                        Visibility="{Binding IsAppAuthEnable}" />
+                        <Button Content="{x:Static lang:Lang.txtStartIVRProcess}" IsEnabled="{Binding AllowIVRAction}" Command="{Binding PinVerifyCommand}" Margin="5,0,0,0"
+                        Visibility="{Binding AllowCiscoIVRVerify, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
+                        <Button Content="{x:Static lang:Lang.txtStartIVRPINUpdateProcess}" IsEnabled="{Binding AllowIVRAction}" Command="{Binding PinUpdateCommand}" Margin="5,0,0,0"
+                        Visibility="{Binding AllowCiscoIVRPINUpdate, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
+                        <Button Content="{x:Static lang:Lang.txtStartIVRPINResetProcess}" IsEnabled="{Binding AllowIVRAction}" Command="{Binding PinResetCommand}" Margin="5,0,0,0"
+                        Visibility="{Binding AllowCiscoIVRPINReset, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />
+                        <!--<Button Content="{x:Static lang:Lang.global_btnChangeIVRPwd}" IsEnabled="{Binding AllowIVRAction}" Command="{Binding PinResetCommand}" Margin="5,0,0,0"
+                        Visibility="{Binding AllowCiscoIVR, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" />-->
+                        <Button Content="{x:Static lang:Lang.btnCancelTelPassword}" Command="{Binding ChangeMethodCommand}" CommandParameter="LIVE" Margin="5,0,0,0" />
+                        <Button Content="{Binding AppAuthBtnStr}" IsEnabled="{Binding AllowAppIVRAction}" Command="{Binding AppAuthCommand}" Margin="5,0,0,0" Visibility="{Binding IsAppAuthEnable}" />
+                        <Button Content="{Binding Ipad3BOAuthBtnStr}" IsEnabled="{Binding AllowAppIVRAction}" Command="{Binding Ipad3BOAuthCommand}" Margin="5,0,0,0" Visibility="{Binding IsIpad3BOAuthEnable}" />
+                        <Button Content="{x:Static lang:Lang.btnAPPIPAD3BOAuth}" IsEnabled="{Binding AllowAppIVRAction}" Command="{Binding AppIpad3BOAuthCommand}" Margin="5,0,0,0" Visibility="{Binding IsAppiPadAuthEnable}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding CurrentProcessingCiscoInfo}" Visibility="{Binding AllowCiscoIVR, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}" />
+                </StackPanel>
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Right" Width="100">
+                <StackPanel>
+                    <Button Content="{x:Static lang:Lang.btnChangeAgent}" Command="{Binding ChangeAgentCommand}" Margin="5,0,0,0" Visibility="{Binding AllowIVRAction, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    <Button Content="{x:Static lang:Lang.btnRestartIVRProcess}" Background="Red" Foreground="White" Command="{Binding RestartIVRProcessCommand}" Margin="5,3,0,0" Visibility="{Binding AllowRestartIVRAction, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
+
+        <StackPanel Visibility="{Binding VisAuthLst}">
+            <TextBlock Text="{Binding txtCheckIVRAuth}" Foreground="Red" />
+
+            <b:ListViewEx ItemsSource="{Binding IVRAuthPersonData}" SelectedItem="{Binding IVRAuthPerson}" MaxHeight="450" IsEnabled="{Binding StartedDial, Converter={converter:BoolYNConverter IsInverse=True}}">
+                <b:ListViewEx.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="Focusable" Value="{Binding Path=DataContext.AllowIVRAction, Converter={converter:BoolYNConverter IsInverse=True}, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
+                    </Style>
+                </b:ListViewEx.ItemContainerStyle>
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Width="65">
+                                        <Button Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Visibility="{Binding wVisDial}" HorizontalAlignment="Center"                                                
+                                                IsEnabled="{Binding wAllowDial}">
+                                            <Button.Content>
+                                                <StackPanel Orientation="Horizontal" Height="20">
+                                                    <!--<fa:ImageAwesome Icon="Male" Foreground="LightSalmon" />-->
+                                                    <TextBlock Text="{x:Static lang:Lang.txtDial}" Margin="2 0 0 0"/>
+                                                </StackPanel>
+                                            </Button.Content>
+                                        </Button>
+                                        <Button Command="{Binding Path=DataContext.RedialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Visibility="{Binding wVisRedial}" HorizontalAlignment="Center"                                                
+                                                IsEnabled="{Binding wAllowRedial}">
+                                            <Button.Content>
+                                                <StackPanel Orientation="Horizontal" Height="20">
+                                                    <fa:ImageAwesome Icon="ReplyAll" Foreground="LightSalmon" />
+                                                    <TextBlock Text="{x:Static lang:Lang.txtRedial}" Margin="2 0 0 0"/>
+                                                </StackPanel>
+                                            </Button.Content>
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wCName}" DisplayMemberBinding="{Binding wCName}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtAgentType}" DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentTypeOptLst.Options}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.wTel}" DisplayMemberBinding="{Binding wTel}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.wGunterPassword}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding wHasIVRPwd , Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False" Visibility="{Binding wGrpSeq, 
+                                        Converter={converter:ComparisonToValueConverter CompareType=Contains, TrueValue={x:Static Visibility.Visible}, FalseValue={x:Static Visibility.Collapsed}, NullEmptyValue={x:Static Visibility.Visible}}, ConverterParameter=1}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wAuStore}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding wAuStore , Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False" Visibility="{Binding wGrpSeq, Converter={converter:ComparisonToValueConverter CompareType=Contains, TrueValue={x:Static Visibility.Visible}, FalseValue={x:Static Visibility.Collapsed}, NullEmptyValue={x:Static Visibility.Visible}}, ConverterParameter=1}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wAuIOU}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding wAuIOU , Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False" Visibility="{Binding wGrpSeq, Converter={converter:ComparisonToValueConverter CompareType=Contains, TrueValue={x:Static Visibility.Visible}, FalseValue={x:Static Visibility.Collapsed}, NullEmptyValue={x:Static Visibility.Visible}}, ConverterParameter=1}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wAuComm}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding wAuComm , Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False" Visibility="{Binding wGrpSeq, Converter={converter:ComparisonToValueConverter CompareType=Contains, TrueValue={x:Static Visibility.Visible}, FalseValue={x:Static Visibility.Collapsed}, NullEmptyValue={x:Static Visibility.Visible}}, ConverterParameter=1}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </StackPanel>
+    </StackPanel>
+</local:BaseCore>

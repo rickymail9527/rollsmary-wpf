@@ -1,0 +1,147 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:tab="clr-namespace:RollsMary.Base.Helpers">
+    <Style BasedOn="{StaticResource {x:Type editors:AutoCompleteTextBox}}" TargetType="{x:Type editors:AutoCompleteTextBox}">
+        <Setter Property="tab:DropdownButtonHelper.IsTabStop" Value="False" />
+    </Style>
+
+    <Style x:Key="AutoCompleteTextBoxStyle" TargetType="{x:Type editors:AutoCompleteTextBox}">
+        <Setter Property="Focusable" Value="True"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="Gray"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="Validation.ErrorTemplate" Value="{x:Null}"/>
+        <Setter Property="tab:DropdownButtonHelper.IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type editors:AutoCompleteTextBox}">
+                    <Border BorderBrush="#FF4D4D4D" BorderThickness="0,0,0,1" Background="{TemplateBinding Background}" CornerRadius="0">
+                        <Grid>
+                            <DockPanel LastChildFill="True">
+                                <ContentPresenter x:Name="PART_Icon" Content="{TemplateBinding Icon}" ContentSource="Icon" Visibility="{TemplateBinding IconVisibility}"/>
+                                <Grid x:Name="Textbox_Container">
+                                    <TextBlock x:Name="PART_Watermark" Foreground="Gray" Focusable="True" HorizontalAlignment="Left" Text="{TemplateBinding Watermark}" Visibility="Collapsed" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="PART_Editor" Focusable="True" FontSize="16" Margin="0,0,12,0" Text="{Binding Text, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" VerticalAlignment="Center">
+                                        <TextBox.Style>
+                                            <Style TargetType="{x:Type TextBox}">
+                                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="{x:Type TextBox}">
+                                                            <Grid>
+                                                                <ScrollViewer x:Name="PART_ContentHost" Background="Transparent" Focusable="True" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                                                            </Grid>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="LightGray"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBox.Style>
+                                    </TextBox>
+                                    <Button x:Name="arrowBtn" HorizontalAlignment="Right">
+                                        <Button.Style>
+                                            <Style TargetType="{x:Type Button}">
+                                                <Setter Property="Background" Value="Transparent"/>
+                                                <Setter Property="BorderThickness" Value="1"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+                                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                                <Setter Property="Padding" Value="1"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="{x:Type Button}">
+                                                            <Grid x:Name="Chrome" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                                                                <ContentPresenter ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding Content}" ContentStringFormat="{TemplateBinding ContentStringFormat}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                                            </Grid>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsEnabled" Value="False">
+                                                                    <Setter Property="Foreground" Value="#FFADADAD"/>
+                                                                    <Setter Property="Opacity" TargetName="Chrome" Value="0.5"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </Button.Style>
+                                        <Image x:Name="arrow_down" HorizontalAlignment="Right" Height="8" Margin="3,0" VerticalAlignment="Center" Width="8">
+                                            <Image.Source>
+                                                <BitmapImage UriSource="pack://application:,,,/WpfControls;component/editors/themes/arrow.png"/>
+                                            </Image.Source>
+                                        </Image>
+                                    </Button>
+                                </Grid>
+                            </DockPanel>
+                            <Popup x:Name="PART_Popup" AllowsTransparency="True" Focusable="False" HorizontalOffset="0" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="600" MinHeight="25" PopupAnimation="Slide">
+                                <Border BorderBrush="Gray" BorderThickness="0,0,0,1" Background="White" CornerRadius="0" Padding="2">
+                                    <Grid>
+                                        <ListBox x:Name="PART_Selector" BorderThickness="0" Focusable="False" FontSize="16" ScrollViewer.HorizontalScrollBarVisibility="Auto" ItemTemplate="{TemplateBinding ItemTemplate}" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                            <ListBox.ItemContainerStyle>
+                                                <Style TargetType="{x:Type ListBoxItem}">
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                                <Border x:Name="ContentBorder" Background="White">
+                                                                    <ContentPresenter ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding Content}" ContentStringFormat="{TemplateBinding ContentStringFormat}"/>
+                                                                </Border>
+                                                                <ControlTemplate.Triggers>
+                                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                                        <Setter Property="IsSelected" Value="True"/>
+                                                                    </Trigger>
+                                                                    <Trigger Property="IsSelected" Value="True">
+                                                                        <Setter Property="Background" TargetName="ContentBorder" Value="#FF017BCD"/>
+                                                                        <Setter Property="Foreground" Value="White"/>
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </ListBox.ItemContainerStyle>
+                                        </ListBox>
+                                        <Border>
+                                            <Border.Visibility>
+                                                <Binding Path="IsLoading" RelativeSource="{RelativeSource TemplatedParent}">
+                                                    <Binding.Converter>
+                                                        <BooleanToVisibilityConverter/>
+                                                    </Binding.Converter>
+                                                </Binding>
+                                            </Border.Visibility>
+                                            <ContentPresenter Content="{TemplateBinding LoadingContent}" ContentSource="LoadingContent"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Text" SourceName="PART_Editor" Value="">
+                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                            <Setter Property="BorderBrush" Value="#FF4D4D4D"/>
+                            <Setter Property="Visibility" TargetName="PART_Watermark" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IconPlacement" Value="Left">
+                            <Setter Property="DockPanel.Dock" TargetName="PART_Icon" Value="Left"/>
+                        </Trigger>
+                        <Trigger Property="IconPlacement" Value="Right">
+                            <Setter Property="DockPanel.Dock" TargetName="PART_Icon" Value="Right"/>
+                        </Trigger>
+                        <Trigger Property="Validation.HasError" Value="True">
+                            <Setter Property="BorderBrush" Value="Black"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="LightGray"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
