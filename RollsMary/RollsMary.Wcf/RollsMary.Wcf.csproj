@@ -436,6 +436,7 @@
     <Compile Include="ResponseModels\Accounting\SetAccountingConditionRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingIncomeRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentSummary_PermitRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceLstRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeTranListRp.cs" />

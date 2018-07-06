@@ -441,6 +441,21 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public GetAgentSummary_PermitRp GetAgentSummary_Permit(string pAgentCodeIn, long pUsrRid) {
+            GetAgentSummary_PermitRp _rtn = new GetAgentSummary_PermitRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentSummary_Permit(new GetAgentSummary_PermitRt() {
+                        pAgentCodeIn = pAgentCodeIn,
+                        pUsrRid = pUsrRid
+                    });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetAgentSummaryRp> GetAgentSummary(GetAgentSummaryRt pRt) {
             GetAgentSummaryRp _rtn = new GetAgentSummaryRp();
             using (var _client = CreateClient()) {

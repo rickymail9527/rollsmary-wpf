@@ -1030,6 +1030,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_PaymentSolutionRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_PermitRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_RollingAmtByCompRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

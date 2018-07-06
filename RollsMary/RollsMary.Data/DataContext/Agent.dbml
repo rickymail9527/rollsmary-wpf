@@ -6708,4 +6708,12 @@
       <Column Name="wIsMDAgent" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentSummary_Permit" Method="GetAgentSummary_Permit">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetAgentSummary_PermitResult">
+      <Column Name="wCode" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wMsg" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

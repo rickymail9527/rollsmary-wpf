@@ -1830,6 +1830,13 @@ namespace RollsMary.Data.DataContext.AgentContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCageCodeIn, pAgentCode, pAgentCName, pAgentEName, pAgentCodeIn, pLocation, pUsrId);
 			return ((ISingleResult<GetAgentSummaryResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentSummary_Permit")]
+		public ISingleResult<GetAgentSummary_PermitResult> GetAgentSummary_Permit([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pUsrRid);
+			return ((ISingleResult<GetAgentSummary_PermitResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetCustomerMergerResult
@@ -88985,6 +88992,50 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wIsMDAgent != value))
 				{
 					this._wIsMDAgent = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentSummary_PermitResult
+	{
+		
+		private System.Nullable<int> _wCode;
+		
+		private string _wMsg;
+		
+		public GetAgentSummary_PermitResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="Int")]
+		public System.Nullable<int> wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMsg", DbType="NVarChar(1000)")]
+		public string wMsg
+		{
+			get
+			{
+				return this._wMsg;
+			}
+			set
+			{
+				if ((this._wMsg != value))
+				{
+					this._wMsg = value;
 				}
 			}
 		}
