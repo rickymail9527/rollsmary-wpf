@@ -27,6 +27,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         private BackgroundWorker __worker;
         private IVIPRepository __repositoty;
         private BirthdayDtlViewModel __edithBirthday;
+        public event EventHandler Saved;
 
         #region Property
         private PageNavigatorViewModel __pageVM;
@@ -191,6 +192,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
                     _edithBirthday.OnLoaded();
 
+                    this.Saved?.Invoke(this, new EventArgs());
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 } else {
                     ShowMessage(DialogType.Error, _rp.msg);
@@ -202,7 +204,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         #endregion
 
         #region Load Data
-        private void LoadData() {
+        public void LoadData() {
             var _filterLst = new List<string> {
                 $"pBirthday=\"{this.Birthday.ToString("yyyy-MM-dd")}\""
             };

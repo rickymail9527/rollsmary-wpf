@@ -41,6 +41,11 @@
                             Height="26"
                             Background="{StaticResource Faded_Blue_FF00448B}"
                             Style="{StaticResource StandardButtonStyle}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <ei:CallMethodAction MethodName="ReLoadData" TargetObject="{Binding}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
                             <TextBlock Padding="0,0,0,2">
                                 <Run Text="&#xF005;" FontSize="16" FontFamily="{IconFontFamily}" />
                                 <Run Text="{x:Static lang:Lang.txtUpdateTitle}" />

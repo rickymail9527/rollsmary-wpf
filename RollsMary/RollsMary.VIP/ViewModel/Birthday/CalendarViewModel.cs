@@ -162,7 +162,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             return Utils.LoadBirthdayRegion(true).ToArray();
         }
 
-        private void LoadData() {
+        public void LoadData() {
             if (this.CalendarDateLst?.Count > 0) {
                 DateTime _startDate = this.CalendarDateLst.Min(item => item.Date).Date;
                 DateTime _endDate = this.CalendarDateLst.Max(item => item.Date).Date;

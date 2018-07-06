@@ -310,11 +310,12 @@
                         <Trigger Property="IsSelected" Value="True">
                             <Setter Property="Background" Value="{StaticResource SelectedItem_EnabledBackground}" />
                             <Setter Property="BorderBrush" Value="{StaticResource SelectedItem_BorderBrush}" />
-                            <Setter TargetName="PART_SelectedDisplay" Property="StrokeThickness" Value="1" />
+                            <!--<Setter TargetName="PART_SelectedDisplay" Property="StrokeThickness" Value="1" />-->
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="BorderBrush" Value="{StaticResource SelectedItem_BorderBrush}" />
-                            <Setter TargetName="PART_SelectedDisplay" Property="StrokeThickness" Value="1" />
+                            <Setter Property="BorderBrush" Value="{StaticResource SelectedItem_BorderBrush}" />
+                            <!--<Setter TargetName="PART_SelectedDisplay" Property="StrokeThickness" Value="1" />-->
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

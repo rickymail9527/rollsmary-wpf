@@ -308,8 +308,8 @@
                             </Style.Triggers>
                         </Style>
                     </StackPanel.Style>
-                    <ComboBox Width="200" DisplayMemberPath="Title" ItemsSource="{Binding ManualFilterLst, Mode=OneWay}" />
-                    <Button Width="32" Height="32" Style="{StaticResource StandardButtonStyle}">
+                    <ComboBox Visibility="Collapsed" Width="200" DisplayMemberPath="Title" ItemsSource="{Binding ManualFilterLst, Mode=OneWay}" />
+                    <Button Visibility="Collapsed" Width="32" Height="32" Style="{StaticResource StandardButtonStyle}">
                         <Path Stroke="{StaticResource Faded_Blue_FF347BCC}" Style="{StaticResource PlusSignPathStyle}" />
                     </Button>
                     <Button
