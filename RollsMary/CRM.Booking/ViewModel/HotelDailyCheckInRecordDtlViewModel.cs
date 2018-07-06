@@ -68,6 +68,13 @@ namespace CRM.Booking.ViewModel {
             get { return __bookingRefNo; }
             set { this.Set(() => BookingRefNo, ref __bookingRefNo, value); }
         }
+
+        private bool __isEnable;
+        public bool IsEnable {
+            get { return __isEnable; }
+            set { Set(() => IsEnable, ref __isEnable, value); }
+        }
+
         #endregion
 
         #region CONSTRUCTOR
@@ -103,6 +110,7 @@ namespace CRM.Booking.ViewModel {
             HotelDailyCheckInResultData = ParamIn.bData as GetHotelDailyCheckInRecordResult;
             UcAgentVM.wAgentCodeText = Lang.wDebitAgent;
             UcAgentVM.IsPopup = false;
+            IsEnable = false;
             UcAgentVM.IsShowAgentRemark = false;
             if (HotelDailyCheckInResultData != null) {
                 UcAgentVM.IncludeTerminate = "Y";
@@ -110,6 +118,7 @@ namespace CRM.Booking.ViewModel {
                 UcAgentVM.IncludeTerminate = string.Empty;
                 wCounterRID = HotelDailyCheckInResultData.wDebitCounterRid.GetValueOrDefault(0);
                 BookingRefNo = HotelDailyCheckInResultData.wRoomBookingRefNo;
+                IsEnable = (HotelDailyCheckInResultData?.IsAgencyRoom ?? false) && HotelDailyCheckInResultData.wBookingStatus == "P" ? true : false;
             }
             KeepOldValues();
 

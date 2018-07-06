@@ -1,6 +1,4 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
-                    xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins">
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins">
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/Brush.xaml" />
     </ResourceDictionary.MergedDictionaries>
@@ -8,14 +6,17 @@
     <SolidColorBrush x:Key="SelectedItem_BorderBrush" Color="#FF347BCC" />
     <SolidColorBrush x:Key="SelectedItem_EnabledBackground" Color="#FFBEE2F8" />
     <SolidColorBrush x:Key="SelectedItem_DisableBackground" Color="#20D74153" />
+    <SolidColorBrush x:Key="GridViewColumnHeader_Background" Color="#FFEFF9FF" />
+    <SolidColorBrush x:Key="GridViewColumnHeader_Foreground" Color="#FF3A3F4B" />
 
     <Style TargetType="{x:Type ListView}">
-        <Setter Property="BorderBrush" Value="{StaticResource Faded_Gray_FF8F8F8F}" />
-        <Setter Property="Foreground" Value="{StaticResource Faded_Black_FF3A3F4B}" />
         <Setter Property="SelectionMode" Value="Single" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="BorderBrush" Value="{StaticResource Faded_Gray_FF8F8F8F}" />
+        <Setter Property="Foreground" Value="{StaticResource Faded_Black_FF3A3F4B}" />
         <Setter Property="ScrollViewer.CanContentScroll" Value="False" />
-        <Setter Property="skin:ListViewSkin.GroupName" Value="ListView"/>
+        <Setter Property="skin:GridViewHeader.Background" Value="{StaticResource GridViewColumnHeader_Background}" />
+        <Setter Property="skin:GridViewHeader.Foreground" Value="{StaticResource GridViewColumnHeader_Foreground}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListView}">
@@ -40,7 +41,8 @@
                                                         DockPanel.Dock="Top"
                                                         Focusable="False"
                                                         HorizontalScrollBarVisibility="Hidden"
-                                                        VerticalScrollBarVisibility="Hidden">
+                                                        VerticalScrollBarVisibility="Hidden"
+                                                        Background="{Binding Path=(skin:GridViewHeader.Background), RelativeSource={RelativeSource AncestorType=ListView}}">
                                                         <GridViewHeaderRowPresenter
                                                             AllowsColumnReorder="{Binding TemplatedParent.View.AllowsColumnReorder, RelativeSource={RelativeSource TemplatedParent}}"
                                                             ColumnHeaderContainerStyle="{Binding TemplatedParent.View.ColumnHeaderContainerStyle, RelativeSource={RelativeSource TemplatedParent}}"
@@ -50,6 +52,7 @@
                                                             Columns="{Binding TemplatedParent.View.Columns, RelativeSource={RelativeSource TemplatedParent}}"
                                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                                     </ScrollViewer>
+                                                    <Rectangle DockPanel.Dock="Top" Height="1" Fill="{Binding Path=BorderBrush, RelativeSource={RelativeSource AncestorType=ListView}}" />
                                                     <ScrollContentPresenter
                                                         x:Name="PART_ScrollContentPresenter"
                                                         CanContentScroll="{TemplateBinding CanContentScroll}"
@@ -86,32 +89,23 @@
                                 </Setter>
                             </Style>
                         </ScrollViewer.Style>
-                        <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0,1,0,0">
-                            <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                        </Border>
+                        <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                     </ScrollViewer>
                 </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-        <Setter Property="ItemsPanel">
-            <Setter.Value>
-                <ItemsPanelTemplate>
-                    <VirtualizingStackPanel />
-                </ItemsPanelTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
     <Style TargetType="{x:Type GridViewColumnHeader}">
         <Setter Property="Height" Value="48" />
-        <Setter Property="Background" Value="#FFEFF9FF" />
-        <Setter Property="Foreground" Value="#FF3A3F4B" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="skin:GridViewHeader.CanResizeColumn" Value="True" />
+        <Setter Property="Foreground" Value="{Binding Path=(skin:GridViewHeader.Foreground), RelativeSource={RelativeSource AncestorType=ListView}}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
@@ -131,7 +125,11 @@
                                 </Style>
                             </Thumb.Style>
                         </Thumb>
-                        <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        <ContentPresenter
+                            Margin="{TemplateBinding Padding}"
+                            Content="{TemplateBinding Content}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                     </DockPanel>
                     <ControlTemplate.Triggers>
                         <Trigger Property="skin:GridViewHeader.CanResizeColumn" Value="False">
@@ -143,8 +141,8 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type ListViewItem}">
-        <Setter Property="BorderBrush" Value="{StaticResource Faded_Gray_FF8F8F8F}"/>
+    <Style x:Key="ListViewItemWithDetailStyle" TargetType="{x:Type ListViewItem}">
+        <Setter Property="BorderBrush" Value="{StaticResource Faded_Gray_FF8F8F8F}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="MinHeight" Value="48" />
         <Setter Property="Margin" Value="0" />
@@ -165,10 +163,10 @@
                             <Rectangle Height="1" DockPanel.Dock="Bottom" Fill="{StaticResource Faded_Gray_FF8F8F8F}" />
                             <Grid MinHeight="48" DockPanel.Dock="Top">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <Rectangle x:Name="PART_ExpandedButtonMask" Visibility="Collapsed" Width="{Binding Path=(skin:ListViewItem.DropDownButtonWidth), RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"/>
+                                <Rectangle x:Name="PART_ExpandedButtonMask" Visibility="Collapsed" Width="{Binding Path=(skin:ListViewItem.DropDownButtonWidth), RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
                                 <!--  Selected Display  -->
                                 <Rectangle
                                     x:Name="PART_SelectedDisplay"
@@ -181,14 +179,21 @@
                             </Grid>
                             <!--  ListViewItem row's detail  -->
                             <DockPanel>
-                                <Rectangle x:Name="PATH_RowDeitalSeparator" DockPanel.Dock="Top" Height="1" Visibility="Collapsed"  Fill="{StaticResource Faded_Gray_FF8F8F8F}" />
-                                <Rectangle DockPanel.Dock="Left" Width="{Binding Path=(skin:ListViewItem.DropDownButtonWidth), RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"/>
+                                <Rectangle
+                                    x:Name="PATH_RowDeitalSeparator"
+                                    DockPanel.Dock="Top"
+                                    Height="1"
+                                    Visibility="Collapsed"
+                                    Fill="{StaticResource Faded_Gray_FF8F8F8F}" />
+                                <Rectangle DockPanel.Dock="Left" Width="{Binding Path=(skin:ListViewItem.DropDownButtonWidth), RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
                                 <Control x:Name="PART_RowDetail" Visibility="Collapsed" Style="{Binding Path=(skin:ListViewItem.RowDetailStyle), RelativeSource={RelativeSource TemplatedParent}}" />
                             </DockPanel>
                         </DockPanel>
                         <ToggleButton
                             x:Name="PART_ExpandedButton"
                             HorizontalAlignment="Left"
+                            Command="{Binding DataContext.ShowRowDetailCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                            CommandParameter="{Binding}"
                             IsChecked="{Binding Path=(skin:ListViewItem.IsRowDetailVisible), RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                             Width="{Binding Path=(skin:ListViewItem.DropDownButtonWidth), RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
                             Visibility="{Binding Path=(skin:ListViewItem.DropDownButtonVisibility), RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
@@ -239,7 +244,7 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="PART_SelectedDisplay" Property="StrokeThickness" Value="1"/>
+                            <Setter TargetName="PART_SelectedDisplay" Property="StrokeThickness" Value="1" />
                         </Trigger>
                         <Trigger Property="skin:ListViewItem.IsReadOnly" Value="True">
                             <Setter TargetName="PART_RowPresenter" Property="IsEnabled" Value="False" />
@@ -268,18 +273,53 @@
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
-                    <Condition Property="IsSelected" Value="True"/>
-                    <Condition Property="skin:ListViewItem.IsReadOnly" Value="False"/>
+                    <Condition Property="IsSelected" Value="True" />
+                    <Condition Property="skin:ListViewItem.IsReadOnly" Value="False" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Background" Value="{StaticResource SelectedItem_EnabledBackground}"/>
+                <Setter Property="Background" Value="{StaticResource SelectedItem_EnabledBackground}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
-                    <Condition Property="IsSelected" Value="True"/>
-                    <Condition Property="skin:ListViewItem.IsReadOnly" Value="True"/>
+                    <Condition Property="IsSelected" Value="True" />
+                    <Condition Property="skin:ListViewItem.IsReadOnly" Value="True" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Background" Value="{StaticResource SelectedItem_DisableBackground}"/>
+                <Setter Property="Background" Value="{StaticResource SelectedItem_DisableBackground}" />
             </MultiTrigger>
         </Style.Triggers>
+    </Style>
+
+    <Style x:Key="NormalListViewItemStyle" TargetType="{x:Type ListViewItem}">
+        <Setter Property="MinHeight" Value="48" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListViewItem}">
+                    <DockPanel>
+                        <Rectangle Height="1" DockPanel.Dock="Bottom" Fill="{StaticResource Faded_Gray_FF8F8F8F}" />
+                        <Grid MinHeight="48" DockPanel.Dock="Top">
+                            <Rectangle
+                                x:Name="PART_SelectedDisplay"
+                                Fill="{TemplateBinding Background}"
+                                Stroke="{TemplateBinding BorderBrush}"
+                                StrokeDashArray="4,4"
+                                StrokeThickness="0" />
+                            <GridViewRowPresenter x:Name="PART_RowPresenter" skin:ListViewItem.ContentMargin="2,0" />
+                        </Grid>
+                    </DockPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="{StaticResource SelectedItem_EnabledBackground}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource SelectedItem_BorderBrush}" />
+                            <!--<Setter TargetName="PART_SelectedDisplay" Property="StrokeThickness" Value="1" />-->
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="BorderBrush" Value="{StaticResource SelectedItem_BorderBrush}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource SelectedItem_BorderBrush}" />
+                            <!--<Setter TargetName="PART_SelectedDisplay" Property="StrokeThickness" Value="1" />-->
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 </ResourceDictionary>
