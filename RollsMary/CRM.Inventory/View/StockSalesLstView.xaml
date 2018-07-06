@@ -77,7 +77,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wSalesStatus}" DisplayMemberBinding="{Binding wSalesStatusName}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wDebitAccount}" CellTemplate="{StaticResource Template_DebitAgentCode}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wTotalPrice}" DisplayMemberBinding="{Binding wSalesTotalPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
-                        <GridViewColumn Header="{x:Static lang:Lang.txtPickupDt}" DisplayMemberBinding="{Binding wPickupDt}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtPickupDt}" DisplayMemberBinding="{Binding wPickupDt,StringFormat={x:Static const:ConstantString.STR_DATE}}" />
                         <GridViewColumn Header="{x:Static lang:Lang.txtBorrowGoods}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>

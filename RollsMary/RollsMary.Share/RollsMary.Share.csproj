@@ -18,7 +18,7 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
@@ -106,9 +106,16 @@
     <Compile Include="CRM\Controls\Calendar.xaml.cs">
       <DependentUpon>Calendar.xaml</DependentUpon>
     </Compile>
+    <Compile Include="CRM\Controls\Filter.xaml.cs">
+      <DependentUpon>Filter.xaml</DependentUpon>
+    </Compile>
     <Compile Include="CRM\Controls\PageNavigator.xaml.cs">
       <DependentUpon>PageNavigator.xaml</DependentUpon>
     </Compile>
+    <Compile Include="CRM\Converter\ChineseCalendarFormatExtension.cs" />
+    <Compile Include="CRM\Converter\DatePickerDateTimeFormatExtension.cs" />
+    <Compile Include="CRM\Markup\FalseExtension.cs" />
+    <Compile Include="CRM\Markup\TrueExtension.cs" />
     <Compile Include="CRM\SortBehavior\SortAdorner.cs" />
     <Compile Include="CRM\SortBehavior\SortBehavior.cs" />
     <Compile Include="CRM\SortBehavior\SortButton.xaml.cs">
@@ -121,6 +128,7 @@
     <Compile Include="CRM\Skins\ListViewSkin.xaml.cs">
       <DependentUpon>ListViewSkin.xaml</DependentUpon>
     </Compile>
+    <Compile Include="CRM\Utils\ChineseCalendar.cs" />
     <Compile Include="Global\Constants\SMSTemplateType.cs" />
     <Compile Include="Global\Constants\Enum.cs" />
     <Compile Include="Global\Constants\LangType.cs" />
@@ -1528,6 +1536,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="CRM\Controls\Filter.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="CRM\SortBehavior\SortButton.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -1553,6 +1565,7 @@
       <SubType>Designer</SubType>
     </Page>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>if exist "$(TargetPath).locked" del "$(TargetPath).locked"</PreBuildEvent>

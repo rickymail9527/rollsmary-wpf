@@ -249,6 +249,12 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private ObservableCollection<Option> __currencyLst;
+        public ObservableCollection<Option> CurrencyLst {
+            get { return __currencyLst; }
+            set { Set(() => CurrencyLst, ref __currencyLst, value); }
+        }
+
         private Option __selectedRestaurant;
         public Option SelectedRestaurant {
             get { return __selectedRestaurant; }
@@ -425,6 +431,7 @@ namespace CRM.Booking.ViewModel {
                         BookingRestaurantResult.wNoOfPpl = _bookingRestaurantResult.wNoOfPpl;
                         BookingRestaurantResult.wReservePhoneNo = _bookingRestaurantResult.wReservePhoneNo;
                         BookingRestaurantResult.wMinCharge = _bookingRestaurantResult.wMinCharge;
+                        BookingRestaurantResult.wCurrCode = _bookingRestaurantResult.wCurrCode;
 
                         wReservePhoneNo = _bookingRestaurantResult.wReservePhoneNo;
 
@@ -485,7 +492,8 @@ namespace CRM.Booking.ViewModel {
                        __oldBookingRestaurantResult.wIsMinCharge != BookingRestaurantResult.wIsMinCharge ||
                        __oldBookingRestaurantResult.wMinCharge != BookingRestaurantResult.wMinCharge ||
                        __oldBookingRestaurantResult.wDiningArea != BookingRestaurantResult.wDiningArea ||
-                       __oldBookingRestaurantResult.wRemark != BookingRestaurantResult.wRemark)
+                       __oldBookingRestaurantResult.wRemark != BookingRestaurantResult.wRemark ||
+                       __oldBookingRestaurantResult.wCurrCode != BookingRestaurantResult.wCurrCode)
                         IsDirty = true;
                 }
             }
@@ -637,17 +645,20 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _diningAreaLst = null;
                 ObservableCollection<Option> _travelAgencyList = null;
                 ObservableCollection<Option> _restaurantLst = null;
+                ObservableCollection<Option> _currencyLst = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                         () => _diningAreaLst = Utils.GetLookupList("DINING_AREA", false),
                         () => _travelAgencyList = LoadTravelAgency(),
-                        () => _restaurantLst = LoadRestaurant());
+                        () => _restaurantLst = LoadRestaurant(),
+                        () => _currencyLst = Utils.GetLookupList("CURRENCY"));
                 });
 
                 DiningAreaLst = _diningAreaLst;
                 TravelAgencyLst = _travelAgencyList;
                 RestaurantLst = _restaurantLst;
+                CurrencyLst = _currencyLst;
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingRestaurant, ParamIn.bActionType.ToString(), e.Message));
             }
@@ -1114,7 +1125,7 @@ namespace CRM.Booking.ViewModel {
                 wBookingDt = BookingRestaurantResult.wBookingDt,
                 wDiningArea = BookingRestaurantResult.wDiningArea.IsNull(string.Empty),
                 wIsMinCharge = BookingRestaurantResult.wIsMinCharge == 'Y' ? 'Y' : 'N',
-                wMinCharge = BookingRestaurantResult.wMinCharge,
+                wMinCharge = BookingRestaurantResult.wIsMinCharge == 'Y' ? BookingRestaurantResult.wMinCharge : 0,
                 wNoOfPpl = BookingRestaurantResult.wNoOfPpl,
                 wRemark = BookingRestaurantResult.wRemark.IsNull(string.Empty),
                 wReserveName = BookingRestaurantResult.wReserveName.IsNull(string.Empty),
@@ -1128,7 +1139,8 @@ namespace CRM.Booking.ViewModel {
                 wUpdBy = pUpdBy,
                 wUpdDt = RollsMary.Share.Utils.Now,
                 wBookingStatus = pBookingStatus,
-                wOldBookingStatus = this.__oldBookingStatus // 返回此值用来判断订单是否被其他用户做了状态转换操作（确认消费等）
+                wOldBookingStatus = this.__oldBookingStatus, // 返回此值用来判断订单是否被其他用户做了状态转换操作（确认消费等）
+                wCurrCode = BookingRestaurantResult.wIsMinCharge == 'Y' ? BookingRestaurantResult.wCurrCode : string.Empty
             };
 
             return _restaurantResult;
@@ -1635,6 +1647,9 @@ namespace CRM.Booking.ViewModel {
             }
             if (BookingRestaurantResult.wIsMinCharge == 'Y' && BookingRestaurantResult.wMinCharge <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.wMinCharge)));
+                return false;
+            } else if (BookingRestaurantResult.wIsMinCharge == 'Y' && string.IsNullOrEmpty(BookingRestaurantResult.wCurrCode)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingRestaurant, " " + Lang.txtCurrency)));
                 return false;
             }
             return true;

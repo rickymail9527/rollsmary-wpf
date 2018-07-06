@@ -440,6 +440,7 @@
     <Compile Include="ResponseModels\Agent\GetAdviceLstRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeTranListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeTranV2LstRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentAuthAccessLstRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentCardInfo_MDDListRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentCommentSituationByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentContactByAgentCodeInRp.cs" />
@@ -744,6 +745,7 @@
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHis_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentQRCodeRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossIPadTableAmtRp.cs" />
+    <Compile Include="ResponseModels\Place\GetRoleFunctionList_ByTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetVersionRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeptNotificationRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeviceIdentityMappingRp.cs" />
@@ -1456,12 +1458,18 @@
     <Compile Include="ResponseModels\Telebet\WriteCustTelebetLogRp.cs" />
     <Compile Include="ResponseModels\UpdateClient\CheckUpdateAppFileRp.cs" />
     <Compile Include="ResponseModels\VIP\ActionBirthdayRp.cs" />
+    <Compile Include="ResponseModels\VIP\ActionVIPPersonRp.cs" />
     <Compile Include="ResponseModels\VIP\GetAgentAuthLstForVIPRp.cs" />
     <Compile Include="ResponseModels\VIP\GetAgentFollowForVIPRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetBirthdayDailyLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetBirthdayDailySummaryRp.cs" />
     <Compile Include="ResponseModels\VIP\GetBirthdayGiftLstRp.cs" />
     <Compile Include="ResponseModels\VIP\GetBirthdayLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetBirthdayMonthSummaryRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetDocumentForVIPRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPPersonLstByAgentCodeRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPPersonShipLstRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPPersonLstRp.cs" />
-    <Compile Include="ResponseModels\VIP\SetVIPPersonRp.cs" />
     <Compile Include="Services\AccountingService.svc.cs">
       <DependentUpon>AccountingService.svc</DependentUpon>
     </Compile>

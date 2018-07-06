@@ -1,9 +1,12 @@
 ﻿using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows.Media;
 
 namespace RollsMary.VIP.Helper {
     public static class Utils {
@@ -36,18 +39,133 @@ namespace RollsMary.VIP.Helper {
             });
         }
 
-        public static ReadOnlyCollection<Option> LoadCalendarType() {
-            return new ReadOnlyCollection<Option>(new[] {
+        public static ReadOnlyCollection<Option> LoadCalendarType(bool pEmptyOption = false) {
+            return pEmptyOption ? new ReadOnlyCollection<Option>(new[] {
+                new Option { Key = string.Empty, Title = string.Empty },
+                new Option { Key = "Solar", Title = Lang.txtSolarCalendarType },
+                new Option { Key = "Lunar", Title = Lang.txtLunarCalendarType }
+            }) : new ReadOnlyCollection<Option>(new[] {
                 new Option { Key = "Solar", Title = Lang.txtSolarCalendarType },
                 new Option { Key = "Lunar", Title = Lang.txtLunarCalendarType }
             });
         }
 
-        public static ReadOnlyCollection<Option> LoadGender(bool pShowCodeTile = true) {
-            return new ReadOnlyCollection<Option>(new[] {
-                new Option { Key = "Male", Title = (pShowCodeTile ? "Male - " : "") + Lang.txtSexOptM},
-                new Option { Key = "Female", Title = (pShowCodeTile ? "Femal - " : "") + Lang.txtSexOptF },
+        public static ReadOnlyCollection<Option> LoadGender(bool pEmptyOption = false, bool pShowCodeTile = true) {
+            return pEmptyOption ? new ReadOnlyCollection<Option>(new[] {
+                new Option { Key = string.Empty, Title = string.Empty },
+                new Option { Key = "M", Title = (pShowCodeTile ? "Male - " : "") + Lang.txtSexOptM},
+                new Option { Key = "F", Title = (pShowCodeTile ? "Femal - " : "") + Lang.txtSexOptF },
+            }) : new ReadOnlyCollection<Option>(new[] {
+                new Option { Key = "M", Title = (pShowCodeTile ? "Male - " : "") + Lang.txtSexOptM},
+                new Option { Key = "F", Title = (pShowCodeTile ? "Femal - " : "") + Lang.txtSexOptF },
             });
+        }
+
+        public static ReadOnlyCollection<Option> LoadGiftStatus(bool pEmptyOption) {
+            var _lst = new List<Option> {
+                new Option { Key = "N", Title = Lang.txtUnPresentTitle, wDescr = "#FFD0021B" },
+                new Option { Key = "Y", Title = Lang.txtIsPresentTitle, wDescr = "#FF347BCC" }
+            };
+
+            if (pEmptyOption)
+                _lst.Insert(0, new Option { Key = string.Empty, Title = string.Empty, wDescr = "#00000000" });
+
+            _lst.Foreach(item => item.Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr)));
+
+            return new ReadOnlyCollection<Option>(_lst);
+        }
+
+        public static ReadOnlyCollection<Option> LoadGiftType(bool pEmptyOption) {
+            var _giftTypeLst = Utils.GetCRMLookup("BIRTHDAY_GIFT_TYPE", false, false);
+            var _giftTypeColorLst = Utils.GetCRMLookup("BIRTHDAY_GIFT_TYPE_COLOR", false, false);
+
+            if (pEmptyOption)
+                _giftTypeLst.Insert(0, new Option { Key = string.Empty, Title = string.Empty, wDescr = "#00000000" });
+
+            _giftTypeLst.Foreach(item => {
+                item.wDescr = _giftTypeColorLst.FirstOrDefault(x => x.Key == item.Key)?.Title ?? "#000000";
+                item.Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr));
+            });
+
+            return new ReadOnlyCollection<Option>(_giftTypeLst);
+        }
+
+        public static ReadOnlyCollection<Option> LoadDept() {
+            var _deptLst = SysInfo.Department.Where(item => (item.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && item.wIsRealDept == 'Y')
+                                               .OrderBy(item => item.wSeqNo)
+                                               .Select(item => new Option() {
+                                                   Title = item.wCName,
+                                                   Key = string.IsNullOrWhiteSpace(item.wDeptCode_CRM) ? item.wCode : item.wDeptCode_CRM,
+                                                   KeyID = item.RowID
+                                               })
+                                               .ToList();
+            _deptLst.Insert(0, new Option { Key = string.Empty, KeyID = 0, Title = string.Empty });
+            _deptLst.Foreach(item => {
+                item.wDescr = item.Key == "MD" ? "#FFF5A623" : "#FFB5A77E";
+                item.Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr));
+            });
+
+            return new ReadOnlyCollection<Option>(_deptLst);
+        }
+
+        public static ReadOnlyCollection<Option> LoadApprovedStatus(bool pEmptyOption) {
+            var _lst = new List<Option>{
+                new Option { Key = "N", Title = Lang.txtNotApprove, wDescr = "#FFD0021B" },
+                new Option { Key = "Y", Title = Lang.txtIsApprove, wDescr = "#FF347BCC" }
+            };
+
+            if (pEmptyOption)
+                _lst.Insert(0, new Option { Key = string.Empty, Title = string.Empty, wDescr = "#00000000" });
+
+            _lst.Foreach(item => item.Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr)));
+
+            return new ReadOnlyCollection<Option>(_lst);
+        }
+
+        public static ReadOnlyCollection<Option> LoadSMSStatus() {
+            var _lst = new ReadOnlyCollection<Option>(new[] {
+                new Option { Key = "N", Title = Lang.txtNotYetSend, wDescr = "#FFD0021B" },
+                new Option { Key = "Y", Title = Lang.txtAlreadySend, wDescr = "#FF347BCC" }
+            });
+
+            _lst.Foreach(item => item.Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr)));
+
+            return _lst;
+        }
+
+        public static ReadOnlyCollection<Option> LoadYNLst() {
+            return new ReadOnlyCollection<Option>(new[] {
+                    new Option { Key = "N", Title = Lang.global_txtNo },
+                    new Option { Key = "Y", Title = Lang.global_txtYes }
+            });
+        }
+
+        public static ReadOnlyCollection<Option> LoadRelationship(bool pEmptyOption) {
+            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_RELATIONSHIP", pEmptyOption, false));
+        }
+
+        public static ReadOnlyCollection<Option> LoadBirthdayRegion(bool pAllRegion) {
+            var _regionLst = Utils.GetCRMLookup("BIRTHDAY_REGION", false, false);
+            if (pAllRegion)
+                _regionLst.Insert(0, new Option { Key = string.Empty, Title = Lang.txtAllRegionTitle });
+
+            return new ReadOnlyCollection<Option>(_regionLst);
+        }
+
+        public static ReadOnlyCollection<Option> LoadContactWay(bool pEmptyOption) {
+            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_CONTACTWAY", pEmptyOption, false));
+        }
+
+        public static ReadOnlyCollection<Option> LoadBirthdayCurrency(bool pEmptyOption) {
+            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("BIRTHDAY_CURRENCY", pEmptyOption, false));
+        }
+
+        public static ReadOnlyCollection<Option> LoadBirthdaySource(bool pEmptyOption) {
+            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_BIRTHDAY_SOURCE", pEmptyOption, false));
+        }
+
+        public static ReadOnlyCollection<Option> LoadPersonIdentity(bool pEmptyOption) {
+            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_IDENTITY", pEmptyOption, false));
         }
     }
 }

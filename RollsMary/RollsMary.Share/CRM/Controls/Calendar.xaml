@@ -13,7 +13,7 @@
                 <ControlTemplate TargetType="{x:Type local:Calendar}">
                     <DockPanel DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}}" Background="{TemplateBinding Background}">
                         <DockPanel.Resources>
-                            <CollectionViewSource x:Key="Items" Source="{Binding Items}">
+                            <CollectionViewSource x:Key="Items" Source="{Binding Items, Mode=OneWay, IsAsync=True}">
                                 <CollectionViewSource.GroupDescriptions>
                                     <PropertyGroupDescription PropertyName="Date.DayOfWeek" />
                                 </CollectionViewSource.GroupDescriptions>
@@ -162,7 +162,7 @@
 
                         <Grid Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=CalendarVisibility, Mode=TwoWay}">
                             <!--  日  -->
-                            <ListBox x:Name="PART_Days" ItemsSource="{Binding Source={StaticResource Items}}" SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
+                            <ListBox x:Name="PART_Days" ItemsSource="{Binding Source={StaticResource Items}, Mode=OneWay, IsAsync=True}" SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
                                 <ListBox.GroupStyle>
                                     <GroupStyle>
                                         <GroupStyle.Panel>

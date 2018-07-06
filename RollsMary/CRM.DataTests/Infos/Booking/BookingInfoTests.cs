@@ -2934,6 +2934,7 @@ namespace CRM.Data.Infos.Booking.Tests {
         #endregion
 
         #region 船票
+        //eBookingFerry表新加字段：wURLType 、wURLAddress，需修改wInputJson中pBookingFerryResult的參數
         [Test]
         public void ActionBookingFerryTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "ActionBookingFerry").ToList();
@@ -4966,7 +4967,7 @@ namespace CRM.Data.Infos.Booking.Tests {
         #endregion
 
         #region 酒店查詢
-        //數據結構改變了，重新更新wInputJson的值
+        //數據結構改變了，新加了字段，重新更新wInputJson的值
         [Test]
         public void ActionHotelBookingRequestTest() {
 

@@ -50,6 +50,7 @@ namespace CRM.Share.ViewModel {
         private IShareRepository __repository;
         private GetTaskSheetResult __oldTaskSheetResult;
         private GetTaskSheetTypeLst_ShareResult[] __taskSheetTypeLst;
+        private UcUserViewModel UcUserVM_FollowByCopy;
         private bool __isFirstLoad = true;
         #endregion
 
@@ -200,6 +201,12 @@ namespace CRM.Share.ViewModel {
         public bool IsServiceCounterEnable {
             get { return __isServiceCounterEnable; }
             set { Set(() => IsServiceCounterEnable, ref __isServiceCounterEnable, value); }
+        }
+
+        private bool __isDepartmentEnable;
+        public bool IsDepartmentEnable {
+            get { return __isDepartmentEnable; }
+            set { Set(() => IsDepartmentEnable, ref __isDepartmentEnable, value); }
         }
 
         private Option __selectedType;
@@ -529,6 +536,7 @@ namespace CRM.Share.ViewModel {
                     }
 
                     IsServiceCounterEnable = false;
+                    IsDepartmentEnable = false;
 
                     //show the related booking information
                     if (ParamIn.bFunctionCd == ViewModelCode.WORK_LOGBOOK) {
@@ -552,6 +560,7 @@ namespace CRM.Share.ViewModel {
                         TitleName = Lang.wAssignRemark;
                         //从酒店查询-- 拒绝派房 进入
                         IsServiceCounterEnable = true;
+                        IsDepartmentEnable = true;
                         TaskSheetResult = new GetTaskSheetResult();
                         TaskSheetResult.wCompNo = LoginInfo.wCompNo;
                         TaskSheetResult.wDeptCd = LoginInfo.wDept;
@@ -566,6 +575,7 @@ namespace CRM.Share.ViewModel {
                         SelectedServiceStrCounter = this.ServiceCounterLst?.FirstOrDefault(item => item.Key == LoginInfo.wServiceCounterRid.ToString());
                     } else {
                         IsServiceCounterEnable = true;
+                        IsDepartmentEnable = true;
                         TaskSheetResult = new GetTaskSheetResult();
                         TaskSheetResult.wCompNo = LoginInfo.wCompNo;
                         TaskSheetResult.wDeptCd = LoginInfo.wDept;
@@ -646,18 +656,30 @@ namespace CRM.Share.ViewModel {
 
                 case "wDeptCd":
                     LoadTaskType();
+
+                    if (UcUserVM_FollowByCopy == null)
+                        UcUserVM_FollowByCopy = (UcUserViewModel)RollsMary.Share.Utils.CloneObject(UcUserVM);
+                    if (TaskSheetResult?.wDeptCd != null && TaskSheetResult.wDeptCd != "") {
+                        UcUserVM.UsrDataFullLst = UcUserVM_FollowByCopy.UsrDataFullLst.Where(x => x.wDept == TaskSheetResult.wDeptCd).ToList();
+                    } else {
+                        UcUserVM.UsrDataFullLst = UcUserVM_FollowByCopy.UsrDataFullLst;
+                    }
+
+                    if (!__isFirstLoad)
+                        UcUserVM.SetUsrData(0);
+
                     break;
             }
         }
 
         private void UcUserVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-            if (e.PropertyName == "wDeptCd") {
-                if (DepartmentLst?.Any(q => q.Key == UcUserVM.wDeptCd) == true) {
-                    TaskSheetResult.wDeptCd = UcUserVM.wDeptCd;
-                } else {
-                    TaskSheetResult.wDeptCd = LoginInfo.wDept;
-                }
-            }
+            //if (e.PropertyName == "wDeptCd") {
+            //    if (DepartmentLst?.Any(q => q.Key == UcUserVM.wDeptCd) == true) {
+            //        //TaskSheetResult.wDeptCd = UcUserVM.wDeptCd;
+            //    } else {
+            //        TaskSheetResult.wDeptCd = LoginInfo.wDept;
+            //    }
+            //}
         }
         #endregion
 
@@ -667,19 +689,21 @@ namespace CRM.Share.ViewModel {
                 ObservableCollection<Option> _serviceCountLst = null;
                 ObservableCollection<Option> _companyLst = null;
                 ObservableCollection<Option> _taskSheetStatusLst = null;
-
+                UcUserViewModel _ucUserVM_FollowByCopy = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
                         () => _serviceCountLst = this.LoadServiceCounter(),
                         () => _companyLst = this.LoadCompany(),
                         () => _taskSheetStatusLst = this.LoadTaskSheetStatus(),
-                        () => this.LoadTaskTypeLst());
+                        () => this.LoadTaskTypeLst(),
+                        () => _ucUserVM_FollowByCopy = (UcUserViewModel)RollsMary.Share.Utils.CloneObject(UcUserVM));
                 });
 
                 ServiceCounterLst = _serviceCountLst;
                 CompanyLst = _companyLst;
                 TaskSheetStatusLst = _taskSheetStatusLst;
+                UcUserVM_FollowByCopy = _ucUserVM_FollowByCopy;
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
@@ -775,6 +799,13 @@ namespace CRM.Share.ViewModel {
 
                         TaskSheetResult = _rp.wLst;
 
+                        if (__isFirstLoad && UcUserVM_FollowByCopy != null) {
+                            if (TaskSheetResult?.wDeptCd != null && TaskSheetResult.wDeptCd != "") {
+                                UcUserVM.UsrDataFullLst = UcUserVM_FollowByCopy.UsrDataFullLst.Where(x => x.wDept == TaskSheetResult.wDeptCd).ToList();
+                            } else {
+                                UcUserVM.UsrDataFullLst = UcUserVM_FollowByCopy.UsrDataFullLst;
+                            }
+                        }
                         UcUserVM.SetUsrData(TaskSheetResult.wUsrRid);
                         UcAgentVM.wAgentCodeIn = TaskSheetResult.wRelateAgentCodeIn;
 

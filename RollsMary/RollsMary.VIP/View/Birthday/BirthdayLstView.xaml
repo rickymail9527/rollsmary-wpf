@@ -6,31 +6,38 @@
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:editors="http://wpfcontrols.com/"
-    xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:sdk="clr-namespace:RollsMary.Share.CRM.Controls;assembly=RollsMary.Share"
     xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:util="clr-namespace:RollsMary.VIP.Helper"
     xmlns:local="clr-namespace:RollsMary.VIP.View.Birthday"
+    x:Name="BirthdyLst"
     mc:Ignorable="d"
     d:DesignHeight="1080"
-    d:DesignWidth="1900">
+    d:DesignWidth="1900"
+    skin:ListViewSkin.ScrollableWidth="0"
+    skin:ListViewSkin.ViewportWidth="0"
+    skin:ListViewSkin.HorizontalOffset="0">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/RollsMary.Share;component/CRM/Controls/Filter.xaml" />
                 <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
                 <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/CalendarSkin.xaml" />
                 <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ListViewSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
-            <sys:Boolean x:Key="Boolean_False">False</sys:Boolean>
-            <sys:Boolean x:Key="Boolean_True">True</sys:Boolean>
+
+            <convert:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
-            <BindingProxy x:Key="CanRaisePreviewMouseWheelEvent" Value="{StaticResource Boolean_True}" />
+            <BindingProxy x:Key="CanRaisePreviewMouseWheelEvent" Value="{x:True}" />
 
             <Style x:Key="LabelTextBoxStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
                 <Setter Property="IsEnabled" Value="False" />
@@ -69,10 +76,10 @@
                                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
                                     <i:Interaction.Triggers>
                                         <i:EventTrigger EventName="Checked">
-                                            <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{StaticResource Boolean_False}" />
+                                            <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
                                         </i:EventTrigger>
                                         <i:EventTrigger EventName="Unchecked">
-                                            <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{StaticResource Boolean_True}" />
+                                            <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
                                         </i:EventTrigger>
                                     </i:Interaction.Triggers>
                                 </ToggleButton>
@@ -125,10 +132,10 @@
                                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
                                     <i:Interaction.Triggers>
                                         <i:EventTrigger EventName="Checked">
-                                            <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{StaticResource Boolean_False}" />
+                                            <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
                                         </i:EventTrigger>
                                         <i:EventTrigger EventName="Unchecked">
-                                            <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{StaticResource Boolean_True}" />
+                                            <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
                                         </i:EventTrigger>
                                     </i:Interaction.Triggers>
                                 </ToggleButton>
@@ -139,7 +146,7 @@
                                     IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}">
                                     <i:Interaction.Triggers>
                                         <i:EventTrigger EventName="TextChanged">
-                                            <ei:ChangePropertyAction PropertyName="IsChecked" TargetObject="{Binding ElementName=PART_DropDownButton}" Value="{StaticResource Boolean_True}" />
+                                            <ei:ChangePropertyAction PropertyName="IsChecked" TargetObject="{Binding ElementName=PART_DropDownButton}" Value="{x:True}" />
                                         </i:EventTrigger>
                                     </i:Interaction.Triggers>
                                 </TextBox>
@@ -181,10 +188,12 @@
                 </Style.Resources>
                 <Setter Property="IsEnabled" Value="False" />
                 <Setter Property="IsEditable" Value="False" />
+                <Setter Property="IsReadOnly" Value="True" />
                 <Setter Property="Border.CornerRadius" Value="3" />
                 <Style.Triggers>
                     <MultiTrigger>
                         <MultiTrigger.Conditions>
+                            <Condition Property="IsReadOnly" Value="False" />
                             <Condition Property="IsEnabled" Value="True" />
                             <Condition Property="IsEditable" Value="False" />
                         </MultiTrigger.Conditions>
@@ -192,6 +201,7 @@
                     </MultiTrigger>
                     <MultiTrigger>
                         <MultiTrigger.Conditions>
+                            <Condition Property="IsReadOnly" Value="False" />
                             <Condition Property="IsEnabled" Value="True" />
                             <Condition Property="IsEditable" Value="True" />
                         </MultiTrigger.Conditions>
@@ -199,18 +209,10 @@
                     </MultiTrigger>
                     <MultiDataTrigger>
                         <MultiDataTrigger.Conditions>
-                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsEditable}" Value="False" />
                             <Condition Binding="{Binding IsEditabled}" Value="True" />
                             <Condition Binding="{Binding IsEdit}" Value="True" />
                         </MultiDataTrigger.Conditions>
-                        <Setter Property="IsEnabled" Value="True" />
-                    </MultiDataTrigger>
-                    <MultiDataTrigger>
-                        <MultiDataTrigger.Conditions>
-                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsEditable}" Value="True" />
-                            <Condition Binding="{Binding IsEditabled}" Value="True" />
-                            <Condition Binding="{Binding IsEdit}" Value="True" />
-                        </MultiDataTrigger.Conditions>
+                        <Setter Property="IsReadOnly" Value="False" />
                         <Setter Property="IsEnabled" Value="True" />
                     </MultiDataTrigger>
                 </Style.Triggers>
@@ -221,97 +223,21 @@
             </Style>
 
             <Style x:Key="LabelDatePickerStyle" TargetType="{x:Type DatePicker}" BasedOn="{StaticResource DatePickerStyle}">
+                <Setter Property="IsEnabled" Value="False" />
                 <Setter Property="skin:CalendarSkin.IsReadOnly" Value="True" />
-                <Setter Property="Border.CornerRadius" Value="3" />
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="{x:Type DatePicker}">
-                            <Border
-                                x:Name="PART_Root"
-                                Padding="{TemplateBinding Padding}"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{TemplateBinding Border.CornerRadius}"
-                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
-                                UseLayoutRounding="{TemplateBinding UseLayoutRounding}">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <DatePickerTextBox x:Name="PART_TextBox" FocusVisualStyle="{x:Null}">
-                                        <DatePickerTextBox.Template>
-                                            <ControlTemplate TargetType="{x:Type DatePickerTextBox}">
-                                                <Grid>
-                                                    <ContentControl
-                                                        x:Name="PART_Watermark"
-                                                        VerticalAlignment="Center"
-                                                        Focusable="False"
-                                                        IsHitTestVisible="False"
-                                                        Opacity="0" />
-                                                    <ScrollViewer x:Name="PART_ContentHost">
-                                                        <ScrollViewer.Template>
-                                                            <ControlTemplate TargetType="{x:Type ScrollViewer}">
-                                                                <ScrollContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
-                                                            </ControlTemplate>
-                                                        </ScrollViewer.Template>
-                                                    </ScrollViewer>
-                                                </Grid>
-                                            </ControlTemplate>
-                                        </DatePickerTextBox.Template>
-                                    </DatePickerTextBox>
-                                    <ToggleButton
-                                        x:Name="PART_Button"
-                                        Grid.Column="1"
-                                        Focusable="False"
-                                        FontSize="18"
-                                        Content="&#xF702;"
-                                        FontFamily="{IconFontFamily}"
-                                        Foreground="{StaticResource Faded_Blue_FF347BCC}"
-                                        IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
-                                        <i:Interaction.Triggers>
-                                            <i:EventTrigger EventName="Checked">
-                                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{StaticResource Boolean_False}" />
-                                            </i:EventTrigger>
-                                            <i:EventTrigger EventName="Unchecked">
-                                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{StaticResource Boolean_True}" />
-                                            </i:EventTrigger>
-                                        </i:Interaction.Triggers>
-                                    </ToggleButton>
-                                    <Popup
-                                        x:Name="PART_Popup"
-                                        Grid.ColumnSpan="2"
-                                        AllowsTransparency="True"
-                                        StaysOpen="False"
-                                        Placement="Bottom"
-                                        PlacementTarget="{Binding ElementName=PART_Root}"
-                                        IsOpen="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsDropDownOpen}" />
-                                </Grid>
-                            </Border>
-                            <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="BorderBrush" Value="{StaticResource Faded_LightBlue_FF7EB4EA}" />
-                                </Trigger>
-                                <Trigger SourceName="PART_TextBox" Property="IsKeyboardFocused" Value="True">
-                                    <Setter Property="BorderBrush" Value="{StaticResource Faded_Blue_FF569DE5}" />
-                                </Trigger>
-                            </ControlTemplate.Triggers>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
                 <Style.Triggers>
                     <MultiDataTrigger>
                         <MultiDataTrigger.Conditions>
                             <Condition Binding="{Binding IsEditabled}" Value="True" />
                             <Condition Binding="{Binding IsEdit}" Value="True" />
                         </MultiDataTrigger.Conditions>
+                        <Setter Property="IsEnabled" Value="True" />
                         <Setter Property="skin:CalendarSkin.IsReadOnly" Value="False" />
                     </MultiDataTrigger>
                 </Style.Triggers>
             </Style>
 
-            <Style x:Key="TCheckBoxStyle" TargetType="{x:Type CheckBox}">
+            <Style x:Key="LabelCheckBoxStyle" TargetType="{x:Type CheckBox}">
                 <Setter Property="FocusVisualStyle" Value="{x:Null}" />
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Foreground" Value="{x:Null}" />
@@ -354,7 +280,7 @@
     </UserControl.Resources>
 
     <AdornerDecorator>
-        <DockPanel>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay}">
             <!--  Header  -->
             <DockPanel
                 DockPanel.Dock="Top"
@@ -382,8 +308,8 @@
                             </Style.Triggers>
                         </Style>
                     </StackPanel.Style>
-                    <ComboBox Width="200" DisplayMemberPath="Title" ItemsSource="{Binding ManualFilterLst, Mode=OneWay}" />
-                    <Button Width="32" Height="32" Style="{StaticResource StandardButtonStyle}">
+                    <ComboBox Visibility="Collapsed" Width="200" DisplayMemberPath="Title" ItemsSource="{Binding ManualFilterLst, Mode=OneWay}" />
+                    <Button Visibility="Collapsed" Width="32" Height="32" Style="{StaticResource StandardButtonStyle}">
                         <Path Stroke="{StaticResource Faded_Blue_FF347BCC}" Style="{StaticResource PlusSignPathStyle}" />
                     </Button>
                     <Button
@@ -395,330 +321,77 @@
                         Background="{StaticResource Faded_Green_FF17B498}"
                         DockPanel.Dock="Right"
                         Style="{StaticResource StandardButtonStyle}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <ei:CallMethodAction MethodName="FilterButton_Click" TargetObject="{Binding}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
                         <DockPanel>
                             <Path Fill="White" Style="{StaticResource FilterPathStyle}" />
-                            <TextBlock Text="篩選" TextAlignment="Center" />
+                            <TextBlock Text="{x:Static lang:Lang.txtFilterTitle}" TextAlignment="Center" />
                         </DockPanel>
                     </Button>
                 </StackPanel>
             </DockPanel>
             <!--  Filter  -->
-            <ListBox DockPanel.Dock="Top" MinHeight="48" ItemsSource="{Binding FilterLst, Mode=OneWay}">
+            <ListBox
+                DockPanel.Dock="Top"
+                MinHeight="48"
+                Style="{StaticResource FilterListStyle}"
+                DataContext="{Binding FilterVM}"
+                ItemsSource="{Binding FilterLst}">
                 <i:Interaction.Behaviors>
                     <SortBehavior Direction="Ascending" PropertyName="Sort" />
                 </i:Interaction.Behaviors>
-                <ListBox.Style>
-                    <Style TargetType="{x:Type ListBox}">
-                        <Setter Property="Padding" Value="16,0" />
-                        <Setter Property="Background" Value="#FFE5E5E5" />
-                        <Setter Property="BorderBrush" Value="#FFD5D5D6" />
-                        <Setter Property="BorderThickness" Value="0,0,0,2" />
-                        <Setter Property="SnapsToDevicePixels" Value="True" />
-                        <Setter Property="Grid.Row" Value="1" />
-                        <Setter Property="Grid.ColumnSpan" Value="2" />
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="{x:Type ListBox}">
-                                    <Border
-                                        Padding="{TemplateBinding Padding}"
-                                        Background="{TemplateBinding Background}"
-                                        BorderBrush="{TemplateBinding BorderBrush}"
-                                        BorderThickness="{TemplateBinding BorderThickness}">
-                                        <ItemsPresenter Margin="{TemplateBinding Padding}" />
-                                    </Border>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                        <Setter Property="ItemsPanel">
-                            <Setter.Value>
-                                <ItemsPanelTemplate>
-                                    <UniformGrid Columns="5" VirtualizingPanel.IsVirtualizing="True" />
-                                </ItemsPanelTemplate>
-                            </Setter.Value>
-                        </Setter>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding ElementName=FilterDropDownButton, Path=IsChecked}" Value="False">
-                                <Setter Property="Padding" Value="0" />
-                                <Setter Property="Background" Value="{x:Null}" />
-                                <Setter Property="BorderBrush" Value="{x:Null}" />
-                                <Setter Property="BorderThickness" Value="0" />
-                                <Setter Property="Grid.Row" Value="0" />
-                                <Setter Property="Grid.Column" Value="1" />
-                                <Setter Property="Grid.ColumnSpan" Value="1" />
-                                <Setter Property="ItemsPanel">
-                                    <Setter.Value>
-                                        <ItemsPanelTemplate>
-                                            <VirtualizingStackPanel Orientation="Horizontal" />
-                                        </ItemsPanelTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </ListBox.Style>
-                <ListBox.Resources>
-                    <Style x:Key="FilterControlStyle" TargetType="{x:Type Control}">
-                        <Setter Property="Background" Value="White" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding FilterType}" Value="TextBox">
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type Control}">
-                                            <TextBox Background="{TemplateBinding Background}" DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding FilterType}" Value="AutoCompleteTextBox">
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type Control}">
-                                            <editors:AutoCompleteTextBox
-                                                x:Name="ItemsLst"
-                                                Height="32"
-                                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
-                                                DisplayMember="Title"
-                                                Provider="{Binding ItemsProvider, Mode=OneWay}"
-                                                SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
-                                                <i:Interaction.Triggers>
-                                                    <i:EventTrigger EventName="LostKeyboardFocus">
-                                                        <i:CallMethodAction MethodName="SelectedItemChanged" Parameter="{Binding ElementName=ItemsLst, Path=Text}" TargetObject="{Binding}" />
-                                                    </i:EventTrigger>
-                                                </i:Interaction.Triggers>
-                                            </editors:AutoCompleteTextBox>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding FilterType}" Value="ComboBox">
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type Control}">
-                                            <ComboBox
-                                                Background="{TemplateBinding Background}"
-                                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
-                                                DisplayMemberPath="Title"
-                                                ItemsSource="{Binding ItemLst, Mode=OneWay}"
-                                                SelectedItem="{Binding SelectedItem, Mode=TwoWay}" />
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </DataTrigger>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding FilterType}" Value="Date" />
-                                    <Condition Binding="{Binding DateType}" Value="Day" />
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type Control}">
-                                            <DatePicker
-                                                Background="{TemplateBinding Background}"
-                                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
-                                                SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
-                                                Style="{StaticResource DatePickerStyle}" />
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </MultiDataTrigger>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding FilterType}" Value="Date" />
-                                    <Condition Binding="{Binding DateType}" Value="Range" />
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type Control}">
-                                            <TextBox Background="{TemplateBinding Background}" DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" IsEnabled="False">
-                                                <TextBox.Text>
-                                                    <MultiBinding StringFormat="{}{0:yyyy-MM-dd} {1} {2:yyyy-MM-dd}">
-                                                        <Binding Mode="OneWay" Path="StartDate" />
-                                                        <Binding Mode="OneWay" Source="至" />
-                                                        <Binding Mode="OneWay" Path="EndDate" />
-                                                    </MultiBinding>
-                                                </TextBox.Text>
-                                            </TextBox>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </MultiDataTrigger>
-                        </Style.Triggers>
-                    </Style>
-
-                    <Style x:Key="ReadOnlyFilterControlStyle" TargetType="{x:Type Control}">
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding FilterType}" Value="TextBox">
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type Control}">
-                                            <TextBlock>
-                                                <Run Text="{Binding Title, StringFormat='{}{0}:'}" />
-                                                <Run Text="{Binding Text}" />
-                                            </TextBlock>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding FilterType}" Value="AutoCompleteTextBox">
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type Control}">
-                                            <TextBlock>
-                                                <Run Text="{Binding Title, StringFormat='{}{0}:'}" />
-                                                <Run Text="{Binding SelectedItem.Title}" />
-                                            </TextBlock>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding FilterType}" Value="ComboBox">
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type Control}">
-                                            <TextBlock>
-                                                <Run Text="{Binding Title, StringFormat='{}{0}:'}" />
-                                                <Run Text="{Binding SelectedItem.Title}" />
-                                            </TextBlock>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </DataTrigger>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding FilterType}" Value="Date" />
-                                    <Condition Binding="{Binding DateType}" Value="Day" />
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type Control}">
-                                            <TextBlock>
-                                                <Run Text="{Binding Title, StringFormat='{}{0}:'}" />
-                                                <Run Text="{Binding SelectedDate, StringFormat='{}{0:yyyy-MM-dd}'}" />
-                                            </TextBlock>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </MultiDataTrigger>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding FilterType}" Value="Date" />
-                                    <Condition Binding="{Binding DateType}" Value="Range" />
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type Control}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock>
-                                                    <Run Text="{Binding Title, StringFormat='{}{0}:'}" />
-                                                    <Run Text="{Binding StartDate, StringFormat='{}{0:yyyy-MM-dd}'}" />
-                                                    <Run Text="至" />
-                                                    <Run Text="{Binding EndDate, StringFormat='{}{0:yyyy-MM-dd}'}" />
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </MultiDataTrigger>
-                        </Style.Triggers>
-                    </Style>
-
-                    <Style TargetType="{x:Type ListBoxItem}">
-                        <Setter Property="Height" Value="48" />
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                    <DockPanel>
-                                        <Button
-                                            Width="32"
-                                            Height="32"
-                                            Background="Transparent"
-                                            DockPanel.Dock="Right">
-                                            <i:Interaction.Triggers>
-                                                <i:EventTrigger EventName="Click">
-                                                    <i:CallMethodAction MethodName="RemoveFilter" Parameter="{Binding}" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=DataContext}" />
-                                                </i:EventTrigger>
-                                            </i:Interaction.Triggers>
-                                            <Button.Style>
-                                                <Style BasedOn="{StaticResource StandardButtonStyle}" TargetType="{x:Type Button}">
-                                                    <Setter Property="Cursor" Value="Hand" />
-                                                    <Setter Property="Visibility" Value="Hidden" />
-                                                    <Setter Property="Template">
-                                                        <Setter.Value>
-                                                            <ControlTemplate TargetType="{x:Type Button}">
-                                                                <Border Background="{TemplateBinding Background}">
-                                                                    <Rectangle
-                                                                        Width="16"
-                                                                        Height="3"
-                                                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                                        Fill="{StaticResource Faded_Red_FFD74153}" />
-                                                                </Border>
-                                                            </ControlTemplate>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsManual}" Value="True">
-                                                            <Setter Property="Visibility" Value="Visible" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </Button.Style>
-                                        </Button>
-                                        <Control
-                                            Width="200"
-                                            Height="32"
-                                            DockPanel.Dock="Right"
-                                            Style="{StaticResource FilterControlStyle}" />
-                                        <TextBlock
-                                            VerticalAlignment="Center"
-                                            Foreground="#FF347BCC"
-                                            TextAlignment="Right"
-                                            FontWeight="Bold"
-                                            Text="{Binding Title, StringFormat={}{0}：}" />
-                                    </DockPanel>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                        <Style.Triggers>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding ElementName=FilterDropDownButton, Path=IsChecked}" Value="False" />
-                                    <Condition Binding="{Binding IsNull}" Value="True" />
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </MultiDataTrigger>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding ElementName=FilterDropDownButton, Path=IsChecked}" Value="False" />
-                                    <Condition Binding="{Binding IsNull}" Value="False" />
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="FontSize" Value="16" />
-                                <Setter Property="Foreground" Value="#FF3A3F4B" />
-                                <Setter Property="Padding" Value="4" />
-                                <Setter Property="FontWeight" Value="Bold" />
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                            <Control Margin="{TemplateBinding Padding}" VerticalAlignment="Center" Style="{StaticResource ReadOnlyFilterControlStyle}" />
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </MultiDataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </ListBox.Resources>
             </ListBox>
 
-            <!--  Person Birthday and Gift List  -->
+            <!--  Birthday Gift List  -->
             <DockPanel Background="White">
                 <sdk:PageNavigator
-                    Height="48"
                     DockPanel.Dock="Bottom"
+                    Height="48"
                     FontSize="12"
+                    DataContext="{Binding PageVM, Mode=OneTime}"
+                    PageSize="{Binding PageSize, Mode=OneWay}"
+                    CurrentPageNumber="{Binding PageNum, Mode=TwoWay}"
+                    TotalRecordNumber="{Binding TotalRecord, Mode=OneWay}"
                     PageTitle="{x:Static lang:Lang.txtPageTitle}"
                     RecordNumberTitle="{x:Static lang:Lang.txtRecordNumberTitle}" />
-                <ListView MinHeight="400" skin:ListViewSkin.GroupName="BirthdayLst" ItemsSource="{Binding BirthdayLst, Mode=OneWay, IsAsync=True}">
+                <ListView
+                    MinHeight="400"
+                    ItemsSource="{Binding BirthdayLst, Mode=OneWay, IsAsync=True}"
+                    skin:ListViewSkin.BindingScrollViewer="True"
+                    skin:ListViewSkin.ScrollableWidth="{Binding ElementName=BirthdyLst, Path=(skin:ListViewSkin.ScrollableWidth), Mode=TwoWay}"
+                    skin:ListViewSkin.ViewportWidth="{Binding ElementName=BirthdyLst, Path=(skin:ListViewSkin.ViewportWidth), Mode=TwoWay}"
+                    skin:ListViewSkin.HorizontalOffset="{Binding ElementName=BirthdyLst, Path=(skin:ListViewSkin.HorizontalOffset), Mode=TwoWay}"
+                    skin:ListViewSkin.RaiseMouseWheelEvent="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}, Path=Value, Mode=OneWay}">
                     <ListView.Resources>
+                        <Style x:Key="BirthdayGiftLst" TargetType="{x:Type ListView}" BasedOn="{StaticResource {x:Type ListView}}">
+                            <Setter Property="skin:GridViewHeader.Background" Value="#FFDBF0EC" />
+                            <Setter Property="skin:GridViewHeader.Foreground" Value="#FF614A0B" />
+                            <Style.Resources>
+                                <Style TargetType="{x:Type ListViewItem}">
+                                    <Setter Property="MinHeight" Value="48" />
+                                    <Setter Property="Margin" Value="0" />
+                                    <Setter Property="Padding" Value="0" />
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                    <Setter Property="skin:ListViewItem.IsReadOnly" Value="False" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="{x:Type ListViewItem}">
+                                                <GridViewRowPresenter x:Name="PART_RowPresenter" skin:ListViewItem.ContentMargin="2,0" />
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="skin:ListViewItem.IsReadOnly" Value="True">
+                                                        <Setter TargetName="PART_RowPresenter" Property="IsEnabled" Value="False" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Style.Resources>
+                        </Style>
+
                         <Style x:Key="RollingDtl" TargetType="{x:Type Control}">
                             <Setter Property="Focusable" Value="False" />
                             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -734,13 +407,13 @@
                                             Background="{StaticResource Faded_LightBlue_FFD1EFFF}">
                                             <UniformGrid Columns="1" TextBlock.FontSize="14">
                                                 <TextBlock
-                                                    Text="近3個月平均"
+                                                    Text="{x:Static lang:Lang.txtAvgRollingOfThreeMonthTitle}"
                                                     FontWeight="Bold"
                                                     TextAlignment="Center"
                                                     VerticalAlignment="Center" />
                                                 <TextBlock>
                                                     <TextBlock
-                                                        Text="轉碼"
+                                                        Text="{x:Static lang:Lang.global_txtRollTran}"
                                                         Foreground="White"
                                                         TextAlignment="Center"
                                                         VerticalAlignment="Center"
@@ -766,7 +439,7 @@
                                                 </TextBlock>
                                                 <TextBlock>
                                                     <TextBlock
-                                                        Text="欠M"
+                                                        Text="{x:Static lang:Lang.txtNoReturnTitle}"
                                                         Foreground="White"
                                                         TextAlignment="Center"
                                                         VerticalAlignment="Center"
@@ -797,41 +470,6 @@
                             </Setter>
                         </Style>
 
-                        <Style x:Key="BirthdayGiftLst" TargetType="{x:Type ListView}" BasedOn="{StaticResource {x:Type ListView}}">
-                            <Style.Resources>
-                                <SolidColorBrush x:Key="TitleForeground" Color="#FF614A0B" />
-                                <SolidColorBrush x:Key="TitleBackground" Color="#FFDBF0EC" />
-                                <SolidColorBrush x:Key="BorderBrush" Color="#FFD5D5D6" />
-
-                                <Style TargetType="{x:Type GridViewColumnHeader}" BasedOn="{StaticResource {x:Type GridViewColumnHeader}}">
-                                    <Setter Property="Height" Value="48" />
-                                    <Setter Property="FontWeight" Value="Bold" />
-                                    <Setter Property="Background" Value="{StaticResource TitleBackground}" />
-                                    <Setter Property="Foreground" Value="{StaticResource TitleForeground}" />
-                                </Style>
-
-                                <Style TargetType="{x:Type ListViewItem}">
-                                    <Setter Property="MinHeight" Value="48" />
-                                    <Setter Property="Margin" Value="0" />
-                                    <Setter Property="Padding" Value="0" />
-                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                                    <Setter Property="skin:ListViewItem.IsReadOnly" Value="False" />
-                                    <Setter Property="Template">
-                                        <Setter.Value>
-                                            <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                                <GridViewRowPresenter x:Name="PART_RowPresenter" skin:ListViewItem.ContentMargin="2,0" />
-                                                <ControlTemplate.Triggers>
-                                                    <Trigger Property="skin:ListViewItem.IsReadOnly" Value="True">
-                                                        <Setter TargetName="PART_RowPresenter" Property="IsEnabled" Value="False" />
-                                                    </Trigger>
-                                                </ControlTemplate.Triggers>
-                                            </ControlTemplate>
-                                        </Setter.Value>
-                                    </Setter>
-                                </Style>
-                            </Style.Resources>
-                        </Style>
-
                         <Style x:Key="BirthdayGiftDtl" TargetType="{x:Type Control}">
                             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
                             <Setter Property="Template">
@@ -848,27 +486,26 @@
                                             <ListView Style="{StaticResource BirthdayGiftLst}" ItemsSource="{Binding BirthdayGiftLst, Mode=OneWay, IsAsync=True}">
                                                 <ListView.View>
                                                     <GridView>
-                                                        <GridViewColumn Width="200">
-                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False">
-                                                                <TextBlock Text="{x:Static lang:Lang.txtGiftReason}" Padding="8,0,0,0" />
-                                                            </GridViewColumnHeader>
+                                                        <GridViewColumn Width="170">
+                                                            <GridViewColumnHeader IsHitTestVisible="False" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtGiftReason}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <TextBox
                                                                         MinHeight="32"
+                                                                        AcceptsReturn="True"
                                                                         TextWrapping="Wrap"
                                                                         Text="{Binding GiftReason, Mode=TwoWay}"
                                                                         Style="{StaticResource LabelTextBoxStyle}" />
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
-                                                        <GridViewColumn>
-                                                            <GridViewColumnHeader Width="60" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtVIPPersonGender}" />
+                                                        <GridViewColumn Width="60">
+                                                            <GridViewColumnHeader IsHitTestVisible="False" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtVIPPersonGender}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <ComboBox
                                                                         Height="32"
-                                                                        IsEnabled="False"
+                                                                        IsReadOnly="True"
                                                                         DisplayMemberPath="Title"
                                                                         SelectedValuePath="Key"
                                                                         SelectedValue="{Binding Gender}"
@@ -877,88 +514,116 @@
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
-                                                        <GridViewColumn>
-                                                            <GridViewColumnHeader Width="90" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtPersonSolarBirthday}" />
-                                                            <GridViewColumn.CellTemplate>
-                                                                <DataTemplate>
-                                                                    <TextBlock Text="{Binding SolarBirthday, StringFormat={}{0:yyyy-MM-dd}}" />
-                                                                </DataTemplate>
-                                                            </GridViewColumn.CellTemplate>
-                                                        </GridViewColumn>
-                                                        <GridViewColumn>
-                                                            <GridViewColumnHeader Width="90" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtPersonLunarBirthday}" />
-                                                            <GridViewColumn.CellTemplate>
-                                                                <DataTemplate>
-                                                                    <TextBlock Text="{Binding LunarBirthday, StringFormat={}{0:yyyy-MM-dd}}" />
-                                                                </DataTemplate>
-                                                            </GridViewColumn.CellTemplate>
-                                                        </GridViewColumn>
-                                                        <GridViewColumn>
-                                                            <GridViewColumnHeader Width="100" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtBirthdayGiftBudgetAmt}" />
-                                                            <GridViewColumn.CellTemplate>
-                                                                <DataTemplate>
-                                                                    <TextBox Height="32" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding BudgetAmt, Mode=TwoWay}" />
-                                                                </DataTemplate>
-                                                            </GridViewColumn.CellTemplate>
-                                                        </GridViewColumn>
-                                                        <GridViewColumn>
-                                                            <GridViewColumnHeader Width="240" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtBirthdayGift}" />
-                                                            <GridViewColumn.CellTemplate>
-                                                                <DataTemplate>
-                                                                    <DockPanel>
-                                                                        <Button Width="32" Height="32">
-                                                                            <i:Interaction.Triggers>
-                                                                                <i:EventTrigger EventName="Click">
-                                                                                    <i:CallMethodAction MethodName="Add" 
-                                                                                                        Parameter="{Binding Converter={util:InstanceActivator TagetType={x:Type local:GiftImgView}}}" 
-                                                                                                        TargetObject="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=5}, Path=Children}" />
-                                                                                </i:EventTrigger>
-                                                                            </i:Interaction.Triggers>
-                                                                            <Button.Style>
-                                                                                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource StandardButtonStyle}">
-                                                                                    <Setter Property="IsEnabled" Value="False" />
-                                                                                    <Style.Triggers>
-                                                                                        <MultiDataTrigger>
-                                                                                            <MultiDataTrigger.Conditions>
-                                                                                                <Condition Binding="{Binding IsEditabled}" Value="True" />
-                                                                                                <Condition Binding="{Binding IsEdit}" Value="True" />
-                                                                                            </MultiDataTrigger.Conditions>
-                                                                                            <Setter Property="IsEnabled" Value="True" />
-                                                                                        </MultiDataTrigger>
-                                                                                    </Style.Triggers>
-                                                                                </Style>
-                                                                            </Button.Style>
-                                                                            <Image Source="{Binding ImageSource}"/>
-                                                                        </Button>
-                                                                        <TextBox MinHeight="32" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding GiftDescription, Mode=TwoWay}" />
-                                                                    </DockPanel>
-                                                                </DataTemplate>
-                                                            </GridViewColumn.CellTemplate>
-                                                        </GridViewColumn>
-                                                        <GridViewColumn>
-                                                            <GridViewColumnHeader Width="60" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.global_txtCurrency}" />
+                                                        <GridViewColumn Width="60">
+                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.global_txtCurrency}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <ComboBox
                                                                         Height="32"
                                                                         DisplayMemberPath="Title"
                                                                         SelectedValuePath="Key"
-                                                                        SelectedValue="{Binding CurrencyCd, Mode=TwoWay}"
+                                                                        SelectedValue="{Binding BudgetCurrencyCd, Mode=TwoWay}"
                                                                         ItemsSource="{Binding Value.CurrencyLst, Source={StaticResource DataContextProxy}}"
                                                                         Style="{StaticResource LabelCombBoxStyle}" />
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
-                                                        <GridViewColumn>
-                                                            <GridViewColumnHeader Width="100" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtBirthdayGiftTotalAmt}" />
+                                                        <GridViewColumn Width="100">
+                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtBirthdayGiftBudgetAmt}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
-                                                                    <TextBox Height="32" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding TotalAmt, Mode=TwoWay}" />
+                                                                    <TextBox Height="32" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding BudgetAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
-                                                        <GridViewColumn>
-                                                            <GridViewColumnHeader Width="80" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtContactWay}" />
+                                                        <GridViewColumn Width="200">
+                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtBirthdayGift}" />
+                                                            <GridViewColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <DockPanel>
+                                                                        <Button Width="32" Height="32">
+                                                                            <i:Interaction.Triggers>
+                                                                                <i:EventTrigger EventName="Click">
+                                                                                    <i:Interaction.Behaviors>
+                                                                                        <ei:ConditionBehavior>
+                                                                                            <ei:ConditionalExpression>
+                                                                                                <ei:ComparisonCondition LeftOperand="{Binding IsEditabled}" RightOperand="{x:True}" />
+                                                                                                <ei:ComparisonCondition LeftOperand="{Binding IsEdit}" RightOperand="{x:True}" />
+                                                                                            </ei:ConditionalExpression>
+                                                                                        </ei:ConditionBehavior>
+                                                                                    </i:Interaction.Behaviors>
+                                                                                    <i:CallMethodAction MethodName="Add" Parameter="{Binding Converter={util:InstanceActivator TagetType={x:Type local:GiftImgView}}}" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=6}, Path=Children}" />
+                                                                                </i:EventTrigger>
+                                                                            </i:Interaction.Triggers>
+                                                                            <Button.Style>
+                                                                                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource StandardButtonStyle}">
+                                                                                    <Setter Property="Margin" Value="0" />
+                                                                                    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                                                                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                                                                    <Setter Property="ToolTip">
+                                                                                        <Setter.Value>
+                                                                                            <Label
+                                                                                                FontSize="14"
+                                                                                                Background="White"
+                                                                                                BorderBrush="{StaticResource Faded_Blue_FF347BCC}"
+                                                                                                Style="{StaticResource PopupLabelStyle}">
+                                                                                                <Image Width="120" Height="120" Source="{Binding ImageSource}" />
+                                                                                            </Label>
+                                                                                        </Setter.Value>
+                                                                                    </Setter>
+                                                                                    <Style.Triggers>
+                                                                                        <DataTrigger Binding="{Binding ImageSource}" Value="{x:Null}">
+                                                                                            <Setter Property="ToolTip" Value="{x:Null}" />
+                                                                                        </DataTrigger>
+                                                                                    </Style.Triggers>
+                                                                                </Style>
+                                                                            </Button.Style>
+                                                                            <Grid>
+                                                                                <TextBlock
+                                                                                    HorizontalAlignment="Center"
+                                                                                    VerticalAlignment="Center"
+                                                                                    Text="&#xF706;"
+                                                                                    FontSize="20"
+                                                                                    FontFamily="{IconFontFamily}"
+                                                                                    Foreground="{StaticResource Faded_Blue_FF347BCC}"
+                                                                                    Visibility="{Binding IsEdit, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                                <Image Source="{Binding ImageSource}" />
+                                                                            </Grid>
+                                                                        </Button>
+                                                                        <TextBox
+                                                                            MinHeight="32"
+                                                                            AcceptsReturn="True"
+                                                                            TextWrapping="Wrap"
+                                                                            Style="{StaticResource LabelTextBoxStyle}"
+                                                                            Text="{Binding GiftDescription, Mode=TwoWay}" />
+                                                                    </DockPanel>
+                                                                </DataTemplate>
+                                                            </GridViewColumn.CellTemplate>
+                                                        </GridViewColumn>
+                                                        <GridViewColumn Width="60">
+                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.global_txtCurrency}" />
+                                                            <GridViewColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <ComboBox
+                                                                        Height="32"
+                                                                        DisplayMemberPath="Title"
+                                                                        SelectedValuePath="Key"
+                                                                        SelectedValue="{Binding CostCurrencyCd, Mode=TwoWay}"
+                                                                        ItemsSource="{Binding Value.CurrencyLst, Source={StaticResource DataContextProxy}}"
+                                                                        Style="{StaticResource LabelCombBoxStyle}" />
+                                                                </DataTemplate>
+                                                            </GridViewColumn.CellTemplate>
+                                                        </GridViewColumn>
+                                                        <GridViewColumn Width="100">
+                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtBirthdayGiftTotalAmt}" />
+                                                            <GridViewColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <TextBox Height="32" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding CostAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                </DataTemplate>
+                                                            </GridViewColumn.CellTemplate>
+                                                        </GridViewColumn>
+                                                        <GridViewColumn Width="80">
+                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtContactWay}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <ComboBox
@@ -971,32 +636,40 @@
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
-                                                        <GridViewColumn>
-                                                            <GridViewColumnHeader Width="120" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtPersonTelNumber}" />
+                                                        <GridViewColumn Width="120">
+                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtPersonTelNumber}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <TextBox Height="32" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding TelNumber, Mode=TwoWay}" />
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
-                                                        <GridViewColumn>
-                                                            <GridViewColumnHeader Width="120" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtWeChatNumber}" />
+                                                        <GridViewColumn Width="120">
+                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtWeChatNumber}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <TextBox Height="32" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding WeChatNumber, Mode=TwoWay}" />
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
-                                                        <GridViewColumn>
-                                                            <GridViewColumnHeader Width="120" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtWhatsappNumber}" />
+                                                        <GridViewColumn Width="120">
+                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtWeChatName}" />
+                                                            <GridViewColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <TextBox Height="32" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding WeChatName, Mode=TwoWay}" />
+                                                                </DataTemplate>
+                                                            </GridViewColumn.CellTemplate>
+                                                        </GridViewColumn>
+                                                        <GridViewColumn Width="120">
+                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtWhatsappNumber}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <TextBox Height="32" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding WhatsappNumber, Mode=TwoWay}" />
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
-                                                        <GridViewColumn>
-                                                            <GridViewColumnHeader Width="100" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtBirthdaySource}" />
+                                                        <GridViewColumn Width="100">
+                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtBirthdaySource}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <ComboBox
@@ -1009,12 +682,13 @@
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
-                                                        <GridViewColumn>
-                                                            <GridViewColumnHeader Width="200" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtRemarkTitle}" />
+                                                        <GridViewColumn Width="270">
+                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtRemarkTitle}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <TextBox
                                                                         MinHeight="32"
+                                                                        AcceptsReturn="True"
                                                                         TextWrapping="Wrap"
                                                                         Text="{Binding Remark, Mode=TwoWay}"
                                                                         Style="{StaticResource LabelTextBoxStyle}" />
@@ -1030,8 +704,8 @@
                             </Setter>
                         </Style>
 
-                        <Style TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource {x:Type ListViewItem}}">
-                            <Setter Property="skin:ListViewItem.IsRowDetailVisible" Value="{Binding IsDetailVisible, Mode=TwoWay}" />
+                        <Style TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource ListViewItemWithDetailStyle}">
+                            <Setter Property="skin:ListViewItem.IsRowDetailVisible" Value="{Binding IsGiftDetailVisible, Mode=TwoWay}" />
                             <Setter Property="skin:ListViewItem.RowDetailStyle" Value="{StaticResource BirthdayGiftDtl}" />
                         </Style>
                     </ListView.Resources>
@@ -1040,7 +714,11 @@
                             <!--  Expand Detail Button，不允許調整列寬，並且不綁定任何數據，在ListViewItem Template中，此列已佔用， CellTemplate必須要設置為空，否則會顯示Object.ToString()  -->
                             <GridViewColumn Width="48">
                                 <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False">
-                                    <ToggleButton Width="48" Height="48" Style="{StaticResource DropDownToggleButtonStyle}">
+                                    <ToggleButton
+                                        Width="48"
+                                        Height="48"
+                                        Style="{StaticResource DropDownToggleButtonStyle}"
+                                        IsChecked="{Binding IsExpandedAll, Mode=TwoWay}">
                                         <Path Style="{StaticResource ExpandedPath_2}" />
                                     </ToggleButton>
                                 </GridViewColumnHeader>
@@ -1049,9 +727,12 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="80">
-                                <GridViewColumnHeader SortBehavior.SortProperty="FollowDeptRid" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtBirthdayFollowDept}" Padding="16,0,0,0" />
-                                </GridViewColumnHeader>
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="FollowDeptRid"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtBirthdayFollowDept}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <ComboBox
@@ -1083,10 +764,13 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="80">
-                                <GridViewColumnHeader SortBehavior.SortProperty="GiftTypeCd" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtBirthdayGiftType}" Margin="16,0,0,0" />
-                                </GridViewColumnHeader>
+                            <GridViewColumn Width="70">
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="GiftTypeCd"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtBirthdayGiftType}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <ComboBox
@@ -1101,7 +785,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="80">
-                                <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" />
+                                <GridViewColumnHeader IsHitTestVisible="False" skin:GridViewHeader.CanResizeColumn="False" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" SnapsToDevicePixels="True" UseLayoutRounding="True">
@@ -1140,10 +824,13 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="150">
-                                <GridViewColumnHeader SortBehavior.SortProperty="AgentCode_Display" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtVIPAgentCode}" Margin="16,0,0,0" />
-                                </GridViewColumnHeader>
+                            <GridViewColumn Width="130">
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="AgentCode_Display"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtVIPAgentCode}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox
@@ -1154,10 +841,13 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="130">
-                                <GridViewColumnHeader SortBehavior.SortProperty="AgentName" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtAgentNameTitle}" Margin="16,0,0,0" />
-                                </GridViewColumnHeader>
+                            <GridViewColumn Width="100">
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="AgentName"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtAgentNameTitle}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox
@@ -1168,10 +858,13 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="130">
-                                <GridViewColumnHeader SortBehavior.SortProperty="PersonName" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtVIPPersonName}" Margin="16,0,0,0" />
-                                </GridViewColumnHeader>
+                            <GridViewColumn Width="100">
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="PersonName"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtVIPPersonName}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBox
@@ -1182,10 +875,30 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
+                            <GridViewColumn Width="60">
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="Relationship"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtVIPPersonRelationship}" />
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox
+                                            Height="32"
+                                            IsReadOnly="True"
+                                            Text="{Binding Relationship}"
+                                            Style="{StaticResource LabelTextBoxStyle}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <GridViewColumn Width="80">
-                                <GridViewColumnHeader SortBehavior.SortProperty="ApprovedStatus" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtApprovedStatus}" Margin="16,0,0,0" />
-                                </GridViewColumnHeader>
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="ApprovedStatus"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtApprovedStatus}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <ComboBox
@@ -1200,26 +913,34 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="80">
-                                <GridViewColumnHeader SortBehavior.SortProperty="GiftStatus" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtBirthdayGiftStatus}" Margin="16,0,0,0" />
-                                </GridViewColumnHeader>
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="GiftStatus"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtBirthdayGiftStatus}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <ComboBox
-                                            Height="32"
-                                            DisplayMemberPath="Title"
-                                            SelectedValuePath="Key"
-                                            SelectedValue="{Binding GiftStatus}"
-                                            Foreground="{Binding RelativeSource={RelativeSource Self}, Path=SelectedItem.Color}"
-                                            ItemsSource="{Binding Value.GiftStatusLst, Source={StaticResource DataContextProxy}}"
-                                            Style="{StaticResource LabelCombBoxStyle}" />
+                                        <DockPanel IsEnabled="{Binding ApprovedStatus, Converter={StaticResource CharYOrNToBoolConverter}}">
+                                            <ComboBox
+                                                Height="32"
+                                                DisplayMemberPath="Title"
+                                                SelectedValuePath="Key"
+                                                SelectedValue="{Binding GiftStatus}"
+                                                Foreground="{Binding RelativeSource={RelativeSource Self}, Path=SelectedItem.Color}"
+                                                ItemsSource="{Binding Value.GiftStatusLst, Source={StaticResource DataContextProxy}}"
+                                                Style="{StaticResource LabelCombBoxStyle}" />
+                                        </DockPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="100">
-                                <GridViewColumnHeader SortBehavior.SortProperty="AgentIdentity" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtAgentIdentityTitle}" Margin="16,0,0,0" />
-                                </GridViewColumnHeader>
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="AgentIdentity"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtAgentIdentityTitle}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <ComboBox
@@ -1236,34 +957,53 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="90">
-                                <GridViewColumnHeader SortBehavior.SortProperty="Birthday" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtBirthday}" Margin="16,0,0,0" />
-                                </GridViewColumnHeader>
+                            <GridViewColumn Width="130">
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="Birthday"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtBirthday}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox
+                                        <DatePicker
                                             Height="32"
-                                            IsReadOnly="True"
-                                            Style="{StaticResource LabelTextBoxStyle}"
-                                            Text="{Binding Birthday, StringFormat={}{0:yyyy-MM-dd}}" />
+                                            Style="{StaticResource LabelDatePickerStyle}"
+                                            SelectedDate="{Binding Birthday, Mode=OneWay}"
+                                            skin:CalendarSkin.IsReadOnly="True"
+                                            skin:CalendarSkin.IsChineseCalendar="{Binding IsChineseCalendar}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="110">
-                                <GridViewColumnHeader SortBehavior.SortProperty="PresetGiftDt" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtPresetGiftDt}" Margin="16,0,0,0" />
-                                </GridViewColumnHeader>
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="PresetGiftDt"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtPresetGiftDt}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <DatePicker Height="32" SelectedDate="{Binding PresetGiftDt, Mode=TwoWay}" Style="{StaticResource LabelDatePickerStyle}" />
+                                        <DatePicker Height="32" SelectedDate="{Binding PresetGiftDt, Mode=TwoWay}" Style="{StaticResource LabelDatePickerStyle}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="CalendarOpened">
+                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                </i:EventTrigger>
+                                                <i:EventTrigger EventName="CalendarClosed">
+                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </DatePicker>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="90">
-                                <GridViewColumnHeader SortBehavior.SortProperty="SMSStatus" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtBirthdaySMSStatus}" Margin="16,0,0,0" />
-                                </GridViewColumnHeader>
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="SMSStatus"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtBirthdaySMSStatus}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <DockPanel Height="32">
@@ -1299,23 +1039,29 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="60">
-                                <GridViewColumnHeader SortBehavior.SortProperty="IsPushWeChat" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtPushWeChat}" Margin="16,0,0,0" TextWrapping="Wrap" />
-                                </GridViewColumnHeader>
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="IsPushWeChat"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtPushWeChat}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <CheckBox
                                             Width="32"
                                             Height="32"
-                                            Style="{StaticResource TCheckBoxStyle}"
+                                            Style="{StaticResource LabelCheckBoxStyle}"
                                             IsChecked="{Binding IsPushWeChat, Mode=TwoWay}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="90">
-                                <GridViewColumnHeader SortBehavior.SortProperty="Region" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtRegionTitle}" Margin="16,0,0,0" />
-                                </GridViewColumnHeader>
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="Region"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtRegionTitle}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <ComboBox
@@ -1329,9 +1075,12 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="60">
-                                <GridViewColumnHeader SortBehavior.SortProperty="IsRefusedContact" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtRefusedContact}" Margin="16,0,0,0" />
-                                </GridViewColumnHeader>
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="IsRefusedContact"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtRefusedContact}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <ComboBox
@@ -1345,9 +1094,11 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="90">
-                                <GridViewColumnHeader SortBehavior.SortProperty="FollowTeamName" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtAgentFollowTeam}" Margin="16,0,0,0" />
-                                </GridViewColumnHeader>
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    SortBehavior.SortProperty="FollowTeamName"
+                                    skin:GridViewHeader.CanResizeColumn="True"
+                                    Content="{x:Static lang:Lang.txtAgentFollowTeam}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <ComboBox
@@ -1360,9 +1111,11 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="90">
-                                <GridViewColumnHeader SortBehavior.SortProperty="FollowUsrName" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtAgentFollowUsr}" Margin="16,0,0,0" />
-                                </GridViewColumnHeader>
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    SortBehavior.SortProperty="FollowUsrName"
+                                    skin:GridViewHeader.CanResizeColumn="True"
+                                    Content="{x:Static lang:Lang.txtAgentFollowUsr}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <ComboBox
@@ -1375,9 +1128,11 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="80">
-                                <GridViewColumnHeader SortBehavior.SortProperty="UpdBy" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtUpdateByTitle}" Margin="16,0,0,0" TextWrapping="Wrap" />
-                                </GridViewColumnHeader>
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    SortBehavior.SortProperty="UpdBy"
+                                    skin:GridViewHeader.CanResizeColumn="True"
+                                    Content="{x:Static lang:Lang.txtUpdateByTitle}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding UpdBy}" />
@@ -1385,9 +1140,12 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="90">
-                                <GridViewColumnHeader SortBehavior.SortProperty="UpdDt" skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock Text="{x:Static lang:Lang.txtUpdateDtTitle}" Margin="16,0,0,0" TextWrapping="Wrap" />
-                                </GridViewColumnHeader>
+                                <GridViewColumnHeader
+                                    Padding="16,0,0,0"
+                                    IsHitTestVisible="False"
+                                    SortBehavior.SortProperty="UpdDt"
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtUpdateDtTitle}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock>
@@ -1399,7 +1157,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="34">
-                                <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtActionType}" />
+                                <GridViewColumnHeader IsHitTestVisible="False" skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtActionType}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">

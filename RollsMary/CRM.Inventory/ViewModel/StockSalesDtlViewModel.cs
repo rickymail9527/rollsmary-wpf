@@ -2205,6 +2205,8 @@ namespace CRM.Inventory.ViewModel {
                         }
                     }
                 }
+
+                StockSalesResult.wPickupDt = DateTime.Now.Date;// 要加入「取貨日期」 -> 確認銷售的日期
             }
 
             return base.Before_SaveCommand();

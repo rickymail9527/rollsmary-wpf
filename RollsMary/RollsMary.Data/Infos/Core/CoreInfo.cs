@@ -21,6 +21,10 @@ namespace RollsMary.Data.Infos.Core {
 
         public string HealthCheck() {
             try {
+                if (AcsUtils.GetWebConfigValue("DisableIIS").ToUpper() == "Y") {
+                    return "FAILURE, UNDER MAINTENANCE";
+                }
+
                 using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
 
                 }
