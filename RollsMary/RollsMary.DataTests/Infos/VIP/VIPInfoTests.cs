@@ -95,8 +95,116 @@ namespace RollsMary.Data.Infos.VIP.Tests
         //}
 
 
+        [Test()]
+        public void GetVIPRollTranInTouchTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetVIPRollTranInTouch").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                GetVIPRollTranInTouchResult _rtnList = __info.GetVIPRollTranInTouch(JsonConvert.DeserializeObject<GetVIPRollTranInTouchRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetVIPInTouchAgentIdentityTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetVIPInTouchAgentIdentity").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetVIPInTouchAgentIdentityResult> _rtnList = __info.GetVIPInTouchAgentIdentity(JsonConvert.DeserializeObject<GetVIPInTouchAgentIdentityRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetVIPServiceStaffTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetVIPServiceStaff").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetVIPServiceStaffResult> _rtnList = __info.GetVIPServiceStaff(JsonConvert.DeserializeObject<GetVIPServiceStaffRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+
+        //[Test()]
+        //public void SetVIPRollTranInTouchTest() {
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetVIPRollTranInTouch").ToList();
+
+        //    foreach (TestCaseModel _t in _tcl) {
+        //        string _rtnMsg = "";
+        //        Stopwatch _sw = Stopwatch.StartNew();
+        //        SetVIPRollTranInTouchResult _rtnList = __info.SetVIPRollTranInTouch(JsonConvert.DeserializeObject<SetVIPRollTranInTouchRt>(_t.wInputJson), ref _rtnMsg);
+
+        //        if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+        //            Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+        //    }
+        //    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        //}
+
+        [Test()]
+        public void GetVIPServiceListTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetVIPServiceList").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetVIPServiceListResult> _rtnList = __info.GetVIPServiceList(JsonConvert.DeserializeObject<GetVIPServiceListRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetVIPServiceStaffListTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetVIPServiceStaffList").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetVIPServiceStaffListResult> _rtnList = __info.GetVIPServiceStaffList(JsonConvert.DeserializeObject<GetVIPServiceStaffListRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+        [Test()]
+        public void GetVIPRollTranTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetVIPRollTran").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetVIPRollTranResult> _rtnList = __info.GetVIPRollTran(JsonConvert.DeserializeObject<GetVIPRollTranRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+
 
 
 
     }
 }
+ 

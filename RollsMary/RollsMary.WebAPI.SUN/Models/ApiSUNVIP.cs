@@ -123,6 +123,10 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "updUsrId")]
         public long pUpdUsrId { get; set; }
 
+        [JsonProperty(PropertyName = "compNo")]
+        public int pCompNo { get; set; }
+
+
     }
 
     public class setVIPServiceRecordRt {

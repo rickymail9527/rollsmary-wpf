@@ -351,8 +351,8 @@ namespace RollsMary.VIP.ViewModel {
 
         public override void Preload() {
 
-           // long wRollTranInTouchRid = 99000000010108;
-            long wRollTranInTouchRid = 0;
+            long wRollTranInTouchRid = 10000000010000;
+           // long wRollTranInTouchRid = 0;
 
             if (wRollTranInTouchRid != 0) {
                 //update data
@@ -440,7 +440,7 @@ namespace RollsMary.VIP.ViewModel {
 
 
                 if (EditMode) {
-                    DataSet_RollTranInTouch.wIsAPI = 'F';
+                    DataSet_RollTranInTouch.wIsAPI = 'N';
                     DataSet_RollTranInTouch.wCompNo = LoginInfo.wCompNo;
                     DataSet_RollTranInTouch.wLatitude = 0;
                     DataSet_RollTranInTouch.wLongitude = 0;
@@ -450,7 +450,7 @@ namespace RollsMary.VIP.ViewModel {
                     InsertUpdate_Mode = 'U';
                 } else if(RollTranInTouchID != null) {
                     DataSet_RollTranInTouch.wRollTranNo = RollTranInTouchID;
-                    DataSet_RollTranInTouch.wIsAPI = 'F';
+                    DataSet_RollTranInTouch.wIsAPI = 'N';
                     DataSet_RollTranInTouch.wCompNo = LoginInfo.wCompNo;
                     DataSet_RollTranInTouch.wLatitude = 0;
                     DataSet_RollTranInTouch.wLongitude = 0;
@@ -497,7 +497,8 @@ namespace RollsMary.VIP.ViewModel {
                         StaffData = DataSet_Staff.ToArray(),
                         AgentIdentityData = DataSet_InTouchAgentIdentity.ToArray(),
 
-                        InsertUpdate_Mode = InsertUpdate_Mode
+                        InsertUpdate_Mode = InsertUpdate_Mode,
+                        CompNo = LoginInfo.wCompNo
                     };
 
                     SetVIPRollTranInTouchRp _rp = __repository.SetVIPRollTranInTouch(_rt);

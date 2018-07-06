@@ -584,6 +584,9 @@ namespace RollsMary.VIP.VIPService {
         private RollsMary.VIP.VIPService.GetVIPInTouchAgentIdentityResult[] AgentIdentityDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char InsertUpdate_ModeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -599,6 +602,16 @@ namespace RollsMary.VIP.VIPService {
             }
             set {
                 this.AgentIdentityDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CompNo {
+            get {
+                return this.CompNoField;
+            }
+            set {
+                this.CompNoField = value;
             }
         }
         
@@ -2059,10 +2072,10 @@ namespace RollsMary.VIP.VIPService {
     public partial class SetVIPRollTranInTouchRp : RollsMary.Base.BaseService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.VIP.VIPService.SetVIPRollTranInTouchResult wDataField;
+        private RollsMary.VIP.VIPService.SetVIPRollTranInTouchRecordResult wDataField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.VIP.VIPService.SetVIPRollTranInTouchResult wData {
+        public RollsMary.VIP.VIPService.SetVIPRollTranInTouchRecordResult wData {
             get {
                 return this.wDataField;
             }
@@ -2074,9 +2087,9 @@ namespace RollsMary.VIP.VIPService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetVIPRollTranInTouchResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.VIPContext")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetVIPRollTranInTouchRecordResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.VIPContext")]
     [System.SerializableAttribute()]
-    public partial class SetVIPRollTranInTouchResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class SetVIPRollTranInTouchRecordResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;

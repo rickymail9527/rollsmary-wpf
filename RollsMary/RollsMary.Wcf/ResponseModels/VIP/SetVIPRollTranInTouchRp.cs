@@ -8,7 +8,7 @@ using System.Runtime.Serialization;
 namespace RollsMary.Wcf.ResponseModels.VIP {
     public class SetVIPRollTranInTouchRp : BaseRp {
         [DataMember]
-        public SetVIPRollTranInTouchResult wData { get; set; }
+        public SetVIPRollTranInTouchRecordResult wData { get; set; }
 
     }
 }

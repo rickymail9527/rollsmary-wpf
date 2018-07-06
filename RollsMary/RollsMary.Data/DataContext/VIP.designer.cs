@@ -199,6 +199,15 @@ namespace RollsMary.Data.DataContext.VIPContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pFromDate, pToDate, pAgentCodeIn, pUsrId, pStatus);
 			return ((ISingleResult<GetVIPServiceListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetVIPRollTranInTouchRecord")]
+		public ISingleResult<SetVIPRollTranInTouchRecordResult> SetVIPRollTranInTouchRecord([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pDtlAgentXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pDtlStaffXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pDtlAgentXML, pDtlStaffXML, pMainCompNo, pActionType, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((ISingleResult<SetVIPRollTranInTouchRecordResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgent_ByKeyResult
@@ -6766,6 +6775,32 @@ namespace RollsMary.Data.DataContext.VIPContext
 				if ((this._wServStatusTitle != value))
 				{
 					this._wServStatusTitle = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetVIPRollTranInTouchRecordResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetVIPRollTranInTouchRecordResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

@@ -22,8 +22,12 @@ namespace RollsMary.Data.RequestModels.VIP {
         [DataMember]
         public char InsertUpdate_Mode { get; set; }
 
+        [DataMember]
+        public int CompNo { get; set; }
+
+
     }
 
-  
+
 
 }

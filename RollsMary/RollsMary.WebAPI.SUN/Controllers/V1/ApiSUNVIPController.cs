@@ -781,8 +781,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.wInTouchTypeLst = GetTouchOption(_result, "TOUCH_TYPE", "");
                         _rp.wServiceRecordStatusLst = GetTouchOption(_result, "Serv_Status", "");
 
-
-
                         List<GetVIPServicesOptionSet_servicesCategory> _serviceslst = new List<GetVIPServicesOptionSet_servicesCategory>();
                         foreach (var item in _result.Where(x => x.wType == "Serv_Catgy")) {
                             _serviceslst.Add(new GetVIPServicesOptionSet_servicesCategory {
@@ -811,7 +809,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         public List<OptionLstModel> GetTouchOption(List<SUNMD_GetVIPTouchOptionResult> pList, string pType, string pParentCode) {
             List<OptionLstModel> _rtn = new List<OptionLstModel>();
-
             foreach (var item in pList.Where(x => x.wType == pType && x.wParentCode == pParentCode)) {
                 _rtn.Add(new OptionLstModel {
                     wCode = item.wCode,
@@ -820,9 +817,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 });
             }
-
             return _rtn;
-
         }
 
 
@@ -840,14 +835,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.wRealTimeWorkTypeLst = new List<OptionLstModel>();
                         _rp.wBreakType = new List<OptionLstModel>();
 
-
                         _rp.wCompLst = GetTouchOption(_result, "COMP", "");
                         _rp.wLocationType = GetTouchOption(_result, "LOCATIONTYPE", "");
                         _rp.wNonAgentJobTypeLst = GetTouchOption(_result, "TOUCH_TYPE", "");
                         _rp.wRealTimeWorkTypeLst = GetTouchOption(_result, "NON_JOB_TYPE", "");
                         _rp.wBreakType = GetTouchOption(_result, "BREAK_TYPE", "");
-
-
                     }
                 }
                 _rp.wCode = 0;
@@ -914,6 +906,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wStatus = InTouchStatusConverter(pRt.pStatus),
                 wUpdDt = pRt.pRecordDatetime,
                 wUpdBy = pRt.pUpdUsrId,
+                wCompNo = pRt.pCompNo,
                 wIsAPI = 'Y'
             };
 
@@ -983,7 +976,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     pStaffXML = XElement.Parse(_pXMLStr);
 
 
-                    SUNVIP_SetVIPRollTranInTouchRecordResult result = _dc.SUNVIP_SetVIPRollTranInTouchRecord(pXML, pAgentXML, pStaffXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                    SUNVIP_SetVIPRollTranInTouchRecordResult result = _dc.SUNVIP_SetVIPRollTranInTouchRecord(pXML, pRt.pCompNo, pAgentXML, pStaffXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
                     if (errorCode != 0) throw new Exception(errorMsg);
                     _rp.wResult.wRowid = result.RowID.GetValueOrDefault();
                 }
@@ -1117,7 +1110,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _pXMLStr = Transform.ToXML(StaffLst).InnerXml;
                     pStaffXML = XElement.Parse(_pXMLStr);
 
-                    SUNVIP_SetVIPServiceRecordResult result = _dc.SUNVIP_SetVIPServiceRecord(pXML, pAgentXML, pStaffXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                    SUNVIP_SetVIPServiceRecordResult result = _dc.SUNVIP_SetVIPServiceRecord(pXML, pAgentXML, pStaffXML, pRt.pCompNo, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
                     if (errorCode != 0) throw new Exception(errorMsg);
                     _rp.wResult.wRowid = result.RowID.GetValueOrDefault();
                 }

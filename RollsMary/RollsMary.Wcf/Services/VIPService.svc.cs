@@ -100,13 +100,17 @@ namespace RollsMary.Wcf.Services {
                 if (_rp.wRollTranInTouch != null) {
                     //agent
                     GetVIPInTouchAgentIdentityRt _agentIdentityRt = new GetVIPInTouchAgentIdentityRt() {
-                        pTableRID = _rp.wRollTranInTouch.RowID
+                        pRowID = 0,
+                        pTableRID = _rp.wRollTranInTouch.RowID,
+                        pTableName = "eVIPRollTranInTouch"
                     };
                     _rp.wAgentIdentityLst = _info.GetVIPInTouchAgentIdentity(_agentIdentityRt, ref _msg).ToList();
 
                     //staff
                     GetVIPServiceStaffRt _StaffRt = new GetVIPServiceStaffRt() {
-                        pTableRID = _rp.wRollTranInTouch.RowID
+                        pRowID = 0,
+                        pTableRID = _rp.wRollTranInTouch.RowID,
+                        pTableName = "eVIPRollTranInTouch"
                     };
                     _rp.wStaffLst = _info.GetVIPServiceStaff(_StaffRt, ref _msg).ToList();
                 }
