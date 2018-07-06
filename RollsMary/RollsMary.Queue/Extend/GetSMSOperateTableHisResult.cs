@@ -27,5 +27,7 @@ namespace RollsMary.Queue.DataContext {
         public string wSettleCurrCodeCName { get; set; }
 
         public decimal wSettleCurrCodeToHKDFxRate { get; set; }
+
+        public string wIsShift { get; set; }
     }
 }

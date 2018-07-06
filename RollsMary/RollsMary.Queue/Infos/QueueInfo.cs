@@ -3056,7 +3056,7 @@ namespace RollsMary.Queue.Infos {
             return _rtn;
         }
 
-        public void SetOperateTableHisSMS(string pRefNo) {
+        public void SetOperateTableHisSMS(string pRefNo,string pIsShift) {
             try {
                 GetSMSOperateTableHisResult _rtn = new GetSMSOperateTableHisResult();
                 int? _rtnCode = 0;
@@ -3100,6 +3100,7 @@ namespace RollsMary.Queue.Infos {
                             _rtn.wPlayTypeTitle = _valueList.Where(s => s.wKey == _rtn.wPlayType && s.wTableName == "mLookUp").Select(c => c.wValueFirst).FirstOrDefault();
                             _rtn.wCapitalCurrCodeCName = _valueList.Where(s => s.wKey == _rtn.wCapitalCurrCode && s.wTableName == "mCurrency").Select(c => c.wValueFirst).FirstOrDefault();
                             _rtn.wSettleCurrCodeCName = _valueList.Where(s => s.wKey == _rtn.wSettleCurrCode && s.wTableName == "mCurrency").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wIsShift = pIsShift;
 
                             string _settleCurrCodeToHKDFxRateStr = _valueList.Where(s => s.wKey == _rtn.wSettleCurrCode && s.wTableName == "mCurrencyPeriod").Select(c => c.wValueFirst).FirstOrDefault();
                             _rtn.wSettleCurrCodeToHKDFxRate = string.IsNullOrEmpty(_settleCurrCodeToHKDFxRateStr) ? 1 : Convert.ToDecimal(_settleCurrCodeToHKDFxRateStr);

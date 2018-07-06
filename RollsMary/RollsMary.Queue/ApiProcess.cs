@@ -723,13 +723,16 @@ namespace RollsMary.Queue {
                         pData.wSpParam = pData.wSpParam.Replace(" ", "");
                         spParamLst = pData.wSpParam.Split(',');
                         pRefNo = "";
+                        string _pIsShift = "";
                         DateTime pSMSDate = DateTime.MinValue;
                         foreach (string spParam in spParamLst) {
                             if (spParam.StartsWith("@pRefNo")) {
                                 pRefNo = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pIsShift")) {
+                                _pIsShift = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
-                        ProcessOperateTableHisSMS(pRefNo);
+                        ProcessOperateTableHisSMS(pRefNo,_pIsShift);
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                     } catch (Exception _ex) {

@@ -1029,9 +1029,9 @@ namespace RollsMary.Queue {
         }
 
         //OP#19876,營運 (OP#19876, [OpsMAN] 營運管理層報數群訊息)
-        public void ProcessOperateTableHisSMS(string pRefNo) {
+        public void ProcessOperateTableHisSMS(string pRefNo, string pIsShift) {
             try {
-                __info.SetOperateTableHisSMS(pRefNo);
+                __info.SetOperateTableHisSMS(pRefNo,pIsShift);
 
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);

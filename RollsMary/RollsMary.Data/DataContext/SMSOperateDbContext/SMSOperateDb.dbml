@@ -235,7 +235,7 @@
       <Column Name="wNewSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spa.SetProcessOperateSettleSMSToOpsMan" Method="SetProcessOperateSettleSMSToOpsMan">
+  <Function Name="spa.SetProcessOperateSMSToOpsMan" Method="SetProcessOperateSMSToOpsMan">
     <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(20)" />
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />

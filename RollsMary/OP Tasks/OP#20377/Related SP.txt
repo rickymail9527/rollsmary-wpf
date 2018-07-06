@@ -1,0 +1,10 @@
+﻿1. [RollsMary_Operate].[spa].[SetProcessOperateSMSToOpsMan]
+2. [RollsMary_Operate].[spa].[SetProcessOperateTableHisSMS]
+3. [RollsMary_Operate].[spa].[SetQueProcs]
+4. [RollsMary_Operate].[spa].[GenOperateTableHisSMS]
+
+
+
+
+
+注意：最好drop sp  [RollsMary_Operate].[spa].[SetProcessOperateSettleSMSToOpsMan],已經不用了

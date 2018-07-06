@@ -109,8 +109,8 @@ namespace RollsMary.Data.DataContext.SMSOperateDbContext
 			return ((ISingleResult<GetSMSOperateShareTelLstResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessOperateSettleSMSToOpsMan")]
-		public int SetProcessOperateSettleSMSToOpsMan([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessOperateSMSToOpsMan")]
+		public int SetProcessOperateSMSToOpsMan([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo, pErrMsg);
 			pErrMsg = ((string)(result.GetParameterValue(1)));
