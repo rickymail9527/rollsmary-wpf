@@ -1813,6 +1813,21 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<SUNCRM_GetAgentFundFlowSummaryResult> SUNCRM_GetAgentFundFlowSummary(string pAgentCodeIn, string pYearMth) {
+            try {
+                List<SUNCRM_GetAgentFundFlowSummaryResult> _return = null;
+                int? pRtnCode = 0;
+                string pErrMessage = "";
+
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetMDCreditHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
     }
 }

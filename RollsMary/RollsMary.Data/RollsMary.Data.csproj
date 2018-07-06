@@ -3490,8 +3490,8 @@
     </None>
     <None Include="DataContext\Report.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>Report.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>Report.designer.cs</LastGenOutput>
     </None>
     <None Include="DataContext\ReportAccount.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>

@@ -2224,8 +2224,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     ValCollect["pCreditFlag"] = pRt.wCreditFlag;
                     ValCollect["pAssetsFlag"] = pRt.wAssetsFlag;
                     ValCollect["pPerformanceFlag"] = pRt.wPerformanceFlag;
-                    byte[] pdfReportByte = new byte[0];
-                    //byte[] pdfReportByte = new Data.Infos.Report.OtherReport.ExRptMDWinLossV3(ValCollect, "PDF").ExportExcelReport();
+                    ValCollect["pLineGrp"] = "";
+                    ValCollect["pLocation"] = "macau";
+                    ValCollect["pIncludeDecimal"] = "N";
+                    //byte[] pdfReportByte = new byte[0];
+                    byte[] pdfReportByte = new Data.Infos.Report.OtherReport.ExRptMDWinLossV3(ValCollect, "PDF").ExportExcelReport();
                     _rp.wResult = Convert.ToBase64String(pdfReportByte, 0, pdfReportByte.Length);
                 }
 
