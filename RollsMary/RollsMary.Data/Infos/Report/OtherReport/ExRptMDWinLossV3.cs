@@ -184,13 +184,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 Task.WaitAll(_Task_Sheet1, _Task_Sheet2, _Task_Sheet3, _Task_Sheet4, _Task_Sheet5);
 
-                __excel.Worksheets.AddCopy("a", __excel2.Worksheets[0]);
+                __excel.Worksheets.AddCopy("Sheet2", __excel2.Worksheets[0]);
 
-                __excel.Worksheets.AddCopy("ax", __excel3.Worksheets[0]);
+                __excel.Worksheets.AddCopy("Sheet3", __excel3.Worksheets[0]);
 
-                __excel.Worksheets.AddCopy("axs", __excel4.Worksheets[0]);
+                __excel.Worksheets.AddCopy("Sheet4", __excel4.Worksheets[0]);
 
-                __excel.Worksheets.AddCopy("ass", __excel5.Worksheets[0]);
+                __excel.Worksheets.AddCopy("Sheet5", __excel5.Worksheets[0]);
 
 
 
