@@ -2043,12 +2043,12 @@
             // groupHeader1
             // 
             this.groupHeader1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
-            this.label53,
             this.SignData,
-            this.label84,
             this.label85,
+            this.label53,
+            this.label84,
             this.label52});
-            this.groupHeader1.Height = 8.95775F;
+            this.groupHeader1.Height = 9.093167F;
             this.groupHeader1.KeepTogether = true;
             this.groupHeader1.Name = "groupHeader1";
             // 
@@ -2056,7 +2056,7 @@
             // 
             this.label53.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.label53.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label53.Height = 7.207F;
+            this.label53.Height = 7.367F;
             this.label53.HyperLink = null;
             this.label53.Left = 0F;
             this.label53.Name = "label53";
@@ -2075,7 +2075,7 @@
             this.SignData.Name = "SignData";
             this.SignData.PictureAlignment = DataDynamics.ActiveReports.PictureAlignment.TopLeft;
             this.SignData.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.SignData.Top = 7.714F;
+            this.SignData.Top = 7.884F;
             this.SignData.Width = 7.122F;
             // 
             // label84
@@ -2092,7 +2092,7 @@
             this.label84.Style = "background-color: #CDBA88; font-family: PMingLiU; font-size: 8pt; text-align: lef" +
     "t; vertical-align: middle";
             this.label84.Text = "申請人簽署式樣 Signature Sample";
-            this.label84.Top = 7.507F;
+            this.label84.Top = 7.667F;
             this.label84.Width = 7.125F;
             // 
             // label85
@@ -2107,7 +2107,7 @@
             this.label85.Name = "label85";
             this.label85.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label85.Text = "";
-            this.label85.Top = 7.714F;
+            this.label85.Top = 7.874001F;
             this.label85.Width = 7.125F;
             // 
             // label52
