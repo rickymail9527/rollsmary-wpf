@@ -23153,7 +23153,7 @@
     <value>消費券價值</value>
   </data>
   <data name="txtGiftReason" xml:space="preserve">
-    <value>送禮原因</value>
+    <value>送客原因</value>
   </data>
   <data name="wIsReceived" xml:space="preserve">
     <value>已接收</value>
@@ -25046,23 +25046,19 @@
     <value>房間類型</value>
   </data>
   <data name="txtBigBedRoomAmtTitle" xml:space="preserve">
-    <value>大床
-房型</value>
+    <value>大床&#x000D;房型</value>
   </data>
   <data name="txtDoubleBedRoomAmtTitle" xml:space="preserve">
-    <value>雙床
-房型</value>
+    <value>雙床&#x000D;房型</value>
   </data>
   <data name="txtSuiteRoomAmtTitle" xml:space="preserve">
     <value>套房</value>
   </data>
   <data name="txtTotalRoomAmtTitle" xml:space="preserve">
-    <value>房間
-數量</value>
+    <value>房間&#x000D;數量</value>
   </data>
   <data name="txtDayOffsetTitle" xml:space="preserve">
-    <value>入住
-天數</value>
+    <value>入住&#x000D;天數</value>
   </data>
   <data name="txtCheckInDateTitle" xml:space="preserve">
     <value>入住日期</value>
@@ -25095,12 +25091,10 @@
     <value>跟進人</value>
   </data>
   <data name="txtUpdateByTitle" xml:space="preserve">
-    <value>最後
-修改人</value>
+    <value>最後&#x000D;修改人</value>
   </data>
   <data name="txtUpdateDtTitle" xml:space="preserve">
-    <value>最後
-修改日期</value>
+    <value>最後&#x000D;修改日期</value>
   </data>
   <data name="txtLstTitle" xml:space="preserve">
     <value>列表</value>
@@ -27965,7 +27959,7 @@
     <value>VIP客戶資料保存成功</value>
   </data>
   <data name="txtBirthdayFollowDept" xml:space="preserve">
-    <value>MD/VIP跟進</value>
+    <value>MD/VIP&#x000D;跟進</value>
   </data>
   <data name="txtBirthdayGiftType" xml:space="preserve">
     <value>是否送禮</value>
@@ -27983,13 +27977,13 @@
     <value>送出日期</value>
   </data>
   <data name="txtBirthdaySMSStatus" xml:space="preserve">
-    <value>發信息狀態</value>
+    <value>發信息&#x000D;狀態</value>
   </data>
   <data name="txtPushWeChat" xml:space="preserve">
-    <value>微信推送名片</value>
+    <value>微信推&#x000D;送名片</value>
   </data>
   <data name="txtRefusedContact" xml:space="preserve">
-    <value>拒絕接觸</value>
+    <value>拒絕&#x000D;接觸</value>
   </data>
   <data name="txtActionType" xml:space="preserve">
     <value>操作</value>
@@ -28032,6 +28026,9 @@
   </data>
   <data name="txtGiftApprovedCountOfMonth" xml:space="preserve">
     <value>需送出生日禮物數量</value>
+  </data>
+  <data name="txtBirthdayGiftReason" xml:space="preserve">
+    <value>送禮原因</value>
   </data>
   <data name="txtUnitTitle" xml:space="preserve">
     <value>個</value>
