@@ -1959,7 +1959,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     if (_remark != "") _remark = _remark + " | ";
                     _remark = _remark +
                         item.wURemark == "CIOU" ? Lang.txtMDCIOU + " " + ((item.wCreditCapitalAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT)
-                                                : Lang.RollSourceType_CREDIT + " " + ((item.wCreditCapitalAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                                                : _remark + Lang.RollSourceType_CREDIT + " " + ((item.wCreditCapitalAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                 }
 
                 //股本 
@@ -1990,7 +1990,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 if ((item.wCreditAmtHKD ?? 0) > 0) {
                     if (_remark != "") _remark = _remark + " | ";
                     _remark = _remark + item.wURemark == "CIOU" ? "(" + Lang.txtTemp + ") " + Lang.txtMDCIOU + " " + ((item.wCreditAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT)
-                                : Lang.txtTmpAmt + " " + ((item.wCreditAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                                : _remark + Lang.txtTmpAmt + " " + ((item.wCreditAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                 }
 
                 if (item.wIsFirst == "Y") _remark = _remark + " | " + Lang.txtFirst;
