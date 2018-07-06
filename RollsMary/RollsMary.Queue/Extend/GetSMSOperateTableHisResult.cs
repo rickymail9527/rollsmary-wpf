@@ -10,6 +10,10 @@ namespace RollsMary.Queue.DataContext {
 
         public string wAgentCName { get; set; }
 
+        public string wIntroAgentCode_Display { get; set; }
+
+        public string wIntroAgentCName { get; set; }
+
         public string wGameSiteName { get; set; }
 
         public string wPlayTypeTitle { get; set; }
@@ -23,5 +27,7 @@ namespace RollsMary.Queue.DataContext {
         public string wSettleCurrCodeCName { get; set; }
 
         public decimal wSettleCurrCodeToHKDFxRate { get; set; }
+
+        public string wIsShift { get; set; }
     }
 }

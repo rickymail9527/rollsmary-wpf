@@ -4,6 +4,7 @@ using RollsMary.Data;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
 using RollsMary.Queue.Helper;
+using RollsMary.Queue.Model;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -3055,7 +3056,7 @@ namespace RollsMary.Queue.Infos {
             return _rtn;
         }
 
-        public void SetOperateTableHisSMS(string pRefNo) {
+        public void SetOperateTableHisSMS(string pRefNo,string pIsShift) {
             try {
                 GetSMSOperateTableHisResult _rtn = new GetSMSOperateTableHisResult();
                 int? _rtnCode = 0;
@@ -3066,6 +3067,7 @@ namespace RollsMary.Queue.Infos {
                         List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
                         //mAgent
                         _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mAgent", wKey = _rtn.wAgentCodeIn });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mAgent", wKey = _rtn.wIntroducer });
 
                         //mLookUp
                         _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mLookUp", wKey = _rtn.wGameSite });
@@ -3089,13 +3091,16 @@ namespace RollsMary.Queue.Infos {
 
                         Data.WS_OP.OperateSoapClient _os = new Data.WS_OP.OperateSoapClient();
                         List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _valueList = _os.OP_GetValue_GetSMSOperateTableHis(_valueRt, ref _msg).ToList();
-                        if(_msg == "OK") {
+                        if (_msg == "OK") {
                             _rtn.wAgentCName = _valueList.Where(s => s.wKey == _rtn.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault();
                             _rtn.wAgentCode_Display = _valueList.Where(s => s.wKey == _rtn.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueSecond).FirstOrDefault();
+                            _rtn.wIntroAgentCName = _valueList.Where(s => s.wKey == _rtn.wIntroducer && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wIntroAgentCode_Display = _valueList.Where(s => s.wKey == _rtn.wIntroducer && s.wTableName == "mAgent").Select(c => c.wValueSecond).FirstOrDefault();
                             _rtn.wGameSiteName = _valueList.Where(s => s.wKey == _rtn.wGameSite && s.wTableName == "mLookUp").Select(c => c.wValueFirst).FirstOrDefault();
                             _rtn.wPlayTypeTitle = _valueList.Where(s => s.wKey == _rtn.wPlayType && s.wTableName == "mLookUp").Select(c => c.wValueFirst).FirstOrDefault();
                             _rtn.wCapitalCurrCodeCName = _valueList.Where(s => s.wKey == _rtn.wCapitalCurrCode && s.wTableName == "mCurrency").Select(c => c.wValueFirst).FirstOrDefault();
                             _rtn.wSettleCurrCodeCName = _valueList.Where(s => s.wKey == _rtn.wSettleCurrCode && s.wTableName == "mCurrency").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wIsShift = pIsShift;
 
                             string _settleCurrCodeToHKDFxRateStr = _valueList.Where(s => s.wKey == _rtn.wSettleCurrCode && s.wTableName == "mCurrencyPeriod").Select(c => c.wValueFirst).FirstOrDefault();
                             _rtn.wSettleCurrCodeToHKDFxRate = string.IsNullOrEmpty(_settleCurrCodeToHKDFxRateStr) ? 1 : Convert.ToDecimal(_settleCurrCodeToHKDFxRateStr);
@@ -3131,6 +3136,92 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
             return _rtn;
+        }
+
+
+        //2018-07-03 OP#20207   OPSMAN 營運總匯SMS 6/29
+        public void SetOpsTotalWinLossRollingByDateSMS(OpsTotalWinLossRollingDateParamModel pDateParam) {
+            try {
+                int? _rtnCode = 0;
+                string _msg = string.Empty;
+                using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
+                    Data.WS_OP.OperateSoapClient _os = new Data.WS_OP.OperateSoapClient();
+                    Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResult _settlePeriod = _os.OP_GetOpsSettlePeriod_ByDateTime(pDateParam.wThisDayEndDateTime ?? DateTime.Now, ref _msg).FirstOrDefault();
+                    string _OpsManGroupID = string.Empty;
+                    string _OpsUrl = string.Empty;
+
+                    if (_msg == "OK") {
+                        if (_settlePeriod == null) {
+                            _settlePeriod = new Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResult() { wStartDateTime = DateTime.Now, wEndDateTime = DateTime.Now };
+                        }
+
+                        pDateParam.wThisMonthStartDateTime = _settlePeriod.wStartDateTime ?? DateTime.Now;
+                        pDateParam.wThisMonthEndDateTime = _settlePeriod.wEndDateTime ?? DateTime.Now;
+
+                        //取Period &  匯率
+                        List<OpsTotalWinLossRollingDateParamModel> _setParamListPeriod = new List<OpsTotalWinLossRollingDateParamModel>();
+                        _setParamListPeriod.Add(pDateParam);
+                        XElement pXMLPeriod = null;
+                        string _pXMLStrPeriod = Transform.ToXML<OpsTotalWinLossRollingDateParamModel>(_setParamListPeriod).InnerXml;
+                        pXMLPeriod = XElement.Parse(_pXMLStrPeriod);
+
+                        List<GetOpsTotalWinLossRollingPeriodCodeInByDateResult> __rtnPeriodCodeInList = _dc.GetOpsTotalWinLossRollingPeriodCodeInByDate(pXMLPeriod, ref _rtnCode, ref _msg).ToList();
+                        if (AcsUtils.IsOutputMessageOK(_msg, _rtnCode)) {
+
+
+                            List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
+                            //mSysTable
+                            _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_URL" });
+                            _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" });
+
+                            if (__rtnPeriodCodeInList != null && __rtnPeriodCodeInList.Count() > 0) {
+                                foreach (var item in __rtnPeriodCodeInList) {
+                                    _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mCurrencyPeriod", wKey = item.wPeriodCodeIn });
+                                }
+
+                            }
+
+                            Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt();
+                            _valueRt.pOpTableKeyList = _keyList.ToArray();
+
+                            List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _valueList = _os.OP_GetValue_GetSMSOperateTableHis(_valueRt, ref _msg).ToList();
+                            if (_msg == "OK") {
+                                pDateParam.wOpsManSMSUrl = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_URL" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+                                pDateParam.wOpsManSMSGroupID = _valueList.Where(s => s.wKey == "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+
+                                List<OpsCurrencyPeriodParamModel> _rateList = new List<OpsCurrencyPeriodParamModel>();
+                                List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _rtnRateLst = _valueList.Where(s => s.wTableName == "mCurrencyPeriod").ToList();
+                                foreach (var item in _rtnRateLst) {
+                                    decimal _rate = 0;
+                                    decimal.TryParse(item.wValueThird, out _rate);
+                                    _rateList.Add(new OpsCurrencyPeriodParamModel() { wPeriodCodeIn = item.wKey, wYearMth = item.wValueFirst, wCurrCode = item.wValueSecond, wFxRate = _rate });
+                                }
+                                List<OpsTotalWinLossRollingDateParamModel> _setParamList = new List<OpsTotalWinLossRollingDateParamModel>();
+                                _setParamList.Add(pDateParam);
+                                XElement pXML = null;
+                                string _pXMLStr = Transform.ToXML<OpsTotalWinLossRollingDateParamModel>(_setParamList).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+
+                                XElement _pRateXML = null;
+                                string _pRateXMLStr = Transform.ToXML<OpsCurrencyPeriodParamModel>(_rateList).InnerXml;
+                                _pRateXML = XElement.Parse(_pRateXMLStr);
+                                _dc.SetProcessOpsTotalWinLossRollingByDateSMS(pXML, _pRateXML, ref _rtnCode, ref _msg);
+                            } else {
+                                throw new Exception(_msg);
+                            }
+                        } else {
+                            throw new Exception(_msg);
+                        }
+
+                    } else {
+                        throw new Exception(_msg);
+                    }
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("SetOpsTotalWinLossRollingByDateSMS_Error", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }
