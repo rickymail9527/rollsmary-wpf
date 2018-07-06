@@ -166,10 +166,10 @@
             this.label81 = new DataDynamics.ActiveReports.Label();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
-            this.label53 = new DataDynamics.ActiveReports.Label();
             this.SignData = new DataDynamics.ActiveReports.Picture();
-            this.label84 = new DataDynamics.ActiveReports.Label();
             this.label85 = new DataDynamics.ActiveReports.Label();
+            this.label53 = new DataDynamics.ActiveReports.Label();
+            this.label84 = new DataDynamics.ActiveReports.Label();
             this.label52 = new DataDynamics.ActiveReports.Label();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
             ((System.ComponentModel.ISupportInitialize)(this.txtAuthIdentity)).BeginInit();
@@ -309,10 +309,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtTelSMS_Exp)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label80)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label81)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label53)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.SignData)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label84)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label85)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label53)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label84)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label52)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
@@ -2052,6 +2052,33 @@
             this.groupHeader1.KeepTogether = true;
             this.groupHeader1.Name = "groupHeader1";
             // 
+            // SignData
+            // 
+            this.SignData.Height = 1.22F;
+            this.SignData.HyperLink = null;
+            this.SignData.ImageData = null;
+            this.SignData.Left = 0F;
+            this.SignData.Name = "SignData";
+            this.SignData.PictureAlignment = DataDynamics.ActiveReports.PictureAlignment.TopLeft;
+            this.SignData.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.SignData.Top = 7.884F;
+            this.SignData.Width = 7.122F;
+            // 
+            // label85
+            // 
+            this.label85.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label85.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label85.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label85.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label85.Height = 1.22F;
+            this.label85.HyperLink = null;
+            this.label85.Left = 0F;
+            this.label85.Name = "label85";
+            this.label85.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label85.Text = "";
+            this.label85.Top = 7.874001F;
+            this.label85.Width = 7.125F;
+            // 
             // label53
             // 
             this.label53.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
@@ -2065,18 +2092,6 @@
             this.label53.Text = resources.GetString("label53.Text");
             this.label53.Top = 0.3F;
             this.label53.Width = 7.125F;
-            // 
-            // SignData
-            // 
-            this.SignData.Height = 1.22F;
-            this.SignData.HyperLink = null;
-            this.SignData.ImageData = null;
-            this.SignData.Left = 0F;
-            this.SignData.Name = "SignData";
-            this.SignData.PictureAlignment = DataDynamics.ActiveReports.PictureAlignment.TopLeft;
-            this.SignData.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.SignData.Top = 7.884F;
-            this.SignData.Width = 7.122F;
             // 
             // label84
             // 
@@ -2094,21 +2109,6 @@
             this.label84.Text = "申請人簽署式樣 Signature Sample";
             this.label84.Top = 7.667F;
             this.label84.Width = 7.125F;
-            // 
-            // label85
-            // 
-            this.label85.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label85.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label85.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label85.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label85.Height = 1.22F;
-            this.label85.HyperLink = null;
-            this.label85.Left = 0F;
-            this.label85.Name = "label85";
-            this.label85.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
-            this.label85.Text = "";
-            this.label85.Top = 7.874001F;
-            this.label85.Width = 7.125F;
             // 
             // label52
             // 
@@ -2286,10 +2286,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtTelSMS_Exp)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label80)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label81)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label53)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.SignData)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label84)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label85)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label53)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label84)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label52)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
