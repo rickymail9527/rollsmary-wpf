@@ -62,17 +62,19 @@ namespace RollsMary.Data.Infos.Agent {
 
         public GetAgentSummaryResult GetAgentSummary(GetAgentSummaryRt pRt, ref string pMsg) {
             GetAgentSummaryResult _rtn = null;
+            long _usrId = 0;
+            long.TryParse(pRt.bUsrId, out _usrId);
 
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetAgentSummary(pRt.bCageCodeIn, pRt.pAgentCode, pRt.pAgentCName, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation).FirstOrDefault();
+                    _rtn = _dc.GetAgentSummary(pRt.bCageCodeIn, pRt.pAgentCode, pRt.pAgentCName, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation, _usrId).FirstOrDefault();
 
                     if (_rtn == null && !string.IsNullOrEmpty(pRt.pAgentCName)) {
                         string _simplifiedStr = ChineseConverter.Convert(pRt.pAgentCName, ChineseConversionDirection.TraditionalToSimplified);
 
                         if (!string.IsNullOrEmpty(_simplifiedStr) && pRt.pAgentCName != _simplifiedStr) {
-                            _rtn = _dc.GetAgentSummary(pRt.bCageCodeIn, pRt.pAgentCode, _simplifiedStr, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation).FirstOrDefault();
+                            _rtn = _dc.GetAgentSummary(pRt.bCageCodeIn, pRt.pAgentCode, _simplifiedStr, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation, _usrId).FirstOrDefault();
                         }
                     }
 
@@ -80,7 +82,7 @@ namespace RollsMary.Data.Infos.Agent {
                         string _traditionStr = ChineseConverter.Convert(pRt.pAgentCName, ChineseConversionDirection.SimplifiedToTraditional);
 
                         if (!string.IsNullOrEmpty(_traditionStr) && pRt.pAgentCName != _traditionStr) {
-                            _rtn = _dc.GetAgentSummary(pRt.bCageCodeIn, pRt.pAgentCode, _traditionStr, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation).FirstOrDefault();
+                            _rtn = _dc.GetAgentSummary(pRt.bCageCodeIn, pRt.pAgentCode, _traditionStr, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation, _usrId).FirstOrDefault();
                         }
                     }
                 }
