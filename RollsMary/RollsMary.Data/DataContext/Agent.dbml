@@ -6318,6 +6318,7 @@
       <Column Name="wAgentFollowUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wAgentFollowCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentFollowUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentFollowCurDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="wAgentFollowYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
       <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>

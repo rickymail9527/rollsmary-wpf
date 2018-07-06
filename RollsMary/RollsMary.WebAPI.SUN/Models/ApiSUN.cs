@@ -1970,4 +1970,24 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal? wWinLossHKD { get; set; }
         public decimal? wWinLossRatio { get; set; }
     }
+
+
+
+
+    //10.1 Get Agent Win Loss 
+    public class AgentWinLossLstV3 : WsMsg {
+
+        public byte[] wImage { get; set; }
+
+
+        public AgentWinLossLstV3() {
+            this.Reset();
+        }
+
+        public override void Reset() {
+            base.Reset();
+            wImage = new byte[0];
+
+        }
+    }
 }
