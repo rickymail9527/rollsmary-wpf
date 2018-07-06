@@ -47,7 +47,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #region 1.0 GetUsr
 
         [HttpPost]//1.0 GetUsr
-        public GetUsrModel GetUsr(string wActionCode, string wADAccount) {
+        public GetUsrModel GetUsr(string wActionCode, string wADAccount, string wAgentCodeIn = "") {
 
             GetUsrModel _rtn = new GetUsrModel() { wResult = "false" };
             List<SUNCRM_GetUsrResult> _list = new List<SUNCRM_GetUsrResult>();
@@ -70,7 +70,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 if (_isValid) {
 
-                    _list = _dc_api.SUNCRM_GetUsr(_symCrpt.Encrypt(wActionCode)).ToList();
+                    _list = _dc_api.SUNCRM_GetUsr(_symCrpt.Encrypt(wActionCode), wAgentCodeIn).ToList();
 
                     if (_list == null || _list.Count() == 0) {
                         _rtn.Code = ErrorCode;
@@ -2895,8 +2895,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 }
 
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 _rtn.Code = ErrorCode;
                 _rtn.Message = ex.Message;
             }

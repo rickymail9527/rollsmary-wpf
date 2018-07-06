@@ -23,6 +23,7 @@ namespace RollsMary.Data.Infos.Agent {
     public class AgentInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
 
         public List<GetAgentSummary_ExistResult> GetAgentSummary_Exist(GetAgentSummaryRt pRt, ref string pMsg) {
@@ -61,17 +62,19 @@ namespace RollsMary.Data.Infos.Agent {
 
         public GetAgentSummaryResult GetAgentSummary(GetAgentSummaryRt pRt, ref string pMsg) {
             GetAgentSummaryResult _rtn = null;
+            long _usrId = 0;
+            long.TryParse(pRt.bUsrId, out _usrId);
 
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetAgentSummary(pRt.bCageCodeIn, pRt.pAgentCode, pRt.pAgentCName, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation).FirstOrDefault();
+                    _rtn = _dc.GetAgentSummary(pRt.bCageCodeIn, pRt.pAgentCode, pRt.pAgentCName, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation, _usrId).FirstOrDefault();
 
                     if (_rtn == null && !string.IsNullOrEmpty(pRt.pAgentCName)) {
                         string _simplifiedStr = ChineseConverter.Convert(pRt.pAgentCName, ChineseConversionDirection.TraditionalToSimplified);
 
                         if (!string.IsNullOrEmpty(_simplifiedStr) && pRt.pAgentCName != _simplifiedStr) {
-                            _rtn = _dc.GetAgentSummary(pRt.bCageCodeIn, pRt.pAgentCode, _simplifiedStr, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation).FirstOrDefault();
+                            _rtn = _dc.GetAgentSummary(pRt.bCageCodeIn, pRt.pAgentCode, _simplifiedStr, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation, _usrId).FirstOrDefault();
                         }
                     }
 
@@ -79,7 +82,7 @@ namespace RollsMary.Data.Infos.Agent {
                         string _traditionStr = ChineseConverter.Convert(pRt.pAgentCName, ChineseConversionDirection.SimplifiedToTraditional);
 
                         if (!string.IsNullOrEmpty(_traditionStr) && pRt.pAgentCName != _traditionStr) {
-                            _rtn = _dc.GetAgentSummary(pRt.bCageCodeIn, pRt.pAgentCode, _traditionStr, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation).FirstOrDefault();
+                            _rtn = _dc.GetAgentSummary(pRt.bCageCodeIn, pRt.pAgentCode, _traditionStr, pRt.pAgentEName, pRt.pAgentCodeIn, pRt.pLocation, _usrId).FirstOrDefault();
                         }
                     }
                 }
@@ -1592,7 +1595,7 @@ namespace RollsMary.Data.Infos.Agent {
             List<GetAgentSummary_AmountByCurrCodeResult> _rtnList = new List<GetAgentSummary_AmountByCurrCodeResult>();
 
             try {
-                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_CreditSummary)) {
                     _dc.CommandTimeout = 300;
 
                     _rtnList = _dc.GetAgentSummary_AmountByCurrCode(pRt.pAgentCodeIn, pRt.pYear, pRt.pMonth, pRt.pCardCodeIn, pRt.pShowCommDrink, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn).ToList();

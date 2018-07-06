@@ -26363,10 +26363,10 @@
     <value>會計各館薪金表</value>
   </data>
   <data name="typeEXPDTL_Core" xml:space="preserve">
-    <value>各項費用記錄</value>
+    <value>各項攤分記錄</value>
   </data>
   <data name="typeEXPLST_Core" xml:space="preserve">
-    <value>各項費用管理</value>
+    <value>各項攤分管理</value>
   </data>
   <data name="txtExpenseByComm" xml:space="preserve">
     <value>包佣數</value>
