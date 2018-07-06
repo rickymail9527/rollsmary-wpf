@@ -1683,6 +1683,8 @@
     <Compile Include="RequestModels\Agent\SetAgentIdentityRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_ExpTran_ByExpCategoryRt.cs" />
     <Compile Include="RequestModels\VIP\ActionVIPPersonRt.cs" />
+    <Compile Include="RequestModels\VIP\GetBirthdayDailyLstRt.cs" />
+    <Compile Include="RequestModels\VIP\GetBirthdayDailySummaryRt.cs" />
     <Compile Include="RequestModels\VIP\GetBirthdayGiftLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetSpecifyDinnerRt.cs" />
     <Compile Include="RequestModels\Marketing\SetSpecifyDinnerRt.cs" />
@@ -2198,8 +2200,10 @@
     <Compile Include="RequestModels\VIP\GetAgentAuthLstForVIPRt.cs" />
     <Compile Include="RequestModels\VIP\GetAgentFollowForVIPRt.cs" />
     <Compile Include="RequestModels\VIP\GetBirthdayLstRt.cs" />
+    <Compile Include="RequestModels\VIP\GetBirthdayMonthSummaryRt.cs" />
     <Compile Include="RequestModels\VIP\GetDocumentForVIPRt.cs" />
-    <Compile Include="RequestModels\VIP\GetVIPPersonAgentByVIPPersonRidRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPPersonLstByAgentCodeRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPPersonShipLstRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPPersonLstRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
@@ -3537,7 +3541,9 @@
       <LastGenOutput>WebApiOperateDb.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
-    <None Include="DBConfigForAll.config" />
+    <None Include="DBConfigForAll.config">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -4595,7 +4601,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="bin\Debug\" />
     <Folder Include="DataContext\OperateSMSDbContext\" />
     <Folder Include="Infos\OperateSMSDb\" />
     <Folder Include="Properties\DataSources\" />

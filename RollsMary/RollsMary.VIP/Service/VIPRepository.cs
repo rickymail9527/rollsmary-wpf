@@ -19,7 +19,6 @@ namespace RollsMary.VIP.Service {
                     return pMethod.Invoke(_client);
                 }
             } catch (Exception e) {
-                // 把異常拋出到上一層，不能直接吃掉
                 throw e;
             }
         }
@@ -34,8 +33,12 @@ namespace RollsMary.VIP.Service {
             return this.Invoke(_client => _client.GetVIPPersonLst(pRt));
         }
 
-        public GetVIPPersonAgentByVIPPersonRidRp GetVIPPersonAgentByVIPPersonRid(GetVIPPersonAgentByVIPPersonRidRt pRt) {
-            return this.Invoke(_client => _client.GetVIPPersonAgentByVIPPersonRid(pRt));
+        public GetVIPPersonLstByAgentCodeRp GetVIPPersonLstByAgentCode(GetVIPPersonLstByAgentCodeRt pRt) {
+            return this.Invoke(_client => _client.GetVIPPersonLstByAgentCode(pRt));
+        }
+
+        public GetVIPPersonShipLstRp GetVIPPersonShipLst(GetVIPPersonShipLstRt pRt) {
+            return this.Invoke(_client => _client.GetVIPPersonShipLst(pRt));
         }
 
         public GetAgentAuthLstForVIPRp GetAgentAuthLst(GetAgentAuthLstForVIPRt pRt) {
@@ -58,6 +61,18 @@ namespace RollsMary.VIP.Service {
 
         public GetAgentFollowForVIPRp GetAgentFollow(GetAgentFollowForVIPRt pRt) {
             return this.Invoke(_client => _client.GetAgentFollowForVIP(pRt));
+        }
+
+        public GetBirthdayDailySummaryRp GetBirthdayDailySummary(GetBirthdayDailySummaryRt pRt) {
+            return this.Invoke(_client => _client.GetBirthdayDailySummary(pRt));
+        }
+
+        public GetBirthdayMonthSummaryRp GetBirthdayMonthSummary(GetBirthdayMonthSummaryRt pRt) {
+            return this.Invoke(_client => _client.GetBirthdayMonthSummary(pRt));
+        }
+
+        public GetBirthdayDailyLstRp GetBirthdayDailyLst(GetBirthdayDailyLstRt pRt) {
+            return this.Invoke(_client => _client.GetBirthdayDailyLst(pRt));
         }
         #endregion
 

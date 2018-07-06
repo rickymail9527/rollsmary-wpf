@@ -1,4 +1,5 @@
 ﻿using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global.Constants;
 using RollsMary.VIP.ViewModel.Birthday;
 using System.ComponentModel;
 
@@ -17,6 +18,8 @@ namespace RollsMary.VIP.ViewModel {
         public BirthdayViewModel() {
             CalendarVM.PropertyChanged += CalendarVM_PropertyChanged;
             BirthdayLstVM.PropertyChanged += BirthdayLstVM_PropertyChanged;
+
+            this.Set_CommandEnable(CommandLst.CloseCommand, false);
         }
 
         private void CalendarVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {

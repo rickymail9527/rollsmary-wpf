@@ -7,7 +7,9 @@ namespace RollsMary.VIP.Service {
 
         GetVIPPersonLstRp GetVIPPersonLst(GetVIPPersonLstRt pRt);
 
-        GetVIPPersonAgentByVIPPersonRidRp GetVIPPersonAgentByVIPPersonRid(GetVIPPersonAgentByVIPPersonRidRt pRt);
+        GetVIPPersonLstByAgentCodeRp GetVIPPersonLstByAgentCode(GetVIPPersonLstByAgentCodeRt pRt);
+
+        GetVIPPersonShipLstRp GetVIPPersonShipLst(GetVIPPersonShipLstRt pRt);
 
         GetAgentAuthLstForVIPRp GetAgentAuthLst(GetAgentAuthLstForVIPRt pRt);
         #endregion
@@ -20,6 +22,12 @@ namespace RollsMary.VIP.Service {
         GetBirthdayGiftLstRp GetBirthdayGiftLst(GetBirthdayGiftLstRt pRt);
 
         GetAgentFollowForVIPRp GetAgentFollow(GetAgentFollowForVIPRt pRt);
+
+        GetBirthdayDailySummaryRp GetBirthdayDailySummary(GetBirthdayDailySummaryRt pRt);
+
+        GetBirthdayMonthSummaryRp GetBirthdayMonthSummary(GetBirthdayMonthSummaryRt pRt);
+
+        GetBirthdayDailyLstRp GetBirthdayDailyLst(GetBirthdayDailyLstRt pRt);
         #endregion
 
         #region 文檔

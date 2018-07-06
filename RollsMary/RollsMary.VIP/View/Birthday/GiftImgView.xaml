@@ -6,9 +6,9 @@
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.VIP.View.Birthday"
+    xmlns:util="clr-namespace:RollsMary.VIP.Helper"
     mc:Ignorable="d"
     d:DesignHeight="1080"
     d:DesignWidth="1920"
@@ -17,14 +17,7 @@
     UseLayoutRounding="True"
     TextBlock.FontSize="14">
     <UserControl.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
-            </ResourceDictionary.MergedDictionaries>
-
-            <sys:Boolean x:Key="True">True</sys:Boolean>
-            <sys:Boolean x:Key="False">False</sys:Boolean>
-        </ResourceDictionary>
+        <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
     </UserControl.Resources>
 
     <Grid Height="400" Width="850">
@@ -36,10 +29,7 @@
                 <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
             </Rectangle.Effect>
         </Rectangle>
-        <DockPanel>
-            <DockPanel.Clip>
-                <RectangleGeometry Rect="0,0 850,400" RadiusX="8" RadiusY="8" />
-            </DockPanel.Clip>
+        <DockPanel util:Clip.RadiusX="8" util:Clip.RadiusY="8">
             <Grid DockPanel.Dock="Top" Height="46">
                 <TextBlock
                     Text="{x:Static lang:Lang.txtUploadImage}"
@@ -49,7 +39,7 @@
                 <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource ColseButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
-                            <i:CallMethodAction MethodName="SaveImage" TargetObject="{Binding}" Parameter="{StaticResource False}"/>
+                            <i:CallMethodAction MethodName="SaveImage" TargetObject="{Binding}" Parameter="{x:False}"/>
                         </i:EventTrigger>
                         <i:EventTrigger EventName="Click">
                             <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:GiftImgView}}" />
@@ -139,7 +129,7 @@
                         Style="{StaticResource ConfirmButtonStyle}">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="Click">
-                                <i:CallMethodAction MethodName="SaveImage" TargetObject="{Binding}" Parameter="{StaticResource True}"/>
+                                <i:CallMethodAction MethodName="SaveImage" TargetObject="{Binding}" Parameter="{x:True}"/>
                             </i:EventTrigger>
                             <i:EventTrigger EventName="Click">
                                 <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:GiftImgView}}" />

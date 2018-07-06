@@ -1461,10 +1461,14 @@
     <Compile Include="ResponseModels\VIP\ActionVIPPersonRp.cs" />
     <Compile Include="ResponseModels\VIP\GetAgentAuthLstForVIPRp.cs" />
     <Compile Include="ResponseModels\VIP\GetAgentFollowForVIPRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetBirthdayDailyLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetBirthdayDailySummaryRp.cs" />
     <Compile Include="ResponseModels\VIP\GetBirthdayGiftLstRp.cs" />
     <Compile Include="ResponseModels\VIP\GetBirthdayLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetBirthdayMonthSummaryRp.cs" />
     <Compile Include="ResponseModels\VIP\GetDocumentForVIPRp.cs" />
-    <Compile Include="ResponseModels\VIP\GetVIPPersonAgentByVIPPersonRidRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPPersonLstByAgentCodeRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPPersonShipLstRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPPersonLstRp.cs" />
     <Compile Include="Services\AccountingService.svc.cs">
       <DependentUpon>AccountingService.svc</DependentUpon>

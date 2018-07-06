@@ -2,6 +2,7 @@
 using RollsMary.Data.RequestModels.VIP;
 using RollsMary.Wcf.ResponseModels.VIP;
 using System;
+using System.Linq;
 using System.ServiceModel;
 
 namespace RollsMary.Wcf.Services {
@@ -54,11 +55,22 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetVIPPersonAgentByVIPPersonRidRp GetVIPPersonAgentByVIPPersonRid(GetVIPPersonAgentByVIPPersonRidRt pRt) {
-            var _rp = new GetVIPPersonAgentByVIPPersonRidRp();
+        public GetVIPPersonLstByAgentCodeRp GetVIPPersonLstByAgentCode(GetVIPPersonLstByAgentCodeRt pRt) {
+            var _rp = new GetVIPPersonLstByAgentCodeRp();
 
             var _msg = string.Empty;
-            var _lst = this.Invoke(_info => _info.GetVIPPersonAgentByVIPPersonRid(pRt, ref _msg), ref _msg);
+            var _lst = this.Invoke(_info => _info.GetVIPPersonLstByAgentCode(pRt, ref _msg), ref _msg);
+            _rp.wLst = _lst;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetVIPPersonShipLstRp GetVIPPersonShipLst(GetVIPPersonShipLstRt pRt) {
+            var _rp = new GetVIPPersonShipLstRp();
+
+            var _msg = string.Empty;
+            var _lst = this.Invoke(_info => _info.GetVIPPersonShipLst(pRt, ref _msg), ref _msg);
             _rp.wLst = _lst;
             _rp.msg = _msg;
 
@@ -120,6 +132,49 @@ namespace RollsMary.Wcf.Services {
 
             var _msg = string.Empty;
             var _lst = this.Invoke(_info => _info.GetAgentFollowForVIP(pRt, ref _msg), ref _msg);
+            _rp.wLst = _lst;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetBirthdayDailySummaryRp GetBirthdayDailySummary(GetBirthdayDailySummaryRt pRt) {
+            var _rp = new GetBirthdayDailySummaryRp();
+
+            var _msg = string.Empty;
+            var _lst = this.Invoke(_info => _info.GetBirthdayDailySummary(pRt, ref _msg), ref _msg);
+            _rp.wLst = _lst;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetBirthdayMonthSummaryRp GetBirthdayMonthSummary(GetBirthdayMonthSummaryRt pRt) {
+            var _rp = new GetBirthdayMonthSummaryRp();
+
+            var _msg = string.Empty;
+            var _lst = this.Invoke(_info => _info.GetBirthdayMonthSummary(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            var _result = _lst?.FirstOrDefault();
+            if (_result != null) {
+                _rp.wTotalCount = _result.wTotalCount.GetValueOrDefault(0);
+                _rp.wApprovedCount = _result.wApprovedCount.GetValueOrDefault(0);
+                _rp.wUnApprovedCount = _result.wUnApprovedCount.GetValueOrDefault(0);
+                _rp.wUnSendCount = _result.wUnSendCount.GetValueOrDefault(0);
+                _rp.wTotalBudgetAmt = _result.wTotalBudgetAmt.GetValueOrDefault(0);
+                _rp.wApprovedBudgetAmt = _result.wApprovedBudgetAmt.GetValueOrDefault(0);
+                _rp.wBalanceBudgetAmt = _result.wBalanceBudgetAmt.GetValueOrDefault(0);
+            }
+
+            return _rp;
+        }
+
+        public GetBirthdayDailyLstRp GetBirthdayDailyLst(GetBirthdayDailyLstRt pRt) {
+            var _rp = new GetBirthdayDailyLstRp();
+
+            var _msg = string.Empty;
+            var _lst = this.Invoke(_info => _info.GetBirthdayDailyLst(pRt, ref _msg), ref _msg);
             _rp.wLst = _lst;
             _rp.msg = _msg;
 

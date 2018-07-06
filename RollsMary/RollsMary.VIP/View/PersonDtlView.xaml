@@ -16,11 +16,17 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/CalendarSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
 
             <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
             <convert:InverseBoolConverter x:Key="InverseBoolConverter" />
             <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+            <convert:InverseCharYOrNToBoolConverter x:Key="InverseCharYOrNToBoolConverter" />
+            <convert:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <convert:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
 
             <Style x:Key="LabelStyle" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="16" />
@@ -40,17 +46,17 @@
                 </Style.Triggers>
             </Style>
 
-            <Style TargetType="{x:Type RadioButton}">
+            <Style x:Key="F001CheckBoxStyle" TargetType="{x:Type CheckBox}">
                 <Setter Property="FocusVisualStyle" Value="{x:Null}" />
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Foreground" Value="{x:Null}" />
                 <Setter Property="BorderBrush" Value="#FF347BCC" />
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="FontSize" Value="14" />
-                <Setter Property="Foreground" Value="{x:Null}"/>
+                <Setter Property="Foreground" Value="{x:Null}" />
                 <Setter Property="Template">
                     <Setter.Value>
-                        <ControlTemplate TargetType="{x:Type RadioButton}">
+                        <ControlTemplate TargetType="{x:Type CheckBox}">
                             <Border
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
@@ -98,7 +104,13 @@
                         Width="200"
                         Style="{StaticResource TextBoxStyle}"
                         Text="{Binding PersonName, Mode=TwoWay}"
-                        IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
+                        IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="LostFocus">
+                                <ei:CallMethodAction MethodName="UpdateSelfToRelateAgent" TargetObject="{Binding}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBox>
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}">
@@ -159,12 +171,9 @@
                         SelectedValue="{Binding RelationshipCd}"
                         ItemsSource="{Binding RelationshipLst}"
                         IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
-                    <TextBox
-                        Width="360"
-                        Text="{Binding OtherRelationship, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                        IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}">
-                        <TextBox.Style>
-                            <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBoxStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel.Style>
+                            <Style TargetType="{x:Type StackPanel}">
                                 <Setter Property="Visibility" Value="Collapsed" />
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding RelationshipCd}" Value="999">
@@ -172,8 +181,17 @@
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                        </TextBox.Style>
-                    </TextBox>
+                        </StackPanel.Style>
+                        <TextBlock Style="{StaticResource LabelStyle}">
+                            <Run Text="{x:Static lang:Lang.txtVIPPersonOtherRelationship}" />
+                            <Run Text="  " Foreground="Red" />
+                        </TextBlock>
+                        <TextBox
+                            Width="200"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding OtherRelationship, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
+                    </StackPanel>
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}">
@@ -208,10 +226,10 @@
                                 <Setter Property="BorderThickness" Value="0,0,0,1" />
                                 <Setter Property="Border.CornerRadius" Value="0" />
                                 <Setter Property="FontSize" Value="16" />
-                                <Setter Property="skin:CalendarSkin.IsChineseCalendar" Value="False"/>
+                                <Setter Property="skin:CalendarSkin.IsChineseCalendar" Value="False" />
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding CalendarTypeCd}" Value="Lunar">
-                                        <Setter Property="skin:CalendarSkin.IsChineseCalendar" Value="True"/>
+                                        <Setter Property="skin:CalendarSkin.IsChineseCalendar" Value="True" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
@@ -286,30 +304,71 @@
                 </StackPanel>
 
                 <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0">
-                    <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtRelateAgent}" />
+                    <DockPanel>
+                        <Button
+                            DockPanel.Dock="Right"
+                            Margin="15,0"
+                            Style="{StaticResource GridAddButton}"
+                            Command="{Binding AddRelatePersonCommand}" />
+                        <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtRelateAgent}" />
+                    </DockPanel>
                     <Rectangle Height="2" Margin="0,5" Fill="Black" />
-                    <b:ListViewEx ItemsSource="{Binding RelateAgentLst, Mode=OneWay, IsAsync=True}">
+                    <b:ListViewEx ItemsSource="{Binding RelatePersonLst, Mode=OneWay, IsAsync=True}">
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Button Command="{Binding Path=DataContext.RemoveRelateAgentCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                            <Button
+                                                Style="{StaticResource ButtonStyle_ListView_Del}"
+                                                CommandParameter="{Binding}"
+                                                Command="{Binding Path=Value.RemoveRelatePersonCommand, Source={StaticResource DataContextProxy}}"
+                                                IsEnabled="{Binding wIsSelf, Converter={StaticResource InverseCharYOrNToBoolConverter}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <RadioButton GroupName="MainAgentGroup" 
-                                                         CommandParameter="{Binding}"
-                                                         Command="{Binding Path=DataContext.SelectedRelateAgentCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
-                                                         IsChecked="{Binding wIsMainAgent, Mode=TwoWay, Converter={StaticResource CharYOrNToBoolConverter}}" />
+                                            <CheckBox Style="{StaticResource F001CheckBoxStyle}" IsChecked="{Binding wIsBirthday, Mode=TwoWay, Converter={StaticResource CharYOrNToBoolConverter}}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn Header="{x:Static lang:Lang.txtVIPAgentCode}" DisplayMemberBinding="{Binding wAgentCode_Display}" />
-                                <GridViewColumn Header="{x:Static lang:Lang.txtAgentNameTitle}" DisplayMemberBinding="{Binding wAgentName}" />
+                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtVIPAgentCode}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <DockPanel>
+                                                <TextBlock Text="{Binding wAgentCode_Display, Mode=OneWay}" Visibility="{Binding wIsEdit, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                                <TextBox Text="{Binding wAgentCode_Display, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding wIsEdit, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                    <i:Interaction.Triggers>
+                                                        <ei:KeyTrigger ActiveOnFocus="True" FiredOn="KeyDown" Key="Return">
+                                                            <i:CallMethodAction MethodName="LoadAgentVIPPerson" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" Parameter="{Binding}" />
+                                                        </ei:KeyTrigger>
+                                                        <i:EventTrigger EventName="LostFocus">
+                                                            <i:CallMethodAction MethodName="LoadAgentVIPPerson" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" Parameter="{Binding}" />
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </TextBox>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtAgentNameTitle}" DisplayMemberBinding="{Binding wAgentName}" />
+                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtVIPPersonName}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <DockPanel>
+                                                <TextBlock Text="{Binding wPersonName, Mode=OneWay}" Visibility="{Binding wIsEdit, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                                <ComboBox
+                                                    DisplayMemberPath="Title"
+                                                    SelectedValuePath="KeyID"
+                                                    SelectedValue="{Binding wVIPPersonRefRid, Mode=TwoWay}"
+                                                    ItemsSource="{Binding PersonLst, Mode=OneWay, IsAsync=True}"
+                                                    Visibility="{Binding wIsEdit, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
                             </GridView>
                         </b:ListViewEx.View>
                     </b:ListViewEx>

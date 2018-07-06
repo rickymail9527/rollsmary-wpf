@@ -1,4 +1,6 @@
-﻿using RollsMary.Base.ViewModel;
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.ViewModel;
+using RollsMary.Share.CRM.Controls;
 using RollsMary.Share.CRM.Utils;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -12,16 +14,21 @@ using RollsMary.VIP.VIPService;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 
 namespace RollsMary.VIP.ViewModel.Birthday {
     public sealed class BirthdayLstViewModel : MvvmObserver {
         private bool __isInitial = true;
+        private BackgroundWorker __worker;
         private IVIPRepository __repositoty;
+        private BirthdayDtlViewModel __edithBirthday;
 
+        #region Property
         private PageNavigatorViewModel __pageVM;
         public PageNavigatorViewModel PageVM {
             get {
@@ -38,6 +45,22 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     };
                 }
                 return __pageVM;
+            }
+        }
+
+        private Filter __filterVM;
+        public Filter FilterVM {
+            get { return __filterVM ?? (__filterVM = new Filter()); }
+        }
+
+        // 是否展開所有Record
+        private bool __isExpandedAll;
+        public bool IsExpandedAll {
+            get { return __isExpandedAll; }
+            set {
+                if (this.SetValue(ref __isExpandedAll, value)) {
+                    this.BirthdayLst.Foreach(item => item.IsGiftDetailVisible = value);
+                }
             }
         }
 
@@ -89,12 +112,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         private ObservableCollection<Option> __ynLst;
         public ObservableCollection<Option> YNLst {
-            get {
-                return __ynLst ?? (__ynLst = new ObservableCollection<Option> {
-                    new Option { Key = "N", Title = Lang.global_txtNo },
-                    new Option { Key = "Y", Title = Lang.global_txtYes }
-                });
-            }
+            get { return __ynLst ?? (__ynLst = new ObservableCollection<Option>(Utils.LoadYNLst())); }
         }
 
         private ObservableCollection<Option> __genderLst;
@@ -121,192 +139,230 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         public ObservableCollection<BirthdayDtlViewModel> BirthdayLst {
             get { return __birthdayLst ?? (__birthdayLst = new ObservableCollection<BirthdayDtlViewModel>()); }
         }
+        #endregion
 
+        #region ICOMMAND
+        public ICommand BirthdaySaveCommand {
+            get { return this.Binding_RelayCommand(CommandLst.SaveCommand); }
+        }
+
+        private ICommand __showRowDetailCommand;
+        public ICommand ShowRowDetailCommand {
+            get { return __showRowDetailCommand ?? (__showRowDetailCommand = new RelayCommand<BirthdayDtlViewModel>(ShowRowDetail)); }
+        }
+        #endregion
+
+        #region CONSTRUCTOR
         public BirthdayLstViewModel() {
             __repositoty = new VIPRepository();
         }
+        #endregion
 
-        public void SetBirthday(DateTime pBirthday) {
-            this.Birthday = pBirthday;
+        #region OVERRIDE
+        public override void Set_ViewModel() {
+            this.FunctionCd = "VIPBIRTHDAY";
 
-            this.LoadData();
+            base.Set_ViewModel();
         }
+
+        public override bool Before_SaveCommand() {
+            var _edithBirthday = this.__edithBirthday;
+            var _message = string.Empty;
+            if (!_edithBirthday.IsValid(out _message) || !_edithBirthday.BirthdayGiftLst.All(item => item.IsValid(out _message))) {
+                var _propValue = typeof(Lang).GetProperty(_message).GetValue(null, null);
+
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, _propValue ?? _message));
+                return false;
+            }
+
+            return base.Before_SaveCommand();
+        }
+
+        public async override void Run_SaveCommand() {
+            // 定義臨時變量，防止異常保存，其他操作把__edithBirthday清空了
+            var _edithBirthday = this.__edithBirthday;
+            if (_edithBirthday?.IsBusy == false) {
+                _edithBirthday.IsBusy = true;
+
+                var _rp = await Task.Run(() => this.SaveBirthdayResult(_edithBirthday, base.UpdateUserRid.GetValueOrDefault(0)));
+                if (_rp?.msg == "OK") {
+                    _edithBirthday.IsEdit = false;
+                    _edithBirthday.BirthdayGiftLst.Foreach(item => item.IsEdit = false);
+
+                    _edithBirthday.OnLoaded();
+
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                } else {
+                    ShowMessage(DialogType.Error, _rp.msg);
+                }
+
+                _edithBirthday.IsBusy = false;
+            }
+        }
+        #endregion
 
         #region Load Data
-        public void LoadData() {
-            string[] filter = null;
-            //var reqNoFilter = this.FilterLst.First(item => item.Name == "RequestNo");
-            //if (!string.IsNullOrWhiteSpace(reqNoFilter.Text)) {
-            //    filter = new[] { reqNoFilter.ToString() };
-            //} else {
-            //    filter = this.FilterLst.Select(item => item.ToString()).ToArray();
-            //}
+        private void LoadData() {
+            var _filterLst = new List<string> {
+                $"pBirthday=\"{this.Birthday.ToString("yyyy-MM-dd")}\""
+            };
 
-            this.LoadData(filter);
+            _filterLst.AddRange(this.FilterVM.FilterLst.Select(item => item.ToString()));
+
+            this.LoadData(_filterLst);
         }
 
-        private async void LoadData(string[] filters) {
-            try {
-                this.IsBusy = true;
+        private void LoadData(IEnumerable<string> filterLst) {
+            GetBirthdayLstRp _rp = null;
+            GetAgentFollowForVIPResult[] _agentFollowLst = null;
+            IEnumerable<Option> _deptLst = null;
+            IEnumerable<Option> _giftTypeLst = null;
+            IEnumerable<Option> _relationshipLst = null;
+            IEnumerable<Option> _approvedStatusLst = null;
+            IEnumerable<Option> _giftStatusLst = null;
+            IEnumerable<Option> _smsStatusLst = null;
+            IEnumerable<Option> _agentIdentityLst = null;
+            IEnumerable<Option> _regionLst = null;
+            IEnumerable<Option> _genderLst = null;
+            IEnumerable<Option> _contactWayLst = null;
+            IEnumerable<Option> _currencyLst = null;
+            IEnumerable<Option> _birthdaySourceLst = null;
 
-                GetBirthdayLstRp _rp = null;
-                GetAgentFollowForVIPResult[] _agentFollowLst = null;
-                IEnumerable<Option> _deptLst = null;
-                IEnumerable<Option> _giftTypeLst = null;
-                IEnumerable<Option> _giftTypeColorLst = null;
-                IEnumerable<Option> _relationshipLst = null;
-                IEnumerable<Option> _approvedStatusLst = null;
-                IEnumerable<Option> _giftStatusLst = null;
-                IEnumerable<Option> _smsStatusLst = null;
-                IEnumerable<Option> _agentIdentityLst = null;
-                IEnumerable<Option> _regionLst = null;
-                IEnumerable<Option> _genderLst = null;
-                IEnumerable<Option> _contactWayLst = null;
-                IEnumerable<Option> _birthdaySourceLst = null;
-                IEnumerable<Option> _currencyLst = null;
+            this.__worker?.CancelAsync();
+            this.__worker = BgWorker.DoWork(
+                () => {
+                    this.IsBusy = true;
 
-                await Task.Run(() => Parallel.Invoke(
-                    () => _deptLst = this.__isInitial ? this.LoadDept() : null,
-                    () => _giftTypeLst = this.__isInitial ? this.LoadGiftType() : null,
-                    () => _giftTypeColorLst = this.__isInitial ? this.LoadGiftTypeColor() : null,
-                    () => _relationshipLst = this.__isInitial ? this.LoadRelationship() : null,
-                    () => _approvedStatusLst = this.__isInitial ? this.LoadApprovedStatus() : null,
-                    () => _giftStatusLst = this.__isInitial ? this.LoadGiftStatus() : null,
-                    () => _smsStatusLst = this.__isInitial ? this.LoadSMSStatus() : null,
-                    () => _agentIdentityLst = this.__isInitial ? this.LoadAgentIdentity() : null,
-                    () => _regionLst = this.__isInitial ? this.LoadRegion() : null,
-                    () => _genderLst = this.__isInitial ? Utils.LoadGender(false) : null,
-                    () => _contactWayLst = this.__isInitial ? this.LoadContactWay() : null,
-                    () => _birthdaySourceLst = this.__isInitial ? this.LoadBirthdaySource() : null,
-                    () => _currencyLst = this.__isInitial ? this.LoadCurrency() : null,
-                    () => _rp = this.LoadVIPPersonBirthday(this.PageVM.PageNum, this.PageVM.PageSize, filters))
-                );
+                    Parallel.Invoke(
+                        () => _deptLst = this.__isInitial ? Utils.LoadDept() : null,
+                        () => _giftTypeLst = this.__isInitial ? Utils.LoadGiftType(false) : null,
+                        () => _relationshipLst = this.__isInitial ? Utils.LoadRelationship(false) : null,
+                        () => _approvedStatusLst = this.__isInitial ? Utils.LoadApprovedStatus(false) : null,
+                        () => _giftStatusLst = this.__isInitial ? Utils.LoadGiftStatus(false) : null,
+                        () => _smsStatusLst = this.__isInitial ? Utils.LoadSMSStatus() : null,
+                        () => _agentIdentityLst = this.__isInitial ? AgentIdentityDtlLst.Options : null,
+                        () => _regionLst = this.__isInitial ? Utils.LoadBirthdayRegion(false) : null,
+                        () => _genderLst = this.__isInitial ? Utils.LoadGender(false, false) : null,
+                        () => _contactWayLst = this.__isInitial ? Utils.LoadContactWay(false) : null,
+                        () => _currencyLst = this.__isInitial ? Utils.LoadBirthdayCurrency(false) : null,
+                        () => _birthdaySourceLst = this.__isInitial ? Utils.LoadBirthdaySource(false) : null,
+                        () => _rp = this.LoadVIPPersonBirthday(this.PageVM.PageNum, this.PageVM.PageSize, filterLst)
+                    );
 
-                await Task.Run(() => _agentFollowLst = this.LoadAgentFollow(_rp?.wLst?.Select(item => item.wAgentCodeIn).ToArray()));
+                    // 一次性獲取Birthday Record的戶口跟進組別、跟進人（避免重複調此接口）
+                    _agentFollowLst = this.LoadAgentFollow(_rp?.wLst?.Select(item => item.wAgentCodeIn).ToArray());
+                },
+                () => {
+                    this.LoadDeptCallback(_deptLst, this.__isInitial);
+                    this.LoadGiftTypeCallback(_giftTypeLst, this.__isInitial);
+                    this.LoadRelationshipCallback(_relationshipLst, this.__isInitial);
+                    this.LoadApprovedStatusCallback(_approvedStatusLst, this.__isInitial);
+                    this.LoadGiftStatusCallback(_giftStatusLst, this.__isInitial);
+                    this.LoadSMSStatusCallback(_smsStatusLst, this.__isInitial);
+                    this.LoadAgentIdentityCallback(_agentIdentityLst, this.__isInitial);
+                    this.LoadRegionCallback(_regionLst, this.__isInitial);
+                    this.LoadGenderCallback(_genderLst, this.__isInitial);
+                    this.LoadContactWayCallback(_contactWayLst, this.__isInitial);
+                    this.LoadCurrencyCallback(_currencyLst, this.__isInitial);
+                    this.LoadBirthdaySourceCallback(_birthdaySourceLst, this.__isInitial);
+                    this.SetFilter(this.__isInitial);
 
-                this.LoadDeptCallback(_deptLst, this.__isInitial);
-                this.LoadGiftTypeCallback(_giftTypeLst, _giftTypeColorLst, this.__isInitial);
-                this.LoadRelationshipCallback(_relationshipLst, this.__isInitial);
-                this.LoadApprovedStatusCallback(_approvedStatusLst, this.__isInitial);
-                this.LoadGiftStatusCallback(_giftStatusLst, this.__isInitial);
-                this.LoadSMSStatusCallback(_smsStatusLst, this.__isInitial);
-                this.LoadAgentIdentityCallback(_agentIdentityLst, this.__isInitial);
-                this.LoadRegionCallback(_regionLst, this.__isInitial);
-                this.LoadGenderCallback(_genderLst, this.__isInitial);
-                this.LoadContactWayCallback(_contactWayLst, this.__isInitial);
-                this.LoadBirthdaySourceCallback(_birthdaySourceLst, this.__isInitial);
-                this.LoadCurrencyCallback(_currencyLst, this.__isInitial);
-                this.LoadVIPPersonBirthdayCallback(_rp, _agentFollowLst);
-                this.SetPage(_rp);
+                    this.LoadVIPPersonBirthdayCallback(_rp, _agentFollowLst);
+                    this.SetPage(_rp);
 
-                this.__isInitial = false;
-            } catch (Exception e) {
-                ShowMessage(DialogType.Error, e.Message);
-            } finally {
-                this.IsBusy = false;
-            }
+                    this.IsExpandedAll = false;
+                    this.IsBusy = false;
+
+                    this.__isInitial = false;
+                },
+                (e) => {
+                    this.IsBusy = false;
+
+                    ShowMessage(DialogType.Error, e.Message);
+                }
+            );
         }
 
-        private IEnumerable<Option> LoadDept() {
-            return SysInfo.Department.Where(item => (item.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && item.wIsRealDept == 'Y').OrderBy(item => item.wSeqNo).Select(item => new Option() { Title = item.wCName, Key = string.IsNullOrWhiteSpace(item.wDeptCode_CRM) ? item.wCode : item.wDeptCode_CRM, KeyID = item.RowID }).ToList();
-        }
-
-        private void LoadDeptCallback(IEnumerable<Option> deptLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
+        #region Load DropDown
+        private void LoadDeptCallback(IEnumerable<Option> deptLst, bool shouldUpdate = false) {
+            if (shouldUpdate) {
                 this.DeptLst.Clear();
-                this.DeptLst.AddRange(deptLst?.Select(item => new Option { Key = item.Key, KeyID = item.KeyID, Title = item.Title, Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.Key == "MD" ? "#FFF5A623" : "#FFB5A77E")) }));
-            }
-        }
-
-        private IEnumerable<Option> LoadGiftType() {
-            return Utils.GetCRMLookup("BIRTHDAY_GIFT_TYPE", false, false);
-        }
-
-        private IEnumerable<Option> LoadGiftTypeColor() {
-            return Utils.GetCRMLookup("BIRTHDAY_GIFT_TYPE_COLOR", false, false);
-        }
-
-        private void LoadGiftTypeCallback(IEnumerable<Option> giftTypeLst, IEnumerable<Option> giftTypeColorLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
-                this.GiftTypeLst.Clear();
-                this.GiftTypeLst.AddRange(giftTypeLst?.Select(item => new Option {
+                this.DeptLst.AddRange(deptLst?.Select(item => new Option {
                     Key = item.Key,
+                    KeyID = item.KeyID,
                     Title = item.Title,
-                    Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(giftTypeColorLst?.FirstOrDefault(x => x.Key == item.Key)?.Title ?? "#000000"))
+                    Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr))
                 }));
             }
         }
 
-        private IEnumerable<Option> LoadRelationship() {
-            return Utils.GetCRMLookup("VIP_PERSON_RELATIONSHIP", false, false);
+        private void LoadGiftTypeCallback(IEnumerable<Option> giftTypeLst, bool shouldUpdate = false) {
+            if (shouldUpdate) {
+                this.GiftTypeLst.Clear();
+                this.GiftTypeLst.AddRange(giftTypeLst?.Select(item => new Option {
+                    Key = item.Key,
+                    Title = item.Title,
+                    Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr))
+                }));
+            }
         }
 
-        private void LoadRelationshipCallback(IEnumerable<Option> relationshipLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
+        private void LoadRelationshipCallback(IEnumerable<Option> relationshipLst, bool shouldUpdate = false) {
+            if (shouldUpdate) {
                 this.RelationshipLst.Clear();
-                this.RelationshipLst.AddRange(relationshipLst?.Select(item => new Option { Key = item.Key, Title = item.Title }));
+                this.RelationshipLst.AddRange(relationshipLst?.Select(item => new Option {
+                    Key = item.Key,
+                    Title = item.Title
+                }));
             }
         }
 
-        private IEnumerable<Option> LoadApprovedStatus() {
-            return new[] {
-                new Option { Key = "N", Title = "未批核", wDescr = "#FFD0021B" },
-                new Option { Key = "Y", Title = "已批核", wDescr = "#FF347BCC" }
-            };
-        }
-
-        private void LoadApprovedStatusCallback(IEnumerable<Option> approvedStatusLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
+        private void LoadApprovedStatusCallback(IEnumerable<Option> approvedStatusLst, bool shouldUpdate = false) {
+            if (shouldUpdate) {
                 this.ApprovedStatusLst.Clear();
-                this.ApprovedStatusLst.AddRange(approvedStatusLst?.Select(item => new Option { Key = item.Key, Title = item.Title, Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr)) }));
+                this.ApprovedStatusLst.AddRange(approvedStatusLst?.Select(item => new Option {
+                    Key = item.Key,
+                    Title = item.Title,
+                    Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr))
+                }));
             }
         }
 
-        private IEnumerable<Option> LoadGiftStatus() {
-            return new[] {
-                new Option { Key = "N", Title = "未送出", wDescr = "#FFD0021B" },
-                new Option { Key = "Y", Title = "已送出", wDescr = "#FF347BCC" }
-            };
-        }
-
-        private void LoadGiftStatusCallback(IEnumerable<Option> giftStatusLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
+        private void LoadGiftStatusCallback(IEnumerable<Option> giftStatusLst, bool shouldUpdate = false) {
+            if (shouldUpdate) {
                 this.GiftStatusLst.Clear();
-                this.GiftStatusLst.AddRange(giftStatusLst?.Select(item => new Option { Key = item.Key, Title = item.Title, Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr)) }));
+                this.GiftStatusLst.AddRange(giftStatusLst?.Select(item => new Option {
+                    Key = item.Key,
+                    Title = item.Title,
+                    Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr))
+                }));
             }
         }
 
-        private IEnumerable<Option> LoadSMSStatus() {
-            return new[] {
-                new Option { Key = "N", Title = "未發送", wDescr = "#FFD0021B" },
-                new Option { Key = "Y", Title = "已發送", wDescr = "#FF347BCC" }
-            };
-        }
-
-        private void LoadSMSStatusCallback(IEnumerable<Option> agentIdentityLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
+        private void LoadSMSStatusCallback(IEnumerable<Option> agentIdentityLst, bool shouldUpdate = false) {
+            if (shouldUpdate) {
                 this.SMSStatusLst.Clear();
-                this.SMSStatusLst.AddRange(agentIdentityLst?.Select(item => new Option { Key = item.Key, Title = item.Title, Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr)) }));
+                this.SMSStatusLst.AddRange(agentIdentityLst?.Select(item => new Option {
+                    Key = item.Key,
+                    Title = item.Title,
+                    Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr))
+                }));
             }
         }
 
-        private IEnumerable<Option> LoadAgentIdentity() {
-            return AgentIdentityDtlLst.Options;
-        }
-
-        private void LoadAgentIdentityCallback(IEnumerable<Option> agentIdentityLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
+        private void LoadAgentIdentityCallback(IEnumerable<Option> agentIdentityLst, bool shouldUpdate = false) {
+            if (shouldUpdate) {
                 this.AgentIdentityLst.Clear();
-                this.AgentIdentityLst.AddRange(agentIdentityLst?.Select(item => new Option { Key = item.Key, Title = item.Title, Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr)) }));
+                this.AgentIdentityLst.AddRange(agentIdentityLst?.Select(item => new Option {
+                    Key = item.Key,
+                    Title = item.Title,
+                    Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr))
+                }));
             }
         }
 
-        private IEnumerable<Option> LoadRegion() {
-            return Utils.GetCRMLookup("BIRTHDAY_REGION", false, false);
-        }
-
-        private void LoadRegionCallback(IEnumerable<Option> regionLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
+        private void LoadRegionCallback(IEnumerable<Option> regionLst, bool shouldUpdate = false) {
+            if (shouldUpdate) {
                 this.RegionLst.Clear();
                 this.RegionLst.AddRange(regionLst?.Select(item => new Option {
                     Key = item.Key,
@@ -315,8 +371,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
-        private void LoadGenderCallback(IEnumerable<Option> genderLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
+        private void LoadGenderCallback(IEnumerable<Option> genderLst, bool shouldUpdate = false) {
+            if (shouldUpdate) {
                 this.GenderLst.Clear();
                 this.GenderLst.AddRange(genderLst?.Select(item => new Option {
                     Key = item.Key,
@@ -325,12 +381,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
-        private IEnumerable<Option> LoadContactWay() {
-            return Utils.GetCRMLookup("VIP_PERSON_CONTACTWAY", false, false);
-        }
-
-        private void LoadContactWayCallback(IEnumerable<Option> cantactWayLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
+        private void LoadContactWayCallback(IEnumerable<Option> cantactWayLst, bool shouldUpdate = false) {
+            if (shouldUpdate) {
                 this.ContactWayLst.Clear();
                 this.ContactWayLst.AddRange(cantactWayLst?.Select(item => new Option {
                     Key = item.Key,
@@ -339,12 +391,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
-        private IEnumerable<Option> LoadCurrency() {
-            return Utils.GetCRMLookup("BIRTHDAY_CURRENCY", false, false);
-        }
-
-        private void LoadCurrencyCallback(IEnumerable<Option> currencyLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
+        private void LoadCurrencyCallback(IEnumerable<Option> currencyLst, bool shouldUpdate = false) {
+            if (shouldUpdate) {
                 this.CurrencyLst.Clear();
                 this.CurrencyLst.AddRange(currencyLst?.Select(item => new Option {
                     Key = item.Key,
@@ -353,18 +401,29 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
-        private IEnumerable<Option> LoadBirthdaySource() {
-            return Utils.GetCRMLookup("VIP_BIRTHDAY_SOURCE", false, false);
-        }
-
-        private void LoadBirthdaySourceCallback(IEnumerable<Option> birthdaySourceLst, bool shouldUpdateLst = false) {
-            if (shouldUpdateLst) {
+        private void LoadBirthdaySourceCallback(IEnumerable<Option> birthdaySourceLst, bool shouldUpdate = false) {
+            if (shouldUpdate) {
                 this.BirthdaySourceLst.Clear();
                 this.BirthdaySourceLst.AddRange(birthdaySourceLst?.Select(item => new Option {
                     Key = item.Key,
                     Title = item.Title
                 }));
             }
+        }
+        #endregion
+
+        #region Load Birthday
+        private GetBirthdayLstRp LoadVIPPersonBirthday(int pPageNum, int pPageSize, IEnumerable<string> filterLst) {
+            var _xmlFilter = $"<Filter {(filterLst?.Any() == true ? string.Join(" ", filterLst.Where(filter => !string.IsNullOrWhiteSpace(filter))) : null)} />";
+            var _rt = new GetBirthdayLstRt {
+                pXMLFilter = _xmlFilter,
+                bPageNum = pPageNum > 0 ? pPageNum : 1,
+                bPageSize = pPageSize > 0 ? pPageSize : 15,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return __repositoty.GetBirthdayLst(_rt);
         }
 
         private GetAgentFollowForVIPResult[] LoadAgentFollow(string[] pAgentCodeInLst) {
@@ -379,45 +438,19 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             return _rp?.wLst;
         }
 
-        private GetBirthdayLstRp LoadVIPPersonBirthday(int pPageNum, int pPageSize, string[] filters) {
-            try {
-                int _year = 0;
-                int _month = 0;
-                int _day = 0;
-                bool _isLeapMonth = false;
-                // 农历
-                ChineseCalendar.GetLunarDay(this.Birthday, out _year, out _month, out _day, out _isLeapMonth);
-
-                var _solarBirthday = $"pSolarYear=\"{this.Birthday.Year}\" pSolarMonth=\"{this.Birthday.Month}\" pSolarDay=\"{this.Birthday.Day}\"";
-                var _lunarBirthday = $"pLunarYear=\"{_year}\" pLunarMonth=\"{_month}\" pLunarDay=\"{_day}\" pIsLeapMonth=\"{(_isLeapMonth ? 'Y' : 'N')}\"";
-
-                string pFilterXML = $"<Filter {_solarBirthday} {_lunarBirthday} {(filters?.Length > 0 ? string.Join(" ", filters.Where(filter => !string.IsNullOrWhiteSpace(filter))) : null)} />";
-                var _rt = new GetBirthdayLstRt {
-                    pFilterXML = pFilterXML,
-                    bPageNum = pPageNum > 0 ? pPageNum : 1,
-                    bPageSize = pPageSize > 0 ? pPageSize : 15,
-                    bIp = LoginInfo.wCurrentIp
-                };
-
-                return __repositoty.GetBirthdayLst(_rt);
-            } catch (Exception e) {
-                return new GetBirthdayLstRp { msg = e.Message };
-            }
-        }
-
-        private void LoadVIPPersonBirthdayCallback(GetBirthdayLstRp rp, GetAgentFollowForVIPResult[] pAgentFollowLst) {
-            if (rp != null) {
-                if (rp.msg == "OK") {
+        private void LoadVIPPersonBirthdayCallback(GetBirthdayLstRp _rp, GetAgentFollowForVIPResult[] pAgentFollowLst) {
+            if (_rp != null) {
+                if (_rp.msg == "OK") {
                     this.BirthdayLst.Clear();
 
-                    if (rp.wLst?.Length > 0) {
-                        var list = rp.wLst.Select(result => this.ConvertToBirthdayModel(result, pAgentFollowLst));
-                        this.BirthdayLst.AddRange(list);
+                    if (_rp.wLst?.Length > 0) {
+                        var _lst = _rp.wLst.Select(result => this.ConvertToBirthdayModel(result, pAgentFollowLst));
+                        this.BirthdayLst.AddRange(_lst);
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1}", "Get Dept Request Room Lst", rp.msg));
+                    ShowMessage(DialogType.Error, _rp.msg);
                 }
             }
         }
@@ -441,7 +474,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 Region = result.wRegion,
                 IsRefusedContact = result.wIsRefusedContact,
                 UpdBy = result.wUpdBy,
-                UpdDt = result.wUpdDt
+                UpdDt = result.wUpdDt,
             };
 
             // 庆生日期
@@ -487,9 +520,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             return _birthday;
         }
 
-        private void SetPage(GetBirthdayLstRp rp) {
-            if (rp?.wLst?.Length > 0) {
-                this.PageVM.TotalRecord = rp.wLst.First().wRecordCount ?? 0;
+        private void SetPage(GetBirthdayLstRp _rp) {
+            if (_rp?.wLst?.Length > 0) {
+                this.PageVM.TotalRecord = _rp.wLst.First().wRecordCount ?? 0;
             } else {
                 this.PageVM.TotalRecord = 0;
                 this.PageVM.PageNum = 0;
@@ -497,72 +530,41 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
         #endregion
 
-        private BirthdayDtlViewModel __edithBirthday;
+        private void SetFilter(bool shouldUpdate = false) {
+            if (shouldUpdate) {
+                this.FilterVM.FilterLst.Add(new FilterItem("AgentCode", FilterType.TextBox, 1, false) {
+                    Title = Lang.txtAgentCodeInTitle,
+                    StringFormat = "pAgentCode=\"{0}\""
+                });
 
-        public ICommand BirthdaySaveCommand {
-            get { return this.Binding_RelayCommand(CommandLst.SaveCommand); }
-        }
+                this.FilterVM.FilterLst.Add(new FilterItem("CalendarType", FilterType.ComboBox, 2, false) {
+                    Title = $"{Lang.txtSolarCalendarType}/{Lang.txtLunarCalendarType}",
+                    ItemsSource = Utils.LoadCalendarType(true),
+                    StringFormat = "pCalendarType=\"{0}\""
+                });
 
-        public void EditBirthday(BirthdayDtlViewModel pBirthday) {
-            if (pBirthday?.IsEditabled == true) {
-                pBirthday.IsEdit = true;
+                this.FilterVM.FilterLst.Add(new FilterItem("ApprovedStatus", FilterType.ComboBox, 3, false) {
+                    Title = Lang.txtApprovedStatus,
+                    ItemsSource = Utils.LoadApprovedStatus(true),
+                    StringFormat = "pApprovedStatus=\"{0}\""
+                });
 
-                pBirthday.BirthdayGiftLst.Where(item => item.IsEditabled).Foreach(item => item.IsEdit = true);
+                this.FilterVM.FilterLst.Add(new FilterItem("GiftType", FilterType.ComboBox, 4, false) {
+                    Title = Lang.txtGiftType,
+                    ItemsSource = Utils.LoadGiftType(true),
+                    StringFormat = "pGiftType=\"{0}\""
+                });
+
+                this.FilterVM.FilterLst.Add(new FilterItem("GiftStatus", FilterType.ComboBox, 5, false) {
+                    Title = Lang.txtBirthdayGiftStatus,
+                    ItemsSource = Utils.LoadGiftStatus(true),
+                    StringFormat = "pGiftStatus=\"{0}\""
+                });
             }
         }
+        #endregion
 
-        public void SaveBirthday(BirthdayDtlViewModel pBirthday) {
-            this.__edithBirthday = pBirthday;
-        }
-
-        public override void Set_ViewModel() {
-            this.FunctionCd = "VIPBIRTHDAY";
-            base.Set_ViewModel();
-        }
-
-        public override bool Before_SaveCommand() {
-            var _edithBirthday = this.__edithBirthday;
-            var message = string.Empty;
-            if (!_edithBirthday.IsValid(out message)) {
-                var propertyValue = typeof(Lang).GetProperty(message).GetValue(null, null);
-
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, propertyValue == null ? message : propertyValue));
-                return false;
-            }
-
-            return base.Before_SaveCommand();
-        }
-
-        public async override void Run_SaveCommand() {
-            // 定義臨時變量，防止異常保存，其他操作把__edithBirthday清空了
-            var _edithBirthday = this.__edithBirthday;
-            if (_edithBirthday?.IsBusy == false) {
-                _edithBirthday.IsBusy = true;
-                var _rp = await Task.Run(() => this.SaveBirthdayResult(_edithBirthday, base.UpdateUserRid.GetValueOrDefault(0)));
-                if (_rp?.msg == "OK") {
-                    _edithBirthday.IsEdit = false;
-                    _edithBirthday.BirthdayGiftLst.Where(item => item.IsEditabled).Foreach(item => item.IsEdit = false);
-
-                    //var RowId = _rp.wLst?.FirstOrDefault()?.RowID ?? 0;
-                    //if (RowId > 0) {
-                    //    _edithBirthday.RowId = RowId;
-                    //    _edithBirthday.IsEdit = false;
-
-                    //    // 刪除Edit Record History
-                    //    this.__editRoomRequestHistory.Remove(item => item.RowId == _edithBirthday.RowId);
-
-                    //    Messenger.Default.Send("Saved_Command", typeof(RoomRequestViewModel));
-
-                    //    this.LoadData(_edithBirthday, RowId, pActionType);
-                    //}
-                } else {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1}", "Save Dept Request Room", _rp.msg));
-                }
-
-                _edithBirthday.IsBusy = false;
-            }
-        }
-
+        #region Save Result
         private ActionBirthdayRp SaveBirthdayResult(BirthdayDtlViewModel pBirthday, long pUpdBy) {
             try {
                 // 如果沒有經手人，拋出異常
@@ -608,6 +610,37 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     wStatus = 'A',
                 }
             };
+        }
+        #endregion
+
+        public void SetBirthday(DateTime pBirthday) {
+            this.Birthday = pBirthday;
+
+            this.PageVM.PageNum = 1;
+        }
+
+        public void FilterButton_Click(object sender, RoutedEventArgs e) {
+            this.PageVM.PageNum = 1;
+        }
+
+        public void EditBirthday(BirthdayDtlViewModel pBirthday) {
+            if (pBirthday?.IsEditabled == true) {
+                pBirthday.IsEdit = true;
+                // Edit時自動打開Gift Detail
+                pBirthday.IsGiftDetailVisible = true;
+                pBirthday.BirthdayGiftLst.Where(item => item.IsEditabled).Foreach(item => item.IsEdit = true);
+            }
+        }
+
+        public void SaveBirthday(BirthdayDtlViewModel pBirthday) {
+            this.__edithBirthday = pBirthday;
+        }
+
+        private void ShowRowDetail(BirthdayDtlViewModel pBirthday) {
+            if (this.BirthdayLst.All(item => item.IsGiftDetailVisible))
+                this.IsExpandedAll = true;
+            else if (this.BirthdayLst.All(item => !item.IsGiftDetailVisible))
+                this.IsExpandedAll = false;
         }
     }
 }

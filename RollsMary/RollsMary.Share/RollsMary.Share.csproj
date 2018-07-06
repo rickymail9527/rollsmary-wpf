@@ -106,11 +106,16 @@
     <Compile Include="CRM\Controls\Calendar.xaml.cs">
       <DependentUpon>Calendar.xaml</DependentUpon>
     </Compile>
+    <Compile Include="CRM\Controls\Filter.xaml.cs">
+      <DependentUpon>Filter.xaml</DependentUpon>
+    </Compile>
     <Compile Include="CRM\Controls\PageNavigator.xaml.cs">
       <DependentUpon>PageNavigator.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Converter\ChineseCalendarFormatExtension.cs" />
     <Compile Include="CRM\Converter\DatePickerDateTimeFormatExtension.cs" />
+    <Compile Include="CRM\Markup\FalseExtension.cs" />
+    <Compile Include="CRM\Markup\TrueExtension.cs" />
     <Compile Include="CRM\SortBehavior\SortAdorner.cs" />
     <Compile Include="CRM\SortBehavior\SortBehavior.cs" />
     <Compile Include="CRM\SortBehavior\SortButton.xaml.cs">
@@ -1528,6 +1533,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="CRM\Controls\PageNavigator.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CRM\Controls\Filter.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

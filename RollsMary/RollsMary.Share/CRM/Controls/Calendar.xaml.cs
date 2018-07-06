@@ -372,7 +372,10 @@ namespace RollsMary.Share.CRM.Controls {
         public static readonly DependencyProperty IsInactiveProperty = DependencyProperty.Register("IsInactive", typeof(bool), typeof(CalendarItem));
 
         // 行程安排
-        public object Schedule { get; set; }
+        public object Schedule {
+            get { return this.GetValue(ScheduleProperty); }
+            set { this.SetValue(ScheduleProperty, value); }
+        }
         public static readonly DependencyProperty ScheduleProperty = DependencyProperty.Register("Schedule", typeof(object), typeof(CalendarItem));
 
         #region 內部類

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Data.RequestModels.VIP {
     [DataContract]
-    public class GetVIPPersonAgentByVIPPersonRidRt : BaseRt {
+    public class GetVIPPersonShipLstRt : BaseRt {
         [DataMember]
         public long pVIPPersonRid { get; set; }
 

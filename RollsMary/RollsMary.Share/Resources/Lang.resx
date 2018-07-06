@@ -27910,6 +27910,9 @@
   <data name="txtVIPPersonRelationship" xml:space="preserve">
     <value>關係</value>
   </data>
+  <data name="txtVIPPersonOtherRelationship" xml:space="preserve">
+    <value>其他關係</value>
+  </data>
   <data name="txtVIPPersonGender" xml:space="preserve">
     <value>性別</value>
   </data>
@@ -28011,5 +28014,59 @@
   </data>
   <data name="txtUploadImage" xml:space="preserve">
     <value>上傳圖片</value>
+  </data>
+  <data name="txtBirthdayCountTitle" xml:space="preserve">
+    <value>生日</value>
+  </data>
+  <data name="txtPresentCountTitle" xml:space="preserve">
+    <value>需送</value>
+  </data>
+  <data name="txtUnPresentCountTitle" xml:space="preserve">
+    <value>未送</value>
+  </data>
+  <data name="txtBirthdayGiftInformationTitle" xml:space="preserve">
+    <value>生日送禮資料</value>
+  </data>
+  <data name="txtGiftTotalCountOfMonth" xml:space="preserve">
+    <value>當月生日人數</value>
+  </data>
+  <data name="txtGiftApprovedCountOfMonth" xml:space="preserve">
+    <value>需送出生日禮物數量</value>
+  </data>
+  <data name="txtUnitTitle" xml:space="preserve">
+    <value>個</value>
+  </data>
+  <data name="txtGiftUnSendCountOfMonth" xml:space="preserve">
+    <value>未送出生日禮物數量</value>
+  </data>
+  <data name="txtTotalBudgetAmtOfMonth" xml:space="preserve">
+    <value>當月預算（萬）</value>
+  </data>
+  <data name="txtApprovedBudgetAmtOfMonth" xml:space="preserve">
+    <value>已批預算（萬）</value>
+  </data>
+  <data name="txtBalanceBudgetAmtOfMonth" xml:space="preserve">
+    <value>退回餘額（萬）</value>
+  </data>
+  <data name="txtIsPresentTitle" xml:space="preserve">
+    <value>已送出</value>
+  </data>
+  <data name="txtUnPresentTitle" xml:space="preserve">
+    <value>未送出</value>
+  </data>
+  <data name="txtAvgRollingOfThreeMonthTitle" xml:space="preserve">
+    <value>近3個月平均</value>
+  </data>
+  <data name="txtNoReturnTitle" xml:space="preserve">
+    <value>欠M</value>
+  </data>
+  <data name="msgDuplicateRelateAgent" xml:space="preserve">
+    <value>重複相關戶口</value>
+  </data>
+  <data name="msgEmptyRelateAgentOrVIPPerson" xml:space="preserve">
+    <value>相關戶口或客戶為空</value>
+  </data>
+  <data name="msgDeleteRelateAgent" xml:space="preserve">
+    <value>確定要刪除此相關戶口？</value>
   </data>
 </root>

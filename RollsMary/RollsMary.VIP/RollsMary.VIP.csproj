@@ -68,9 +68,14 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helper\Clip.cs" />
     <Compile Include="Helper\InstanceActivatorExtension.cs" />
     <Compile Include="Helper\Utils.cs" />
+    <Compile Include="Model\BirthdayDailyModel.cs" />
+    <Compile Include="Model\CalendarModel.cs" />
     <Compile Include="Model\GetVIPPersonLstResult.cs" />
+    <Compile Include="Model\GetVIPPersonShipLstResult.cs" />
+    <Compile Include="ViewModel\Birthday\BirthdayDailyLstViewModel.cs" />
     <Compile Include="ViewModel\Birthday\BirthdayDtlViewModel.cs" />
     <Compile Include="ViewModel\Birthday\BirthdayGiftDtlViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
@@ -102,8 +107,8 @@
     <Compile Include="View\BirthdayView.xaml.cs">
       <DependentUpon>BirthdayView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\Birthday\DailyLstView.xaml.cs">
-      <DependentUpon>DailyLstView.xaml</DependentUpon>
+    <Compile Include="View\Birthday\BirthdayDailyLstView.xaml.cs">
+      <DependentUpon>BirthdayDailyLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Birthday\CalendarView.xaml.cs">
       <DependentUpon>CalendarView.xaml</DependentUpon>
@@ -142,19 +147,31 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetAgentFollowForVIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetBirthdayDailyLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetBirthdayDailySummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetBirthdayGiftLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetBirthdayLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetBirthdayMonthSummaryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetDocumentForVIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonAgentByVIPPersonRidRp.datasource">
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonLstByAgentCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonLstRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonShipLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\VIPService.wsdl" />
@@ -197,7 +214,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\Birthday\DailyLstView.xaml">
+    <Page Include="View\Birthday\BirthdayDailyLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

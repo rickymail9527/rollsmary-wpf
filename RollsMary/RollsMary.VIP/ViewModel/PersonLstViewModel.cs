@@ -195,7 +195,7 @@ namespace RollsMary.VIP.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500),
-                        () => _genderLst = Utils.LoadGender(false),
+                        () => _genderLst = Utils.LoadGender(false, false),
                         () => _agentIdentityLst = Utils.LoadAgentIdentity(),
                         () => _personIdentityLst = this.LoadPersonIdentity(),
                         () => _calendarTypeLst = Utils.LoadCalendarType(),
@@ -287,7 +287,7 @@ namespace RollsMary.VIP.ViewModel {
             string _filterXML = this.GetFilter();
 
             var _rt = new GetVIPPersonLstRt {
-                pFilterXML = _filterXML,
+                pXMLFilter = _filterXML,
                 bPageNum = pPageNum,
                 bPageSize = pPageSize,
                 bLangCd = LoginInfo.wUsrSysLang,

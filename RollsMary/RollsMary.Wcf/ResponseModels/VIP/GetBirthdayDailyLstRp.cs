@@ -4,8 +4,8 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Wcf.ResponseModels.VIP {
     [DataContract]
-    public class GetVIPPersonAgentByVIPPersonRidRp : BaseRp {
+    public class GetBirthdayDailyLstRp : BaseRp {
         [DataMember]
-        public List<GetVIPPersonAgentByVIPPersonRidResult> wLst { get; set; }
+        public List<GetBirthdayDailyLstResult> wLst { get; set; }
     }
 }

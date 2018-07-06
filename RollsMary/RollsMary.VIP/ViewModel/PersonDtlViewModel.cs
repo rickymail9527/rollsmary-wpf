@@ -21,9 +21,7 @@ using System.Windows.Input;
 
 namespace RollsMary.VIP.ViewModel {
     public sealed class PersonDtlViewModel : MvvmObserver {
-        #region PRIVATE VARIABLES
         private readonly IVIPRepository __repository;
-        #endregion
 
         #region PROPERTY
         public long VIPPersonRid { get; private set; }
@@ -35,9 +33,7 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtVIPAgentCode))]
-        public string AgentCodeIn {
-            get { return UcAgentVM.AgentData?.wAgentCodeIn; }
-        }
+        public string AgentCodeIn => UcAgentVM.AgentData?.wAgentCodeIn;
 
         private string __personName;
         [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtVIPPersonName))]
@@ -84,9 +80,7 @@ namespace RollsMary.VIP.ViewModel {
             private set { this.SetValue(ref __authorizerIdentity, value); }
         }
 
-        private string AuthorizerIdentityCd {
-            get { return AuthorizerIdentity?.Key; }
-        }
+        private string AuthorizerIdentityCd => AuthorizerIdentity?.Key;
 
         private string __relationshipCd;
         public string RelationshipCd {
@@ -179,7 +173,7 @@ namespace RollsMary.VIP.ViewModel {
 
         private decimal? __budgetRatio;
         [Required(ErrorMessage = nameof(Lang.txtBudgetRatio))]
-        [Range(0, 1, ErrorMessage = nameof(Lang.txtBudgetRatio))]
+        [Range(0, 100, ErrorMessage = nameof(Lang.txtBudgetRatio))]
         public decimal? BudgetRatio {
             get { return __budgetRatio; }
             set { this.SetValue(ref __budgetRatio, value); }
@@ -240,21 +234,21 @@ namespace RollsMary.VIP.ViewModel {
             set { this.SetValue(ref __authorizerLst, value); }
         }
 
-        private ObservableCollection<GetVIPPersonAgentByVIPPersonRidResult> __relateAgentLst;
-        public ObservableCollection<GetVIPPersonAgentByVIPPersonRidResult> RelateAgentLst {
-            get { return __relateAgentLst ?? (__relateAgentLst = new ObservableCollection<GetVIPPersonAgentByVIPPersonRidResult>()); }
+        private ObservableCollection<GetVIPPersonShipLstResult> __relatePersonLst;
+        public ObservableCollection<GetVIPPersonShipLstResult> RelatePersonLst {
+            get { return __relatePersonLst ?? (__relatePersonLst = new ObservableCollection<GetVIPPersonShipLstResult>()); }
         }
         #endregion
 
         #region ICOMMAND
-        private ICommand __removeRelateAgentCommand;
-        public ICommand RemoveRelateAgentCommand {
-            get { return __removeRelateAgentCommand ?? (__removeRelateAgentCommand = new RelayCommand<GetVIPPersonAgentByVIPPersonRidResult>(RemoveRelateAgent)); }
+        private ICommand __removeRelatePersonCommand;
+        public ICommand RemoveRelatePersonCommand {
+            get { return __removeRelatePersonCommand ?? (__removeRelatePersonCommand = new RelayCommand<GetVIPPersonShipLstResult>(RemoveRelatePerson)); }
         }
 
-        private ICommand __selectedRelateAgentCommand;
-        public ICommand SelectedRelateAgentCommand {
-            get { return __selectedRelateAgentCommand ?? (__selectedRelateAgentCommand = new RelayCommand<GetVIPPersonAgentByVIPPersonRidResult>(SelectedRelateAgent)); }
+        private ICommand __addRelatePersonCommand;
+        public ICommand AddRelatePersonCommand {
+            get { return __addRelatePersonCommand ?? (__addRelatePersonCommand = new RelayCommand(AddRelatePerson)); }
         }
         #endregion
 
@@ -276,6 +270,8 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         public async override void Preload() {
+            this.IsBusy = true;
+
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.INSERT) {
@@ -292,13 +288,15 @@ namespace RollsMary.VIP.ViewModel {
                 if (_result == null) {
                     base.PopupClose();
                 } else {
-                    await this.LoadRelateAgent(_result.RowID);
+                    await this.LoadRelatePersonShip(_result.RowID);
 
                     this.UpdateVIPPersonData(_result);
                 }
             } else {
                 base.PopupClose();
             }
+
+            this.IsBusy = false;
         }
 
         public override bool Before_SaveCommand() {
@@ -307,6 +305,12 @@ namespace RollsMary.VIP.ViewModel {
                 var propertyValue = typeof(Lang).GetProperty(_msg).GetValue(null, null);
 
                 ShowMessage(DialogType.Error, string.Format(Lang.global_msgInfoFieldInputMissing, propertyValue == null ? _msg : propertyValue));
+                return false;
+            } else if (this.RelatePersonLst.Any(item => string.IsNullOrWhiteSpace(item.wAgentCodeIn) || (item.wIsSelf != "Y" && item.wVIPPersonRefRid <= 0))) {
+                ShowMessage(DialogType.Error, Lang.msgEmptyRelateAgentOrVIPPerson);
+                return false;
+            } else if (this.RelatePersonLst.GroupBy(item => item.wVIPPersonRefRid).Any(item => item.Count() > 1)) {
+                ShowMessage(DialogType.Error, Lang.msgDuplicateRelateAgent);
                 return false;
             }
 
@@ -321,6 +325,8 @@ namespace RollsMary.VIP.ViewModel {
                     this.VIPPersonRid = _rp.wVIPPersonRid;
 
                     this.pActionType = 'U';
+
+                    await this.LoadRelatePersonShip(_rp.wVIPPersonRid);
 
                     ShowMessage(DialogType.Information, Lang.txtVIPPerson_Save_Success);
                 } else {
@@ -347,10 +353,10 @@ namespace RollsMary.VIP.ViewModel {
                     Parallel.Invoke(
                         () => _genderLst = Utils.LoadGender(),
                         () => _agentIdentityLst = Utils.LoadAgentIdentity(),
-                        () => _personIdentityLst = this.LoadPersonIdentity(),
+                        () => _personIdentityLst = Utils.LoadPersonIdentity(false),
                         () => _calendarTypeLst = Utils.LoadCalendarType(),
-                        () => _relationshipLst = this.LoadRelationship(),
-                        () => _contactWayLst = this.LoadContactWay(),
+                        () => _relationshipLst = Utils.LoadRelationship(false),
+                        () => _contactWayLst = Utils.LoadContactWay(false),
                         () => _statusLst = this.LoadStatus());
                 });
 
@@ -366,22 +372,12 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
-        private ReadOnlyCollection<Option> LoadPersonIdentity() {
-            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_IDENTITY", false, false));
-        }
-
-        private ReadOnlyCollection<Option> LoadRelationship() {
-            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_RELATIONSHIP"));
-        }
-
-        private ReadOnlyCollection<Option> LoadContactWay() {
-            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_CONTACTWAY", false));
-        }
-
         private ReadOnlyCollection<Option> LoadStatus() {
             return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("COMMON_STATUS", false));
         }
+        #endregion
 
+        #region LoadData
         private ReadOnlyCollection<Option> LoadAgentAuth(string pAgentCodeIn) {
             var _rt = new GetAgentAuthLstForVIPRt {
                 pAgentCodeIn = pAgentCodeIn,
@@ -397,20 +393,18 @@ namespace RollsMary.VIP.ViewModel {
 
             return _lst?.Count > 0 ? new ReadOnlyCollection<Option>(_lst) : null;
         }
-        #endregion
 
-        #region LoadData
-        private async Task LoadRelateAgent(long pVIPPersonRid) {
-            var _rt = new GetVIPPersonAgentByVIPPersonRidRt {
+        private async Task LoadRelatePersonShip(long pVIPPersonRid) {
+            var _rt = new GetVIPPersonShipLstRt {
                 pVIPPersonRid = pVIPPersonRid,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Run(() => pVIPPersonRid <= 0 ? null : __repository.GetVIPPersonAgentByVIPPersonRid(_rt));
+            var _rp = await Task.Run(() => pVIPPersonRid > 0 ? __repository.GetVIPPersonShipLst(_rt) : null);
 
-            this.RelateAgentLst.Clear();
-            this.RelateAgentLst.AddRange(_rp?.wLst);
+            this.RelatePersonLst.Clear();
+            this.RelatePersonLst.AddRange(_rp?.wLst);
         }
         #endregion
 
@@ -423,7 +417,7 @@ namespace RollsMary.VIP.ViewModel {
 
                 var _rt = new ActionVIPPersonRt {
                     pVIPPersonLst = SetVIPPersonResult(pUpdBy),
-                    pVIPPersonAgentLst = SetVIPPersonAgentResult(pUpdBy),
+                    pVIPPersonShipLst = SetVIPPersonShipResult(pUpdBy),
                     bActionType = this.pActionType,
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bIp = LoginInfo.wCurrentIp
@@ -442,11 +436,11 @@ namespace RollsMary.VIP.ViewModel {
             int _month = 0;
             int _day = 0;
             bool _isLeapMonth = false;
-            // 农历
+            // 農曆
             if (_isLunar) {
                 ChineseCalendar.GetLunarDay(_birthday, out _year, out _month, out _day, out _isLeapMonth);
             }
-            // 新历 
+            // 新曆 
             else {
                 _year = _birthday.Year;
                 _month = _birthday.Month;
@@ -457,6 +451,7 @@ namespace RollsMary.VIP.ViewModel {
             return new[] {
                 new GetVIPPersonResult {
                     RowID = this.VIPPersonRid,
+                    wAgentCodeIn = this.AgentCodeIn,
                     wPersonName = this.PersonName,
                     wPersonIdentity = this.PersonIdentityCd,
                     wGender = this.GenderCd,
@@ -488,16 +483,11 @@ namespace RollsMary.VIP.ViewModel {
             };
         }
 
-        private GetVIPPersonAgentResult[] SetVIPPersonAgentResult(long pUpdBy) {
-            return this.RelateAgentLst.Select(item => new GetVIPPersonAgentResult {
-                RowID = item.RowID,
+        private GetVIPPersonShipResult[] SetVIPPersonShipResult(long pUpdBy) {
+            return this.RelatePersonLst.Select(item => new GetVIPPersonShipResult {
                 wVIPPersonRid = this.VIPPersonRid,
-                wAgentCodeIn = item.wAgentCodeIn,
-                wIsMainAgent = item.wIsMainAgent,
-                wActionType = item.RowID > 0 ? 'U' : 'I',
-                wStatus = 'A',
-                wCrtBy = pUpdBy,
-                wCrtDt = DateTime.Now,
+                wVIPPersonRefRid = item.wVIPPersonRefRid,
+                wIsBirthday = item.wIsBirthday,
                 wUpdBy = pUpdBy,
                 wUpdDt = DateTime.Now
             }).ToArray();
@@ -507,45 +497,48 @@ namespace RollsMary.VIP.ViewModel {
         private void UcAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case nameof(UcAgentVM.AgentData):
-                    this.AuthorizerLst = this.LoadAgentAuth(UcAgentVM.AgentData?.wAgentCodeIn);
-                    this.AddAndSetRelateAgent();
+                    this.AuthorizerLst = this.LoadAgentAuth(this.AgentCodeIn);
+                    this.SetSelfToRelateAgent();
                     break;
                 default:
                     break;
             }
         }
 
-        private void AddAndSetRelateAgent() {
-            if (!string.IsNullOrWhiteSpace(UcAgentVM.AgentData?.wAgentCodeIn)) {
+        private void SetSelfToRelateAgent() {
+            if (!string.IsNullOrWhiteSpace(this.AgentCodeIn)) {
                 string _agentCodeIn = UcAgentVM.AgentData.wAgentCodeIn;
                 string _agentCode_Display = UcAgentVM.AgentData.wAgentCode_Display;
                 string _agentName = string.Compare(LoginInfo.wUsrSysLang, "zh-TW", true) == 0 ? UcAgentVM.AgentData.wCName : UcAgentVM.AgentData.wEName;
-                GetVIPPersonAgentByVIPPersonRidResult _result = this.RelateAgentLst.FirstOrDefault(item => item.wAgentCodeIn == _agentCodeIn);
-                if (_result == null) {
-                    _result = new GetVIPPersonAgentByVIPPersonRidResult {
-                        RowID = 0,
+
+                var _self = this.RelatePersonLst.FirstOrDefault(item => item.wIsSelf == "Y" && item.wVIPPersonRid == item.wVIPPersonRefRid);
+                if (_self == null) {
+                    _self = new GetVIPPersonShipLstResult {
                         wVIPPersonRid = this.VIPPersonRid,
-                        wAgentCodeIn = _agentCodeIn,
-                        wAgentCode_Display = _agentCode_Display,
-                        wAgentName = _agentName,
-                        wIsMainAgent = 'N',
-                        wStatus = 'A',
-                        wUpdBy = 0,
-                        wUpdDt = DateTime.Now
+                        wVIPPersonRefRid = this.VIPPersonRid,
+                        wPersonName = this.PersonName,
+                        wIsSelf = "Y",
+                        wIsBirthday = 'Y'
                     };
 
-                    this.RelateAgentLst.Add(_result);
+                    this.RelatePersonLst.Add(_self);
                 }
 
-                _result.wIsMainAgent = 'Y';
+                _self.wAgentCodeIn = _agentCodeIn;
+                _self.wAgentCode_Display = _agentCode_Display;
+                _self.wAgentName = _agentName;
+            }
+        }
 
-            } else {
-                this.RelateAgentLst.Foreach(item => item.wIsMainAgent = 'N');
+        public void UpdateSelfToRelateAgent() {
+            var _self = this.RelatePersonLst.FirstOrDefault(item => item.wIsSelf == "Y" && item.wVIPPersonRid == item.wVIPPersonRefRid);
+            if (_self != null) {
+                _self.wPersonName = this.PersonName;
             }
         }
 
         private void UpdateVIPPersonData(GetVIPPersonLstResult result) {
-            this.UcAgentVM.wAgentCodeIn = this.RelateAgentLst.FirstOrDefault(item => item.wIsMainAgent == 'Y')?.wAgentCodeIn;
+            this.UcAgentVM.wAgentCodeIn = result.wAgentCodeIn;
             this.VIPPersonRid = result.RowID;
             this.PersonName = result.wPersonName;
             this.PersonIdentityCd = result.wPersonIdentity;
@@ -569,19 +562,64 @@ namespace RollsMary.VIP.ViewModel {
             this.StatusCd = result.wStatus.ToString();
         }
 
-        private void RemoveRelateAgent(GetVIPPersonAgentByVIPPersonRidResult result) {
+        private void RemoveRelatePerson(GetVIPPersonShipLstResult result) {
             if (result != null) {
-                this.RelateAgentLst.Remove(result);
-
-                if (result.wAgentCodeIn == UcAgentVM.AgentData?.wAgentCodeIn)
-                    this.UcAgentVM.wAgentCodeIn = null;
+                if (MessageBox.Show(Lang.msgDeleteRelateAgent, Lang.txtRelateAgent, MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
+                    this.RelatePersonLst.Remove(result);
+                }
             }
         }
 
-        private void SelectedRelateAgent(GetVIPPersonAgentByVIPPersonRidResult result) {
-            if (result != null && result.wAgentCodeIn != UcAgentVM.AgentData?.wAgentCodeIn) {
-                this.UcAgentVM.wAgentCodeIn = result.wAgentCodeIn;
+        private void AddRelatePerson() {
+            var _person = new GetVIPPersonShipLstResult {
+                wVIPPersonRid = this.VIPPersonRid,
+                wIsBirthday = 'N',
+                wIsSelf = "N",
+                wIsEdit = true
+            };
+
+            this.RelatePersonLst.Add(_person);
+        }
+
+        public async void LoadAgentVIPPerson(GetVIPPersonShipLstResult result) {
+            if (result.wHasChanged && result.wIsEdit) {
+                var _rt = new GetVIPPersonLstByAgentCodeRt {
+                    pAgentCode = result.wAgentCode_Display,
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                var _hasError = false;
+
+                try {
+                    var _rp = await Task.Run(() => __repository.GetVIPPersonLstByAgentCode(_rt));
+                    if (_rp?.wLst?.Length > 0) {
+                        var _group = _rp.wLst.GroupBy(item => new { item.wAgentCodeIn, item.wAgentCode_Display, item.wAgentName }).First();
+
+                        result.wAgentCodeIn = _group.Key.wAgentCodeIn;
+                        result.wAgentCode_Display = _group.Key.wAgentCode_Display;
+                        result.wAgentName = _group.Key.wAgentName;
+                        result.wVIPPersonRefRid = 0;
+                        result.PersonLst.Clear();
+                        result.PersonLst.AddRange(_group.Select(item => new Option { KeyID = item.wVIPPersonRid, Title = item.wPersonName }));
+                    } else {
+                        _hasError = true;
+                    }
+                } catch {
+                    _hasError = true;
+                } finally {
+                    if (_hasError) {
+                        result.wAgentCodeIn = string.Empty;
+                        result.wAgentCode_Display = string.Empty;
+                        result.wAgentName = string.Empty;
+                        result.wVIPPersonRefRid = 0;
+                        result.PersonLst.Clear();
+                    }
+                }
+
             }
+
+            result.wHasChanged = false;
         }
     }
 }

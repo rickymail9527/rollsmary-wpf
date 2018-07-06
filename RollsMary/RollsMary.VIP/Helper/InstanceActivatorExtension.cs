@@ -5,16 +5,19 @@ using System.Windows.Data;
 using System.Windows.Markup;
 
 namespace RollsMary.VIP.Helper {
-    public class InstanceActivatorExtension : MarkupExtension, IValueConverter {
+    public class InstanceActivatorExtension : MarkupExtension, IMultiValueConverter, IValueConverter {
         public Type TagetType { get; set; }
 
+        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture) {
+            return Activator.CreateInstance(this.TagetType, values) as FrameworkElement;
+        }
+
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
-            var _instance = Activator.CreateInstance(this.TagetType) as FrameworkElement;
+            return Activator.CreateInstance(this.TagetType, value) as FrameworkElement;
+        }
 
-            if (_instance != null)
-                _instance.DataContext = value;
-
-            return _instance;
+        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) {
+            throw new NotImplementedException();
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {

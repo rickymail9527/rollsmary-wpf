@@ -10,6 +10,6 @@ namespace RollsMary.Data.RequestModels.VIP {
         public List<GetVIPPersonResult> pVIPPersonLst { get; set; }
 
         [DataMember]
-        public List<GetVIPPersonAgentResult> pVIPPersonAgentLst { get; set; }
+        public List<GetVIPPersonShipResult> pVIPPersonShipLst { get; set; }
     }
 }

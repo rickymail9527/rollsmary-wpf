@@ -1,6 +1,7 @@
 ﻿using Microsoft.Win32;
 using Microstar.Navigator.MvvmSharp;
 using RollsMary.Share.Resources;
+using System.ComponentModel.DataAnnotations;
 using System.Data.Linq;
 using System.IO;
 using System.Windows;
@@ -26,6 +27,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         public char ActionType { get; }
 
         private string __giftReason;
+        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtGiftReason))]
         public string GiftReason {
             get { return __giftReason; }
             set { this.SetValue(ref __giftReason, value); }
@@ -38,12 +40,15 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         private string __budgetCurrencyCd;
+        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.global_txtCurrency))]
         public string BudgetCurrencyCd {
             get { return __budgetCurrencyCd; }
             set { this.SetValue(ref __budgetCurrencyCd, value); }
         }
 
         private decimal? __budgetAmt;
+        [Required(ErrorMessage = nameof(Lang.txtBirthdayGiftBudgetAmt))]
+        [Range(0, double.MaxValue, ErrorMessage = nameof(Lang.txtBirthdayGiftBudgetAmt))]
         public decimal? BudgetAmt {
             get { return __budgetAmt; }
             set { this.SetValue(ref __budgetAmt, value); }
@@ -62,18 +67,22 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         private string __costCurrencyCd;
+        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.global_txtCurrency))]
         public string CostCurrencyCd {
             get { return __costCurrencyCd; }
             set { this.SetValue(ref __costCurrencyCd, value); }
         }
 
         private decimal? __costAmt;
+        [Required(ErrorMessage = nameof(Lang.txtBirthdayGiftTotalAmt))]
+        [Range(0, double.MaxValue, ErrorMessage = nameof(Lang.txtBirthdayGiftTotalAmt))]
         public decimal? CostAmt {
             get { return __costAmt; }
             set { this.SetValue(ref __costAmt, value); }
         }
 
         private string __contactWay;
+        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtContactWay))]
         public string ContactWay {
             get { return __contactWay; }
             set { this.SetValue(ref __contactWay, value); }
@@ -104,12 +113,14 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         private string __birthdaySource;
+        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtBirthdaySource))]
         public string BirthdaySource {
             get { return __birthdaySource; }
             set { this.SetValue(ref __birthdaySource, value); }
         }
 
         private string __remark;
+        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtRemarkTitle))]
         public string Remark {
             get { return __remark; }
             set { this.SetValue(ref __remark, value); }

@@ -15,7 +15,6 @@ using System.Threading.Tasks;
 
 namespace RollsMary.VIP.ViewModel.Birthday {
     public sealed class BirthdayDtlViewModel : MvvmObserver {
-        private bool __isRollingLoaded;
         private IVIPRepository __repository;
 
         public BirthdayDtlViewModel(long pRowID, long pVIPPersonRid, int pYear, char pIsLeapMonth) {
@@ -23,6 +22,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             this.VIPPersonRid = pVIPPersonRid;
             this.Year = pYear;
             this.IsLeapMonth = pIsLeapMonth;
+
             this.__repository = new VIPRepository();
         }
 
@@ -30,16 +30,30 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         public long VIPPersonRid { get; }
 
-        public int Year { get; set; }
+        public int Year { get; }
 
         public char IsLeapMonth { get; }
 
-        private bool __isDetailVisible;
-        public bool IsDetailVisible {
-            get { return __isDetailVisible; }
-            set { this.SetValue(ref __isDetailVisible, value); }
+        private bool __isEditabled = true;
+        public bool IsEditabled {
+            get { return __isEditabled; }
+            set { this.SetValue(ref __isEditabled, value); }
         }
 
+        private bool __isEdit;
+        public bool IsEdit {
+            get { return __isEdit; }
+            set { this.SetValue(ref __isEdit, value); }
+        }
+
+        // 是否顯示生日禮物
+        private bool __isGiftDetailVisible;
+        public bool IsGiftDetailVisible {
+            get { return __isGiftDetailVisible; }
+            set { this.SetValue(ref __isGiftDetailVisible, value); }
+        }
+
+        // 跟進部門
         private long __followDeptRid;
         public long FollowDeptRid {
             get { return __followDeptRid; }
@@ -53,7 +67,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __followDept, value); }
         }
 
+        // 禮物類別
         private string __giftTypeCd;
+        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtBirthdayGiftType))]
         public string GiftTypeCd {
             get { return __giftTypeCd; }
             set { this.SetValue(ref __giftTypeCd, value); }
@@ -95,47 +111,6 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __relationship, value); }
         }
 
-        private string __approvedStatus;
-        public string ApprovedStatus {
-            get { return __approvedStatus; }
-            set { this.SetValue(ref __approvedStatus, value); }
-        }
-
-        private string __giftStatus;
-        public string GiftStatus {
-            get { return __giftStatus; }
-            set {
-                if (this.SetValue(ref __giftStatus, value)) {
-                    if (value == "Y")
-                        this.PresetGiftDt = DateTime.Today;
-                }
-            }
-        }
-
-        private string __smsStatus;
-        public string SMSStatus {
-            get { return __smsStatus; }
-            set { this.SetValue(ref __smsStatus, value); }
-        }
-
-        private bool __isPushWeChat;
-        public bool IsPushWeChat {
-            get { return __isPushWeChat; }
-            set { this.SetValue(ref __isPushWeChat, value); }
-        }
-
-        private string __region;
-        public string Region {
-            get { return __region; }
-            set { this.SetValue(ref __region, value); }
-        }
-
-        private string __isRefusedContact;
-        public string IsRefusedContact {
-            get { return __isRefusedContact; }
-            set { this.SetValue(ref __isRefusedContact, value); }
-        }
-
         private bool __isChineseCalendar;
         public bool IsChineseCalendar {
             get { return __isChineseCalendar; }
@@ -154,6 +129,94 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __presetGiftDt, value); }
         }
 
+        private string __approvedStatus;
+        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtApprovedStatus))]
+        public string ApprovedStatus {
+            get { return __approvedStatus; }
+            set {
+                this.SetValue(ref __approvedStatus, value);
+                // 未後批核的生日不允許發送禮物
+                if (value != "Y")
+                    this.GiftStatus = "N";
+            }
+        }
+
+        private string __giftStatus;
+        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtBirthdayGiftStatus))]
+        public string GiftStatus {
+            get { return __giftStatus; }
+            set {
+                if (this.SetValue(ref __giftStatus, value)) {
+                    if (value == "Y")
+                        this.PresetGiftDt = DateTime.Today;
+                }
+            }
+        }
+
+        private string __smsStatus;
+        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtBirthdaySMSStatus))]
+        public string SMSStatus {
+            get { return __smsStatus; }
+            set { this.SetValue(ref __smsStatus, value); }
+        }
+
+        private bool __isPushWeChat;
+        public bool IsPushWeChat {
+            get { return __isPushWeChat; }
+            set { this.SetValue(ref __isPushWeChat, value); }
+        }
+
+        private string __region;
+        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtRegionTitle))]
+        public string Region {
+            get { return __region; }
+            set { this.SetValue(ref __region, value); }
+        }
+
+        private string __isRefusedContact;
+        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtRefusedContact))]
+        public string IsRefusedContact {
+            get { return __isRefusedContact; }
+            set { this.SetValue(ref __isRefusedContact, value); }
+        }
+
+        [Required(ErrorMessage = nameof(Lang.txtAgentFollowTeam))]
+        [Range(1, long.MaxValue, ErrorMessage = nameof(Lang.txtAgentFollowTeam))]
+        public long? FollowTeamRid => FollowTeam?.KeyID;
+
+        // 排序
+        public string FollowTeamName => FollowTeam?.Title;
+
+        private Option __followTeam;
+        [Required(ErrorMessage = nameof(Lang.txtAgentFollowTeam))]
+        public Option FollowTeam {
+            get { return __followTeam; }
+            set {
+                this.SetValue(ref __followTeam, value);
+
+                // 更新跟進部門
+                this.FollowDeptRid = this.AgentFollowLst?.FirstOrDefault(item => item.wTeamRid == value?.KeyID)?.wDeptRid ?? 0;
+
+                // 更新跟進人
+                var _lst = this.AgentFollowLst?.Where(item => item.wTeamRid == value?.KeyID).Select(item => new Option { KeyID = item.wUsrRid, Title = item.wUsrName }).ToList();
+                this.FollowUsrLst = _lst?.Count > 0 ? new ReadOnlyCollection<Option>(_lst) : null;
+            }
+        }
+
+        [Required(ErrorMessage = nameof(Lang.txtAgentFollowUsr))]
+        [Range(1, long.MaxValue, ErrorMessage = nameof(Lang.txtAgentFollowUsr))]
+        public long? FollowUsrRid => FollowUsr?.KeyID;
+
+        // 排序
+        public string FollowUsrName => FollowUsr?.Title;
+
+        private Option __followUsr;
+        [Required(ErrorMessage = nameof(Lang.txtAgentFollowUsr))]
+        public Option FollowUsr {
+            get { return __followUsr; }
+            set { this.SetValue(ref __followUsr, value); }
+        }
+
         private string __updBy;
         public string UpdBy {
             get { return __updBy; }
@@ -164,68 +227,6 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         public DateTime UpdDt {
             get { return __updDt; }
             set { this.SetValue(ref __updDt, value); }
-        }
-
-        private bool __isEditabled = true;
-        public bool IsEditabled {
-            get { return __isEditabled; }
-            set { this.SetValue(ref __isEditabled, value); }
-        }
-
-        private bool __isEdit;
-        public bool IsEdit {
-            get { return __isEdit; }
-            set { this.SetValue(ref __isEdit, value); }
-        }
-
-        [Required(ErrorMessage = nameof(Lang.txtAgentFollowTeam))]
-        [Range(1, long.MaxValue, ErrorMessage = nameof(Lang.txtAgentFollowTeam))]
-        public long? FollowTeamRid {
-            get { return FollowTeam?.KeyID; }
-        }
-
-        public string FollowTeamName {
-            get { return FollowTeam?.Title; }
-        }
-
-        private Option __followTeam;
-        [Required(ErrorMessage = nameof(Lang.txtAgentFollowTeam))]
-        public Option FollowTeam {
-            get { return __followTeam; }
-            set {
-                this.SetValue(ref __followTeam, value);
-
-                var _lst = this.AgentFollowLst?.Where(item => item.wTeamRid == value?.KeyID).Select(item => new Option { KeyID = item.wUsrRid, Title = item.wUsrName }).ToList();
-                this.FollowUsrLst = _lst?.Count > 0 ? new ReadOnlyCollection<Option>(_lst) : null;
-            }
-        }
-
-        [Required(ErrorMessage = nameof(Lang.txtAgentFollowUsr))]
-        [Range(1, long.MaxValue, ErrorMessage = nameof(Lang.txtAgentFollowUsr))]
-        public long? FollowUsrRid {
-            get { return FollowUsr?.KeyID; }
-        }
-
-        public string FollowUsrName {
-            get { return FollowUsr?.Title; }
-        }
-
-        private Option __followUsr;
-        [Required(ErrorMessage = nameof(Lang.txtAgentFollowUsr))]
-        public Option FollowUsr {
-            get { return __followUsr; }
-            set { this.SetValue(ref __followUsr, value); }
-        }
-
-        private ReadOnlyCollection<GetAgentFollowForVIPResult> __agentFollowLst;
-        public ReadOnlyCollection<GetAgentFollowForVIPResult> AgentFollowLst {
-            get { return __agentFollowLst; }
-            set {
-                this.SetValue(ref __agentFollowLst, value);
-
-                var _lst = value?.GroupBy(item => new { item.wTeamRid, item.wTeamName }).Select(item => new Option { KeyID = item.Key.wTeamRid, Title = item.Key.wTeamName }).ToList();
-                this.FollowTeamLst = _lst?.Count > 0 ? new ReadOnlyCollection<Option>(_lst) : null;
-            }
         }
 
         private ReadOnlyCollection<Option> __followTeamLst;
@@ -240,6 +241,18 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __followUsrLst, value); }
         }
 
+        // 戶口下的所有跟進組別、跟進人
+        private ReadOnlyCollection<GetAgentFollowForVIPResult> __agentFollowLst;
+        public ReadOnlyCollection<GetAgentFollowForVIPResult> AgentFollowLst {
+            get { return __agentFollowLst; }
+            set {
+                this.SetValue(ref __agentFollowLst, value);
+
+                var _lst = value?.GroupBy(item => new { item.wTeamRid, item.wTeamName }).Select(item => new Option { KeyID = item.Key.wTeamRid, Title = item.Key.wTeamName }).ToList();
+                this.FollowTeamLst = _lst?.Count > 0 ? new ReadOnlyCollection<Option>(_lst) : null;
+            }
+        }
+
         private ObservableCollection<BirthdayGiftDtlViewModel> __birthdayGiftLst;
         public ObservableCollection<BirthdayGiftDtlViewModel> BirthdayGiftLst {
             get { return __birthdayGiftLst ?? (__birthdayGiftLst = new ObservableCollection<BirthdayGiftDtlViewModel>()); }
@@ -249,18 +262,12 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             this.LoadData(this.RowID, this.VIPPersonRid);
         }
 
+        #region LoadData
         private async void LoadData(long pBirthdayRid, long pVIPPersonRid) {
             try {
+                var _rp = await Task.Run(() => this.LoadBirthdayGift(pBirthdayRid, pVIPPersonRid));
 
-                GetBirthdayGiftLstRp _giftRp = null;
-
-                await Task.Run(() => Parallel.Invoke(
-                    //() => !this.__isRollingLoaded ? this.LoadRolling())
-                    () => _giftRp = this.LoadBirthdayGift(pBirthdayRid, pVIPPersonRid))
-                );
-
-
-                this.LoadBirthdayGiftCallback(_giftRp);
+                this.LoadBirthdayGiftCallback(_rp);
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, e.Message);
             }
@@ -277,25 +284,23 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             return pBirthdayRid > 0 || pVIPPersonRid > 0 ? __repository?.GetBirthdayGiftLst(_rt) : null;
         }
 
-        private void LoadBirthdayGiftCallback(GetBirthdayGiftLstRp rp) {
-            if (rp != null) {
-                if (rp.msg == "OK") {
+        private void LoadBirthdayGiftCallback(GetBirthdayGiftLstRp _rp) {
+            if (_rp != null) {
+                if (_rp.msg == "OK") {
                     this.BirthdayGiftLst.Clear();
 
-                    if (rp.wLst?.Length > 0) {
-                        var list = rp.wLst.Select(result => this.ConvertToBirthdayGiftModel(result));
-                        this.BirthdayGiftLst.AddRange(list);
-                    } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    if (_rp.wLst?.Length > 0) {
+                        var _lst = _rp.wLst.Select(result => this.ConvertToBirthdayGiftModel(result));
+                        this.BirthdayGiftLst.AddRange(_lst);
                     }
                 } else {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1}", "Get Dept Request Room Lst", rp.msg));
+                    ShowMessage(DialogType.Error, _rp.msg);
                 }
             }
         }
 
         private BirthdayGiftDtlViewModel ConvertToBirthdayGiftModel(GetBirthdayGiftLstResult result) {
-            return new BirthdayGiftDtlViewModel(result.RowID, this.RowID, result.wDocumentRid, result.wActionType) {
+            return new BirthdayGiftDtlViewModel(result.RowID, result.RowID, result.wDocumentRid, result.wActionType) {
                 GiftReason = result.wGiftReason,
                 Gender = result.wGender,
                 BudgetCurrencyCd = result.wBudgetCurrency,
@@ -315,12 +320,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 IsEdit = this.IsEdit
             };
         }
+        #endregion
 
-        private void LoadRolling() {
-
-
-        }
-
+        #region Set Birthday Gift Result
         public GetBirthdayGiftResult[] SetBirthdayGiftResult(long pUpdBy) {
             return this.BirthdayGiftLst.Select(item => new GetBirthdayGiftResult {
                 RowID = item.RowID,
@@ -366,5 +368,6 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 wStatus = 'A',
             }).ToArray();
         }
+        #endregion
     }
 }
