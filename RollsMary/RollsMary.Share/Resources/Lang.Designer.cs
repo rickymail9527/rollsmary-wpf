@@ -83800,7 +83800,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 存卡回.
+        ///   Looks up a localized string similar to WIN C回.
         /// </summary>
         public static string wWINAmt {
             get {
