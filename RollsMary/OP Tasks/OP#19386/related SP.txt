@@ -12,3 +12,6 @@ spa.SetVIPRollTranInTouch
 
 
 [spq].[GetVIPRollTran]
+[spa].[SetVIPRollTranInTouchRecord]
+
+[spq].[GetVIPServiceDtl]

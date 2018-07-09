@@ -85,6 +85,17 @@ namespace RollsMary.WebAPI.SUN.Models {
         public char pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
     }
 
+    public class GetVIPServiceRecordByUsrRt {
+        [JsonProperty(PropertyName = "type")]
+        public string pType { get; set; } /*可以byUSER,ROWID其中一種,notallownull*/
+
+        [JsonProperty(PropertyName = "usrId")]
+        public long? pUsrID { get; set; }
+
+        [JsonProperty(PropertyName = "rowid")]
+        public long? pRowID { get; set; }
+    }
+
     #endregion
 
     #region AgentContact RT
@@ -265,6 +276,12 @@ namespace RollsMary.WebAPI.SUN.Models {
     }
 
 
+    public class GetVIPServiceRecordByUsrRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public List<GetVIPServiceRecordByUsr_Detail> GetVIPServiceRecordByUsr_Detail { get; set; }
+    }
+
+
     #endregion
 
     #endregion
@@ -304,6 +321,37 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long wUsrID { get; set; }
     }
 
+    public class StaffLstDetailDataModel {
+        [JsonProperty(PropertyName = "usrId")]
+        public long wUsrID { get; set; }
+
+        [JsonProperty(PropertyName = "usrCName")]
+        public string wUsrCName { get; set; }
+
+        [JsonProperty(PropertyName = "usrEName")]
+        public string wUsrEName { get; set; }
+    }
+
+    public class AuditLogDataModel {
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
+
+        [JsonProperty(PropertyName = "updateUsrId")]
+        public long wUpdateUsrId { get; set; }
+
+        [JsonProperty(PropertyName = "updateUsrCName")]
+        public string wUpdateUsrCName { get; set; }
+
+        [JsonProperty(PropertyName = "updateUsrEName")]
+        public string wUpdateUsrEName { get; set; }
+
+        [JsonProperty(PropertyName = "updateDatetime")]
+        public DateTime wUpdateDatetime { get; set; }
+
+    }
+
+
+
     public class ResultDataModel {
         [JsonProperty(PropertyName = "rowid")]
         public long wRowid { get; set; }
@@ -313,6 +361,16 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "inTouchAgentIdentity")]
         public string pInTouchAgentIdentity { get; set; }
     }
+
+    public class InTouchAgentIdentityListModel {
+        [JsonProperty(PropertyName = "inTouchAgentIdentity")]
+        public string pInTouchAgentIdentity { get; set; }
+
+        [JsonProperty(PropertyName = "inTouchAgentIdentityName")]
+        public string pInTouchAgentIdentityName { get; set; }
+
+    }
+
 
     public class AgentLstFilterDataModel {
         [JsonProperty(PropertyName = "agentCodeIn")]
@@ -721,6 +779,86 @@ namespace RollsMary.WebAPI.SUN.Models {
 
 
     }
+
+    public class GetVIPServiceRecordByUsr_Detail {
+        [JsonProperty(PropertyName = "rowid")]
+        public long? pRowID { get; set; }
+
+        [JsonProperty(PropertyName = "recordDatetime")]
+        public DateTime pRecordDatetime { get; set; }
+
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string pAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "agentCodeDisplay")]
+        public string pAgentCodeDisplay { get; set; }
+
+        [JsonProperty(PropertyName = "name")]
+        public string pName { get; set; }
+
+        [JsonProperty(PropertyName = "nickName")]
+        public string pNickName { get; set; }
+
+        [JsonProperty(PropertyName = "inTouchAgentIdentityList")]
+        public List<InTouchAgentIdentityListModel> pInTouchAgentIdentityList { get; set; }
+
+        [JsonProperty(PropertyName = "inTouchType")]
+        public string pInTouchType { get; set; }
+
+        [JsonProperty(PropertyName = "inTouchTypeName")]
+        public string pInTouchTypeName { get; set; }
+
+        [JsonProperty(PropertyName = "servicesCategory")]
+        public string pServicesCategory { get; set; } 
+
+        [JsonProperty(PropertyName = "servicesCategoryName")]
+        public string pServicesCategoryName { get; set; }
+
+        [JsonProperty(PropertyName = "servicesSubCategory")]
+        public string pServicesSubCategory { get; set; }
+
+        [JsonProperty(PropertyName = "servicesSubCategoryName")]
+        public string pServicesSubCategoryName { get; set; }
+
+        [JsonProperty(PropertyName = "compNo")]
+        public int pCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "compName")]
+        public string pCompName { get; set; }
+
+        [JsonProperty(PropertyName = "remark")]
+        public string pRemark { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public string pStatus { get; set; }
+
+        [JsonProperty(PropertyName = "statusName")]
+        public string pStatusName { get; set; }
+
+        [JsonProperty(PropertyName = "staffList")]
+        public List<StaffLstDetailDataModel> pStaffList { get; set; }
+
+        [JsonProperty(PropertyName = "auditLog")]
+        public List<AuditLogDataModel> pAuditLogLst { get; set; }
+
+        [JsonProperty(PropertyName = "rollTranNo")]
+        public string pRollTranNo { get; set; } /*rollTranNo 是當sunpeople 是由場面見客系統生成時, 就會填入這個數據*/
+
+        [JsonProperty(PropertyName = "updUsrId")]
+        public long pUpdUsrId { get; set; }
+
+        [JsonProperty(PropertyName = "updUsrEmpNo")]
+        public string pUpdUsrEmpNo { get; set; }
+
+        [JsonProperty(PropertyName = "updUsrCName")]
+        public string pUpdUsrCName { get; set; }
+
+        [JsonProperty(PropertyName = "updUsrEName")]
+        public string pUpdUsrEName { get; set; }
+    }
+
+
+
 
 
     #endregion

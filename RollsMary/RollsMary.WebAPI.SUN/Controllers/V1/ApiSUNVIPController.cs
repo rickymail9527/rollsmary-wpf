@@ -854,9 +854,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
-
-
-
         public char InTouchStatusConverter(string status) {
             Dictionary<string, char> status_dict = new Dictionary<string, char>();
             status_dict.Add("NOT_TOUCHED", 'N'); //未接觸
@@ -868,7 +865,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return status_dict[status];
             } else return ' ';
         }
-
 
         //1.5 setVIPRollTranInTouchRecord 新建/修改在場接觸記錄
         [HttpPost]
@@ -934,7 +930,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 AgentLst.Add(AgentData);
             }
 
-
             //handle staff lst
             List<GetVIPServiceStaffResult> StaffLst = new List<GetVIPServiceStaffResult>();
             foreach (StaffLstDataModel Staff in pRt.pStaffList) {
@@ -960,14 +955,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             try {
                 using (var _dc = new SUNVIPDataContext(__cs_API)) {
-
                     List<GetVIPRollTranInTouchResult> InTouchLst = new List<GetVIPRollTranInTouchResult>();
                     InTouchLst.Add(InTouchData);
 
                     _pXMLStr = Transform.ToXML(InTouchLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-
-
 
                     _pXMLStr = Transform.ToXML(AgentLst).InnerXml;
                     pAgentXML = XElement.Parse(_pXMLStr);
@@ -975,8 +967,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _pXMLStr = Transform.ToXML(StaffLst).InnerXml;
                     pStaffXML = XElement.Parse(_pXMLStr);
 
-
-                    SUNVIP_SetVIPRollTranInTouchRecordResult result = _dc.SUNVIP_SetVIPRollTranInTouchRecord(pXML, pRt.pCompNo, pAgentXML, pStaffXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                    SUNVIP_SetVIPRollTranInTouchRecordResult result = _dc.SUNVIP_SetVIPRollTranInTouchRecord(pXML, pAgentXML, pStaffXML, pRt.pCompNo, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
                     if (errorCode != 0) throw new Exception(errorMsg);
                     _rp.wResult.wRowid = result.RowID.GetValueOrDefault();
                 }
@@ -1010,8 +1001,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             _rp.wResult = new ResultDataModel();
 
             XElement pXML = null;
+            XElement pXML_Dtl = null;
             XElement pStaffXML = null;
             XElement pAgentXML = null;
+
             string _pXMLStr = "";
             char InsertUpdate_Mode = 'I';
             int? errorCode = 0;
@@ -1038,14 +1031,24 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wServiceCategory = pRt.pServicesCategory,
                 wServiceSubCategory = pRt.pServicesSubCategory,
                 wRollTranNo = pRt.pRollTranNo.ToString(),
-                wCurDateTime = pRt.pRecordDatetime,
-                wRemark = pRt.pRemark,
-                wStatus = ServiceStatusConverter(pRt.pStatus),
+                wCurDateTime = DateTime.Now,
+              //  wRemark = pRt.pRemark,
+              //  wStatus = ServiceStatusConverter(pRt.pStatus),
+                wRecordDatetime = pRt.pRecordDatetime,
                 wUpdDt = pRt.pRecordDatetime,
                 wUpdBy = pRt.pUpdUsrId,
                 wIsCrossborder = pRt.pIsCrossborder,
                 wIsAPI = 'Y'
             };
+
+            GetVIPServiceDtlResult VIPServiceDtlData = new GetVIPServiceDtlResult() {
+                RowID = 0,
+                wVIPServiceRid = pRt.pRowID ?? 0,
+                wStatus = ServiceStatusConverter(pRt.pStatus),
+                wRemark = pRt.pRemark,
+                wUpdBy = pRt.pUpdUsrId
+            };
+
 
             if (pRt.pRowID != null) InsertUpdate_Mode = 'U';
 
@@ -1104,13 +1107,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _pXMLStr = Transform.ToXML(VIPServiceLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
 
+                    List<GetVIPServiceDtlResult> VIPServiceDtlLst = new List<GetVIPServiceDtlResult>();
+                    VIPServiceDtlLst.Add(VIPServiceDtlData);
+                    _pXMLStr = Transform.ToXML(VIPServiceDtlLst).InnerXml;
+                    pXML_Dtl = XElement.Parse(_pXMLStr);
+
                     _pXMLStr = Transform.ToXML(AgentLst).InnerXml;
                     pAgentXML = XElement.Parse(_pXMLStr);
 
                     _pXMLStr = Transform.ToXML(StaffLst).InnerXml;
                     pStaffXML = XElement.Parse(_pXMLStr);
 
-                    SUNVIP_SetVIPServiceRecordResult result = _dc.SUNVIP_SetVIPServiceRecord(pXML, pAgentXML, pStaffXML, pRt.pCompNo, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                    SUNVIP_SetVIPServiceRecordResult result = _dc.SUNVIP_SetVIPServiceRecord(pXML, pXML_Dtl, 
+                        pAgentXML, pStaffXML, pRt.pCompNo, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+
                     if (errorCode != 0) throw new Exception(errorMsg);
                     _rp.wResult.wRowid = result.RowID.GetValueOrDefault();
                 }
@@ -1127,6 +1137,120 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
+        // 8. 服務項目紀錄 List View : (by User 只出現過去30天的相關記錄 byRowId = 單一記錄) (POST, GET API, Name : getVIPServiceRecordList)
+        // 1.7 getVIPServiceRecordList
+        [HttpPost]
+        public JsonResult<GetVIPServiceRecordByUsrRp> getVIPServiceRecordList([FromBody]GetVIPServiceRecordByUsrRt pRt) {
+            var _rp = new GetVIPServiceRecordByUsrRp();
+            List<GetVIPServiceRecordByUsr_Detail> GetVIPServiceRecordByUsr_Detail_Lst = new List<GetVIPServiceRecordByUsr_Detail>();
+
+            const string input_type_User = "USER";
+            const string input_type_RowID = "ROWID";
+
+            //input validation
+            if (pRt.pType == input_type_User) {
+                if (pRt.pUsrID == null) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = "Please fill in the required fields";
+                    return Json(_rp);
+                }
+            } else if (pRt.pType == input_type_RowID) {
+                if (pRt.pRowID == null) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = "Please fill in the required fields";
+                    return Json(_rp);
+                }
+            }
+
+
+            try {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    List<GetVIPServiceRecordByUsrResult> VIPServiceLst = _dc.GetVIPServiceRecordByUsr(pRt.pType, pRt.pUsrID, pRt.pRowID).ToList();
+                    List<GetVIPServiceRecordByUsr_Detail> ServiceRecord = new List<GetVIPServiceRecordByUsr_Detail>();
+
+                    foreach (GetVIPServiceRecordByUsrResult VIPService in VIPServiceLst) {
+                        //handle agent identity
+                        List<GetVIPInTouchAgentIdentityResult> AgentIdentityLst = _dc.GetVIPInTouchAgentIdentity(0, VIPService.RowID, "eVIPService").ToList();
+                        List<InTouchAgentIdentityListModel> AgentIdentityList_Model = new List<InTouchAgentIdentityListModel>();
+                        foreach(GetVIPInTouchAgentIdentityResult AgentIdentity in AgentIdentityLst) {
+                            InTouchAgentIdentityListModel Agent = new InTouchAgentIdentityListModel() {
+                                pInTouchAgentIdentity = AgentIdentity.wAuthIdentity,
+                                pInTouchAgentIdentityName = AgentIdentity.wAuthIdentityCode
+                            };
+                            AgentIdentityList_Model.Add(Agent);
+                        }
+
+                        //handle staff lst
+                        List<GetVIPServiceStaffResult> StaffLst = _dc.GetVIPServiceStaff(0, VIPService.RowID, "eVIPService").ToList();
+                        List<StaffLstDetailDataModel> StaffList_Model = new List<StaffLstDetailDataModel>();
+                        foreach (GetVIPServiceStaffResult staffData in StaffLst) {
+                            StaffLstDetailDataModel staff = new StaffLstDetailDataModel() {
+                                wUsrID = staffData.wUsrRID.GetValueOrDefault(),
+                                wUsrCName = staffData.wCName,
+                                wUsrEName = staffData.wEName
+                            };
+                            StaffList_Model.Add(staff);
+                        }
+
+                        //handle Audit Log
+                        List<GetVIPServiceDtlResult> AuditLogLst =  _dc.GetVIPServiceDtl(0, VIPService.RowID,null).ToList();
+                        List<AuditLogDataModel> AuditLog_Model = new List<AuditLogDataModel>();
+                        foreach (GetVIPServiceDtlResult AuditLogdata in AuditLogLst) {
+                            AuditLogDataModel auditLog = new AuditLogDataModel() {
+                                wRemark = AuditLogdata.wRemark + " | " +  AuditLogdata.wStatusCName,
+                                wUpdateUsrId = AuditLogdata.wUpdBy.GetValueOrDefault(),
+                                wUpdateUsrCName = AuditLogdata.wUpdByCName,
+                                wUpdateUsrEName = AuditLogdata.wUpdByEName,
+                                wUpdateDatetime = AuditLogdata.wUpdDt.GetValueOrDefault(),
+                            };
+                            AuditLog_Model.Add(auditLog);
+                        }
+
+
+                        GetVIPServiceRecordByUsr_Detail data = new GetVIPServiceRecordByUsr_Detail() {
+                            pRowID = VIPService.RowID,
+                            pRecordDatetime = VIPService.wCurDateTime.GetValueOrDefault(),
+                            pAgentCodeIn = VIPService.wAgentCodeIn,
+                            pAgentCodeDisplay = VIPService.wAgentCode_Display,
+                            pName = VIPService.wCName,
+                            pNickName = VIPService.wNickName,
+                            pInTouchAgentIdentityList = AgentIdentityList_Model,
+                            pInTouchType = VIPService.wInTouchType,
+                            pInTouchTypeName = VIPService.wInTouchTypeName,
+                            pServicesCategory = VIPService.wServiceCategory,
+                            pServicesCategoryName = VIPService.wServiceCategoryName,
+                            pServicesSubCategory = VIPService.wServiceSubCategory,
+                            pServicesSubCategoryName = VIPService.wServiceSubCategoryName,
+                            pCompNo = VIPService.wCompNo ?? 0,
+                            pCompName = VIPService.wCompNName,
+                            pRemark = VIPService.wRemark,
+                            pStatus = VIPService.wStatusEName,
+                            pStatusName = VIPService.wStatusCName,
+                            pStaffList = StaffList_Model,
+                            pAuditLogLst = AuditLog_Model,
+                            pRollTranNo = VIPService.wRollTranNo,
+                            pUpdUsrId = VIPService.wUpdUsrId ?? 0,
+                            pUpdUsrEmpNo = VIPService.wUpdUsrEmpNo,
+                            pUpdUsrCName = VIPService.wUpdUsrCName,
+                            pUpdUsrEName = VIPService.wUpdUsrEName
+                        };
+                        ServiceRecord.Add(data);
+                    }
+                    _rp.GetVIPServiceRecordByUsr_Detail = ServiceRecord;
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+                return Json(_rp);
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+            return Json(_rp);
+        }
 
 
     }
