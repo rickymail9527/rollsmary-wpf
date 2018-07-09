@@ -299,6 +299,12 @@
                             Content="{x:Static lang:Lang.btnAPPIPAD3BOAuth}"
                             IsEnabled="{Binding AllowAppIVRAction}"
                             Visibility="{Binding IsAppiPadAuthEnable}" />
+
+                        <Button
+                            Margin="5,0,0,0"
+                            Command="{Binding IVRActionVerifyRequestCommand}"
+                            Content="{x:Static lang:Lang.typeIVRACTIONVERIFYREQUEST_Core}"
+                            Visibility="{Binding IsIVRActionVerifyRequestEnable}" />
                     </StackPanel>
                     <TextBlock
                         HorizontalAlignment="Center"
