@@ -940,7 +940,7 @@ namespace RollsMary.Queue {
             pRt.bMainCompNo = 95;
             try {
                 __info.SetTransferSMS(pRt, ref pMsg);
-                    
+
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
             }
@@ -1030,9 +1030,9 @@ namespace RollsMary.Queue {
         }
 
         //OP#19876,營運 (OP#19876, [OpsMAN] 營運管理層報數群訊息)
-        public void ProcessOperateTableHisSMS(string pRefNo) {
+        public void ProcessOperateTableHisSMS(string pRefNo, string pIsShift) {
             try {
-                __info.SetOperateTableHisSMS(pRefNo);
+                __info.SetOperateTableHisSMS(pRefNo,pIsShift);
 
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
@@ -1103,6 +1103,16 @@ namespace RollsMary.Queue {
 
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
+            }
+        }
+
+        //OP#20207   OPSMAN 營運總匯SMS 6/29
+        public void ProcessOpsTotalWinLossRollingByDateSMS(OpsTotalWinLossRollingDateParamModel pDateParam) {
+            try {
+                __info.SetOpsTotalWinLossRollingByDateSMS(pDateParam);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
             }
         }
     }
