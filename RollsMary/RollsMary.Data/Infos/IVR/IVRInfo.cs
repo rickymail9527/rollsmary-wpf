@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Text;
 using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.IVR {
@@ -1000,6 +1001,9 @@ namespace RollsMary.Data.Infos.IVR {
         public void SetProcessIVRActionVerifyRequest(SetProcessIVRActionVerifyRequestRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    int? _errorCode = 0;
+                    string _errorMsg = "";
+
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<SetIVRActionVerifyRequestModel>(pRt.pRequestLst).InnerXml;
@@ -1010,101 +1014,101 @@ namespace RollsMary.Data.Infos.IVR {
                     pDtlXML = XElement.Parse(_pDtlXMLStr);
 
                     SetProcessIVRActionVerifyRequestResult _rtn = _dc.SetProcessIVRActionVerifyRequest(pXML, pDtlXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList().FirstOrDefault();
-                    /*
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && _rtn != null) {
-                    List<GetIVRActionVerifyRequestDtlResult> _rtnList = _dc.GetIVRActionVerifyRequestDtl(-1, _rtn.RowID).ToList();
 
-                    try {
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && _rtn != null) {
+                        List<GetIVRActionVerifyRequestDtlResult> _rtnList = _dc.GetIVRActionVerifyRequestDtl(-1, _rtn.RowID).ToList();
 
-                        //下面要call api SetPlayActions
+                        try {
 
-                        SetPlayActionRt _setPlayActionRt = new SetPlayActionRt();
+                            //下面要call api SetPlayActions
 
-                        List<SetPlayActionItem> _lisItem = new List<SetPlayActionItem>();
-                        foreach (var item in _rtnList) {
-                            SetPlayActionItem _actionitem = new SetPlayActionItem();
-                            _actionitem.agent = _actionitem.type != "TRANSFER" ? "" : (string.IsNullOrWhiteSpace(item.wToAgentCode_Old) ? item.wToAgentCode : item.wToAgentCode_Old);
-                            _actionitem.amount = item.wAmount;
-                            _actionitem.currency = item.wCurrCode;
-                            _actionitem.type = item.wActionType;
+                            SetPlayActionRt _setPlayActionRt = new SetPlayActionRt();
 
-                            if (_actionitem.type == "MARKER_ROLL") {
-                                _actionitem.type = "MARKER";
-                            } else if (_actionitem.type == "CHIPB_ROLL") {
-                                _actionitem.type = "DRAWCARD";
+                            List<SetPlayActionItem> _lisItem = new List<SetPlayActionItem>();
+                            foreach (var item in _rtnList) {
+                                SetPlayActionItem _actionitem = new SetPlayActionItem();
+                                _actionitem.agent = _actionitem.type != "TRANSFER" ? "" : (string.IsNullOrWhiteSpace(item.wToAgentCode_Old) ? item.wToAgentCode : item.wToAgentCode_Old);
+                                _actionitem.amount = item.wAmount;
+                                _actionitem.currency = item.wCurrCode;
+                                _actionitem.type = item.wActionType;
+
+                                if (_actionitem.type == "MARKER_ROLL") {
+                                    _actionitem.type = "MARKER";
+                                } else if (_actionitem.type == "CHIPB_ROLL") {
+                                    _actionitem.type = "DRAWCARD";
+                                }
+                                _lisItem.Add(_actionitem);
                             }
-                            _lisItem.Add(_actionitem);
-                        }
-                        //var actionsJson = JsonConvert.SerializeObject(_lisItem);
-                        SetIVRActionVerifyRequestModel _ivrItem = (pRt.pRequestLst != null && pRt.pRequestLst.Count() > 0) ? pRt.pRequestLst[0] : new SetIVRActionVerifyRequestModel();
-                        string _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
-                        string _language = "";
+                            //var actionsJson = JsonConvert.SerializeObject(_lisItem);
+                            SetIVRActionVerifyRequestModel _ivrItem = (pRt.pRequestLst != null && pRt.pRequestLst.Count() > 0) ? pRt.pRequestLst[0] : new SetIVRActionVerifyRequestModel();
+                            string _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                            string _language = "";
 
-                        switch (_ivrItem.wLang) {
-                            case "MD":
-                                _language = "zh-CN";
-                                break;
-                            case "EN":
-                                _language = "en";
-                                break;
-                            case "KR":
-                                _language = "kr";
-                                break;
-                            case "JP":
-                                _language = "jp";
-                                break;
-                            case "TH":
-                                _language = "th";
-                                break;
-                            case "VN":
-                                _language = "vn";
-                                break;
-                            default:
-                                _language = "zh-HK";
-                                break;
+                            switch (_ivrItem.wLang) {
+                                case "MD":
+                                    _language = "zh-CN";
+                                    break;
+                                case "EN":
+                                    _language = "en";
+                                    break;
+                                case "KR":
+                                    _language = "kr";
+                                    break;
+                                case "JP":
+                                    _language = "jp";
+                                    break;
+                                case "TH":
+                                    _language = "th";
+                                    break;
+                                case "VN":
+                                    _language = "vn";
+                                    break;
+                                default:
+                                    _language = "zh-HK";
+                                    break;
 
-                        }
-                        //要改為Json的方式  _url += "/setplayactions/notify" + "?guid=" + _guid.ToString() + "&language=" + language + "&api_key=" + _apiKey + "&actions=" + actionsJson;
-                        _setPlayActionRt.pGuid = _ivrItem.wGuid;
-                        _setPlayActionRt.pLanguage = _language;
-                        _setPlayActionRt.pApiKey = _apiKey;
-                        _setPlayActionRt.pActionItem = _lisItem;
-                        string _url = "";
-                        var _sys_ActionUrl = _dc.GetSysTable_IVR("IVR_VERIFY_TO_PLAY_ACTION_URL", 0).FirstOrDefault();
-                        if (_sys_ActionUrl != null) {
-                            _url = _sys_ActionUrl.wValue ?? "";
-                        }
-                        if (_url == "") {
-                            pMsg = "Can Not Find The Set Action URL";
-                        }     
+                            }
+                            //要改為Json的方式  _url += "/setplayactions/notify" + "?guid=" + _guid.ToString() + "&language=" + language + "&api_key=" + _apiKey + "&actions=" + actionsJson;
+                            _setPlayActionRt.pGuid = _ivrItem.wGuid;
+                            _setPlayActionRt.pRequestRid = _rtn.RowID ?? 0;
+                            _setPlayActionRt.pLanguage = _language;
+                            _setPlayActionRt.pApiKey = _apiKey;
+                            _setPlayActionRt.pActionItem = _lisItem;
+                            string _url = "";
+                            var _sys_ActionUrl = _dc.GetSysTable_IVR("IVR_VERIFY_TO_PLAY_ACTION_URL", 0).FirstOrDefault();
+                            if (_sys_ActionUrl != null) {
+                                _url = _sys_ActionUrl.wValue ?? "";
+                            }
+                            if (_url == "") {
+                                pMsg = "Can Not Find The Set Action URL";
+                            }
 
-                        //要改為Json的方式  _url += "/setplayactions/notify" + "?guid=" + _guid.ToString() + "&language=" + language + "&api_key=" + _apiKey + "&actions=" + actionsJson;
-                        byte[] bytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(_setPlayActionRt));
-                        HttpWebRequest request = CreateWebRequestRAW(_url, bytes.Length);
-                        if (_url.StartsWith("https")) {
-                            ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
-                            ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
-                            request.ProtocolVersion = HttpVersion.Version10;
-                        }
+                            //要改為Json的方式  _url += "/setplayactions/notify" + "?guid=" + _guid.ToString() + "&language=" + language + "&api_key=" + _apiKey + "&actions=" + actionsJson;
+                            byte[] bytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(_setPlayActionRt));
+                            HttpWebRequest request = CreateWebRequestRAW(_url, bytes.Length);
+                            if (_url.StartsWith("https")) {
+                                ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
+                                ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
+                                request.ProtocolVersion = HttpVersion.Version10;
+                            }
 
-                        using (var requestStream = request.GetRequestStream()) {
-                            requestStream.Write(bytes, 0, bytes.Length);
-                        }
+                            using (var requestStream = request.GetRequestStream()) {
+                                requestStream.Write(bytes, 0, bytes.Length);
+                            }
 
-                        HttpWebResponse _response = (HttpWebResponse)request.GetResponse();
-                       string  _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
-                        SetPlayActionsRp rp = JsonConvert.DeserializeObject<SetPlayActionsRp>(_responseStr);
-                        if (rp == null || rp.status != "OK") {
-                            pMsg = (rp == null ? "Set Action Error" : rp.message + "," + rp.error);
-                        }
+                            HttpWebResponse _response = (HttpWebResponse)request.GetResponse();
+                            string _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
+                            SetPlayActionsRp rp = JsonConvert.DeserializeObject<SetPlayActionsRp>(_responseStr);
 
-                    } catch (Exception _ex) {
-                        pMsg = _ex.Message;
+                            _dc.WriteApiLog(99, "PreFundInUpdate", _url, _setPlayActionRt.pGuid + "&" + _setPlayActionRt.pRequestRid + "&" + _setPlayActionRt.pLanguage
+                                , "O", "RollsMary", _responseStr, 0, _rtn.RowID, "C", DateTime.UtcNow.AddHours(8), "", ref _errorCode, ref _errorMsg);
+                            if (rp == null || rp.status != "OK") {
+                                pMsg = (rp == null ? "Set Action Error" : rp.message + "," + rp.error);
+                            }
+                        } catch (Exception _ex) {
+                            pMsg = _ex.Message;
+                        }
                     }
-                }
-
-                    */
-
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -1149,6 +1153,8 @@ namespace RollsMary.Data.Infos.IVR {
     public class SetPlayActionRt {
         [JsonProperty(PropertyName = "guid")]
         public string pGuid { get; set; }
+        [JsonProperty(PropertyName = "request_rid")]
+        public long pRequestRid { get; set; }
         [JsonProperty(PropertyName = "language")]
         public string pLanguage { get; set; }
         [JsonProperty(PropertyName = "api_key")]
