@@ -25192,6 +25192,12 @@
   <data name="txtProgressOrUntreated" xml:space="preserve">
     <value>跟進中&amp;待處理</value>
   </data>
+  <data name="typeRETELEBTDAILYRPT_REPORT" xml:space="preserve">
+    <value>好E投日結報表</value>
+  </data>
+  <data name="txtNotExit" xml:space="preserve">
+    <value>未離場</value>
+  </data>
   <data name="txtLastTakeOffDt" xml:space="preserve">
     <value>最後一程出發日期/時間</value>
   </data>

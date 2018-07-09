@@ -3091,4 +3091,19 @@
       <Column Name="wADAccount_org" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetEasyBetDailySMSInfo" Method="GetEasyBetDailySMSInfo">
+    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
+    <ElementType Name="GetEasyBetDailySMSInfoResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wTotWinLoss_Date" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wTotWinLoss_Month" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wTotRolling_Date" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wTotRolling_Month" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wBetCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wFundInCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTotFundInOutAmt_Date" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wTotFundInOutAmt_Month" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wTotTableCheckOutAmt" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

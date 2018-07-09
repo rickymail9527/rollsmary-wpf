@@ -38425,6 +38425,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 未離場.
+        /// </summary>
+        public static string txtNotExit {
+            get {
+                return ResourceManager.GetString("txtNotExit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不顯示HOLD佣.
         /// </summary>
         public static string txtNotHoldCommission {
@@ -63931,6 +63940,15 @@ namespace RollsMary.Share.Resources {
         public static string typeRESTAURANTSETTINGDTL_Core {
             get {
                 return ResourceManager.GetString("typeRESTAURANTSETTINGDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 好E投日結報表.
+        /// </summary>
+        public static string typeRETELEBTDAILYRPT_REPORT {
+            get {
+                return ResourceManager.GetString("typeRETELEBTDAILYRPT_REPORT", resourceCulture);
             }
         }
         
