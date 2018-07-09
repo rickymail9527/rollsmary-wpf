@@ -882,6 +882,8 @@
     <Compile Include="Models\SMS\SMSCreditPresetModel.cs" />
     <Compile Include="Models\SMS\SMSCustWinLossGamblersTripModel.cs" />
     <Compile Include="Models\SMS\SMSEasyBetAgentDaily_CustModel.cs" />
+    <Compile Include="Models\SMS\SMSEasyBetDailyModel.cs" />
+    <Compile Include="Models\SMS\SMSEasyBetDaily_TypeModel.cs" />
     <Compile Include="Models\SMS\SMSForeignTranDtlModel.cs" />
     <Compile Include="Models\SMS\SMSFirstRollFollowModel.cs" />
     <Compile Include="Models\SMS\SMSIntroduceFollowStaffModel.cs" />

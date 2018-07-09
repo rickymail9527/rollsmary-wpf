@@ -2067,25 +2067,25 @@
                                     BorderThickness="1">
                                     <Grid>
                                         <Grid.RowDefinitions>
-                                            <RowDefinition/>
-                                            <RowDefinition/>
+                                            <RowDefinition />
+                                            <RowDefinition />
                                         </Grid.RowDefinitions>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
                                         <TextBlock
-                                            Grid.Row= "0"
+                                            Grid.Row="0"
                                             Grid.Column="0"
-                                            VerticalAlignment="Top"
                                             Margin="0,0,10,0"
+                                            VerticalAlignment="Top"
                                             Style="{StaticResource LabelStyle}"
                                             Text="{x:Static lang:Lang.txtCageAuth}" />
                                         <TextBlock
-                                            Grid.Row= "1"
+                                            Grid.Row="1"
                                             Grid.Column="0"
-                                            VerticalAlignment="Top"
                                             Margin="0,0,10,0"
+                                            VerticalAlignment="Top"
                                             Style="{StaticResource LabelStyle}"
                                             Text="{x:Static lang:Lang.txtExpAuth}" />
                                         <StackPanel Grid.Row="0" Grid.Column="1">
@@ -2124,12 +2124,16 @@
                                         </StackPanel>
                                         <StackPanel Grid.Row="1" Grid.Column="1">
                                             <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
-
                                                 <CheckBox
                                                     Width="100"
                                                     VerticalAlignment="Center"
                                                     Content="{x:Static lang:Lang.typeCRM_ALLBOOKING_Core}"
                                                     IsChecked="{Binding Path=AgentAuthAccessResult.wAu_ALL_Exp_Auth, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.txtRoomNo}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Room, Mode=TwoWay}" />
                                                 <CheckBox
                                                     Width="100"
                                                     VerticalAlignment="Center"
@@ -2153,15 +2157,15 @@
                                                 <CheckBox
                                                     Width="100"
                                                     VerticalAlignment="Center"
-                                                    Content="{x:Static lang:Lang.txtRoomNo}"
-                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Room, Mode=TwoWay}" />
-                                                <CheckBox
-                                                    Width="100"
-                                                    VerticalAlignment="Center"
                                                     Content="{x:Static lang:Lang.txtAu_Boat}"
                                                     IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Boat, Mode=TwoWay}" />
                                             </StackPanel>
                                             <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.ShowTic}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Show_Ticket, Mode=TwoWay}" />
                                                 <CheckBox
                                                     Width="100"
                                                     VerticalAlignment="Center"
@@ -2175,18 +2179,13 @@
                                                 <CheckBox
                                                     Width="100"
                                                     VerticalAlignment="Center"
-                                                    Content="{x:Static lang:Lang.ShowTic}"
-                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Show_Ticket, Mode=TwoWay}" />
+                                                    Content="{x:Static lang:Lang.typePRIVATEPLANETICKET_Core}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Private_Plane_Booking, Mode=TwoWay}" />
                                                 <CheckBox
                                                     Width="100"
                                                     VerticalAlignment="Center"
                                                     Content="{x:Static lang:Lang.typeCHECK_IN_SERVICE_Core}"
                                                     IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Checkin_Booking, Mode=TwoWay}" />
-                                                <CheckBox
-                                                    Width="100"
-                                                    VerticalAlignment="Center"
-                                                    Content="{x:Static lang:Lang.typePRIVATEPLANETICKET_Core}"
-                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Private_Plane_Booking, Mode=TwoWay}" />
                                                 <CheckBox
                                                     Width="100"
                                                     VerticalAlignment="Center"
@@ -2224,12 +2223,12 @@
                                                     </TextBox.Text>
                                                 </TextBox>
                                             </StackPanel>
-                                            <StackPanel Margin="0" Orientation="Horizontal">
+                                            <!--<StackPanel Margin="0" Orientation="Horizontal">
                                                 <TextBlock
                                                     Width="auto"
                                                     Style="{StaticResource LabelStyle}"
                                                     Text="{x:Static lang:Lang.wAuShoppingHint}" />
-                                            </StackPanel>
+                                            </StackPanel>-->
                                         </StackPanel>
                                     </Grid>
                                 </Border>

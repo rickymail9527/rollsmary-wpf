@@ -1,6 +1,8 @@
 ﻿using DataDynamics.ActiveReports.Document;
 using DataDynamics.ActiveReports.Export.Pdf;
 using GemBox.Spreadsheet;
+//using Ghostscript.NET;
+//using Ghostscript.NET.Rasterizer;
 using iTextSharp.text.pdf;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
@@ -547,40 +549,42 @@ namespace RollsMary.Data.Infos.Report {
         protected byte[] ExportImage(ExcelFile excelFile) {
 
             string _fileName = __reportName ?? string.Empty + "Report.xlsx";
-            MemoryStream ms = new MemoryStream();
-            var saveOptions = new PdfSaveOptions();
-            saveOptions.SelectionType = SelectionType.EntireFile;
-            excelFile.Save(ms, saveOptions);
+
+            byte[] _rtn;
+            using (MemoryStream ms = new MemoryStream()) {
+                var saveOptions = new PdfSaveOptions();
+                saveOptions.SelectionType = SelectionType.EntireFile;
+                excelFile.Save(ms, saveOptions);
 
 
-            Guid myGuid;
-            FrameDimension myDimension;
-            int myPageCount;
+                ms.Position = 0;
 
-            Image _Image;
+                //GhostscriptRasterizer rasterizer = new GhostscriptRasterizer();
 
-            _Image = Image.FromStream(ms);
-            myGuid = _Image.FrameDimensionsList[0];
-            myDimension = new FrameDimension(myGuid);
-            Bitmap myBMP;
 
-            myPageCount = _Image.GetFrameCount(myDimension);
-            List<Image> myImages = new List<Image>();
+                List<Image> Images = new List<Image>();
 
-            for (int i = 0; i < myPageCount; i++) {
-                ms = new MemoryStream();
-                _Image.SelectActiveFrame(myDimension, i);
-                _Image.Save(ms, ImageFormat.Bmp);
-                myBMP = new Bitmap(ms);
-                myImages.Add(myBMP);
-                ms.Close();
+                //// string dllFilePath = @"C:\Project\Rollsmary\rollsmary_Master\RollsMary\RollsMary.Core\bin\Debug\gsdll64.dll";
+
+                string dllFilePath = System.AppDomain.CurrentDomain.BaseDirectory + "\\Reference\\gsdll64.dll";
+
+                //rasterizer.Open(ms, new GhostscriptVersionInfo(dllFilePath), true);
+
+                //for (int pageNumber = 1; pageNumber <= rasterizer.PageCount; pageNumber++) {
+
+
+                //    Image img = rasterizer.GetPage(300, 300, pageNumber);
+
+                //    Images.Add(img);
+
+                //}
+
+                _rtn = MergeImg(Images);
             }
 
-            //FileStream fs;
-            //fs.Write(_FilePDF, 0, _FilePDF.Length);
 
 
-            return MergeImg(myImages);
+            return _rtn;
         }
 
         private byte[] MergeImg(List<Image> pImgLst) {
@@ -600,8 +604,6 @@ namespace RollsMary.Data.Infos.Report {
             }
 
             g.Dispose();
-            String jpg3 = @"c:\image3.jpg";
-            Finalimg.Save(jpg3, System.Drawing.Imaging.ImageFormat.Jpeg);
 
             MemoryStream ms = new MemoryStream();
             Finalimg.Save(ms, ImageFormat.Jpeg);

@@ -297,12 +297,20 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <uc:UcAgentLabelView Margin="5" DataContext="{Binding UcAgentLabelVM}" />
+                    <uc:UcAgentLabelView
+                        Grid.Row="0"
+                        Margin="5"
+                        DataContext="{Binding UcAgentLabelVM}" />
                     <uc:UcAgentCreditLabelView
                         Grid.Row="1"
                         Margin="5"
                         DataContext="{Binding UcAgentCreditLabelVM}" />
+                    <uc:UcAgentLabelView
+                        Grid.Row="2"
+                        Margin="5"
+                        DataContext="{Binding UcAgentLabel_MDRecoverVM}" />
                 </Grid>
                 <!--  未設密碼  -->
                 <!--
@@ -1203,7 +1211,7 @@
                                     </TextBlock>
                                 </Border>
                             </Border>
-                            
+
                             <Border
                                 Grid.Row="3"
                                 Grid.Column="4"
@@ -2000,17 +2008,17 @@
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <StackPanel>
-                                                        <!--賬房授權-->
+                                                        <!--  賬房授權  -->
                                                         <StackPanel Orientation="Horizontal">
                                                             <ItemsControl ItemsSource="{Binding wRoomAuthDataList}">
                                                                 <ItemsControl.ItemsPanel>
                                                                     <ItemsPanelTemplate>
-                                                                        <StackPanel Orientation="Horizontal"></StackPanel>
+                                                                        <StackPanel Orientation="Horizontal" />
                                                                     </ItemsPanelTemplate>
                                                                 </ItemsControl.ItemsPanel>
                                                                 <ItemsControl.ItemTemplate>
                                                                     <DataTemplate>
-                                                                        <StackPanel Margin="0,0,10,0"  Orientation="Horizontal">
+                                                                        <StackPanel Margin="0,0,10,0" Orientation="Horizontal">
                                                                             <TextBlock Margin="0,0,5,0" Text="‧" />
                                                                             <TextBlock Text="{Binding}" />
                                                                         </StackPanel>
@@ -2043,15 +2051,18 @@
                                                                 Orientation="Horizontal"
                                                                 Visibility="{Binding wAuOther, Converter={StaticResource YesNoToVisibilityConverter}}">
                                                                 <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wAuOther}" ToolTip="{Binding wAuOtherRemark}"/>
+                                                                <TextBlock
+                                                                    Style="{StaticResource TextStyle_Path}"
+                                                                    Text="{x:Static lang:Lang.wAuOther}"
+                                                                    ToolTip="{Binding wAuOtherRemark}" />
                                                             </StackPanel>
                                                         </StackPanel>
-                                                        <!--消費授權-->
+                                                        <!--  消費授權  -->
                                                         <StackPanel Orientation="Horizontal">
-                                                            <ItemsControl ItemsSource="{Binding wExpAuthDataList}">
+                                                            <!--<ItemsControl ItemsSource="{Binding wExpAuthDataList}">
                                                                 <ItemsControl.ItemsPanel>
                                                                     <ItemsPanelTemplate>
-                                                                        <StackPanel Orientation="Horizontal"></StackPanel>
+                                                                        <WrapPanel Orientation="Horizontal"></WrapPanel>
                                                                     </ItemsPanelTemplate>
                                                                 </ItemsControl.ItemsPanel>
                                                                 <ItemsControl.ItemTemplate>
@@ -2062,7 +2073,10 @@
                                                                         </StackPanel>
                                                                     </DataTemplate>
                                                                 </ItemsControl.ItemTemplate>
-                                                            </ItemsControl>
+                                                            </ItemsControl>-->
+                                                            <StackPanel Margin="0,0,10,0" Orientation="Horizontal">
+                                                                <TextBlock Text="{Binding wExpAuthDataStr}" TextWrapping="Wrap" />
+                                                            </StackPanel>
                                                             <!--<StackPanel
                                                             Margin="0,0,10,0"
                                                             Orientation="Horizontal"
@@ -2169,11 +2183,15 @@
                                                                 <TextBlock Text="{x:Static lang:Lang.txtAu_Sun_Trip}" />
                                                             </StackPanel>-->
                                                             <StackPanel
-                                                            Margin="0,0,10,0"
-                                                            Orientation="Horizontal"
-                                                            Visibility="{Binding wAuRemark, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                Margin="0,0,10,0"
+                                                                Orientation="Horizontal"
+                                                                Visibility="{Binding wAuRemark, Converter={StaticResource YesNoToVisibilityConverter}}">
                                                                 <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.txtRemarkTitle}" ToolTip="{Binding wAuRemarkValue}" ToolTipService.ShowDuration="100000"/>
+                                                                <TextBlock
+                                                                    Style="{StaticResource TextStyle_Path}"
+                                                                    Text="{x:Static lang:Lang.txtRemarkTitle}"
+                                                                    ToolTip="{Binding wAuRemarkValue}"
+                                                                    ToolTipService.ShowDuration="100000" />
                                                             </StackPanel>
                                                         </StackPanel>
                                                     </StackPanel>
