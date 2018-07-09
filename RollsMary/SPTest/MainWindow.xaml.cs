@@ -16,6 +16,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Threading;
+using System.Xml;
 using System.Xml.Linq;
 
 namespace SPTest {
@@ -458,17 +459,20 @@ namespace SPTest {
 
                 if (pData.wParamRID != 0) {
                     try {
-                        using (SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString)) {
+                        pData.wParams.Replace("\"\\u0000\"", "null");
+                        XmlDocument _doc = Utils.JsonToXML(pData.wParams);
+                        string _pXMLStr = _doc.InnerXml;
 
+                        using (SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString)) {
                             connection.Open();
 
-                            using (SqlCommand testcase = new SqlCommand("dbo.ExecuteTestCase", connection)) {
+                            using (SqlCommand testcase = new SqlCommand("dbo.ExecuteTestCaseXML", connection)) {
                                 testcase.CommandTimeout = 0;
                                 testcase.CommandType = CommandType.StoredProcedure;
 
                                 testcase.Parameters.AddWithValue("@pDBName", pData.wDBName);
                                 testcase.Parameters.AddWithValue("@pSPName", pData.wSPName);
-                                testcase.Parameters.AddWithValue("@pParamStr", pData.wParams);
+                                testcase.Parameters.AddWithValue("@pParamStr", _pXMLStr);
 
                                 //var testcaseReader = testcase.ExecuteReader();
 
@@ -709,6 +713,7 @@ namespace SPTest {
                 int _cnt = 0;
                 int _idx = 0;
                 int _errorCode = 0;
+                string _pXMLStr = string.Empty;
 
                 List<GetCustomTestCaseModel> _lstTestCase;
                 ObservableCollection<GetUnitTestModel> _GetUnitTestModel = new ObservableCollection<GetUnitTestModel>();
@@ -742,16 +747,20 @@ namespace SPTest {
                 foreach (var _t in _GetUnitTestModel) {
                     _idx++;
 
+                    _t.wParams.Replace("\"\\u0000\"", "null");
+                    XmlDocument _doc = Utils.JsonToXML(_t.wParams);
+                    _pXMLStr = _doc.InnerXml;
+
                     if (_t.wParamRID != 0) {
                         try {
                             await Task.Run(() => {
-                                using (SqlCommand testcase = new SqlCommand("dbo.ExecuteTestCase", con)) {
+                                using (SqlCommand testcase = new SqlCommand("dbo.ExecuteTestCaseXML", con)) {
                                     testcase.CommandTimeout = 3600;
                                     testcase.CommandType = CommandType.StoredProcedure;
 
                                     testcase.Parameters.AddWithValue("@pDBName", _t.wDBName);
                                     testcase.Parameters.AddWithValue("@pSPName", _t.wSPName);
-                                    testcase.Parameters.AddWithValue("@pParamStr", _t.wParams);
+                                    testcase.Parameters.AddWithValue("@pParamStr", _pXMLStr);
 
                                     //var testcaseReader = testcase.ExecuteReader();
 
@@ -772,7 +781,6 @@ namespace SPTest {
                                     _t.wStatus = 'S';
                                 }
                             });
-
                         } catch (Exception _ex) {
                             _t.wResponse = _ex.Message;
                             _t.wStatus = 'F';
@@ -790,15 +798,14 @@ namespace SPTest {
                     );
                 }
 
-
                 XElement pXML = null;
-                string _pXMLStr = Transform.ToXML<GetUnitTestModel>(_GetUnitTestModel.ToList()).InnerXml;
-                pXML = XElement.Parse(_pXMLStr);
+                _pXMLStr = Transform.ToXML<GetUnitTestModel>(_GetUnitTestModel.ToList()).InnerXml;
+                //pXML = XElement.Parse(_pXMLStr);
 
-                var _json = JsonConvert.SerializeObject(_GetUnitTestModel);
+                //var _json = JsonConvert.SerializeObject(_GetUnitTestModel);
 
                 //Create the SqlCommand object
-                using (SqlCommand setCmd = new SqlCommand("dbo.SetTestResult", con)) {
+                using (SqlCommand setCmd = new SqlCommand("dbo.SetTestResultXML", con)) {
                     //Specify that the SqlCommand is a stored procedure
                     setCmd.CommandTimeout = 3600;
                     setCmd.CommandType = CommandType.StoredProcedure;
@@ -807,7 +814,8 @@ namespace SPTest {
                     //SqlParameter _xml = new SqlParameter("@pXML", SqlDbType.Xml);
                     //_xml.Value = pXML.ToString();
                     //setCmd.Parameters.Add(_xml);
-                    setCmd.Parameters.AddWithValue("@pJson", _json);
+                    //setCmd.Parameters.AddWithValue("@pJson", _json);
+                    setCmd.Parameters.AddWithValue("@pXML", _pXMLStr);
                     setCmd.Parameters.AddWithValue("@pTable", tbl);
                     setCmd.Parameters.AddWithValue("@pDateTime", DateTimeStr);
 
@@ -956,14 +964,14 @@ namespace SPTest {
             try {
                 XElement pXML = null;
                 string _pXMLStr = Transform.ToXML<GetUnitTestModel>(pData).InnerXml;
-                pXML = XElement.Parse(_pXMLStr);
+                //pXML = XElement.Parse(_pXMLStr);
 
-                var _json = JsonConvert.SerializeObject(pData);
+                //var _json = JsonConvert.SerializeObject(pData);
 
                 //Create the SqlCommand object
                 using (SqlConnection connectionSave = new SqlConnection(ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString)) {
                     connectionSave.Open();
-                    using (SqlCommand setCmd = new SqlCommand("dbo.SetTestResult", connectionSave)) {
+                    using (SqlCommand setCmd = new SqlCommand("dbo.SetTestResultXML", connectionSave)) {
                         //Specify that the SqlCommand is a stored procedure
                         setCmd.CommandTimeout = 3600;
                         setCmd.CommandType = CommandType.StoredProcedure;
@@ -972,7 +980,8 @@ namespace SPTest {
                         //SqlParameter _xml = new SqlParameter("@pXML", SqlDbType.Xml);
                         //_xml.Value = pXML.ToString();
                         //setCmd.Parameters.Add(_xml);
-                        setCmd.Parameters.AddWithValue("@pJson", _json);
+                        //setCmd.Parameters.AddWithValue("@pJson", _json);
+                        setCmd.Parameters.AddWithValue("@pXML", _pXMLStr);
                         setCmd.Parameters.AddWithValue("@pTable", tbl);
                         setCmd.Parameters.AddWithValue("@pDateTime", DateTimeStr);
 
@@ -1155,7 +1164,6 @@ namespace SPTest {
                     cmd.Parameters.AddWithValue("@pTimeSpentDiffValue", pTimeSpentDiffValue);
                     cmd.Parameters.AddWithValue("@pSameResponse", pSameResponse);
                     cmd.Parameters.AddWithValue("@pWithNoParams", string.Empty);
-
 
                     var reader = cmd.ExecuteReader();
 

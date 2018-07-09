@@ -1,6 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using Newtonsoft.Json;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
+using System.Xml;
 
 namespace SPTest.Helper {
     public static class Utils {
@@ -30,6 +32,13 @@ namespace SPTest.Helper {
                     }
                 }
             }
+        }
+
+        public static XmlDocument JsonToXML(string pParams) {
+            XmlDocument _dc = new XmlDocument();
+            string _jsonWithRoot = string.Format("{{'root' : {0}}}", pParams);
+            XmlDocument doc = (XmlDocument)JsonConvert.DeserializeXmlNode(_jsonWithRoot);
+            return _dc;
         }
     }
 }
