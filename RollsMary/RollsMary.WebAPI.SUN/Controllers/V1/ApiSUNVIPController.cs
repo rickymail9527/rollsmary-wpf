@@ -14,6 +14,7 @@ using System.Transactions;
 using System.Web.Http;
 using System.Web.Http.Results;
 using System.Xml.Linq;
+using RollsMary.WebAPI.SUN.Models.ApiSUNVIP;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNVIPController : ApiController {
@@ -1032,8 +1033,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wServiceSubCategory = pRt.pServicesSubCategory,
                 wRollTranNo = pRt.pRollTranNo.ToString(),
                 wCurDateTime = DateTime.Now,
-              //  wRemark = pRt.pRemark,
-              //  wStatus = ServiceStatusConverter(pRt.pStatus),
+                //  wRemark = pRt.pRemark,
+                //  wStatus = ServiceStatusConverter(pRt.pStatus),
                 wRecordDatetime = pRt.pRecordDatetime,
                 wUpdDt = pRt.pRecordDatetime,
                 wUpdBy = pRt.pUpdUsrId,
@@ -1118,7 +1119,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _pXMLStr = Transform.ToXML(StaffLst).InnerXml;
                     pStaffXML = XElement.Parse(_pXMLStr);
 
-                    SUNVIP_SetVIPServiceRecordResult result = _dc.SUNVIP_SetVIPServiceRecord(pXML, pXML_Dtl, 
+                    SUNVIP_SetVIPServiceRecordResult result = _dc.SUNVIP_SetVIPServiceRecord(pXML, pXML_Dtl,
                         pAgentXML, pStaffXML, pRt.pCompNo, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
 
                     if (errorCode != 0) throw new Exception(errorMsg);
@@ -1174,7 +1175,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         //handle agent identity
                         List<GetVIPInTouchAgentIdentityResult> AgentIdentityLst = _dc.GetVIPInTouchAgentIdentity(0, VIPService.RowID, "eVIPService").ToList();
                         List<InTouchAgentIdentityListModel> AgentIdentityList_Model = new List<InTouchAgentIdentityListModel>();
-                        foreach(GetVIPInTouchAgentIdentityResult AgentIdentity in AgentIdentityLst) {
+                        foreach (GetVIPInTouchAgentIdentityResult AgentIdentity in AgentIdentityLst) {
                             InTouchAgentIdentityListModel Agent = new InTouchAgentIdentityListModel() {
                                 pInTouchAgentIdentity = AgentIdentity.wAuthIdentity,
                                 pInTouchAgentIdentityName = AgentIdentity.wAuthIdentityCode
@@ -1195,11 +1196,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         }
 
                         //handle Audit Log
-                        List<GetVIPServiceDtlResult> AuditLogLst =  _dc.GetVIPServiceDtl(0, VIPService.RowID,null).ToList();
+                        List<GetVIPServiceDtlResult> AuditLogLst = _dc.GetVIPServiceDtl(0, VIPService.RowID, null).ToList();
                         List<AuditLogDataModel> AuditLog_Model = new List<AuditLogDataModel>();
                         foreach (GetVIPServiceDtlResult AuditLogdata in AuditLogLst) {
                             AuditLogDataModel auditLog = new AuditLogDataModel() {
-                                wRemark = AuditLogdata.wRemark + " | " +  AuditLogdata.wStatusCName,
+                                wRemark = AuditLogdata.wRemark + " | " + AuditLogdata.wStatusCName,
                                 wUpdateUsrId = AuditLogdata.wUpdBy.GetValueOrDefault(),
                                 wUpdateUsrCName = AuditLogdata.wUpdByCName,
                                 wUpdateUsrEName = AuditLogdata.wUpdByEName,
@@ -1252,7 +1253,133 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        // 1.7 setVIPRealTimeWorkRecord 新增/修改實時工作匯報記錄 : (POST, SET API, Name : setVIPRealTimeWorkRecord) /*create/edit services record*/
+        [HttpPost]
+        public JsonResult<setVIPRealTimeWorkRecordRp> setVIPRealTimeWorkRecord([FromBody]setVIPRealTimeWorkRecordRt pRt) {
+            setVIPRealTimeWorkRecordRp _rp = new setVIPRealTimeWorkRecordRp();
+            _rp.wResult = new ResultDataModel();
+            XElement pXML = null;
+            XElement pXML_Dtl = null;
+            XElement pXML_Staff = null;
+
+            string _pXMLStr = "";
+            char InsertUpdate_Mode = 'I';
+            int? errorCode = 0;
+            string errorMsg = "";
+
+            //input validation
+            if (pRt.pLatitude == 0 || pRt.pLongitude == 0 || string.IsNullOrEmpty(pRt.pPublicIP) || pRt.pRecordDatetime == DateTime.MinValue 
+                || string.IsNullOrEmpty(pRt.pType) || pRt.pBreak == null || pRt.pAttendance == null || pRt.pMove == null
+                || pRt.pNonAgentJob == null || pRt.pMeet == null || pRt.pOther == null || pRt.pTwentyFourHr == null || 
+                pRt.pOnsite == null || pRt.pStaffLst== null || pRt.pUpdUsrId == 0) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = "Please fill in the required fields";
+                    return Json(_rp);
+            } 
+
+            if (pRt.pRowID != null) InsertUpdate_Mode = 'U';
+            GetVIPRealTimeWorkResult realTimeWorkResult = new GetVIPRealTimeWorkResult() {
+                RowID = pRt.pRowID ?? 0,
+                wLatitude = pRt.pLatitude,
+                wLongitude = pRt.pLongitude,
+                wPublicIP = pRt.pPublicIP,
+                wType = pRt.pType,
+                wCurDateTime = DateTime.Now,
+                wUpdDt = DateTime.Now,
+                wUpdBy = pRt.pUpdUsrId,
+                wRecordDatetime = pRt.pRecordDatetime,
+                wIsAPI = 'Y',
+            };
+
+
+            List<GetVIPServiceStaffResult> ServiceStaffResult = new List<GetVIPServiceStaffResult>();
+            foreach(StaffLst staff in pRt.pStaffLst) {
+                GetVIPServiceStaffResult staffData = new GetVIPServiceStaffResult() {
+                    RowID = 0,
+                    wTableRid = pRt.pRowID ?? 0,
+                    wTableName = "eVIPRealTimeWork",
+                    wUsrRID = staff.wUsrID
+                };
+                ServiceStaffResult.Add(staffData);
+            }
+
+
+            GetVIPRealTimeWorkDtlResult realTimeWorkDtl = new GetVIPRealTimeWorkDtlResult();
+            switch (pRt.pType) {
+                case "BREAK":
+                    realTimeWorkDtl.wWorkType = pRt.pBreak.pType;
+                    realTimeWorkDtl.wRemark = pRt.pBreak.pRemark;
+                    break;
+                case "ATTENDANCE":
+                    realTimeWorkDtl.wCompNo = pRt.pAttendance.pCompNo;
+                    realTimeWorkDtl.wRemark = pRt.pAttendance.pRemark;
+                    break;
+                case "MOVE":
+                    realTimeWorkDtl.wLocationType = pRt.pMove.pLocationType;
+                    realTimeWorkDtl.wToLocationCompNo = pRt.pMove.pLocationCompNo;
+                    realTimeWorkDtl.wLocationName = pRt.pMove.pLocationName;
+                    realTimeWorkDtl.wToLocationType = pRt.pMove.pToLocationType;
+                    realTimeWorkDtl.wToLocationCompNo = pRt.pMove.pToLocationCompNo;
+                    realTimeWorkDtl.wToLocationName = pRt.pMove.pToLocationName;
+                    realTimeWorkDtl.wRemark = pRt.pMove.pRemark;
+                    break;
+                case "NONAGENTJOB":
+                    realTimeWorkDtl.wLocationType = pRt.pNonAgentJob.pLocationType;
+                    realTimeWorkDtl.wToLocationCompNo = pRt.pNonAgentJob.pLocationCompNo;
+                    realTimeWorkDtl.wLocationName = pRt.pNonAgentJob.pLocationName;
+                    realTimeWorkDtl.wWorkType = pRt.pNonAgentJob.pType;
+                    realTimeWorkDtl.wRemark = pRt.pNonAgentJob.pRemark;
+                    break;
+                case "MEET":
+                    realTimeWorkDtl.wAgentCodeIn = pRt.pMeet.pAgentCodeIn;
+                    realTimeWorkDtl.wRemark = pRt.pMeet.pRemark;
+                    break;
+                case "OTHER":
+                    realTimeWorkDtl.wRemark = pRt.pOther.pRemark;
+                    break;
+                case "24HR":
+                    realTimeWorkDtl.wAgentCodeIn = pRt.pMeet.pAgentCodeIn;
+                    realTimeWorkDtl.wRemark = pRt.pMeet.pRemark;
+                    break;
+                case "ONSITE":
+                    realTimeWorkDtl.wCompNo = pRt.pOnsite.pCompNo;
+                    break;
+            }
+
+            try {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+
+                    List<GetVIPRealTimeWorkResult> RealTimeWorkLst = new List<GetVIPRealTimeWorkResult>();
+                    RealTimeWorkLst.Add(realTimeWorkResult);
+                    _pXMLStr = Transform.ToXML(RealTimeWorkLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    List<GetVIPRealTimeWorkDtlResult> RealTimeWorkDtl_Lst = new List<GetVIPRealTimeWorkDtlResult>();
+                    RealTimeWorkDtl_Lst.Add(realTimeWorkDtl);
+                    _pXMLStr = Transform.ToXML(RealTimeWorkDtl_Lst).InnerXml;
+                    pXML_Dtl = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(ServiceStaffResult).InnerXml;
+                    pXML_Staff = XElement.Parse(_pXMLStr);
+
+                    SUNVIP_SetVIPRealTimeWorkRecordResult result =  _dc.SUNVIP_SetVIPRealTimeWorkRecord(pXML, pXML_Dtl, pXML_Staff, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+
+                    if (errorCode != 0) throw new Exception(errorMsg);
+                    _rp.wResult.wRowid = result.RowID.GetValueOrDefault();
+
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+            return Json(_rp);
+        }
+
 
     }
-
 }

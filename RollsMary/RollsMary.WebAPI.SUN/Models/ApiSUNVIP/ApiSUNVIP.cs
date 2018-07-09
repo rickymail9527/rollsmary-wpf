@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using RollsMary.WebAPI.SUN.Models.ApiSUNVIP;
 using System;
 using System.Collections.Generic;
 
@@ -288,16 +289,16 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     #region Data Models
 
-    public class SUNVIPApiResponseBase {
-        [JsonProperty(PropertyName = "wMsgNo")]
-        public int wCode { get; set; }
+    //public class SUNVIPApiResponseBase {
+    //    [JsonProperty(PropertyName = "wMsgNo")]
+    //    public int wCode { get; set; }
 
-        [JsonProperty(PropertyName = "wSuccess")]
-        public bool wSuccess { get; set; }
+    //    [JsonProperty(PropertyName = "wSuccess")]
+    //    public bool wSuccess { get; set; }
 
-        [JsonProperty(PropertyName = "wMsg")]
-        public string wMessage { get; set; }
-    }
+    //    [JsonProperty(PropertyName = "wMsg")]
+    //    public string wMessage { get; set; }
+    //}
 
     public class GetTipsOptionLstDataModel {
         [JsonProperty(PropertyName = "code")]
@@ -350,12 +351,6 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     }
 
-
-
-    public class ResultDataModel {
-        [JsonProperty(PropertyName = "rowid")]
-        public long wRowid { get; set; }
-    }
 
     public class InTouchAgentIdentityDataModel {
         [JsonProperty(PropertyName = "inTouchAgentIdentity")]
