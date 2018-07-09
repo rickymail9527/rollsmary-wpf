@@ -10,6 +10,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -268,7 +269,7 @@ namespace CRM.Booking.ViewModel {
             try {
                 this.IsBusy = true;
 
-                var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
+                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
                     ExportToExcel.ExportFromListView<GetBookingHeliLstResult>(pListView as ListView, list);
@@ -345,11 +346,11 @@ namespace CRM.Booking.ViewModel {
             var _routeLst = new DataList<Option> { new Option { Title = string.Empty, Key = "0" } };
 
             var _rt = new GetRouteRt {
-                pwStatus = "A",
-                pwVehicle = "HELI",
+                pStatus = "A",
+                pVehicle = "HELI",
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
-                pwLangCd = LoginInfo.wUsrSysLang,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
             var _rp = __repository.GetRoute(_rt);
@@ -392,7 +393,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetBookingHeliLstRp LoadData(int pageNum, int pageSize) {
-            var _rt = new GetBookingHeliRt() {
+            var _rt = new GetBookingHeliLstRt() {
                 pOrderNo = __orderNoKey,
                 pFromDebitDt = __fromDebitDtKey,
                 pToDebitDt = __toDebitDtKey,
@@ -408,7 +409,7 @@ namespace CRM.Booking.ViewModel {
                 pReqAgentCodeIn = __reqAgentCodeInKey,
                 pBookingLocation = __bookingLocationKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
@@ -501,17 +502,17 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async Task LoadVoucher(long pBookingRid) {
-            var _rt = new GeteVoucherRt() {
-                pwBookingRid = pBookingRid,
+            var _rt = new GetVoucherByBookingRidRt() {
+                pBookingRid = pBookingRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Factory.StartNew(() => __repository.GeteVoucher(_rt));
+            var _rp = await Task.Factory.StartNew(() => __repository.GetVoucherByBookingRid(_rt));
 
             this.VoucherLstData = LoadVocherCallback(_rp?.wLst);
         }
 
-        private ObservableCollection<SeteVoucherResult> LoadVocherCallback(IEnumerable<GeteVoucherResult> list) {
+        private ObservableCollection<SeteVoucherResult> LoadVocherCallback(IEnumerable<GetVoucherByBookingRidResult> list) {
             return list?.Any() != true ? new ObservableCollection<SeteVoucherResult>() : new ObservableCollection<SeteVoucherResult>(
                 list.Select(item => new SeteVoucherResult {
                     RowID = item.RowID,
@@ -597,11 +598,11 @@ namespace CRM.Booking.ViewModel {
                 this.IsBusy = true;
                 await this.LoadVoucher(result.wBookingRid);
 
-                ActionBookingheliResultData = new ActionBookingHeliRt() { pBookingHeliResult = new GetBookingHeliResult(), bIp = LoginInfo.wCurrentIp };
+                ActionBookingheliResultData = new ActionBookingHeliRt() { pBookingHeliResult = new GetBookingHeliByBookingRidResult(), bIp = LoginInfo.wCurrentIp };
 
                 this.SetFerryBookingDetails(result);
                 this.SetBookingFerryActivityLogForDelete(result);
-                ActionBookingheliResultData.pVoucherResult = VoucherLstData?.ToArray();
+                ActionBookingheliResultData.pVoucherLst = VoucherLstData?.ToArray();
                 var _rt = ActionBookingheliResultData;
                 _rt.bActionType = 'D';
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;

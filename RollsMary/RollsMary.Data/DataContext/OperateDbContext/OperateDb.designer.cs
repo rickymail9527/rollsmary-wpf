@@ -763,6 +763,29 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pSeqNo, pCompNo, pCageCodeIn, pAgentCodeIn, pType, pTel, pLineGrp, pAgentLineGrp, pAgentViewGrp, pFromDateTime, pToDateTime, pIsSpecialType, pSMSType, pMessage, pStatus, pRefNo, pPageNum, pPageSize);
 			return ((ISingleResult<GetSMSResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetOperateTableHis")]
+		public int SetOperateTableHis([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pMainCompNo, pTestMode, pNonceToken, pReturnResultSet, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOperateTableHis_ByRowID")]
+		public ISingleResult<GetOperateTableHis_ByRowIDResult> GetOperateTableHis_ByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<GetOperateTableHis_ByRowIDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOperateTableHisList")]
+		public ISingleResult<GetOperateTableHisListResult> GetOperateTableHisList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pOperateTranRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pOperateTranRID);
+			return ((ISingleResult<GetOperateTableHisListResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetOperateCompCreditResult
@@ -1414,7 +1437,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -5884,7 +5907,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wXMLOperateTranCompLst", DbType="Xml")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wXMLOperateTranCompLst", DbType="Xml", CanBeNull=true)]
 		public System.Xml.Linq.XElement wXMLOperateTranCompLst
 		{
 			get
@@ -6686,7 +6709,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wXMLOperateTranCompLst", DbType="Xml")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wXMLOperateTranCompLst", DbType="Xml", CanBeNull=true)]
 		public System.Xml.Linq.XElement wXMLOperateTranCompLst
 		{
 			get
@@ -7612,7 +7635,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -7926,7 +7949,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -10828,7 +10851,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -15098,7 +15121,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -17170,7 +17193,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -21084,6 +21107,454 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 				if ((this._wSendType != value))
 				{
 					this._wSendType = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetOperateTableHis_ByRowIDResult
+	{
+		
+		private long _RowID;
+		
+		private long _wOperateTranRID;
+		
+		private System.DateTime _wCurDateTime;
+		
+		private string _wTableName;
+		
+		private string _wTableLimit;
+		
+		private string _wTableAmt;
+		
+		private decimal _wWinLoss;
+		
+		private decimal _wRolling;
+		
+		private char _wStatus;
+		
+		private long _wUpdBy;
+		
+		private System.DateTime _wUpdDt;
+		
+		private string _wUpdByCName;
+		
+		public GetOperateTableHis_ByRowIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateTranRID", DbType="BigInt NOT NULL")]
+		public long wOperateTranRID
+		{
+			get
+			{
+				return this._wOperateTranRID;
+			}
+			set
+			{
+				if ((this._wOperateTranRID != value))
+				{
+					this._wOperateTranRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCurDateTime
+		{
+			get
+			{
+				return this._wCurDateTime;
+			}
+			set
+			{
+				if ((this._wCurDateTime != value))
+				{
+					this._wCurDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wTableName
+		{
+			get
+			{
+				return this._wTableName;
+			}
+			set
+			{
+				if ((this._wTableName != value))
+				{
+					this._wTableName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableLimit", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wTableLimit
+		{
+			get
+			{
+				return this._wTableLimit;
+			}
+			set
+			{
+				if ((this._wTableLimit != value))
+				{
+					this._wTableLimit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableAmt", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wTableAmt
+		{
+			get
+			{
+				return this._wTableAmt;
+			}
+			set
+			{
+				if ((this._wTableAmt != value))
+				{
+					this._wTableAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLoss", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wWinLoss
+		{
+			get
+			{
+				return this._wWinLoss;
+			}
+			set
+			{
+				if ((this._wWinLoss != value))
+				{
+					this._wWinLoss = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRolling", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRolling
+		{
+			get
+			{
+				return this._wRolling;
+			}
+			set
+			{
+				if ((this._wRolling != value))
+				{
+					this._wRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30)")]
+		public string wUpdByCName
+		{
+			get
+			{
+				return this._wUpdByCName;
+			}
+			set
+			{
+				if ((this._wUpdByCName != value))
+				{
+					this._wUpdByCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetOperateTableHisListResult
+	{
+		
+		private long _RowID;
+		
+		private long _wOperateTranRID;
+		
+		private System.DateTime _wCurDateTime;
+		
+		private string _wTableName;
+		
+		private string _wTableLimit;
+		
+		private string _wTableAmt;
+		
+		private decimal _wWinLoss;
+		
+		private decimal _wRolling;
+		
+		private long _wUpdBy;
+		
+		private System.DateTime _wUpdDt;
+		
+		private char _wStatus;
+		
+		private string _wUpdByCName;
+		
+		public GetOperateTableHisListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateTranRID", DbType="BigInt NOT NULL")]
+		public long wOperateTranRID
+		{
+			get
+			{
+				return this._wOperateTranRID;
+			}
+			set
+			{
+				if ((this._wOperateTranRID != value))
+				{
+					this._wOperateTranRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCurDateTime
+		{
+			get
+			{
+				return this._wCurDateTime;
+			}
+			set
+			{
+				if ((this._wCurDateTime != value))
+				{
+					this._wCurDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableName", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wTableName
+		{
+			get
+			{
+				return this._wTableName;
+			}
+			set
+			{
+				if ((this._wTableName != value))
+				{
+					this._wTableName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableLimit", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wTableLimit
+		{
+			get
+			{
+				return this._wTableLimit;
+			}
+			set
+			{
+				if ((this._wTableLimit != value))
+				{
+					this._wTableLimit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableAmt", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string wTableAmt
+		{
+			get
+			{
+				return this._wTableAmt;
+			}
+			set
+			{
+				if ((this._wTableAmt != value))
+				{
+					this._wTableAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLoss", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wWinLoss
+		{
+			get
+			{
+				return this._wWinLoss;
+			}
+			set
+			{
+				if ((this._wWinLoss != value))
+				{
+					this._wWinLoss = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRolling", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRolling
+		{
+			get
+			{
+				return this._wRolling;
+			}
+			set
+			{
+				if ((this._wRolling != value))
+				{
+					this._wRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30)")]
+		public string wUpdByCName
+		{
+			get
+			{
+				return this._wUpdByCName;
+			}
+			set
+			{
+				if ((this._wUpdByCName != value))
+				{
+					this._wUpdByCName = value;
 				}
 			}
 		}

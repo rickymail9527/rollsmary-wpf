@@ -153,18 +153,6 @@ namespace CRM.Wcf.Interfaces {
         GetShiftDetails_ShareRp GetShiftDetails(GetShiftDetails_ShareRt pRt);
         #endregion
 
-        #region Passenger Details Common   
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPassengerDetailsByBookingId")]
-        GetPassengerDetailsByBookingId_ShareRp GetPassengerDetailsByBookingId(GetPassengerDetailsByBookingId_ShareRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPassengerDetailListByType")]
-        GetPassengerDetailListByType_ShareRp GetPassengerDetailListByType(GetPassengerDetailListByType_ShareRt pRt);
-        #endregion
-
         #region Uc Task Sheet 工作日誌
         [OperationInspectorBehavior]
         [OperationContract]

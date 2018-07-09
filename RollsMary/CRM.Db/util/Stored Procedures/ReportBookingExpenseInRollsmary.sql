@@ -192,7 +192,7 @@ INNER JOIN
 INNER JOIN
 	dbo.eBooking b ON bh.wBookingRid = b.RowID AND b.wBookingType = 'HOTEL' AND b.wCrtDt >= '2017-08-31 08:03:00'
 LEFT JOIN
-	dbo.eBooking bChange ON bChange.RowID = br.wBookingRid AND bChange.wBookingType = 'CHANGEHOTEL'
+	dbo.eBooking bChange ON bChange.RowID = bf.wBookingRid AND bChange.wBookingType = 'CHANGEHOTEL'
 LEFT JOIN
 	dbo.eBooking bRoom ON br.wBookingRid = bRoom.RowID AND bRoom.wBookingType = 'ROOM'
 --   select distinct 'WHEN ''' + wBookingType + ''' THEN ' from eBooking

@@ -1,0 +1,530 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [spq].[GetSettleInstantPrintOut]
+(	
+	/*			
+		--- Print out the completed Transaction
+		exec spq.GetSettleInstantPrintout '', '', 'H', '10_20140607_000578','mac01'		-- Header
+		exec spq.GetSettleInstantPrintout '', '', 'D', '10_20140607_000578','mac01'		-- Detail
+	*/
+
+	@pYearMth varchar(6),	
+	@pLineGrp nvarchar(10),
+	@pShowType varchar(1),					-- Show (H)eader/(D)etails
+	@pSettleTranNo varchar(20),			-- if it has Settlement transaction
+	@pLocationGrp varchar(15) = ''
+	/** 		
+		-> 
+	**/
+)
+AS
+BEGIN
+	SET NOCOUNT ON
+	SET XACT_ABORT ON  --  automatically rolls back the current transaction when a Transact-SQL statement raises a run-time error
+	
+
+	declare @sRtnStatus nvarchar(MAX)
+	declare @sInclude smallint
+	declare @sDeductExpOpt int
+	declare @sFirstCompNo_Share int, @sFirstCompNo_NonShare int
+	declare @sIsOversea varchar(1), @sLocationCurrCode nvarchar(10)
+	declare @sRollByCurrLst nvarchar(1000), @sCommByCurrLst nvarchar(1000)
+	declare @sLocationGrpSet varchar(100)
+	set @sIsOversea = dbo.fnIsOverseaLocation(null, @pLocationGrp);	-- if oversea, Rolling and expense need not filter the yearMth
+
+
+	--for edmx
+	/*
+	Select 		
+		cast('201302' as varchar(6)) as wYearMth,		
+		cast('HELLO TEST' as nvarchar(30)) as wCompCName, 
+		cast('AGENTCODE' as nvarchar(18)) as wAgentCode, 
+	    cast('AGENTNAME' as nvarchar(30)) as wAgentCName,		
+		cast(10 as int)					 as wCompNo, 
+		cast('00010101' as VARCHAR(18))  as	wAgentCodeIn, 		
+		cast('HKD' as nvarchar(10))		 as	wCurrCode, 
+		cast(10000  as NUMERIC(18,4))	 as w_TotalRoll, 
+		cast(1  as NUMERIC(18,4))		 as wC_Roll, 
+		cast(0.1 as NUMERIC(18,4))		 as wC_Comm, 
+		cast(2  as NUMERIC(18,4))		 as wC_Drink,
+		cast(3  as NUMERIC(18,4))		 as wS_Roll, 
+		cast(4  as NUMERIC(18,4))		 as wS_Comm, 
+		cast(5  as NUMERIC(18,4))		 as wS_Drink, 
+		cast(6  as NUMERIC(18,4))		 as wI_Roll, 
+		cast(7  as NUMERIC(18,4))		 as wI_Comm, 
+		cast(8  as NUMERIC(18,4))		 as wI_Drink, 
+		cast(9  as NUMERIC(18,4))		 as wCI_Roll, 
+		cast(10  as NUMERIC(18,4))		 as	wCI_Comm,
+		cast(11  as NUMERIC(18,4))		 as	wCI_Drink, 
+		cast(12  as NUMERIC(18,4))		 as	wBFDrink, 
+		cast(13  as NUMERIC(18,4))		 as	wBFExp, 
+		cast(14  as NUMERIC(18,4))		 as	wBFExpDeduct, 
+		cast(15  as NUMERIC(18,4))		 as	wPenaltyDeduct,	
+		cast(16  as NUMERIC(18,4))		 as	wPenalty, 
+		cast(17  as NUMERIC(18,4))		 as	wBFPenalty,
+		cast(18  as NUMERIC(18,4))		 as	wCurTotComm, 
+		cast(19  as NUMERIC(18,4))		 as	wCurTotDrink, 
+		cast(20  as NUMERIC(18,4))		 as	wCurTotExp, 
+		cast(21  as NUMERIC(18,4))		 as	wCurTotExp_Card, 
+		cast(22  as NUMERIC(18,4))		 as	wCurTotDrinkRemain_Share,
+		cast(23  as NUMERIC(18,4))		 as	wCurTotDrinkRemain_NonShare, 
+		cast(24  as NUMERIC(18,4))		 as	wDrinkRemain, 
+		cast(25  as NUMERIC(18,4))		 as	wDrinkToNextMonth, 
+		cast(26  as NUMERIC(18,4))		 as	wDrinkToCash, 
+		cast(27  as NUMERIC(18,4))		 as	wDrinkPeriod, 
+		cast(28  as NUMERIC(18,4))		 as	wExpRemain, 
+		cast(29  as NUMERIC(18,4))		 as	wCommission, 
+		cast(30  as NUMERIC(18,4))		 as	wCommissionCutoff, 
+		cast('' as nvarchar(3))  as	wTranType,
+		cast(90 as NUMERIC(18,6)) as wCommRate,
+		cast(0 as NUMERIC(18,6)) as wDrinkRate,		
+		cast(''as nvarchar(100)) as wRtnStatus,
+		cast(''as nvarchar(100)) as wRtnSettleTran,
+		cast(0 as int) as	wDrinkGrp, 
+		cast(0 as int) as	wSettleLevel,
+		cast(null as datetime) as wCurDateTime,
+		cast(null as int) as wDeductExpOpt,		
+		cast('' as nvarchar(6)) as wLastCompShiftYearMth,
+		cast('' as NVARCHAR(10)) as wTableType,		
+		cast('' as NVARCHAR(5))  as wCurrCodeLocal,	
+		cast(29  as NUMERIC(18,4)) as wCommissionHKD, 
+		cast(30  as NUMERIC(18,4)) as wCommissionCutoffHKD,
+		cast(0   as NUMERIC(12,6)) as wFxRateCurrToHKD,
+		cast(0   as NUMERIC(12,6)) as wFxRateDivideCurrToHKD, 		
+		cast(0 as NUMERIC(18,4)) as wGlobalPoint_InHKD,
+		cast(0 as NUMERIC(18,4)) as wGlobalPoint_InForeignCurr,
+		cast('' as nvarchar(15)) as wLocationGrp,
+		cast('' as nvarchar(30)) as wCustomerCName,		
+		cast('' as NVARCHAR(1000)) as wRollDtl_Display,
+		cast('' as NVARCHAR(1000)) as wCommDtl_Display
+		
+return 
+*/
+
+
+	Create table #sCurrList
+    (	
+		wTableType nvarchar(10),
+		wCurr nvarchar(10),
+		wCName nvarchar(20),
+		wEName nvarchar(20),
+		wFxRate NUMERIC(12,6) default 0,
+		wFxRateDivide numeric(12,6) default 0,
+		wToCurr nvarchar(10)		
+    );
+
+		
+    CREATE TABLE #sLocCompList 
+		(
+			wCompNo int,
+			wCageCodeIn nvarchar(10),
+			wCName nvarchar(30),
+			wCurr nvarchar(10),
+			wDrinkGrp int,
+			wSortSeq int,
+			wStatus nvarchar(2),
+			wMain smallint,
+			wNotForRolling smallint,
+			wLocationGrp varchar(15)			
+		);
+
+
+
+	DECLARE @sLineGrpLst TABLE
+		(
+			wLineGrp nvarchar(2)
+		);
+
+
+	------------------------------------------------------------------------------------------------
+	CREATE TABLE #sResult
+	(
+		wRowId						INT identity(1,1) primary key,	
+		wYearMth					NVARCHAR(6),
+		wCompCName					NVARCHAR(30), 
+		wAgentCode					NVARCHAR(18), 
+	    wAgentCName					NVARCHAR(30),	
+		wCompNo						INT, 
+		wAgentCodeIn				VARCHAR(18), 	
+		wCurrCode					NVARCHAR(10), 
+		w_TotalRoll					NUMERIC(18,4), 
+		wC_Roll						NUMERIC(18,4), 
+		wC_Comm						NUMERIC(18,4), 
+		wC_Drink					NUMERIC(18,4),
+		wS_Roll						NUMERIC(18,4), 
+		wS_Comm						NUMERIC(18,4), 
+		wS_Drink					NUMERIC(18,4), 
+		wI_Roll						NUMERIC(18,4), 
+		wI_Comm						NUMERIC(18,4), 
+		wI_Drink					NUMERIC(18,4), 
+		wCI_Roll					NUMERIC(18,4), 
+		wCI_Comm					NUMERIC(18,4),
+		wCI_Drink					NUMERIC(18,4), 
+		wMI_Roll					NUMERIC(18,4), 
+		wMI_Comm					NUMERIC(18,4),
+		wMI_Drink					NUMERIC(18,4), 
+		wBFDrink					NUMERIC(18,4), 
+		wBFExp						NUMERIC(18,4), 
+		wBFExpDeduct				NUMERIC(18,4), 
+		wPenaltyDeduct				NUMERIC(18,4),	
+		wPenalty					NUMERIC(18,4), 
+		wBFPenalty					NUMERIC(18,4),
+		wCurTotComm					NUMERIC(18,4), 
+		wCurTotDrink				NUMERIC(18,4), 
+		wCurTotExp					NUMERIC(18,4), 
+		wCurTotExp_Card				NUMERIC(18,4), 
+		wCurTotDrinkRemain_Share	NUMERIC(18,4),
+		wCurTotDrinkRemain_NonShare NUMERIC(18,4), 
+		wDrinkRemain				NUMERIC(18,4),  
+		wDrinkToNextMonth			NUMERIC(18,4), 
+		wDrinkToCash				NUMERIC(18,4), 
+		wDrinkPeriod				NUMERIC(18,4), 
+		wExpRemain					NUMERIC(18,4), 
+		wCommission					NUMERIC(18,4), 
+		wCommissionCutoff			NUMERIC(18,4), 
+		wTranType					NVARCHAR(3),
+		wCommRate					NUMERIC(18,6),
+		wDrinkRate					NUMERIC(18,6),	
+		wRtnStatus					NVARCHAR(100),
+		wRtnSettleTran				NVARCHAR(100),
+		wDrinkGrp					INT, 
+		wSettleLevel				INT,
+		wCurDateTime				DATETIME,
+		wDeductExpOpt				INT,	
+		wLastCompShiftYearMth		NVARCHAR(6),	
+		wGlobalPoint_InHKD			NUMERIC(18,4),
+		wGlobalPoint_InForeignCurr	NUMERIC(18,4),
+		wLocationGrp				NVARCHAR(15),
+		wCommissionHKD				NUMERIC(18,4), 
+		wCommissionCutoffHKD		NUMERIC(18,4), 
+		wTableType					NVARCHAR(10),		
+		wCurrCodeLocal				NVARCHAR(5),		
+		wFxRateCurrToLocal			NUMERIC(12,6) default 0,
+		wFxRateDivideCurrToLocal	NUMERIC(12,6) default 0,	
+		wFxRateCurrToHKD			NUMERIC(12,6) default 0,
+		wFxRateDivideCurrToHKD		NUMERIC(12,6) default 0,
+		wSortSeq					INT,	
+		wRollDtl_Display			NVARCHAR(1000),
+		wCommDtl_Display			NVARCHAR(1000)				
+	)
+
+	------------------------------------------------------------------------------------------------
+	-- Get Comp List
+	Insert into #sLocCompList (wCompNo, wCageCodeIn, wCName, wCurr, wDrinkGrp, wSortSeq, wStatus, wMain, wNotForRolling, wLocationGrp)
+		Select m.wCompNo, cg.wCageCodeIn, m.wCName, m.wCurrCode, m.wDrinkGrp, m.wSortSeq, m.wStatus, m.wMain, m.wNotForRolling, m.wLocationGrp
+			from dbo.mCompany m with (nolock)
+			Left Join (Select wCompNo, MAX(wCageCodeIn) as wCageCodeIn from dbo.mCage with (nolock) Group by wCompNo) as cg on m.wCompNo = cg.wCompNo			
+		Where (@pLocationGrp = '' Or wLocationGrp=@pLocationGrp or 
+						(@sLocationGrpSet like '%'+wLocationGrp+'%' and @sLocationGrpSet like '%'+@pLocationGrp+'%'))
+			AND m.wCompNo NOT IN (62, 38) --撲克王, 晨麗撲克王
+	------------------------------------------------------------------------------------------------
+	IF (@pLineGrp = '')
+	BEGIN
+		SET @sInclude = 0;
+		INSERT INTO @sLineGrpLst
+			Select wLineGrp from dbo.fnSettleExcludeLineGrp('', @pYearMth, @pLocationGrp) Where wLineGrp != '';
+	END
+	ELSE
+	BEGIN
+		SET @sInclude = 1;
+		INSERT INTO @sLineGrpLst SELECT @pLineGrp
+	END
+	
+	------------------------------------------------------------------------------------------------------------------------------------------
+	/***************************************************
+	Mode P - Print
+	****************************************************/
+	;WITH cteAllSettleTranInstantDtl AS (
+		SELECT RowID, wYearMth, wSettleCompNo, wCageCodeIn, wAgentCodeIn, wCurrCode, wC_Roll, wFxRateChip, wC_Comm, wC_Drink, 
+		wS_Roll, wS_Comm, wS_Drink, wI_Roll, wI_Comm, wI_Drink, wCI_Roll, wCI_Comm, wCI_Drink, wMI_Roll, wMI_Comm, wMI_Drink,
+		wBFDrink, wBFExp, wBFExpDeduct, wPenalty, wPenaltyDeduct, wCurTotComm, wCurTotDrink, wCurTotExp, wCurTotExp_Card, 
+		wDrinkRemain, wDrinkToNextMonth, wDrinkToCash, wExpRemain, wCommission, wCommissionCutoff, wCurDateTime, wGlobalPoint_InHKD, 
+		wGlobalPoint_InForeignCurr, wTableType, wCurrCodeLocal, wFxRateCurrToLocal, wFxRateDivideCurrToLocal, wFxRateCurrToHKD, 
+		wFxRateDivideCurrToHKD, wCommissionHKD, wCommissionCutoffHKD, wCompNo, wSettleTranNo, wSettleLineGrp, wTranType
+		FROM dbo.eSettleTranInstantDtl AS estid WITH (nolock)
+		UNION ALL
+		SELECT RowID, wYearMth, wSettleCompNo, wCageCodeIn, wAgentCodeIn, wCurrCode, wC_Roll, wFxRateChip, wC_Comm, wC_Drink, 
+		wS_Roll, wS_Comm, wS_Drink, wI_Roll, wI_Comm, wI_Drink, wCI_Roll, wCI_Comm, wCI_Drink, wMI_Roll, wMI_Comm, wMI_Drink,
+		wBFDrink, wBFExp, wBFExpDeduct, wPenalty, wPenaltyDeduct, wCurTotComm, wCurTotDrink, wCurTotExp, wCurTotExp_Card, 
+		wDrinkRemain, wDrinkToNextMonth, wDrinkToCash, wExpRemain, wCommission, wCommissionCutoff, wCurDateTime, wGlobalPoint_InHKD, 
+		wGlobalPoint_InForeignCurr, wTableType, wCurrCodeLocal, wFxRateCurrToLocal, wFxRateDivideCurrToLocal, wFxRateCurrToHKD, 
+		wFxRateDivideCurrToHKD, wCommissionHKD, wCommissionCutoffHKD, wCompNo, wSettleTranNo, wSettleLineGrp, wTranType 
+		FROM arch.vwSettleTranInstantDtl AS vstid WITH (nolock)
+	), cteAllSettleTranInstant AS (
+		SELECT RowID, wYearMth, wCompNo, wAgentCodeIn, wCurrCode, wC_Roll, wC_Comm, wC_Drink, wMI_Roll,
+		wS_Roll, wS_Comm, wS_Drink, wI_Roll, wI_Comm, wI_Drink, wCI_Roll, wCI_Comm, wCI_Drink, wMI_Comm, wMI_Drink,
+		wBFDrink, wBFExp, wBFExpDeduct, wPenalty, wPenaltyDeduct, wCurTotComm, wCurTotDrink, wCurTotExp, wCurTotExp_Card, 
+		wDrinkRemain, wDrinkToNextMonth, wDrinkToCash, wExpRemain, wCommission, wCommissionCutoff, wCurDateTime, 
+		wGlobalPoint_InHKD, wGlobalPoint_InForeignCurr, wCommissionHKD, wCommissionCutoffHKD, wSettleTranNo
+		FROM dbo.eSettleTranInstant AS esti WITH (nolock)
+		UNION ALL
+		SELECT RowID, wYearMth, wCompNo, wAgentCodeIn, wCurrCode, wC_Roll, wC_Comm, wC_Drink, wMI_Roll,
+		wS_Roll, wS_Comm, wS_Drink, wI_Roll, wI_Comm, wI_Drink, wCI_Roll, wCI_Comm, wCI_Drink, wMI_Comm, wMI_Drink,
+		wBFDrink, wBFExp, wBFExpDeduct, wPenalty, wPenaltyDeduct, wCurTotComm, wCurTotDrink, wCurTotExp, wCurTotExp_Card, 
+		wDrinkRemain, wDrinkToNextMonth, wDrinkToCash, wExpRemain, wCommission, wCommissionCutoff, wCurDateTime, 
+		wGlobalPoint_InHKD, wGlobalPoint_InForeignCurr, wCommissionHKD, wCommissionCutoffHKD, wSettleTranNo 
+		FROM arch.vwSettleTranInstant AS vsti WITH (nolock)
+	)
+	insert into #sResult (wYearMth, wCompNo, wAgentCodeIn, wAgentCode, wAgentCName, 
+			wCurrCode, wC_Roll, wC_Comm , wC_Drink,
+			wS_Roll , wS_Comm , wS_Drink,
+			wI_Roll , wI_Comm , wI_Drink , wCI_Roll , wCI_Comm, wCI_Drink,
+			wMI_Roll , wMI_Comm, wMI_Drink, 
+			wBFDrink , wBFExp , wBFExpDeduct, wBFPenalty, wPenaltyDeduct, wPenalty ,
+			wCurTotComm , wCurTotDrink , wCurTotExp , wCurTotExp_Card, wDrinkRemain , wDrinkToNextMonth , wDrinkPeriod , 
+			wDrinkToCash, wExpRemain , wCommission , wCommissionCutoff, wTranType, wCurDateTime,
+			wGlobalPoint_InHKD, wGlobalPoint_InForeignCurr, 
+			wTableType, wCurrCodeLocal, wFxRateCurrToLocal,wFxRateDivideCurrToLocal,
+			wFxRateCurrToHKD, wFxRateDivideCurrToHKD, wCommissionHKD, wCommissionCutoffHKD)
+		---
+		Select  e.wYearMth, e.wSettleCompNo, e.wAgentCodeIn, m.wAgentCode, m.wCName, 
+				e.wCurrCode, e.wC_Roll, e.wC_Comm, e.wC_Drink, 
+				e.wS_Roll, e.wS_Comm, e.wS_Drink, 
+				e.wI_Roll, e.wI_Comm, e.wI_Drink, e.wCI_Roll, e.wCI_Comm, e.wCI_Drink, 
+				isnull(e.wMI_Roll, 0), isnull(e.wMI_Comm,0), e.wMI_Drink, 
+				e.wBFDrink, e.wBFExp, e.wBFExpDeduct, e.wPenalty as wBFPenalty, e.wPenaltyDeduct, 0 as wPenalty, 
+				e.wCurTotComm, e.wCurTotDrink, e.wCurTotExp, e.wCurTotExp_Card, e.wDrinkRemain, e.wDrinkToNextMonth, 0 as wDrinkPeriod, 
+				e.wDrinkToCash, e.wExpRemain, e.wCommission, e.wCommissionCutoff, 'D' as wTranType, e.wCurDateTime,
+				e.wGlobalPoint_InHKD, e.wGlobalPoint_InForeignCurr,
+				e.wTableType, e.wCurrCodeLocal, e.wFxRateCurrToLocal, e.wFxRateDivideCurrToLocal,
+				e.wFxRateCurrToHKD, e.wFxRateDivideCurrToHKD, e.wCommissionHKD, e.wCommissionCutoffHKD
+			from cteAllSettleTranInstantDtl e with (nolock)
+				inner join #sLocCompList lc on lc.wCompNo = e.wCompNo
+				Left Join mAgent m with (nolock) on m.wAgentCodeIn = e.wAgentCodeIn				
+				Left Join @sLineGrpLst g on g.wLineGrp In (m.wLineGrp, m.wViewGrp)
+			Where (e.wSettleTranNo =@pSettleTranNo)					
+				And e.wSettleLineGrp = @pLineGrp
+				And e.wTranType ='H'
+				And (@pShowType = 'D')
+		Union all
+		Select  e.wYearMth, e.wCompNo, e.wAgentCodeIn, m.wAgentCode, m.wCName, 
+				e.wCurrCode, e.wC_Roll, e.wC_Comm, e.wC_Drink, 
+				e.wS_Roll, e.wS_Comm, e.wS_Drink, 
+				e.wI_Roll, e.wI_Comm, e.wI_Drink, e.wCI_Roll, e.wCI_Comm, e.wCI_Drink, 
+				isnull(e.wMI_Roll, 0), isnull(e.wMI_Comm, 0), e.wMI_Drink, 
+				e.wBFDrink, e.wBFExp, e.wBFExpDeduct, e.wPenalty as wBFPenalty, e.wPenaltyDeduct, 0 as wPenalty, 
+				e.wCurTotComm, e.wCurTotDrink, e.wCurTotExp, e.wCurTotExp_Card, e.wDrinkRemain, e.wDrinkToNextMonth, 0 as wDrinkPeriod, 
+				e.wDrinkToCash, e.wExpRemain, e.wCommission, e.wCommissionCutoff, 'H' as wTranType, e.wCurDateTime,
+				e.wGlobalPoint_InHKD, e.wGlobalPoint_InForeignCurr,
+				'' as wTableType, '' as wCurrCodeLocal, 0 as wFxRateCurrToLocal, 0 as wFxRateDivideCurrToLocal,
+				0 as wFxRateCurrToHKD, 0 as wFxRateDivideCurrToHKD, e.wCommissionHKD, e.wCommissionCutoffHKD
+			from cteAllSettleTranInstant e with (nolock)
+				inner join #sLocCompList lc on lc.wCompNo = e.wCompNo
+				Left Join mAgent m with (nolock) on m.wAgentCodeIn = e.wAgentCodeIn
+				Left Join @sLineGrpLst g on g.wLineGrp In (m.wLineGrp, m.wViewGrp)
+			Where (e.wSettleTranNo =@pSettleTranNo)
+				And (@pShowType = 'H')
+	-----------------------------------------------
+	;WITH cteAllSettleTranInstant AS (
+		SELECT RowID, wDeductExpOpt, wSettleTranNo FROM dbo.eSettleTranInstant AS esti WITH (nolock)
+		UNION ALL
+		SELECT RowID, wDeductExpOpt, wSettleTranNo FROM arch.vwSettleTranInstant AS vsti WITH (nolock)
+	)
+	Select @sDeductExpOpt =wDeductExpOpt from cteAllSettleTranInstant with (nolock) where wSettleTranNo =@pSettleTranNo
+
+	-------------------------------------------------------------------
+	-- Show B/F Expense, Expense, Expense Remain to First CompNo 
+	----
+	Select Top 1 @sFirstCompNo_Share=e.wCompNo 
+		from dbo.mCompany c	with (nolock)		
+			inner Join #sResult e on c.wCompNo = e.wCompNo
+		Where c.wDrinkGrp =0 and e.wTranType ='D'
+			And ((@sIsOversea = 'N' And (e.wC_Roll<>0 or e.wMI_Roll<>0)) or (@sIsOversea = 'Y'))
+		Order by c.wSortSeq
+	----
+	If isnull(@sFirstCompNo_Share,0)=0 Begin
+		Select Top 1 @sFirstCompNo_Share=e.wCompNo 
+			from dbo.mCompany c	with (nolock)
+				inner Join #sResult e on c.wCompNo = e.wCompNo
+			where c.wDrinkGrp =0 And (e.wCurTotExp <>0 or e.wCurTotExp_Card <>0) And e.wTranType ='D'
+					And ((@sIsOversea = 'N' And e.wC_Roll=0 and e.wMI_Roll=0) or (@sIsOversea = 'Y'))
+			order by c.wSortSeq 				
+	End			
+	----
+	set @sFirstCompNo_Share=isnull(@sFirstCompNo_Share,0)
+
+	If isnull(@sFirstCompNo_Share,0)>0 Begin
+		Update e
+			Set e.wBFDrink=d.wBFDrink,
+				e.wCurTotExp =d.wCurTotExp,
+				e.wCurTotExp_Card=d.wCurTotExp_Card,
+				e.wDrinkRemain =d.wDrinkRemain,
+				e.wExpRemain =d.wExpRemain
+		From #sResult e
+		Left join (Select @sFirstCompNo_Share as wCompNo, sum(wBFDrink) as wBFDrink,
+					sum(wCurTotExp) as wCurTotExp,
+					sum(wCurTotExp_Card) as wCurTotExp_Card,
+					sum(wDrinkRemain) as wDrinkRemain,
+					sum(wExpRemain) as wExpRemain
+					from #sResult s
+					left join mCompany c on s.wCompNo=c.wCompNo
+					where c.wDrinkGrp =0 and s.wTranType ='D')  d on e.wCompNo =d.wCompNo 
+		Where e.wCompNo =@sFirstCompNo_Share and e.wTranType ='D'
+	End
+	--------------------
+	set @sFirstCompNo_NonShare=0 
+	Select Top 1 @sFirstCompNo_NonShare =e.wCompNo 
+		From #sResult e 			
+			left Join mCompany c on c.wCompNo = e.wCompNo
+		where c.wDrinkGrp =1 And e.wTranType='D'
+				And ((@sIsOversea = 'N' And (e.wC_Roll<>0 or e.wMI_Roll<>0)) or (@sIsOversea = 'Y'))
+		order by c.wSortSeq  
+	----
+	set @sFirstCompNo_NonShare=isnull(@sFirstCompNo_NonShare,0)
+
+	if isnull(@sFirstCompNo_NonShare,0)=0 begin
+		Select Top 1 @sFirstCompNo_NonShare =e.wCompNo 
+			from dbo.mCompany c	with (nolock)		
+				inner Join #sResult e on c.wCompNo = e.wCompNo
+			where c.wDrinkGrp =1 And (e.wCurTotExp <>0 or e.wCurTotExp_Card <>0) And e.wTranType ='D'
+					And ((@sIsOversea = 'N' And e.wC_Roll=0 And e.wMI_Roll=0) or (@sIsOversea = 'Y'))
+			order by c.wSortSeq			
+	end
+	set @sFirstCompNo_NonShare=isnull(@sFirstCompNo_NonShare,0)
+	----			
+	if isnull(@sFirstCompNo_NonShare,0)>0 begin
+		Update e
+			Set	e.wBFDrink=d.wBFDrink,
+				e.wCurTotExp =d.wCurTotExp,
+				e.wCurTotExp_Card=d.wCurTotExp_Card,
+				e.wDrinkRemain =d.wDrinkRemain,
+				e.wExpRemain =d.wExpRemain
+		From #sResult e
+		Left join (Select @sFirstCompNo_NonShare as wCompNo, sum(wBFDrink) as wBFDrink,
+						sum(wCurTotExp) as wCurTotExp,
+						sum(wCurTotExp_Card) as wCurTotExp_Card,
+						sum(wDrinkRemain) as wDrinkRemain,
+						sum(wExpRemain) as wExpRemain
+						from #sResult s
+						left join mCompany c with (nolock) on s.wCompNo=c.wCompNo
+						where c.wDrinkGrp =1 and wTranType ='D') d on e.wCompNo =d.wCompNo 
+		Where e.wCompNo =@sFirstCompNo_NonShare and e.wTranType ='D'
+	end
+
+	Update #sResult
+		SET	wBFDrink=0,
+			wCurTotExp =0,
+			wCurTotExp_Card=0,
+			wDrinkRemain =0,
+			wExpRemain =0
+	where wCompNo Not in (isnull(@sFirstCompNo_Share,0), isnull(@sFirstCompNo_NonShare,0)) and wTranType ='D'
+
+	----------------------------------------------------------------------------------------
+	set @sRollByCurrLst=''
+		;with cteAllSettleTranInstantDtl AS (
+				SELECT RowID, wCurrCode, wC_Roll, wMI_Roll, wTranType, wSettleTranNo FROM dbo.eSettleTranInstantDtl AS estid WITH (nolock)
+				UNION ALL
+				SELECT RowID, wCurrCode, wC_Roll, wMI_Roll, wTranType, wSettleTranNo FROM arch.vwSettleTranInstantDtl AS vstid WITH (nolock)
+			), cteCurrLst as (
+			/*Select (wCurrCode+': '+  dbo.FormatNumber(sum(wC_Roll)/10000, 2,1))  +N'萬' as wItems
+			from  eSettleTranInstantDtl with (nolock)
+			where wTranType='D' and wSettleTranNo =@pSettleTranNo
+			group by wCurrCode 
+			*/
+			Select 
+					(wCurrCode+': '+  dbo.FormatNumber(sum(isnull(wC_Roll,0))/10000, 2,1))  +N'萬(現金)' as wItems					
+			from  cteAllSettleTranInstantDtl
+			where wTranType='D' 
+				and wSettleTranNo = @pSettleTranNo
+				and isnull(wC_Roll, 0)<>0
+			group by 
+				wCurrCode 
+			union
+			Select 
+				(wCurrCode+': '+  dbo.FormatNumber(sum(isnull(wMI_Roll,0))/10000, 2,1))  +N'萬(月息)' as wItems					
+			from  cteAllSettleTranInstantDtl
+			where wTranType='D' 
+				and wSettleTranNo = @pSettleTranNo
+				and isnull(wMI_Roll,0)<>0
+			group by 
+				wCurrCode 
+		)
+	Select @sRollByCurrLst =COALESCE(@sRollByCurrLst+ char(13), '')+wItems from cteCurrLst
+		
+	Update #sResult
+			set wRollDtl_Display =@sRollByCurrLst
+
+	-- Commission List by currency
+	set @sCommByCurrLst=''
+		;with cteAllSettleTranInstantDtlSum AS (
+			SELECT RowID, wCurrCode, wCommCutOff, wTranType, wSettleTranNo FROM dbo.eSettleTranInstantDtlSum AS ertdr WITH (nolock)
+			UNION ALL
+			SELECT RowID, wCurrCode, wCommCutOff, wTranType, wSettleTranNo FROM arch.vwSettleTranInstantDtlSum AS vrtdr WITH (nolock)
+		), cteCurrLst as (
+			Select (wCurrCode+': '+  dbo.FormatNumber(wCommCutOff,0,0)) as wItems
+			from  cteAllSettleTranInstantDtlSum with (nolock)
+			where wTranType='H' and wSettleTranNo =@pSettleTranNo				
+		)
+	Select @sCommByCurrLst =COALESCE(@sCommByCurrLst+ char(13), '')+wItems from cteCurrLst
+	set @sCommByCurrLst=(case when left(@sCommByCurrLst,1)=char(13) then right(@sCommByCurrLst, len(@sCommByCurrLst)-1) else @sCommByCurrLst end)
+	Update #sResult
+			set wCommDtl_Display =@sCommByCurrLst
+
+	--------------------------------------------------------------------------------------------------		
+	-- Return Result
+	IF (@pShowType = 'D')
+	BEGIN
+		-- Delete Unless Record
+		Delete e 
+			From #sResult e
+				Left Join mCompany c with (nolock) on c.wCompNo = e.wCompNo
+			Where isnull(c.wStatus,'') !='A' Or e.wTranType !='D' 
+					Or ((@sIsOversea = 'N' And e.wC_Roll = 0 And e.wMI_Roll=0) And e.wBFDrink=0 And e.wCurTotExp=0 And e.wCurTotExp_Card=0 And e.wExpRemain=0)
+		------
+		Update e SET
+			wCompCName = c.wCName, w_TotalRoll=(e.wC_Roll+e.wS_Roll+e.wI_Roll+e.wCI_Roll+e.wMI_Roll),
+			wCurTotDrinkRemain_Share = 0, wCurTotDrinkRemain_NonShare = 0, wTranType = 'H', wCommRate = 0, wDrinkRate = 0,				
+			wRtnStatus ='', wRtnSettleTran= '',	wDrinkGrp =0, wSettleLevel =0,
+			wDeductExpOpt = @sDeductExpOpt,
+			wSortSeq = c.wSortSeq
+		From #sResult e
+			Inner Join mCompany c on c.wCompNo = e.wCompNo			
+	END
+	ELSE
+	BEGIN
+		Update e SET
+			wCompCName = c.wCName, wCompNo=c.wCompNo, w_TotalRoll=(e.wC_Roll+e.wS_Roll+e.wI_Roll+e.wCI_Roll+e.wMI_Roll),
+			wCurTotDrinkRemain_Share = 0, wCurTotDrinkRemain_NonShare = 0, wTranType = isnull(e.wTranType, @pShowType), wCommRate = 0, wDrinkRate = 0,			
+			wRtnStatus ='', wRtnSettleTran= '',	wDrinkGrp =0, wSettleLevel =0,
+			wDeductExpOpt = @sDeductExpOpt, 				
+			wSortSeq = c.wSortSeq
+		From #sResult e
+			Left Join mCompany c on c.wCompNo = e.wCompNo			
+	END
+	
+	
+	-- Return Final Records
+	Select		wYearMth, wCompCName, wAgentCode, wAgentCName,  
+				wCompNo, wAgentCodeIn,  wCurrCode, w_TotalRoll, wC_Roll, wC_Comm, wC_Drink, 
+				wS_Roll, wS_Comm, wS_Drink, wI_Roll, wI_Comm, wI_Drink, wCI_Roll, wCI_Comm, wCI_Drink, wBFDrink, 
+				wBFExp, wBFExpDeduct, wPenaltyDeduct,	wPenalty, wBFPenalty,wCurTotComm, wCurTotDrink, wCurTotExp, wCurTotExp_Card, 
+				wCurTotDrinkRemain_Share, wCurTotDrinkRemain_NonShare, wDrinkRemain, wDrinkToNextMonth, wDrinkToCash, wDrinkPeriod, 
+				wExpRemain, wCommission, wCommissionCutoff, wTranType, wCommRate, wDrinkRate, 
+				wRtnStatus, wRtnSettleTran, wDrinkGrp,  wSettleLevel,
+				wCurDateTime, wDeductExpOpt, wLastCompShiftYearMth, 
+				wTableType,	wCurrCodeLocal, wGlobalPoint_InHKD, 
+				wGlobalPoint_InForeignCurr, wLocationGrp,				
+				wCommissionHKD, wCommissionCutoffHKD,
+				wFxRateCurrToHKD, wFxRateDivideCurrToHKD,  
+				wRollDtl_Display, wCommDtl_Display
+	From #sResult 
+	Order by wAgentCode, wDrinkGrp, wSortSeq	
+	
+	IF OBJECT_ID('tempdb..#sCurrList') IS NOT NULL
+		DROP TABLE #sCurrList
+
+		
+	IF OBJECT_ID('tempdb..#sLocCompList') IS NOT NULL
+		DROP TABLE #sLocCompList
+	
+	if OBJECT_ID('tempdb..#sResult') IS NOT NULL
+		DROP TABLE #sResult
+
+	return 
+
+END
+SET ANSI_NULLS ON
+
+GO

@@ -4665,6 +4665,9 @@ namespace RollsMary.Base.BaseService {
         private RollsMary.Share.Models.TransferModel pTransferModelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.TransferModelExtend pTransferModelExtendField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pTryRunField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -4699,6 +4702,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pTransferModelField, value) != true)) {
                     this.pTransferModelField = value;
                     this.RaisePropertyChanged("pTransferModel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.TransferModelExtend pTransferModelExtend {
+            get {
+                return this.pTransferModelExtendField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pTransferModelExtendField, value) != true)) {
+                    this.pTransferModelExtendField = value;
+                    this.RaisePropertyChanged("pTransferModelExtend");
                 }
             }
         }

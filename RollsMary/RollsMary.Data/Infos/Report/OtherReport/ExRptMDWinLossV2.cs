@@ -112,7 +112,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 List<GetAgentContactDtlResult> LstContactDtl = _Task_ContactDtl.Result;
 
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start PHOTO");
-                MemoryStream wPhoto = getPhoto(Convert.ToInt64(pAgentCodeIn), FileCategory.AGENT.ToString(), FileType.ID.ToString(), 20, 1);
+                //2018-06-19 OP#18421 Fix  攞戶主照片(最latest) 不是攞身份証明份件
+                MemoryStream wPhoto = getPhoto(Convert.ToInt64(pAgentCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);
                 MemoryStream wBossPhoto = null;
                 if (!string.IsNullOrEmpty(LstMDInfo[0].wMDBossCodeIn)) {
                     wBossPhoto = getPhoto(Convert.ToInt64(LstMDInfo[0].wMDBossCodeIn), FileCategory.AGENT.ToString(), FileType.PHOTO.ToString(), 20, 1);

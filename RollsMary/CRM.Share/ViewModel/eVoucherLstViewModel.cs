@@ -6,6 +6,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -107,9 +108,9 @@ namespace CRM.Share.ViewModel {
         #region OVERRIDE
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.VOUCHERLST;
-            ModuleTitle = "VOUCHERLST";
-            TitleName = Lang.typeVOUCHERLST_Core;
+            FunctionCd = ViewModelCode.UCVOUCHERLST;
+            ModuleTitle = "UCVOUCHERLST";
+            TitleName = Lang.typeUCVOUCHERLST_Core;
 
             base.Set_ViewModel();
         }

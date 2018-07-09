@@ -87,8 +87,42 @@ AS
                 BEGIN
                     BEGIN TRAN;
                 END;
-	        
-			IF EXISTS( SELECT * FROM mRoute As MROUTE INNER JOIN #sDataSet_SetRoute TEMPROUTE ON TEMPROUTE.wRouteFrom = MROUTE.wRouteFrom AND TEMPROUTE.wRouteTo = MROUTE.wRouteTo AND TEMPROUTE.wVehicle = MROUTE.wVehicle AND TEMPROUTE.ROWID != MROUTE.RowID AND MROUTE.wIsTwoWay = TEMPROUTE.wIsTwoWay)
+
+            --進行刪除操作或者中止要做checking 是否有使用的記錄 有就不给删除
+            IF @pActionType ='D' OR EXISTS ( SELECT *  FROM #sDataSet_SetRoute ds WHERE ds.wStatus ='T')
+            BEGIN
+              DECLARE @sTable TABLE( wTableIndex BIGINT IDENTITY(1,1) PRIMARY KEY, wTableName VARCHAR(30), wRefID VARCHAR(30) );
+              DECLARE @sTableIndex INT = 0;
+              DECLARE @sTableName VARCHAR(30);
+              DECLARE @sRefID VARCHAR(30);
+              DECLARE @sErrMsg NVARCHAR(MAX);
+              DECLARE @sSql NVARCHAR(MAX);
+
+              INSERT INTO @sTable (wTableName, wRefID) VALUES
+               ('dbo.eBookingFerry', 'wRouteRid' ),
+               ('dbo.eBookingHeli', 'wRouteRid');            
+              
+              SELECT @sTableIndex = COUNT(1) FROM @sTable;
+
+              WHILE @sTableIndex > 0
+              BEGIN
+                SELECT @sTableName = wTableName, @sRefID = wRefID FROM @sTable WHERE wTableIndex = @sTableIndex;
+
+                SET @sSql = CONCAT('SELECT TOP(1) @sErrMsg = dbo.fnGetErrorMsg(''3002'',''zh-TW'') FROM #sDataSet_SetRoute AS ds INNER JOIN ',  @sTableName, ' AS airport ON airport.', @sRefID , ' =  ds.RowID ');
+
+                EXEC sp_executesql @sSql, N'@sErrMsg NVARCHAR(MAX) OUTPUT' , @sErrMsg = @sErrMsg OUTPUT   
+                
+                IF ISNULL(@sErrMsg, '') <> ''
+                BEGIN
+                    SET @pErrMsg = @sErrMsg;
+                    THROW 50001, '', 1;
+                END;
+
+                SET @sTableIndex = @sTableIndex -1;
+              END
+            END
+
+			IF EXISTS( SELECT * FROM mRoute As MROUTE INNER JOIN #sDataSet_SetRoute TEMPROUTE ON TEMPROUTE.wRouteFrom = MROUTE.wRouteFrom AND TEMPROUTE.wRouteTo = MROUTE.wRouteTo AND TEMPROUTE.wVehicle = MROUTE.wVehicle AND TEMPROUTE.ROWID != MROUTE.RowID AND MROUTE.wIsTwoWay = TEMPROUTE.wIsTwoWay AND MROUTE.wStatus = 'A')
 				BEGIN
 					DECLARE @sMessage VARCHAR(100)='This Route is already exists for ';
 					SET @sMessage=@sMessage + (SELECT TOP 1 wVehicle FROM #sDataSet_SetRoute);

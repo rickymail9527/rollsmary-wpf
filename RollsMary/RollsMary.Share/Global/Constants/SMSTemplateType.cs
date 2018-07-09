@@ -129,6 +129,7 @@
         public const string SMS_EASYBET_FUNDIN = "SMS_EASYBET_FUNDIN";
         public const string SMS_EASYBET_AGENTDAILY = "SMS_EASYBET_AGENTDAILY";
         public const string SMS_TELB_AGENT_WALLET = "SMS_TELB_AGENT_WALLET";
+        public const string SMS_EASYBET_SUNPEOPLEDAILY = "SMS_EASYBET_SUNPEOPLEDAILY";
 
         public const string SMS_CUSTSTORE = "SMS_CUSTSTORE";
         public const string SMS_MONTH_END_SETTLE_COMPLEX = "SMS_MONTH_END_SETTLE_COMPLEX";
@@ -234,6 +235,8 @@
         public const string SMS_GAMBLERS_FOLLOW = "SMS_GAMBLERS_FOLLOW";
         //場面追蹤
         public const string SMS_PLACE_LOCATION = "SMS_PLACE_LOCATION";
+        //VIP場面追蹤
+        public const string SMS_PLACE_VIP = "SMS_PLACE_VIP_";
         //首次入場/回流客人自動分配跟進人功能
         public const string SMS_FIRST_ROLL_FOLLOW = "SMS_FIRST_ROLL_FOLLOW";
         //集團首次入場追蹤
@@ -270,6 +273,8 @@
         public const string SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9 = "SMS_INTRODUCE_FOLLOWSTAFF_AGNET_LVL4TO9";
         public const string SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3 = "SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3";
 
+        //OP#16177 生日讯息
+        public const string SMS_BIRTHDAY = "SMS_BIRTHDAY";
         //OP#16177 生日訊息(系統發送給華哥)
         public const string SMS_BIRTHDAY_REMIND_BOSS = "SMS_BIRTHDAY_REMIND_BOSS";
         //OP#16177 生日訊息(系統發送給華哥及太陽城集團高層)
@@ -277,7 +282,7 @@
         //OP#16177 生日訊息(公司發送給生日之客戶)
         public const string SMS_BIRTHDAY_REMIND_CLIENT = "SMS_BIRTHDAY_REMIND_CLIENT";
 
-		//SunPeople 新玩家TRIP訊息
-		public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 = "SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2";
+        //SunPeople 新玩家TRIP訊息
+        public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 = "SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2";
     }
 }

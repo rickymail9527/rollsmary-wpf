@@ -13,7 +13,7 @@ namespace CRM.Data.RequestModels.Booking {
         public TransferModel pTransferModel { get; set; }
 
         [DataMember]
-        public List<SetCashTransferDtlResult> pCashTransferDtlResult { get; set; }
+        public List<SetCashTransferDtlResult> pCashTransferDtlLst { get; set; }
 
         [DataMember]
         public int pCompNo { get; set; }

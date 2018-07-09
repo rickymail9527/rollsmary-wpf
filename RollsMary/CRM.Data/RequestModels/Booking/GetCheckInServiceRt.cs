@@ -8,7 +8,7 @@ namespace CRM.Data.RequestModels.Booking {
         public long pBookingRid { get; set; }
 
         [DataMember]
-        public long pPackageId { get; set; }
+        public long pTravelPkgRid { get; set; }
 
         [DataMember]
         public string pLangCd { get; set; }

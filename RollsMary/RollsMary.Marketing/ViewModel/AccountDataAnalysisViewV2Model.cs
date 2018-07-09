@@ -457,11 +457,11 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => UcMDChartContactVM, ref _UcMDChartContactVM, value); }
         }
 
-        private UCMDAgentListV3ViewModel _UCMDAgentListVM;
-        public UCMDAgentListV3ViewModel UCMDAgentListVM {
+        private UCMDAgentListV2ViewModel _UCMDAgentListVM;
+        public UCMDAgentListV2ViewModel UCMDAgentListVM {
             get {
                 if (_UCMDAgentListVM == null) {
-                    _UCMDAgentListVM = new UCMDAgentListV3ViewModel() {
+                    _UCMDAgentListVM = new UCMDAgentListV2ViewModel() {
                         VisSearchPanel = System.Windows.Visibility.Visible
                     };
                     _UCMDAgentListVM.PropertyChanged += UCMDAgentListVM_PropertyChanged;
@@ -469,6 +469,19 @@ namespace RollsMary.Marketing.ViewModel {
                 return _UCMDAgentListVM;
             }
         }
+
+        //private UCMDAgentListV3ViewModel _UCMDAgentListVM;
+        //public UCMDAgentListV3ViewModel UCMDAgentListVM {
+        //    get {
+        //        if (_UCMDAgentListVM == null) {
+        //            _UCMDAgentListVM = new UCMDAgentListV3ViewModel() {
+        //                VisSearchPanel = System.Windows.Visibility.Visible
+        //            };
+        //            _UCMDAgentListVM.PropertyChanged += UCMDAgentListVM_PropertyChanged;
+        //        }
+        //        return _UCMDAgentListVM;
+        //    }
+        //}
 
 
         private UcMDChartLocationViewModel _UcMDChartLocationVM;
@@ -889,7 +902,7 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-      
+
 
         private async Task LoadinitManageContact() {
             string _completeStr = string.Empty;
@@ -1079,7 +1092,7 @@ namespace RollsMary.Marketing.ViewModel {
                 pTeamRID = TeamRID
             };
 
-       
+
 
             try {
                 //UcMDChartTopInfoVM.DinningBusy = true;
@@ -1087,8 +1100,8 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
                     AppointDinnerList = _u.wLst.ToList();
 
-                   this.UcMDChartTopInfoVM.wAppointDinner_Complete = AppointDinnerList.Where(a=>a.wGroupCode == Enum.GetName(typeof(MDChartAppointDinner), 0)).Select(a=>a.wGroupAgentCnt).FirstOrDefault();
-                   this.UcMDChartTopInfoVM.wAppointDinner_Incomplete = AppointDinnerList.Where(a => a.wGroupCode == Enum.GetName(typeof(MDChartAppointDinner), 1)).Select(a => a.wGroupAgentCnt).FirstOrDefault();
+                    this.UcMDChartTopInfoVM.wAppointDinner_Complete = AppointDinnerList.Where(a => a.wGroupCode == Enum.GetName(typeof(MDChartAppointDinner), 0)).Select(a => a.wGroupAgentCnt).FirstOrDefault();
+                    this.UcMDChartTopInfoVM.wAppointDinner_Incomplete = AppointDinnerList.Where(a => a.wGroupCode == Enum.GetName(typeof(MDChartAppointDinner), 1)).Select(a => a.wGroupAgentCnt).FirstOrDefault();
                 }
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -1571,13 +1584,13 @@ namespace RollsMary.Marketing.ViewModel {
 
             try {
                 UcMDChartAppointDinnerVM.IsBusy = true;
-               await LoadInitAppointDinner();
+                await LoadInitAppointDinner();
 
                 UcMDChartAppointDinnerVM.LoadData(AppointDinnerList);
 
                 if (UcMDChartAppointDinnerVM.ResultList != null && UcMDChartAppointDinnerVM.ResultList.Count > 0) {
                     _agentList = UcMDChartAppointDinnerVM.ResultList.Select(s => s.wGroupAgentList).Aggregate((current, next) => current + "," + next) ?? string.Empty;
-               
+
                     _agentList = string.Join(",", _agentList.Split(',').Distinct()).Trim(',');
 
                     UCMDAgentListVM.AgentListStr = _agentList;

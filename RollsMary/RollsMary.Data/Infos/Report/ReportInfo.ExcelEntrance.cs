@@ -773,6 +773,9 @@ namespace RollsMary.Data.Infos {
                 case "RETELEBTMTHRPT":
                     _rpt = new ExRptEasyBetMth(__valCollect);
                     break;
+                case "RETELEBTDAILYRPT":
+                    _rpt = new ExRptEasyBetDaily(__valCollect);
+                    break;
                 #endregion
 
                 case "RAGENTPOINTDTL":

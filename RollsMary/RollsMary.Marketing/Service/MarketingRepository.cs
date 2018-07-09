@@ -1150,6 +1150,19 @@ namespace RollsMary.Marketing.Service {
             return _rtn;
         }
 
+        public async Task<SetLinkEAgentMDRp> SetLinkEAgentMDAsync(SetLinkEAgentMDRt pRt) {
+            SetLinkEAgentMDRp _rtn = new SetLinkEAgentMDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetLinkEAgentMDAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         public async Task<GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp> GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioAsync(GetMD_AgentDataAnalysis_V2Rt rt) {
             GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp _rtn = new GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp();
             using (var _client = CreateClient()) {
@@ -1157,6 +1170,7 @@ namespace RollsMary.Marketing.Service {
                     _rtn = await _client.GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioAsync(rt);
                 } catch (Exception ex) {
                     throw ex;
+
                 }
             }
             return _rtn;

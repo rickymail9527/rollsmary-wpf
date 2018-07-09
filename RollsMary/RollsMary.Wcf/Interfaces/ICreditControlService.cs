@@ -446,6 +446,27 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCreditControlAppointment_ByRowID")]
-        GetCreditControlAppointment_ByRowIDRp GetCreditControlAppointment_ByRowID(GetByRowIdRt pRt);
+        GetCreditControlAppointment_ByRowIDRp GetCreditControlAppointment_ByRowID(Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetLyncsonReport")]
+        GetLyncsonReportRp GetLyncsonReport(Data.RequestModels.CreditControl.GetLyncsonReportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetLyncsonReportLst")]
+        GetLyncsonReportLstRp GetLyncsonReportLst(GetLyncsonReportLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetLyncsonReport")]
+        SetLyncsonReportRp SetLyncsonReport(SetLyncsonReportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ActionLyncsonReport")]
+        ActionLyncsonReportRp ActionLyncsonReport(ActionLyncsonReportRt pRt);
+
     }
 }

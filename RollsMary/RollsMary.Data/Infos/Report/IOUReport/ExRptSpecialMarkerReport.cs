@@ -88,6 +88,9 @@ namespace RollsMary.Data.Infos.Report {
                 pShowSubLevelCName = ConstantString.CHECKBOXVALUE_Y;
                 pShowOverDueOnly = "Y";
             }
+            //2018-07-02 Fix OP#20102 之前匯出來的報表是會由之前幾年到2018/6/24所有的客人海外借貸欠數都會全部列出來 (請看附件1),
+            // 但現在匯出的只有最近的客人海外借貸欠數, 沒有之前的資料(請看附件2),
+            //if (pShowSpecial.Contains(SpecialMarkerType.SP_NOSETTLE.ToString()) || (_pType != "Y" && pShowSpecial == "")) {
             if (pShowSpecial.Contains(SpecialMarkerType.SP_NOSETTLE.ToString())) {
                 pShowNonSettle = ConstantString.CHECKBOXVALUE_Y;
             }

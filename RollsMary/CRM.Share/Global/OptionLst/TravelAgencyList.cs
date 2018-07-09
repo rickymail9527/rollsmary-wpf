@@ -1,25 +1,25 @@
 ﻿using CRM.Share.Service;
 using CRM.Share.ShareService;
 using RollsMary.Share.Global;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
 namespace CRM.Share.Global.OptionLst {
-    public class TravelAgencyList {
-        private static GetTravelAgencyListForShareResult[] __travelAgencyList = null;
-        private static GetTravelAgencyList_ShareRp __travelAgencyRp = null;
+    public static class TravelAgencyList {
+        private static GetTravelAgencyListForShareResult[] __travelAgencyLst;
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static void ClearTravelAgencyList() {
-            __travelAgencyList = null;
-            __travelAgencyRp = null;
+        public static void Cleanup() {
+            __travelAgencyLst = null;
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public static GetTravelAgencyList_ShareRp Get() {
-            if (__travelAgencyRp == null) {
+        private static GetTravelAgencyListForShareResult[] Get() {
+            if ((__travelAgencyLst?.Length ?? 0) <= 0) {
                 var _rt = new GetTravelAgencyList_ShareRt() {
                     pStatus = ' ',
                     bPageNum = 1,
@@ -29,371 +29,80 @@ namespace CRM.Share.Global.OptionLst {
                 };
 
                 var _repository = new ShareRepository();
-                __travelAgencyRp = _repository.GetTravelAgencyList(_rt);
+                var _rp = _repository.GetTravelAgencyList(_rt);
+                if (string.Compare(_rp?.msg, "OK", true) == 0)
+                    __travelAgencyLst = _rp.wLst;
             }
-            return __travelAgencyRp;
+
+            return __travelAgencyLst;
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetTravelAgencyLst(bool isIncludeTerminate = false) {
-            if (__travelAgencyList?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __travelAgencyList = _rp.wLst;
-                } else {
-                    __travelAgencyList = null;
-                }
+        private static ObservableCollection<Option> GetTravelAgencyLst(Func<GetTravelAgencyListForShareResult, bool> predicate, bool includeTerminate = false) {
+            var _travelAgencyLst = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0", IsEnabled = true } };
+
+            var _list = Get();
+            if (_list?.Length > 0) {
+                var _lst = _list.Where(result => predicate.Invoke(result) && (includeTerminate || result.wStatus == 'A'));
+                _travelAgencyLst.AddRange(_lst.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString(), IsEnabled = result.wStatus == 'A' }));
             }
 
-            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetTravelAgencyListForShareResult[] _lst = null;
-            if (__travelAgencyList?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __travelAgencyList?.Where(result => result.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __travelAgencyList;
-                }
-
-                _travelAgencyList.AddRange(_lst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString() }));
-            }
-            return _travelAgencyList;
+            return _travelAgencyLst;
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetHotelTravelAgencyLst(bool isIncludeTerminate = false) {
-            if (__travelAgencyList?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __travelAgencyList = _rp.wLst;
-                } else {
-                    __travelAgencyList = null;
-                }
-            }
-
-            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetTravelAgencyListForShareResult[] _lst = null;
-            if (__travelAgencyList?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __travelAgencyList?.Where(result => result.wIsHotel == 'Y' && result.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __travelAgencyList?.Where(result => result.wIsHotel == 'Y')?.ToArray();
-                }
-
-                _travelAgencyList.AddRange(_lst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString() }));
-            }
-            return _travelAgencyList;
+        public static ObservableCollection<Option> GetTravelAgencyLst(bool includeTerminate = false) {
+            return GetTravelAgencyLst(result => true, includeTerminate);
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetShowTicketTravelAgencyLst(bool isIncludeTerminate = false) {
-            if (__travelAgencyList?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __travelAgencyList = _rp.wLst;
-                } else {
-                    __travelAgencyList = null;
-                }
-            }
-
-            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetTravelAgencyListForShareResult[] _lst = null;
-
-            if (__travelAgencyList?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __travelAgencyList?.Where(result => result.wIsShowTic == 'Y' && result.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __travelAgencyList?.Where(result => result.wIsShowTic == 'Y')?.ToArray();
-                }
-
-                _travelAgencyList.AddRange(_lst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString() }));
-            }
-            return _travelAgencyList;
+        public static ObservableCollection<Option> GetHotelTravelAgencyLst(bool includeTerminate = false) {
+            return GetTravelAgencyLst(result => result.wIsHotel == 'Y', includeTerminate);
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetAirTicketTravelAgencyLst(bool isIncludeTerminate = false) {
-            if (__travelAgencyList?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __travelAgencyList = _rp.wLst;
-                } else {
-                    __travelAgencyList = null;
-                }
-            }
-
-            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetTravelAgencyListForShareResult[] _lst = null;
-
-            if (__travelAgencyList?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __travelAgencyList?.Where(result => result.wIsAirTic == 'Y' && result.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __travelAgencyList?.Where(result => result.wIsAirTic == 'Y')?.ToArray();
-                }
-
-                _travelAgencyList.AddRange(_lst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString() }));
-            }
-            return _travelAgencyList;
+        public static ObservableCollection<Option> GetShowTicketTravelAgencyLst(bool includeTerminate = false) {
+            return GetTravelAgencyLst(result => result.wIsShowTic == 'Y', includeTerminate);
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetTourGuideTravelAgencyLst(bool isIncludeTerminate = false) {
-            if (__travelAgencyList?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __travelAgencyList = _rp.wLst;
-                } else {
-                    __travelAgencyList = null;
-                }
-            }
-
-            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetTravelAgencyListForShareResult[] _lst = null;
-            if (__travelAgencyList?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __travelAgencyList?.Where(result => result.wIsTourGuide == 'Y' && result.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __travelAgencyList?.Where(result => result.wIsTourGuide == 'Y')?.ToArray();
-                }
-
-                _travelAgencyList.AddRange(_lst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString() }));
-            }
-            return _travelAgencyList;
+        public static ObservableCollection<Option> GetAirTicketTravelAgencyLst(bool includeTerminate = false) {
+            return GetTravelAgencyLst(result => result.wIsAirTic == 'Y', includeTerminate);
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetLeadingTravelAgencyLst(bool isIncludeTerminate = false) {
-            if (__travelAgencyList?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __travelAgencyList = _rp.wLst;
-                } else {
-                    __travelAgencyList = null;
-                }
-            }
-
-            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetTravelAgencyListForShareResult[] _lst = null;
-
-            if (__travelAgencyList?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __travelAgencyList?.Where(result => result.wIsLeading == 'Y' && result.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __travelAgencyList?.Where(result => result.wIsLeading == 'Y')?.ToArray();
-                }
-
-                _travelAgencyList.AddRange(_lst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString() }));
-            }
-            return _travelAgencyList;
+        public static ObservableCollection<Option> GetTourGuideTravelAgencyLst(bool includeTerminate = false) {
+            return GetTravelAgencyLst(result => result.wIsTourGuide == 'Y', includeTerminate);
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetPickupTravelAgencyLst(bool isIncludeTerminate = false) {
-            if (__travelAgencyList?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __travelAgencyList = _rp.wLst;
-                } else {
-                    __travelAgencyList = null;
-                }
-            }
-
-            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetTravelAgencyListForShareResult[] _lst = null;
-
-            if (__travelAgencyList?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __travelAgencyList?.Where(result => result.wIsPickup == 'Y' && result.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __travelAgencyList?.Where(result => result.wIsPickup == 'Y')?.ToArray();
-                }
-
-                _travelAgencyList.AddRange(_lst.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString() }));
-            }
-            return _travelAgencyList;
+        public static ObservableCollection<Option> GetLeadingTravelAgencyLst(bool includeTerminate = false) {
+            return GetTravelAgencyLst(result => result.wIsLeading == 'Y', includeTerminate);
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetFerryTicketTravelAgencyLst(bool isIncludeTerminate = false) {
-            if (__travelAgencyList?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __travelAgencyList = _rp.wLst;
-                } else {
-                    __travelAgencyList = null;
-                }
-            }
-
-            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetTravelAgencyListForShareResult[] _lst = null;
-
-            if (__travelAgencyList?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __travelAgencyList?.Where(result => result.wIsShip == 'Y' && result.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __travelAgencyList?.Where(result => result.wIsShip == 'Y')?.ToArray();
-                }
-
-                _travelAgencyList.AddRange(_lst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString() }));
-            }
-
-            return _travelAgencyList;
+        public static ObservableCollection<Option> GetPickupTravelAgencyLst(bool includeTerminate = false) {
+            return GetTravelAgencyLst(result => result.wIsPickup == 'Y', includeTerminate);
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetHeliTicTravelAgencyLst(bool isIncludeTerminate = false) {
-            if (__travelAgencyList?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __travelAgencyList = _rp.wLst;
-                } else {
-                    __travelAgencyList = null;
-                }
-            }
-
-            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetTravelAgencyListForShareResult[] _lst = null;
-
-            if (__travelAgencyList?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __travelAgencyList?.Where(result => result.wIsHelicopter == 'Y' && result.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __travelAgencyList?.Where(result => result.wIsHelicopter == 'Y')?.ToArray();
-                }
-
-                _travelAgencyList.AddRange(_lst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString() }));
-            }
-            return _travelAgencyList;
+        public static ObservableCollection<Option> GetFerryTicketTravelAgencyLst(bool includeTerminate = false) {
+            return GetTravelAgencyLst(result => result.wIsShip == 'Y', includeTerminate);
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetPrivatePlaneTicTravelAgencyLst(bool isIncludeTerminate = false) {
-            if (__travelAgencyList?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __travelAgencyList = _rp.wLst;
-                } else {
-                    __travelAgencyList = null;
-                }
-            }
-
-            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetTravelAgencyListForShareResult[] _lst = null;
-
-            if (__travelAgencyList?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __travelAgencyList?.Where(result => result.wIsPrivatePlane == 'Y' && result.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __travelAgencyList?.Where(result => result.wIsPrivatePlane == 'Y')?.ToArray();
-                }
-
-                _travelAgencyList.AddRange(_lst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString() }));
-            }
-            return _travelAgencyList;
+        public static ObservableCollection<Option> GetHeliTicTravelAgencyLst(bool includeTerminate = false) {
+            return GetTravelAgencyLst(result => result.wIsHelicopter == 'Y', includeTerminate);
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetRestaurantTravelAgencyLst(bool isIncludeTerminate = false) {
-            if (__travelAgencyList?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __travelAgencyList = _rp.wLst;
-                } else {
-                    __travelAgencyList = null;
-                }
-            }
-
-            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetTravelAgencyListForShareResult[] _lst = null;
-
-            if (__travelAgencyList?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __travelAgencyList?.Where(result => result.wIsRestaurant == 'Y' && result.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __travelAgencyList?.Where(result => result.wIsRestaurant == 'Y')?.ToArray();
-                }
-
-                _travelAgencyList.AddRange(_lst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString() }));
-            }
-
-            return _travelAgencyList;
+        public static ObservableCollection<Option> GetPrivatePlaneTicTravelAgencyLst(bool includeTerminate = false) {
+            return GetTravelAgencyLst(result => result.wIsPrivatePlane == 'Y', includeTerminate);
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetCheckInTravelAgencyLst(bool isIncludeTerminate = false) {
-            if (__travelAgencyList?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __travelAgencyList = _rp.wLst;
-                } else {
-                    __travelAgencyList = null;
-                }
-            }
-
-            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetTravelAgencyListForShareResult[] _lst = null;
-
-            if (__travelAgencyList?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __travelAgencyList?.Where(result => result.wIsCheckIn == 'Y' && result.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __travelAgencyList?.Where(result => result.wIsCheckIn == 'Y')?.ToArray();
-                }
-
-                _travelAgencyList.AddRange(_lst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString() }));
-            }
-
-            return _travelAgencyList;
+        public static ObservableCollection<Option> GetRestaurantTravelAgencyLst(bool includeTerminate = false) {
+            return GetTravelAgencyLst(result => result.wIsRestaurant == 'Y', includeTerminate);
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetVisaTravelAgencyLst(bool isIncludeTerminate = false) {
-            if (__travelAgencyList?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __travelAgencyList = _rp.wLst;
-                } else {
-                    __travelAgencyList = null;
-                }
-            }
-
-            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetTravelAgencyListForShareResult[] _lst = null;
-
-            if (__travelAgencyList?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __travelAgencyList?.Where(result => result.wIsVisa == 'Y' && result.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __travelAgencyList?.Where(result => result.wIsVisa == 'Y')?.ToArray();
-                }
-
-                _travelAgencyList.AddRange(_lst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString() }));
-            }
-            return _travelAgencyList;
+        public static ObservableCollection<Option> GetCheckInTravelAgencyLst(bool includeTerminate = false) {
+            return GetTravelAgencyLst(result => result.wIsCheckIn == 'Y', includeTerminate);
         }
 
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public static ObservableCollection<Option> GetTravePacTravelAgencyLst(bool isIncludeTerminate = false) {
-            if (__travelAgencyList?.Any() != true) {
-                var _rp = Get();
-                if (_rp?.msg == "OK" && _rp.wLst?.Length > 0) {
-                    __travelAgencyList = _rp.wLst;
-                } else {
-                    __travelAgencyList = null;
-                }
-            }
+        public static ObservableCollection<Option> GetVisaTravelAgencyLst(bool includeTerminate = false) {
+            return GetTravelAgencyLst(result => result.wIsVisa == 'Y', includeTerminate);
+        }
 
-            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
-            GetTravelAgencyListForShareResult[] _lst = null;
-            if (__travelAgencyList?.Any() == true) {
-                if (!isIncludeTerminate) {
-                    _lst = __travelAgencyList?.Where(result => result.wIsTravelPac == 'Y' && result.wStatus == 'A')?.ToArray();
-                } else {
-                    _lst = __travelAgencyList?.Where(result => result.wIsTravelPac == 'Y')?.ToArray();
-                }
-                _travelAgencyList.AddRange(_lst?.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.RowID.ToString() }));
-            }
-            return _travelAgencyList;
+        public static ObservableCollection<Option> GetTravelPkgTravelAgencyLst(bool includeTerminate = false) {
+            return GetTravelAgencyLst(result => result.wIsTravelPac == 'Y', includeTerminate);
         }
     }
 }

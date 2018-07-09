@@ -585,9 +585,9 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRouteLst() {
             ObservableCollection<Option> routeList = new ObservableCollection<Option>();
-            var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", bIp = LoginInfo.wCurrentIp });
+            var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, bLangCd = LoginInfo.wUsrSysLang, pStatus = "A", bIp = LoginInfo.wCurrentIp });
             routeList.Add(new Option { Title = string.Empty, Key = " " });
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+            if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
                 var _routeLst = new List<GetRoute_BookingResult>();
                 var _q = _u.wLst.Where(obj => obj.wVehicle == VehicleType).OrderBy(q => q.wRouteFromCode).ThenBy(q => q.wRouteTo);
                 if (_q.Any()) {
@@ -610,7 +610,7 @@ namespace CRM.Booking.ViewModel {
 
         private async void SetUnitPriceAndCostByRowId(Int64 rowId) {
             SetUnitPriceAndCostByRowIdRt rt1 = new SetUnitPriceAndCostByRowIdRt { pRowId = rowId, bIp = LoginInfo.wCurrentIp };
-            SetUnitPriceAndCostByRowIdRp rp = await __repository.SetUnitPriceAndCostByRowIdAsync(rt1, ParamIn.bActionType);
+            SetUnitPriceAndCostByRowIdRp rp = await Task.Factory.StartNew(() => __repository.SetUnitPriceAndCostByRowId(rt1, ParamIn.bActionType));
         }
     }
 }

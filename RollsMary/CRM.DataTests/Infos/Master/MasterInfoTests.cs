@@ -251,7 +251,7 @@ namespace CRM.Data.Infos.Master.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
 
                 using (TransactionScope scope = new TransactionScope()) {
-                     _rtnList = __info.SetPassportIssuedCountry(JsonConvert.DeserializeObject<SetPassportIssuedCountryRt>(_t.wInputJson), ActionType.INSERT, ref _errCode, ref _rtnMsg);
+                    _rtnList = __info.SetPassportIssuedCountry(JsonConvert.DeserializeObject<SetPassportIssuedCountryRt>(_t.wInputJson), ActionType.INSERT, ref _errCode, ref _rtnMsg);
                 }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
@@ -957,7 +957,7 @@ namespace CRM.Data.Infos.Master.Tests {
         [Test()]
         public void SetTravelAgencyTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetTravelAgency").ToList();
-            int iTestCaseSeqNo = 0; 
+            int iTestCaseSeqNo = 0;
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -1399,7 +1399,7 @@ namespace CRM.Data.Infos.Master.Tests {
                         break;
                 }
                 using (TransactionScope scope = new TransactionScope()) {
-                   _rtnList = __info.SetAirport(JsonConvert.DeserializeObject<SetAirportRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                    _rtnList = __info.SetAirport(JsonConvert.DeserializeObject<SetAirportRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                 }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
@@ -1743,16 +1743,7 @@ namespace CRM.Data.Infos.Master.Tests {
                         actiontype = ActionType.INSERT;
                         break;
                 }
-                try {
-                    using (TransactionScope scope = new TransactionScope()) {
-                        _rtnList = __info.SetShiftDetails(JsonConvert.DeserializeObject<SetShiftDetailsRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
-                    }
-                }
-                catch(Exception ex) {
-                    _rtnMsg = ex.Message;
-                    _rtnList = new List<SetShiftDetailsResult>();
-                }
-               
+                _rtnList = __info.SetShiftDetails(JsonConvert.DeserializeObject<SetShiftDetailsRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
@@ -2304,7 +2295,7 @@ namespace CRM.Data.Infos.Master.Tests {
                         break;
                 }
                 using (TransactionScope scope = new TransactionScope()) {
-                     _rtnList = __info.SetHotelRoomPricing(JsonConvert.DeserializeObject<SetHotelRoomPricingRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
+                    _rtnList = __info.SetHotelRoomPricing(JsonConvert.DeserializeObject<SetHotelRoomPricingRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                 }
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
@@ -2522,7 +2513,7 @@ namespace CRM.Data.Infos.Master.Tests {
         [Test()]
         public void GetShowTicketPriceByShowIDTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetShowTicketPriceByShowID").ToList();
-            int iTestCaseSeqNo = 0; 
+            int iTestCaseSeqNo = 0;
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -2530,7 +2521,7 @@ namespace CRM.Data.Infos.Master.Tests {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetShowTicketPriceByShowIDResult> _rtnList = __info.GetShowTicketPriceByShowID(JsonConvert.DeserializeObject<GetShowTicketPriceByShowIDRt>(_t.wInputJson), ref _rtnMsg);
-                
+
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
@@ -2627,59 +2618,59 @@ namespace CRM.Data.Infos.Master.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
-        [Test()]
-        public void GetPersonPreferenceTest() {
-            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPersonPreference").ToList();
-            int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl) {
-                iTestCaseSeqNo++;
-                string sMessage = "";
-                DateTime dtStart = DateTime.Now;
-                string _rtnMsg = "";
-                Stopwatch _sw = Stopwatch.StartNew();
-                List<GetPersonPreferenceResult> _rtnList = __info.GetPersonPreference(JsonConvert.DeserializeObject<GetPersonPreferenceRt>(_t.wInputJson), ref _rtnMsg);
+        //[Test()]
+        //public void GetPersonPreferenceTest() {
+        //    List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetPersonPreference").ToList();
+        //    int iTestCaseSeqNo = 0;
+        //    foreach (TestCaseModel _t in _tcl) {
+        //        iTestCaseSeqNo++;
+        //        string sMessage = "";
+        //        DateTime dtStart = DateTime.Now;
+        //        string _rtnMsg = "";
+        //        Stopwatch _sw = Stopwatch.StartNew();
+        //        List<GetPersonPreferenceResult> _rtnList = __info.GetPersonPreference(JsonConvert.DeserializeObject<GetPersonPreferenceRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
-                    // Create a test result object to list  
-                    sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
-                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                         TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+        //        if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
+        //            // Create a test result object to list  
+        //            sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
+        //            __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+        //                 TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
 
-                    Assert.Fail(sMessage);
-                }
+        //            Assert.Fail(sMessage);
+        //        }
 
-                if (_rtnList.Count == 0) {
-                    sMessage = "There is no result output from Stored Procedure [spq].[GetPersonPreference] by testing input.";
+        //        if (_rtnList.Count == 0) {
+        //            sMessage = "There is no result output from Stored Procedure [spq].[GetPersonPreference] by testing input.";
 
-                    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
-                    Assert.Fail(sMessage);
-                }
+        //            __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+        //               TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+        //            Assert.Fail(sMessage);
+        //        }
 
-                //Check if key field is NULL.
-                //if (_rtnList[0].wBookingStatus == null || _rtnList[0].wBedType == null || _rtnList[0].RowID == 0 || _rtnList[0].wPaymentMethod == null )
-                //{
-                //    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetPersonPreference] is null.";
+        //        //Check if key field is NULL.
+        //        //if (_rtnList[0].wBookingStatus == null || _rtnList[0].wBedType == null || _rtnList[0].RowID == 0 || _rtnList[0].wPaymentMethod == null )
+        //        //{
+        //        //    sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetPersonPreference] is null.";
 
-                //    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                //       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
-                //    Assert.Fail(sMessage);
-                //}
+        //        //    __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+        //        //       TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
+        //        //    Assert.Fail(sMessage);
+        //        //}
 
-                sMessage = "Test case is passed";
-                __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
-                           TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
+        //        sMessage = "Test case is passed";
+        //        __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
+        //                   TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
 
-            }
+        //    }
 
-            //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetPersonPreferenceResult)),
-            //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetPersonPreference", "CRM"), new List<string>());
+        //    //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(GetPersonPreferenceResult)),
+        //    //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "GetPersonPreference", "CRM"), new List<string>());
 
-            //if (_mismatchColList.Count() > 0)
-            //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
+        //    //if (_mismatchColList.Count() > 0)
+        //    //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
 
-            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
-        }
+        //    Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        //}
 
         [Test()]
         public void GetPersonRelationshipTest() {
@@ -2953,7 +2944,7 @@ namespace CRM.Data.Infos.Master.Tests {
         [Test()]
         public void SetEventCodeTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetEventCode").ToList();
-            int iTestCaseSeqNo = 0; 
+            int iTestCaseSeqNo = 0;
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
@@ -3220,7 +3211,7 @@ namespace CRM.Data.Infos.Master.Tests {
         [Test()]
         public void SetCounterLogTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetCounterLog").ToList();
-            int iTestCaseSeqNo = 0; 
+            int iTestCaseSeqNo = 0;
             foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";

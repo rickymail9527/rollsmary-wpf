@@ -1,0 +1,4 @@
+﻿sp: 
+1.[RollsMary_Operate].[spq].[GetSMSOperateTableHis]
+2.[RollsMary_Operate].[spa].[SetProcessOperateTableHisSMS]
+3.[RollsMary_Operate].[spa].[SetProcessOperateSettleSMSToOpsMan]

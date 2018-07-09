@@ -131,12 +131,6 @@ AS
                         BKR.wBookingStatus = @roomBookingStatus ,
                         BKR.wUpdDt = dbo.fnUTC8Now() ,
                         BKR.wUpdBy = @updateBy ,
-                        BKR.wReqCounterRid = TMP.wReqCounterRid ,
-                        BKR.wReqDepartment = TMP.wReqDepartment ,
-                        BKR.wReqUserRid = TMP.wReqUserRid ,
-                        BKR.wAsstBooker = TMP.wAsstBooker ,
-                        BKR.wAssBookerTel = TMP.wAssBookerTel ,
-                        BKR.wApprovalAgentCodeIn = TMP.wApprovalAgentCodeIn ,
                         BKR.wOrderNo = TMP.wOrderNo ,
                         BKR.wCashReceiptNo = TMP.wCashReceiptNo ,
                         BKR.wHasStaffGetKey = CASE WHEN @reGetKey IS NOT NULL AND @reGetKey = 'Y' THEN 'N' ELSE BKR.wHasStaffGetKey END ,
@@ -144,6 +138,18 @@ AS
                         BKR.wGetKeyPasscode = CASE @pActionType WHEN 'I' THEN RIGHT(CAST(( RAND() + 1 ) * 1000000 AS INT), 6) ELSE BKR.wGetKeyPasscode END --更改動作: 更改入住日期Edit時不更改取房密碼
                 FROM    dbo.eBookingRoom BKR
                         INNER JOIN #DataSet_SetHotelChange TMP ON BKR.RowID = TMP.wRoomBookingRid
+                WHERE   BKR.RowID = @roomBookingRowId;
+
+                UPDATE eb
+                SET    eb.wReqCounterRid = TMP.wReqCounterRid ,
+                       eb.wReqDepartment = TMP.wReqDepartment ,
+                       eb.wReqUserRid = TMP.wReqUserRid ,
+                       eb.wAsstBooker = TMP.wAsstBooker ,
+                       eb.wAssBookerTel = TMP.wAssBookerTel ,
+                       eb.wApprovalAgentCodeIn = TMP.wApprovalAgentCodeIn 
+                FROM   dbo.eBooking eb
+                       INNER JOIN dbo.eBookingRoom BKR ON eb.RowID=BKR.wBookingRid
+                       INNER JOIN #DataSet_SetHotelChange TMP ON BKR.RowID = TMP.wRoomBookingRid
                 WHERE   BKR.RowID = @roomBookingRowId;
             END;
     END;

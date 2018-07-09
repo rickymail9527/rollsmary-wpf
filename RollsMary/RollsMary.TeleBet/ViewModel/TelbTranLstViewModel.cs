@@ -66,7 +66,10 @@ namespace RollsMary.TeleBet.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 5, pText_Text = Lang.wTelbLoginID, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 6, pText_Text = Lang.txtSession, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.UcList1, pSeq = 7, pVisibility = true, pParentPanel = ParentPanel.NormalPanel,
+                        pControl = SearchControl.UcList1,
+                        pSeq = 7,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
                         pUcList_ItemList = IsEastBetNewFlow == "Y" ? Share.Global.OptionLst.TelbSysStageOptLst.Options_EasyBet : Share.Global.OptionLst.TelbSysStageOptLst.Options_V2,
                         pUcList_ItemListName = Lang.wStatus
                     });
@@ -159,6 +162,16 @@ namespace RollsMary.TeleBet.ViewModel {
         private bool IsShowCapitalDeposit_BPlay = false;
         private string __HideColumns = "";
         public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
+
+        private GetTelebetTranLst_TelebetResult _SelectedTelebetTranLst_Telebet;
+        public GetTelebetTranLst_TelebetResult SelectedTelebetTranLst_Telebet {
+            get {
+                return _SelectedTelebetTranLst_Telebet;
+            }
+            set {
+                Set(() => SelectedTelebetTranLst_Telebet, ref _SelectedTelebetTranLst_Telebet, value);
+            }
+        }
         #endregion
 
         #region Command
@@ -371,6 +384,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 pRt.pShowWithDraw = _spvm.wCheckBox1;
                 pRt.bPageNum = UcPagerVM.PageNum;
                 pRt.bPageSize = UcPagerVM.PageSize;
+                pRt.bSort = UcPagerVM.SortParam;
 
                 GetTelebetTranLst_TelebetRp _rp = new GetTelebetTranLst_TelebetRp();
                 _rp = await _repository.GetTelebetTranLst_Telebet(pRt);
@@ -427,6 +441,9 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private void LoadCustomerTelebetBuyChipLog(GetTelebetTranLst_TelebetResult pData) {
+            if (pData == null) {
+                pData = SelectedTelebetTranLst_Telebet;
+            }
             try {
                 if (pData != null) {
                     LoadDtlData(pData.RowID);
@@ -463,6 +480,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 switch (e.PropertyName) {
                     case "PageNum":
                     case "PageSize":
+                    case "SortParam":
                         if (SearchStr_Org != _spvm.GetSearchStr()) {
                             Run_Base_Command(CommandLst.SearchCommand);
                         } else {

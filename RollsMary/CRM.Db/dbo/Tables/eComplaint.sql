@@ -1,4 +1,4 @@
-﻿CREATE TABLE [dbo].[eComplaint] (
+CREATE TABLE [dbo].[eComplaint] (
     [RowID]                BIGINT          NOT NULL,
     [wTranDt]              DATETIME2 (7)   NOT NULL,
     [wRefNo]               VARCHAR (30)    NOT NULL,
@@ -25,6 +25,8 @@
     [wUpdDt]               DATETIME2 (7)   NOT NULL,
     [wUpdBy]               BIGINT          NOT NULL,
     [wCancelRemark]        NVARCHAR (500)  CONSTRAINT [DF_eComplaint_wCancelRemark] DEFAULT ('') NOT NULL,
+    [wIntroduction]        NVARCHAR (2000) CONSTRAINT [DF__eComplain__wIntr__49E6544D] DEFAULT ('') NOT NULL,
+    [wDealDt]              DATETIME2 (7)   NOT NULL,
     CONSTRAINT [PK_eComplaint] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
 
@@ -33,12 +35,6 @@
 
 
 
-GO
-
-
-
-GO
-
 
 
 GO
@@ -67,4 +63,16 @@ GO
 
 GO
 
+
+
+GO
+
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'簡介', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eComplaint', @level2type = N'COLUMN', @level2name = N'wIntroduction';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'投訴處理時間（第一次狀態轉換，同一狀態UpdDt，此值不變）', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eComplaint', @level2type = N'COLUMN', @level2name = N'wDealDt';
 

@@ -873,6 +873,9 @@ namespace CRM.Other.ViewModel {
             } else if (string.IsNullOrWhiteSpace(ComplaintResultData.wIntroduction)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wIntro));
                 return false;
+            } else if (ComplaintResultData.wTranDt == DateTime.MinValue) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtDateAndTime));
+                return false;
             }
             return base.Before_SaveCommand();
         }

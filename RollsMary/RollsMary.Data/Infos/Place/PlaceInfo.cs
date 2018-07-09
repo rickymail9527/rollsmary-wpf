@@ -243,7 +243,7 @@ namespace RollsMary.Data.Infos.Place {
                     //pRt.pIsShowCustInTable = true， For Rollback處理load 客人List果part有d慢的問題
                     //IPAD要用 1月19日的ver. + B數改為B, B數編號改為編號 + 備註分行  要等聽日 or 後日update完Live先重新上返 
                     pRt.pIsShowCustInTable = true; //要等聽日 or 後日update完Live后再去掉這句.
-                    _rtnList = _dc.GetFloorPlan(pRt.pCompNo, pRt.pCageCodeIn, pRt.pType, pRt.pSeatType, pRt.pIsShowCustNoIn, pRt.pIsShowCustInTable, pRt.pIsShowCustInLobby, pRt.pIsShowPlaceSeat, pRt.pTableCodeIn, pRt.pRoomCName, pRt.pLineGrp, pRt.pPlaceExcludeLineGrp, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetFloorPlan(pRt.pCompNo, pRt.pCageCodeIn, pRt.pType, pRt.pSeatType, pRt.pIsShowCustNoIn, pRt.pIsShowCustInTable, pRt.pIsShowCustInLobby, pRt.pIsShowPlaceSeat, pRt.pTableCodeIn, pRt.pRoomCName, pRt.pLineGrp, pRt.pPlaceExcludeLineGrp, pRt.pFollowStaffRid, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
@@ -1660,6 +1660,23 @@ namespace RollsMary.Data.Infos.Place {
             }
         }
 
+        public List<GetCustWinLossIPadTableAmtResult> GetCustWinLossIPadTableAmt(GetCustWinLossIPadTableAmtRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<GetCustWinLossIPadTableAmtResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _rtnList = _dc.GetCustWinLossIPadTableAmt(pRt.pFollowBy, pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                }
+
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCustWinLossIPadTableAmt", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public long SetQuickTranRequest(SetQuickTranRequestRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 long? _rtnRowID = 0;
@@ -2916,6 +2933,23 @@ namespace RollsMary.Data.Infos.Place {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRoleFunctionList_ByTypeResult> GetRoleFunctionList(GetRoleFunctionList_ByTypeRt pRt, ref string pMsg) {
+            List<GetRoleFunctionList_ByTypeResult> _rtnList = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetRoleFunctionList_ByType(pRt.pUsrId, pRt.pType, ref pMsg).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //  AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }

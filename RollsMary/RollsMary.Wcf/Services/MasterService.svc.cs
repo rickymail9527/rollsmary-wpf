@@ -1601,6 +1601,70 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+        public GetCompanyCoverageRp GetCompanyCoverage(GetCompanyCoverageRt pRt) {
+            GetCompanyCoverageRp _rp = new GetCompanyCoverageRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetCompanyCoverage(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetCompanyCoverageRp SetCompanyCoverage(SetCompanyCoverageRt pRt) {
+            SetCompanyCoverageRp _rp = new SetCompanyCoverageRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.SetCompanyCoverage(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetCompanyCoverageLstRp GetCompanyCoverageLst(GetCompanyCoverageLstRt pRt) {
+            GetCompanyCoverageLstRp _rtn = new GetCompanyCoverageLstRp();
+            string pMsg = string.Empty;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rtn.wLst = _info.GetCompanyCoverageLst(pRt, ref pMsg);
+                _rtn.wRecordCount = _rtn.wLst.Count;
+                _rtn.msg = pMsg;
+            } catch (Exception _ex) {
+                _rtn.wLst = null;
+                _rtn.msg = (_ex.Message ?? "") + (pMsg ?? "");
+            }
+            return _rtn;
+        }
+        public SetCurrencyRateBatchRp SetCurrencyRateBatch(SetCurrencyRateBatchRt pRt) {
+            SetCurrencyRateBatchRp _rp = new SetCurrencyRateBatchRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wData = _info.SetCurrencyRateBatch(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = -1;
+            }
+            return _rp;
+        }
+
+      
 
 
     }

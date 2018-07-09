@@ -40,13 +40,45 @@ AS
         INTO    #sDataSet_SetItemCategory
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (
-         RowID BIGINT, wCName NVARCHAR(100), wEName VARCHAR(100), wStatus CHAR(1), wCrtDt DATETIME2, wUpdDt DATETIME2, RecordState VARCHAR(1));        
+           RowID BIGINT, 
+           wCName NVARCHAR(100), 
+           wEName VARCHAR(100), 
+           wStatus CHAR(1), 
+           wCrtDt DATETIME2, 
+           wUpdDt DATETIME2, 
+           RecordState VARCHAR(1)
+         );        
         BEGIN TRY	                
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END;
         		
+             --進行刪除操作要做checking 是否有使用的記錄 有就不给删除
+            IF  EXISTS ( SELECT * FROM #sDataSet_SetItemCategory WHERE wStatus='T') AND
+                (
+                    EXISTS ( SELECT * FROM #sDataSet_SetItemCategory ds
+                             INNER JOIN dbo.mItem item ON ds.RowID = item.wCategoryRid
+                             INNER JOIN dbo.ePurchaseDtl purchase ON purchase.wItemRid = item.RowID
+                            ) OR
+                    EXISTS ( SELECT * FROM #sDataSet_SetItemCategory ds
+                             INNER JOIN dbo.mItem item ON ds.RowID = item.wCategoryRid
+                             INNER JOIN dbo.eStockMovementDtl movement ON movement.wItemRid = item.RowID
+                            ) OR
+                    EXISTS ( SELECT * FROM #sDataSet_SetItemCategory ds
+                             INNER JOIN dbo.mItem item ON ds.RowID = item.wCategoryRid
+                             INNER JOIN dbo.eStockAdjustmentDtl adjust ON adjust.wItemRid = item.RowID
+                            ) OR
+                     EXISTS ( SELECT * FROM #sDataSet_SetItemCategory ds
+                             INNER JOIN dbo.mItem item ON ds.RowID = item.wCategoryRid
+                             INNER JOIN dbo.eStockSalesDtl sales ON sales.wItemRid = item.RowID
+                            )                   
+                )              
+                BEGIN                           
+                    SET @pErrMsg=[dbo].[fnGetErrorMsg]('3003','zh-TW');
+                    THROW 50001, @pErrMsg, 1;
+                END;
+
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetItemCategory
                         WHERE   RecordState = 'I' )
