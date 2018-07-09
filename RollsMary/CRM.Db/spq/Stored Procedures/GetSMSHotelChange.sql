@@ -67,6 +67,11 @@ AS
                     b.wReqAgentCodeIn ,
                     b.wAsstBooker ,
                     b.wAssBookerTel ,
+                    wUseTravelAgency = br.wUseAgencyAllotment,
+                    br.wTravelAgencyRid ,
+                    b.wCoordinator,
+                    b.wUser,
+                    b.wIsUser,
                     CASE WHEN ISNULL(ss.wReqByName, '') <> '' THEN ss.wReqByName
                          WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
                                                                      ELSE u_req.wCName

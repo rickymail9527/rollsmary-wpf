@@ -92,6 +92,7 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private IMarketingRepository _repository;
+        private char _ActionType = 'I';
 
         public MDAgentInfoDtlViewModel(IMarketingRepository pRepository) {
             _repository = pRepository;
@@ -285,6 +286,15 @@ namespace RollsMary.Marketing.ViewModel {
             get { return _FollowTel; }
             set {
                 Set(() => FollowTel, ref _FollowTel, value);
+            }
+        }
+
+        private bool _IsEnableGetAgentMDInfo;
+
+        public bool IsEnableGetAgentMDInfo {
+            get { return _IsEnableGetAgentMDInfo; }
+            set {
+                Set(() => IsEnableGetAgentMDInfo, ref _IsEnableGetAgentMDInfo, value);
             }
         }
         #endregion
@@ -1164,12 +1174,35 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private List<GetEAgentMDOtherInfoResult> _GetEAgentMDOtherInfoLst_ToDel;
+        public List<GetEAgentMDOtherInfoResult> GetEAgentMDOtherInfoLst_ToDel {
+            get {
+                if (_GetEAgentMDOtherInfoLst_ToDel == null)
+                    _GetEAgentMDOtherInfoLst_ToDel = new List<GetEAgentMDOtherInfoResult>();
+                return _GetEAgentMDOtherInfoLst_ToDel;
+            }
+            set {
+                Set(() => GetEAgentMDOtherInfoLst_ToDel, ref _GetEAgentMDOtherInfoLst_ToDel, value);
+            }
+        }
+
         private List<GetEAgentMDOtherInfoResult> _GetEAgentMDOtherInfoLst;
         public List<GetEAgentMDOtherInfoResult> GetEAgentMDOtherInfoLst {
             get {
                 if (_GetEAgentMDOtherInfoLst == null)
                     _GetEAgentMDOtherInfoLst = new List<GetEAgentMDOtherInfoResult>();
                 return _GetEAgentMDOtherInfoLst;
+            }
+            set {
+                Set(() => GetEAgentMDOtherInfoLst, ref _GetEAgentMDOtherInfoLst, value);
+            }
+        }
+        private List<GetEAgentMDOtherInfoResult> _DeleteEAgentMDOtherInfoLst;
+        public List<GetEAgentMDOtherInfoResult> DeleteAgentMDOtherInfoLst {
+            get {
+                if (_DeleteEAgentMDOtherInfoLst == null)
+                    _DeleteEAgentMDOtherInfoLst = new List<GetEAgentMDOtherInfoResult>();
+                return _DeleteEAgentMDOtherInfoLst;
             }
             set {
                 Set(() => GetEAgentMDOtherInfoLst, ref _GetEAgentMDOtherInfoLst, value);
@@ -1675,7 +1708,17 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private ICommand _GetAgentMDInfoCommand;
 
+        public ICommand GetAgentMDInfoCommand {
+            get {
+                if (_GetAgentMDInfoCommand == null) {
+                    _GetAgentMDInfoCommand = new RelayCommand(() => OnGetAgentMDInfoCommand(), () => true);
+
+                }
+                return _GetAgentMDInfoCommand;
+            }
+        }
 
 
 
@@ -1759,14 +1802,14 @@ namespace RollsMary.Marketing.ViewModel {
 
                     UcMDPhotoVM.wRefRID = _Lst.RowID;
                     UcMDPhotoVM.title = "";
+                    IsEnableGetAgentMDInfo = false;
 
 
                     if (_Lst.wStatus == 'C') {
                         UcMDPhotoVM.isVisReadOnly = Visibility.Collapsed;
                         this.Set_CommandEnable(CommandLst.ApproveCommand, false);
                         this.Set_CommandEnable(CommandLst.SaveCommand, false);
-
-
+                        this.Set_CommandEnable(CommandLst.DelCommand, false);
                     }
 
                 } else {
@@ -1774,6 +1817,8 @@ namespace RollsMary.Marketing.ViewModel {
                     this.Set_CommandEnable(CommandLst.ApproveCommand, false);
                     this.Set_CommandEnable(CommandLst.ExportCommand, false);
                     this.Set_CommandEnable(CommandLst.PrintCommand, false);
+                    this.Set_CommandEnable(CommandLst.DelCommand, false);
+                    IsEnableGetAgentMDInfo = true;
                 }
             }
 
@@ -1847,8 +1892,18 @@ namespace RollsMary.Marketing.ViewModel {
 
 
             switch (e.PropertyName) {
-                case "wAgentCode":
                 case "wOtherComp":
+                    if (((GetEAgentMDOtherInfoResult)sender).wOtherComp == "OTHER")
+                        ((GetEAgentMDOtherInfoResult)sender).wIsEnableOtherCasino = true;
+                    else {
+                        ((GetEAgentMDOtherInfoResult)sender).wIsEnableOtherCasino = false;
+                        ((GetEAgentMDOtherInfoResult)sender).wOtherCasino = "";
+                    }
+
+                     ((GetEAgentMDOtherInfoResult)sender).RecordState = ((GetEAgentMDOtherInfoResult)sender).RecordState == "I" ? "I" : "U";
+                    break;
+                case "wOtherCasino":
+                case "wAgentCode":
                 case "wCurrCode":
                 case "wOperateTopAmt":
                 case "wOperateAvgAmt":
@@ -1888,8 +1943,18 @@ namespace RollsMary.Marketing.ViewModel {
 
 
             switch (e.PropertyName) {
-                case "wAgentCode":
                 case "wOtherComp":
+                    if (((GetEAgentMDOtherInfoResult)sender).wOtherComp == "OTHER")
+                        ((GetEAgentMDOtherInfoResult)sender).wIsEnableOtherCasino = true;
+                    else {
+                        ((GetEAgentMDOtherInfoResult)sender).wIsEnableOtherCasino = false;
+                        ((GetEAgentMDOtherInfoResult)sender).wOtherCasino = "";
+                    }
+
+                     ((GetEAgentMDOtherInfoResult)sender).RecordState = ((GetEAgentMDOtherInfoResult)sender).RecordState == "I" ? "I" : "U";
+                    break;
+                case "wOtherCasino":
+                case "wAgentCode":
                 case "wCurrCode":
                 case "wRollingYearAmt":
                 case "wDetailValue":
@@ -1927,8 +1992,18 @@ namespace RollsMary.Marketing.ViewModel {
 
 
             switch (e.PropertyName) {
-                case "wDetailRemark":
                 case "wOtherComp":
+                    if (((GetEAgentMDOtherInfoResult)sender).wOtherComp == "OTHER")
+                        ((GetEAgentMDOtherInfoResult)sender).wIsEnableOtherCasino = true;
+                    else {
+                        ((GetEAgentMDOtherInfoResult)sender).wIsEnableOtherCasino = false;
+                        ((GetEAgentMDOtherInfoResult)sender).wOtherCasino = "";
+                    }
+
+                     ((GetEAgentMDOtherInfoResult)sender).RecordState = ((GetEAgentMDOtherInfoResult)sender).RecordState == "I" ? "I" : "U";
+                    break;
+                case "wOtherCasino":
+                case "wDetailRemark":
                 case "wDetailValue":
 
 
@@ -1967,6 +2042,16 @@ namespace RollsMary.Marketing.ViewModel {
             switch (e.PropertyName) {
 
                 case "wOtherComp":
+                    if (((GetEAgentMDOtherInfoResult)sender).wOtherComp == "OTHER")
+                        ((GetEAgentMDOtherInfoResult)sender).wIsEnableOtherCasino = true;
+                    else {
+                        ((GetEAgentMDOtherInfoResult)sender).wIsEnableOtherCasino = false;
+                        ((GetEAgentMDOtherInfoResult)sender).wOtherCasino = "";
+                    }
+
+                     ((GetEAgentMDOtherInfoResult)sender).RecordState = ((GetEAgentMDOtherInfoResult)sender).RecordState == "I" ? "I" : "U";
+                    break;
+                case "wOtherCasino":
                 case "wCurrCode":
                 case "wCreditAmt":
                 case "wOutstandingAmt":
@@ -2220,12 +2305,15 @@ namespace RollsMary.Marketing.ViewModel {
                     GetEAgentMDInfoRp _rp = await _repository.GetEAgentMDInfoAsync(new GetEAgentMDInfoRt {
                         RowID = pRefRID,
                         AgentCodeIn = pAgentCodeIn,
-                        IDNo = pIDNo
+                        IDNo = pIDNo,
+                        IsNew = ParamIn.bActionType == ActionType.INSERT ? "Y" : "N"
                     });
                     if (_rp != null) {
                         if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                             //this.AgentDtlResult = _rp.wResult;
                             GetEAgentMDInfoRst = _rp.wLst.FirstOrDefault();
+
+                            SetLinkAgentMD("Y");
 
                             if (ParamIn.bActionType == ActionType.INSERT) {
                                 GetEAgentMDInfoRst.wAgentExperience = "";
@@ -2297,7 +2385,7 @@ namespace RollsMary.Marketing.ViewModel {
                     if (_rp != null) {
                         if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                             //this.AgentDtlResult = _rp.wResult;
-                            //GetEAgentMDOtherInfoLst = _rp.wLst.ToList();
+                            GetEAgentMDOtherInfoLst = _rp.wLst.ToList();
                             GetEAgentMDOtherInfoLst_Operate =
                                 new DataList<GetEAgentMDOtherInfoResult>(_rp.wLst.Where(x => x.wCategory == "OPERATE"));
                             RaisePropertyChanged("GetEAgentMDOtherInfoLst_Operate");
@@ -2398,6 +2486,8 @@ namespace RollsMary.Marketing.ViewModel {
                         UcMDPhotoVM.ClearPhoto();
                         UcMDPhotoVM.wRefRID = _Lst.RowID;
 
+                        await System.Threading.Tasks.Task.Delay(2000);
+
                         if (UcMDPhotoVM.wPhoto == null) {
                             getAgentCodeInPhoto();
                         }
@@ -2412,6 +2502,7 @@ namespace RollsMary.Marketing.ViewModel {
                             UcMDPhotoVM.NewPhoto = true;
                         }
 
+                        UcFollowDateVM.wDate = DateTime.Now;
                     }
                 }
             } catch (Exception _ex) {
@@ -2452,8 +2543,17 @@ namespace RollsMary.Marketing.ViewModel {
                 IsDocBusy = false;
             }
         }
+        private void OnGetInfoByID() {
 
+            if (curRefID == 0) {
+                LoadGetEAgentLastRecord("", GetEAgentMDInfoRst.wIDNo);
+                AllowEditAgent = false;
+            }
+        }
         private void setCustomerCharacter(string pDataStr) {
+            CustCharaLst.ItemList.ForEach(e => e.IsSelected = false);
+            CustCharaLst.SelectItemStr = string.Empty;
+
             if (!string.IsNullOrEmpty(pDataStr)) {
                 string[] _str = pDataStr.Split(',');
 
@@ -2465,10 +2565,6 @@ namespace RollsMary.Marketing.ViewModel {
                 CustCharaLst.SelectItemStr = CustCharaLst.SetSelectItemStr();
 
             }
-
-
-
-
         }
 
         private void OnChangeEstablishmentCommand() {
@@ -2715,9 +2811,13 @@ namespace RollsMary.Marketing.ViewModel {
             GetEAgentMDOtherInfoResult _rst = (GetEAgentMDOtherInfoResult)pObject;
 
             if (_rst.RecordState != "I")
-                (from p in GetEAgentMDOtherInfoLst
-                 where p.wSeq == _rst.wSeq && p.wCategory == "OPERATE" select p).ToList()
-                                .ForEach(x => x.RecordState = "D");
+             //(from p in GetEAgentMDOtherInfoLst
+             // where p.wSeq == _rst.wSeq && p.wCategory == "OPERATE" select p).ToList()
+             //                .ForEach(x => x.RecordState = "D");
+             {
+                GetEAgentMDOtherInfoLst_Operate.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault().RecordState = "D";
+                DeleteAgentMDOtherInfoLst.Add(GetEAgentMDOtherInfoLst_Operate.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault());
+            }
 
             GetEAgentMDOtherInfoLst_Operate.Remove(GetEAgentMDOtherInfoLst_Operate.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault());
 
@@ -2730,9 +2830,14 @@ namespace RollsMary.Marketing.ViewModel {
             GetEAgentMDOtherInfoResult _rst = (GetEAgentMDOtherInfoResult)pObject;
 
             if (_rst.RecordState != "I")
-                (from p in GetEAgentMDOtherInfoLst
-                 where p.wSeq == _rst.wSeq && p.wCategory == "OTHERROLLING" select p).ToList()
-                                .ForEach(x => x.RecordState = "D");
+             //(from p in GetEAgentMDOtherInfoLst
+             // where p.wSeq == _rst.wSeq && p.wCategory == "OTHERROLLING" select p).ToList()
+             //                .ForEach(x => x.RecordState = "D");
+             {
+                GetEAgentMDOtherInfoLst_OtherRolling.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault().RecordState = "D";
+                DeleteAgentMDOtherInfoLst.Add(GetEAgentMDOtherInfoLst_OtherRolling.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault());
+
+            }
 
             GetEAgentMDOtherInfoLst_OtherRolling.Remove(GetEAgentMDOtherInfoLst_OtherRolling.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault());
 
@@ -2744,9 +2849,15 @@ namespace RollsMary.Marketing.ViewModel {
             GetEAgentMDOtherInfoResult _rst = (GetEAgentMDOtherInfoResult)pObject;
 
             if (_rst.RecordState != "I")
-                (from p in GetEAgentMDOtherInfoLst
-                 where p.wSeq == _rst.wSeq && p.wCategory == "OTHERCASINO" select p).ToList()
-                                .ForEach(x => x.RecordState = "D");
+
+            //(from p in GetEAgentMDOtherInfoLst
+            // where p.wSeq == _rst.wSeq && p.wCategory == "OTHERCASINO" select p).ToList()
+            //                .ForEach(x => x.RecordState = "D");
+            {
+                GetEAgentMDOtherInfoLst_OtherCasino.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault().RecordState = "D";
+                DeleteAgentMDOtherInfoLst.Add(GetEAgentMDOtherInfoLst_OtherCasino.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault());
+            }
+
 
             GetEAgentMDOtherInfoLst_OtherCasino.Remove(GetEAgentMDOtherInfoLst_OtherCasino.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault());
 
@@ -2758,9 +2869,13 @@ namespace RollsMary.Marketing.ViewModel {
             GetEAgentMDOtherInfoResult _rst = (GetEAgentMDOtherInfoResult)pObject;
 
             if (_rst.RecordState != "I")
-                (from p in GetEAgentMDOtherInfoLst
-                 where p.wSeq == _rst.wSeq && p.wCategory == "CASINOCREDIT" select p).ToList()
-                                .ForEach(x => x.RecordState = "D");
+                //(from p in GetEAgentMDOtherInfoLst
+                // where p.wSeq == _rst.wSeq && p.wCategory == "CASINOCREDIT" select p).ToList()
+                //                .ForEach(x => x.RecordState = "D");
+                {
+                GetEAgentMDOtherInfoLst_CasinoCredit.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault().RecordState = "D";
+                DeleteAgentMDOtherInfoLst.Add(GetEAgentMDOtherInfoLst_CasinoCredit.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault());
+            }
 
             GetEAgentMDOtherInfoLst_CasinoCredit.Remove(GetEAgentMDOtherInfoLst_CasinoCredit.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault());
 
@@ -2772,9 +2887,13 @@ namespace RollsMary.Marketing.ViewModel {
             GetEAgentMDOtherInfoResult _rst = (GetEAgentMDOtherInfoResult)pObject;
 
             if (_rst.RecordState != "I")
-                (from p in GetEAgentMDOtherInfoLst
-                 where p.wSeq == _rst.wSeq && p.wCategory == "MEETHISTORY" select p).ToList()
-                                .ForEach(x => x.RecordState = "D");
+             //(from p in GetEAgentMDOtherInfoLst
+             // where p.wSeq == _rst.wSeq && p.wCategory == "MEETHISTORY" select p).ToList()
+             //                .ForEach(x => x.RecordState = "D");
+             {
+                GetEAgentMDOtherInfoLst_MeetHistory.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault().RecordState = "D";
+                DeleteAgentMDOtherInfoLst.Add(GetEAgentMDOtherInfoLst_MeetHistory.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault());
+            }
 
             GetEAgentMDOtherInfoLst_MeetHistory.Remove(GetEAgentMDOtherInfoLst_MeetHistory.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault());
 
@@ -2786,9 +2905,13 @@ namespace RollsMary.Marketing.ViewModel {
             GetEAgentMDOtherInfoResult _rst = (GetEAgentMDOtherInfoResult)pObject;
 
             if (_rst.RecordState != "I")
-                (from p in GetEAgentMDOtherInfoLst
-                 where p.wSeq == _rst.wSeq && p.wCategory == "DESC" select p).ToList()
-                                .ForEach(x => x.RecordState = "D");
+                  //(from p in GetEAgentMDOtherInfoLst
+                  // where p.wSeq == _rst.wSeq && p.wCategory == "DESC" select p).ToList()
+                  //                .ForEach(x => x.RecordState = "D");
+                  {
+                GetEAgentMDOtherInfoLst_Desc.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault().RecordState = "D";
+                DeleteAgentMDOtherInfoLst.Add(GetEAgentMDOtherInfoLst_Desc.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault());
+            }
 
             GetEAgentMDOtherInfoLst_Desc.Remove(GetEAgentMDOtherInfoLst_Desc.Where(w => w.wSeq == _rst.wSeq).FirstOrDefault());
 
@@ -2803,6 +2926,14 @@ namespace RollsMary.Marketing.ViewModel {
 
             }, ViewModelCode.MDAGENTINFODTL);
 
+
+        }
+
+        private void OnGetAgentMDInfoCommand() {
+            //string _IDNo = GetEAgentMDInfoRst.wIDNo;
+
+            SetLinkAgentMD("N");
+            //OnGetInfoByID();
 
         }
 
@@ -2989,7 +3120,7 @@ namespace RollsMary.Marketing.ViewModel {
             }
 
 
-
+            GetEAgentMDOtherInfoLst.AddRange(DeleteAgentMDOtherInfoLst);
 
             string _character = "";
             foreach (var item in CustCharaLst.ItemList.Where(x => x.IsSelected == true)) {
@@ -3009,53 +3140,58 @@ namespace RollsMary.Marketing.ViewModel {
             GetEAgentMDCompInfoRst.wCityCode = UcNationCompVM.EnteredCity.wCountryCode;
             GetEAgentMDCompInfoRst.wCountyCode = UcNationCompVM.EnteredCounty.wCountryCode;
 
-            GetUpdateOtherList();
+            // GetUpdateOtherList();
 
             return base.Before_SaveCommand();
         }
 
 
-        private void GetUpdateTelLst() {
+        private void GetUpdateTelLst(string pRecordState) {
             //GetAgentMDTelLst
             if (ParamIn.bActionType == ActionType.UPDATE) {
-                GetAgentMDTel_Urgent.RecordState = "U";
-                GetAgentMDTel_Comp.RecordState = "U";
-                GetAgentMDTel_Agent.RecordState = "U";
+                GetAgentMDTel_Urgent.RecordState = pRecordState;
+                GetAgentMDTel_Comp.RecordState = pRecordState;
+                GetAgentMDTel_Agent.RecordState = pRecordState;
             } else {
                 GetAgentMDTel_Urgent.RowID = 0;
                 GetAgentMDTel_Urgent.wRefRID = 0;
-                GetAgentMDTel_Urgent.RecordState = "I";
+                GetAgentMDTel_Urgent.RecordState = pRecordState;
                 GetAgentMDTel_Comp.wRefRID = 0;
                 GetAgentMDTel_Comp.RowID = 0;
-                GetAgentMDTel_Comp.RecordState = "I";
+                GetAgentMDTel_Comp.RecordState = pRecordState;
                 GetAgentMDTel_Agent.wRefRID = 0;
                 GetAgentMDTel_Agent.RowID = 0;
-                GetAgentMDTel_Agent.RecordState = "I";
+                GetAgentMDTel_Agent.RecordState = pRecordState;
             }
 
-            string[] _urgentDial = UrgentDialCode.Split(',');
+            if (!string.IsNullOrEmpty(UrgentDialCode)) {
+                string[] _urgentDial = UrgentDialCode.Split(',');
 
-            GetAgentMDTel_Urgent.wCountryCode = _urgentDial[0];
-            if (_urgentDial.Count() == 1)
-                GetAgentMDTel_Urgent.wDialCode = _urgentDial[0];
-            else
-                GetAgentMDTel_Urgent.wDialCode = _urgentDial[1];
-
-            string[] _CompDial = CompDialCode.Split(',');
-            GetAgentMDTel_Comp.wCountryCode = _CompDial[0];
-            if (_CompDial.Count() == 1)
-                GetAgentMDTel_Comp.wDialCode = _CompDial[0];
-            else
-                GetAgentMDTel_Comp.wDialCode = _CompDial[1];
-            if (!string.IsNullOrEmpty(AgentDialCode)) {
-                string[] _AgentDial = AgentDialCode.Split(',');
-                GetAgentMDTel_Agent.wCountryCode = _AgentDial[0];
-                if (_CompDial.Count() == 1)
-                    GetAgentMDTel_Agent.wDialCode = _AgentDial[0];
+                GetAgentMDTel_Urgent.wCountryCode = _urgentDial[0];
+                if (_urgentDial.Count() == 1)
+                    GetAgentMDTel_Urgent.wDialCode = _urgentDial[0];
                 else
-                    GetAgentMDTel_Agent.wDialCode = _AgentDial[1];
+                    GetAgentMDTel_Urgent.wDialCode = _urgentDial[1];
             }
 
+            if (!string.IsNullOrEmpty(CompDialCode)) {
+                string[] _CompDial = CompDialCode.Split(',');
+                GetAgentMDTel_Comp.wCountryCode = _CompDial[0];
+
+
+                if (_CompDial.Count() == 1)
+                    GetAgentMDTel_Comp.wDialCode = _CompDial[0];
+                else
+                    GetAgentMDTel_Comp.wDialCode = _CompDial[1];
+                if (!string.IsNullOrEmpty(AgentDialCode)) {
+                    string[] _AgentDial = AgentDialCode.Split(',');
+                    GetAgentMDTel_Agent.wCountryCode = _AgentDial[0];
+                    if (_CompDial.Count() == 1)
+                        GetAgentMDTel_Agent.wDialCode = _AgentDial[0];
+                    else
+                        GetAgentMDTel_Agent.wDialCode = _AgentDial[1];
+                }
+            }
             GetAgentMDTelLst.Add(GetAgentMDTel_Urgent);
             GetAgentMDTelLst.Add(GetAgentMDTel_Comp);
             GetAgentMDTelLst.Add(GetAgentMDTel_Agent);
@@ -3063,15 +3199,15 @@ namespace RollsMary.Marketing.ViewModel {
 
         }
 
-        private void GetUpdateOtherList() {
+        private void GetUpdateOtherList(string pRecordState) {
 
-            if (ParamIn.bActionType == ActionType.UPDATE) {
-                Apply1Rst.RecordState = "U";
-                Apply2Rst.RecordState = "U";
-                Apply3Rst.RecordState = "U";
-                Apply4Rst.RecordState = "U";
-                Apply5Rst.RecordState = "U";
-                Apply6Rst.RecordState = "U";
+            if (pRecordState != "I") {
+                Apply1Rst.RecordState = pRecordState;
+                Apply2Rst.RecordState = pRecordState;
+                Apply3Rst.RecordState = pRecordState;
+                Apply4Rst.RecordState = pRecordState;
+                Apply5Rst.RecordState = pRecordState;
+                Apply6Rst.RecordState = pRecordState;
 
             } else {
                 Apply1Rst.RowID = 0;
@@ -3087,31 +3223,32 @@ namespace RollsMary.Marketing.ViewModel {
                 Apply6Rst.RowID = 0;
                 Apply6Rst.wRefRID = 0;
 
-                Apply1Rst.RecordState = "I";
-                Apply2Rst.RecordState = "I";
-                Apply3Rst.RecordState = "I";
-                Apply4Rst.RecordState = "I";
-                Apply5Rst.RecordState = "I";
-                Apply6Rst.RecordState = "I";
+                Apply1Rst.RecordState = pRecordState;
+                Apply2Rst.RecordState = pRecordState;
+                Apply3Rst.RecordState = pRecordState;
+                Apply4Rst.RecordState = pRecordState;
+                Apply5Rst.RecordState = pRecordState;
+                Apply6Rst.RecordState = pRecordState;
 
                 (from p in GetEAgentMDOtherInfoLst_Operate
-                 select p).ToList().ForEach(x => x.RecordState = "I");
+                 select p).ToList().ForEach(x => x.RecordState = pRecordState);
 
                 (from p in GetEAgentMDOtherInfoLst_OtherRolling
-                 select p).ToList().ForEach(x => x.RecordState = "I");
+                 select p).ToList().ForEach(x => x.RecordState = pRecordState);
 
                 (from p in GetEAgentMDOtherInfoLst_OtherCasino
-                 select p).ToList().ForEach(x => x.RecordState = "I");
+                 select p).ToList().ForEach(x => x.RecordState = pRecordState);
 
                 (from p in GetEAgentMDOtherInfoLst_CasinoCredit
-                 select p).ToList().ForEach(x => x.RecordState = "I");
+                 select p).ToList().ForEach(x => x.RecordState = pRecordState);
 
                 (from p in GetEAgentMDOtherInfoLst_MeetHistory
-                 select p).ToList().ForEach(x => x.RecordState = "I");
+                 select p).ToList().ForEach(x => x.RecordState = pRecordState);
 
                 (from p in GetEAgentMDOtherInfoLst_Desc
-                 select p).ToList().ForEach(x => x.RecordState = "I");
+                 select p).ToList().ForEach(x => x.RecordState = pRecordState);
 
+                UcMDPhotoVM.NewPhoto = true;
             }
 
             Apply1Rst.wDetailValue = Apply1;
@@ -3128,84 +3265,104 @@ namespace RollsMary.Marketing.ViewModel {
             this.GetEAgentMDOtherInfoLst.Add(Apply5Rst);
             this.GetEAgentMDOtherInfoLst.Add(Apply6Rst);
 
+            this.GetEAgentMDOtherInfoLst.AddRange(GetEAgentMDOtherInfoLst_Operate.GetChange());
+            this.GetEAgentMDOtherInfoLst.AddRange(GetEAgentMDOtherInfoLst_OtherRolling.GetChange());
+            this.GetEAgentMDOtherInfoLst.AddRange(GetEAgentMDOtherInfoLst_OtherCasino.GetChange());
+            this.GetEAgentMDOtherInfoLst.AddRange(GetEAgentMDOtherInfoLst_CasinoCredit.GetChange());
+            this.GetEAgentMDOtherInfoLst.AddRange(GetEAgentMDOtherInfoLst_MeetHistory.GetChange());
+            this.GetEAgentMDOtherInfoLst.AddRange(GetEAgentMDOtherInfoLst_Desc.GetChange());
 
 
-            if (GetEAgentMDOtherInfoLst_Operate.Count() > 0) {
-                foreach (var item in GetEAgentMDOtherInfoLst_Operate.Where(x => x.RecordState != "N")) {
-                    if (ParamIn.bActionType == ActionType.INSERT) {
-                        item.wRefRID = 0;
-                        item.RowID = 0;
+            //if (GetEAgentMDOtherInfoLst_Operate.Count() > 0) {
+            //    foreach (var item in GetEAgentMDOtherInfoLst_Operate.Where(x => x.RecordState != "N")) {
+            //        if (ParamIn.bActionType == ActionType.INSERT) {
+            //            item.wRefRID = 0;
+            //            item.RowID = 0;
 
-                    }
-                    this.GetEAgentMDOtherInfoLst.Add(item);
-                }
-            }
+            //        }
+            //        this.GetEAgentMDOtherInfoLst.Add(item);
+            //    }
+            //}
 
-            if (GetEAgentMDOtherInfoLst_OtherRolling.Count > 0) {
-                foreach (var item in GetEAgentMDOtherInfoLst_OtherRolling.Where(x => x.RecordState != "N")) {
-                    if (ParamIn.bActionType == ActionType.INSERT) {
-                        item.wRefRID = 0;
-                        item.RowID = 0;
-                    }
-                    this.GetEAgentMDOtherInfoLst.Add(item);
-                }
-            }
+            //if (GetEAgentMDOtherInfoLst_OtherRolling.Count > 0) {
+            //    foreach (var item in GetEAgentMDOtherInfoLst_OtherRolling.Where(x => x.RecordState != "N")) {
+            //        if (ParamIn.bActionType == ActionType.INSERT) {
+            //            item.wRefRID = 0;
+            //            item.RowID = 0;
+            //        }
+            //        this.GetEAgentMDOtherInfoLst.Add(item);
+            //    }
+            //}
 
-            if (GetEAgentMDOtherInfoLst_OtherCasino.Count > 0) {
-                foreach (var item in GetEAgentMDOtherInfoLst_OtherCasino.Where(x => x.RecordState != "N")) {
-                    if (ParamIn.bActionType == ActionType.INSERT) {
-                        item.wRefRID = 0;
-                        item.RowID = 0;
-                    }
-                    this.GetEAgentMDOtherInfoLst.Add(item);
-                }
-            }
+            //if (GetEAgentMDOtherInfoLst_OtherCasino.Count > 0) {
+            //    foreach (var item in GetEAgentMDOtherInfoLst_OtherCasino.Where(x => x.RecordState != "N")) {
+            //        if (ParamIn.bActionType == ActionType.INSERT) {
+            //            item.wRefRID = 0;
+            //            item.RowID = 0;
+            //        }
+            //        this.GetEAgentMDOtherInfoLst.Add(item);
+            //    }
+            //}
 
-            if (GetEAgentMDOtherInfoLst_CasinoCredit.Count > 0) {
-                foreach (var item in GetEAgentMDOtherInfoLst_CasinoCredit.Where(x => x.RecordState != "N")) {
-                    if (ParamIn.bActionType == ActionType.INSERT) {
-                        item.wRefRID = 0;
-                        item.RowID = 0;
-                    }
-                    this.GetEAgentMDOtherInfoLst.Add(item);
-                }
-            }
+            //if (GetEAgentMDOtherInfoLst_CasinoCredit.Count > 0) {
+            //    foreach (var item in GetEAgentMDOtherInfoLst_CasinoCredit.Where(x => x.RecordState != "N")) {
+            //        if (ParamIn.bActionType == ActionType.INSERT) {
+            //            item.wRefRID = 0;
+            //            item.RowID = 0;
+            //        }
+            //        this.GetEAgentMDOtherInfoLst.Add(item);
+            //    }
+            //}
 
-            if (GetEAgentMDOtherInfoLst_MeetHistory.Count > 0) {
-                foreach (var item in GetEAgentMDOtherInfoLst_MeetHistory.Where(x => x.RecordState != "N")) {
-                    if (ParamIn.bActionType == ActionType.INSERT) {
-                        item.wRefRID = 0;
-                        item.RowID = 0;
-                    }
-                    this.GetEAgentMDOtherInfoLst.Add(item);
-                }
-            }
+            //if (GetEAgentMDOtherInfoLst_MeetHistory.Count > 0) {
+            //    foreach (var item in GetEAgentMDOtherInfoLst_MeetHistory.Where(x => x.RecordState != "N")) {
+            //        if (ParamIn.bActionType == ActionType.INSERT) {
+            //            item.wRefRID = 0;
+            //            item.RowID = 0;
+            //        }
+            //        this.GetEAgentMDOtherInfoLst.Add(item);
+            //    }
+            //}
 
-            if (GetEAgentMDOtherInfoLst_Desc.Count > 0) {
-                foreach (var item in GetEAgentMDOtherInfoLst_Desc.Where(x => x.RecordState != "N")) {
-                    if (ParamIn.bActionType == ActionType.INSERT) {
-                        item.wRefRID = 0;
-                        item.RowID = 0;
-                    }
-                    this.GetEAgentMDOtherInfoLst.Add(item);
-                }
-            }
+            //if (GetEAgentMDOtherInfoLst_Desc.Count > 0) {
+            //    foreach (var item in GetEAgentMDOtherInfoLst_Desc.Where(x => x.RecordState != "N")) {
+            //        if (ParamIn.bActionType == ActionType.INSERT) {
+            //            item.wRefRID = 0;
+            //            item.RowID = 0;
+            //        }
+            //        this.GetEAgentMDOtherInfoLst.Add(item);
+            //    }
+            //}
 
         }
 
+        public override void Run_DelCommand() {
+            SaveData(ActionType.DELETE);
 
+            base.Run_DelCommand();
+        }
 
         public override void Run_SaveCommand() {
-
+            _ActionType = ParamIn.bActionType == ActionType.INSERT ? 'I' : 'U';
             //  SaveMDAgentFollowMovement();
-            SaveData();
+            SaveData(ParamIn.bActionType);
             base.Run_SaveCommand();
         }
 
-        private async void SaveData() {
+        private async void SaveData(ActionType pActionType) {
 
             try {
-                GetUpdateTelLst();
+                string _RecordState = "N";
+                if (pActionType == ActionType.INSERT)
+                    _RecordState = "I";
+                else if (pActionType == ActionType.UPDATE)
+                    _RecordState = "U";
+                else if (pActionType == ActionType.DELETE)
+                    _RecordState = "D";
+
+
+                GetUpdateTelLst(_RecordState);
+                GetUpdateOtherList(_RecordState);
 
                 List<eAgentMDModel> _MDLst = new List<eAgentMDModel>();
                 List<GetEAgentMDInfoResult> _MDInfoLst = new List<GetEAgentMDInfoResult>();
@@ -3215,16 +3372,16 @@ namespace RollsMary.Marketing.ViewModel {
 
                 long _auth = 0;
                 if (IsApprove)
-                    _auth = LoginInfo.wUserRid ?? 0;
-                else if (ParamIn.bActionType == ActionType.INSERT)
+                    _auth = UpdateUserRid ?? 0;
+                else if (pActionType == ActionType.INSERT)
                     _auth = 0;
                 else
                     _auth = curAuth;
 
                 eAgentMDModel _md = new eAgentMDModel() {
-                    RowID = ParamIn.bActionType == ActionType.INSERT ? 0 : curRefID,
-                    wRefNo = ParamIn.bActionType == ActionType.INSERT ? "" : curRefNo,
-                    wAgentCodeIn = this.UcAgentVM.wAgentCodeIn,
+                    RowID = pActionType == ActionType.INSERT ? 0 : curRefID,
+                    wRefNo = pActionType == ActionType.INSERT ? "" : curRefNo,
+                    wAgentCodeIn = string.IsNullOrEmpty(this.UcAgentVM.wAgentCodeIn) ? "" : this.UcAgentVM.wAgentCodeIn,
                     wDeptRid = UcTeamMemberVM.SelectedTeam.wDeptRID,
                     wTeamRid = UcTeamMemberVM.SelectedTeam.RowID,
                     wFollowBy = UcTeamMemberVM.SelectedTeamMember.wUsrRID ?? 0,
@@ -3234,17 +3391,17 @@ namespace RollsMary.Marketing.ViewModel {
                     wEditCount = curEditCount,
                     wFollowDt = UcFollowDateVM.wDateTime ?? DateTime.Now,
                     wStatus = IsApprove ? 'C' : 'P',
-                    wUpdBy = LoginInfo.wUserRid ?? 0,
+                    wUpdBy = UpdateUserRid ?? 0,
                     wUpdDt = DateTime.Now,
                     wIDNo = GetEAgentMDInfoRst.wIDNo,
-                    RecordState = ParamIn.bActionType == ActionType.INSERT ? "I" : "U"
+                    RecordState = _RecordState
 
 
                 };
 
                 _MDLst.Add(_md);
 
-                if (ParamIn.bActionType == ActionType.INSERT) {
+                if (pActionType == ActionType.INSERT) {
                     GetEAgentMDInfoRst.RowID = 0;
                     GetEAgentMDInfoRst.wRefRID = 0;
 
@@ -3252,8 +3409,8 @@ namespace RollsMary.Marketing.ViewModel {
                     GetEAgentMDCompInfoRst.wRefRID = 0;
 
                 }
-                GetEAgentMDCompInfoRst.RecordState = ParamIn.bActionType == ActionType.INSERT ? "I" : "U";
-                GetEAgentMDInfoRst.RecordState = ParamIn.bActionType == ActionType.INSERT ? "I" : "U";
+                GetEAgentMDCompInfoRst.RecordState = _RecordState;
+                GetEAgentMDInfoRst.RecordState = _RecordState;
 
 
                 _MDInfoLst.Add(GetEAgentMDInfoRst);
@@ -3268,8 +3425,8 @@ namespace RollsMary.Marketing.ViewModel {
                     pCompData = _CompLst.ToArray(),
                     pOtherData = GetEAgentMDOtherInfoLst.ToArray(),
                     pTelData = GetAgentMDTelLst.ToArray(),
-                    pUpdBy = LoginInfo.wUserRid ?? 0,
-                    bActionType = ParamIn.bActionType == ActionType.INSERT ? 'I' : 'U',
+                    pUpdBy = UpdateUserRid ?? 0,
+                    bActionType = Convert.ToChar(_RecordState),
                     bMainCompNo = LoginInfo.wCompNo
                 };
 
@@ -3277,11 +3434,12 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_rp != null) {
                     if (_rp.msg == "OK") {
 
-                        if (UcMDPhotoVM.NewPhoto == true) {
+                        if (UcMDPhotoVM.NewPhoto == true && UcMDPhotoVM.wBytePhoto != null) {
                             UcMDPhotoVM.wCategory = FileCategory.AgentMD.ToString();
                             UcMDPhotoVM.wRefTable = "eAgentMD";
-                            UcMDPhotoVM.SaveFile(_rp.wResult.RowID.ToString(), LoginInfo.wUserRid);
+                            UcMDPhotoVM.SaveFile(_rp.wResult.RowID.ToString(), UpdateUserRid);
                         }
+                        DeleteAgentMDOtherInfoLst.Clear();
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                         Run_CloseCommand(PopupResultType.Success);
                     } else {
@@ -3308,7 +3466,7 @@ namespace RollsMary.Marketing.ViewModel {
         private void ExcelReport() {
 
             string strExtend = string.Format("pReport={0}&pRefNo={1}&pIsPDF={2}&pUsrID={3}",
-                                             "MDAGENTINFO", curRefNo, "N", LoginInfo.wUserId);
+                                             "MDAGENTINFO", curRefNo, "N", UpdateUserRid);
 
             Call_ExcelExport(strExtend, base.FunctionCd);
         }
@@ -3495,6 +3653,33 @@ namespace RollsMary.Marketing.ViewModel {
 
             if (pFunctionCd == ViewModelCode.POPUPUPLOADFILE.ToString() && pRtnType == PopupResultType.Success) {
                 Load_AgentMDDoc();
+            }
+        }
+
+        public async void SetLinkAgentMD(string pTryRun) {
+            var _rp = await _repository.SetLinkEAgentMDAsync(new SetLinkEAgentMDRt {
+                AgentCodeIn = __ucAgentVM.wAgentCodeIn,
+                IDNo = GetEAgentMDInfoRst.wIDNo,
+                TryRun = pTryRun,
+                bMainCompNo = LoginInfo.wCompMainNo
+            });
+
+            if (pTryRun == "N") {
+                if (_rp.msg == "OK") {
+                    var _agentCodeIn = __ucAgentVM.wAgentCodeIn;
+
+                    UcAgentVM.wAgentCodeIn = "";
+
+                    UcAgentVM.wAgentCodeIn = _agentCodeIn;
+
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                } else {
+                    ShowMessage(DialogType.Error, _rp.msg);
+                }
+            } else {
+                if (_rp.msg == "OK") {
+                    ShowMessage(DialogType.Information, Lang.msgAgentMDHasReportWithSameIDNo);
+                }
             }
         }
 

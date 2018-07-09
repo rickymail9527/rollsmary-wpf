@@ -1411,6 +1411,23 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+        public SetLinkEAgentMDRp SetLinkEAgentMD(SetLinkEAgentMDRt pRt) {
+            SetLinkEAgentMDRp _rtn = new SetLinkEAgentMDRp();
+            int? _ErrCode = 0;
+            string _msg = string.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+
+                _rtn.wResult = _info.SetLinkEAgentMD(pRt, ref _ErrCode, ref _msg);
+                _rtn.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rtn.ErrCode = _ErrCode;
+
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+                _rtn.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rtn;
+        }
 
         public GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatio(GetMD_AgentDataAnalysis_V2Rt rt) {
             GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp _rp = new GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp();

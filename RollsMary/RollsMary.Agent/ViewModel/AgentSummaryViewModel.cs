@@ -2066,7 +2066,7 @@ namespace RollsMary.Agent.ViewModel {
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
 
             if (pFunctionCd == ViewModelCode.AGENTDTL.ToString() && pRtnType == PopupResultType.Success) {
-                Load_AgentSummary();
+                Load_AgentSummary(base.UpdateUserRid);
                 Load_CreditControlLabel();
                 Load_Files();
             } else if (pFunctionCd == ViewModelCode.AGENTDTL.ToString() && pRtnType == PopupResultType.Cancel) {
@@ -2076,10 +2076,14 @@ namespace RollsMary.Agent.ViewModel {
             } else if (pFunctionCd == ViewModelCode.SETTLEINSTANT && pRtnType == PopupResultType.Success && IsShowPointsStatusDtl) {
                 LoadPointsStatus();
             } else if (pFunctionCd == ViewModelCode.AGENTEXT && pRtnType == PopupResultType.Success) {
-                Load_AgentSummary();
+                Load_AgentSummary(base.UpdateUserRid);
                 Load_CreditControlLabel();
             } else if (pFunctionCd == ViewModelCode.AGENTIDENTITYLST.ToString()) {
                 Load_AgentIdentity();
+            } else if (pFunctionCd == ViewModelCode.CREDITDTL) {
+                if (IsShowCreditStatus_V2Dtl) {
+                    Load_AgentSummary_CreditInfo_V3();
+                }
             }
         }
 
@@ -2149,7 +2153,7 @@ namespace RollsMary.Agent.ViewModel {
 
         public override void Run_SearchCommand() {
             ShowLst = null;
-            Load_AgentSummary();
+            Load_AgentSummary(base.UpdateUserRid);
             Load_CreditControlLabel();
             Load_AgentRemark();
             ReloadShowLst();
@@ -2222,30 +2226,11 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        public async void Load_AgentSummary() {
+        public async void Load_AgentSummary(long? pUpdateUserRid) {
             try {
-                //Async Load before Await.....
-                Load_AgentTypeRatio(GetAgentSummaryRt.pAgentCodeIn);
-                //Load_AgentSummary_FollowGrp(GetAgentSummaryRt.pAgentCodeIn);
-                LoadAgentFollow(GetAgentSummaryRt.pAgentCodeIn);
-                //LoadAgentFollowDtl(GetAgentSummaryRt.pAgentCodeIn);
-                //SetAgentFollowVM();               
-                UcAgentLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
-                UcAgentCreditLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
-
-                UcAgentLabel_MDRecoverVM.wType = "AGENTSUMMARY_MD";
-                UcAgentLabel_MDRecoverVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
-
-                Load_AgentRemark();
-                PopUpAgentRemark(GetAgentSummaryRt.pAgentCodeIn);
-
-                Load_AgentIdentity();
-                LoadIVRStatus(GetAgentSummaryRt.pAgentCodeIn);
-                //------------------------------------------------------------------------
-
                 this.IsBusy = true;
                 //Get agent general info
-
+                GetAgentSummaryRt.bUsrId = pUpdateUserRid.ToString();
                 var _Task_agentSummaryRp = __repository.GetAgentSummary(GetAgentSummaryRt);
                 var _Task_agentAuthRp = __repository.GetAgentAuthByCodeIn(new GetAgentAuthByCodeInRt() {
                     pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn,
@@ -2267,6 +2252,25 @@ namespace RollsMary.Agent.ViewModel {
 
                 if (_agentSummaryRp.msg == "OK") {
                     GetAgentSummaryResult _rtn = _agentSummaryRp.wData;
+
+                    //Async Load before Await.....
+                    Load_AgentTypeRatio(GetAgentSummaryRt.pAgentCodeIn);
+                    //Load_AgentSummary_FollowGrp(GetAgentSummaryRt.pAgentCodeIn);
+                    LoadAgentFollow(GetAgentSummaryRt.pAgentCodeIn);
+                    //LoadAgentFollowDtl(GetAgentSummaryRt.pAgentCodeIn);
+                    //SetAgentFollowVM();
+                    UcAgentLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                    UcAgentCreditLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+
+					UcAgentLabel_MDRecoverVM.wType = "AGENTSUMMARY_MD";
+                	UcAgentLabel_MDRecoverVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+				
+                    Load_AgentRemark();
+                    PopUpAgentRemark(GetAgentSummaryRt.pAgentCodeIn);
+
+                    Load_AgentIdentity();
+                    LoadIVRStatus(GetAgentSummaryRt.pAgentCodeIn);
+                    //------------------------------------------------------------------------
 
                     if (_rtn != null) {
                         GetAgentSummaryRt.pAgentCodeIn = _rtn.wAgentCodeIn;
@@ -2293,6 +2297,32 @@ namespace RollsMary.Agent.ViewModel {
 
 
                         AgentAuthByCodeInDataList = new ObservableCollection<GetAgentSummary_AgentAuthResult>(_agentAuthRp.wLst.Where(q => q.wAuthIdentity != "ASSISTANT" && q.wAuthIdentity != "MARKETNG" && q.wAuthIdentity != "DIRECTOR").OrderByDescending(q => q.wAuthIdentity == "AUTH").ThenBy(q => q.wAuthIdentity));
+
+                        //turn AuCode To Lang
+                        foreach (var auth in AgentAuthByCodeInDataList) {
+                            auth.wRoomAuthDataList = new ObservableCollection<string>();
+                            if (!string.IsNullOrWhiteSpace(auth.wRoomAuTypeCode)) {
+                                string[] roomAuthList = auth.wRoomAuTypeCode.Split(',');
+                                foreach (var auCode in roomAuthList) {
+                                    auth.wRoomAuthDataList.Add(GetAuthLang(auCode));
+                                }
+                            }
+
+                            auth.wExpAuthDataList = new ObservableCollection<string>();
+                            if (!string.IsNullOrWhiteSpace(auth.wExpAuTypeCode)) {
+                                string _expAuthDataStr = string.Empty;
+                                string[] expAuthList = auth.wExpAuTypeCode.Split(',');
+                                foreach (var auCode in expAuthList) {
+                                    auth.wExpAuthDataList.Add(GetAuthLang(auCode));
+                                    _expAuthDataStr = _expAuthDataStr + (((Array.IndexOf(expAuthList, auCode) + 1) % 5 == 1) ? "‧ " : " ‧ ") + GetAuthLang(auCode);
+                                    if ((Array.IndexOf(expAuthList, auCode) + 1) / 5 > 0 && (Array.IndexOf(expAuthList, auCode) + 1) % 5 == 0) {
+                                        _expAuthDataStr = _expAuthDataStr + Environment.NewLine;
+                                    }
+                                }
+                                auth.wExpAuthDataStr = _expAuthDataStr;
+                            }
+
+                        }
 
                         //Update IVR User
                         List<GetAgentSummary_AgentAuthResult> _agentCodeInList = AgentAuthByCodeInDataList.ToList();
@@ -2400,10 +2430,54 @@ namespace RollsMary.Agent.ViewModel {
 
                     }
                 } else {
+                    ShowCRMTopBar = ShowCRMRightBar = ShowCRMTopBarV2 = ShowCRMRightBarV2 = false;
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _agentSummaryRp.msg);
                 }
             } finally {
                 this.IsBusy = false;
+            }
+        }
+
+        private string GetAuthLang(string code) {
+            switch (code) {
+                case "AU_COMM":
+                    return RollsMary.Share.Resources.Lang.wAuComm;
+                case "AU_STORE":
+                    return RollsMary.Share.Resources.Lang.wAuStore;
+                case "AU_IOU":
+                    return RollsMary.Share.Resources.Lang.wAuIOU;
+                case "AU_FREE_CAR":
+                    return RollsMary.Share.Resources.Lang.txtAu_Free_Car;
+                case "AU_CHARGED_CAR":
+                    return RollsMary.Share.Resources.Lang.txtAu_Charged_Car;
+                case "AU_PLACE_EXPENSE_CATE_F":
+                    return RollsMary.Share.Resources.Lang.txtAu_Place_Expense_Cate_F;
+                case "AU_SIGNTHE_BILL":
+                    return RollsMary.Share.Resources.Lang.txtAu_Signthe_Bill;
+                case "AU_ROOM":
+                    return RollsMary.Share.Resources.Lang.txtRoomNo;
+                case "AU_BOAT":
+                    return RollsMary.Share.Resources.Lang.txtAu_Boat;
+                case "AU_TICKET":
+                    return RollsMary.Share.Resources.Lang.AirTic;
+                case "AU_FLIGHT":
+                    return RollsMary.Share.Resources.Lang.wHelicopter;
+                case "AU_SHOW_TICKET":
+                    return RollsMary.Share.Resources.Lang.ShowTic;
+                case "AU_CHECKIN_BOOKING":
+                    return RollsMary.Share.Resources.Lang.typeCHECK_IN_SERVICE_Core;
+                case "AU_PRIVATE_PLANE_BOOKING":
+                    return RollsMary.Share.Resources.Lang.typePRIVATEPLANETICKET_Core;
+                case "AU_VISA":
+                    return RollsMary.Share.Resources.Lang.wIDType_VISA;
+                case "AU_SHOPPING":
+                    return RollsMary.Share.Resources.Lang.wAuShopping;
+                case "AU_YACHT":
+                    return RollsMary.Share.Resources.Lang.txtAu_Yacht;
+                case "AU_SUN_TRIP":
+                    return RollsMary.Share.Resources.Lang.txtAu_Sun_Trip;
+                default:
+                    return code;
             }
         }
 
@@ -3574,15 +3648,16 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         public async void AgentAuth_SelectionChanged(GetAgentSummary_AgentAuthResult obj) {
-
-            IsBusy = true;
-            UcAgentPhotoVM.wRefRID = obj.RowID;
-            UcAgentIDVM.wRefRID = obj.RowID;
-            UcAgentPassportVM.wRefRID = obj.RowID;
-            UcAgentApplicationVM.wRefRID = obj.RowID;
-            UcAgentSignatureVM.wRefRID = obj.RowID;
-            UcPhotoVM = UcAgentIDVM;
-            IsBusy = false;
+            if (obj != null) {
+                IsBusy = true;
+                UcAgentPhotoVM.wRefRID = obj.RowID;
+                UcAgentIDVM.wRefRID = obj.RowID;
+                UcAgentPassportVM.wRefRID = obj.RowID;
+                UcAgentApplicationVM.wRefRID = obj.RowID;
+                UcAgentSignatureVM.wRefRID = obj.RowID;
+                UcPhotoVM = UcAgentIDVM;
+                IsBusy = false;
+            }
         }
 
         public async void OnAgent_SelectionChanged() {

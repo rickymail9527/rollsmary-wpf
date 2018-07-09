@@ -427,39 +427,6 @@ namespace CRM.Wcf.Services {
         }
         #endregion
 
-        #region Passenger Details Common      
-
-        public GetPassengerDetailsByBookingId_ShareRp GetPassengerDetailsByBookingId(GetPassengerDetailsByBookingId_ShareRt pRt) {
-            GetPassengerDetailsByBookingId_ShareRp _rp = new GetPassengerDetailsByBookingId_ShareRp();
-            string _msg = String.Empty;
-            try {
-                var _info = new ShareInfo();
-                _rp.wLst = _info.GetPassengerDetailsByBookingId(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-
-        public GetPassengerDetailListByType_ShareRp GetPassengerDetailListByType(GetPassengerDetailListByType_ShareRt pRt) {
-            GetPassengerDetailListByType_ShareRp _rp = new GetPassengerDetailListByType_ShareRp();
-            string _msg = String.Empty;
-            try {
-                var _info = new ShareInfo();
-                _rp.wLst = _info.GetPassengerDetailListByType(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-        #endregion
-
         #region Uc Task Sheet 工作日誌
         public GetTaskSheetLst_Base_ShareRp GetTaskSheetLst_Base(GetTaskSheetLst_Base_ShareRt pRt) {
             GetTaskSheetLst_Base_ShareRp _rp = new GetTaskSheetLst_Base_ShareRp();

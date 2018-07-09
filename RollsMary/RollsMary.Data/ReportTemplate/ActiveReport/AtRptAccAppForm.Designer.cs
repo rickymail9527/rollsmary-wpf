@@ -111,7 +111,7 @@
             this.txtReferStaff = new DataDynamics.ActiveReports.TextBox();
             this.label14 = new DataDynamics.ActiveReports.Label();
             this.label15 = new DataDynamics.ActiveReports.Label();
-            this.txtExpAutoTransfer = new DataDynamics.ActiveReports.TextBox();
+            this.txtFollowStaff = new DataDynamics.ActiveReports.TextBox();
             this.label16 = new DataDynamics.ActiveReports.Label();
             this.label17 = new DataDynamics.ActiveReports.Label();
             this.label18 = new DataDynamics.ActiveReports.Label();
@@ -166,10 +166,10 @@
             this.label81 = new DataDynamics.ActiveReports.Label();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
-            this.label53 = new DataDynamics.ActiveReports.Label();
             this.SignData = new DataDynamics.ActiveReports.Picture();
-            this.label84 = new DataDynamics.ActiveReports.Label();
             this.label85 = new DataDynamics.ActiveReports.Label();
+            this.label53 = new DataDynamics.ActiveReports.Label();
+            this.label84 = new DataDynamics.ActiveReports.Label();
             this.label52 = new DataDynamics.ActiveReports.Label();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
             ((System.ComponentModel.ISupportInitialize)(this.txtAuthIdentity)).BeginInit();
@@ -256,7 +256,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtReferStaff)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label14)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label15)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtExpAutoTransfer)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtFollowStaff)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label16)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label17)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label18)).BeginInit();
@@ -309,10 +309,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtTelSMS_Exp)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label80)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label81)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label53)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.SignData)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label84)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label85)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label53)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label84)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label52)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
@@ -1179,7 +1179,7 @@
             this.txtReferStaff,
             this.label14,
             this.label15,
-            this.txtExpAutoTransfer,
+            this.txtFollowStaff,
             this.label16,
             this.label17,
             this.label18,
@@ -1449,9 +1449,8 @@
             this.label14.Left = 3.562002F;
             this.label14.Name = "label14";
             this.label14.Style = "font-family: PMingLiU; text-align: left; vertical-align: bottom";
-            this.label14.Text = "已接受消費自動轉賬 ：";
+            this.label14.Text = "跟進員工 ：";
             this.label14.Top = 2.274F;
-            this.label14.Visible = false;
             this.label14.Width = 1.645F;
             // 
             // label15
@@ -1465,16 +1464,15 @@
             this.label15.Top = 2.274F;
             this.label15.Width = 1.645F;
             // 
-            // txtExpAutoTransfer
+            // txtFollowStaff
             // 
-            this.txtExpAutoTransfer.Height = 0.2F;
-            this.txtExpAutoTransfer.Left = 5.207F;
-            this.txtExpAutoTransfer.Name = "txtExpAutoTransfer";
-            this.txtExpAutoTransfer.Style = "font-family: PMingLiU; vertical-align: bottom";
-            this.txtExpAutoTransfer.Text = null;
-            this.txtExpAutoTransfer.Top = 2.274F;
-            this.txtExpAutoTransfer.Visible = false;
-            this.txtExpAutoTransfer.Width = 1.918F;
+            this.txtFollowStaff.Height = 0.2F;
+            this.txtFollowStaff.Left = 5.207F;
+            this.txtFollowStaff.Name = "txtFollowStaff";
+            this.txtFollowStaff.Style = "font-family: PMingLiU; vertical-align: bottom";
+            this.txtFollowStaff.Text = null;
+            this.txtFollowStaff.Top = 2.274F;
+            this.txtFollowStaff.Width = 1.918F;
             // 
             // label16
             // 
@@ -2045,28 +2043,14 @@
             // groupHeader1
             // 
             this.groupHeader1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
-            this.label53,
             this.SignData,
-            this.label84,
             this.label85,
+            this.label53,
+            this.label84,
             this.label52});
-            this.groupHeader1.Height = 8.95775F;
+            this.groupHeader1.Height = 9.093167F;
             this.groupHeader1.KeepTogether = true;
             this.groupHeader1.Name = "groupHeader1";
-            // 
-            // label53
-            // 
-            this.label53.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label53.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label53.Height = 7.207F;
-            this.label53.HyperLink = null;
-            this.label53.Left = 0F;
-            this.label53.Name = "label53";
-            this.label53.Style = "font-family: PMingLiU; font-size: 6.75pt; font-weight: normal; text-align: left; " +
-    "vertical-align: top; ddo-char-set: 0";
-            this.label53.Text = resources.GetString("label53.Text");
-            this.label53.Top = 0.3F;
-            this.label53.Width = 7.125F;
             // 
             // SignData
             // 
@@ -2077,8 +2061,37 @@
             this.SignData.Name = "SignData";
             this.SignData.PictureAlignment = DataDynamics.ActiveReports.PictureAlignment.TopLeft;
             this.SignData.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.SignData.Top = 7.714F;
+            this.SignData.Top = 7.884F;
             this.SignData.Width = 7.122F;
+            // 
+            // label85
+            // 
+            this.label85.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label85.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label85.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label85.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label85.Height = 1.22F;
+            this.label85.HyperLink = null;
+            this.label85.Left = 0F;
+            this.label85.Name = "label85";
+            this.label85.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label85.Text = "";
+            this.label85.Top = 7.874001F;
+            this.label85.Width = 7.125F;
+            // 
+            // label53
+            // 
+            this.label53.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label53.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label53.Height = 7.367F;
+            this.label53.HyperLink = null;
+            this.label53.Left = 0F;
+            this.label53.Name = "label53";
+            this.label53.Style = "font-family: PMingLiU; font-size: 6.75pt; font-weight: normal; text-align: left; " +
+    "vertical-align: top; ddo-char-set: 0";
+            this.label53.Text = resources.GetString("label53.Text");
+            this.label53.Top = 0.3F;
+            this.label53.Width = 7.125F;
             // 
             // label84
             // 
@@ -2094,23 +2107,8 @@
             this.label84.Style = "background-color: #CDBA88; font-family: PMingLiU; font-size: 8pt; text-align: lef" +
     "t; vertical-align: middle";
             this.label84.Text = "申請人簽署式樣 Signature Sample";
-            this.label84.Top = 7.507F;
+            this.label84.Top = 7.667F;
             this.label84.Width = 7.125F;
-            // 
-            // label85
-            // 
-            this.label85.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label85.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label85.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label85.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label85.Height = 1.22F;
-            this.label85.HyperLink = null;
-            this.label85.Left = 0F;
-            this.label85.Name = "label85";
-            this.label85.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
-            this.label85.Text = "";
-            this.label85.Top = 7.714F;
-            this.label85.Width = 7.125F;
             // 
             // label52
             // 
@@ -2235,7 +2233,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtReferStaff)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label14)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label15)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtExpAutoTransfer)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtFollowStaff)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label16)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label17)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label18)).EndInit();
@@ -2288,10 +2286,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtTelSMS_Exp)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label80)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label81)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label53)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.SignData)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.label84)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label85)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label53)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label84)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label52)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
@@ -2359,7 +2357,7 @@
         private DataDynamics.ActiveReports.TextBox txtReferStaff;
         private DataDynamics.ActiveReports.Label label14;
         private DataDynamics.ActiveReports.Label label15;
-        private DataDynamics.ActiveReports.TextBox txtExpAutoTransfer;
+        private DataDynamics.ActiveReports.TextBox txtFollowStaff;
         private DataDynamics.ActiveReports.Label label16;
         private DataDynamics.ActiveReports.Label label17;
         private DataDynamics.ActiveReports.Label label18;

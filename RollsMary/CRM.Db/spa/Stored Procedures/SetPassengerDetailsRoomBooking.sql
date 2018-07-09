@@ -34,20 +34,13 @@ AS
         FROM    OPENXML (@sDocHandle, 'DataSet/SetPassengerDetailsResult', 1)                      
 	WITH (                      
     	RowID BIGINT ,                      
-    	wBookingRid BIGINT,                      
-    	wCheckInServiceBookingRid BIGINT,                      
-    	wAirTicketGroupBookingRid BIGINT,                      
-    	wAirTicketBookingRid BIGINT,                      
-    	wClientTicketNo VARCHAR(50),                      
-    	wAirlineId NVARCHAR(20),                      
+    	wBookingRid BIGINT,                   
+    	wClientTicketNo VARCHAR(50),               
     	wDepartFlightNo VARCHAR(10),                      
     	wTakeOffDt DATETIME2(7),                      
-    	wDestination NVARCHAR(200),                      
-    	wPrivatePlaneBookingId BIGINT,                      
-    	wClientBookingId BIGINT,     
+    	wDestination NVARCHAR(200),    
     	wRequesterAcc BIGINT,                      
-    	wPersonRid BIGINT,                      
-    	wPersonTravelDocRid BIGINT,   
+    	wPersonRid BIGINT,  
     	wRemark NVARCHAR(500),                      
     	wStatus VARCHAR(10),                   
     	wCrtBy BIGINT,                      
@@ -55,8 +48,6 @@ AS
     	wUpdDt DATETIME2,                          
     	wUpdBy BIGINT,
 		wType VARCHAR(10),
-		wIsValidDateLessThanSixMnth CHAR(1),
-		wRefRid BIGINT,
 		wRoomBookingRid BIGINT,
 		wCasinoCardRid BIGINT,
 		wApplicationType VARCHAR(10),
@@ -96,19 +87,12 @@ AS
                     INSERT  INTO dbo.[ePassengerDetails]
                             ( [RowID] ,
                               [wBookingRid] ,
-                              [wCheckInServiceBookingRid] ,
-                              [wAirTicketGroupBookingRid] ,
-                              [wAirTicketBookingRid] ,
                               [wClientTicketNo] ,
-                              [wAirlineId] ,
                               [wDepartFlightNo] ,
                               [wTakeOffDt] ,
                               [wDestination] ,
-                              [wPrivatePlaneBookingId] ,
-                              [wClientBookingId] ,
                               [wRequesterAcc] ,
                               [wPersonRid] ,
-                              [wPersonTravelDocRid] ,
                               [wRemark] ,
                               [wStatus] ,
                               [wCrtBy] ,
@@ -116,8 +100,6 @@ AS
                               [wUpdDt] ,
                               [wUpdBy] ,
                               [wType] ,
-                              [wIsValidDateLessThanSixMnth] ,
-                              [wRefRid] ,
                               [wRoomBookingRid] ,
                               [wCasinoCardRid] ,
                               [wApplicationType] ,
@@ -128,19 +110,12 @@ AS
                             )
                             SELECT  s.RowID ,
                                     s.wBookingRid ,
-                                    ISNULL(s.wCheckInServiceBookingRid, 0) ,
-                                    ISNULL(s.wAirTicketGroupBookingRid, 0) ,
-                                    ISNULL(s.wAirTicketBookingRid, 0) ,
                                     ISNULL(s.wClientTicketNo, '') ,
-                                    ISNULL(s.wAirlineId, '') ,
                                     ISNULL(s.wDepartFlightNo, '') ,
                                     s.wTakeOffDt ,
                                     ISNULL(s.wDestination, '') ,
-                                    ISNULL(s.wPrivatePlaneBookingId, 0) ,
-                                    ISNULL(s.wClientBookingId, 0) ,
                                     ISNULL(s.wRequesterAcc, 0) ,
                                     ISNULL(s.wPersonRid, 0) ,
-                                    ISNULL(s.wPersonTravelDocRid, 0) ,
                                     ISNULL(s.wRemark, '') ,
                                     ISNULL(s.wStatus, '') ,
                                     s.wCrtBy ,
@@ -148,8 +123,6 @@ AS
                                     dbo.fnUTC8Now() ,
                                     s.wUpdBy ,
                                     s.wType ,
-                                    s.wIsValidDateLessThanSixMnth ,
-                                    ISNULL(s.wRefRid, -1) ,
                                     s.wRoomBookingRid ,
                                     ( CASE WHEN s.wCasinoCardRid < 1 THEN -1
                                            ELSE s.wCasinoCardRid
@@ -193,12 +166,9 @@ AS
                         SET     [wClientTicketNo] = tmp.wClientTicketNo ,
                                 [wRequesterAcc] = tmp.wRequesterAcc ,
                                 [wPersonRid] = tmp.wPersonRid ,
-                                [wPersonTravelDocRid] = tmp.wPersonTravelDocRid ,
                                 [wRemark] = tmp.wRemark ,
                                 [wUpdDt] = dbo.fnUTC8Now() ,
                                 [wUpdBy] = CASE WHEN tmp.wUpdBy IS NOT NULL AND tmp.wUpdBy > 0 THEN tmp.wUpdBy ELSE pd.wUpdBy END ,
-                                [wIsValidDateLessThanSixMnth] = tmp.wIsValidDateLessThanSixMnth ,
-                                [wRefRid] = tmp.wRefRid ,
                                 [wCasinoCardRid] = tmp.wCasinoCardRid ,
                                 [wSeqNo] = tmp.wPassengerSeqNo ,
                                 [wPassengerBookingStatus] = tmp.wPassengerBookingStatus,
@@ -242,19 +212,12 @@ AS
                         INSERT  INTO dbo.[ePassengerDetails]
                                 ( [RowID] ,
                                   [wBookingRid] ,
-                                  [wCheckInServiceBookingRid] ,
-                                  [wAirTicketGroupBookingRid] ,
-                                  [wAirTicketBookingRid] ,
                                   [wClientTicketNo] ,
-                                  [wAirlineId] ,
                                   [wDepartFlightNo] ,
                                   [wTakeOffDt] ,
                                   [wDestination] ,
-                                  [wPrivatePlaneBookingId] ,
-                                  [wClientBookingId] ,
                                   [wRequesterAcc] ,
                                   [wPersonRid] ,
-                                  [wPersonTravelDocRid] ,
                                   [wRemark] ,
                                   [wStatus] ,
                                   [wCrtBy] ,
@@ -262,8 +225,6 @@ AS
                                   [wUpdDt] ,
                                   [wUpdBy] ,
                                   [wType] ,
-                                  [wIsValidDateLessThanSixMnth] ,
-                                  [wRefRid] ,
                                   [wRoomBookingRid] ,
                                   [wCasinoCardRid] ,
                                   [wApplicationType] ,
@@ -274,19 +235,12 @@ AS
                                 )
                                 SELECT  s.RowID ,
                                         s.wBookingRid ,
-                                        ISNULL(s.wCheckInServiceBookingRid, 0) ,
-                                        ISNULL(s.wAirTicketGroupBookingRid, 0) ,
-                                        ISNULL(s.wAirTicketBookingRid, 0) ,
                                         ISNULL(s.wClientTicketNo, '') ,
-                                        ISNULL(s.wAirlineId, '') ,
                                         ISNULL(s.wDepartFlightNo, '') ,
                                         s.wTakeOffDt ,
                                         ISNULL(s.wDestination, '') ,
-                                        ISNULL(s.wPrivatePlaneBookingId, 0) ,
-                                        ISNULL(s.wClientBookingId, 0) ,
                                         ISNULL(s.wRequesterAcc, 0) ,
                                         ISNULL(s.wPersonRid, 0) ,
-                                        ISNULL(s.wPersonTravelDocRid, 0) ,
                                         ISNULL(s.wRemark, '') ,
                                         ISNULL(s.wStatus, '') ,
                                         s.wCrtBy ,
@@ -294,8 +248,6 @@ AS
                                         dbo.fnUTC8Now() ,
                                         s.wUpdBy ,
                                         s.wType ,
-                                        s.wIsValidDateLessThanSixMnth ,
-                                        ISNULL(s.wRefRid, -1) ,
                                         s.wRoomBookingRid ,
                                         ( CASE WHEN s.wCasinoCardRid < 1 THEN -1
                                                ELSE s.wCasinoCardRid
@@ -322,6 +274,39 @@ AS
                                                                                     AND tmp.[RowID] > 0 
 
                         END
+
+            ----------------------------------------------------------------------------------------------------
+            -- UPDATE stg.eBookingMisc
+            ----------------------------------------------------------------------------------------------------
+            SELECT
+            	er.wBookingRid, l.wLangCd, 
+            	wItemCd = 'CUST_NAME', wValue = ISNULL(STUFF(
+            			(
+            				SELECT  ',' + CASE WHEN l.wLangCd = 'zh-TW' THEN p.wCName ELSE p.wEName END
+            				FROM    ePassengerDetails pd
+            				        INNER JOIN mPerson p ON pd.wPersonRid = p.RowID AND pd.wStatus = 'A'
+                                    INNER JOIN eBookingRoom r ON pd.wRoomBookingRid >0 AND pd.wRoomBookingRid = r.RowID
+            				WHERE   r.wBookingRid = er.wBookingRid
+            				ORDER BY pd.wUpdDt
+            				FOR XML PATH ('')
+            			), 1,1,''), '')
+            INTO #tmpStaging
+            FROM ePassengerDetails pdOut
+            CROSS JOIN (SELECT wLangCd = 'en-GB' UNION SELECT 'zh-TW') AS l
+            INNER JOIN #sDataSet_SetPassengerDetails tmp ON pdOut.RowID = tmp.RowID
+            INNER JOIN eBookingRoom er ON pdOut.wRoomBookingRid >0 AND pdOut.wRoomBookingRid = er.RowID
+            GROUP BY er.wBookingRid, l.wLangCd;
+            
+            DELETE bm
+            FROM [stg].[eBookingMisc] bm
+            INNER JOIN #tmpStaging tmp ON bm.wBookingRid = tmp.wBookingRid AND bm.wLangCd = tmp.wLangCd AND bm.wItemCd = tmp.wItemCd;
+            
+            INSERT INTO  [stg].[eBookingMisc] (wBookingRid, wLangCd, wItemCd, wValue)
+            SELECT wBookingRid, wLangCd, wItemCd, wValue
+            FROM #tmpStaging;
+            ----------------------------------------------------------------------------------------------------
+            -- END stg.eBookingMisc
+            ----------------------------------------------------------------------------------------------------
 	
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

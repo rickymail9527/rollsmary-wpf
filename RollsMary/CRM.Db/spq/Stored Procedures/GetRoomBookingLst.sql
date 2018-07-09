@@ -192,28 +192,28 @@ AS
                 br.wRoomSMSSent ,
                 br.wDisplayAgencyHotel ,
                 br.wUseAgencyAllotment ,
-                br.wCancelDebitDt ,
-                br.wCancelReasonCd ,
-                br.wCancelBy ,
-                br.wCancelDt ,
+                eb.wCancelDebitDt ,
+                eb.wCancelReasonCd ,
+                eb.wCancelBy ,
+                eb.wCancelDt ,
                 br.wStatus ,
                 br.wSeqNo ,
-                wReqCounterRid = ISNULL(eb.wReqCounterRid, br.wReqCounterRid) ,
-                wAsstBooker = ISNULL(eb.wAsstBooker, br.wAsstBooker) ,
-                wAssBookerTel = ISNULL(eb.wAssBookerTel, br.wAssBookerTel) ,
-                wReqDepartment = ISNULL(eb.wReqDepartment, br.wReqDepartment) ,
-                wReqUserRid = ISNULL(eb.wReqUserRid, br.wReqUserRid) ,
-                wApprovalAgentCodeIn = ISNULL(eb.wApprovalAgentCodeIn, br.wApprovalAgentCodeIn) ,
-                wOtherReason = ISNULL(eb.wOtherReason, br.wOtherReason) ,
-                wAsstBookerEmail = ISNULL(eb.wAsstBookerEmail, br.wAsstBookerEmail) ,
-                wDeptFollwedCd = ISNULL(eb.wDeptFollwedCd, br.wDeptFollwedCd) ,
-                wStaffFollwedRid = ISNULL(eb.wStaffFollwedRid, br.wStaffFollwedRid),
-                wStaffTelephone = ISNULL(eb.wStaffTelephone, br.wStaffTelephone) ,
-                wOwnerAuthTelephone = ISNULL(eb.wOwnerAuthTelephone, br.wOwnerAuthTelephone) ,
-                wDebitCounterRid = ISNULL(eb.wDebitCounterRid, br.wDebitCounterRid) ,
-                br.wTravelPkgRid ,
-                br.wUseTravelPkg,
-                br.wEventCodeRid ,
+                eb.wReqCounterRid ,
+                eb.wAsstBooker ,
+                eb.wAssBookerTel ,
+                eb.wReqDepartment ,
+                eb.wReqUserRid ,
+                eb.wApprovalAgentCodeIn ,
+                eb.wOtherReason ,
+                eb.wAsstBookerEmail ,
+                eb.wDeptFollwedCd ,
+                eb.wStaffFollwedRid,
+                eb.wStaffTelephone ,
+                eb.wOwnerAuthTelephone ,
+                eb.wDebitCounterRid ,
+                wTravelPkgRid =eb.wTravePkgRid,
+                eb.wUseTravelPkg,
+                eb.wEventCodeRid ,
                 br.wBookingStatus ,
                 br.wUnqualifiedRid,
                 eb.wDebitAgentCodeIn,
@@ -226,20 +226,7 @@ AS
             WHERE br.wStatus = 'A'
                 AND ( @vBookingStatusCount = 0 OR vs.SelectionItem IS NOT NULL)
                 AND ( @pRoomBookingRID IS NULL  OR br.RowID = @pRoomBookingRID )
-                AND ( @pTravelPkgRid IS NULL OR br.wTravelPkgRid = @pTravelPkgRid )
-        ),
-        tPassengerResult AS (
-            SELECT
-                rpd.wRoomBookingRid,
-                wPassengerNames = STUFF(
-                    (SELECT CONCAT(',', CASE WHEN @pLangCd = 'en-gb' THEN p.wEName ELSE p.wCName END)
-                    FROM dbo.ePassengerDetails AS spd 
-                    INNER JOIN dbo.mPerson AS p ON p.RowID = spd.wPersonRid
-                    WHERE spd.wRoomBookingRid = rpd.wRoomBookingRid AND spd.wStatus = 'A'
-                    FOR XML PATH('')) , 1, 1, N'')
-            FROM dbo.ePassengerDetails AS rpd
-            WHERE rpd.wRoomBookingRid > 0 AND rpd.wStatus = 'A'
-            GROUP BY rpd.wRoomBookingRid
+                AND ( @pTravelPkgRid IS NULL OR eb.wTravePkgRid = @pTravelPkgRid )
         ),
         tResult AS (
             SELECT
@@ -255,7 +242,7 @@ AS
                 br.[GUID] ,
                 wBookingSeqNo = br.wSeqNo ,
                 br.wRequestRid ,
-                wClient = pd.wPassengerNames ,
+                wClient = bm.wValue,
                 br.wHotelRid ,
                 br.wHotelRoomRid ,
                 br.wTravelAgencyRid ,
@@ -360,7 +347,7 @@ AS
             LEFT JOIN cteRollingAmt r ON r.wAgentCodeIn = br.wReqAgentCodeIn
             LEFT JOIN cteLastRollingAmt lr ON lr.wAgentCodeIn = br.wReqAgentCodeIn
             LEFT JOIN cteHotelChange chc ON chc.wRoomBookingRid = br.RowID
-            LEFT JOIN tPassengerResult AS pd ON pd.wRoomBookingRid = br.RowID
+            LEFT JOIN stg.eBookingMisc bm ON bm.wBookingRid = br.wBookingRid AND bm.wLangCd = @pLangCd AND bm.wItemCd = 'CUST_NAME'
             LEFT JOIN @vData_DebitCounterRid v ON @vDebitCounterRidCount != 0 AND v.SelectionItem = br.wDebitCounterRid
             WHERE ( @pOrderNo IS NULL OR @pOrderNo = br.wOrderNo )
                 AND ((@pCheckOutDt IS NULL AND (

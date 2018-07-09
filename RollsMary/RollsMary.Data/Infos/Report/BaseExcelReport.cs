@@ -1,8 +1,8 @@
 ﻿using DataDynamics.ActiveReports.Document;
 using DataDynamics.ActiveReports.Export.Pdf;
 using GemBox.Spreadsheet;
-using Ghostscript.NET;
-using Ghostscript.NET.Rasterizer;
+//using Ghostscript.NET;
+//using Ghostscript.NET.Rasterizer;
 using iTextSharp.text.pdf;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
@@ -559,25 +559,25 @@ namespace RollsMary.Data.Infos.Report {
 
                 ms.Position = 0;
 
-                GhostscriptRasterizer rasterizer = new GhostscriptRasterizer();
+                //GhostscriptRasterizer rasterizer = new GhostscriptRasterizer();
 
 
                 List<Image> Images = new List<Image>();
 
-                // string dllFilePath = @"C:\Project\Rollsmary\rollsmary_Master\RollsMary\RollsMary.Core\bin\Debug\gsdll64.dll";
+                //// string dllFilePath = @"C:\Project\Rollsmary\rollsmary_Master\RollsMary\RollsMary.Core\bin\Debug\gsdll64.dll";
 
                 string dllFilePath = System.AppDomain.CurrentDomain.BaseDirectory + "\\Reference\\gsdll64.dll";
 
-                rasterizer.Open(ms, new GhostscriptVersionInfo(dllFilePath), true);
+                //rasterizer.Open(ms, new GhostscriptVersionInfo(dllFilePath), true);
 
-                for (int pageNumber = 1; pageNumber <= rasterizer.PageCount; pageNumber++) {
+                //for (int pageNumber = 1; pageNumber <= rasterizer.PageCount; pageNumber++) {
 
 
-                    Image img = rasterizer.GetPage(300, 300, pageNumber);
+                //    Image img = rasterizer.GetPage(300, 300, pageNumber);
 
-                    Images.Add(img);
+                //    Images.Add(img);
 
-                }
+                //}
 
                 _rtn = MergeImg(Images);
             }

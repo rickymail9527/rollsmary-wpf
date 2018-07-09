@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNet.SignalR;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 using RollsMary.SignalR.Constants;
 using RollsMary.SignalR.Helper;
 using RollsMary.SignalR.Hubs;
@@ -8,7 +10,6 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Diagnostics;
 using System.Linq;
-using System.Reflection;
 using System.Security.Permissions;
 
 namespace RollsMary.SignalR.Model {
@@ -157,11 +158,11 @@ namespace RollsMary.SignalR.Model {
 
         public void RebindDependency() {
             //the connection string to your database
-
             if (!CheckUserPermissions()) {
                 EventLog.WriteEntry("RollsMarySignalRService", "SignalR Check User Permissions Failed", EventLogEntryType.Error);
                 //return;  //first we need to check that the current user has the proper permissions, otherwise display the error
             }
+
             bool _sqlDependencyResult = false;
             while (!_sqlDependencyResult) {
                 try {
@@ -403,7 +404,30 @@ namespace RollsMary.SignalR.Model {
                                             _context.Clients.Group("IPAD_" + item).pushQuickTranRequest(_modelList.Where(x => x.wFromDeviceUID == item).FirstOrDefault(), "noLogin");
                                         }
                                     }
+                                } else if (__queryName == QueryName.CRM_AllotmentHotelDaily) {
+                                    var _message = string.Empty;
+                                    var _lst = _tbl.DataTableToList<CRM.AllotmentHotelDailyChangeModel>();
+
+                                    if (_lst?.Count > 0)
+                                        _message = JsonConvert.SerializeObject(_lst.Select(item => item.wDate).Distinct(), Formatting.None, new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd" });
+
+                                    if (!string.IsNullOrWhiteSpace(_message)) {
+                                        var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
+                                        _context.Clients.All.PushCRMDataChanged(__queryName, _message);
+                                    }
+                                } else if (__queryName == QueryName.CRM_DeptRespRoom) {
+                                    var _message = string.Empty;
+                                    var _lst = _tbl.DataTableToList<CRM.DeptRespRoomChangeModel>();
+
+                                    if (_lst?.Count(item => item != null) > 0)
+                                        _message = JsonConvert.SerializeObject(_lst.Where(item => item != null).Distinct(), Formatting.None, new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd" });
+
+                                    if (!string.IsNullOrWhiteSpace(_message)) {
+                                        var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
+                                        _context.Clients.All.PushCRMDataChanged(__queryName, _message);
+                                    }
                                 }
+
                                 DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);
                                 Func.SetLatestUpdateTime(__queryName, null, __connectionStr);
                                 LastValue = _latestUpdateTime;

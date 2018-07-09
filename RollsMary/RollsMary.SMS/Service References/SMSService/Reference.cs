@@ -1385,6 +1385,9 @@ namespace RollsMary.SMS.SMSService {
         private string pRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool pResendField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pResultField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1818,6 +1821,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((object.ReferenceEquals(this.pRemarkField, value) != true)) {
                     this.pRemarkField = value;
                     this.RaisePropertyChanged("pRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool pResend {
+            get {
+                return this.pResendField;
+            }
+            set {
+                if ((this.pResendField.Equals(value) != true)) {
+                    this.pResendField = value;
+                    this.RaisePropertyChanged("pResend");
                 }
             }
         }

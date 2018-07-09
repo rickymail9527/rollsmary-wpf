@@ -15,7 +15,7 @@ CREATE PROCEDURE [spq].[GetCheckInServiceLst]
       @pArrivalTimeToG15nG16 AS DATETIME2 ,
       @pOrderNo AS VARCHAR(20) ,
       @pVIPRoom AS CHAR(1) ,
-      @pPaymentMethod VARCHAR(4) ,
+      @pPaymentMethod VARCHAR(30) ,
       @pBookingStatusXML XML ,
       @pSort VARCHAR(200) ,
       @pPageSize INT ,
@@ -138,7 +138,7 @@ AS
                                 END AS wStaffFollwedRidByCName ,
                                 rqAgent.wAgentCode_Display AS wReqAgentCode_Display ,
                                 eb.wAsstBooker ,
-                                dbo.fnGetPersonNamesByBookingRid(eb.RowID, @pLangCd) AS wClient ,
+                                wClient = bm.wValue,
                                 eb.wDepositAmt ,
                                 ta.wName AS wTravelAgencyRidByName ,
                                 CASE WHEN @pLangCd = 'en-gb' THEN daAgent.wEName
@@ -163,6 +163,7 @@ AS
                                 LEFT JOIN dbo.mServiceCounter msc ON msc.RowID = eb.wReqCounterRid
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] rqAgent ON rqAgent.wAgentCodeIn = eb.wReqAgentCodeIn
                                 LEFT JOIN dbo.mTravelAgency ta ON ta.RowID = ecis.wSupplier
+                                LEFT JOIN stg.eBookingMisc bm ON bm.wBookingRid = ecis.wBookingRid AND bm.wLangCd = @pLangCd AND bm.wItemCd = 'CUST_NAME'
                                 LEFT JOIN @vData_DebitCounterRid v ON v.SelectionItem = eb.wDebitCounterRid
                                 LEFT JOIN @vData_BookingStatus vs ON vs.SelectionItem = ecis.wBookingStatus
 						  LEFT JOIN dbo.mEventCode mec ON mec.RowID = eb.wEventCodeRid
@@ -225,6 +226,7 @@ AS
                     CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wRefNo
                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-		FETCH NEXT @pPageSize ROWS ONLY;
+		FETCH NEXT @pPageSize ROWS ONLY
+        OPTION(RECOMPILE);
                       
     END;

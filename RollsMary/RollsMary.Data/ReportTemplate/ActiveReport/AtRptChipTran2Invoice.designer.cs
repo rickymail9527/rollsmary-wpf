@@ -45,20 +45,17 @@
             this.reportInfo2 = new DataDynamics.ActiveReports.ReportInfo();
             this.tbType = new DataDynamics.ActiveReports.Label();
             this.pSearchType = new DataDynamics.ActiveReports.TextBox();
-            this.hUpdBy = new DataDynamics.ActiveReports.Label();
             this.hDeposit = new DataDynamics.ActiveReports.Label();
             this.pAgent = new DataDynamics.ActiveReports.TextBox();
             this.tbAgent = new DataDynamics.ActiveReports.TextBox();
             this.hBalance = new DataDynamics.ActiveReports.Label();
             this.crossSectionLine1 = new DataDynamics.ActiveReports.CrossSectionLine();
             this.crossSectionLine2 = new DataDynamics.ActiveReports.CrossSectionLine();
-            this.crossSectionLine3 = new DataDynamics.ActiveReports.CrossSectionLine();
             this.crossSectionLine4 = new DataDynamics.ActiveReports.CrossSectionLine();
             this.crossSectionLine5 = new DataDynamics.ActiveReports.CrossSectionLine();
             this.crossSectionLine6 = new DataDynamics.ActiveReports.CrossSectionLine();
             this.crossSectionLine7 = new DataDynamics.ActiveReports.CrossSectionLine();
             this.crossSectionLine8 = new DataDynamics.ActiveReports.CrossSectionLine();
-            this.crossSectionLine9 = new DataDynamics.ActiveReports.CrossSectionLine();
             this.textBox2 = new DataDynamics.ActiveReports.TextBox();
             this.tbCurrCode = new DataDynamics.ActiveReports.Label();
             this.textBox3 = new DataDynamics.ActiveReports.TextBox();
@@ -78,7 +75,6 @@
             this.line3 = new DataDynamics.ActiveReports.Line();
             this.wBalAmt = new DataDynamics.ActiveReports.TextBox();
             this.wCRAmt = new DataDynamics.ActiveReports.TextBox();
-            this.wUpUserName = new DataDynamics.ActiveReports.TextBox();
             this.wDepositor = new DataDynamics.ActiveReports.TextBox();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
@@ -103,7 +99,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.reportInfo2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pSearchType)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hUpdBy)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.hDeposit)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pAgent)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbAgent)).BeginInit();
@@ -122,7 +117,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.wCSAmt)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wBalAmt)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCRAmt)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wUpUserName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wDepositor)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbChipTotal)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pSumValue)).BeginInit();
@@ -147,20 +141,17 @@
             this.reportInfo2,
             this.tbType,
             this.pSearchType,
-            this.hUpdBy,
             this.hDeposit,
             this.pAgent,
             this.tbAgent,
             this.hBalance,
             this.crossSectionLine1,
             this.crossSectionLine2,
-            this.crossSectionLine3,
             this.crossSectionLine4,
             this.crossSectionLine5,
             this.crossSectionLine6,
             this.crossSectionLine7,
             this.crossSectionLine8,
-            this.crossSectionLine9,
             this.textBox2,
             this.tbCurrCode,
             this.textBox3,
@@ -381,23 +372,6 @@
             this.pSearchType.Top = 0.7099999F;
             this.pSearchType.Width = 3.879F;
             // 
-            // hUpdBy
-            // 
-            this.hUpdBy.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hUpdBy.Border.LeftColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
-            this.hUpdBy.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hUpdBy.Border.RightColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
-            this.hUpdBy.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hUpdBy.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hUpdBy.Height = 0.2F;
-            this.hUpdBy.HyperLink = null;
-            this.hUpdBy.Left = 6.66F;
-            this.hUpdBy.Name = "hUpdBy";
-            this.hUpdBy.Style = "font-family: PMingLiU";
-            this.hUpdBy.Text = "經手人";
-            this.hUpdBy.Top = 1.393F;
-            this.hUpdBy.Width = 0.8910003F;
-            // 
             // hDeposit
             // 
             this.hDeposit.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
@@ -471,15 +445,6 @@
             this.crossSectionLine2.Name = "crossSectionLine2";
             this.crossSectionLine2.Top = 1.393F;
             // 
-            // crossSectionLine3
-            // 
-            this.crossSectionLine3.Bottom = 0.2400001F;
-            this.crossSectionLine3.Left = 7.551001F;
-            this.crossSectionLine3.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.crossSectionLine3.LineWeight = 1F;
-            this.crossSectionLine3.Name = "crossSectionLine3";
-            this.crossSectionLine3.Top = 1.417F;
-            // 
             // crossSectionLine4
             // 
             this.crossSectionLine4.Bottom = 0.216F;
@@ -524,15 +489,6 @@
             this.crossSectionLine8.LineWeight = 1F;
             this.crossSectionLine8.Name = "crossSectionLine8";
             this.crossSectionLine8.Top = 1.393F;
-            // 
-            // crossSectionLine9
-            // 
-            this.crossSectionLine9.Bottom = 0.2400001F;
-            this.crossSectionLine9.Left = 7.551001F;
-            this.crossSectionLine9.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.crossSectionLine9.LineWeight = 1F;
-            this.crossSectionLine9.Name = "crossSectionLine9";
-            this.crossSectionLine9.Top = 1.417F;
             // 
             // textBox2
             // 
@@ -629,7 +585,6 @@
             this.line3,
             this.wBalAmt,
             this.wCRAmt,
-            this.wUpUserName,
             this.wDepositor});
             this.detail.Height = 0.2104166F;
             this.detail.Name = "detail";
@@ -777,17 +732,6 @@
             this.wCRAmt.Top = 0F;
             this.wCRAmt.Width = 1.03F;
             // 
-            // wUpUserName
-            // 
-            this.wUpUserName.DataField = "wUpUserName";
-            this.wUpUserName.Height = 0.2F;
-            this.wUpUserName.Left = 6.66F;
-            this.wUpUserName.Name = "wUpUserName";
-            this.wUpUserName.Style = "font-family: PMingLiU";
-            this.wUpUserName.Text = "wUpUserName";
-            this.wUpUserName.Top = 0F;
-            this.wUpUserName.Width = 0.8910003F;
-            // 
             // wDepositor
             // 
             this.wDepositor.DataField = "wDepositor";
@@ -857,7 +801,7 @@
             // 
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;
-            this.PrintWidth = 8.186667F;
+            this.PrintWidth = 7.499167F;
             this.Sections.Add(this.reportHeader1);
             this.Sections.Add(this.pageHeader);
             this.Sections.Add(this.groupHeader1);
@@ -887,7 +831,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.reportInfo2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbType)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pSearchType)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hUpdBy)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.hDeposit)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pAgent)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbAgent)).EndInit();
@@ -906,7 +849,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.wCSAmt)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wBalAmt)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCRAmt)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wUpUserName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wDepositor)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbChipTotal)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pSumValue)).EndInit();
@@ -939,8 +881,6 @@
         private DataDynamics.ActiveReports.Line line3;
         private DataDynamics.ActiveReports.Label tbType;
         private DataDynamics.ActiveReports.TextBox pSearchType;
-        private DataDynamics.ActiveReports.Label hUpdBy;
-        private DataDynamics.ActiveReports.TextBox wUpUserName;
         private DataDynamics.ActiveReports.GroupHeader groupHeader1;
         private DataDynamics.ActiveReports.GroupFooter groupFooter1;
         private DataDynamics.ActiveReports.ReportHeader reportHeader1;
@@ -953,13 +893,11 @@
         private DataDynamics.ActiveReports.TextBox wBalAmt;
         private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine1;
         private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine2;
-        private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine3;
         private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine4;
         private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine5;
         private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine6;
         private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine7;
         private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine8;
-        private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine9;
         private DataDynamics.ActiveReports.Label hRefNo;
         private DataDynamics.ActiveReports.TextBox wRefNo;
         private DataDynamics.ActiveReports.TextBox textBox2;

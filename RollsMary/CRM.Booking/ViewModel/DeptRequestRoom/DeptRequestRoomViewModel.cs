@@ -1,10 +1,15 @@
-﻿using CRM.Booking.Helper.OptionLst;
+﻿using CRM.Booking.BookingService;
+using CRM.Booking.Helper.OptionLst;
 using CRM.Booking.ViewModel.DeptRequestRoom;
 using GalaSoft.MvvmLight.Messaging;
+using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
+using RollsMary.Share.IM.Helper;
+using RollsMary.Share.IM.Service;
 using RollsMary.Share.Models;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
@@ -139,13 +144,20 @@ namespace CRM.Booking.ViewModels {
 
             this.SelectedDept = this.DeptLst.FirstOrDefault(item => item.Key == LoginInfo.wDept?.ToUpper()) ?? this.DeptLst.First();
 
-            Messenger.Default.Unregister<string>(typeof(RoomRequestViewModel));
-            Messenger.Default.Unregister<string>(typeof(RoomResponseViewModel));
-            Messenger.Default.Register<string>(typeof(RoomRequestViewModel), typeof(RoomRequestViewModel), this.RecievedDeptRoomMessage);
-            Messenger.Default.Register<string>(typeof(RoomResponseViewModel), typeof(RoomResponseViewModel), this.RecievedDeptRoomMessage);
+            this.RegisterMessenger();
+
+            //登录IM
+            var xmpp = XMPPChatService.GetSingleton();
+            xmpp.Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
+        }
+        #region Events
+        public void DeptReqRoomView_Unloaded(object sender, RoutedEventArgs e) {
+            // 銷燬Messenger Listener，如果有嘅話
+            this.UnRegisterMessenger();
+            var xmpp = XMPPChatService.GetSingleton();
+            xmpp.Logout();
         }
 
-        #region Events
         public void RefreshDataButton_Click(object sender, RoutedEventArgs e) {
             this.ShowBusyCtrl = true;
             this.IsBusy = true;
@@ -156,6 +168,21 @@ namespace CRM.Booking.ViewModels {
         }
         #endregion
 
+        private void RegisterMessenger() {
+            // 先銷燬舊的Messenger Listener，如果有嘅話
+            this.UnRegisterMessenger();
+
+            Messenger.Default.Register<string>(typeof(DeptRequestRoomViewModel), typeof(RoomRequestViewModel), this.OnRecievedDeptRoomMessage);
+            Messenger.Default.Register<string>(typeof(DeptRequestRoomViewModel), typeof(RoomResponseViewModel), this.OnRecievedDeptRoomMessage);
+            Messenger.Default.Register<Tuple<string, string>>(typeof(DeptRequestRoomViewModel), "CRM", OnDeptRoomDataChanged);
+        }
+
+        private void UnRegisterMessenger() {
+            //Messenger.Default.Unregister<string>(typeof(RoomRequestViewModel));
+            //Messenger.Default.Unregister<string>(typeof(RoomResponseViewModel));
+            Messenger.Default.Unregister<string>(typeof(DeptRequestRoomViewModel));
+        }
+
         private void SetIsBusy() {
             if (this.ShowBusyCtrl) {
                 this.IsBusy = CalendarVM.IsBusy || RoomRequestSummaryVM.IsBusy || RoomRequestVM.IsBusy;
@@ -163,7 +190,7 @@ namespace CRM.Booking.ViewModels {
             }
         }
 
-        private void RecievedDeptRoomMessage(string message) {
+        private void OnRecievedDeptRoomMessage(string message) {
             switch (message) {
                 case "Saved_Command":
                     this.CalendarVM.LoadData();
@@ -172,6 +199,53 @@ namespace CRM.Booking.ViewModels {
                 default:
                     break;
             }
+        }
+
+        private void OnDeptRoomDataChanged(Tuple<string, string> message) {
+            if (message != null) {
+                var _queryName = message.Item1;
+                var _changedData = message.Item2;
+
+                try {
+                    switch (_queryName) {
+                        case "AllotmentHotelDaily": {
+                                var _dateLst = JsonConvert.DeserializeObject<DateTime[]>(_changedData);
+                                this.UpdateCalendarAndSummary(_dateLst);
+                            }
+                            break;
+                        case "DeptRespRoom": {
+                                var _repLst = JsonConvert.DeserializeObject<List<GetDeptResponseRoomLstResult>>(_changedData);
+                                var _dateLst = _repLst.Select(item => this.SplitDaily(item.wStartDate, item.wEndDate)).SelectMany(dateLst => dateLst, (dateLst, date) => date).Distinct().ToArray();
+                                this.UpdateCalendarAndSummary(_dateLst);
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+                } catch {
+
+                }
+            }
+        }
+
+        private void UpdateCalendarAndSummary(DateTime[] pChangeDateLst) {
+            if (pChangeDateLst?.Length > 0) {
+                this.CalendarVM.LoadData(pChangeDateLst);
+                this.RoomRequestSummaryVM.LoadData(pChangeDateLst);
+            }
+        }
+
+        private List<DateTime> SplitDaily(DateTime pStartDate, DateTime pEndDate) {
+            pStartDate = pStartDate.Date;
+            pEndDate = pEndDate.Date;
+
+            var _lst = new List<DateTime>();
+            while (pStartDate <= pEndDate) {
+                _lst.Add(pStartDate);
+                pStartDate = pStartDate.AddDays(1);
+            }
+
+            return _lst;
         }
     }
 }

@@ -41,26 +41,32 @@ namespace CRM.Data.Infos.Master {
                     ws.Cells[row, 3].Value = item.wDepartment;
                     //員工名稱
                     ws.Cells[row, 4].Value = item.wUsrName;
+                    //员工號碼
+                    ws.Cells[row, 5].Value = item.wUsrNo;
                     //戶口號碼
-                    ws.Cells[row, 5].Value = item.wAgentCode_Old;
+                    ws.Cells[row, 6].Value = item.wAgentCode_Old;
                     //戶口
-                    ws.Cells[row, 6].Value = item.wAgentCode_Display;
+                    ws.Cells[row, 7].Value = item.wAgentCode_Display;
                     //場館
-                    ws.Cells[row, 7].Value = item.wCompanyName;
+                    ws.Cells[row, 8].Value = item.wCompanyName;
                     //駐場
-                    ws.Cells[row, 8].Value = item.wIsInhouse;
+                    ws.Cells[row, 9].Value = item.wIsInhouse;
                     //類別
-                    ws.Cells[row, 9].Value = item.wTaskType;
+                    ws.Cells[row, 10].Value = item.wTaskType;
                     //副類別
-                    ws.Cells[row, 10].Value = item.wSubTaskType;
+                    ws.Cells[row, 11].Value = item.wSubTaskType;
                     //業務內容
-                    ws.Cells[row, 11].Value = item.wTaskSheetContent;
+                    ws.Cells[row, 12].Value = item.wTaskSheetContent;
                     //工作日誌狀態
-                    ws.Cells[row, 12].Value = item.wTaskSheetStatus;
+                    ws.Cells[row, 13].Value = item.wTaskSheetStatus;
                     //相關人員名稱
-                    ws.Cells[row, 13].Value = item.wRelatedUsrName;
+                    ws.Cells[row, 14].Value = item.wRelatedUsrName;
                     //相關人員號碼
-                    ws.Cells[row, 14].Value = item.wRelatedUsrNo;
+                    ws.Cells[row, 15].Value = item.wRelatedUsrNo;
+                    //經手日期
+                    ws.Cells[row, 16].Value = item.wUpdDt.ToString("yyyy-MM-dd HH:mm:ss");
+                    //備註
+                    ws.Cells[row, 17].Value = item.wRemark;
 
                     ws.Rows[row].Style.WrapText = true; // 自動換行
                 }

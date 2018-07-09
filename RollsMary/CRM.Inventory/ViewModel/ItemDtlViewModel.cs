@@ -494,6 +494,9 @@ namespace CRM.Inventory.ViewModel {
                         ItemResult.RowID = _rp.wLst.FirstOrDefault().RowID;
                         ItemRid = ItemResult.RowID;
                     }
+
+                    __oldItemResult = ItemResult;
+
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                 }
             } catch (Exception ex) {

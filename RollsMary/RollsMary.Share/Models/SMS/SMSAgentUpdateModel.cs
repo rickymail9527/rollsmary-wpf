@@ -6,6 +6,8 @@ namespace RollsMary.Share.Models.SMS {
         public string wAgentCode { get; set; }
         public string wAgentCName { get; set; }
         public string wAgentEName { get; set; }
+        public string wAgentAuthCName { get; set; }
+        public string wAgentAuthEName { get; set; }
         public string wType { get; set; }
         public string wChangedContent { get; set; }
         public string wCageCName { get; set; }

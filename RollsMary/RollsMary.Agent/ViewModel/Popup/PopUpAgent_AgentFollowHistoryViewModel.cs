@@ -1,42 +1,25 @@
-﻿using CRM.Data.Helpers;
-using GalaSoft.MvvmLight.CommandWpf;
-using RollsMary.Agent.AgentService;
-using RollsMary.Agent.Model;
+﻿using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Service;
-using RollsMary.Agent.View;
-using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
-using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Xml.Linq;
 
-namespace RollsMary.Agent.ViewModel.Popup
-{
+namespace RollsMary.Agent.ViewModel.Popup {
 
-    public class PopUpAgent_AgentFollowHistoryViewModel : ViewModelBase
-    {
+    public class PopUpAgent_AgentFollowHistoryViewModel : ViewModelBase {
 
         private List<GetAgentFollowHistoryResult> __AgentFollowHistoryData;
-        public List<GetAgentFollowHistoryResult> AgentFollowHistoryData
-        {
-            get
-            {
+        public List<GetAgentFollowHistoryResult> AgentFollowHistoryData {
+            get {
                 if (__AgentFollowHistoryData == null)
                     __AgentFollowHistoryData = new List<GetAgentFollowHistoryResult>();
 
                 return __AgentFollowHistoryData;
             }
-            private set
-            {
+            private set {
                 Set(() => AgentFollowHistoryData, ref __AgentFollowHistoryData, value);
             }
         }
@@ -58,20 +41,17 @@ namespace RollsMary.Agent.ViewModel.Popup
 
         private IAgentRepository __repository;
 
-        public override void Cleanup()
-        {
+        public override void Cleanup() {
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopUpAgent_AgentFollowHistoryViewModel>(TypeKey);
         }
 
-        public PopUpAgent_AgentFollowHistoryViewModel(IAgentRepository pRepository)
-        {
+        public PopUpAgent_AgentFollowHistoryViewModel(IAgentRepository pRepository) {
             __repository = pRepository;
         }
 
-        public override void Set_ViewModel()
-        {
+        public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.AGENT_FOLLOWHISTORY;
             ModuleTitle = Lang.txtDetail;
@@ -80,10 +60,8 @@ namespace RollsMary.Agent.ViewModel.Popup
             base.Set_ViewModel();
         }
 
-        public override void Preload()
-        {
-            if (ParamIn != null)
-            {
+        public override void Preload() {
+            if (ParamIn != null) {
                 _AgentCodeIn = ParamIn.bAgentCodeIn;
                 LoadData();
             }
@@ -104,8 +82,7 @@ namespace RollsMary.Agent.ViewModel.Popup
         //}
 
 
-        private async void LoadData()
-        {
+        private async void LoadData() {
             if (!string.IsNullOrEmpty(_AgentCodeIn)) {
                 GetAgentFollowHistoryRt _rt = new GetAgentFollowHistoryRt() {
                     pAgentCodeIn = _AgentCodeIn,

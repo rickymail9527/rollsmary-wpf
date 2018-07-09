@@ -475,7 +475,7 @@ namespace CRM.Booking.ViewModel {
                 pTicketCollectionCdXML = __ticketCollectionCdXMLKeys.ToArray(),
                 pIsTicketCollected = __isTicketCollectedKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 pBookingRid = 0,
                 bPageNum = pageNum,
@@ -604,7 +604,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(isIncludeTerminate: true);
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(true);
         }
         private SearchPanelViewModel SetSearchPanelVM() {
             var _searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
@@ -893,11 +893,11 @@ namespace CRM.Booking.ViewModel {
         }
 
         #endregion Custom Query
-        private void LoadVocherLst(List<GeteVoucherResult> pResult) {
+        private void LoadVocherLst(GetVoucherByBookingRidResult[] pResult) {
             VoucherLstData = new ObservableCollection<SeteVoucherResult>();
             SeteVoucherResult rt;
-            if (pResult != null && pResult.Count > 0) {
-                foreach (GeteVoucherResult item in pResult) {
+            if (pResult?.Length > 0) {
+                foreach (var item in pResult) {
                     rt = new SeteVoucherResult();
                     rt.RowID = item.RowID;
                     rt.wBookingRid = item.wBookingRid;
@@ -910,9 +910,9 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadVoucher(long pBookingRid) {
-            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
-            if (_eVoucherLst.wRecordCount > 0) {
-                LoadVocherLst(_eVoucherLst.wLst.ToList());
+            var _rp = __repository.GetVoucherByBookingRid(new GetVoucherByBookingRidRt() { pBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
+            if (_rp.wLst?.Length > 0) {
+                LoadVocherLst(_rp.wLst);
             } else {
                 VoucherLstData = new ObservableCollection<SeteVoucherResult>();
             }
@@ -930,7 +930,7 @@ namespace CRM.Booking.ViewModel {
                 SetBookingActivityLogForDelete(result);
                 LoadVoucher(result.wBookingRid);
                 if (VoucherLstData != null && VoucherLstData.Count > 0) {
-                    ActionBookingVisaDtlResultData.pVoucherResult = VoucherLstData.ToArray();
+                    ActionBookingVisaDtlResultData.pVoucherLst = VoucherLstData.ToArray();
                 }
                 _rt = ActionBookingVisaDtlResultData;
                 _rt.bActionType = 'D';
@@ -938,7 +938,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.bNonceToken = __nonceGuid;
                 _rt.bIp = LoginInfo.wCurrentIp;
 
-                ActionBookingVisaRp _rp = __repository.ActionBookingVisaListResult(_rt, result.wBookingRid, ActionType.DELETE);
+                ActionBookingVisaRp _rp = __repository.ActionBookingVisa(_rt, result.wBookingRid, ActionType.DELETE);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Visa Application  Delete", ex.Message));
             }

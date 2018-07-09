@@ -9,6 +9,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -311,9 +312,9 @@ namespace CRM.Booking.ViewModel {
 
             var _rt = new GetExpenseTypeRt() {
                 pName = null,
-                pwCode = null,
+                pCode = null,
                 bPageSize = int.MaxValue,
-                pwExpenseCategory = null,
+                pExpenseCategory = null,
                 pStatus = " ",
                 bIp = LoginInfo.wCurrentIp
             };
@@ -328,7 +329,7 @@ namespace CRM.Booking.ViewModel {
 
             if (__expenseTypeKey > 0) {
                 var _rt = new GetExpenseSubtypeRt() {
-                    wExpenseTypeId = __expenseTypeKey.Value,
+                    pExpenseTypeId = __expenseTypeKey.Value,
                     bPageSize = int.MaxValue,
                     bIp = LoginInfo.wCurrentIp
                 };
@@ -379,7 +380,7 @@ namespace CRM.Booking.ViewModel {
                 pRefNo = __refNoKey,
                 pReqAgentCodeIn = __reqAgentCodeInKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
@@ -541,6 +542,7 @@ namespace CRM.Booking.ViewModel {
                 CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
                     bPageActionType = SMSTemplateType.SMS_CRM_ADDITIONALEXPENSESBOOKING,
                     bRowID = result.wBookingRefRid,
+                    bMsg = result.wRoomBookingRid.ToString(),
                     bRefNo = "SMS_CRM_ADDITIONALEXPENSESBOOKING"
                 }, true);
             } catch (Exception ex) {

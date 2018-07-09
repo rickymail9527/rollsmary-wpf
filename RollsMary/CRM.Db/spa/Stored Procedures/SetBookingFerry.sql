@@ -1,82 +1,84 @@
 ﻿CREATE PROCEDURE [spa].[SetBookingFerry]
-    (
-      @pXML XML ,
-      @pActionType CHAR(1) , -- I/U/D
-      @pMainCompNo INT ,
-      @pNonceToken VARCHAR(64) ,
-      @pReturnResultSet CHAR(1) = 'N' ,
-      @pBookingRId BIGINT ,
-      @pErrCode INT = 0 OUTPUT ,
-      @pErrMsg NVARCHAR(200) = '' OUTPUT
-    )
+(
+    @pXML XML ,
+    @pActionType CHAR(1) , -- I/U/D
+    @pMainCompNo INT ,
+    @pNonceToken VARCHAR(64) ,
+    @pReturnResultSet CHAR(1) = 'N' ,
+    @pBookingRId BIGINT ,
+    @pErrCode INT = 0 OUTPUT ,
+    @pErrMsg NVARCHAR(200) = '' OUTPUT
+)
 AS
     BEGIN
         SET NOCOUNT ON;
 
         DECLARE @sThisTableName VARCHAR(50) = 'eBookingFerry' , -- For RowID
-            @sBeginTranCount INT = 0 ,
-            @sRecCount INT = 0 ,
-            @sRuningIndex INT = 1 ,
-            @sRowID BIGINT = 0 ,
-            @sTicketNo INT = 0 ,
-            @vNow DATETIME2 = dbo.fnUTC8Now() ,
-            @sActionAffectedXML NVARCHAR(MAX) = '' ,
-            @sXMLeGift NVARCHAR(MAX) = '' ,
-            @sCageCodeIn VARCHAR(14) ,
-            @vMthEndYearMth VARCHAR(6) ,
-            @vDateUsingCRM DATETIME2 ,
-            @sDocHandle INT;			
+                @sBeginTranCount INT = 0 ,
+                @sRecCount INT = 0 ,
+                @sRuningIndex INT = 1 ,
+                @sRowID BIGINT = 0 ,
+                @sTicketNo INT = 0 ,
+                @vNow DATETIME2 = dbo.fnUTC8Now() ,
+                @sActionAffectedXML NVARCHAR(MAX) = '' ,
+                @sXMLeGift NVARCHAR(MAX) = '' ,
+                @sCageCodeIn VARCHAR(14) ,
+                @vMthEndYearMth VARCHAR(6) ,
+                @vDateUsingCRM DATETIME2 ,
+                @sDocHandle INT;			
           
         DECLARE @sReturnRowID TABLE ( RowID BIGINT );
 
         SET @sBeginTranCount = @@trancount;
 
-        SET @sCageCodeIn = ( SELECT TOP 1
-                                    c.wCageCodeIn
-                             FROM   dbo.eBooking b
-                                    INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
-                                    INNER JOIN RollsMary.dbo.mCage c ON c.wCompNo = sc.wRollexCompNo
-                                                                        AND c.wCageCode = '001'
-                                                                        AND c.wStatus = 'A'
-                             WHERE  b.RowID = @pBookingRId
-                           );
+        SET @sCageCodeIn = (
+            SELECT TOP (1) c.wCageCodeIn
+            FROM dbo.eBooking b
+            INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
+            INNER JOIN RollsMary.dbo.mCage c ON c.wCompNo = sc.wRollexCompNo AND c.wCageCode = '001' AND c.wStatus = 'A'
+            WHERE  b.RowID = @pBookingRId
+        );
        
         EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;	
+
         SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
-                *
+            *
         INTO    #sDataSet_SetBookingFerry
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
         WITH (
-                RowID BIGINT ,
-                wBookingRid BIGINT,
-                wClassCd  VARCHAR(30) ,
-                wTicketType  VARCHAR(30) ,
-                wPaymentMethod  VARCHAR(30) ,
-                wRouteRid BIGINT,
-                wDepartDt DATETIME2(7),
-                wCurrCode VARCHAR(6) ,
-                wExpAmt NUMERIC(18,4),
-                wQuantity INT,
-                wTotalAmt NUMERIC(18,4),
-                wCost NUMERIC(18,4),
-                wRemark NVARCHAR(500),							
-                wUpdBy BIGINT ,
-                wUpdDt DATETIME2(7),
-                wOrderNo NVARCHAR(20),
-                wReceiptNo NVARCHAR(50),
-                wUnitAmt NUMERIC(18,4),
-                wSeqNo INT,
-                wTicketId BIGINT,
-                wBookingStatus VARCHAR(5),
-                wUnqualifiedRid BIGINT,
-                wUseBlackCard CHAR(1),
-                wWaived CHAR(1),
-                wTravelAgencyRid BIGINT
-            );
+            RowID BIGINT ,
+            wBookingRid BIGINT,
+            wClassCd  VARCHAR(30) ,
+            wTicketType  VARCHAR(30) ,
+            wPaymentMethod  VARCHAR(30) ,
+            wRouteRid BIGINT,
+            wDepartDt DATETIME2(7),
+            wCurrCode VARCHAR(6) ,
+            wExpAmt NUMERIC(18,4),
+            wQuantity INT,
+            wTotalAmt NUMERIC(18,4),
+            wCost NUMERIC(18,4),
+            wRemark NVARCHAR(500),							
+            wUpdBy BIGINT ,
+            wUpdDt DATETIME2(7),
+            wOrderNo NVARCHAR(20),
+            wReceiptNo NVARCHAR(50),
+            wUnitAmt NUMERIC(18,4),
+            wSeqNo INT,
+            wTicketId BIGINT,
+            wBookingStatus VARCHAR(5),
+            wUnqualifiedRid BIGINT,
+            wUseBlackCard CHAR(1),
+            wWaived CHAR(1),
+            wTravelAgencyRid BIGINT,
+            wOldBookingStatus VARCHAR(5)
+        );
         -- Aloha bad method, say need to update here
         UPDATE  #sDataSet_SetBookingFerry
         SET     wBookingRid = @pBookingRId
         WHERE   wBookingRid <= 0;
+
+        
             /*
             --- Ferry Required Field Validation Start
             DECLARE @errorMsg VARCHAR(max);	
@@ -138,6 +140,41 @@ AS
                 BEGIN
                     BEGIN TRAN;
                 END;
+
+        --------------------------------------------------------------------------Checking-----------------------------------------------------------------------------
+        DECLARE @sErrorMsg NVARCHAR(MAX);
+        IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType NOT IN ('I', 'U', 'D')
+            SET @sErrorMsg = N'非法操作！';
+        
+        IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType IN ('U', 'D')
+        BEGIN
+            DECLARE @sBookingType VARCHAR(30) = 'FERRY';
+            DECLARE @sCurrentBookingStatus VARCHAR(5); -- DB当前状态
+            DECLARE @sOldBookingStatus VARCHAR(5); -- 上一次Get數據時的狀態
+            DECLARE @sNewBookingStatus VARCHAR(5); -- Save订单新状态
+            DECLARE @sLangCd VARCHAR(10) = 'zh-TW';
+            SELECT
+                @sCurrentBookingStatus = ebf.wBookingStatus, 
+                @sOldBookingStatus = sbf.wOldBookingStatus,
+                @sNewBookingStatus = sbf.wBookingStatus
+            FROM dbo.eBookingFerry AS ebf 
+            INNER JOIN #sDataSet_SetBookingFerry AS sbf ON sbf.RowID = ebf.RowID AND sbf.wBookingRid = ebf.wBookingRid
+            WHERE ebf.wBookingRid = @pBookingRId;
+
+            -- 獲取不到DB預訂當前狀態，訂單不存在（wBookingStatus IS NOT NULL）
+            -- 如果已經有錯誤，不再Check
+            IF NULLIF(@sErrorMsg, '') IS NULL AND @sCurrentBookingStatus IS NULL
+                SET @sErrorMsg = N'訂單不存在。';
+
+            -- 如果已經有錯誤，不再Check
+            IF NULLIF(@sErrorMsg, '') IS NULL
+                SET @sErrorMsg = dbo.fnGetBookingStatusErrorMsg(@pActionType, @sBookingType, @sCurrentBookingStatus, @sOldBookingStatus, @sNewBookingStatus, @sLangCd);
+            
+        END;
+
+        IF NULLIF(@sErrorMsg, '') IS NOT NULL
+            THROW 50001, @sErrorMsg, 1;
+        ------------------------------------------------------------------------End Checking----------------------------------------------------------------------------
 
             ---------------------------------------------------------------------------------------------
             -- Sync Expense to rollsmary

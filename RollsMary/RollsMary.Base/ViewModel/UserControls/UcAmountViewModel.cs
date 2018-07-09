@@ -251,6 +251,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 List<CurrencyModel> _rtn;
                 if (IsShowAllCurr) {
                     _rtn = SysInfo.CurrencyList.ToList();
+                } else if (IsReadOnlywAmount) {
+                    _rtn = SysInfo.CurrencyList.ToList();
+                } else if (IsShowAllCurrAva) {
+                    _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
                 } else if (IsMonthRate) {
                     int _wCompNo = VisCompNo || VisLocationGrp ? wCompNo : LoginInfo.wCompNo;
                     _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' && SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode) && new string[] { "KRW", "AUD" }.Contains(q.wCurrCode)).ToList();
@@ -265,8 +269,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     }
 
 
-                } else if (IsReadOnlywAmount || IsShowAllCurrAva) {
-                    _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
                 } else if (IsShowSpecialCurr) {
                     _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' && SpecialCurr.Contains(q.wCurrCode)).ToList();
                 } else if (IsChgCompNoToChgCurrCode) {
@@ -315,6 +317,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     wSourceCurrCode = "HKD";
                 }
 
+                if (IsReadOnlywAmount) {
+                    _rtn = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode).ToList();
+                }
 
                 return _rtn;
             }

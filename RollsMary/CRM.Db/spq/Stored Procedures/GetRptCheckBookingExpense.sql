@@ -690,7 +690,11 @@ BEGIN
             hc.wDebitDt,
             wCount = COUNT(*)
         INTO #tRoomOrderAction
-        FROM (SELECT wRoomBookingRid, wAction, wDebitDt = FORMAT(wDebitDt, @sDateFormat) FROM dbo.eHotelChange WHERE wDebitDt BETWEEN @pFromDt AND @pToDt)AS hc
+        FROM (SELECT ehc.wRoomBookingRid, ehc.wAction, wDebitDt = FORMAT(e.wDebitDt, @sDateFormat) 
+              FROM dbo.eHotelChange ehc 
+              INNER JOIN dbo.eBooking e ON ehc.wBookingRid=e.RowID
+              WHERE e.wDebitDt BETWEEN @pFromDt AND @pToDt
+              )AS hc
         INNER JOIN dbo.eBookingRoom AS br ON br.RowID = hc.wRoomBookingRid
         INNER JOIN dbo.eBookingHotel AS bh ON bh.RowID = br.wHotelBookingRid
         GROUP BY bh.RowID, hc.wAction, hc.wDebitDt
@@ -837,10 +841,10 @@ BEGIN
             wDeptFollowedCd = b.wDeptFollwedCd,
             wStaffFollowedRid = b.wStaffFollwedRid,
             wApprovalAgentCodeIn = b.wApprovalAgentCodeIn,
-            wEventCodeRid = br.wEventCodeRid,
+            wEventCodeRid = eb.wEventCodeRid,
             wReqDepartment = b.wReqDepartment,
             wReqUserRid = b.wReqUserRid,
-            wTravelPkgRid = br.wTravelPkgRid,
+            wTravelPkgRid = eb.wTravePkgRid,
             wUseBlackCard = hc.wUseMemeberCard,
             wSameDebitDtCnt = CASE WHEN hca.wCount > 1 THEN CONCAT('1', '/', CAST(hca.wCount AS VARCHAR)) ELSE '1' END,
             wExpCategory = NULL,
@@ -860,7 +864,7 @@ BEGIN
         LEFT JOIN dbo.mLookUp AS actionType ON actionType.wLangCd = @pLangCd AND actionType.wType = 'HOTEL_BOOKING_ACTION' AND actionType.wCode = hc.wAction
         LEFT JOIN dbo.mLookUp AS bed ON bed.wLangCd = @pLangCd AND bed.wType = 'BED_TYPE' AND bed.wCode = br.wBedType
         LEFT JOIN #tRoomPassenger AS pd ON pd.wRoomBookingRid = br.RowID
-        LEFT JOIN #tRoomOrderAction AS hca ON hca.wHotelBookingRid = bh.RowID AND hca.wAction = hc.wAction AND hca.wDebitDt = FORMAT(hc.wDebitDt, @sDateFormat)
+        LEFT JOIN #tRoomOrderAction AS hca ON hca.wHotelBookingRid = bh.RowID AND hca.wAction = hc.wAction AND hca.wDebitDt = FORMAT(b.wDebitDt, @sDateFormat)
         LEFT JOIN @tmpFilterCounter AS brfil ON brfil.wCounterRid = eb.wDebitCounterRid -- 房間
         LEFT JOIN @tmpFilterCounter AS hcfil ON hcfil.wCounterRid = b.wDebitCounterRid -- 更改入住日期
         WHERE (@pAgentCodeIn IS NULL OR eb.wDebitAgentCodeIn = @pAgentCodeIn OR b.wDebitAgentCodeIn = @pAgentCodeIn)

@@ -11,6 +11,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -34,7 +35,7 @@ namespace CRM.Booking.ViewModel {
                 __ucPagerVM.Cleanup();
             }
 
-            SearchPanelVM?.Cleanup();
+            SearchPanelVM.Cleanup();
 
             base.Cleanup();
             /***************** 一定要加 ************************************/
@@ -60,8 +61,8 @@ namespace CRM.Booking.ViewModel {
         private string __reqDeptCodeKey = string.Empty;
         private DateTime? __debitDtKey;
         private DateTime? __fromDebitDtKey = DateTime.MinValue;
-        private DateTime? __fromDepartureDtKey = DateTime.MinValue;
         private DateTime? __toDebitDtKey = DateTime.MaxValue;
+        private DateTime? __fromDepartureDtKey = DateTime.MinValue;
         private DateTime? __toDepartureDtKey = DateTime.MaxValue;
         private List<MultipleSelection<long>> __debitCounterRidXMLKeys;
         private List<MultipleSelection<long>> __ticketCollectionCdXMLKeys;
@@ -379,11 +380,11 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadRoute() {
             var _rt = new GetRouteRt {
-                pwStatus = "A",
-                pwVehicle = "FERRY",
+                pStatus = "A",
+                pVehicle = "FERRY",
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
-                pwLangCd = LoginInfo.wUsrSysLang,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -428,7 +429,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetFerryTicketTravelAgencyLst(isIncludeTerminate: true);
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetFerryTicketTravelAgencyLst(true);
         }
 
         private async Task LoadData() {
@@ -471,7 +472,7 @@ namespace CRM.Booking.ViewModel {
                 pTravelAgencyRid = __travelAgencyRidKey,
                 pTicketTypeXML = __ticketTypeXMLKeys.ToArray(),
                 pBookingRid = 0,
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
                 pFromDebitDate = __fromDebitDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
                 pToDebitDate = __toDebitDtKey?.ToString(RollsMary.Share.Global.Constants.ConstantString.STR_DATETIME),
@@ -591,9 +592,8 @@ namespace CRM.Booking.ViewModel {
                         };
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
                         _rt.pBookingFerryResult = SetBookingFerryResult(result, _wUpdBy);
-                        _rt.pAllotmentTicketResult = await this.LoadAllotmentTicket(result, _wUpdBy);
-                        _rt.pVoucherResult = null; // 傳空值，刪除所有使用的消費券
-                        _rt.pAdditionalExpenses = null; // 大單不影響小單，【其他消費】不需要傳值
+                        _rt.pAllotmentTicketLst = await this.LoadAllotmentTicket(result, _wUpdBy);
+                        _rt.pVoucherLst = null; // 傳空值，刪除所有使用的消費券
 
                         var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingFerry(_rt, ActionType.DELETE));
                         if (_rp.msg != "OK") {
@@ -634,8 +634,8 @@ namespace CRM.Booking.ViewModel {
 
         private async Task<SetAllotmentTicketResult[]> LoadAllotmentTicket(GetBookingFerryLstResult pResult, long pUpdBy) {
             var _rt = new GetAllotmentTicketRt() {
-                pwBookingRid = pResult.wBookingRid,
-                pwLangCd = LoginInfo.wUsrSysLang,
+                pBookingRid = pResult.wBookingRid,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -979,12 +979,7 @@ namespace CRM.Booking.ViewModel {
                     __isTicketCollectedKey = "false";
             }
         }
-        private void SetDateCustomQuery() {
-            if (SearchPanelVM.SelectedItem?.Key == "BOOKINGFERRYLST_TODAYBOOKING") {
-                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
-                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
-            }
-        }
+
 
         #region Custom Query
         private void SetCustomQuery() {
@@ -1015,6 +1010,13 @@ namespace CRM.Booking.ViewModel {
             SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
+        }
+
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "BOOKINGFERRYLST_TODAYBOOKING") {
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
+            }
         }
 
         /// <summary>

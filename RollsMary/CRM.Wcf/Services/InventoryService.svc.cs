@@ -1022,6 +1022,41 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public void CheckIsStockEnough(long pRowID, string pType, ref bool? pResult) {
+            try {
+                InventoryInfo _info = new InventoryInfo();
+                _info.CheckIsStockEnough(pRowID, pType, ref pResult);
+
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public byte[] GetRptGetPurchase(GetPurchaseLstRt pRt) {
+            try {
+                string _msg = String.Empty;
+                InventoryInfo _info = new InventoryInfo();
+                byte[] _byte = _info.GetRptGetPurchase(pRt, ref _msg);
+                return _byte;
+
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public byte[] GetRptStockSales(GetStockSalesLstRt pRt) {
+            try {
+                string _msg = String.Empty;
+                InventoryInfo _info = new InventoryInfo();
+                byte[] _byte = _info.GetRptStockSales(pRt, ref _msg);
+                return _byte;
+
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
         #endregion
 
         #region User Maser

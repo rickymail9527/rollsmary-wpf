@@ -870,6 +870,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     if (_u.wRecordCount > 0) {
                         MDContactNotesData = _u.wLst.FirstOrDefault();
                         AuthIdentityKey = MDContactNotesData.wAuthIdentity;
+                        MeetUpAgentTypeKey = MDContactNotesData.wMDAgentType;
                     }
                     LoadMDContactNotesDtl(new GetMDContactNotesDtlLstRt {
 
@@ -1016,6 +1017,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 _model.wOnSiteRemark = MDContactNotesData.wOnSiteRemark ?? string.Empty;
                 _model.wTranNo = curGetRollTranInForPlaceByCageV2.wTranNo;
                 _model.wIsValid = pIsValid;
+                _model.wMDAgentType = MeetUpAgentTypeKey;
                 //改為現在SELECT 了 MD 駐場接觸, 就用SAVE 的經手人 放進去,
                 // MD 原跟進接觸 同一樣
                 // 用SAVE 資料的經手人 密碼 去UPDATE
@@ -1081,7 +1083,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 SetBaseRp _rtn = await __repository.SetProcessMDContactNotes(_rt);
                 if (_rtn.msg == "OK") {
 
-                    SendSMS(_rtn.ReturnRowID == 0 ? (_model.wMDContactRID ?? 0) : _rtn.ReturnRowID, _model);
+                    //SendSMS(_rtn.ReturnRowID == 0 ? (_model.wMDContactRID ?? 0) : _rtn.ReturnRowID, _model); //OP#19397不Trigger SMS
 
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     //PopupClose(true);

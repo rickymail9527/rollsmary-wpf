@@ -2,8 +2,6 @@
 using CRM.Booking.Provider;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-
-
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
@@ -529,9 +527,9 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRouteData() {
             ObservableCollection<Option> routeList = new ObservableCollection<Option>();
-            var response = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY", bIp = LoginInfo.wCurrentIp });
+            var response = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, bLangCd = LoginInfo.wUsrSysLang, pStatus = "A", pVehicle = "FERRY", bIp = LoginInfo.wCurrentIp });
             routeList.Add(new Option { Title = string.Empty, Key = " " });
-            if (response.msg.Equals("OK") && response.wRecordCount > 0) {
+            if (response.msg.Equals("OK") && response.wLst?.Length > 0) {
                 foreach (var item in response.wLst)
 
                     if (item.wIsTwoWay == 'Y')

@@ -1510,5 +1510,76 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetLyncsonReportRp GetLyncsonReport(Data.RequestModels.CreditControl.GetLyncsonReportRt pRt) {
+            GetLyncsonReportRp _rp = new GetLyncsonReportRp();
+            string _msg = String.Empty;
+
+            try {
+                CreditControlInfo _info = new CreditControlInfo();
+                _rp.wLst = _info.GetLyncsonReport(pRt, ref _msg);
+                _rp.wRecordCount = 1;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+	}
+
+            return _rp;
+        }
+
+
+        public GetLyncsonReportLstRp GetLyncsonReportLst(GetLyncsonReportLstRt pRt) {
+            GetLyncsonReportLstRp _rp = new GetLyncsonReportLstRp();
+            string _msg = String.Empty;
+
+            try {
+                CreditControlInfo _info = new CreditControlInfo();
+                _rp.wLst = _info.GetLyncsonReportLst(pRt, ref _msg);
+                _rp.wRecordCount = 1;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetLyncsonReportRp SetLyncsonReport(SetLyncsonReportRt pRt) {
+            SetLyncsonReportRp _rp = new SetLyncsonReportRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                CreditControlInfo _info = new CreditControlInfo();
+                _rp.wLst = _info.SetLyncsonReport(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public ActionLyncsonReportRp ActionLyncsonReport(ActionLyncsonReportRt pRt) {
+            ActionLyncsonReportRp _rp = new ActionLyncsonReportRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                CreditControlInfo _info = new CreditControlInfo();
+                _rp.wLst = _info.ActionLyncsonReport(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }

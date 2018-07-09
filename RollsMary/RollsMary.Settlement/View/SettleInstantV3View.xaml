@@ -68,7 +68,7 @@
                             </StackPanel>
                             <StackPanel Name ="spl6" Orientation="Horizontal" >
                                 <TextBlock Text="{x:Static lang:Lang.txtMonSettle}" VerticalAlignment="Center" TextAlignment="Right" Width="150" Style="{StaticResource LabelStyle}"/>
-                                <CheckBox x:Name="chkIsMonSettle" IsChecked="{Binding IsMonSettle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsEnableMonSettle}" Margin="5,5,0,5">
+                                <CheckBox x:Name="chkIsMonSettle" IsChecked="{Binding IsMonSettle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsEnableMthSettle}" Margin="5,5,0,5">
                                     <i:Interaction.Triggers>
                                         <i:EventTrigger EventName="Checked">
                                             <i:InvokeCommandAction Command="{Binding ChangeIsMonSettleCommand}" CommandParameter="Y"/>

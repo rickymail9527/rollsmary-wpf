@@ -13,6 +13,7 @@ using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
 using RollsMary.CreditControl.Model;
+using RollsMary.CreditControl.ViewModel.UserControls;
 using RollsMary.Share.Global;
 
 namespace RollsMary.CreditControl.ViewModel {
@@ -55,6 +56,8 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupAgentSummaryListViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupDocPreviewViewModel>();
                 SimpleIoc.Default.Register<CreditControlAppointmentViewModel>();
+                SimpleIoc.Default.Register<LyncsonCreditRptDtlViewModel>();
+                SimpleIoc.Default.Register<LyncsonCreditRptLstViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<RollsMary.CreditControl.Service.ICreditControlRepository, RollsMary.CreditControl.Service.CreditControlRepository>();
@@ -84,6 +87,8 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupAgentSummaryListViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupDocPreviewViewModel>();
                 SimpleIoc.Default.Register<CreditControlAppointmentViewModel>();
+                SimpleIoc.Default.Register<LyncsonCreditRptDtlViewModel>();
+                SimpleIoc.Default.Register<LyncsonCreditRptLstViewModel>();
             }
 
         }
@@ -261,6 +266,20 @@ namespace RollsMary.CreditControl.ViewModel {
             return _vm;
         }
 
+        public static LyncsonCreditRptDtlViewModel LyncsonCreditRptDtl(string pKey) {
+            string _key = Func.Get_RealKey<LyncsonCreditRptDtlViewModel>(pKey);
+            LyncsonCreditRptDtlViewModel _vm = ServiceLocator.Current.GetInstance<LyncsonCreditRptDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static LyncsonCreditRptLstViewModel LyncsonCreditRptLst(string pKey) {
+            string _key = Func.Get_RealKey<LyncsonCreditRptLstViewModel>(pKey);
+            LyncsonCreditRptLstViewModel _vm = ServiceLocator.Current.GetInstance<LyncsonCreditRptLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -291,6 +310,8 @@ namespace RollsMary.CreditControl.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupAgentSummaryListViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupDocPreviewViewModel>();
             SimpleIoc.Default.Unregister<CreditControlAppointmentViewModel>();
+            SimpleIoc.Default.Unregister<LyncsonCreditRptDtlViewModel>();
+            SimpleIoc.Default.Unregister<LyncsonCreditRptLstViewModel>();
         }
     }
 }

@@ -39,9 +39,11 @@ AS
                                 si_t.wStatus ,
                                 si_t.wCrtDt ,
                                 si_t.wUpdDt ,
+                                wUnitCost =pdtl.wUnitCost * pdtl.wCurrRate,
                                 'N' AS RecordState
                        FROM     dbo.eStockInventory si_t
                                 LEFT JOIN dbo.ePurchase p ON si_t.wPurchaseRid = p.RowID
+                                LEFT JOIN dbo.ePurchaseDtl pdtl ON pdtl.wPurchaseRid = si_t.wPurchaseRid AND pdtl.wItemRid = si_t.wItemRid
                                 LEFT JOIN mItem i ON i.RowID = si_t.wItemRid
                                 LEFT JOIN dbo.mItemCategory ic ON ic.RowID = i.wCategoryRid
                        WHERE    ( @pWarehouseRid = 0

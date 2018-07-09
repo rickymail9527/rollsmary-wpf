@@ -118,7 +118,7 @@ AS
                                   OR @pRefNo = eb.wRefNo
                                 )
 								AND
-									(ISNULL(RTRIM(@pBookingStatus), '') = '' OR wBookingStatus = @pBookingStatus)
+									(ISNULL(RTRIM(@pBookingStatus), '') = '' OR ebh.wBookingStatus = @pBookingStatus)
                                 AND ( @pRegion = ''
                                       OR @pRegion = ebh.wRegion
                                     )

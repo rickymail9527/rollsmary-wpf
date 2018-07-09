@@ -2004,73 +2004,203 @@
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
                                         <GridViewColumn DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Header="{x:Static lang:Lang.global_txtSex}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtDateOfBirth}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wIDNo}" Header="{x:Static lang:Lang.global_txtIDNo}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtEffectYearMth}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.txtAuthorize}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <StackPanel
-                                                            Margin="0,0,10,0"
-                                                            Orientation="Horizontal"
-                                                            Visibility="{Binding wAuComm, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAuComm}" />
+                                                    <StackPanel>
+                                                        <!--  賬房授權  -->
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <ItemsControl ItemsSource="{Binding wRoomAuthDataList}">
+                                                                <ItemsControl.ItemsPanel>
+                                                                    <ItemsPanelTemplate>
+                                                                        <StackPanel Orientation="Horizontal" />
+                                                                    </ItemsPanelTemplate>
+                                                                </ItemsControl.ItemsPanel>
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate>
+                                                                        <StackPanel Margin="0,0,10,0" Orientation="Horizontal">
+                                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                            <TextBlock Text="{Binding}" />
+                                                                        </StackPanel>
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+                                                            </ItemsControl>
+                                                            <!--<StackPanel
+                                                                Margin="0,0,10,0"
+                                                                Orientation="Horizontal"
+                                                                Visibility="{Binding wAuthComm, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.wAuComm}" />
+                                                            </StackPanel>
+                                                            <StackPanel
+                                                                Margin="0,0,10,0"
+                                                                Orientation="Horizontal"
+                                                                Visibility="{Binding wAuthStore, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.wAuStore}" />
+                                                            </StackPanel>
+                                                            <StackPanel
+                                                                Margin="0,0,10,0"
+                                                                Orientation="Horizontal"
+                                                                Visibility="{Binding wAuthIou, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.wAuIOU}" />
+                                                            </StackPanel>-->
+                                                            <StackPanel
+                                                                Margin="0,0,10,0"
+                                                                Orientation="Horizontal"
+                                                                Visibility="{Binding wAuOther, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock
+                                                                    Style="{StaticResource TextStyle_Path}"
+                                                                    Text="{x:Static lang:Lang.wAuOther}"
+                                                                    ToolTip="{Binding wAuOtherRemark}" />
+                                                            </StackPanel>
                                                         </StackPanel>
-                                                        <StackPanel
+                                                        <!--  消費授權  -->
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <!--<ItemsControl ItemsSource="{Binding wExpAuthDataList}">
+                                                                <ItemsControl.ItemsPanel>
+                                                                    <ItemsPanelTemplate>
+                                                                        <WrapPanel Orientation="Horizontal"></WrapPanel>
+                                                                    </ItemsPanelTemplate>
+                                                                </ItemsControl.ItemsPanel>
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate>
+                                                                        <StackPanel Margin="0,0,10,0"  Orientation="Horizontal">
+                                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                            <TextBlock Text="{Binding}" />
+                                                                        </StackPanel>
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+                                                            </ItemsControl>-->
+                                                            <StackPanel Margin="0,0,10,0" Orientation="Horizontal">
+                                                                <TextBlock Text="{Binding wExpAuthDataStr}" TextWrapping="Wrap" />
+                                                            </StackPanel>
+                                                            <!--<StackPanel
                                                             Margin="0,0,10,0"
                                                             Orientation="Horizontal"
-                                                            Visibility="{Binding wAuExp, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAuExp}" />
-                                                        </StackPanel>
-                                                        <StackPanel
+                                                            Visibility="{Binding wAuthFreeCar, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.txtAu_Free_Car}" />
+                                                            </StackPanel>
+                                                            <StackPanel
                                                             Margin="0,0,10,0"
                                                             Orientation="Horizontal"
-                                                            Visibility="{Binding wAuStore, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAuStore}" />
-                                                        </StackPanel>
-                                                        <StackPanel
+                                                            Visibility="{Binding wAuthChargedCar, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.txtAu_Charged_Car}" />
+                                                            </StackPanel>
+                                                            <StackPanel
                                                             Margin="0,0,10,0"
                                                             Orientation="Horizontal"
-                                                            Visibility="{Binding wAuIOU, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAuIOU}" />
-                                                        </StackPanel>
-                                                        <StackPanel
+                                                            Visibility="{Binding wAuthPlaceExpenseCateF, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.txtAu_Place_Expense_Cate_F}" />
+                                                            </StackPanel>
+                                                            <StackPanel
                                                             Margin="0,0,10,0"
                                                             Orientation="Horizontal"
-                                                            Visibility="{Binding wAuRoom, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAuRoom}" />
-                                                        </StackPanel>
-                                                        <StackPanel
+                                                            Visibility="{Binding wAuthSigntheBill, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.txtAu_Signthe_Bill}" />
+                                                            </StackPanel>
+                                                            <StackPanel
                                                             Margin="0,0,10,0"
                                                             Orientation="Horizontal"
-                                                            Visibility="{Binding wAuTicket, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAuTicket}" />
-                                                        </StackPanel>
-                                                        <StackPanel
+                                                            Visibility="{Binding wAuthRoom, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.txtRoomNo}" />
+                                                            </StackPanel>
+                                                            <StackPanel
                                                             Margin="0,0,10,0"
                                                             Orientation="Horizontal"
-                                                            Visibility="{Binding wAuShopping, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAuShopping}" />
-                                                        </StackPanel>
-                                                        <StackPanel
+                                                            Visibility="{Binding wAuthBoat, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.txtAu_Boat}" />
+                                                            </StackPanel>
+                                                            <StackPanel
                                                             Margin="0,0,10,0"
                                                             Orientation="Horizontal"
-                                                            Visibility="{Binding wAuOther, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtAuOther}" />
+                                                            Visibility="{Binding wAuthTicket, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.AirTic}" />
+                                                            </StackPanel>
+                                                            <StackPanel
+                                                            Margin="0,0,10,0"
+                                                            Orientation="Horizontal"
+                                                            Visibility="{Binding wAuthFlight, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.wHelicopter}" />
+                                                            </StackPanel>
+                                                            <StackPanel
+                                                            Margin="0,0,10,0"
+                                                            Orientation="Horizontal"
+                                                            Visibility="{Binding wAuthShowTicket, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.ShowTic}" />
+                                                            </StackPanel>
+                                                            <StackPanel
+                                                            Margin="0,0,10,0"
+                                                            Orientation="Horizontal"
+                                                            Visibility="{Binding wAuthCheckinBooking, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.typeCHECK_IN_SERVICE_Core}" />
+                                                            </StackPanel>
+                                                            <StackPanel
+                                                            Margin="0,0,10,0"
+                                                            Orientation="Horizontal"
+                                                            Visibility="{Binding wAuthPrivatePlaneBooking, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.typePRIVATEPLANETICKET_Core}" />
+                                                            </StackPanel>
+                                                            <StackPanel
+                                                            Margin="0,0,10,0"
+                                                            Orientation="Horizontal"
+                                                            Visibility="{Binding wAuthVisa, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.wIDType_VISA}" />
+                                                            </StackPanel>
+                                                            <StackPanel
+                                                            Margin="0,0,10,0"
+                                                            Orientation="Horizontal"
+                                                            Visibility="{Binding wAuthShopping, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.wAuShopping}" />
+                                                            </StackPanel>
+                                                            <StackPanel
+                                                            Margin="0,0,10,0"
+                                                            Orientation="Horizontal"
+                                                            Visibility="{Binding wAuthYacht, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.txtAu_Yacht}" />
+                                                            </StackPanel>
+                                                            <StackPanel
+                                                            Margin="0,0,10,0"
+                                                            Orientation="Horizontal"
+                                                            Visibility="{Binding wAuthSunTrip, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock Text="{x:Static lang:Lang.txtAu_Sun_Trip}" />
+                                                            </StackPanel>-->
+                                                            <StackPanel
+                                                                Margin="0,0,10,0"
+                                                                Orientation="Horizontal"
+                                                                Visibility="{Binding wAuRemark, Converter={StaticResource YesNoToVisibilityConverter}}">
+                                                                <TextBlock Margin="0,0,5,0" Text="‧" />
+                                                                <TextBlock
+                                                                    Style="{StaticResource TextStyle_Path}"
+                                                                    Text="{x:Static lang:Lang.txtRemarkTitle}"
+                                                                    ToolTip="{Binding wAuRemarkValue}"
+                                                                    ToolTipService.ShowDuration="100000" />
+                                                            </StackPanel>
                                                         </StackPanel>
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtDateOfBirth}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wIDNo}" Header="{x:Static lang:Lang.global_txtIDNo}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtEffectYearMth}" />
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>

@@ -14,12 +14,12 @@ AS
         SET XACT_ABORT ON;
         SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
-		-- dbml
-		--declare @sRtnList table (
-		--	RowID bigint not null
-		--)
-		--Select * from @sRtnList
-		--return
+        -- dbml
+        --declare @sRtnList table (
+        --	RowID bigint not null
+        --)
+        --Select * from @sRtnList
+        --return
 
         DECLARE @sThisTableName VARCHAR(50) = 'eStockMovementItem' ,
             @sBeginTranCount INT = 0 ,
@@ -39,19 +39,19 @@ AS
                 *
         INTO    #sDataSet_SetStockMovementItem
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-	WITH (
+    WITH (
          RowID BIGINT, wStockMovementDtlRid BIGINT, wPurchaseRid BIGINT, wQty INT, wUnitCostHKD NUMERIC(18,4), wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
         BEGIN TRY	                
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END;
-        		
+                
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetStockMovementItem
                         WHERE   RecordState = 'I' )
                 BEGIN
-					-- Set RowID by Sequence
+                    -- Set RowID by Sequence
                     UPDATE  #sDataSet_SetStockMovementItem
                     SET     RowID = 0
                     WHERE   RecordState = 'I';
@@ -99,7 +99,7 @@ AS
                             FROM    #sDataSet_SetStockMovementItem
                             WHERE   RecordState = 'I';
                 END;
-			
+            
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetStockMovementItem
                         WHERE   RecordState = 'U' )
@@ -138,7 +138,7 @@ AS
                         COMMIT;
                 END;
 
-			-- Return RowID List            
+            -- Return RowID List            
             SELECT  RowID
             FROM    #sDataSet_SetStockMovementItem;	
         END TRY
@@ -151,11 +151,11 @@ AS
                 @sErrMessageLog NVARCHAR(4000);
         
             SET @sErrorNum = ERROR_NUMBER();
-			SET @pErrCode = ERROR_NUMBER();
+            SET @pErrCode = ERROR_NUMBER();
             SET @sCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @sProcedureName = OBJECT_NAME(@@PROCID);
-		
+        
             IF ISNULL(@pErrCode, 0) = 0
                 BEGIN
                     SET @pErrCode = 70001;

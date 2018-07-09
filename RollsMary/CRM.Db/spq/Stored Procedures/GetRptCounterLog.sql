@@ -32,17 +32,17 @@ AS
         END;
 		CREATE TABLE #tResult 
         (
-             wTitle NVARCHAR(100),
-             wLogStatus NVARCHAR(100),
-             wDeptName NVARCHAR(100),
-             wCounterName NVARCHAR(100),
-             wContent NVARCHAR(2000),
-             wUsrName NVARCHAR(100),
+             wTitle NVARCHAR(500),
+             wLogStatus NVARCHAR(50),
+             wDeptName NVARCHAR(50),
+             wCounterName NVARCHAR(30),
+             wContent NVARCHAR(4000),
+             wUsrName NVARCHAR(40),
              wDateTime DATETIME2(7),
-             wRelateAgentName NVARCHAR(100),
-             wRelatePersonName NVARCHAR(100),
-             wRoleName NVARCHAR(100),
-             wType NVARCHAR(100)
+             wRelateAgentName NVARCHAR(70),
+             wRelatePersonName NVARCHAR(500),
+             wRoleName NVARCHAR(50),
+             wType NVARCHAR(50)
         );
 
         IF @pType='' OR EXISTS(SELECT 1 FROM @tmpFilterType WHERE wType IN('13', '14','15','16','17','20','21','25','29','30','31'))

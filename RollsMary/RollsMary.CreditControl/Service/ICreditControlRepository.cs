@@ -105,5 +105,10 @@ namespace RollsMary.CreditControl.Service {
         SetCreditControlAppointmentRp SetCreditControlAppointment(SetCreditControlAppointmentRt pLst);
 
         Task<GetCreditControlAppointment_ByRowIDRp> GetCreditControlAppointment_ByRowIDAsync(GetByRowIdRt pRowID);
+        Task<GetLyncsonReportRp> GetLyncsonReport(GetLyncsonReportRt pRt);
+        Task<GetLyncsonReportLstRp> GetLyncsonReportLst(GetLyncsonReportLstRt pRt);
+        Task<SetLyncsonReportRp> SetLyncsonReport(SetLyncsonReportRt pRt);
+        Task<ActionLyncsonReportRp> ActionLyncsonReport(ActionLyncsonReportRt pRt);
+
     }
 }
