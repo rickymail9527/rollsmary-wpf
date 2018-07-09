@@ -9,6 +9,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.VIP.View.Birthday"
+    xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
     d:DesignHeight="1080"
     d:DesignWidth="1920"
     mc:Ignorable="d"
@@ -40,6 +41,11 @@
                             Height="26"
                             Background="{StaticResource Faded_Blue_FF00448B}"
                             Style="{StaticResource StandardButtonStyle}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="Click">
+                                    <ei:CallMethodAction MethodName="ReLoadData" TargetObject="{Binding}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
                             <TextBlock Padding="0,0,0,2">
                                 <Run Text="&#xF005;" FontSize="16" FontFamily="{IconFontFamily}" />
                                 <Run Text="{x:Static lang:Lang.txtUpdateTitle}" />
@@ -55,9 +61,16 @@
                     Panel.ZIndex="0">
                     <DockPanel>
                         <local:CalendarView DockPanel.Dock="Top" DataContext="{Binding CalendarVM, Mode=OneTime}" />
-                        <local:BirthdayLstView Margin="0,16,0,0" DataContext="{Binding BirthdayLstVM, Mode=OneTime}" />
+                        <local:BirthdayLstView x:Name="BirthdayLst" Margin="0,16,0,0" DataContext="{Binding BirthdayLstVM, Mode=OneTime}" />
                     </DockPanel>
                 </ScrollViewer>
+                <ScrollBar
+                    Grid.Row="1"
+                    Orientation="Horizontal"
+                    Minimum="0"
+                    Maximum="{Binding ElementName=BirthdayLst, Path=(skin:ListViewSkin.ScrollableWidth), Mode=OneWay}"
+                    Value="{Binding ElementName=BirthdayLst, Path=(skin:ListViewSkin.HorizontalOffset), Mode=TwoWay}" 
+                    ViewportSize="{Binding ElementName=BirthdayLst, Path=(skin:ListViewSkin.ViewportWidth), Mode=OneWay}"/>
             </Grid>
         </Grid>
     </AdornerDecorator>

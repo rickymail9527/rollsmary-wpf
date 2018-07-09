@@ -4,6 +4,6 @@ namespace RollsMary.Data.RequestModels.VIP {
     [DataContract]
     public class GetBirthdayLstRt : BaseListRt {
         [DataMember]
-        public string pFilterXML { get; set; }
+        public string pXMLFilter { get; set; }
     }
 }

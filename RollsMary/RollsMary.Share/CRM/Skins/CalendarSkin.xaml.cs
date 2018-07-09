@@ -119,5 +119,29 @@ namespace RollsMary.Share.CRM.Skins {
                 datePicker.SelectedDate = GetSelectedDate(datePicker);
         }
         #endregion
+
+        public static bool GetIsChineseCalendar(DependencyObject obj) => (bool)obj.GetValue(IsChineseCalendarProperty);
+        public static void SetIsChineseCalendar(DependencyObject obj, bool value) => obj.SetValue(IsChineseCalendarProperty, value);
+        public static readonly DependencyProperty IsChineseCalendarProperty = DependencyProperty.RegisterAttached("IsChineseCalendar", typeof(bool), typeof(CalendarSkin));
+
+        public static bool GetBindEnterKey(DependencyObject obj) => (bool)obj.GetValue(BindEnterKeyProperty);
+        public static void SetBindEnterKey(DependencyObject obj, bool value) => obj.SetValue(BindEnterKeyProperty, value);
+        public static readonly DependencyProperty BindEnterKeyProperty = DependencyProperty.RegisterAttached("BindEnterKey", typeof(bool), typeof(CalendarSkin),
+            new FrameworkPropertyMetadata((sender, e) => {
+                var _tb = sender as TextBox;
+                if (_tb != null) {
+                    _tb.PreviewKeyDown -= OnTextBoxPreviewKeyDown;
+                    _tb.PreviewKeyDown += OnTextBoxPreviewKeyDown;
+                }
+            }));
+
+        private static void OnTextBoxPreviewKeyDown(object sender, KeyEventArgs e) {
+            if (e.Key == Key.Enter) {
+                var _tb = sender as TextBox;
+                var _exp = _tb?.GetBindingExpression(TextBox.TextProperty);
+                if (_exp != null)
+                    _exp.UpdateSource();
+            }
+        }
     }
 }

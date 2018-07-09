@@ -2,7 +2,7 @@
 
 namespace RollsMary.Wcf.ResponseModels.VIP {
     [DataContract]
-    public class SetVIPPersonRp : BaseRp {
+    public class ActionVIPPersonRp : BaseRp {
         [DataMember]
         public long wVIPPersonRid { get; set; }
     }

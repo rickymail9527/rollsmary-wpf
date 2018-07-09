@@ -1979,4 +1979,24 @@ namespace RollsMary.WebAPI.SUN.Models {
             base.Reset();
         }
     }
+
+
+
+
+    //10.1 Get Agent Win Loss 
+    public class AgentWinLossLstV3 : WsMsg {
+
+        public byte[] wImage { get; set; }
+
+
+        public AgentWinLossLstV3() {
+            this.Reset();
+        }
+
+        public override void Reset() {
+            base.Reset();
+            wImage = new byte[0];
+
+        }
+    }
 }

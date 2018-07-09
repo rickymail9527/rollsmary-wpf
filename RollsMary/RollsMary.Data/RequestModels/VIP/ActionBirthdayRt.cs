@@ -11,5 +11,8 @@ namespace RollsMary.Data.RequestModels.VIP {
 
         [DataMember]
         public List<GetBirthdayGiftResult> pBirthdayGiftLst { get; set; }
+
+        [DataMember]
+        public List<GetDocumentForVIPResult> pBirthdayGiftImgLst { get; set; }
     }
 }

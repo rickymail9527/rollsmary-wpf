@@ -692,7 +692,7 @@ namespace RollsMary.Data.Infos {
                     break;
                 // MD - 殺數報表V3 RMDWINLOSSRPTV3
                 case "RMDWINLOSSRPTV3":
-                    _rpt = new ExRptMDWinLossV3(__valCollect, false);
+                    _rpt = new ExRptMDWinLossV3(__valCollect, "EXCEL");
                     break;
                 // MD - 客戶數據表 
                 case "RAGENTDATARPT":
@@ -772,6 +772,9 @@ namespace RollsMary.Data.Infos {
                     break;
                 case "RETELEBTMTHRPT":
                     _rpt = new ExRptEasyBetMth(__valCollect);
+                    break;
+                case "RETELEBTDAILYRPT":
+                    _rpt = new ExRptEasyBetDaily(__valCollect);
                     break;
                 #endregion
 
