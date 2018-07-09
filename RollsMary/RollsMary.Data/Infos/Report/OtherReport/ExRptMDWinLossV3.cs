@@ -20,6 +20,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         private decimal? _pThisMthCompAmount = 0;
 
         public ExRptMDWinLossV3(NameValueCollection valCollect, String ReturnType) {
+
+
             __valCollect = valCollect;
             _PrintPDF = (ReturnType == "PDF");
             _PrintImage = (ReturnType == "JPG");
@@ -110,6 +112,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 __excel = ExcelFile.Load(_templatePath);
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Check END Load File1");
 
+
                 var _Task_WLInfo = Task.Run(() => _info.GetRptMDWinLossInfoV2(pAgentCodeIn, pShowSubLevel).ToList());
                 var _Task_AgentRelation = Task.Run(() => _info.GetAgentRelation(pAgentCodeIn, 'N').ToList());
                 var _Task_Credit = Task.Run(() => _info.GetAgentCreditV2(pAgentCodeIn).ToList());
@@ -135,6 +138,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 Task.WaitAll(_Task_WLInfo, _Task_Credit, _Task_AgentRelation, _Task_Credit, _Task_MDDtl, _Task_MDDtl2, _Task_MDLabel, _Task_ContactCount, _Task_ContactDtl, _Task_MDGift, _Task_SuggestCompAmt, _Task_MDAsset, _Task_MDLastCheckIn,
                     _Task_MDPoint, _Task_MDCreditHistory, _Task_AgentFundFlow1, _Task_AgentFundFlow2, _Task_AgentFundFlow3, _Task_AgentFundFlowTotal);
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Check END DB");
+
 
                 List<GetRptMDWinLossInfoV2Result> LstMDInfo = _Task_WLInfo.Result;
                 List<GetAgentRelationResult> LstAgentRelation = _Task_AgentRelation.Result;
@@ -172,44 +176,34 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 if (pProfileFlag == "Y") {
                     __excel.Worksheets["Sheet1"].Name = Lang.global_txtAgentInfo;
                     GenSection1(_PrintDate, pUpdBy, pYear, wPhoto, wBossPhoto, __excel.Worksheets[0], LstMDInfo, LstAgentLabel, LstAgentRelation);
-                } else {
-                    __excel.Worksheets["Sheet1"].Delete();
                 }
 
                 if (pProvideServiceFlag == "Y") {
                     __excel.Worksheets["Sheet2"].Name = Lang.txtContect + " • " + Lang.typeCRMBAR_SCHEDULE_Core + " • " + Lang.txtCOMP + " • " + Lang.txtPoint;
                     GenSection2(_PrintDate, __excel.Worksheets[1], LstContactCount, LstContactDtl, LstMDLastCheckIn, LstMDpoint);
-                } else {
-
-                    __excel.Worksheets["Sheet2"].Delete();
                 }
 
                 if (pCreditFlag == "Y") {
                     __excel.Worksheets["Sheet3"].Name = Lang.RollSourceType_CREDIT;
                     GenSection3(_PrintDate, __excel.Worksheets[2], LstMDInfo, LstMDCreditHistory);
-                } else {
-
-                    __excel.Worksheets["Sheet3"].Delete();
                 }
 
                 if (pAssetsFlag == "Y") {
                     __excel.Worksheets["Sheet4"].Name = Lang.txtAssetsRecord + " • " + Lang.txtCashFlow;
                     GenSection4(_PrintDate, DateTime.Now.AddMonths(-2), DateTime.Now.AddMonths(-1), DateTime.Now, __excel.Worksheets[3], LstMDAsset, LstAgentFundFlow1, LstAgentFundFlow2, LstAgentFundFlow3, LstAgentFundFlowTotal);
-                } else {
-                    __excel.Worksheets["Sheet4"].Delete();
                 }
-
                 if (pPerformanceFlag == "Y") {
                     __excel.Worksheets["Sheet5"].Name = Lang.typeCRMDASH_AGENTACHIEVE_Core;
                     GenSection5(_PrintDate, pYear, DateTime.Now.AddYears(-1).Year.ToString(), _showsub, _region, __excel.Worksheets[4], LstMDDtl, LstMDDtl2);
-                } else {
-                    __excel.Worksheets["Sheet5"].Delete();
                 }
 
 
 
                 // }
                 //System.Diagnostics.Debug.WriteLine("------------------------------------- Check END");
+
+                //SetPieChart();
+
                 if (_PrintPDF || _PrintImage) {
 
 
@@ -230,18 +224,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
 
-        //private void PrintSetting(ExcelWorksheet _ws) {
-        //    var printOptions = _ws.PrintOptions;
-        //    printOptions.HorizontalCentered = true;
-        //    printOptions.VerticalCentered = false;
-        //    printOptions.FitToPage = true;
-        //    printOptions.LeftMargin = 0;
-        //    printOptions.RightMargin = 0;
-        //    printOptions.TopMargin = 0;
-        //    printOptions.BottomMargin = 0;
-        //    printOptions.PaperType = PaperType.A4;
-        //    printOptions.UseStartPageNumber = false;
-        //}
+
         private void GenSection1(string pPrintDate, string pUser, string pYear, MemoryStream wPhoto, MemoryStream wBossPhoto, ExcelWorksheet _ws, List<GetRptMDWinLossInfoV2Result> LstMDInfo,
             List<GetRptMDLabelResult> LstAgentLabel, List<GetAgentRelationResult> LstAgentRelation) {
             int CurrRow = 0;
@@ -1416,7 +1399,6 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         }
 
-
         private void GenSection5(string pPrintDate, string pYear, string pYear2, string pShowSubLevel, string pRegion, ExcelWorksheet _ws, List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl, List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl2) {
             int CurrRow = 0;
             string _SubTitle = "";
@@ -1941,7 +1923,6 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         }
 
-
         private void SetDefaultWidth(ExcelWorksheet _ws) {
 
             //Default Width
@@ -2232,6 +2213,50 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             return _rtn;
         }
+        /*
+        private void SetPieChart() {
+
+            var ws = __excel.Worksheets[0];
+            var chart = ws.Charts.Add(ChartType.Pie, "B7", "K27");
+
+            int numberOfEmployees = 4;
+            int numberOfYears = 4;
+
+            // Add data which is used by the chart.
+            var names = new string[] { "John Doe", "Fred Nurk", "Hans Meier", "Ivan Horvat" };
+            var random = new Random();
+            for (int i = 0; i < numberOfEmployees; ++i) {
+                ws.Cells[i + 1, 0].Value = names[i % names.Length] + (i < names.Length ? string.Empty : ' ' + (i / names.Length + 1).ToString());
+
+                for (int j = 0; j < numberOfYears; ++j)
+                    ws.Cells[i + 1, j + 1].SetValue(random.Next(1000, 5000));
+            }
+
+            // Set header row and formatting.
+            ws.Cells[0, 0].Value = "Name";
+            ws.Cells[0, 0].Style.Font.Weight = ExcelFont.BoldWeight;
+            ws.Columns[0].Width = (int)LengthUnitConverter.Convert(3, LengthUnit.Centimeter, LengthUnit.ZeroCharacterWidth256thPart);
+            for (int i = 0, startYear = DateTime.Now.Year - numberOfYears; i < numberOfYears; ++i) {
+                ws.Cells[0, i + 1].SetValue(startYear + i);
+                ws.Cells[0, i + 1].Style.Font.Weight = ExcelFont.BoldWeight;
+                ws.Cells[0, i + 1].Style.NumberFormat = "General";
+                ws.Columns[i + 1].Style.NumberFormat = "\"$\"#,##0";
+            }
+
+            chart.SelectData(ws.Cells.GetSubrangeAbsolute(0, 0, numberOfEmployees, numberOfYears));
+
+            chart.Legend.IsVisible = false;
+            chart.DataLabels.LabelContainsCategoryName = true;
+            chart.DataLabels.LabelContainsSeriesName = true;
+            chart.DataLabels.LabelContainsValue = true;
+            chart.DataLabels.LabelPosition = DataLabelPosition.OutsideEnd;
+
+
+
+
+
+        }
+        */
 
     }
 
