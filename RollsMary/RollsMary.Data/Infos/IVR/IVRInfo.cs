@@ -1100,7 +1100,7 @@ namespace RollsMary.Data.Infos.IVR {
                             string _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
                             SetPlayActionsRp rp = JsonConvert.DeserializeObject<SetPlayActionsRp>(_responseStr);
 
-                            _dc.WriteApiLog(99, "PreFundInUpdate", _url, _setPlayActionRt.pGuid + "&" + _setPlayActionRt.pRequestRid + "&" + _setPlayActionRt.pLanguage
+                            _dc.WriteApiLog(99, "SetPlayActions", _url, _setPlayActionRt.pGuid + "&" + _setPlayActionRt.pRequestRid + "&" + _setPlayActionRt.pLanguage
                                 , "O", "RollsMary", _responseStr, 0, _rtn.RowID, "C", DateTime.UtcNow.AddHours(8), "", ref _errorCode, ref _errorMsg);
                             if (rp == null || rp.status != "OK") {
                                 pMsg = (rp == null ? "Set Action Error" : rp.message + "," + rp.error);

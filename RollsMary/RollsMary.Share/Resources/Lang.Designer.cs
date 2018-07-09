@@ -19789,7 +19789,8 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to MD/VIP        ///跟進.
+        ///   Looks up a localized string similar to MD/VIP
+        ///跟進.
         /// </summary>
         public static string txtBirthdayFollowDept {
             get {

@@ -1603,7 +1603,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private void OnIVRActionVerifyRequestCommand() {
-            __guid = "TestingActionVerificationProcess";
+            //__guid = "TestingActionVerificationProcess";
             if (!string.IsNullOrEmpty(__guid)) {
                 CreatePopup(typeof(PopupIVRActionVerifyRequestView), "", new Model.ActionByModel() { pAgentCodeIn = ((Model.ActionByModel)ParamIn).pAgentCodeIn, bData = wIVRLang, bGuid = __guid }, true);
             } else {
