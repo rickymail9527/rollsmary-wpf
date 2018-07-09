@@ -103,12 +103,24 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 string _errMsg = string.Empty;
 
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Check Start Load File1");
-                __excel = ExcelFile.Load(_templatePath);
+                //__excel = ExcelFile.Load(_templatePath);
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Check END Load File1");
-                ExcelFile __excel2 = ExcelFile.Load(_templatePath);
-                ExcelFile __excel3 = ExcelFile.Load(_templatePath);
-                ExcelFile __excel4 = ExcelFile.Load(_templatePath);
-                ExcelFile __excel5 = ExcelFile.Load(_templatePath);
+                //ExcelFile __excel2 = ExcelFile.Load(_templatePath);
+                //ExcelFile __excel3 = ExcelFile.Load(_templatePath);
+                //ExcelFile __excel4 = ExcelFile.Load(_templatePath);
+                //ExcelFile __excel5 = ExcelFile.Load(_templatePath);
+
+                ExcelFile __excel2 = new ExcelFile();
+                ExcelFile __excel3 = new ExcelFile();
+                ExcelFile __excel4 = new ExcelFile();
+                ExcelFile __excel5 = new ExcelFile();
+                var _TaskExcel1 = Task.Run(() => __excel = ExcelFile.Load(_templatePath));
+                var _TaskExcel2 = Task.Run(() => __excel2 = ExcelFile.Load(_templatePath));
+                var _TaskExcel3 = Task.Run(() => __excel3 = ExcelFile.Load(_templatePath));
+                var _TaskExcel4 = Task.Run(() => __excel4 = ExcelFile.Load(_templatePath));
+                var _TaskExcel5 = Task.Run(() => __excel5 = ExcelFile.Load(_templatePath));
+
+                Task.WaitAll(_TaskExcel1, _TaskExcel2, _TaskExcel3, _TaskExcel4, _TaskExcel5);
 
                 var _Task_WLInfo = Task.Run(() => _info.GetRptMDWinLossInfoV2(pAgentCodeIn, pShowSubLevel).ToList());
                 var _Task_AgentRelation = Task.Run(() => _info.GetAgentRelation(pAgentCodeIn, 'N').ToList());
@@ -1600,7 +1612,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtLastWorkingDay;
-            _ws.Cells["D" + (CurrRow + 1)].Value = LstMDLastCheckIn.wDaysAfterLastCheckInDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            _ws.Cells["D" + (CurrRow + 1)].Value = LstMDLastCheckIn.wDaysAfterLastCheckInDate == null ? "" : LstMDLastCheckIn.wDaysAfterLastCheckInDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
             FormatFreeStyle(_ws, "B", CurrRow, Color.White, Color.White, _TitleTextColor, 440, HorizontalAlignmentStyle.Left,
              false, "", true, 1, 2);
             FormatFreeStyle(_ws, "D", CurrRow, Color.White, Color.White, _ValueTextColor, 440, HorizontalAlignmentStyle.Left,
@@ -1636,7 +1648,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtLastWorkingDay;
-            _ws.Cells["D" + (CurrRow + 1)].Value = LstMDLastCheckIn.wDaysAfterLastCheckInDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            _ws.Cells["D" + (CurrRow + 1)].Value = LstMDLastCheckIn.wDaysAfterLastCheckInDate == null ? "" : LstMDLastCheckIn.wDaysAfterLastCheckInDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
             FormatFreeStyle(_ws, "B", CurrRow, Color.White, Color.White, _TitleTextColor, 440, HorizontalAlignmentStyle.Left,
              false, "", true, 1, 2);
             FormatFreeStyle(_ws, "D", CurrRow, Color.White, Color.White, _ValueTextColor, 440, HorizontalAlignmentStyle.Left,
@@ -1906,12 +1918,15 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             //批額年資
             #region
-            CurrRow += 3; ;
-            int _year = (LstMDCreditHistory.FirstOrDefault().wPeriod_Mth ?? 0) / 12;
+            CurrRow += 3;
+            int _year = 0;
             int _months = 0;
-            if (_year > 0)
-                _months = (LstMDCreditHistory.FirstOrDefault().wPeriod_Mth ?? 0) - (_year * 12);
+            if (LstMDCreditHistory.Count > 0) {
+                _year = (LstMDCreditHistory.FirstOrDefault().wPeriod_Mth ?? 0) / 12;
 
+                if (_year > 0)
+                    _months = (LstMDCreditHistory.FirstOrDefault().wPeriod_Mth ?? 0) - (_year * 12);
+            }
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtIOUYears;
             _ws.Cells["I" + (CurrRow + 1)].Value = _year + " " + Lang.year + " " + _months + " " + Lang.month;
             FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
@@ -1929,10 +1944,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "F", CurrRow, Color.White, Color.White, _TitleTextColor, 440, HorizontalAlignmentStyle.Right);
             FormatFreeStyle(_ws, "H", CurrRow, Color.White, Color.White, _TitleTextColor, 440, HorizontalAlignmentStyle.Right);
 
-            _ws.Cells["C" + (CurrRow + 1)].Value = LstMDCreditHistory.FirstOrDefault().wCreditIncreaseCnt + "(" + Lang.txtTimes + ")";
-            _ws.Cells["E" + (CurrRow + 1)].Value = LstMDCreditHistory.FirstOrDefault().wCreditDecreaseCnt + "(" + Lang.txtTimes + ")";
-            _ws.Cells["G" + (CurrRow + 1)].Value = LstMDCreditHistory.FirstOrDefault().wCreditPresetCnt + "(" + Lang.txtTimes + ")";
-            _ws.Cells["I" + (CurrRow + 1)].Value = LstMDCreditHistory.FirstOrDefault().wStopMCnt + "(" + Lang.txtTimes + ")";
+            _ws.Cells["C" + (CurrRow + 1)].Value = (LstMDCreditHistory.Select(s => s.wCreditIncreaseCnt).FirstOrDefault() ?? 0) + "(" + Lang.txtTimes + ")";
+            _ws.Cells["E" + (CurrRow + 1)].Value = (LstMDCreditHistory.Select(s => s.wCreditDecreaseCnt).FirstOrDefault() ?? 0) + "(" + Lang.txtTimes + ")";
+            _ws.Cells["G" + (CurrRow + 1)].Value = (LstMDCreditHistory.Select(s => s.wCreditPresetCnt).FirstOrDefault() ?? 0) + "(" + Lang.txtTimes + ")";
+            _ws.Cells["I" + (CurrRow + 1)].Value = (LstMDCreditHistory.Select(s => s.wStopMCnt).FirstOrDefault() ?? 0) + "(" + Lang.txtTimes + ")";
             FormatFreeStyle(_ws, "C", CurrRow, Color.White, Color.White, _ValueTextColor, 440, HorizontalAlignmentStyle.Right);
             FormatFreeStyle(_ws, "E", CurrRow, Color.White, Color.White, _ValueTextColor, 440, HorizontalAlignmentStyle.Right);
             FormatFreeStyle(_ws, "G", CurrRow, Color.White, Color.White, _ValueTextColor, 440, HorizontalAlignmentStyle.Right);
