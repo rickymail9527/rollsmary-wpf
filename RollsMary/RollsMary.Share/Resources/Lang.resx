@@ -27642,4 +27642,62 @@
   <data name="txtTotalAgentMarkerNonOverdue" xml:space="preserve">
     <value>未過期額</value>
   </data>
+<data name="txtNationText" xml:space="preserve">
+    <value>國</value>
+  </data>
+  <data name="txtChipCnt" xml:space="preserve">
+    <value>存卡總次數</value>
+  </data>
+  <data name="txtCSAmt" xml:space="preserve">
+    <value>存卡總提出</value>
+  </data>
+
+  <data name="wCRAmt" xml:space="preserve">
+    <value>存卡總存入</value>
+  </data>
+  <data name="wCreditTranPresetAmt" xml:space="preserve">
+    <value>批額臨時額最高批出值</value>
+  </data>
+  <data name="wCreditTranPresetTtlAmt" xml:space="preserve">
+    <value>批額臨時額總額度</value>
+  </data>
+  <data name="wCurTtlCreditAmt" xml:space="preserve">
+    <value>批額月結時總額度</value>
+  </data>
+  <data name="wTtlCreditAmtDiff" xml:space="preserve">
+    <value>批額總變動</value>
+  </data>
+<data name="wCreditTranCnt" xml:space="preserve">
+    <value>批額批出次數</value>
+  </data>
+  <data name="wNonOverdueAmt" xml:space="preserve">
+    <value>M月結總額度未過期</value>
+  </data>
+   <data name="wOverdueAmt" xml:space="preserve">
+    <value>M月結總額度過期</value>
+  </data>
+  <data name="wSTORECAmt" xml:space="preserve">
+    <value>存卡回</value>
+  </data>
+  <data name="wWINAmt" xml:space="preserve">
+    <value>WIN C回</value>
+  </data>
+  <data name="wRTNAmt" xml:space="preserve">
+    <value>M總還款額</value>
+  </data>
+  <data name="wRTNCnt" xml:space="preserve">
+    <value>M還款次數</value>
+  </data>
+    <data name="wIOUAmtM" xml:space="preserve">
+    <value>M借出額</value>
+  </data>
+    <data name="wIOUCnt" xml:space="preserve">
+    <value>M總借出次數</value>
+  </data>
+<data name="wWINCSAmt" xml:space="preserve">
+    <value>總Win C</value>
+  </data>
+  <data name="wTtlChip" xml:space="preserve">
+    <value>存卡月結的總額度</value>
+  </data>
 </root>

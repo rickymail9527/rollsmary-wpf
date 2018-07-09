@@ -460,6 +460,27 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long RowID { get; set; }
     }
 
+    public class GetAgentMDWinLossV3Rt {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "includeSubAgentFlag")]
+        public string wIncludeSubAgentFlag { get; set; }
+
+        [JsonProperty(PropertyName = "profileFlag")]
+        public string wProfileFlag { get; set; }
+
+        [JsonProperty(PropertyName = "provideServiceFlag")]
+        public string wProvideServiceFlag { get; set; }
+
+        [JsonProperty(PropertyName = "creditFlag")]
+        public string wCreditFlag { get; set; }
+
+        [JsonProperty(PropertyName = "assetsFlag")]
+        public string wAssetsFlag { get; set; }
+
+        [JsonProperty(PropertyName = "performanceFlag")]
+        public string wPerformanceFlag { get; set; }
+    }
     #endregion
 
     #region Response Models
@@ -624,6 +645,11 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class GetAppointDinnerRp : SUNMDApiResponseBase {
         [JsonProperty("result")]
         public GetAppointDinnerResultModel wResult { get; set; }
+    }
+
+    public class GetAgentMDWinLossV3Rp : SUNMDApiResponseBase {
+        [JsonProperty("result")]
+        public string wResult { get; set; }
     }
     #endregion
 

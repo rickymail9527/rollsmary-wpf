@@ -8,6 +8,7 @@ using RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext;
 using RollsMary.WebAPI.SUN.Models;
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Configuration;
 using System.Linq;
 using System.Web.Http;
@@ -1477,8 +1478,88 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         #endregion
+
+        private NameValueCollection __valCollect = new NameValueCollection();
+        public NameValueCollection ValCollect {
+            get {
+                return __valCollect;
+            }
+            set {
+                __valCollect = value;
+            }
+        }
+
+        [HttpPost]
+        public JsonResult<GetAgentMDWinLossV3Rp> GetRptMDWinLossInfoV3([FromBody] GetAgentMDWinLossV3Rt pRt) {
+            var _rp = new GetAgentMDWinLossV3Rp();
+
+            bool _isValid = true;
+            try {
+                if (pRt != null) {
+                    if (String.IsNullOrEmpty(pRt.wAgentCodeIn)) {
+
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: AgentCodeIn; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wIncludeSubAgentFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: ShowSubLevel; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wProfileFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: ProfileFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wProvideServiceFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: ProvideServiceFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wCreditFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: CreditFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wAssetsFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: AssetsFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wPerformanceFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: PerformanceFlag; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    ValCollect["pAgentCodeIn"] = pRt.wAgentCodeIn;
+                    ValCollect["pShowSubLevel"] = pRt.wIncludeSubAgentFlag;
+                    ValCollect["pProfileFlag"] = pRt.wProfileFlag;
+                    ValCollect["pProvideServiceFlag"] = pRt.wProvideServiceFlag;
+                    ValCollect["pCreditFlag"] = pRt.wCreditFlag;
+                    ValCollect["pAssetsFlag"] = pRt.wAssetsFlag;
+                    ValCollect["pPerformanceFlag"] = pRt.wPerformanceFlag;
+                    ValCollect["pLineGrp"] = "";
+                    ValCollect["pLocation"] = "";
+                    ValCollect["pIncludeDecimal"] = "N";
+                    //byte[] pdfReportByte = File.ReadAllBytes(AppDomain.CurrentDomain.BaseDirectory + "\\MDV3.pdf");
+                    byte[] pdfReportByte = new Data.Infos.Report.OtherReport.ExRptMDWinLossV3(ValCollect, "PDF").ExportExcelReport();
+                    _rp.wResult = Convert.ToBase64String(pdfReportByte, 0, pdfReportByte.Length);
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
     }
-
-
-
 }
