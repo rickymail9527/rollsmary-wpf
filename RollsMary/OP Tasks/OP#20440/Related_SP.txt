@@ -1,0 +1,7 @@
+--sp
+spa.GenOperateTableHisSMS
+spa.GenOpsManTableHisTotalAndDetailSMS
+spa.GenOpsTotalWinLossRollingByDateSMS
+spa.GenOpsTotalWinLossRollingByShiftSMS
+spa.GenReadyTo_OpsTotalWinLossRollingByDate
+spa.SetQueProcs
