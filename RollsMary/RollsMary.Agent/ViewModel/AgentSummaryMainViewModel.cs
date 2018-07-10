@@ -74,7 +74,7 @@ namespace RollsMary.Agent.ViewModel {
             SwitchPageCommand = new RelayCommand(OnSwitchPageCommand);
 
             DefaultExpandCRMBar = !Check_RoleFunction("VIEW", "CRMDASH_DEFAULTEXPANDBAR");
-            __showCRMRightBar = __showCRMTopBar = (LoginInfo.wLineGrp == "" && DefaultExpandCRMBar ? true : false);
+
         }
 
         #region commands
@@ -302,9 +302,11 @@ namespace RollsMary.Agent.ViewModel {
                 if (_GetAgentSummary_PermitRp.wData.FirstOrDefault().wCode != 0) {
                     ShowMessage(DialogType.Information, _GetAgentSummary_PermitRp.wData.FirstOrDefault().wMsg);
                     ShowCRMBar = ShowCRMTopBar = ShowCRMRightBar = false;
+                    ShowCRMTopBar = ShowCRMRightBar = (LoginInfo.wLineGrp == "" && DefaultExpandCRMBar);
                     return;
                 } else {
                     ShowCRMBar = ShowCRMTopBar = ShowCRMRightBar = true;
+                    ShowCRMTopBar = ShowCRMRightBar = (LoginInfo.wLineGrp == "" && DefaultExpandCRMBar);
                     LoadAgentSummaryMain();
                 }
             }
