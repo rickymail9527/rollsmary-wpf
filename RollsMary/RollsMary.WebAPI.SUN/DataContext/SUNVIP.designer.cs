@@ -8152,6 +8152,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 		
 		private System.Nullable<System.DateTime> _wUpdDt;
 		
+		private System.Nullable<long> _wUpdUsrId;
+		
 		private string _wUpdUsrEmpNo;
 		
 		private string _wUpdUsrCName;
@@ -8398,6 +8400,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				if ((this._wUpdDt != value))
 				{
 					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdUsrId", DbType="BigInt")]
+		public System.Nullable<long> wUpdUsrId
+		{
+			get
+			{
+				return this._wUpdUsrId;
+			}
+			set
+			{
+				if ((this._wUpdUsrId != value))
+				{
+					this._wUpdUsrId = value;
 				}
 			}
 		}

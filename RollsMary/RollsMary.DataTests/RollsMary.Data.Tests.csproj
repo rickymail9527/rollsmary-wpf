@@ -89,6 +89,10 @@
       <Project>{30b44357-b9f0-482c-98c3-28331dfb5772}</Project>
       <Name>RollsMary.UnitTest</Name>
     </ProjectReference>
+    <ProjectReference Include="..\RollsMary.WebAPI.SUN\RollsMary.WebAPI.SUN.csproj">
+      <Project>{55AA93D4-3AA5-4719-92A4-2638DBB5EC50}</Project>
+      <Name>RollsMary.WebAPI.SUN</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Content Include="bin\Debug\RollsMary.DataTests.dll" />

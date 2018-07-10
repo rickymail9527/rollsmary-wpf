@@ -28,7 +28,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return "V1";
         }
 
-
+        #region 水錢系統
         // 1.1 GetTipsOptionList 一個option list 的API for 水錢系統
         [HttpPost]
         public JsonResult<GetTipsOptionListRp> GetTipsOptionList() {
@@ -383,6 +383,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
 
         }
+
+#endregion
 
         public List<SUNMD_GetVIPLiveOnSiteRollTranListResult> SUNMD_GetVIPLiveOnSiteRollTranList(int? pCompNo, long? pUsrId, string pRollTranNo) {
             List<SUNMD_GetVIPLiveOnSiteRollTranListResult> result = null;
@@ -984,6 +986,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        #region 服務項目記錄
         public char ServiceStatusConverter(string status) {
             Dictionary<string, char> status_dict = new Dictionary<string, char>();
             status_dict.Add("PROCESS", 'P'); //處理中
@@ -994,7 +997,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return status_dict[status];
             } else return ' ';
         }
-
         //1.6 setVIPServiceRecord 新增/修改服務項目記錄
         [HttpPost]
         public JsonResult<setVIPServiceRecordRp> setVIPServiceRecord([FromBody]setVIPServiceRecordRt pRt) {
@@ -1138,8 +1140,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
-        // 8. 服務項目紀錄 List View : (by User 只出現過去30天的相關記錄 byRowId = 單一記錄) (POST, GET API, Name : getVIPServiceRecordList)
-        // 1.7 getVIPServiceRecordList
+        // 1.7 getVIPServiceRecordList 服務項目紀錄 List View : (by User 只出現過去30天的相關記錄 byRowId = 單一記錄) (POST, GET API, Name : getVIPServiceRecordList)
         [HttpPost]
         public JsonResult<GetVIPServiceRecordByUsrRp> getVIPServiceRecordList([FromBody]GetVIPServiceRecordByUsrRt pRt) {
             var _rp = new GetVIPServiceRecordByUsrRp();
@@ -1252,6 +1253,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return Json(_rp);
         }
+
+        #endregion
 
         #region 實時工作匯報
         // 1.7 setVIPRealTimeWorkRecord 新增/修改實時工作匯報記錄 : (POST, SET API, Name : setVIPRealTimeWorkRecord) /*create/edit services record*/
@@ -1431,7 +1434,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             wRowID = WorkRecord.RowID,
                             wType = WorkRecord.wType,
                             wTypeName = WorkRecord.wTypeCName,
-                            wStaffLst = StaffList_Model
+                            wStaffLst = StaffList_Model,
+                            wUpdUsrId = WorkRecord.wUpdUsrId.GetValueOrDefault(),
+                            wUpdUsrEmpNo = WorkRecord.wUpdUsrEmpNo,
+                            wUpdUsrCName = WorkRecord.wUpdUsrCName,
+                            wUpdUsrEName = WorkRecord.wUpdUsrEName
+
                         };
 
                         switch (WorkRecord.wType) {
@@ -1485,6 +1493,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         result.Add(data);
                     }
                 }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
                 _rp.wResult = result;
             } catch (Exception e) {
                 _rp.wCode = 999;
