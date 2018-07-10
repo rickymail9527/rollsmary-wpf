@@ -1168,10 +1168,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             try {
                 using (var _dc = new SUNVIPDataContext(__cs_API)) {
-                    List<GetVIPServiceRecordByUsrResult> VIPServiceLst = _dc.GetVIPServiceRecordByUsr(pRt.pType, pRt.pUsrID, pRt.pRowID).ToList();
+                    List<SUNVIP_GetVIPServiceRecordListResult> VIPServiceLst = _dc.SUNVIP_GetVIPServiceRecordList(pRt.pType, pRt.pUsrID, pRt.pRowID).ToList();
                     List<GetVIPServiceRecordByUsr_Detail> ServiceRecord = new List<GetVIPServiceRecordByUsr_Detail>();
 
-                    foreach (GetVIPServiceRecordByUsrResult VIPService in VIPServiceLst) {
+                    foreach (SUNVIP_GetVIPServiceRecordListResult VIPService in VIPServiceLst) {
                         //handle agent identity
                         List<GetVIPInTouchAgentIdentityResult> AgentIdentityLst = _dc.GetVIPInTouchAgentIdentity(0, VIPService.RowID, "eVIPService").ToList();
                         List<InTouchAgentIdentityListModel> AgentIdentityList_Model = new List<InTouchAgentIdentityListModel>();
@@ -1253,6 +1253,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        #region 實時工作匯報
         // 1.7 setVIPRealTimeWorkRecord 新增/修改實時工作匯報記錄 : (POST, SET API, Name : setVIPRealTimeWorkRecord) /*create/edit services record*/
         [HttpPost]
         public JsonResult<setVIPRealTimeWorkRecordRp> setVIPRealTimeWorkRecord([FromBody]setVIPRealTimeWorkRecordRt pRt) {
@@ -1276,7 +1277,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rp.wSuccess = false;
                     _rp.wMessage = "Please fill in the required fields";
                     return Json(_rp);
-            } 
+            }
 
             if (pRt.pRowID != null) InsertUpdate_Mode = 'U';
             GetVIPRealTimeWorkResult realTimeWorkResult = new GetVIPRealTimeWorkResult() {
@@ -1306,6 +1307,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
             GetVIPRealTimeWorkDtlResult realTimeWorkDtl = new GetVIPRealTimeWorkDtlResult();
+            realTimeWorkDtl.wVIPRealTimeWorkRid = pRt.pRowID ?? 0;
+
             switch (pRt.pType) {
                 case "BREAK":
                     realTimeWorkDtl.wWorkType = pRt.pBreak.pType;
@@ -1380,6 +1383,118 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        //1.9 實時工作匯報 List View : (by User 只出現最近48小時的相關記錄 byRowId = 單一記錄)  (POST, GET API, Name : getVIPRealTimeWorkRecordList) 
+        [HttpPost]
+        public JsonResult<getVIPRealTimeWorkRecordListRp> getVIPRealTimeWorkRecordList([FromBody]getVIPRealTimeWorkRecordListRt pRt) {
+            getVIPRealTimeWorkRecordListRp _rp = new getVIPRealTimeWorkRecordListRp();
+            List<VIPRealTimeWorkRecordListResultDataModel> result = new List<VIPRealTimeWorkRecordListResultDataModel>();
+
+            //input validation
+            const string input_type_User = "USER";
+            const string input_type_RowID = "ROWID";
+
+            if (pRt.pType == input_type_User) {
+                if (pRt.pUsrID == null) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = "Please fill in the required fields";
+                    return Json(_rp);
+                }
+            } else if (pRt.pType == input_type_RowID) {
+                if (pRt.pRowID == null) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = "Please fill in the required fields";
+                    return Json(_rp);
+                }
+            }
+
+            try {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    List<SUNVIP_GetVIPRealTimeWorkRecordListResult> WorkRecordLst = _dc.SUNVIP_GetVIPRealTimeWorkRecordList(pRt.pType, pRt.pUsrID, pRt.pRowID).ToList();
+
+                    foreach(SUNVIP_GetVIPRealTimeWorkRecordListResult WorkRecord in WorkRecordLst) {
+                        //handle staff lst
+                        List<GetVIPServiceStaffResult> StaffLst = _dc.GetVIPServiceStaff(0, WorkRecord.RowID, "eVIPRealTimeWork").ToList();
+                        List<StaffLstDetailDataModel> StaffList_Model = new List<StaffLstDetailDataModel>();
+                        foreach (GetVIPServiceStaffResult staffData in StaffLst) {
+                            StaffLstDetailDataModel staff = new StaffLstDetailDataModel() {
+                                wUsrID = staffData.wUsrRID.GetValueOrDefault(),
+                                wUsrCName = staffData.wCName,
+                                wUsrEName = staffData.wEName
+                            };
+                            StaffList_Model.Add(staff);
+                        }
+
+                        VIPRealTimeWorkRecordListResultDataModel data = new VIPRealTimeWorkRecordListResultDataModel() {
+                            wRecordDatetime = WorkRecord.wRecordDatetime.GetValueOrDefault(),
+                            wRowID = WorkRecord.RowID,
+                            wType = WorkRecord.wType,
+                            wTypeName = WorkRecord.wTypeCName,
+                            wStaffLst = StaffList_Model
+                        };
+
+                        switch (WorkRecord.wType) {
+                            case "BREAK":
+                                data.wBreak = new Break();
+                                data.wBreak.pType = WorkRecord.wType;
+                                data.wBreak.pRemark = WorkRecord.wRemark;
+                                break;
+                            case "ATTENDANCE":
+                                data.wAttendance = new Attendance();
+                                data.wAttendance.pCompNo = WorkRecord.wCompNo.GetValueOrDefault();
+                                data.wAttendance.pRemark = WorkRecord.wRemark;
+                                break;
+                            case "MOVE":
+                                data.wMove = new Move();
+                                data.wMove.pLocationType = WorkRecord.wLocationType;
+                                data.wMove.pLocationCompNo = WorkRecord.wLocationCompNo.GetValueOrDefault();
+                                data.wMove.pLocationName = WorkRecord.wLocationName;
+                                data.wMove.pToLocationType = WorkRecord.wToLocationType;
+                                data.wMove.pToLocationCompNo = WorkRecord.wToLocationCompNo.GetValueOrDefault();
+                                data.wMove.pToLocationName = WorkRecord.wToLocationName;
+                                data.wMove.pRemark = WorkRecord.wRemark;
+                                break;
+                            case "NONAGENTJOB":
+                                data.wNonAgentJob = new NonAgentJob();
+                                data.wNonAgentJob.pLocationType = WorkRecord.wLocationType;
+                                data.wNonAgentJob.pLocationCompNo = WorkRecord.wLocationCompNo.GetValueOrDefault();
+                                data.wNonAgentJob.pLocationName = WorkRecord.wToLocationName;
+                                data.wNonAgentJob.pType = WorkRecord.wType;
+                                data.wNonAgentJob.pRemark = WorkRecord.wRemark;
+                                break;
+                            case "MEET":
+                                data.wMeet = new Meet();
+                                data.wMeet.pAgentCodeIn = WorkRecord.wAgentCodeIn;
+                                data.wMeet.pRemark = WorkRecord.wRemark;
+                                break;
+                            case "OTHER":
+                                data.wOther = new Other();
+                                data.wMeet.pRemark = WorkRecord.wRemark;
+                                break;
+                            case "24HR":
+                                data.wTwentyFourHr = new TwentyFourHr();
+                                data.wTwentyFourHr.pAgentCodeIn = WorkRecord.wAgentCodeIn;
+                                data.wTwentyFourHr.pRemark = WorkRecord.wRemark;
+                                break;
+                            case "ONSITE":
+                                data.wOnsite = new Onsite();
+                                data.wOnsite.pCompNo = WorkRecord.wCompNo.GetValueOrDefault();
+                                break;
+                        }
+                        result.Add(data);
+                    }
+                }
+                _rp.wResult = result;
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+            return Json(_rp);
+        }
+
+        #endregion
 
     }
 }
