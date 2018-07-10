@@ -8683,6 +8683,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 系統操作.
+        /// </summary>
+        public static string global_txtIsSystemProcess {
+            get {
+                return ResourceManager.GetString("global_txtIsSystemProcess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 語言.
         /// </summary>
         public static string global_txtLanguage {
@@ -55817,6 +55826,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 數碼通訊(跟進人).
+        /// </summary>
+        public static string typeAGENT_FOLLOW_ECOMMUNICATION_Core {
+            get {
+                return ResourceManager.GetString("typeAGENT_FOLLOW_ECOMMUNICATION_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 歷史跟進人.
         /// </summary>
         public static string typeAGENT_FOLLOWHISTORY_Core {
@@ -59251,6 +59269,15 @@ namespace RollsMary.Share.Resources {
         public static string typeCRMDASH_BOOKING_Core {
             get {
                 return ResourceManager.GetString("typeCRMDASH_BOOKING_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 預設收起曲尺.
+        /// </summary>
+        public static string typeCRMDASH_DEFAULTEXPANDBAR_Core {
+            get {
+                return ResourceManager.GetString("typeCRMDASH_DEFAULTEXPANDBAR_Core", resourceCulture);
             }
         }
         
