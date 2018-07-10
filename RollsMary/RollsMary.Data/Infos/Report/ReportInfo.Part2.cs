@@ -423,14 +423,14 @@ namespace RollsMary.Data.Infos {
 
         //GetMarkerReturnTypeLstResult
         public List<GetRptMarkerReturnTypeLstResult> GetMarkerReturnTypeList(string pAgentCodeIn, string pShowSubLevel, string pCompNo, string pCageCodeIn, DateTime? pFDate, DateTime? pTDate, string pRefNo,
-                                 string pReturnType, string pUseCurDateTimeFilter, string pLineGrp, string pType, string pMarkerType, DateTime pSettleDate, string pIOUSource, string pLang) {
+                                 string pReturnType, string pUseCurDateTimeFilter, string pLineGrp, string pType, string pMarkerType, DateTime pSettleDate, string pIOUSource, string pLang, string pIncludeNonSettle) {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
 
                 List<GetRptMarkerReturnTypeLstResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptMarkerReturnTypeLst(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pFDate, pTDate, pRefNo, pReturnType, pUseCurDateTimeFilter, pLineGrp, pType, pMarkerType, pSettleDate, pIOUSource, pLang).ToList();
+                    _return = _db.GetRptMarkerReturnTypeLst(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pFDate, pTDate, pRefNo, pReturnType, pUseCurDateTimeFilter, pLineGrp, pType, pMarkerType, pSettleDate, pIOUSource, pLang, pIncludeNonSettle).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

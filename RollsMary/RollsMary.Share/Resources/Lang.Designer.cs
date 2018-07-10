@@ -31056,6 +31056,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 包括未結算.
+        /// </summary>
+        public static string txtIncludeNonSettle {
+            get {
+                return ResourceManager.GetString("txtIncludeNonSettle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 包括外團設定.
         /// </summary>
         public static string txtIncludeOutLineGrp {

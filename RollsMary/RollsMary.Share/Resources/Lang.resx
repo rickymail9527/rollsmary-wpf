@@ -28021,4 +28021,7 @@
   <data name="typeSPECIALDISCOUNTAGENTCATEGORYLST_Core" xml:space="preserve">
     <value>特批積分折現戶口設定管理</value>
   </data>
+  <data name="txtIncludeNonSettle" xml:space="preserve">
+    <value>包括未結算</value>
+  </data>
 </root>
