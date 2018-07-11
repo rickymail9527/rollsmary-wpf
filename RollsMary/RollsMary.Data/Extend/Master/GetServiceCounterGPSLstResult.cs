@@ -8,5 +8,7 @@ namespace RollsMary.Data.DataContext.MasterContext {
         public bool IsEdit { get; set; }
 
         public bool IsButtonVisible { get; set; }
+
+        public bool IsSelectedServiceCounter { get; set; }
     }
 }

@@ -249,7 +249,12 @@ namespace RollsMary.Master.ViewModel {
         }
 
         private void ShowRecordMap(object param) {
+
             GetServiceCounterGPSLstResult obj = param as GetServiceCounterGPSLstResult;
+            if (obj != null && ServiceCounterGPSLstData != null) {
+                ServiceCounterGPSLstData.Where(item => item.RowID == obj.RowID&&item.wServiceCounterRid==obj.wServiceCounterRid)?.Foreach(item => item.IsSelectedServiceCounter = true);
+                ServiceCounterGPSLstData.Where(item => item.RowID != obj.RowID|| item.wServiceCounterRid != obj.wServiceCounterRid)?.Foreach(item => item.IsSelectedServiceCounter = false);
+            }
             if (obj != null && ValidateData(obj)) {
                 string[,] arr = { { obj.wName, obj.wLongitude.ToString(), obj.wLatitude.ToString(), obj.wRadius.ToString() } };
 
@@ -264,7 +269,7 @@ namespace RollsMary.Master.ViewModel {
 
         private bool ValidateData(GetServiceCounterGPSLstResult record) {
             if (record != null) {
-                if (string.IsNullOrEmpty(record.wName)) {
+                if (string.IsNullOrWhiteSpace(record.wName)) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeSERVICECOUNTERGPS_Core, " " + Lang.wName)));
                     return false;
                 } else if (!Regex.IsMatch(record.wLongitude.ToString(), @"^\-?[1-9]\d*(?:\.\d+)?$") || record.wLongitude > 180 || record.wLongitude < -180) {
@@ -535,6 +540,8 @@ namespace RollsMary.Master.ViewModel {
                 if (_result.Count() <= 0) {
                     return;
                 } else {
+                    ServiceCounterGPSLstData.Where(obj => obj.wServiceCounterRid == pServiceCounterRid && obj.RowID > 0)?.Foreach(obj => obj.IsSelectedServiceCounter = true);
+                    ServiceCounterGPSLstData.Where(obj => obj.wServiceCounterRid != pServiceCounterRid)?.Foreach(obj => obj.IsSelectedServiceCounter = false);
                     var _count = _result.Count();
                     string[,] arr = new string[_count, 4];
 

@@ -11487,6 +11487,9 @@ namespace RollsMary.Master.MasterService {
         private bool IsEditField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSelectedServiceCounterField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11557,6 +11560,19 @@ namespace RollsMary.Master.MasterService {
                 if ((this.IsEditField.Equals(value) != true)) {
                     this.IsEditField = value;
                     this.RaisePropertyChanged("IsEdit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSelectedServiceCounter {
+            get {
+                return this.IsSelectedServiceCounterField;
+            }
+            set {
+                if ((this.IsSelectedServiceCounterField.Equals(value) != true)) {
+                    this.IsSelectedServiceCounterField = value;
+                    this.RaisePropertyChanged("IsSelectedServiceCounter");
                 }
             }
         }

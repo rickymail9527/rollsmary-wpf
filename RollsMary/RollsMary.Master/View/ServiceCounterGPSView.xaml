@@ -38,9 +38,8 @@
                     <ControlTemplate TargetType="{x:Type ToggleButton}">
                         <Border
                             Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="3">
+                            BorderBrush="#CCCCCC"
+                            BorderThickness="0,1,1,1">
                             <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" />
                         </Border>
                     </ControlTemplate>
@@ -123,6 +122,31 @@
                 </Run><Run Text="{Binding Title, Mode=OneTime, IsAsync=True}" />
             </TextBlock>
         </DataTemplate>
+
+
+        <Style TargetType="{x:Type ListViewItem}">
+            <Setter Property="BorderBrush" Value="#CCCCCC" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Foreground" Value="#666666" />
+
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="true">
+                    <Setter Property="Background" Value="#C7E6FA" />
+                </Trigger>
+                <Trigger Property="IsSelected" Value="false">
+                    <Setter Property="Background" Value="#F5F5F5" />
+                </Trigger>
+
+                <DataTrigger Binding="{Binding Path=IsSelectedServiceCounter}" Value="True">
+                    <Setter Property="Background" Value="#C7E6FA" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Path=IsSelectedServiceCounter}" Value="False">
+                    <Setter Property="Background" Value="#F5F5F5" />
+                </DataTrigger>
+            </Style.Triggers>
+
+        </Style>
     </local:BaseCore.Resources>
 
     <AdornerDecorator>
@@ -132,7 +156,7 @@
             </DockPanel.Resources>
             <Grid DockPanel.Dock="Top">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="700" />
                     <ColumnDefinition Width="16" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
@@ -267,7 +291,23 @@
                         </ListView.GroupStyle>
                         <ListView.Resources>
                             <Style TargetType="{x:Type GridViewColumnHeader}">
+                                <Setter Property="Height" Value="48" />
+                                <Setter Property="Background" Value="#FFEFF9FF" />
+                                <Setter Property="Foreground" Value="#FF3A3F4B" />
+                                <Setter Property="FontSize" Value="14" />
                                 <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                <Setter Property="VerticalContentAlignment" Value="Center" />
+                                <Setter Property="SnapsToDevicePixels" Value="True" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
+                                            <DockPanel Background="{TemplateBinding Background}">
+                                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                            </DockPanel>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
                             </Style>
                         </ListView.Resources>
                         <ListView.View>
@@ -288,7 +328,10 @@
                                     </GridViewColumnHeader>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBox IsEnabled="{Binding IsEdit}" Text="{Binding wName, Mode=TwoWay}" />
+                                            <TextBox
+                                                Height="32"
+                                                IsEnabled="{Binding IsEdit}"
+                                                Text="{Binding wName, Mode=TwoWay}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -302,7 +345,10 @@
                                     </GridViewColumnHeader>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBox IsEnabled="{Binding IsEdit}" Text="{Binding wLongitude, Mode=TwoWay}" />
+                                            <TextBox
+                                                Height="32"
+                                                IsEnabled="{Binding IsEdit}"
+                                                Text="{Binding wLongitude, Mode=TwoWay}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -316,7 +362,10 @@
                                     </GridViewColumnHeader>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBox IsEnabled="{Binding IsEdit}" Text="{Binding wLatitude, Mode=TwoWay}" />
+                                            <TextBox
+                                                Height="32"
+                                                IsEnabled="{Binding IsEdit}"
+                                                Text="{Binding wLatitude, Mode=TwoWay}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -330,15 +379,18 @@
                                     </GridViewColumnHeader>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBox IsEnabled="{Binding IsEdit}" Text="{Binding wRadius, Mode=TwoWay}" />
+                                            <TextBox
+                                                Height="32"
+                                                IsEnabled="{Binding IsEdit}"
+                                                Text="{Binding wRadius, Mode=TwoWay}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn Width="100">
-                                    <GridViewColumnHeader Width="100" HorizontalContentAlignment="Right" />
+                                    <GridViewColumnHeader Width="100" />
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                                            <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
                                                 <Button
                                                     Width="25"
                                                     Height="25"
@@ -380,9 +432,7 @@
                                                     Margin="2"
                                                     HorizontalContentAlignment="Center"
                                                     VerticalContentAlignment="Bottom"
-                                                    Background="#FF848484"
-                                                    Content="&#xF707;"
-                                                    FontFamily="{IconFontFamily}">
+                                                    Background="#FF848484">
                                                     <i:Interaction.Triggers>
                                                         <i:EventTrigger EventName="Click">
                                                             <i:CallMethodAction
@@ -408,15 +458,12 @@
                                                             </Style.Triggers>
                                                         </Style>
                                                     </Button.Style>
+                                                    <Path Style="{StaticResource PenPath}" />
                                                 </Button>
                                                 <Button
                                                     Width="25"
                                                     Height="25"
-                                                    Margin="2"
-                                                    Background="Red"
-                                                    Content="&#xF002;"
-                                                    FontFamily="{IconFontFamily}"
-                                                    Foreground="White">
+                                                    Margin="2">
                                                     <i:Interaction.Triggers>
                                                         <i:EventTrigger EventName="Click">
                                                             <i:CallMethodAction
@@ -426,7 +473,7 @@
                                                         </i:EventTrigger>
                                                     </i:Interaction.Triggers>
                                                     <Button.Style>
-                                                        <Style TargetType="{x:Type Button}">
+                                                        <Style BasedOn="{StaticResource ColseButtonStyle}" TargetType="{x:Type Button}">
                                                             <Setter Property="Visibility" Value="Collapsed" />
                                                             <Style.Triggers>
                                                                 <MultiDataTrigger>
