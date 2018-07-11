@@ -160,7 +160,7 @@ BEGIN
 <wAgentCode_Display> <wAgentCName>
 <wtxtTelbCust>: <wTelbCust_Display> <wTelbCustCName>
 <wtxtCRAmount>:  <wCRAmount> <wCRCurrCode>
-<wtxtBuyPoint>: <wPoint><wtxtPoint>
+<wtxtBuyPoint>: <wPoint>
 <wtxtWalletTotalBal>:
 <wWalletTotalBalStr>
 
@@ -412,14 +412,6 @@ BEGIN
            N'txtInquiryCall', -- wTemplateName - nvarchar(40)
            N'查詢的信息 - 繁體中文', -- wTemplateDesc - nvarchar(100)
            N'(如有任何查詢，請致電聯絡我們，查詢電話： +63-2299-1988)'  -- wValue - nvarchar(3000)
-      ),
-      ( NULL,   -- wSMSLex3Id - int
-           'SMS_TELB_WALLET_AGENT_ASSIGN_POINT',  -- wTemplateType - varchar(50)
-           'zh-TW',  -- wLang - varchar(10)
-           6,   -- wRecipientType - int
-           N'txtPoint', -- wTemplateName - nvarchar(40)
-           N'點 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-           N'點'  -- wValue - nvarchar(3000)
       )
 
 END	
@@ -447,7 +439,7 @@ BEGIN
 <wLineGrpCompCName>
 <wAgentCode_Display> <wAgentCName>
 <wtxtTelbCust>: <wTelbCust_Display> <wTelbCustCName>
-<wtxtFundOutAmount>: <wFundOutAmount><wtxtPoint> <wFundOutCurrCode>
+<wtxtFundOutAmount>: <wFundOutAmount> <wFundOutCurrCode>
 <wtxtWalletTotalBal>: 
 <wWalletTotalBalStr>
 
@@ -651,15 +643,8 @@ BEGIN
            N'txtFundOutAmount', -- wTemplateName - nvarchar(40)
            N'賣點總額 - 繁體中文', -- wTemplateDesc - nvarchar(100)
            N'賣點總額'  -- wValue - nvarchar(3000)
-      ),  
-           ( NULL,   -- wSMSLex3Id - int
-           'SMS_TELB_WALLET_CUST_FUND_OUT',  -- wTemplateType - varchar(50)
-           'zh-TW',  -- wLang - varchar(10)
-           6,   -- wRecipientType - int
-           N'txtPoint', -- wTemplateName - nvarchar(40)
-           N'點 - 繁體中文', -- wTemplateDesc - nvarchar(100)
-           N'點'  -- wValue - nvarchar(3000)
-      ),
+      ), 
+          
 	  ( NULL,   -- wSMSLex3Id - int
            'SMS_TELB_WALLET_CUST_FUND_OUT',  -- wTemplateType - varchar(50)
            'zh-TW',  -- wLang - varchar(10)
