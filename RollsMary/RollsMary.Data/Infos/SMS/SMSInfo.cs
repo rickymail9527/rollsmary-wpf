@@ -1720,6 +1720,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUpdByCName = _displayUserIdOnly ? "" : (_user == null) ? _agentExtupdate.wUsrCName : _user.wCName;
                                 (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAuthByUsrId = string.Empty;
                                 (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAuthByCName = string.Empty;
+
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAgentCodeIn = pRt.pAgentCodeIn;
                                 //GetAgentShareGrp有可能會查不到，比如修改授權卡和過數卡時
                                 var agentTypeSharegrp = _dc.GetAgentShareGrp(pRt.pAgentCodeIn).FirstOrDefault();
                                 (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAgentLine = agentTypeSharegrp == null ? "" : agentTypeSharegrp.wAgentLine;

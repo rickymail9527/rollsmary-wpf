@@ -3,6 +3,7 @@
 namespace RollsMary.Share.Models.SMS {
 
     public class SMSAgentUpdateModel {
+        public string wAgentCodeIn { get; set; }
         public string wAgentCode { get; set; }
         public string wAgentCName { get; set; }
         public string wAgentEName { get; set; }
