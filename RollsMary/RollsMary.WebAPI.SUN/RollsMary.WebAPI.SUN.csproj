@@ -165,6 +165,7 @@
     <Compile Include="Models\ApiSUNVIP\ApiSUNVIP.cs" />
     <Compile Include="Models\ApiSUNMD.cs" />
     <Compile Include="Models\ApiSUNCRM.cs" />
+    <Compile Include="Models\ApiSUNVIP\getVIPLiveCompStageList.cs" />
     <Compile Include="Models\ApiSUNVIP\getVIPRealTimeWorkRecordList.cs" />
     <Compile Include="Models\ApiSUNVIP\setVIPRealTimeWorkRecord.cs" />
     <Compile Include="Models\ApiSUNVIP\SUNVIPApiBase.cs" />

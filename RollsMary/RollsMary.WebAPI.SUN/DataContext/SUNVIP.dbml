@@ -635,4 +635,25 @@
       <Column Name="wUpdUsrEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNVIP_GetVIPLiveCompStageList" Method="SUNVIP_GetVIPLiveCompStageList">
+    <Parameter Name="pUsrRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUNVIP_GetVIPLiveCompStageListResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wLocationCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRegion" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wRegionCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCountByPerson" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCountByTeam" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNVIP_GetCompOnDutyVIPStaff" Method="SUNVIP_GetCompOnDutyVIPStaff">
+    <ElementType Name="SUNVIP_GetCompOnDutyVIPStaffResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
+      <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wStaffEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -16,6 +16,7 @@ using System.Web.Http.Results;
 using System.Xml.Linq;
 using RollsMary.WebAPI.SUN.Models.ApiSUNVIP;
 
+
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNVIPController : ApiController {
         //write db
@@ -70,18 +71,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         [HttpPost]
         public JsonResult<SetTipsTranRecordRp> SetTipsTran([FromBody]SetTipsTranRecordRt pRt) {
             SetTipsTranRecordRp _rp = new SetTipsTranRecordRp();
+
             if (pRt == null) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
-                _rp.wMessage = "No Input Data";
+                _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                 return Json(_rp);
             }
-
             if (pRt.pLocation == null || pRt.pCurrencyCode == null || pRt.pAmount == 0 || pRt.pPaymentMethod == null ||
                 pRt.pPaymentMethod == null || pRt.pManagerRemark == null || pRt.pManagerUsrId == 0 || pRt.pUpdUsrId == 0) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
-                _rp.wMessage = "Please fill in the required fields";
+                _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                 return Json(_rp);
             }
 
@@ -217,7 +218,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             if (pRt.pRowID == null) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
-                _rp.wMessage = "Row ID cannot be null";
+                _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                 return Json(_rp);
             }
 
@@ -225,7 +226,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 pRt.pDepositorUsrId == 0 || pRt.pUpdUsrId == 0) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
-                _rp.wMessage = "Please fill in the required fields";
+                _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                 return Json(_rp);
             }
 
@@ -291,7 +292,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             if (pRt.pUsrID == null || pRt.pFromDate == DateTime.MinValue || pRt.pToDate == DateTime.MinValue) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
-                _rp.wMessage = "usrId/fromDate/toDate cannnot be null";
+                _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                 return Json(_rp);
             }
 
@@ -889,7 +890,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 pRt.pInTouchAgentIdentityList == null || pRt.pRemark == null || pRt.pStatus == null || pRt.pStaffList == null || pRt.pUpdUsrId == 0) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
-                _rp.wMessage = "Please fill in the required fields";
+                _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                 return Json(_rp);
             }
 
@@ -1019,7 +1020,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 pRt.pRemark == null || pRt.pStatus == null || pRt.pStaffList == null || pRt.pRollTranNo == 0 || pRt.pUpdUsrId == 0) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
-                _rp.wMessage = "Please fill in the required fields";
+                _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                 return Json(_rp);
             }
 
@@ -1154,16 +1155,22 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (pRt.pUsrID == null) {
                     _rp.wCode = 999;
                     _rp.wSuccess = false;
-                    _rp.wMessage = "Please fill in the required fields";
+                    _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                     return Json(_rp);
                 }
             } else if (pRt.pType == input_type_RowID) {
                 if (pRt.pRowID == null) {
                     _rp.wCode = 999;
                     _rp.wSuccess = false;
-                    _rp.wMessage = "Please fill in the required fields";
+                    _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                     return Json(_rp);
                 }
+            }
+            else {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = MsgLang.err_Wrong_Type;
+                return Json(_rp);
             }
 
 
@@ -1278,7 +1285,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 pRt.pOnsite == null || pRt.pStaffLst== null || pRt.pUpdUsrId == 0) {
                     _rp.wCode = 999;
                     _rp.wSuccess = false;
-                    _rp.wMessage = "Please fill in the required fields";
+                    _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                     return Json(_rp);
             }
 
@@ -1323,7 +1330,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     break;
                 case "MOVE":
                     realTimeWorkDtl.wLocationType = pRt.pMove.pLocationType;
-                    realTimeWorkDtl.wToLocationCompNo = pRt.pMove.pLocationCompNo;
+                    realTimeWorkDtl.wLocationCompNo = pRt.pMove.pLocationCompNo;
                     realTimeWorkDtl.wLocationName = pRt.pMove.pLocationName;
                     realTimeWorkDtl.wToLocationType = pRt.pMove.pToLocationType;
                     realTimeWorkDtl.wToLocationCompNo = pRt.pMove.pToLocationCompNo;
@@ -1332,7 +1339,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     break;
                 case "NONAGENTJOB":
                     realTimeWorkDtl.wLocationType = pRt.pNonAgentJob.pLocationType;
-                    realTimeWorkDtl.wToLocationCompNo = pRt.pNonAgentJob.pLocationCompNo;
+                    realTimeWorkDtl.wLocationCompNo = pRt.pNonAgentJob.pLocationCompNo;
                     realTimeWorkDtl.wLocationName = pRt.pNonAgentJob.pLocationName;
                     realTimeWorkDtl.wWorkType = pRt.pNonAgentJob.pType;
                     realTimeWorkDtl.wRemark = pRt.pNonAgentJob.pRemark;
@@ -1350,6 +1357,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     break;
                 case "ONSITE":
                     realTimeWorkDtl.wCompNo = pRt.pOnsite.pCompNo;
+                    realTimeWorkDtl.wRemark = pRt.pOnsite.pRemark;
                     break;
             }
 
@@ -1395,21 +1403,25 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             //input validation
             const string input_type_User = "USER";
             const string input_type_RowID = "ROWID";
-
             if (pRt.pType == input_type_User) {
                 if (pRt.pUsrID == null) {
                     _rp.wCode = 999;
                     _rp.wSuccess = false;
-                    _rp.wMessage = "Please fill in the required fields";
+                    _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                     return Json(_rp);
                 }
             } else if (pRt.pType == input_type_RowID) {
                 if (pRt.pRowID == null) {
                     _rp.wCode = 999;
                     _rp.wSuccess = false;
-                    _rp.wMessage = "Please fill in the required fields";
+                    _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                     return Json(_rp);
                 }
+            } else {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = MsgLang.err_Wrong_Type;
+                return Json(_rp);
             }
 
             try {
@@ -1478,7 +1490,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 break;
                             case "OTHER":
                                 data.wOther = new Other();
-                                data.wMeet.pRemark = WorkRecord.wRemark;
+                                data.wOther.pRemark = WorkRecord.wRemark;
                                 break;
                             case "24HR":
                                 data.wTwentyFourHr = new TwentyFourHr();
@@ -1488,6 +1500,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             case "ONSITE":
                                 data.wOnsite = new Onsite();
                                 data.wOnsite.pCompNo = WorkRecord.wCompNo.GetValueOrDefault();
+                                data.wOnsite.pRemark = WorkRecord.wRemark;
                                 break;
                         }
                         result.Add(data);
@@ -1504,7 +1517,66 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return Json(_rp);
         }
+        #endregion
 
+        #region 場館客人分報介面
+        //2.0 主檢視目前跟user 相關的介面各場館客人分報介面 :   (POST, GET API, Name : getVIPLiveCompStageList)
+        [HttpPost]
+        public JsonResult<getVIPLiveCompStageListRp> getVIPLiveCompStageList([FromBody]getVIPLiveCompStageListRt pRt) {
+            getVIPLiveCompStageListRp _rp = new getVIPLiveCompStageListRp();
+            List<VIPLiveCompStageDataModel> resultLst = new List<VIPLiveCompStageDataModel>();
+
+
+            //input validation
+            if(pRt == null || pRt.pUsrId == 0) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
+                return Json(_rp);
+            }
+
+            try {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    List<SUNVIP_GetVIPLiveCompStageListResult> LiveCompStageLst =  _dc.SUNVIP_GetVIPLiveCompStageList(pRt.pUsrId).ToList();
+                    List<SUNVIP_GetCompOnDutyVIPStaffResult> CompOnDutyVIPStaffLst = _dc.SUNVIP_GetCompOnDutyVIPStaff().ToList();
+
+                    foreach (SUNVIP_GetVIPLiveCompStageListResult LiveCompStage in LiveCompStageLst) {
+                        List<OnDutyVipStaffDataModel> OnDutyVipStaff = new List<OnDutyVipStaffDataModel>();
+                        foreach(SUNVIP_GetCompOnDutyVIPStaffResult CompOnDutyVIPStaff in CompOnDutyVIPStaffLst) {
+                            if(CompOnDutyVIPStaff.wCompNo == LiveCompStage.wCompNo) {
+                                OnDutyVipStaffDataModel staff = new OnDutyVipStaffDataModel() {
+                                    wStaffEName = CompOnDutyVIPStaff.wStaffEName,
+                                    wStatus = CompOnDutyVIPStaff.wStatus
+                                };
+                                OnDutyVipStaff.Add(staff);
+                            }
+                        }
+
+                        VIPLiveCompStageDataModel resultData = new VIPLiveCompStageDataModel() {
+                            wCompNo = LiveCompStage.wCompNo.GetValueOrDefault(),
+                            wCompName = LiveCompStage.wCompCName,
+                            wLocation = LiveCompStage.wLocation,
+                            wLocationName = LiveCompStage.wLocationCName,
+                            wRegion = LiveCompStage.wRegion,
+                            wRegionName = LiveCompStage.wRegionCName,
+                            wCountByPerson = LiveCompStage.wCountByPerson.GetValueOrDefault(),
+                            wCountByTeam = LiveCompStage.wCountByTeam.GetValueOrDefault(),
+                            OnDutyVipStaff = OnDutyVipStaff
+                        };
+                        resultLst.Add(resultData);
+                    }
+                }
+                _rp.wResult = resultLst;
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+            return Json(_rp);
+        }
         #endregion
 
     }

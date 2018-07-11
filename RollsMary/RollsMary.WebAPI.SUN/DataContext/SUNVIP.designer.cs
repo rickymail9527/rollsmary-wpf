@@ -269,6 +269,20 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pType, pUsrRowID, pRowID);
 			return ((ISingleResult<SUNVIP_GetVIPRealTimeWorkRecordListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNVIP_GetVIPLiveCompStageList")]
+		public ISingleResult<SUNVIP_GetVIPLiveCompStageListResult> SUNVIP_GetVIPLiveCompStageList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrRowID);
+			return ((ISingleResult<SUNVIP_GetVIPLiveCompStageListResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNVIP_GetCompOnDutyVIPStaff")]
+		public ISingleResult<SUNVIP_GetCompOnDutyVIPStaffResult> SUNVIP_GetCompOnDutyVIPStaff()
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+			return ((ISingleResult<SUNVIP_GetCompOnDutyVIPStaffResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNVIP_GetTipsOptionLstResult
@@ -8464,6 +8478,238 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				if ((this._wUpdUsrEName != value))
 				{
 					this._wUpdUsrEName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNVIP_GetVIPLiveCompStageListResult
+	{
+		
+		private System.Nullable<int> _wCompNo;
+		
+		private string _wCompCName;
+		
+		private string _wLocation;
+		
+		private string _wLocationCName;
+		
+		private string _wRegion;
+		
+		private string _wRegionCName;
+		
+		private System.Nullable<int> _wCountByPerson;
+		
+		private System.Nullable<int> _wCountByTeam;
+		
+		public SUNVIP_GetVIPLiveCompStageListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30)")]
+		public string wCompCName
+		{
+			get
+			{
+				return this._wCompCName;
+			}
+			set
+			{
+				if ((this._wCompCName != value))
+				{
+					this._wCompCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocation", DbType="VarChar(30)")]
+		public string wLocation
+		{
+			get
+			{
+				return this._wLocation;
+			}
+			set
+			{
+				if ((this._wLocation != value))
+				{
+					this._wLocation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationCName", DbType="NVarChar(30)")]
+		public string wLocationCName
+		{
+			get
+			{
+				return this._wLocationCName;
+			}
+			set
+			{
+				if ((this._wLocationCName != value))
+				{
+					this._wLocationCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegion", DbType="VarChar(30)")]
+		public string wRegion
+		{
+			get
+			{
+				return this._wRegion;
+			}
+			set
+			{
+				if ((this._wRegion != value))
+				{
+					this._wRegion = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionCName", DbType="NVarChar(30)")]
+		public string wRegionCName
+		{
+			get
+			{
+				return this._wRegionCName;
+			}
+			set
+			{
+				if ((this._wRegionCName != value))
+				{
+					this._wRegionCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCountByPerson", DbType="Int")]
+		public System.Nullable<int> wCountByPerson
+		{
+			get
+			{
+				return this._wCountByPerson;
+			}
+			set
+			{
+				if ((this._wCountByPerson != value))
+				{
+					this._wCountByPerson = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCountByTeam", DbType="Int")]
+		public System.Nullable<int> wCountByTeam
+		{
+			get
+			{
+				return this._wCountByTeam;
+			}
+			set
+			{
+				if ((this._wCountByTeam != value))
+				{
+					this._wCountByTeam = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNVIP_GetCompOnDutyVIPStaffResult
+	{
+		
+		private System.Nullable<int> _wCompNo;
+		
+		private string _wStatus;
+		
+		private System.Nullable<long> _wUsrRID;
+		
+		private string _wStaffEName;
+		
+		public SUNVIP_GetCompOnDutyVIPStaffResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(7)")]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRID", DbType="BigInt")]
+		public System.Nullable<long> wUsrRID
+		{
+			get
+			{
+				return this._wUsrRID;
+			}
+			set
+			{
+				if ((this._wUsrRID != value))
+				{
+					this._wUsrRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStaffEName", DbType="NVarChar(40)")]
+		public string wStaffEName
+		{
+			get
+			{
+				return this._wStaffEName;
+			}
+			set
+			{
+				if ((this._wStaffEName != value))
+				{
+					this._wStaffEName = value;
 				}
 			}
 		}

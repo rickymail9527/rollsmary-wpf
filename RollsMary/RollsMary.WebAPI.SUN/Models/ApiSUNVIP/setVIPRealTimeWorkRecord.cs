@@ -142,6 +142,10 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
     public class Onsite {
         [JsonProperty(PropertyName = "compNo")]
         public int pCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "remark")]
+        public string pRemark { get; set; }
+
     }
 
     public class StaffLst {
