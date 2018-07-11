@@ -10,7 +10,7 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    xmlns:util="clr-namespace:RollsMary.VIP.Helper"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.VIP.View.Birthday"
     mc:Ignorable="d"
     d:DesignWidth="1920">
@@ -21,28 +21,62 @@
             </ResourceDictionary.MergedDictionaries>
 
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <convert:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <convert:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+            <BindingProxy x:Key="ExpandProxy" Value="{x:True}" />
         </ResourceDictionary>
     </UserControl.Resources>
 
     <AdornerDecorator>
-        <Grid b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="7*" />
-                <ColumnDefinition Width="16" />
-                <ColumnDefinition Width="2*" />
-            </Grid.ColumnDefinitions>
-            <Grid>
+        <DockPanel>
+            <StackPanel
+                DockPanel.Dock="Top"
+                Height="50"
+                Orientation="Horizontal"
+                Background="{StaticResource Faded_LightBlue_FFB6C7DA}"
+                Visibility="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=OneWay, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                <ToggleButton IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Style="{StaticResource DropDownToggleButtonStyle}">
+                    <Path Style="{StaticResource DropdownPathStyle}" />
+                </ToggleButton>
+                <TextBlock
+                    FontSize="16"
+                    FontWeight="Bold"
+                    VerticalAlignment="Center"
+                    Foreground="{StaticResource Faded_Black_FF3A3F4B}">
+                    <Run Text="{Binding Year}" />
+                    <Run Text="{x:Static lang:Lang.txtYear}" />
+                    <Run Text="{Binding Month}" />
+                    <Run Text="{x:Static lang:Lang.txtMonth}" />
+                    <Run Text="{Binding SelectedRegion.Title}" />
+                </TextBlock>
+            </StackPanel>
+            <!--  收起時不顯示BusyCtrl  -->
+            <Grid b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" Visibility="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Grid.Style>
+                    <Style TargetType="{x:Type Grid}">
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsBusy}" Value="True" />
+                                    <Condition Binding="{Binding Source={StaticResource ExpandProxy}, Path=Value}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="b:AdornerBehaviour.ShowAdorner" Value="True" />
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="7*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="2*" />
+                </Grid.ColumnDefinitions>
                 <DockPanel
                     LastChildFill="False"
                     VerticalAlignment="Top"
                     Height="50"
                     Panel.ZIndex="1">
-                    <ToggleButton
-                        Name="CalendarDropDownButton"
-                        IsChecked="True"
-                        Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
-                        Style="{StaticResource DropDownToggleButtonStyle}">
+                    <ToggleButton IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Style="{StaticResource DropDownToggleButtonStyle}">
                         <Path Style="{StaticResource DropdownPathStyle}" />
                     </ToggleButton>
                     <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding SelectedRegion.Title}" />
@@ -55,14 +89,6 @@
                     </i:Interaction.Triggers>
                     <sdk:Calendar.Style>
                         <Style TargetType="{x:Type sdk:Calendar}">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding ElementName=CalendarDropDownButton, Path=IsChecked}" Value="True">
-                                    <Setter Property="CalendarVisibility" Value="Visible" />
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding ElementName=CalendarDropDownButton, Path=IsChecked}" Value="False">
-                                    <Setter Property="CalendarVisibility" Value="Collapsed" />
-                                </DataTrigger>
-                            </Style.Triggers>
                             <Setter Property="CalendarDayStyle">
                                 <Setter.Value>
                                     <Style TargetType="{x:Type ListBoxItem}">
@@ -259,143 +285,144 @@
                         </Style>
                     </sdk:Calendar.Style>
                 </sdk:Calendar>
-            </Grid>
-            <DockPanel Grid.Column="2" Background="{StaticResource Faded_LightBlue_FFEFF9FF}">
-                <DockPanel DockPanel.Dock="Top" Height="50" Background="{StaticResource Faded_LightBlue_FFB6C7DA}">
-                    <ToggleButton IsChecked="{Binding ElementName=CalendarDropDownButton, Path=IsChecked, Mode=TwoWay}" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Style="{StaticResource DropDownToggleButtonStyle}">
-                        <Path Style="{StaticResource DropdownPathStyle}" />
-                    </ToggleButton>
-                    <TextBlock
-                        FontSize="16"
-                        FontWeight="Bold"
-                        VerticalAlignment="Center"
-                        Foreground="{StaticResource Faded_Black_FF3A3F4B}">
-                        <Run Text="{Binding Year}" />
-                        <Run Text="{x:Static lang:Lang.txtYear}" />
-                        <Run Text="{Binding Month}" />
-                        <Run Text="{x:Static lang:Lang.txtMonth}" />
-                    </TextBlock>
-                    <ComboBox
-                        DockPanel.Dock="Right"
-                        Width="150"
-                        Height="35"
-                        Margin="0,0,10,0"
-                        Background="White"
-                        HorizontalAlignment="Right"
-                        DisplayMemberPath="Title"
-                        SelectedItem="{Binding SelectedRegion, Mode=TwoWay}"
-                        ItemsSource="{Binding RegionLst, Mode=OneWay}">
-                        <ComboBox.Resources>
-                            <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
-                                <Style.Resources>
-                                    <Style TargetType="{x:Type ToggleButton}">
-                                        <Setter Property="Background" Value="Transparent" />
-                                        <Setter Property="BorderBrush" Value="#FF347BCC" />
-                                        <Setter Property="BorderThickness" Value="0" />
-                                        <Setter Property="RenderTransformOrigin" Value=".5,.5" />
-                                        <Setter Property="HorizontalContentAlignment" Value="Left" />
-                                        <Setter Property="VerticalContentAlignment" Value="Center" />
-                                        <Setter Property="Template">
-                                            <Setter.Value>
-                                                <ControlTemplate TargetType="{x:Type ToggleButton}">
-                                                    <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
-                                                        <DockPanel>
-                                                            <Path
-                                                                x:Name="PART_DropDown"
-                                                                DockPanel.Dock="Right"
-                                                                Margin="2"
-                                                                Fill="#FF347BCC"
-                                                                Style="{StaticResource FilterPathStyle}" />
-                                                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                                                        </DockPanel>
-                                                    </Border>
-                                                </ControlTemplate>
-                                            </Setter.Value>
-                                        </Setter>
-                                    </Style>
-                                </Style.Resources>
-                            </Style>
-                        </ComboBox.Resources>
-                    </ComboBox>
-                </DockPanel>
-                <UniformGrid
-                    Columns="1"
-                    Margin="50,0,60,0"
-                    TextBlock.FontSize="18"
-                    TextBlock.Foreground="{StaticResource Faded_Blue_FF347BCC}">
-                    <UniformGrid.Style>
-                        <Style TargetType="{x:Type UniformGrid}">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding ElementName=CalendarDropDownButton, Path=IsChecked}" Value="True">
-                                    <Setter Property="Visibility" Value="Visible" />
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding ElementName=CalendarDropDownButton, Path=IsChecked}" Value="False">
-                                    <Setter Property="Visibility" Value="Collapsed" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </UniformGrid.Style>
-                    <DockPanel LastChildFill="False" VerticalAlignment="Center">
-                        <TextBlock DockPanel.Dock="Right" Width="50" />
-                        <TextBlock DockPanel.Dock="Right" Text="{Binding TotalCount, Mode=OneWay}" />
-                        <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtGiftTotalCountOfMonth}" />
-                    </DockPanel>
-                    <DockPanel LastChildFill="False" VerticalAlignment="Center">
-                        <TextBlock DockPanel.Dock="Right" Width="50" />
-                        <TextBlock DockPanel.Dock="Right" Text="{Binding ApprovedCount, Mode=OneWay}" />
-                        <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtGiftApprovedCountOfMonth}" />
-                    </DockPanel>
-                    <DockPanel LastChildFill="False" VerticalAlignment="Center">
-                        <TextBlock DockPanel.Dock="Right" Width="50" />
-                        <TextBlock DockPanel.Dock="Right" Text="{Binding UnSendCount}" />
-                        <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtGiftUnSendCountOfMonth}" />
-                    </DockPanel>
-                    <DockPanel LastChildFill="False" VerticalAlignment="Center">
-                        <TextBlock DockPanel.Dock="Right" Width="50" />
-                        <TextBlock DockPanel.Dock="Right" Text="{Binding TotalBudgetAmt}" />
-                        <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtTotalBudgetAmtOfMonth}" />
-                    </DockPanel>
-                    <DockPanel LastChildFill="False" VerticalAlignment="Center">
+                <DockPanel Grid.Column="2" Background="{StaticResource Faded_LightBlue_FFEFF9FF}">
+                    <DockPanel DockPanel.Dock="Top" Height="50" Background="{StaticResource Faded_LightBlue_FFB6C7DA}">
+                        <ToggleButton IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Style="{StaticResource DropDownToggleButtonStyle}">
+                            <Path Style="{StaticResource DropdownPathStyle}" />
+                        </ToggleButton>
                         <TextBlock
-                            Name="UnApproved"
-                            DockPanel.Dock="Right"
-                            Width="50"
-                            Text="&#xF70F;"
-                            TextAlignment="Center"
-                            FontSize="22"
-                            Foreground="{StaticResource Faded_Red_FFD0021B}"
-                            FontFamily="{IconFontFamily}">
-                            <TextBlock.ToolTip>
-                                <Label
-                                    FontSize="14"
-                                    Background="White"
-                                    BorderBrush="{StaticResource Faded_Red_FFD0021B}"
-                                    Foreground="{StaticResource Faded_Red_FFD0021B}"
-                                    VerticalContentAlignment="Center"
-                                    HorizontalContentAlignment="Center"
-                                    Style="{StaticResource PopupLabelStyle}">
-                                    <TextBlock>
-                                        <TextBlock.Text>
-                                            <MultiBinding StringFormat="{}{0} {1}{2}">
-                                                <Binding Path="UnApprovedCount" Mode="OneWay" />
-                                                <Binding Source="{x:Static lang:Lang.txtUnitTitle}" Mode="OneWay" />
-                                                <Binding Source="{x:Static lang:Lang.txtNotApprove}" Mode="OneWay" />
-                                            </MultiBinding>
-                                        </TextBlock.Text>
-                                    </TextBlock>
-                                </Label>
-                            </TextBlock.ToolTip>
+                            FontSize="16"
+                            FontWeight="Bold"
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource Faded_Black_FF3A3F4B}">
+                            <Run Text="{Binding Year}" />
+                            <Run Text="{x:Static lang:Lang.txtYear}" />
+                            <Run Text="{Binding Month}" />
+                            <Run Text="{x:Static lang:Lang.txtMonth}" />
                         </TextBlock>
-                        <TextBlock DockPanel.Dock="Right" Text="{Binding ApprovedBudgetAmt, Mode=OneWay}" />
-                        <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtApprovedBudgetAmtOfMonth}" />
+                        <ComboBox
+                            DockPanel.Dock="Right"
+                            Width="150"
+                            Height="35"
+                            Margin="0,0,10,0"
+                            Background="White"
+                            HorizontalAlignment="Right"
+                            DisplayMemberPath="Title"
+                            SelectedItem="{Binding SelectedRegion, Mode=TwoWay}"
+                            ItemsSource="{Binding RegionLst, Mode=OneWay}">
+                            <ComboBox.Resources>
+                                <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+                                    <Style.Resources>
+                                        <Style TargetType="{x:Type ToggleButton}">
+                                            <Setter Property="Background" Value="Transparent" />
+                                            <Setter Property="BorderBrush" Value="#FF347BCC" />
+                                            <Setter Property="BorderThickness" Value="0" />
+                                            <Setter Property="RenderTransformOrigin" Value=".5,.5" />
+                                            <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                                        <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                                                            <DockPanel>
+                                                                <Path
+                                                                    x:Name="PART_DropDown"
+                                                                    DockPanel.Dock="Right"
+                                                                    Margin="2"
+                                                                    Fill="#FF347BCC"
+                                                                    Style="{StaticResource FilterPathStyle}" />
+                                                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                                            </DockPanel>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </Style.Resources>
+                                </Style>
+                            </ComboBox.Resources>
+                        </ComboBox>
                     </DockPanel>
-                    <DockPanel LastChildFill="False" VerticalAlignment="Center">
-                        <TextBlock DockPanel.Dock="Right" Width="50" />
-                        <TextBlock DockPanel.Dock="Right" Text="{Binding BalanceBudgetAmt, Mode=OneWay}" />
-                        <TextBlock Text="{x:Static lang:Lang.txtBalanceBudgetAmtOfMonth}" />
-                    </DockPanel>
-                </UniformGrid>
-            </DockPanel>
-        </Grid>
+                    <UniformGrid
+                        Columns="1"
+                        Margin="50,0,60,0"
+                        TextBlock.FontSize="18"
+                        TextBlock.Foreground="{StaticResource Faded_Blue_FF347BCC}">
+                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
+                            <TextBlock DockPanel.Dock="Right" Width="50" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding TotalCount, Mode=OneWay}" />
+                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtGiftTotalCountOfMonth}" />
+                        </DockPanel>
+                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
+                            <TextBlock DockPanel.Dock="Right" Width="50" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding ApprovedCount, Mode=OneWay}" />
+                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtGiftApprovedCountOfMonth}" />
+                        </DockPanel>
+                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
+                            <TextBlock DockPanel.Dock="Right" Width="50" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding UnSendCount}" />
+                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtGiftUnSendCountOfMonth}" />
+                        </DockPanel>
+                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
+                            <TextBlock DockPanel.Dock="Right" Width="50" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding TotalBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
+                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtTotalBudgetAmtOfMonth}" />
+                        </DockPanel>
+                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
+                            <TextBlock
+                                DockPanel.Dock="Right"
+                                Width="50"
+                                Text="&#xF70F;"
+                                TextAlignment="Center"
+                                FontSize="22"
+                                Foreground="{StaticResource Faded_Red_FFD0021B}"
+                                FontFamily="{IconFontFamily}">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding UnApprovedCount}" Value="0">
+                                                <Setter Property="Visibility" Value="Hidden" />
+                                            </DataTrigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="ToolTip">
+                                                    <Setter.Value>
+                                                        <Label
+                                                            FontSize="14"
+                                                            Background="White"
+                                                            BorderBrush="{StaticResource Faded_Red_FFD0021B}"
+                                                            Foreground="{StaticResource Faded_Red_FFD0021B}"
+                                                            VerticalContentAlignment="Center"
+                                                            HorizontalContentAlignment="Center"
+                                                            Style="{StaticResource PopupLabelStyle}">
+                                                            <TextBlock>
+                                                                <TextBlock.Text>
+                                                                    <MultiBinding StringFormat="{}{0} {1}{2}">
+                                                                        <Binding Path="UnApprovedCount" Mode="OneWay" />
+                                                                        <Binding Source="{x:Static lang:Lang.txtUnitTitle}" Mode="OneWay" />
+                                                                        <Binding Source="{x:Static lang:Lang.txtNotApprove}" Mode="OneWay" />
+                                                                    </MultiBinding>
+                                                                </TextBlock.Text>
+                                                            </TextBlock>
+                                                        </Label>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding ApprovedBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
+                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtApprovedBudgetAmtOfMonth}" />
+                        </DockPanel>
+                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
+                            <TextBlock DockPanel.Dock="Right" Width="50" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding BalanceBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
+                            <TextBlock Text="{x:Static lang:Lang.txtBalanceBudgetAmtOfMonth}" />
+                        </DockPanel>
+                    </UniformGrid>
+                </DockPanel>
+            </Grid>
+        </DockPanel>
     </AdornerDecorator>
 </UserControl>

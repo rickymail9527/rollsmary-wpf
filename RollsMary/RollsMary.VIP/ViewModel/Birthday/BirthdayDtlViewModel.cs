@@ -15,14 +15,24 @@ using System.Threading.Tasks;
 
 namespace RollsMary.VIP.ViewModel.Birthday {
     public sealed class BirthdayDtlViewModel : MvvmObserver {
+        private DateTime __birthdayOfThisYear;
         private IVIPRepository __repository;
 
-        public BirthdayDtlViewModel(long pRowID, long pVIPPersonRid, int pYear, char pIsLeapMonth) {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pRowID"></param>
+        /// <param name="pVIPPersonRid"></param>
+        /// <param name="pYear"></param>
+        /// <param name="pIsLeapMonth"></param>
+        /// <param name="pBirthdayOfThisYear">// 今年生日（日曆選擇新曆日曆），用來計算預算</param>
+        public BirthdayDtlViewModel(long pRowID, long pVIPPersonRid, int pYear, char pIsLeapMonth, DateTime pBirthdayOfThisYear) {
             this.RowID = pRowID;
             this.VIPPersonRid = pVIPPersonRid;
             this.Year = pYear;
             this.IsLeapMonth = pIsLeapMonth;
 
+            this.__birthdayOfThisYear = pBirthdayOfThisYear;
             this.__repository = new VIPRepository();
         }
 
@@ -68,11 +78,16 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         // 禮物類別
-        private string __giftTypeCd;
+        private string __giftType;
         [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtBirthdayGiftType))]
-        public string GiftTypeCd {
-            get { return __giftTypeCd; }
-            set { this.SetValue(ref __giftTypeCd, value); }
+        public string GiftType {
+            get { return __giftType; }
+            set {
+                var _oldValue = __giftType;
+                var _newValue = value;
+                if (this.SetValue(ref __giftType, value))
+                    this.UpdateBirthdayGiftDate(_oldValue, _newValue);
+            }
         }
 
         private string __agentCodeIn;
@@ -111,22 +126,46 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __relationship, value); }
         }
 
+        // 慶生日期為新曆/農曆
         private bool __isChineseCalendar;
         public bool IsChineseCalendar {
             get { return __isChineseCalendar; }
             set { this.SetValue(ref __isChineseCalendar, value); }
         }
 
+        // 慶生日期（VIP客戶資料設定）
         private DateTime? __birthday;
         public DateTime? Birthday {
             get { return __birthday; }
             set { this.SetValue(ref __birthday, value); }
         }
 
+        // 送禮日期
         private DateTime? __presetGiftDt;
         public DateTime? PresetGiftDt {
             get { return __presetGiftDt; }
             set { this.SetValue(ref __presetGiftDt, value); }
+        }
+
+        // 預算比例
+        private decimal __budgetRatio;
+        public decimal BudgetRatio {
+            get { return __budgetRatio; }
+            set { this.SetValue(ref __budgetRatio, value); }
+        }
+
+        // 三月平均轉碼數
+        private decimal __rollingAvgAmt;
+        public decimal RollingAvgAmt {
+            get { return __rollingAvgAmt; }
+            set { this.SetValue(ref __rollingAvgAmt, value); }
+        }
+
+        // 欠M數
+        private decimal __creditAmt;
+        public decimal CreditAmt {
+            get { return __creditAmt; }
+            set { this.SetValue(ref __creditAmt, value); }
         }
 
         private string __approvedStatus;
@@ -259,13 +298,13 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         public void OnLoaded() {
-            this.LoadData(this.RowID, this.VIPPersonRid);
+            this.LoadData(this.RowID, this.__birthdayOfThisYear);
         }
 
         #region LoadData
-        private async void LoadData(long pBirthdayRid, long pVIPPersonRid) {
+        private async void LoadData(long pBirthdayRid, DateTime pBirthday) {
             try {
-                var _rp = await Task.Run(() => this.LoadBirthdayGift(pBirthdayRid, pVIPPersonRid));
+                var _rp = await Task.Run(() => this.LoadBirthdayGift(pBirthdayRid, pBirthday));
 
                 this.LoadBirthdayGiftCallback(_rp);
             } catch (Exception e) {
@@ -273,15 +312,15 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
-        private GetBirthdayGiftLstRp LoadBirthdayGift(long pBirthdayRid, long pVIPPersonRid) {
+        private GetBirthdayGiftLstRp LoadBirthdayGift(long pBirthdayRid, DateTime pBirthday) {
             var _rt = new GetBirthdayGiftLstRt {
                 pBirthdayRid = pBirthdayRid,
-                pVIPPersonRid = pVIPPersonRid,
+                pBirthday = pBirthday,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pBirthdayRid > 0 || pVIPPersonRid > 0 ? __repository?.GetBirthdayGiftLst(_rt) : null;
+            return pBirthdayRid > 0 ? __repository?.GetBirthdayGiftLst(_rt) : null;
         }
 
         private void LoadBirthdayGiftCallback(GetBirthdayGiftLstRp _rp) {
@@ -303,9 +342,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             return new BirthdayGiftDtlViewModel(result.RowID, result.RowID, result.wDocumentRid, result.wActionType) {
                 GiftReason = result.wGiftReason,
                 Gender = result.wGender,
-                BudgetCurrencyCd = result.wBudgetCurrency,
+                BudgetCurrency = result.wBudgetCurrency,
                 BudgetAmt = result.wBudgetAmt,
-                CostCurrencyCd = result.wCostCurrency,
+                CostCurrency = result.wCostCurrency,
                 CostAmt = result.wCostAmt,
                 ImageData = result.wDocumentData,
                 ImageName = result.wDocumentName,
@@ -330,9 +369,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 wActionType = item.ActionType,
                 wGiftReason = item.GiftReason,
                 wGiftDescription = item.GiftDescription,
-                wBudgetCurrency = item.BudgetCurrencyCd,
+                wBudgetCurrency = item.BudgetCurrency,
                 wBudgetAmt = item.BudgetAmt.Value,
-                wCostCurrency = item.CostCurrencyCd,
+                wCostCurrency = item.CostCurrency,
                 wCostAmt = item.CostAmt.Value,
                 wContactWay = item.ContactWay,
                 wTelNumber = item.TelNumber,
@@ -369,5 +408,26 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }).ToArray();
         }
         #endregion
+
+        private void UpdateBirthdayGiftDate(string oldGiftType, string newGiftType) {
+            if (oldGiftType != "002" && newGiftType == "002") {
+                var _ratio = ((int)Math.Floor(this.RollingAvgAmt) / 5000) + 1;
+                var _budgetAmt = 1000 * _ratio;
+                this.BirthdayGiftLst.Foreach(item => {
+                    item.BudgetAmt = _budgetAmt;
+                    item.CostAmt = _budgetAmt;
+                    item.GiftDescription = string.Empty;
+                    item.ImageName = null;
+                    item.ImageData = null;
+                });
+            } else if (oldGiftType == "002" && newGiftType != "002") {
+                var _budgetAmt = Math.Floor(this.RollingAvgAmt / 10000 * 6000) * this.BudgetRatio;
+
+                this.BirthdayGiftLst.Foreach(item => {
+                    item.BudgetAmt = _budgetAmt;
+                    item.CostAmt = 0;
+                });
+            }
+        }
     }
 }

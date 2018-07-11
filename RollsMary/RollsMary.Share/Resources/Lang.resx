@@ -28055,7 +28055,7 @@
     <value>未送出</value>
   </data>
   <data name="txtAvgRollingOfThreeMonthTitle" xml:space="preserve">
-    <value>近3個月平均</value>
+    <value>近3個月平均（萬）</value>
   </data>
   <data name="txtNoReturnTitle" xml:space="preserve">
     <value>欠M</value>

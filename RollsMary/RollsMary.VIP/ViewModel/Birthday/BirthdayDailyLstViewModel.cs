@@ -23,10 +23,29 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         private ReadOnlyCollection<Option> __giftStatusLst;
         private ReadOnlyCollection<Option> __agentIdentityLst;
 
+        private string __region;
+        private string __calendarType;
+
+        public string BirthdayStr {
+            get {
+                string _result = null;
+                //if (__calendarType == "Lunar") {
+                //    _result = ChineseCalendar.GetLunarYearMonthDay(this.Birthday);
+                //} else {
+                _result = this.Birthday.ToString("yyyy-MM-dd");
+                //}
+
+                return _result;
+            }
+        }
+
         private DateTime __birthday;
         public DateTime Birthday {
             get { return __birthday; }
-            set { this.SetValue(ref __birthday, value); }
+            private set {
+                this.SetValue(ref __birthday, value);
+                this.NotifyPropertyChanged(nameof(this.BirthdayStr));
+            }
         }
 
         private ObservableCollection<BirthdayDailyModel> __birthdayDailyLst;
@@ -34,7 +53,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             get { return __birthdayDailyLst ?? (__birthdayDailyLst = new ObservableCollection<BirthdayDailyModel>()); }
         }
 
-        public BirthdayDailyLstViewModel(DateTime birthday) {
+        public BirthdayDailyLstViewModel(DateTime birthday, string calendarType, string region) {
+            this.__region = region;
+            this.__calendarType = calendarType;
             this.Birthday = birthday;
 
             this.__repository = new VIPRepository();
@@ -53,7 +74,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 this.LoadGiftStatus();
                 this.LoadAgentIdentity();
 
-                var _rp = await Task.Run(() => this.LoadBirthdayDailyLst(this.Birthday));
+                var _rp = await Task.Run(() => this.LoadBirthdayDailyLst(this.Birthday, this.__calendarType, this.__region));
                 this.LoadBirthdayDailyLstCallback(_rp);
 
             } catch (Exception e) {
@@ -80,11 +101,11 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             this.__agentIdentityLst.Foreach(item => item.Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr)));
         }
 
-        private GetBirthdayDailyLstRp LoadBirthdayDailyLst(DateTime birthday) {
+        private GetBirthdayDailyLstRp LoadBirthdayDailyLst(DateTime birthday, string calendarType, string region) {
             var _rt = new GetBirthdayDailyLstRt {
-                pCalendarType = null,
+                pCalendarType = calendarType,
                 pBirthday = birthday,
-                pRegion = null,
+                pRegion = region,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };

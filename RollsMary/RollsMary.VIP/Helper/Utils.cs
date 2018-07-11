@@ -23,7 +23,7 @@ namespace RollsMary.VIP.Helper {
             return _lst;
         }
 
-        public static ReadOnlyCollection<Option> LoadAgentIdentity() {
+        public static ReadOnlyCollection<Option> LoadAuthIdentity() {
             return new ReadOnlyCollection<Option>(new[] {
                 new Option { Key = AUTH_IDENTITY.AUTH, Title = Lang.AuthIdentityAUTH },
                 new Option { Key = AUTH_IDENTITY.BOSS, Title = Lang.AuthIdentityBOSS },
@@ -140,8 +140,8 @@ namespace RollsMary.VIP.Helper {
             });
         }
 
-        public static ReadOnlyCollection<Option> LoadRelationship(bool pEmptyOption) {
-            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_RELATIONSHIP", pEmptyOption, false));
+        public static ReadOnlyCollection<Option> LoadRelationship(bool pEmptyOption, bool pShowCodeTitle = false) {
+            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_RELATIONSHIP", pEmptyOption, pShowCodeTitle));
         }
 
         public static ReadOnlyCollection<Option> LoadBirthdayRegion(bool pAllRegion) {
@@ -166,6 +166,10 @@ namespace RollsMary.VIP.Helper {
 
         public static ReadOnlyCollection<Option> LoadPersonIdentity(bool pEmptyOption) {
             return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_IDENTITY", pEmptyOption, false));
+        }
+
+        public static ReadOnlyCollection<Option> LoadCommonStatus(bool pEmptyOption) {
+            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("COMMON_STATUS", pEmptyOption, false));
         }
     }
 }

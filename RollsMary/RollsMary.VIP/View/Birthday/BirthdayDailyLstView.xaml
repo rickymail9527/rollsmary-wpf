@@ -47,7 +47,7 @@
         <DockPanel util:Clip.RadiusX="8" util:Clip.RadiusY="8">
             <Grid DockPanel.Dock="Top" Height="46">
                 <TextBlock Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Run Text="{Binding Birthday, StringFormat={}{0:yyyy-MM-dd}}" />
+                    <Run Text="{Binding BirthdayStr, Mode=OneWay}" />
                     <Run Text="{x:Static lang:Lang.txtBirthdayGiftInformationTitle}" />
                 </TextBlock>
                 <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource ColseButtonStyle}">
@@ -71,7 +71,7 @@
                     </i:Interaction.Triggers>
                     <DockPanel>
                         <TextBlock DockPanel.Dock="Top" Padding="0,0,0,8" Foreground="{StaticResource Faded_Blue_FF347BCC}">
-                            <Run Text="{Binding Birthday, StringFormat={}{0:yyyy-MM-dd}}" />
+                            <Run Text="{Binding BirthdayStr, Mode=OneWay}" />
                             <Run Text="{x:Static lang:Lang.txtBirthdayGiftInformationTitle}" />
                         </TextBlock>
                         <Rectangle DockPanel.Dock="Top" Height="2" Fill="{StaticResource Faded_Blue_FF347BCC}" />

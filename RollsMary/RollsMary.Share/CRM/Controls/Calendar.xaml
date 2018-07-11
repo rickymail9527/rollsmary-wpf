@@ -3,7 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:RollsMary.Share.CRM.Controls"
     xmlns:sort="clr-namespace:System.ComponentModel;assembly=WindowsBase">
-    
+
     <Style x:Key="{x:Type local:Calendar}" TargetType="{x:Type local:Calendar}">
         <Setter Property="Background" Value="White" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -354,21 +354,23 @@
                                         <Setter Property="Background" Value="Transparent" />
                                         <Setter Property="BorderBrush" Value="#FF8F8F8F" />
                                         <Setter Property="BorderThickness" Value="0,0,1,1" />
-                                        <Setter Property="Foreground" Value="#FF3A3F4B" />
                                         <Setter Property="FontWeight" Value="Bold" />
                                         <Setter Property="Template">
                                             <Setter.Value>
                                                 <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                                     <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                                                         <Button
+                                                            x:Name="PART_YearMonthButton"
                                                             Width="64"
                                                             Height="64"
-                                                            Background="{TemplateBinding Background}"
-                                                            Foreground="{TemplateBinding Foreground}"
                                                             CommandParameter="{Binding}"
                                                             Command="{Binding RelativeSource={RelativeSource AncestorType=ListBox}, Path=DataContext.ChangeYearOrDecadeCommand}">
                                                             <Button.Style>
                                                                 <Style TargetType="{x:Type Button}" BasedOn="{StaticResource StandardButtonStyle}">
+                                                                    <Setter Property="Background" Value="Transparent" />
+                                                                    <Setter Property="BorderBrush" Value="{x:Null}" />
+                                                                    <Setter Property="BorderThickness" Value="1" />
+                                                                    <Setter Property="Foreground" Value="#FF3A3F4B"/>
                                                                     <Setter Property="Content">
                                                                         <Setter.Value>
                                                                             <TextBlock>
@@ -380,7 +382,11 @@
                                                                     <Setter Property="Template">
                                                                         <Setter.Value>
                                                                             <ControlTemplate TargetType="{x:Type Button}">
-                                                                                <Border CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}" Background="{TemplateBinding Background}">
+                                                                                <Border
+                                                                                    Background="{TemplateBinding Background}"
+                                                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                                                    CornerRadius="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth}">
                                                                                     <ContentPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
                                                                                 </Border>
                                                                             </ControlTemplate>
@@ -399,21 +405,21 @@
                                                             </Button.Style>
                                                         </Button>
                                                     </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsSelected" Value="True">
+                                                            <Setter TargetName="PART_YearMonthButton" Property="BorderBrush" Value="#FF17B4A9" />
+                                                            <Setter TargetName="PART_YearMonthButton" Property="FontWeight" Value="Bold" />
+                                                        </Trigger>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="PART_YearMonthButton" Property="BorderBrush" Value="#FF17B4A9" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
                                                 </ControlTemplate>
                                             </Setter.Value>
                                         </Setter>
                                         <Style.Triggers>
                                             <Trigger Property="ItemsControl.AlternationIndex" Value="3">
                                                 <Setter Property="BorderThickness" Value="0,0,0,1" />
-                                            </Trigger>
-                                            <Trigger Property="IsSelected" Value="True">
-                                                <Setter Property="Background" Value="#FF17B4A9" />
-                                                <Setter Property="Foreground" Value="White" />
-                                                <Setter Property="FontWeight" Value="Bold" />
-                                            </Trigger>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter Property="Background" Value="#FFBEE2F8" />
-                                                <Setter Property="Foreground" Value="White" />
                                             </Trigger>
                                         </Style.Triggers>
                                     </Style>

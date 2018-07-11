@@ -1,6 +1,7 @@
 ﻿using Microsoft.Win32;
 using Microstar.Navigator.MvvmSharp;
 using RollsMary.Share.Resources;
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Data.Linq;
 using System.IO;
@@ -39,11 +40,11 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __gender, value); }
         }
 
-        private string __budgetCurrencyCd;
+        private string __budgetCurrency;
         [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.global_txtCurrency))]
-        public string BudgetCurrencyCd {
-            get { return __budgetCurrencyCd; }
-            set { this.SetValue(ref __budgetCurrencyCd, value); }
+        public string BudgetCurrency {
+            get { return __budgetCurrency; }
+            set { this.SetValue(ref __budgetCurrency, value); }
         }
 
         private decimal? __budgetAmt;
@@ -54,10 +55,25 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __budgetAmt, value); }
         }
 
+        private string __imageName;
+        public string ImageName {
+            get { return __imageName; }
+            set { this.SetValue(ref __imageName, value); }
+        }
+
         private ImageSource __imageSource;
         public ImageSource ImageSource {
             get { return __imageSource; }
             private set { this.SetValue(ref __imageSource, value); }
+        }
+
+        private Binary __imageData;
+        public Binary ImageData {
+            get { return __imageData; }
+            set {
+                this.SetValue(ref __imageData, value);
+                this.ImageSource = this.ConverteToBitmapImage(value?.ToArray());
+            }
         }
 
         private string __giftDescription;
@@ -66,11 +82,11 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __giftDescription, value); }
         }
 
-        private string __costCurrencyCd;
+        private string __costCurrency;
         [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.global_txtCurrency))]
-        public string CostCurrencyCd {
-            get { return __costCurrencyCd; }
-            set { this.SetValue(ref __costCurrencyCd, value); }
+        public string CostCurrency {
+            get { return __costCurrency; }
+            set { this.SetValue(ref __costCurrency, value); }
         }
 
         private decimal? __costAmt;
@@ -142,19 +158,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         private string __fileName = null;
         private byte[] __imageBuffer = null;
 
-        private string __imageName;
-        public string ImageName {
-            get { return __imageName; }
-            set { this.SetValue(ref __imageName, value); }
-        }
-
-        private Binary __imageData;
-        public Binary ImageData {
-            get { return __imageData; }
-            set {
-                this.SetValue(ref __imageData, value);
-                this.ImageSource = this.ConverteToBitmapImage(value?.ToArray());
-            }
+        public void ShowGiftImgView(Type TargetType, Grid Parent) {
+            Parent.Children.Add(Activator.CreateInstance(TargetType, this) as FrameworkElement);
         }
 
         public void Image_Loaded(object sender, RoutedEventArgs e) {
@@ -184,8 +189,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
-        public void SaveImage(bool pIsSave) {
-            if (pIsSave) {
+        public void SaveImage(bool isSave) {
+            if (isSave) {
                 this.ImageName = __fileName;
                 this.ImageData = new Binary(__imageBuffer);
             }
