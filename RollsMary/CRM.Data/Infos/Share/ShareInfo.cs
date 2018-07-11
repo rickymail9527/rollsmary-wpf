@@ -469,7 +469,7 @@ namespace CRM.Data.Infos.Share {
 
         #endregion
 
-        #region SMS History
+        #region SMS 
         public List<GetSMSHistoryResult> GetSMSHistory(GetSMSHistory_ShareRt pRt, ref string pMsg) {
             List<GetSMSHistoryResult> _rtnList = null;
             try {
@@ -482,6 +482,22 @@ namespace CRM.Data.Infos.Share {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetSMSHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetSMSAdditionalExpensesBookingResult> GetSMSAdditionalExpensesBooking(GetSMSAdditionalExpensesBookingRt pRt, ref string pMsg) {
+            List<GetSMSAdditionalExpensesBookingResult> _rtnList = null;
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSAdditionalExpensesBooking(pRt.pBookingRid, pRt.pGuid, pRt.bLangCd).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSAdditionalExpensesBooking", _ex);
                 throw new Exception(_ex.Message);
             }
         }
