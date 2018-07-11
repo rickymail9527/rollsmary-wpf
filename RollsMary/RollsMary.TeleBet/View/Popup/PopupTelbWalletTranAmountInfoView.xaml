@@ -1,0 +1,55 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.TeleBet.View.Popup.PopupTelbWalletTranAmountInfoView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    Height="500"
+    mc:Ignorable="d">
+
+    <local:BaseCore.Resources>
+
+        <uc:UcBusyCtrl x:Key="UcBusy" />
+    </local:BaseCore.Resources>
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource UcBusy}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <StackPanel
+                HorizontalAlignment="Right"
+                DockPanel.Dock="Top"
+                Orientation="Horizontal">
+                <TextBlock
+                    Margin="5,0"
+                    Style="{StaticResource TextStyle_Data}"
+                    Text="{x:Static lang:Lang.txtRecordCount}" />
+                <TextBlock
+                    Margin="5,0,20,0"
+                    Style="{StaticResource TextStyle_Data}"
+                    Text="{Binding RecordCount}" />
+            </StackPanel>
+
+            <uc:UcPagerView
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}"
+                DockPanel.Dock="Bottom" />
+            <b:ListViewEx
+                ItemsSource="{Binding TelebetCustomerIDAmountInfoLst}"
+                ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn DisplayMemberBinding="{Binding wTelbCustomerID}" Header="{x:Static lang:Lang.wTelbLoginID}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" Header="{x:Static lang:Lang.global_txtName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wOutAmountPoint}" />
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </DockPanel>
+    </AdornerDecorator>
+</local:BaseCore>
