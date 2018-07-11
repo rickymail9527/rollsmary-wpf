@@ -1632,8 +1632,13 @@ namespace CRM.Booking.ViewModel {
 
         private void UcStrCounterAndAccountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcStrCounterAndAccountViewModel" + "_" + e.PropertyName);
-            if (e.PropertyName == "wDebitStrCounter")
+            if (e.PropertyName == "wDebitStrCounter") {
                 LoadRoomAllotmentNameList();
+
+                // 如果扣數戶口改變，則需要選擇性地清空房間配額（如果沒有）
+                if (this.SelectedAllotmentRoom != null)
+                    this.SelectedAllotmentRoom = this.AllotmentRoomProvider.Resultlst?.FirstOrDefault(item => item.Key == this.SelectedAllotmentRoom.Key);
+            }
         }
 
         private void __UcTaskSheetLstVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {

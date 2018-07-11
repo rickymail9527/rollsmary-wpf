@@ -3052,6 +3052,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth);
 			return ((ISingleResult<SUNCRM_GetAgentFundFlowSummaryResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptEasyBetDailyInfo")]
+		public ISingleResult<GetRptEasyBetDailyInfoResult> GetRptEasyBetDailyInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIncludeMonth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIncludeAll)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDate, pIncludeMonth, pIncludeAll);
+			return ((ISingleResult<GetRptEasyBetDailyInfoResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptAgentRoveTranResult
@@ -169005,6 +169012,248 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wCreditTranCnt != value))
 				{
 					this._wCreditTranCnt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptEasyBetDailyInfoResult
+	{
+		
+		private System.Nullable<long> _wSessionID;
+		
+		private string _wTelbCustomerID;
+		
+		private string _wCurrCode;
+		
+		private System.Nullable<int> _wAllBetCnt;
+		
+		private System.Nullable<decimal> _wCapitalSum;
+		
+		private System.Nullable<decimal> _wRollingSum;
+		
+		private System.Nullable<decimal> _wWinLossSum;
+		
+		private System.Nullable<decimal> _wWithdrawal_CapitalSum;
+		
+		private System.Nullable<decimal> _wWithdrawal_WinSum;
+		
+		private System.Nullable<decimal> _wTableCheckOutAmt;
+		
+		private System.Nullable<decimal> _wBPlayRatio;
+		
+		private System.Nullable<decimal> _wBplayRatioHold;
+		
+		private string _wIsExit;
+		
+		public GetRptEasyBetDailyInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSessionID", DbType="BigInt")]
+		public System.Nullable<long> wSessionID
+		{
+			get
+			{
+				return this._wSessionID;
+			}
+			set
+			{
+				if ((this._wSessionID != value))
+				{
+					this._wSessionID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCustomerID", DbType="VarChar(30)")]
+		public string wTelbCustomerID
+		{
+			get
+			{
+				return this._wTelbCustomerID;
+			}
+			set
+			{
+				if ((this._wTelbCustomerID != value))
+				{
+					this._wTelbCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAllBetCnt", DbType="Int")]
+		public System.Nullable<int> wAllBetCnt
+		{
+			get
+			{
+				return this._wAllBetCnt;
+			}
+			set
+			{
+				if ((this._wAllBetCnt != value))
+				{
+					this._wAllBetCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalSum", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wCapitalSum
+		{
+			get
+			{
+				return this._wCapitalSum;
+			}
+			set
+			{
+				if ((this._wCapitalSum != value))
+				{
+					this._wCapitalSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingSum", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRollingSum
+		{
+			get
+			{
+				return this._wRollingSum;
+			}
+			set
+			{
+				if ((this._wRollingSum != value))
+				{
+					this._wRollingSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLossSum", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wWinLossSum
+		{
+			get
+			{
+				return this._wWinLossSum;
+			}
+			set
+			{
+				if ((this._wWinLossSum != value))
+				{
+					this._wWinLossSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWithdrawal_CapitalSum", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wWithdrawal_CapitalSum
+		{
+			get
+			{
+				return this._wWithdrawal_CapitalSum;
+			}
+			set
+			{
+				if ((this._wWithdrawal_CapitalSum != value))
+				{
+					this._wWithdrawal_CapitalSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWithdrawal_WinSum", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wWithdrawal_WinSum
+		{
+			get
+			{
+				return this._wWithdrawal_WinSum;
+			}
+			set
+			{
+				if ((this._wWithdrawal_WinSum != value))
+				{
+					this._wWithdrawal_WinSum = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableCheckOutAmt", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wTableCheckOutAmt
+		{
+			get
+			{
+				return this._wTableCheckOutAmt;
+			}
+			set
+			{
+				if ((this._wTableCheckOutAmt != value))
+				{
+					this._wTableCheckOutAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBPlayRatio", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wBPlayRatio
+		{
+			get
+			{
+				return this._wBPlayRatio;
+			}
+			set
+			{
+				if ((this._wBPlayRatio != value))
+				{
+					this._wBPlayRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBplayRatioHold", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wBplayRatioHold
+		{
+			get
+			{
+				return this._wBplayRatioHold;
+			}
+			set
+			{
+				if ((this._wBplayRatioHold != value))
+				{
+					this._wBplayRatioHold = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsExit", DbType="VarChar(1)")]
+		public string wIsExit
+		{
+			get
+			{
+				return this._wIsExit;
+			}
+			set
+			{
+				if ((this._wIsExit != value))
+				{
+					this._wIsExit = value;
 				}
 			}
 		}

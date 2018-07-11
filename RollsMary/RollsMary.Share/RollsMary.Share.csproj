@@ -239,6 +239,7 @@
     <Compile Include="Global\OptionLst\VIPCurrencyLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
     <Compile Include="Helper\BgWorker.cs" />
+    <Compile Include="Helper\Converters\GuidConverter.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMInputDatetimeConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMDateTimeOperationConverter.cs" />
@@ -884,6 +885,8 @@
     <Compile Include="Models\SMS\SMSCreditPresetModel.cs" />
     <Compile Include="Models\SMS\SMSCustWinLossGamblersTripModel.cs" />
     <Compile Include="Models\SMS\SMSEasyBetAgentDaily_CustModel.cs" />
+    <Compile Include="Models\SMS\SMSEasyBetDailyModel.cs" />
+    <Compile Include="Models\SMS\SMSEasyBetDaily_TypeModel.cs" />
     <Compile Include="Models\SMS\SMSForeignTranDtlModel.cs" />
     <Compile Include="Models\SMS\SMSFirstRollFollowModel.cs" />
     <Compile Include="Models\SMS\SMSIntroduceFollowStaffModel.cs" />

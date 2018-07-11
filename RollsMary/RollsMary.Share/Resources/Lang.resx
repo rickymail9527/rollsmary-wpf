@@ -25046,19 +25046,23 @@
     <value>房間類型</value>
   </data>
   <data name="txtBigBedRoomAmtTitle" xml:space="preserve">
-    <value>大床房型</value>
+    <value>大床
+房型</value>
   </data>
   <data name="txtDoubleBedRoomAmtTitle" xml:space="preserve">
-    <value>雙床房型</value>
+    <value>雙床
+房型</value>
   </data>
   <data name="txtSuiteRoomAmtTitle" xml:space="preserve">
     <value>套房</value>
   </data>
   <data name="txtTotalRoomAmtTitle" xml:space="preserve">
-    <value>房間數量</value>
+    <value>房間
+數量</value>
   </data>
   <data name="txtDayOffsetTitle" xml:space="preserve">
-    <value>入住天數</value>
+    <value>入住
+天數</value>
   </data>
   <data name="txtCheckInDateTitle" xml:space="preserve">
     <value>入住日期</value>
@@ -25091,10 +25095,12 @@
     <value>跟進人</value>
   </data>
   <data name="txtUpdateByTitle" xml:space="preserve">
-    <value>最後修改人</value>
+    <value>最後
+修改人</value>
   </data>
   <data name="txtUpdateDtTitle" xml:space="preserve">
-    <value>最後修改日期</value>
+    <value>最後
+修改日期</value>
   </data>
   <data name="txtLstTitle" xml:space="preserve">
     <value>列表</value>
@@ -25191,6 +25197,12 @@
   </data>
   <data name="txtProgressOrUntreated" xml:space="preserve">
     <value>跟進中&amp;待處理</value>
+  </data>
+  <data name="typeRETELEBTDAILYRPT_REPORT" xml:space="preserve">
+    <value>好E投日結報表</value>
+  </data>
+  <data name="txtNotExit" xml:space="preserve">
+    <value>未離場</value>
   </data>
   <data name="txtLastTakeOffDt" xml:space="preserve">
     <value>最後一程出發日期/時間</value>
@@ -28007,7 +28019,8 @@
     <value>VIP客戶資料保存成功</value>
   </data>
   <data name="txtBirthdayFollowDept" xml:space="preserve">
-    <value>MD/VIP跟進</value>
+    <value>MD/VIP
+跟進</value>
   </data>
   <data name="txtBirthdayGiftType" xml:space="preserve">
     <value>是否送禮</value>
@@ -28022,13 +28035,16 @@
     <value>送出日期</value>
   </data>
   <data name="txtBirthdaySMSStatus" xml:space="preserve">
-    <value>發信息狀態</value>
+    <value>發信息
+狀態</value>
   </data>
   <data name="txtPushWeChat" xml:space="preserve">
-    <value>微信推送名片</value>
+    <value>微信推
+送名片</value>
   </data>
   <data name="txtRefusedContact" xml:space="preserve">
-    <value>拒絕接觸</value>
+    <value>拒絕
+接觸</value>
   </data>
   <data name="txtActionType" xml:space="preserve">
     <value>操作</value>
@@ -28143,6 +28159,16 @@
   </data>
   <data name="txtCSAmt" xml:space="preserve">
     <value>存卡總提出</value>
+  </data>
+
+  <data name="typeCRMDASH_DEFAULTEXPANDBAR_Core" xml:space="preserve">
+    <value>預設收起曲尺</value>
+  </data>
+  <data name="typeAGENT_FOLLOW_ECOMMUNICATION_Core" xml:space="preserve">
+    <value>數碼通訊(跟進人)</value>
+  </data>
+  <data name="global_txtIsSystemProcess" xml:space="preserve">
+    <value>系統操作</value>
   </data>
   <data name="wCRAmt" xml:space="preserve">
     <value>存卡總存入</value>

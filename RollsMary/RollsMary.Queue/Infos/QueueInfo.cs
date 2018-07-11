@@ -1024,6 +1024,9 @@ namespace RollsMary.Queue.Infos {
 
                         string[] _FollowNoUpLevelLst = { };
 
+                        SMSEasyBetDailyModel _EasyBetDaily = new SMSEasyBetDailyModel();
+                        List<SMSEasyBetDaily_TypeModel> _EasyBetType = new List<SMSEasyBetDaily_TypeModel>();
+
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_STORE:
                             case SMSTemplateType.SMS_MONTHLYINT:
@@ -1584,7 +1587,21 @@ namespace RollsMary.Queue.Infos {
                                 _smsTemplateType = SMSTemplateType.SMS_TELB_WALLET_CUST_FUND_OUT;
                                 _smsDataObj = _SMSTelebetWalletCustFundOut;
                                 break;
-                                #endregion
+                            #endregion
+                            case SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY:
+                                _EasyBetType = _dc.GetEasyBetDailySMSInfo(pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSEasyBetDaily_TypeModel>()).ToList();
+                                _EasyBetDaily.wDate = pRt.pDate;
+                                _EasyBetDaily.wResultLst = _EasyBetType;
+
+                                _smsEbolaTemplateType = TemplateType.SMS_EASYBET_SUNPEOPLEDAILY;
+                                _smsTemplateType = SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY;
+                                _smsType = SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY.ToString();
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                _smsEbolaKey = "easybet";
+                                _smsDataObj = _EasyBetDaily;
+                                ManageSMSTypeList.Add(_smsType);
+                                break;
 
                         }
 
@@ -1703,7 +1720,8 @@ namespace RollsMary.Queue.Infos {
                                 }
                             }
                             //發送給AGNET 及 CUSTOMER
-                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN && pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE &&
+                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN && pRt.pSMSType != SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY &&
+								pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE &&
                                 pRt.pSMSType != SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
@@ -3324,5 +3342,20 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetEasyBetDailySMSInfoResult> GetEasyBetDailySMSInfo(DateTime pDate) {
+            List<GetEasyBetDailySMSInfoResult> _rtnList = new List<GetEasyBetDailySMSInfoResult>();
+
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtnList = _dc.GetEasyBetDailySMSInfo(pDate).ToList();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
+
     }
 }

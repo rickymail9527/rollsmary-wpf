@@ -1841,5 +1841,17 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetRptEasyBetDailyInfoResult> GetRptEasyBetDailyInfo(DateTime? pDate, char pIncludeMonth, char pIncludeAll) {
+            try {
+                List<GetRptEasyBetDailyInfoResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptEasyBetDailyInfo(pDate, pIncludeMonth, pIncludeAll).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }
