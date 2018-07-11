@@ -1841,5 +1841,17 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetRptMDWinLossInfo_AchieveChartResult> GetRptMDWinLossInfo_AchieveChart(string pAgentCodeIn, string pYearMth, string pShowSubLevel) {
+            try {
+                List<GetRptMDWinLossInfo_AchieveChartResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDWinLossInfo_AchieveChart(pAgentCodeIn, pYearMth, pShowSubLevel).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

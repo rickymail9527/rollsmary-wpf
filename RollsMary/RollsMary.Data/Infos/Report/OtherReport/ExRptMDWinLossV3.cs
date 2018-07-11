@@ -133,10 +133,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 var _Task_AgentFundFlow2 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYearMonth2));
                 var _Task_AgentFundFlow3 = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, pYear + pMonth));
                 var _Task_AgentFundFlowTotal = Task.Run(() => _info.SUNCRM_GetAgentFundFlowSummary(pAgentCodeIn, ""));
-
+                var _Task_AchieveChart = Task.Run(() => _info.GetRptMDWinLossInfo_AchieveChart(pAgentCodeIn, pYear + pMonth, pShowSubLevel));
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Check Start DB");
                 Task.WaitAll(_Task_WLInfo, _Task_Credit, _Task_AgentRelation, _Task_Credit, _Task_MDDtl, _Task_MDDtl2, _Task_MDLabel, _Task_ContactCount, _Task_ContactDtl, _Task_MDGift, _Task_SuggestCompAmt, _Task_MDAsset, _Task_MDLastCheckIn,
-                    _Task_MDPoint, _Task_MDCreditHistory, _Task_AgentFundFlow1, _Task_AgentFundFlow2, _Task_AgentFundFlow3, _Task_AgentFundFlowTotal);
+                    _Task_MDPoint, _Task_MDCreditHistory, _Task_AgentFundFlow1, _Task_AgentFundFlow2, _Task_AgentFundFlow3, _Task_AgentFundFlowTotal, _Task_AchieveChart);
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Check END DB");
 
 
@@ -157,6 +157,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlow2 = _Task_AgentFundFlow2.Result.FirstOrDefault();
                 SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlow3 = _Task_AgentFundFlow3.Result.FirstOrDefault();
                 SUNCRM_GetAgentFundFlowSummaryResult LstAgentFundFlowTotal = _Task_AgentFundFlowTotal.Result.FirstOrDefault();
+                List<GetRptMDWinLossInfo_AchieveChartResult> LstAchieveChart = _Task_AchieveChart.Result;
+
                 //System.Diagnostics.Debug.WriteLine("-------------------------------------Jacky Check Start PHOTO");
                 MemoryStream wPhoto = GetPhoto(Convert.ToInt64(pAgentCodeIn), FileCategory.AGENT.ToString(), FileType.ID.ToString(), 20, 1);
                 MemoryStream wBossPhoto = null;
@@ -195,6 +197,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 if (pPerformanceFlag == "Y") {
                     __excel.Worksheets["Sheet5"].Name = Lang.typeCRMDASH_AGENTACHIEVE_Core;
                     GenSection5(_PrintDate, pYear, DateTime.Now.AddYears(-1).Year.ToString(), _showsub, _region, __excel.Worksheets[4], LstMDDtl, LstMDDtl2);
+                    if (!_PrintPDF) {
+                        GetPieChart(_PrintDate, LstAchieveChart, __excel.Worksheets["ChartData"]);
+                    } else {
+
+                        __excel.Worksheets["Sheet6"].Delete();
+                    }
                 }
 
 
@@ -2216,50 +2224,114 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             return _rtn;
         }
-        /*
-        private void SetPieChart() {
 
-            var ws = __excel.Worksheets[0];
-            var chart = ws.Charts.Add(ChartType.Pie, "B7", "K27");
+        private void GetPieChart(string pPrintDate, List<GetRptMDWinLossInfo_AchieveChartResult> pLst, ExcelWorksheet _ws) {
+            int _ColNum = 1;
 
-            int numberOfEmployees = 4;
-            int numberOfYears = 4;
+            _ws.Cells["H1"].Value = pPrintDate;
+            _ws.Name = Lang.txtArchiveChart;
 
-            // Add data which is used by the chart.
-            var names = new string[] { "John Doe", "Fred Nurk", "Hans Meier", "Ivan Horvat" };
-            var random = new Random();
-            for (int i = 0; i < numberOfEmployees; ++i) {
-                ws.Cells[i + 1, 0].Value = names[i % names.Length] + (i < names.Length ? string.Empty : ' ' + (i / names.Length + 1).ToString());
+            decimal? _total = pLst.Where(x => x.wGroupType == "Area").Sum(x => x.wAllRollingHKD);
+            decimal? _totalCur = pLst.Where(x => x.wGroupType == "Area").Sum(x => x.wCurMthRollingHKD);
 
-                for (int j = 0; j < numberOfYears; ++j)
-                    ws.Cells[i + 1, j + 1].SetValue(random.Next(1000, 5000));
+            foreach (var item in pLst.Where(x => x.wGroupType == "Area")) {
+
+                _ws.Rows[0].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wAllRollingHKD, _total);
+                if (_total > 0)
+                    _ws.Rows[1].Cells[_ColNum].Value = item.wAllRollingHKD;
+                _ws.Rows[2].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wCurMthRollingHKD, _totalCur);
+                if (_totalCur > 0)
+                    _ws.Rows[3].Cells[_ColNum].Value = item.wCurMthRollingHKD;
+                _ColNum++;
             }
 
-            // Set header row and formatting.
-            ws.Cells[0, 0].Value = "Name";
-            ws.Cells[0, 0].Style.Font.Weight = ExcelFont.BoldWeight;
-            ws.Columns[0].Width = (int)LengthUnitConverter.Convert(3, LengthUnit.Centimeter, LengthUnit.ZeroCharacterWidth256thPart);
-            for (int i = 0, startYear = DateTime.Now.Year - numberOfYears; i < numberOfYears; ++i) {
-                ws.Cells[0, i + 1].SetValue(startYear + i);
-                ws.Cells[0, i + 1].Style.Font.Weight = ExcelFont.BoldWeight;
-                ws.Cells[0, i + 1].Style.NumberFormat = "General";
-                ws.Columns[i + 1].Style.NumberFormat = "\"$\"#,##0";
+            _ColNum = 1;
+            _total = pLst.Where(x => x.wGroupType == "Product").Sum(x => x.wAllRollingHKD);
+            _totalCur = pLst.Where(x => x.wGroupType == "Product").Sum(x => x.wCurMthRollingHKD);
+            foreach (var item in pLst.Where(x => x.wGroupType == "Product")) {
+
+                _ws.Rows[4].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wAllRollingHKD, _total);
+                if (_total > 0)
+                    _ws.Rows[5].Cells[_ColNum].Value = item.wAllRollingHKD;
+                _ws.Rows[6].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wCurMthRollingHKD, _totalCur);
+                if (_totalCur > 0)
+                    _ws.Rows[7].Cells[_ColNum].Value = item.wCurMthRollingHKD;
+                _ColNum++;
             }
 
-            chart.SelectData(ws.Cells.GetSubrangeAbsolute(0, 0, numberOfEmployees, numberOfYears));
+            _ColNum = 1;
+            _total = pLst.Where(x => x.wGroupType == "AreaMacauProduct").Sum(x => x.wAllRollingHKD);
+            _totalCur = pLst.Where(x => x.wGroupType == "AreaMacauProduct").Sum(x => x.wCurMthRollingHKD);
+            foreach (var item in pLst.Where(x => x.wGroupType == "AreaMacauProduct")) {
 
-            chart.Legend.IsVisible = false;
-            chart.DataLabels.LabelContainsCategoryName = true;
-            chart.DataLabels.LabelContainsSeriesName = true;
-            chart.DataLabels.LabelContainsValue = true;
-            chart.DataLabels.LabelPosition = DataLabelPosition.OutsideEnd;
+                _ws.Rows[8].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wAllRollingHKD, _total);
+                if (_total > 0)
+                    _ws.Rows[9].Cells[_ColNum].Value = item.wAllRollingHKD;
+                _ws.Rows[10].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wCurMthRollingHKD, _totalCur);
+                if (_totalCur > 0)
+                    _ws.Rows[11].Cells[_ColNum].Value = item.wCurMthRollingHKD;
+                _ColNum++;
+            }
 
+            _ColNum = 1;
+            _total = pLst.Where(x => x.wGroupType == "AreaManilaProduct").Sum(x => x.wAllRollingHKD);
+            _totalCur = pLst.Where(x => x.wGroupType == "AreaManilaProduct").Sum(x => x.wCurMthRollingHKD);
+            foreach (var item in pLst.Where(x => x.wGroupType == "AreaManilaProduct")) {
 
+                _ws.Rows[12].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wAllRollingHKD, _total);
+                if (_total > 0)
+                    _ws.Rows[13].Cells[_ColNum].Value = item.wAllRollingHKD;
+                _ws.Rows[14].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wCurMthRollingHKD, _totalCur);
+                if (_totalCur > 0)
+                    _ws.Rows[15].Cells[_ColNum].Value = item.wCurMthRollingHKD;
+                _ColNum++;
+            }
 
+            _ColNum = 1;
+            _total = pLst.Where(x => x.wGroupType == "AreaOversea").Sum(x => x.wAllRollingHKD);
+            _totalCur = pLst.Where(x => x.wGroupType == "AreaOversea").Sum(x => x.wCurMthRollingHKD);
+            foreach (var item in pLst.Where(x => x.wGroupType == "AreaOversea")) {
 
+                _ws.Rows[16].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wAllRollingHKD, _total);
+                if (_total > 0)
+                    _ws.Rows[17].Cells[_ColNum].Value = item.wAllRollingHKD;
+                _ws.Rows[18].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wCurMthRollingHKD, _totalCur);
+                if (_totalCur > 0)
+                    _ws.Rows[19].Cells[_ColNum].Value = item.wCurMthRollingHKD;
+                _ColNum++;
+            }
+
+            _ColNum = 1;
+            _total = pLst.Where(x => x.wGroupType == "AreaOverseaProduct").Sum(x => x.wAllRollingHKD);
+            _totalCur = pLst.Where(x => x.wGroupType == "AreaOverseaProduct").Sum(x => x.wCurMthRollingHKD);
+            foreach (var item in pLst.Where(x => x.wGroupType == "AreaOverseaProduct")) {
+
+                _ws.Rows[20].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wAllRollingHKD, _total);
+                if (_total > 0)
+                    _ws.Rows[21].Cells[_ColNum].Value = item.wAllRollingHKD;
+                _ws.Rows[22].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wCurMthRollingHKD, _totalCur);
+                if (_totalCur > 0)
+                    _ws.Rows[23].Cells[_ColNum].Value = item.wCurMthRollingHKD;
+                _ColNum++;
+            }
 
         }
-        */
+
+        private string GetPieChartLabel(string pGroupName, decimal? pValue, decimal? pTotalValue) {
+            string _rtn = "";
+
+            _rtn = pGroupName + ""
+                + (pTotalValue > 0 && pValue > 0 ? ((pValue ?? 0) / (pTotalValue ?? 0) * 100).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT) : "0%")
+                + Environment.NewLine
+                + ((pValue ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT)
+                + "(" + Lang.global_txt10k + ")";
+
+            return _rtn;
+
+        }
+
+
+
 
     }
 
