@@ -109,10 +109,14 @@ namespace RollsMary.Queue {
             string pRefNo = "";
             string pCompNo = "";
 
-            QueueInfo.AddQueProcsDone(pData.RowID);
+            //2018-07-11 OP#20440,READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS这个wProcsType要不斷call，真正完成的時候才AddQueProcsDone
+            if (pData.wProcsType != "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS") { 
+                QueueInfo.AddQueProcsDone(pData.RowID);
+            }
+            
             //有一些先要執行成功才sp才算OK的，並且ProcessQueProcs不處理其它內容，e.g.Get Report，
             //為了避免下面的執行有錯，還Update Status，所以ProcessQueProcs放到後面才執行
-            string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS" };
+            string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS", "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS" };
             if (!_runExtFirstProcsType.Contains(pData.wProcsType)) {
                 ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
             }
@@ -775,6 +779,14 @@ namespace RollsMary.Queue {
                     }
 
                     break;
+                case "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS":
+                    string _isBeginSMS = string.Empty;
+                    ProcessReadyTo_OpsTotalWinLossRollingByDateSMS(pData.RowID, ref _isBeginSMS);
+                    if(_isBeginSMS == "Y") {
+                        QueueInfo.AddQueProcsDone(pData.RowID);//這裡才算真正的完成，才Add進去
+                    }
+                    break;
+
             }
         }
 

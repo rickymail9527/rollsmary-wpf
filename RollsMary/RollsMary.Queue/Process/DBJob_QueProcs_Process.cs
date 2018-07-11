@@ -1047,5 +1047,15 @@ namespace RollsMary.Queue {
                 throw new Exception(_ex.Message);
             }
         }
+
+        //OP#20440,OPSMAN SMS 的發送次序調整
+        public void ProcessReadyTo_OpsTotalWinLossRollingByDateSMS(long pRowID,ref string pIsBeginSMS) {
+            try {
+                __info.ReadyTo_OpsTotalWinLossRollingByDateSMS(pRowID,ref pIsBeginSMS);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
     }
 }
