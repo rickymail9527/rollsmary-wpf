@@ -28166,4 +28166,19 @@
   <data name="wTtlChip" xml:space="preserve">
     <value>存卡月結的總額度</value>
   </data>
+  <data name="typePITPAD_ROOT_Core" xml:space="preserve">
+    <value>PitPad</value>
+  </data>
+  <data name="action_LOGIN_type" xml:space="preserve">
+    <value>登入</value>
+  </data>
+  <data name="action_PLACE_type" xml:space="preserve">
+    <value>跟單</value>
+  </data>
+  <data name="action_MEETUP_type" xml:space="preserve">
+    <value>接觸</value>
+  </data>
+  <data name="action_OPENREQ_type" xml:space="preserve">
+    <value>開場/完場</value>
+  </data>
 </root>
