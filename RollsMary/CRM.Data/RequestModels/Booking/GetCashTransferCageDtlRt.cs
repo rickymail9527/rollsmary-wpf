@@ -1,10 +1,11 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class GetCashTransferCageDtlRt : BaseListRt {
+    public class GetCashTransferCageDtlRt : BaseRt {
         [DataMember]
-        public long? pCashTranID { get; set; }
+        public long? pCashTranRid { get; set; }
 
 
     }

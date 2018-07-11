@@ -10,6 +10,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -439,17 +440,17 @@ namespace CRM.Booking.ViewModel {
                 pClassCd = __classCdKey,
                 pVehicleType = VehicleType,
                 pStatus = __statusKey1,
-                pSort = SortedCustomQueryColumn,
-                pLangCd = LoginInfo.wUsrSysLang,
+                bSort = SortedCustomQueryColumn,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
                 bIp = LoginInfo.wCurrentIp
             };
 
             try {
-                var response = await __repository.GetTicketPricingAsync(request);
+                var response = await Task.Factory.StartNew(() => __repository.GetTicketPricing(request));
                 if (response.msg == "OK") {
-                    if (response.wRecordCount > 0) {
+                    if (response.wLst?.Length > 0) {
                         var list = response.wLst;
 
                         string _sort = __UcPagerVM.SortParam ?? "";
@@ -552,9 +553,9 @@ namespace CRM.Booking.ViewModel {
                 DataList<Option> _ferryrouteLst = new DataList<Option>();
                 _helirouteLst.Add(new Option { Title = string.Empty, Key = "0" });
                 _ferryrouteLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetRouteRp _u = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", bIp = LoginInfo.wCurrentIp });
+                GetRouteRp _u = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, bLangCd = LoginInfo.wUsrSysLang, pStatus = "A", bIp = LoginInfo.wCurrentIp });
 
-                if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+                if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
                     var _heliRouteLst = _u.wLst.Where(obj => obj.wVehicle == "HELI");
                     if (_heliRouteLst.Any()) {
                         foreach (var result in _heliRouteLst.ToList())

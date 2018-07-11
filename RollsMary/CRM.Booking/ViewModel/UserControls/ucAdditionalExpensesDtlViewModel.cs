@@ -11,6 +11,7 @@ using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -181,8 +182,8 @@ namespace CRM.Booking.ViewModel.UserControls {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
-        private GetPassengerDetailsByBookingId_BookingResult[] __relatedPassengerLst;
-        public GetPassengerDetailsByBookingId_BookingResult[] RelatedPassengerLst {
+        private GetPassengerByBookingRidResult[] __relatedPassengerLst;
+        public GetPassengerByBookingRidResult[] RelatedPassengerLst {
             get { return __relatedPassengerLst; }
             set { Set(() => RelatedPassengerLst, ref __relatedPassengerLst, value); }
         }
@@ -1024,14 +1025,14 @@ namespace CRM.Booking.ViewModel.UserControls {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetRestaurantSetting(_rt);
+            var _rp = __repository.GetRestaurantSettings(_rt);
             _restaurantSettingsLst.AddRange(_rp?.wLst);
 
             return _restaurantSettingsLst;
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgency.GetTravelAgencyLst(includeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(includeTerminate: false);
         }
 
         private ObservableCollection<Option> LoadExpenseType() {
@@ -1040,10 +1041,10 @@ namespace CRM.Booking.ViewModel.UserControls {
 
             var _rt = new GetExpenseTypeRt() {
                 pName = null,
-                pwCode = null,
+                pCode = null,
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
-                pwExpenseCategory = null,
+                pExpenseCategory = null,
                 pStatus = " ",
                 bIp = LoginInfo.wCurrentIp
             };
@@ -1065,7 +1066,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
             if (expenseTypeRid > 0) {
                 var _rt = new GetExpenseSubtypeRt() {
-                    wExpenseTypeId = expenseTypeRid,
+                    pExpenseTypeId = expenseTypeRid,
                     bPageNum = 1,
                     bPageSize = int.MaxValue,
                     bIp = LoginInfo.wCurrentIp

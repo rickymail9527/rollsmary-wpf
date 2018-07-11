@@ -135,6 +135,7 @@
     <Content Include="Services\OperateDbService.svc" />
     <Content Include="Services\OperateService.svc" />
     <Content Include="Services\OthersService.svc" />
+    <Content Include="Services\VIPService.svc" />
     <Content Include="Services\PlaceService_NotePad.svc" />
     <Content Include="Services\SMSOperateDbService.svc" />
     <Content Include="Services\SMSService.svc" />
@@ -332,7 +333,9 @@
     <Content Include="ExcelTemplate\RptRoveCODReport.xlsx" />
     <Content Include="ExcelTemplate\RptMDWinLossFormV2.xlsx" />
     <Content Include="ExcelTemplate\RptAgentPointDtl.xlsx" />
-    <DesignData Include="DBConfigForAll.config" />
+    <DesignData Include="DBConfigForAll.config">
+      <SubType>Designer</SubType>
+    </DesignData>
     <Content Include="ExcelTemplate\RptPlaceDtlChange.xlsx" />
     <Content Include="ExcelTemplate\AtRptRollingShareTemp.xlsx" />
     <Content Include="ExcelTemplate\AtRptRollingShare_CompGroupTemp.xlsx" />
@@ -341,6 +344,7 @@
     <Content Include="ExcelTemplate\RptCompWinLossRolling.xlsx" />
     <Content Include="ExcelTemplate\RptAccQueFormDataSum.xlsx" />
     <Content Include="ExcelTemplate\RptDirectCreditMarkerMaxIOULoanDay.xlsx" />
+    <Content Include="ExcelTemplate\RptReTelebtDailyRpt.xlsx" />
     <Content Include="ExcelTemplate\ExRptMemberKpi.xlsx" />
     <Content Include="ExcelTemplate\RptAgentType.xlsx" />
     <Content Include="ExcelTemplate\RptManageKpi.xlsx" />
@@ -390,6 +394,7 @@
     <Compile Include="Interfaces\IEMIService.cs" />
     <Compile Include="Interfaces\IMarketingService.cs" />
     <Compile Include="Interfaces\IOperateDbService.cs" />
+    <Compile Include="Interfaces\IVIPService.cs" />
     <Compile Include="Interfaces\IPlaceService_NotePad.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingAgentShareRp.cs" />
     <Compile Include="ResponseModels\Accounting\GetAccountingConditionRp.cs" />
@@ -432,6 +437,7 @@
     <Compile Include="ResponseModels\Accounting\SetAccountingConditionRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingIncomeRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentSummary_PermitRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceLstRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentAccountTypeTranListRp.cs" />
@@ -1453,6 +1459,19 @@
     <Compile Include="ResponseModels\Telebet\UpdateTelebetExtNoRp.cs" />
     <Compile Include="ResponseModels\Telebet\WriteCustTelebetLogRp.cs" />
     <Compile Include="ResponseModels\UpdateClient\CheckUpdateAppFileRp.cs" />
+    <Compile Include="ResponseModels\VIP\ActionBirthdayRp.cs" />
+    <Compile Include="ResponseModels\VIP\ActionVIPPersonRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetAgentAuthLstForVIPRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetAgentFollowForVIPRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetBirthdayDailyLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetBirthdayDailySummaryRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetBirthdayGiftLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetBirthdayLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetBirthdayMonthSummaryRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetDocumentForVIPRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPPersonLstByAgentCodeRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPPersonShipLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPPersonLstRp.cs" />
     <Compile Include="Services\AccountingService.svc.cs">
       <DependentUpon>AccountingService.svc</DependentUpon>
     </Compile>
@@ -1784,6 +1803,9 @@
     </Compile>
     <Compile Include="Services\OthersService.svc.cs">
       <DependentUpon>OthersService.svc</DependentUpon>
+    </Compile>
+    <Compile Include="Services\VIPService.svc.cs">
+      <DependentUpon>VIPService.svc</DependentUpon>
     </Compile>
     <Compile Include="Services\PlaceService_NotePad.svc.cs">
       <DependentUpon>PlaceService_NotePad.svc</DependentUpon>

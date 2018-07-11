@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 
 namespace IM.WebAPI.RequestModels {
     [DataContract]
-    public class GetChatFilesRt {
+    public class GetChatFilesRt : BaseRt {
         [DataMember]
         public Guid[] pFileIDs { get; set; }
     }

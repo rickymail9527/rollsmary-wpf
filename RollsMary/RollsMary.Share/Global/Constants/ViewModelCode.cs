@@ -45,6 +45,7 @@
         public const string UCMDTEAMLIST = "UCMDTEAMLIST";
         public const string UCMDTEAMMEMBERLIST = "UCMDTEAMMEMBERLIST";
         public const string AGENT_ECOMMUNICATION = "AGENT_ECOMMUNICATION";
+        public const string AGENT_FOLLOW_ECOMMUNICATION = "AGENT_FOLLOW_ECOMMUNICATION";
         public const string AGENT_FOLLOWHISTORY = "AGENT_FOLLOWHISTORY";
         public const string UCAGENTAPPOINTDINNER = "UCAGENTAPPOINTDINNER";
 
@@ -258,7 +259,7 @@
         public const string SPECIALAGENTCATEGORYDTL = "SPECIALAGENTCATEGORYDTL";
         public const string SPECIALAGENTCATEGORYLST = "SPECIALAGENTCATEGORYLST";
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
-       
+
         //User Control
         public const string USRDTL = "USRDTL";
 
@@ -1144,5 +1145,9 @@
 
         //CRM 預訂中的消費券
         public const string UCVOUCHERLST = "UCVOUCHERLST";
+
+        // VIP
+        public const string VIPPERSONLST = "VIPPERSONLST";
+        public const string VIPPERSONDTL = "VIPPERSONDTL";
     }
 }

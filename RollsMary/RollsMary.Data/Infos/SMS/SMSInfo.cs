@@ -333,6 +333,7 @@ namespace RollsMary.Data.Infos.SMS {
                         List<string> ManageSMSTypeList = new List<string>();
                         List<GetSMSAgentFollowResult> _SMSAgentFollow = new List<GetSMSAgentFollowResult>();
                         List<GetSMSAgentAuth_BOSSResult> _SMSAgentAuthBoss = new List<GetSMSAgentAuth_BOSSResult>();
+                        List<GetAgentIdentityLstResult> _AgentIdentityLst = new List<GetAgentIdentityLstResult>();
                         string _custWrittenLang = "zh-TW";
                         string _telStr = "";
                         string _commStr = "";
@@ -1846,6 +1847,9 @@ namespace RollsMary.Data.Infos.SMS {
                                 if (_dataLatest == null)
                                     _dataLatest = new SMSWinLossModel();
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+
+                                //_AgentIdentityLst = _dc.GetAgentIdentityLst(pRt.pAgentCodeIn, 0).ToList();
+
                                 _smsEbolaKey = "WinLossHeader";
                                 _smsEbolaTemplateType = TemplateType.SMS_CUSTWINLOSS_OPEN;
                                 _smsTemplateType = SMSTemplateType.SMS_CUSTWINLOSS_OPEN;
@@ -2043,6 +2047,13 @@ namespace RollsMary.Data.Infos.SMS {
                                 _noUplevelFlow = false;
                                 _SMSRollingCash.wOutStandingAmt = _AgentIOUOutStanding.wTotOutstandingHKD ?? 0;
                                 _SMSRollingCash.wHasIOU = "Y";
+
+                                _SMSRollingCash.wAgentIdentityList = _dc.GetSMSAgentIdentityLst(pRt.pAgentCodeIn, 0).Where(m => m.wValue == "Y").Select(s => "[" + s.wTitle + "]").ToList();
+
+                                _SMSAgentFollow = _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), 0, pRt.pAgentCodeIn, "", "N").ToList();
+                                _agentFollowLst = _SMSAgentFollow.Select(s => s.CastWithPropertyNames<SMSAgentFollowModel>()).ToList();
+                                _SMSRollingCash.wSMSAgentFollowList = _agentFollowLst;
+
                                 //if ((_AgentIOUOutStanding.wTotOutstandingHKD ?? 0) > 0) {
                                 //    //_SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", _SMSRollingCash.wBPlayRefNo, "").ToList();
                                 //    //_SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
@@ -2052,7 +2063,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 //} else {
                                 //    _SMSRollingCash.wHasIOU = "Y";
                                 //}
-                                _SMSRollingCash.wAgentLine = _dc.GetAgentShareGrp(_SMSRollingCash.wAgentcodeIn).FirstOrDefault().wAgentLine;
+                                _SMSRollingCash.wAgentLine = _dc.GetAgentShareGrp(_SMSRollingCash.wAgentcodeIn).Select(s => s.wAgentLine).FirstOrDefault() ?? "";
                                 _smsEbolaKey = "Rolling";
                                 _smsEbolaTemplateType = TemplateType.SMS_ROLLING_CASH;
                                 _smsTemplateType = SMSTemplateType.SMS_ROLLING_CASH;

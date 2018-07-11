@@ -4,7 +4,7 @@ namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class GetExpenseSubtypeRt : BaseListRt {
         [DataMember]
-        public long wExpenseTypeId { get; set; }
+        public long pExpenseTypeId { get; set; }
 
         [DataMember]
         public string pCode { get; set; }
@@ -14,8 +14,5 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public string pStatus { get; set; }
-
-        [DataMember]
-        public string pLangcd { get; set; }
     }
 }
