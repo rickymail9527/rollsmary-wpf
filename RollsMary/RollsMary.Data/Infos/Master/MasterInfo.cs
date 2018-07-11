@@ -19,6 +19,7 @@ namespace RollsMary.Data.Infos.Master {
 
     public class MasterInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string crmconnectionString = RollsMary.Data.Properties.Settings.Default.CRMConnectionString;
         public List<GetCurrencyRateResult> GetCurrencyRate(GetCurrencyRateRt pRt, ref string pMsg) {
             List<GetCurrencyRateResult> _rtnList = null;
             try {
@@ -1769,48 +1770,37 @@ namespace RollsMary.Data.Infos.Master {
         }
 
 
-        public List<GetCompanyPublicIPResult> GetCompanyPublicIPLst(GetCompanyPublicIPRt pRt, ref string pMsg)
-        {
+        public List<GetCompanyPublicIPResult> GetCompanyPublicIPLst(GetCompanyPublicIPRt pRt, ref string pMsg) {
             List<GetCompanyPublicIPResult> _rtnList = null;
-            try
-            {
-                using (MasterDataContext _dc = new MasterDataContext(connectionString))
-                {
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCompanyPublicIP(pRt.wRowID, pRt.wCompNo, pRt.wSitePublicIP, pRt.wStatus).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
-            }
-            catch (System.Exception _ex)
-            {
+            } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }
 
-        public List<SetCompanyPublicIPResult> SetCompanyPublicIPLst(SetCompanyPublicIPRt pRt, ref int? pErrCode, ref string pMsg)
-        {
+        public List<SetCompanyPublicIPResult> SetCompanyPublicIPLst(SetCompanyPublicIPRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetCompanyPublicIPResult> _rtnLst = null;
-            try
-            {
-                using (MasterDataContext _dc = new MasterDataContext(connectionString))
-                {
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetCompanyPublicIPResult>(pRt.pData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
                     _rtnLst = _dc.SetCompanyPublicIP(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
                 }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode))
-                {
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
                 }
                 return _rtnLst;
-            }
-            catch (System.Exception _ex)
-            {
+            } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
@@ -1824,7 +1814,7 @@ namespace RollsMary.Data.Infos.Master {
             try {
                 using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetCompanyCoverageLst(pRt.pCompNo, pRt.pName, pRt.pStatus, pRt.bLangCd , pRt.bPageNum , pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetCompanyCoverageLst(pRt.pCompNo, pRt.pName, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 return _rtnList;
@@ -1860,10 +1850,10 @@ namespace RollsMary.Data.Infos.Master {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetCompanyCoverageResult>(pRt.pData).InnerXml;
-                 
+
                     pXML = XElement.Parse(_pXMLStr);
-                   
-                    _rtnLst = _dc.SetCompanyCoverage(pXML,  pRt.bMainCompNo ,pRt.pTestMode , pRt.bNonceToken,'N', ref pErrCode, ref pMsg).ToList();
+
+                    _rtnLst = _dc.SetCompanyCoverage(pXML, pRt.bMainCompNo, pRt.pTestMode, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -1896,7 +1886,7 @@ namespace RollsMary.Data.Infos.Master {
                     //if (pRt.bActionType.ToString() == ConstantString.ACTIONTYPE_INSERT)
                     //    _dc.SetProcessCurrencyRate(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
                     //else
-                        _rtnRowId = _dc.SetCurrencyPeriodBatch(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).Count();
+                    _rtnRowId = _dc.SetCurrencyPeriodBatch(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).Count();
 
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -1912,7 +1902,60 @@ namespace RollsMary.Data.Infos.Master {
             }
         }
 
+        #region crm 場館GPS
+        public List<GetServiceCounterGPSLstResult> GetServiceCounterGPSLst(GetServiceCounterGPSLstRt pRt, ref string pMsg) {
+            var _rtn = new List<GetServiceCounterGPSLstResult>();
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(crmconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
+                    _rtn = _dc.GetServiceCounterGPSLst(pRt.pServiceCounterRid, pRt.bPageSize, pRt.bPageNum).ToList();
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<SetServiceCounterGPSResult> SetServiceCounterGPS(SetServiceCounterGPSRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
+            List<SetServiceCounterGPSResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(crmconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetServiceCounterGPSResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetServiceCounterGPS(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetServiceCounterGPS", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetServiceCounterResult> GetServiceCounter(GetServiceCounterRt pRt, string pLangCd, ref string pMsg) {
+            List<GetServiceCounterResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(crmconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetServiceCounter(pRt.pDefaultHotelCode, pRt.pRegion, pRt.pName, pRt.pStatus, pLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetServiceCounter", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
 
 
     }

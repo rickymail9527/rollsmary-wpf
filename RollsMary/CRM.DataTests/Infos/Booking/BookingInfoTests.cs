@@ -4581,6 +4581,7 @@ namespace CRM.Data.Infos.Booking.Tests {
         #endregion
 
         #region 餐廳
+        //表eBookingRestaurant 新加字段wCurrCode，需修改wInputJson中對應pBookingRestaurantResult的參數
         [Test]
         public void ActionBookingRestaurantTest() {
 

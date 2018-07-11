@@ -11473,6 +11473,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請先保存修改的記錄.
+        /// </summary>
+        public static string msg_saveServiceCounterGPSRecordFirst {
+            get {
+                return ResourceManager.GetString("msg_saveServiceCounterGPSRecordFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 記錄已儲存成功.
         /// </summary>
         public static string Msg_SaveSuccess {
@@ -18255,6 +18264,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAllRegionTitle {
             get {
                 return ResourceManager.GetString("txtAllRegionTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 全部場館.
+        /// </summary>
+        public static string txtAllServiceCounterTitle {
+            get {
+                return ResourceManager.GetString("txtAllServiceCounterTitle", resourceCulture);
             }
         }
         

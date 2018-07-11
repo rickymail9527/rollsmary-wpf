@@ -258,6 +258,7 @@
         public const string SPECIALAGENTCATEGORYDTL = "SPECIALAGENTCATEGORYDTL";
         public const string SPECIALAGENTCATEGORYLST = "SPECIALAGENTCATEGORYLST";
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
+        public const string SERVICECOUNTERGPS = "SERVICECOUNTERGPS";
 
         //User Control
         public const string USRDTL = "USRDTL";
