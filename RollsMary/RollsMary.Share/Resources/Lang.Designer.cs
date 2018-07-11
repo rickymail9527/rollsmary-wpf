@@ -26311,6 +26311,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 佣金預設值.
+        /// </summary>
+        public static string txtDefaulCommRateSet {
+            get {
+                return ResourceManager.GetString("txtDefaulCommRateSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 食津預設值.
+        /// </summary>
+        public static string txtDefaulPointSet {
+            get {
+                return ResourceManager.GetString("txtDefaulPointSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 預設值.
         /// </summary>
         public static string txtDefaulSet {
@@ -65327,7 +65345,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 股東組食津設定記錄.
+        ///   Looks up a localized string similar to 股東組佣金食津設記錄.
         /// </summary>
         public static string typeSETTLEITEMDRINKSETDTL_Core {
             get {
@@ -65336,7 +65354,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 股東組食津設定表.
+        ///   Looks up a localized string similar to 股東組佣金食津設定表.
         /// </summary>
         public static string typeSETTLEITEMDRINKSETLST_Core {
             get {

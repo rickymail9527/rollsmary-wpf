@@ -18710,6 +18710,9 @@ namespace RollsMary.Settlement.SettlementService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wDefaultCommRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wDefaultPointField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -18820,6 +18823,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wDefaultCommRate {
+            get {
+                return this.wDefaultCommRateField;
+            }
+            set {
+                if ((this.wDefaultCommRateField.Equals(value) != true)) {
+                    this.wDefaultCommRateField = value;
+                    this.RaisePropertyChanged("wDefaultCommRate");
                 }
             }
         }
