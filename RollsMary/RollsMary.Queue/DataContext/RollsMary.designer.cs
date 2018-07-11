@@ -763,6 +763,13 @@ namespace RollsMary.Queue.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
 			return ((ISingleResult<GetSMSTelebetWalletCustFundOutResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetEasyBetDailySMSInfo")]
+		public ISingleResult<GetEasyBetDailySMSInfoResult> GetEasyBetDailySMSInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDate);
+			return ((ISingleResult<GetEasyBetDailySMSInfoResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetSMSDtl_QueueResult
@@ -39190,7 +39197,7 @@ namespace RollsMary.Queue.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -41716,7 +41723,7 @@ namespace RollsMary.Queue.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -42066,7 +42073,7 @@ namespace RollsMary.Queue.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -46880,6 +46887,194 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wUpdDt != value))
 				{
 					this._wUpdDt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetEasyBetDailySMSInfoResult
+	{
+		
+		private string _wType;
+		
+		private System.Nullable<decimal> _wTotWinLoss_Date;
+		
+		private System.Nullable<decimal> _wTotWinLoss_Month;
+		
+		private System.Nullable<decimal> _wTotRolling_Date;
+		
+		private System.Nullable<decimal> _wTotRolling_Month;
+		
+		private System.Nullable<int> _wBetCnt;
+		
+		private System.Nullable<int> _wFundInCnt;
+		
+		private System.Nullable<decimal> _wTotFundInOutAmt_Date;
+		
+		private System.Nullable<decimal> _wTotFundInOutAmt_Month;
+		
+		private System.Nullable<decimal> _wTotTableCheckOutAmt;
+		
+		public GetEasyBetDailySMSInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(15)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotWinLoss_Date", DbType="Decimal(18,0)")]
+		public System.Nullable<decimal> wTotWinLoss_Date
+		{
+			get
+			{
+				return this._wTotWinLoss_Date;
+			}
+			set
+			{
+				if ((this._wTotWinLoss_Date != value))
+				{
+					this._wTotWinLoss_Date = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotWinLoss_Month", DbType="Decimal(18,0)")]
+		public System.Nullable<decimal> wTotWinLoss_Month
+		{
+			get
+			{
+				return this._wTotWinLoss_Month;
+			}
+			set
+			{
+				if ((this._wTotWinLoss_Month != value))
+				{
+					this._wTotWinLoss_Month = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotRolling_Date", DbType="Decimal(18,0)")]
+		public System.Nullable<decimal> wTotRolling_Date
+		{
+			get
+			{
+				return this._wTotRolling_Date;
+			}
+			set
+			{
+				if ((this._wTotRolling_Date != value))
+				{
+					this._wTotRolling_Date = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotRolling_Month", DbType="Decimal(18,0)")]
+		public System.Nullable<decimal> wTotRolling_Month
+		{
+			get
+			{
+				return this._wTotRolling_Month;
+			}
+			set
+			{
+				if ((this._wTotRolling_Month != value))
+				{
+					this._wTotRolling_Month = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBetCnt", DbType="Int")]
+		public System.Nullable<int> wBetCnt
+		{
+			get
+			{
+				return this._wBetCnt;
+			}
+			set
+			{
+				if ((this._wBetCnt != value))
+				{
+					this._wBetCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFundInCnt", DbType="Int")]
+		public System.Nullable<int> wFundInCnt
+		{
+			get
+			{
+				return this._wFundInCnt;
+			}
+			set
+			{
+				if ((this._wFundInCnt != value))
+				{
+					this._wFundInCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotFundInOutAmt_Date", DbType="Decimal(18,0)")]
+		public System.Nullable<decimal> wTotFundInOutAmt_Date
+		{
+			get
+			{
+				return this._wTotFundInOutAmt_Date;
+			}
+			set
+			{
+				if ((this._wTotFundInOutAmt_Date != value))
+				{
+					this._wTotFundInOutAmt_Date = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotFundInOutAmt_Month", DbType="Decimal(18,0)")]
+		public System.Nullable<decimal> wTotFundInOutAmt_Month
+		{
+			get
+			{
+				return this._wTotFundInOutAmt_Month;
+			}
+			set
+			{
+				if ((this._wTotFundInOutAmt_Month != value))
+				{
+					this._wTotFundInOutAmt_Month = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotTableCheckOutAmt", DbType="Decimal(18,0)")]
+		public System.Nullable<decimal> wTotTableCheckOutAmt
+		{
+			get
+			{
+				return this._wTotTableCheckOutAmt;
+			}
+			set
+			{
+				if ((this._wTotTableCheckOutAmt != value))
+				{
+					this._wTotTableCheckOutAmt = value;
 				}
 			}
 		}

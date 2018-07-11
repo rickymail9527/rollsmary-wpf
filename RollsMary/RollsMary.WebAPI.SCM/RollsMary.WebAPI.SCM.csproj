@@ -148,7 +148,6 @@
     <Compile Include="Models\RequestModels\EasyBetGameInfoRt.cs" />
     <Compile Include="Models\RequestModels\EasyBetGameHistRt.cs" />
     <Compile Include="Models\RequestModels\CustFundOutRt.cs" />
-    <Compile Include="Models\RequestModels\EasyBetGameInfoRt.cs" />
     <Compile Include="Models\RequestModels\GetAgent_ByKeyRt.cs" />
     <Compile Include="Models\RequestModels\GetCustSummaryRt.cs" />
     <Compile Include="Models\RequestModels\GetTelebetAgentWalletTranRt.cs" />
@@ -169,7 +168,6 @@
     <Compile Include="Models\ResponseModels\EasyBetGameHistRp.cs" />
     <Compile Include="Models\ResponseModels\CustPlayExitRp.cs" />
     <Compile Include="Models\ResponseModels\GetTelebetAgentWalletTranRp.cs" />
-    <Compile Include="Models\ResponseModels\EasyBetGameInfoRp.cs" />
     <Compile Include="Models\ResponseModels\GetTelebetTranInfoRp.cs" />
     <Compile Include="Models\ResponseModels\GetTelebet_Agent_WalletBalRp.cs" />
     <Compile Include="Models\ResponseModels\NewTelebetRollingRequestRp.cs" />
