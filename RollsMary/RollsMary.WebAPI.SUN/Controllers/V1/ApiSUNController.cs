@@ -170,9 +170,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             currency_name = _m.wCurrCName,
                             amount = _m.wAmt ?? 0,
                             date = _m.wDate,
-                            type = _m.wType,//2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
-                            //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
-                            roll_type = string.IsNullOrWhiteSpace(_m.wRollType) ? "" : RollTypeCodeLst.Options.Where(w => w.Key == _m.wRollType).Select(s => s.Title).FirstOrDefault() ?? ""
+                            type = _m.wType//2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
                         });
                     }
 
@@ -1536,7 +1534,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
                     bool _firstOrDefault = false;
                     List<RollingCageTotalLst> _rollingCageTotal = new List<RollingCageTotalLst>();
-                    List<SUN_GetAgentInHouseSummaryResult> _resultLst = _dc_api.SUN_GetAgentInHouseSummary(_rp.agent_codein, _rp.date, _rp.company_no, _rp.cage_codein, 0, 10000,_rp.type).ToList();
+                    List<SUN_GetAgentInHouseSummaryResult> _resultLst = _dc_api.SUN_GetAgentInHouseSummary(_rp.agent_codein, _rp.date, _rp.company_no, _rp.cage_codein, 0, 10000, _rp.type).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0 || _resultLst.Where(q => q.wCompNo > 0).Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -3347,7 +3345,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
                             type = _m.wType,
                             //20180605 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
-                            roll_type = string.IsNullOrWhiteSpace(_m.wRollType) ? "" : RollTypeCodeLst.Options.Where(w => w.Key == _m.wRollType).Select(s => s.Title).FirstOrDefault() ?? ""
+                            //第一點on hold  --roll_type = string.IsNullOrWhiteSpace(_m.wRollType) ? "" : RollTypeCodeLst.Options.Where(w => w.Key == _m.wRollType).Select(s => s.Title).FirstOrDefault() ?? ""
                         });
                     }
                     if (!String.IsNullOrEmpty(_rp.currency_code))
