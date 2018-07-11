@@ -5,6 +5,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -512,7 +513,8 @@ namespace CRM.Inventory.ViewModel {
             _newItem.wUnitCostHKD = _sUnitCost;
             _newItem.wConfirmQty = 0;
             _newItem.wQty = 0;
-            _newItem.wOrgQty = StockInventoryLstResultData.Where(q => q.wItemRid == Func.ConvertStringToInt64(ItemId)).Select(s => s.wQty - s.wOnHoldQty).FirstOrDefault();
+            var tmpOrgQty = StockInventoryLstResultData.Where(q => q.wItemRid == Func.ConvertStringToInt64(ItemId)).Select(s => s.wQty - s.wOnHoldQty).FirstOrDefault();
+            _newItem.wOrgQty = tmpOrgQty < 0 ? 0 : tmpOrgQty;
             _newItem.wCrtDt = System.DateTime.Now;
             _newItem.wUpdDt = System.DateTime.Now;
             _newItem.wStatus = 'A';

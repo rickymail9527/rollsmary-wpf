@@ -1,9 +1,9 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
-namespace CRM.Data.RequestModels.Booking
-{
+namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class GetAirTicketRouteLstRt : BaseListRt {
+    public class GetAirTicketRouteLstRt : BaseRt {
         [DataMember]
         public char? pStatus { get; set; }
 
@@ -15,5 +15,8 @@ namespace CRM.Data.RequestModels.Booking
 
         [DataMember]
         public long pTypeRid { get; set; }
+
+        [DataMember]
+        public string pLangCd { get; set; }
     }
 }

@@ -163,8 +163,11 @@ namespace RollsMary.Operate.ViewModel.Popup {
                     ShowMessage(DialogType.Information, Lang.global_msgOperateSettleDeleted);
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgOperateSettleSuccess);
-                    SendSMS(_u.wLst == null ? null : _u.wLst.ToList());
-                    //SendSMS(pRt.age)
+                    //2018-06-19  結算營運 admin mode 不發SMS
+                    if (((EOperateSettleProcessRt)ParamIn.bRt).pIsAdminMode != "Y") {
+                        SendSMS(_u.wLst == null ? null : _u.wLst.ToList());
+                        //SendSMS(pRt.age)
+                    }
                 }
                 Run_CloseCommand(PopupResultType.Success);
             } else {

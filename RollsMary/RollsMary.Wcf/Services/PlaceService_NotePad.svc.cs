@@ -1151,12 +1151,12 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
-        public GetRoleFunctionListRp GetRoleFunctionList(GetRoleFunctionListRt pRt) {
-            GetRoleFunctionListRp _rp = new GetRoleFunctionListRp();
+        public GetRoleFunctionList_ByTypeRp GetRoleFunctionList(GetRoleFunctionList_ByTypeRt pRt) {
+            GetRoleFunctionList_ByTypeRp _rp = new GetRoleFunctionList_ByTypeRp();
             string _msg = String.Empty;
 
             try {
-                CoreInfo _info = new CoreInfo();
+                PlaceInfo _info = new PlaceInfo();
                 _rp.wLst = _info.GetRoleFunctionList(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {

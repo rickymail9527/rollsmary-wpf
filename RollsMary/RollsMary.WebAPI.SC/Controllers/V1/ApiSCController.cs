@@ -117,10 +117,45 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         public SC_SetRequestID SetRequestID(string pData) {
             SC_SetRequestID _rtn = new SC_SetRequestID();
 
-            bool _isValid = true;
             try {
                 SetRequest _rp = JsonConvert.DeserializeObject<SetRequest>(pData);
 
+                _rtn = SetRequestID(pData, _rp);
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        /// <summary>
+        /// 1.1B Set Request ID
+        /// </summary>
+        /// <param name="pData"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SC_SetRequestID SetRequestIDV2(SetRequest pData) {
+            SC_SetRequestID _rtn = new SC_SetRequestID();
+
+            try {
+                _rtn = SetRequestID("", pData);
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        private SC_SetRequestID SetRequestID(string pData, SetRequest _rp) {
+
+            if (string.IsNullOrEmpty(pData)) {
+                pData = JsonConvert.SerializeObject(_rp);
+            }
+
+            SC_SetRequestID _rtn = new SC_SetRequestID();
+
+            bool _isValid = true;
+            try {
                 //checking parameters
                 if (_rp != null) {
                     if (String.IsNullOrEmpty(_rp.license_key)) {
@@ -225,6 +260,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             }
             return _rtn;
         }
+
 
 
         /// <summary>
@@ -803,7 +839,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             if (_syncExpRtn.wSuccess) {
                                                 _rtnExpenseRid.Add(_rtn.wRtnStr);
                                             } else {
-                                                break;
+                                                return _rtn;
                                             }
                                         }
                                         _rtn.wRtnStr = _rtnExpenseRid.Aggregate((i, j) => i + "," + j);

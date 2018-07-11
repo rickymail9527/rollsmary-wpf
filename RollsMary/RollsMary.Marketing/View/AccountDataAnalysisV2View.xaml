@@ -236,19 +236,19 @@
                             <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAppointDinner, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <ucMkt:UcMDChartAppointDinnerView DataContext="{Binding UcMDChartAppointDinnerVM}" />
                             </StackPanel>
-                            
+
                         </StackPanel>
 
-                         <!-- Agent List V2 -->
-                        <!--<StackPanel Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <!--  Agent List V2  -->
+                        <StackPanel Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}">
                             <ucCRM:UCMDAgentListV2View DataContext="{Binding UCMDAgentListVM}" />
+                        </StackPanel>
+
+                        <!--  Agent List V3  -->
+                        <!--<StackPanel Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ucCRM:UCMDAgentListV3View DataContext="{Binding UCMDAgentListVM}" />
                         </StackPanel>-->
 
-                        <!-- Agent List V3 -->
-                        <StackPanel Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <ucCRM:UCMDAgentListV3View DataContext="{Binding UCMDAgentListVM}" />
-                        </StackPanel>
-                        
                     </StackPanel>
 
                     <StackPanel>

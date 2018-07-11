@@ -1,7 +1,6 @@
 ﻿using RollsMary.Base.IVRService;
 using RollsMary.Share.Global;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Base.Service {
@@ -9,11 +8,9 @@ namespace RollsMary.Base.Service {
     public class IVRRepository : IIVRRepository {
 
         private IVRServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             IVRServiceClient _client = new IVRServiceClient(_certBaseBinding, ConnectionSet.IVREndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<IVRService.IIVRService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IIVRService>(_client);
             return _client;
         }
 

@@ -1,0 +1,120 @@
+﻿using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
+using RollsMary.Share.Models;
+using RollsMary.VIP.Helper;
+using RollsMary.VIP.Model;
+using RollsMary.VIP.Service;
+using RollsMary.VIP.VIPService;
+using System;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Media;
+
+namespace RollsMary.VIP.ViewModel.Birthday {
+    public class BirthdayDailyLstViewModel : MvvmObserver {
+        private IVIPRepository __repository;
+        private ReadOnlyCollection<Option> __deptLst;
+        private ReadOnlyCollection<Option> __giftTypeLst;
+        private ReadOnlyCollection<Option> __giftStatusLst;
+        private ReadOnlyCollection<Option> __agentIdentityLst;
+
+        private DateTime __birthday;
+        public DateTime Birthday {
+            get { return __birthday; }
+            set { this.SetValue(ref __birthday, value); }
+        }
+
+        private ObservableCollection<BirthdayDailyModel> __birthdayDailyLst;
+        public ObservableCollection<BirthdayDailyModel> BirthdayDailyLst {
+            get { return __birthdayDailyLst ?? (__birthdayDailyLst = new ObservableCollection<BirthdayDailyModel>()); }
+        }
+
+        public BirthdayDailyLstViewModel(DateTime birthday) {
+            this.Birthday = birthday;
+
+            this.__repository = new VIPRepository();
+        }
+
+        public void BirthdayDailyLstView_Loaded(object sender, RoutedEventArgs e) {
+            this.LoadData();
+        }
+
+        private async void LoadData() {
+            try {
+                this.IsBusy = true;
+
+                this.LoadDept();
+                this.LoadGiftType();
+                this.LoadGiftStatus();
+                this.LoadAgentIdentity();
+
+                var _rp = await Task.Run(() => this.LoadBirthdayDailyLst(this.Birthday));
+                this.LoadBirthdayDailyLstCallback(_rp);
+
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
+        }
+
+        private void LoadDept() {
+            this.__deptLst = Utils.LoadDept();
+        }
+
+        private void LoadGiftType() {
+            this.__giftTypeLst = Utils.LoadGiftType(false);
+        }
+
+        private void LoadGiftStatus() {
+            this.__giftStatusLst = Utils.LoadGiftStatus(false);
+        }
+
+        private void LoadAgentIdentity() {
+            this.__agentIdentityLst = new ReadOnlyCollection<Option>(AgentIdentityDtlLst.Options);
+            this.__agentIdentityLst.Foreach(item => item.Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr)));
+        }
+
+        private GetBirthdayDailyLstRp LoadBirthdayDailyLst(DateTime birthday) {
+            var _rt = new GetBirthdayDailyLstRt {
+                pCalendarType = null,
+                pBirthday = birthday,
+                pRegion = null,
+                pLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return __repository.GetBirthdayDailyLst(_rt);
+        }
+
+        private void LoadBirthdayDailyLstCallback(GetBirthdayDailyLstRp _rp) {
+            if (_rp.msg == "OK") {
+                var _lst = _rp.wLst?.Select(item => new BirthdayDailyModel {
+                    GiftTypeName = this.__giftTypeLst.FirstOrDefault(x => x.Key == item.wGiftType)?.Title,
+                    GiftTypeColor = this.__giftTypeLst.FirstOrDefault(x => x.Key == item.wGiftType)?.Color,
+                    AgentCode_Display = item.wAgentCode_Display,
+                    AgentName = item.wAgentName,
+                    AgentIdentityName = this.__agentIdentityLst.FirstOrDefault(x => x.Key == item.wAgentIdentity)?.Title,
+                    AgentIdentityColor = this.__agentIdentityLst.FirstOrDefault(x => x.Key == item.wAgentIdentity)?.Color,
+                    PersonName = item.wPersonName,
+                    GiftStatusName = this.__giftStatusLst.FirstOrDefault(x => x.Key == item.wGiftStatus)?.Title,
+                    GiftStatusColor = this.__giftStatusLst.FirstOrDefault(x => x.Key == item.wGiftStatus)?.Color,
+                    FollowDeptName = this.__deptLst.FirstOrDefault(x => x.KeyID == item.wFollowDeptRid)?.Title,
+                    FollowDeptColor = this.__deptLst.FirstOrDefault(x => x.KeyID == item.wFollowDeptRid)?.Color ?? this.__deptLst.First().Color,
+                    FollowTeamName = item.wFollowTeamName,
+                    FollowUsrName = item.wFollowUsrName
+                });
+
+                this.BirthdayDailyLst.Clear();
+                this.BirthdayDailyLst.AddRange(_lst);
+            } else {
+                ShowMessage(DialogType.Error, _rp.msg);
+            }
+        }
+    }
+}

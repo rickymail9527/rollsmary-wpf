@@ -162,6 +162,16 @@ namespace RollsMary.TeleBet.ViewModel {
         private bool IsShowCapitalDeposit_BPlay = false;
         private string __HideColumns = "";
         public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
+
+        private GetTelebetTranLst_TelebetResult _SelectedTelebetTranLst_Telebet;
+        public GetTelebetTranLst_TelebetResult SelectedTelebetTranLst_Telebet {
+            get {
+                return _SelectedTelebetTranLst_Telebet;
+            }
+            set {
+                Set(() => SelectedTelebetTranLst_Telebet, ref _SelectedTelebetTranLst_Telebet, value);
+            }
+        }
         #endregion
 
         #region Command
@@ -431,6 +441,9 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private void LoadCustomerTelebetBuyChipLog(GetTelebetTranLst_TelebetResult pData) {
+            if (pData == null) {
+                pData = SelectedTelebetTranLst_Telebet;
+            }
             try {
                 if (pData != null) {
                     LoadDtlData(pData.RowID);

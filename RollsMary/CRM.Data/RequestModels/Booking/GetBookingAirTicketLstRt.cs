@@ -64,15 +64,14 @@ namespace CRM.Data.RequestModels.Booking {
         public List<MultipleSelection<string>> pBookingStatusXML { get; set; }
 
         [DataMember]
-        public string pSort { get; set; }
-
-        [DataMember]
         public string pFromDebitDate { get; set; }
 
         [DataMember]
         public string pToDebitDate { get; set; }
+
         [DataMember]
         public string pTakeOffDate { get; set; }
+
         [DataMember]
         public string pArrivalDate { get; set; }
     }

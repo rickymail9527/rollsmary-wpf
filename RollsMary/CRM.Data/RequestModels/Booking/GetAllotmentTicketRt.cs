@@ -1,12 +1,13 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
-namespace CRM.Data.RequestModels.Booking { 
+namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class GetAllotmentTicketRt : BaseListRt {
+    public class GetAllotmentTicketRt : BaseRt {
         [DataMember]
-        public long pwBookingRid { get; set; }
+        public long pBookingRid { get; set; }
 
         [DataMember]
-        public string @pwLangCd { get; set; }
+        public string pLangCd { get; set; }
     }
 }

@@ -6,8 +6,10 @@ namespace CRM.Data.RequestModels.Booking {
     public sealed class GetBookingHotelByBookingRidRt : BaseRt {
         [DataMember]
         public long pBookingRid { get; set; }
+
         [DataMember]
         public long? pBookingHotelRid { get; set; }
+
         [DataMember]
         public string pLangCd { get; set; }
     }
