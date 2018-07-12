@@ -35,8 +35,7 @@ namespace RollsMary.Settlement.ViewModel {
         private long __updByUserRid;
         private long? __pAuthUserRid;
 
-
-        //private mCustomerPhoto __newCustomerPhoto = new mCustomerPhoto() { RowID = 0, wRefRid = 0 };
+                
         public object FromButton;
         public long? AuthUserRid { get { return __pAuthUserRid; } }
         private string __pAgentCodeIn;
@@ -73,8 +72,6 @@ namespace RollsMary.Settlement.ViewModel {
 
         public override void Preload() {
 
-            //_repository.GetAgentByCode(new GetAgentByCodeRt(){p})
-            //ParamIn.bAgentCodeIn           
             IsBusy = true;
             LoadAgent(() => {
                 LoadAgentCommByDrinkGrp();
@@ -95,34 +92,11 @@ namespace RollsMary.Settlement.ViewModel {
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.SETTLEINSTANT;
-            //@@ModuleTitle = "SettleInstant";
             TitleName = Lang.btnSettleTranInstant;
             wHeaderTitle = Lang.btnSettleTranInstant + "(V2)";
 
             base.Set_ViewModel();
         }
-
-
-
-        //public override void Run_ListViewExportCommand(object pListView) {
-        //    string _tag = Func.GetListViewTag(pListView);
-        //    switch (_tag) {
-        //        case "spqGetSettlementCurrListResult":
-        //            base.Base_ListViewExport<spqGetSettlementCurrListResult>(pListView);
-        //            break;
-        //        case "SetSettleInstantResult":
-        //            base.Base_ListViewExport<SetSettleInstantResult>(pListView);
-        //            break;
-        //        case "GetSettleInstantSetManilaResult":
-        //            base.Base_ListViewExport<GetSettleInstantSetManilaResult>(pListView);
-        //            break;
-        //        case "GetAgentCommByDrinkGrpResult":
-        //            base.Base_ListViewExport<GetAgentCommByDrinkGrpResult>(pListView);
-        //            break;
-        //    }
-        //}
-
-
 
         #region getter and setter
         private UcAgentViewModel __UcAgentVM;
@@ -273,30 +247,6 @@ namespace RollsMary.Settlement.ViewModel {
             set { Set(() => VisDgCommRate, ref _VisDgCommRate, value); }
         }
 
-        // 被隐藏的列的字典
-        //private Dictionary<string, int> _ColumnWidths;
-        //public Dictionary<string, int> ColumnWidths {
-        //    get {
-        //        if (_ColumnWidths == null) {
-        //            _ColumnWidths = new Dictionary<string, int>();
-        //        }
-        //        return _ColumnWidths;
-        //    }
-        //}
-
-        //private decimal _ColumnWidths = 120;
-        //public decimal ColumnWidths {
-        //    get { return _ColumnWidths; }
-        //    set { Set(() => ColumnWidths, ref _ColumnWidths, value); }
-        //}
-        private ObservableCollection<GetSettleInstantSetManilaResult> _CommRateLst;
-        public ObservableCollection<GetSettleInstantSetManilaResult> CommRateLst {
-            get { return _CommRateLst; }
-            set {
-                Set(() => CommRateLst, ref _CommRateLst, value);
-            }
-        }
-
         private Visibility _VisDgCurrList;
         public Visibility VisDgCurrList {
             get { return _VisDgCurrList; }
@@ -304,15 +254,6 @@ namespace RollsMary.Settlement.ViewModel {
                 Set(() => VisDgCurrList, ref _VisDgCurrList, value);
             }
         }
-        /*
-        private ObservableCollection<GetMthEndFxRateResult> _CurrList;
-        public ObservableCollection<GetMthEndFxRateResult> CurrList {
-            get { return _CurrList; }
-            set {
-                Set(() => CurrList, ref _CurrList, value);
-            }
-        }
-        */
 
         private ICommand _CommRate_LostFocusCommand;
         public ICommand CommRate_LostFocusCommand {
@@ -505,17 +446,6 @@ namespace RollsMary.Settlement.ViewModel {
             set { Set(() => AgentCommByDrinkGrpLst, ref _AgentCommByDrinkGrpLst, value); }
         }
 
-        /*
-        private ICommand _CheckAllCommand;
-        public ICommand CheckAllCommand {
-            get {
-                if (_CheckAllCommand == null) {
-                    _CheckAllCommand = new RelayCommand<bool>(OnCheckAllCommand);
-                }
-                return _CheckAllCommand;
-            }
-        }
-        */
         private ICommand _CheckAllCommand;
         public ICommand CheckAllCommand {
             get {
@@ -535,17 +465,6 @@ namespace RollsMary.Settlement.ViewModel {
                 return _UncheckAllCommand;
             }
         }
-
-
-        //private ICommand _UpdByActionCodeCommand;
-        //public ICommand UpdByActionCodeCommand {
-        //    get {
-        //        if (_UpdByActionCodeCommand == null) {
-        //            _UpdByActionCodeCommand = new RelayCommand(Run_SaveCommand);
-        //        }
-        //        return _UpdByActionCodeCommand;
-        //    }
-        //}
 
         private bool _IsAllExpTypeCheck;
         public bool IsAllExpTypeCheck {
@@ -620,12 +539,6 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
-        //private int _DrinkRateWidth;
-        //public int DrinkRateWidth {
-        //    get { return _DrinkRateWidth; }
-        //    set { Set(() => DrinkRateWidth, ref _DrinkRateWidth, value); }
-        //}
-
         private string __HideColumns = "";
 
         public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
@@ -650,25 +563,14 @@ namespace RollsMary.Settlement.ViewModel {
             GetSettleInstantPointExpenseRt pRt = new GetSettleInstantPointExpenseRt() {
                 pYearMth = YearMonthVM.YearMth,
                 pAgentCodeIn = __pAgentCodeIn,
-                pLocationGrp = ""           //LoginInfo.wCompLocationGrp
+                pLocationGrp = ""
             };
             var rp = await _repository.GetSettleInstantPointExpense(pRt);
-            //decimal _iouAmt_ForeignInstantPaid = 0;
             __iouAmt = 0;
             if (rp.wLst != null && rp.wLst.Count() > 0) {
-                // __iouAmt = rp.m_lst.Sum(q => q.wIOUAmount ?? 0);
-                // _iouAmt_ForeignInstantPaid = rp.m_lst.Sum(q => q.wIOUAmount_OverseaInstant ?? 0);
                 AgentCommByDrinkGrpLst = new ObservableCollection<GetSettleInstantPointExpenseResult>(rp.wLst);
             }
             wIOUInfo = string.Empty;
-            /*
-            if (__iouAmt != 0) {
-                wIOUInfo = Lang.IOU10k + ": " + (__iouAmt / RollsMary.Share.Utils.AmtBase()).ToString(ConstantString.STR_AMT_FORMAT);
-                if (__isOverseaLocation == "Y") {
-                    wIOUInfo = wIOUInfo + " , " + Lang.txtIou_ForeignInstantPaid + ": " + (_iouAmt_ForeignInstantPaid / RollsMary.Share.Utils.AmtBase()).ToString(ConstantString.STR_AMT_FORMAT);
-                }
-            }
-            */
         }
 
         private void LoadDeductExpenseOptLst() {
@@ -682,7 +584,6 @@ namespace RollsMary.Settlement.ViewModel {
 
 
         private async void LoadSettleInstantInfo() {
-            // SetSettleInstantRt pRt = new SetSettleInstantRt() {
             GetSettleInstantRollingV2Rt pRt = new GetSettleInstantRollingV2Rt() {
                 pCompNo = LoginInfo.wCompNo,
                 pDate = LoginInfo.wInputDate,
@@ -692,7 +593,6 @@ namespace RollsMary.Settlement.ViewModel {
                 pLineGrp = LoginInfo.wLineGrp,
                 pUpdBy = LoginInfo.wUserRid,
                 pLocationGrp = LoginInfo.wCompLocationGrp,
-                //pLocationGrp = "",      
                 pSettleType = IsCheckSettleType ? "MI" : "I"
             };
 
@@ -703,7 +603,6 @@ namespace RollsMary.Settlement.ViewModel {
             __bfexpCardCodeIn = "";
             __lastCompShiftYearMth = "";
             __bPlayCardCodeIn = "";
-            string _sLocationGrpLst = "XXXXXXX";
             SettleInstantInfoLst = null;
             if (rp.wLst != null && rp.wLst.Count() > 0) {
                 SettleInstantInfoLst = new ObservableCollection<GetSettleInstantRollingV2Result>(rp.wLst);
@@ -722,7 +621,6 @@ namespace RollsMary.Settlement.ViewModel {
                 __expCard2CodeIn = _data.wExpCard2CodeIn;
                 __bfexpCardCodeIn = _data.wBFExpCardCodeIn;
                 __lastCompShiftYearMth = _data.wLastCompShiftYearMth;
-                _sLocationGrpLst = _data.wLocationGrpLst;
 
                 if (_data.wRtnStatus != "OK") {
                     goto skipCheckHandle;
@@ -734,7 +632,7 @@ namespace RollsMary.Settlement.ViewModel {
                     wGlobalPointFxRate = 1;
                 }
                 string _sRtnStatusDesc = _data.wRtnSettleTran;
-                decimal? _bfPenalty = 0; // _data.wBFPenalty;
+                decimal? _bfPenalty = 0;
                 // Show Instant Settle Information
                 if (_sRtnStatusDesc == "EARLY PAID") {
                     _sRtnStatusDesc = "(" + Lang.txtEarlyInstant + ")";
@@ -756,25 +654,22 @@ namespace RollsMary.Settlement.ViewModel {
                 skipCheckHandle:
                 if (_data.wRtnStatus != "OK") {
                     if (_data.wRtnStatus.Trim() == "Missing Exchange Rate of Currency") {
-                        //MessageBox.Show(Lang.txtNoSettingWithCurrency);
                         ShowMessage(DialogType.Information, Lang.txtNoSettingWithCurrency);
                     } else {
-                        //MessageBox.Show(_data.wRtnStatus);
                         ShowMessage(DialogType.Information, _data.wRtnStatus);
                     }
-                    //Set_CommandEnable(CommandLst.SaveCommand, false);
                     Set_CommandEnable(CommandLst.PreviewCommand, false);
                 }
 
-                string _hideCol = "";
-                if (_data.wIsEnableDrinkRate != 'Y') {
-                    VisSpEliteMemberMsg = Visibility.Collapsed;
-                    _hideCol = "12";
-                } else {
-                    _hideCol = "";
-                    VisSpEliteMemberMsg = Visibility.Visible;
-                }
-                HideColumns = _hideCol + (_hideCol == "" ? "" : ",") + "13";
+                //string _hideCol = "";
+                //if (_data.wIsEnableDrinkRate != 'Y') {
+                //    VisSpEliteMemberMsg = Visibility.Collapsed;
+                //    _hideCol = "12";
+                //} else {
+                //    _hideCol = "";
+                //    VisSpEliteMemberMsg = Visibility.Visible;
+                //}
+                //HideColumns = _hideCol + (_hideCol == "" ? "" : ",") + "13";
             }
 
             LoadCurrFxRate();
@@ -785,28 +680,10 @@ namespace RollsMary.Settlement.ViewModel {
             set { Set(() => UcMthEndFxRateVM, ref __ucMthEndFxRateVM, value); }
         }
         private void LoadCurrFxRate() {
-            /*
-            var pRt = new GetSettlementCurrListRt() {
-                pLocationGrp = "ALL",            //LoginInfo.wCompLocationGrp,
-                pSettlePeriod = YearMonthVM.YearMth,
-                pAgentCodeIn = __pAgentCodeIn
-            };
-            VisDgCurrList = Visibility.Visible;
-            var rp = await _repository.GetSettlementCurrList(pRt);
-            if (rp.wLst != null && rp.wLst.Count() > 0) {
-                CurrList = new ObservableCollection<spqGetSettlementCurrListResult>(rp.wLst.Where(q => q.wCurr == "HKD" || q.wCurr == "PHP" || q.wCurr == "KRW" || q.wCurr == "CNY" || q.wCurr == "AUD"));
-
-            } else {
-                VisDgCurrList = Visibility.Collapsed;
-            }
-            */
 
             if (UcMthEndFxRateVM == null) {
                 UcMthEndFxRateVM = new UcMthEndFxRateViewModel() {
-                    //HasAllYearMthLst = true,
                     wType = MthEndFxRateType.INSTANT_SETTLE.ToString(),
-                    //wYear = YearMonthVM.YearMth.Substring(0, 4),
-                    //wMonth = YearMonthVM.YearMth.Substring(4, 2),
                     wCurrCode = "",
                     HideColumns = "2,4",
                     ListViewHeight = 200,
@@ -818,44 +695,8 @@ namespace RollsMary.Settlement.ViewModel {
             UcMthEndFxRateVM.wYear = YearMonthVM.YearMth.Substring(0, 4);
             UcMthEndFxRateVM.wMonth = YearMonthVM.YearMth.Substring(4, 2);
             UcMthEndFxRateVM.SearchCmd();
-            /*
-            VisDgCurrList = Visibility.Visible;
-            GetMthEndFxRateRt _rt = new GetMthEndFxRateRt() { pLocationGrp = "", pSettlePeriod = YearMonthVM.YearMth, pAgentCodeIn = "", pGenRec = 'N', pType = "INSTANT_SETTLE", pCurrCode = ""};
-            GetMthEndFxRateRp rp = await _repository.GetMthEndFxRate(_rt);
-            if (rp.wLst != null && rp.wLst.Count() > 0) {
-                CurrList = new ObservableCollection<GetMthEndFxRateResult>(rp.wLst);
 
-            } else {
-                VisDgCurrList = Visibility.Collapsed;
-            }
-            */
         }
-
-        private async void ddsloadCommRate(string pLocationGrpLst) {
-            var pRt = new GetSettleInstantSetManilaRt() {
-                pPlayType = string.Empty,
-                pAgentCodeIn = __pAgentCodeIn,
-                pYearMth = YearMonthVM.YearMth,
-                pLocationGrpLst = pLocationGrpLst
-            };
-            var rp = await _repository.GetSettleInstantSetManila(pRt);
-            if (rp.m_lst != null && rp.m_lst.Count() > 0) {
-                CommRateLst = new ObservableCollection<GetSettleInstantSetManilaResult>(rp.m_lst);
-            } else {
-                if (CommRateLst != null) CommRateLst.Clear();
-            }
-        }
-
-        //private void SetColumnWidth(string fieldName, int iWidth) {
-        //    if (ColumnWidths.Any(q => q.Key != fieldName) || ColumnWidths.Count()==0) {
-        //        ColumnWidths.Add(fieldName, iWidth);
-        //    }
-        //    RaisePropertyChanged("ColumnWidths");
-        //}
-
-        //private void HideColumn(string fieldName) {
-        //    SetColumnWidth(fieldName, 0);
-        //}
 
         private void OnCommRate_LostFocusCommand(object par) {
             var item = par as SetSettleInstantV2Result;
@@ -873,7 +714,6 @@ namespace RollsMary.Settlement.ViewModel {
             __hasChanged = false;
         }
         private void OnCommRateMI_LostFocusCommand(object par) {
-            //var item = par as SetSettleInstantV2Result;
             var item = par as GetSettleInstantRollingV2Result;
             if (item == null) return;
             decimal _curValue = (item.wCommRate_MI);
@@ -909,8 +749,6 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         private void SetData(object data, string pPeriodCodeIn, string pIsOverseaLocation) {
-            //this.DataContext = data;
-            //spCustomerPhoto.DataContext = null;
             __pAgentCodeIn = (Utils.GetObjProperty(data, "wAgentCodeIn") ?? string.Empty).ToString();
             __isOverseaLocation = pIsOverseaLocation;
             __eliteMember = string.IsNullOrEmpty(Utils.GetObjProperty(data, "wEliteMember") as string) ? "" : Utils.GetObjProperty(data, "wEliteMember") as string;
@@ -927,73 +765,33 @@ namespace RollsMary.Settlement.ViewModel {
             UcCustomerVM.wAgentCodeIn = __pAgentCodeIn;
             AgentBPlayVM.wIsEnabled = false;
 
-            //AgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;  // comment out according to old system
-            //AgentBPlayVM.wAgentCodeIn = ParamIn.bAgentCodeIn;//wIsEnabled must be set before UcAgentCodeVM.wAgentCodeIn Set to avoid show agent remark in edit
             AgentBPlayVM.wAgentCodeIn = __bPlayCardCodeIn;
 
-            //        if (__isOverseaLocation == "N") {
             VisYearMth = Visibility.Visible;
-            //dgSettleCompLst.Columns.GetByName("gdtDrinkRate").Visibility = Visibility.Collapsed;
             VisSpInstantMsg = Visibility.Visible;
             VisSpForeignOption = Visibility.Collapsed; // hide
             VisChkSalaryPaidByHKD = Visibility.Collapsed;
             VisSpGlobalPointFxRate = Visibility.Collapsed;
+
+
+            //string _hideCol = "";
+            //if (string.IsNullOrEmpty(__eliteMember)) {
+            //    VisSpEliteMemberMsg = Visibility.Collapsed;
+            //    _hideCol = "12";
             //} else {
-            //    VisYearMth = Visibility.Collapsed;
-            //    //dgSettleCompLst.Columns.GetByName("gdtDrinkRate").Visibility = Visibility.Collapsed;
-            //    VisSpInstantMsg = Visibility.Collapsed;
-            //   // VisSpForeignOption = Visibility.Visible;
-            //  //  VisSpGlobalPointFxRate = Visibility.Visible;
-            //  //  VisChkSalaryPaidByHKD = Visibility.Visible;
-            //  //  VisChkForeignInstantPaidAtMacau = Visibility.Collapsed;
-            //  //  VisForeignCurrToHKD = Visibility.Collapsed;
+            //    _hideCol = "";
+            //    VisSpEliteMemberMsg = Visibility.Visible;
             //}
-
-            /*
-                Index No.
-                
-                11 = wDrinkRate
-                12 = wStatus
-
-            */
-
-            string _hideCol = "";
-            if (string.IsNullOrEmpty(__eliteMember)) {
-                VisSpEliteMemberMsg = Visibility.Collapsed;
-                _hideCol = "12";
-            } else {
-                _hideCol = "";
-                VisSpEliteMemberMsg = Visibility.Visible;
-            }
-            HideColumns = _hideCol + (_hideCol == "" ? "" : ",") + "13";
+            //HideColumns = _hideCol + (_hideCol == "" ? "" : ",") + "13";
 
         }
 
         private void OnCheckCommand(object par) {
             var _data = par as GetSettleInstantRollingV2Result;
             if (_data == null) return;
-            //_data.wConfirm = wConfirm ? 1 : 0;
-            /*
-            int _status = _data.wConfirm ?? 0;
-            int _compNo = _data.wCompNo ?? 0;
-            if (SettleInstantInfoLst != null) {
-                foreach (var e in SettleInstantInfoLst) {
-                    if (e.w_TotalRoll > 0 && e.wRtnStatus == "OK" && e.wCompNo == _compNo) {
-                        e.wConfirm = _status;
-                    }
-                }
-            }
-            */
         }
 
         private void OnCheckAllExpTypeCommand(bool isCheck) {
-            /*
-            if (AgentCommByDrinkGrpLst != null) {
-                foreach (var e in AgentCommByDrinkGrpLst) {
-                    e.wConfirm = isCheck ? 1 : 0;
-                }
-            }
-            */
 
         }
 
@@ -1029,12 +827,6 @@ namespace RollsMary.Settlement.ViewModel {
                 MessageBox.Show(Lang.txtNoRolling, Lang.txtError, MessageBoxButton.OK);
                 return false;
             } else if (UcMthEndFxRateVM.MthEndFxRateLst != null && UcMthEndFxRateVM.MthEndFxRateLst.Count() > 0) {
-                /*foreach (var _data in CurrList) {
-                    if ((_data.wFxRateDaily != 1 && _data.wFxRateDivideDaily != 1) || _data.wFxRateDaily == 0 || _data.wFxRateDivideDaily == 0) {
-                        MessageBox.Show(Lang.msgInfoSettleItemSetFxRate, Lang.txtError, MessageBoxButton.OK);
-                        return false;
-                    }
-                }*/
                 DataList<Base.BaseService.GetMthEndFxRateResult> _CurrList = UcMthEndFxRateVM.MthEndFxRateLst;
                 foreach (Base.BaseService.GetMthEndFxRateResult _data in _CurrList) {
                     if (_data.wFxRateDaily <= 0 || _data.wFxRateDivideDaily <= 0 || (_data.wFxRateDaily == 1 && _data.wFxRateDivideDaily == 1)) {
@@ -1059,15 +851,6 @@ namespace RollsMary.Settlement.ViewModel {
         }
         public override void Run_SavePrintCommand() {
             base.Run_SaveCommand();
-            //if (__lastCompShiftYearMth != "-1" && __lastCompShiftYearMth != this.YearMonthVM.YearMth) {  // if one of the comp's yearMth not same, can't Process Instant Settle
-            //    MessageBox.Show(Lang.txtInvalidYearMth + " " + Lang.wSettleTypeI);
-            //    return;
-            //}
-
-
-            //__updByUserRid = 0;
-            //this.PageActionType = ActionType.INSERT;
-            //Check_ActionCodeProcess(PageActionType.ToString(), new ModelBase() { }, null);
             ProcessAction();
         }
 
@@ -1080,14 +863,6 @@ namespace RollsMary.Settlement.ViewModel {
             IsBusy = true;
             string _instantCardCodeIn = this.AgentVM.wAgentCodeIn ?? string.Empty;
 
-            //if (__iouAmt > 0) {
-            //    MessageBox.Show(Lang.OutstandingMarker + Lang.txtExist);
-            //    return;
-            //}
-            //if (__lastCompShiftYearMth != "-1" && __lastCompShiftYearMth != YearMonthVM.YearMth) {  // if one of the comp's yearMth not same, can't Process Instant Settle
-            //    MessageBox.Show(Lang.txtInvalidYearMth + " " + Lang.wSettleTypeI);
-            //    return;
-            //}
             if (_instantCardCodeIn != "") {
                 if (_instantCardCodeIn == __bfexpCardCodeIn || _instantCardCodeIn == __expCard2CodeIn) {
                     IsBusy = false;
@@ -1095,17 +870,8 @@ namespace RollsMary.Settlement.ViewModel {
                     return;
                 }
             }
-            string _seleCompLst = "";
-            string _seleRateLst = "";
-            string _seleRateMILst = "";
-            string _seleDrinkRateLst = "";
-            string _comma = "";
-            //  string _shareExp = "";
-            //  string _nonshareExp = "";
             int _deductExpOpt = 3;
             decimal? _totRolling = 0;
-            // decimal? _shareExpAmt = 0;
-            //decimal? _nonshareExpAmt = 0;
 
             if (SettleInstantInfoLst != null) {
                 foreach (var e in SettleInstantInfoLst) {
@@ -1121,45 +887,12 @@ namespace RollsMary.Settlement.ViewModel {
                 return;
             }
             if (AgentCommByDrinkGrpLst != null && AgentCommByDrinkGrpLst.Count > 0) {
-                /*
-                foreach (var e in AgentCommByDrinkGrpLst) {
-                    if (e.wDrinkGrp == 0) {
-                        _shareExp = (e.wConfirm ?? 0).ToString();
-                        _shareExpAmt = e.wBFExpAmount ?? 0 + e.wExpTotalAmount ?? 0;
-                    } else if (e.wDrinkGrp == 1) {
-                        _nonshareExp = (e.wConfirm ?? 0).ToString();
-                        _nonshareExpAmt = e.wBFExpAmount ?? 0 + e.wExpTotalAmount ?? 0;
-                    }
-                }
-                */
-                /*if (_shareExpAmt < 0 || _nonshareExpAmt < 0) {
-                    IsBusy = false;
-                    ShowMessage(DialogType.Information, Lang.txtExpAmount + " - " + Lang.msgErrAmountSmallerThanZero);
-                    return;
-                }*/
-                /*
-                if (_shareExp + _nonshareExp == "00")       // None of Exp. 
-                    _deductExpOpt = 9;
-                else if (_shareExp + _nonshareExp == "01")  // Non-Share Exp. Only
-                    _deductExpOpt = 1;
-                else if (_shareExp + _nonshareExp == "10")  // Share Exp. Only
-                    _deductExpOpt = 0;
-                else if (_shareExp + _nonshareExp == "11")  // Both of Exp.
-                    _deductExpOpt = 3;
-                    */
                 _deductExpOpt = Convert.ToInt16(DeductExpenseOpt);
             }
-            //if (_seleCompLst == "") {
-            //    IsBusy = false;
-            //    ShowMessage(DialogType.Information, Lang.statusPlsSelect + " - " + DbLang.wCageCode);
-            //    return;
-            //}
 
             string _strExtend;
             string _strReportName;
             _strReportName = "rSettleTranInstantV2";
-            //if (LoginInfo.wCompLocationGrp != "mac01")
-            //    _strReportName = _strReportName + "_Foregin";
 
             _strExtend = "";
             _strExtend = string.Format("pReport={0}&pCompNo={1}&pFDate={2}&pShift={3}&pYearMth={4}&pAgentCodeIns={5}&pLineGrp={6}&pMode={7}&pUpdBy={8}&" +
@@ -1167,48 +900,20 @@ namespace RollsMary.Settlement.ViewModel {
                                        "pCurrLst={16}&pSettleType={17}&pCompCurrencyLst={18}&pLangCode={19}&pCageCodeIn={20}&pCounter={21}",
                                        _strReportName, LoginInfo.wCompNo, (LoginInfo.wInputDate == null) ? "" : ((DateTime)LoginInfo.wInputDate).ToString(ConstantString.STR_DATETIME),
                                        LoginInfo.wInputShift, __curYearMth, __pAgentCodeIn, LoginInfo.wLineGrp,
-                                       //_seleCompLst, _seleRateLst, 
                                        "V",
-                                       //AcsShared.LoginInfo.wUserRid, _deductExpOpt, _instantCardCodeIn, "PREVIEW", (chkForeignInstantPaidAtMacau.IsChecked == true ? "Y" : "N"), Convert.ToDecimal(tbCommToHKDFxRate.Text),
                                        LoginInfo.wUserRid, _deductExpOpt, _instantCardCodeIn, "PREVIEW", (IsForeignInstantPaidAtMacauCheck ? "Y" : "N"), 0,
                                        LoginInfo.wCompLocationGrp, Convert.ToDecimal(wGlobalPointFxRate),
                                        SerializeObj(), IsCheckSettleType ? "MI" : "I",
-                                       //_seleDrinkRateLst, 
-                                       //SerializeObj_Manila(), 
                                        SerializeObj_CompCurrency(),
-                                       //,_seleRateMILst
                                        LoginInfo.wPrintoutLang,
                                        LoginInfo.wCageCodeIn,
-                                       LoginInfo.wCounter
-                                       );
-            //AcsShared.Call_ActiveReport(_strExtend);
+                                       LoginInfo.wCounter);
+
             Call_ActiveReport(_strExtend, base.FunctionCd);
             IsBusy = false;
         }
 
         public string SerializeObj() {
-            /*
-            List<SettlementCurrList> _pLst = new List<SettlementCurrList>();
-           // Boolean _isSkipHKD;
-          //  _isSkipHKD = false;
-            if (VisDgCurrList == Visibility.Collapsed) {
-                return "";
-            }
-            List<GetMthEndFxRateResult> _Lst = CurrList.ToList();
-            //if (__isOverseaLocation == "Y" && __isPaidByHKD == "N")
-            //    _isSkipHKD = true;
-            foreach (GetMthEndFxRateResult _data in _Lst) {
-              //  if (_isSkipHKD == true && _data.wToCurr.Trim() == "HKD")
-              //      continue;
-                _pLst.Add(new SettlementCurrList() {
-                    wTableType ="",
-                    wCurr = _data.wCurrCode,
-                    wFxRate = _data.wFxRateDaily.ToString(),
-                    wFxRateDivide = _data.wFxRateDivideDaily.ToString(),
-                    wToCurr = _data.wToCurrCode
-                });
-            }
-            */
             List<SettlementCurrList> _pLst = new List<SettlementCurrList>();
             DataList<Base.BaseService.GetMthEndFxRateResult> _Lst = UcMthEndFxRateVM.MthEndFxRateLst;
             foreach (Base.BaseService.GetMthEndFxRateResult _data in _Lst) {
@@ -1231,7 +936,6 @@ namespace RollsMary.Settlement.ViewModel {
             StringWriter stringWriter = new StringWriter();
 
             _s.Serialize(stringWriter, _pLst, ns);
-            //_s.Serialize(stringWriter, _p);
 
             string serializedXML = stringWriter.ToString();
             serializedXML = serializedXML.Replace("<?xml version=\"1.0\" encoding=\"utf-16\"?>", "");
@@ -1239,28 +943,6 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public List<eCurrLst> SerializeObjLst() {
-            /*
-            List<eCurrLst> _pLst = new List<eCurrLst>();
-           // Boolean _isSkipHKD;
-           // _isSkipHKD = false;
-           // if (VisDgCurrList == Visibility.Collapsed) {
-           //     return _pLst;
-          //  }
-            List<GetMthEndFxRateResult> _Lst = CurrList.ToList();
-            //if (__isOverseaLocation == "Y" && __isPaidByHKD == "N")
-            //    _isSkipHKD = true;
-            foreach (GetMthEndFxRateResult _data in _Lst) {
-              //  if (_isSkipHKD == true && _data.wToCurr.Trim() == "HKD")
-              //      continue;
-                _pLst.Add(new eCurrLst() {
-                    wTableType = "",
-                    wCurr = _data.wCurrCode,
-                    wFxRate = _data.wFxRateDaily,
-                    wFxRateDivide = _data.wFxRateDivideDaily,
-                    wToCurr = _data.wToCurrCode
-                });
-            }
-            */
             List<eCurrLst> _pLst = new List<eCurrLst>();
             DataList<Base.BaseService.GetMthEndFxRateResult> _Lst = UcMthEndFxRateVM.MthEndFxRateLst;
             foreach (Base.BaseService.GetMthEndFxRateResult _data in _Lst) {
@@ -1277,69 +959,6 @@ namespace RollsMary.Settlement.ViewModel {
             return _pLst;
         }
 
-        /*
-        public string SerializeObj_Manila() {
-            List<SettleCommRateLst> _pLst = new List<SettleCommRateLst>();
-            if (VisDgCommRate == Visibility.Collapsed) {
-                return "";
-            }
-            string _curlst = "";
-            foreach (var _rolldata in SettleInstantInfoLst) {
-                if (_rolldata.wConfirm == 1) {
-                    _curlst += _rolldata.wCurrCode + ",";
-                }
-            }
-            foreach (var _data in CommRateLst) {
-                if (_curlst.Contains(_data.wCurrCode)) {
-                    _pLst.Add(new SettleCommRateLst() {
-                        RowID = _data.RowID.ToString(),
-                        wLocationGrp = _data.wLocationGrp,
-                        wPlayType = _data.wPlayType,
-                        wPlayTypeDesc = "", //_data.wPlayTypeDesc,
-                        wChipCode = _data.wChipCode,
-                        wCurrCode = _data.wCurrCode.ToString(),
-                        wCommRate = _data.wCommRate.ToString(),
-                        wCommRate_MI = _data.wCommRate_MI.ToString()
-                    });
-                }
-            }
-
-            XmlSerializer _s = new XmlSerializer(typeof(List<SettleCommRateLst>));
-            XmlSerializerNamespaces ns = new XmlSerializerNamespaces();
-
-            //Add an empty namespace and empty value
-            ns.Add("", "");
-            StringWriter stringWriter = new StringWriter();
-
-            _s.Serialize(stringWriter, _pLst, ns);
-
-            string serializedXML = stringWriter.ToString();
-            serializedXML = serializedXML.Replace("<?xml version=\"1.0\" encoding=\"utf-16\"?>", "");
-            return serializedXML;
-        }
-       
-        */
-        /*
-        public List<eCommRateLstV2> SerializeObj_ManilaLst() {
-            List<eCommRateLstV2> _pLst = new List<eCommRateLstV2>();
-            if (VisDgCommRate == Visibility.Collapsed) {
-                return _pLst;
-            }
-            foreach (var _data in CommRateLst) {
-                _pLst.Add(new eCommRateLstV2() {
-                    RowID = _data.RowID,
-                    wLocationGrp = _data.wLocationGrp,
-                    wPlayType = _data.wPlayType,
-                    wPlayTypeDesc = "", // _data.wPlayTypeDesc,
-                    wChipCode = _data.wChipCode,
-                    wCurrCode = _data.wCurrCode,
-                    wCommRate = _data.wCommRate,
-                    wCommRate_MI = _data.wCommRate_MI
-                });
-            }
-            return _pLst;
-        }
-        */
         public List<CompCurrencyLstV2> SerializeObj_CompCurrencyLst() {
             List<CompCurrencyLstV2> _pLst = new List<CompCurrencyLstV2>();
             foreach (var _data in SettleInstantInfoLst) {
@@ -1354,7 +973,8 @@ namespace RollsMary.Settlement.ViewModel {
                         wCommRate = _data.wCommRate,
                         wCommRate_MI = _data.wCommRate_MI,
                         wDrinkRate = _data.wDrinkRate,
-                        wSettleCurrCode = _data.wSettleCurrCode
+                        wSettleCurrCode = _data.wSettleCurrCode,
+                        wRefNo = _data.wRefNo
                     });
                 }
             }
@@ -1375,7 +995,8 @@ namespace RollsMary.Settlement.ViewModel {
                         wCommRate = _data.wCommRate,
                         wCommRate_MI = _data.wCommRate_MI,
                         wDrinkRate = _data.wDrinkRate,
-                        wSettleCurrCode = _data.wSettleCurrCode
+                        wSettleCurrCode = _data.wSettleCurrCode,
+                        wRefNo = _data.wRefNo
                     });
                 }
             }
@@ -1412,10 +1033,6 @@ namespace RollsMary.Settlement.ViewModel {
             }
 
             IsBusy = true;
-            //  string _seleCompLst = "";
-            //  string _seleRateLst = "";
-            //  string _seleDrinkLst = "";
-            //  string _comma = "";
             string _shareExp = "0";
             string _nonshareExp = "0";
             int _deductExpOpt = 3;
@@ -1425,7 +1042,6 @@ namespace RollsMary.Settlement.ViewModel {
 
             string _wRemark = wRemark;
             decimal? _totRollingBPlay = 0;
-            // string _seleRateMILst = "";
 
             __updByUserRid = base.UpdateUserRid ?? 0;
             if (__customerRid == 0) {
@@ -1439,15 +1055,9 @@ namespace RollsMary.Settlement.ViewModel {
                 foreach (var e in SettleInstantInfoLst) {
                     if (e.wConfirm == 1) {
                         _totRolling += e.w_TotalRoll;
-                        //    _totRollingBPlay += (e.wC_Roll_B_BX_Play ?? 0) + (e.wMI_Roll_B_BX_Play ?? 0);
                     }
                 }
 
-                //if (_seleCompLst == "") {
-                //    IsBusy = false;
-                //    ShowMessage(DialogType.Information, Lang.statusPlsSelect + " - " + DbLang.wCageCode);
-                //    return;
-                //} else 
                 if (__minRolling > _totRolling || _totRolling <= 0) {
                     IsBusy = false;
                     ShowMessage(DialogType.Information, Lang.txtRollingTotal + Lang.msgErrNotSufficient);
@@ -1468,30 +1078,6 @@ namespace RollsMary.Settlement.ViewModel {
                 if (_totRollingBPlay == 0)
                     _instantCardCodeInBPlay = string.Empty;
                 if (AgentCommByDrinkGrpLst != null && AgentCommByDrinkGrpLst.Count > 0) {
-                    /*
-                    foreach (var e in AgentCommByDrinkGrpLst) {
-                        if (e.wDrinkGrp == 0) {
-                            _shareExp = e.wConfirm.ToString();
-                            _shareExpAmt = e.wBFExpAmount + e.wExpTotalAmount;
-                        } else if (e.wDrinkGrp == 1) {
-                            _nonshareExp = e.wConfirm.ToString();
-                            _nonshareExpAmt = e.wBFExpAmount + e.wExpTotalAmount;
-                        }
-                    }
-                    if (_shareExpAmt < 0 || _nonshareExpAmt < 0) {
-                        IsBusy = false;
-                        ShowMessage(DialogType.Information, Lang.txtExpAmount + " - " + Lang.msgErrAmountSmallerThanZero);
-                        return;
-                    }
-                    if (_shareExp + _nonshareExp == "00")
-                        _deductExpOpt = 9;
-                    else if (_shareExp + _nonshareExp == "01")
-                        _deductExpOpt = 1;
-                    else if (_shareExp + _nonshareExp == "10")
-                        _deductExpOpt = 0;
-                    else if (_shareExp + _nonshareExp == "11")
-                        _deductExpOpt = 3;
-                    */
                     _deductExpOpt = Convert.ToInt16(DeductExpenseOpt);
                 }
                 _wRemark = wRemark;
@@ -1513,23 +1099,14 @@ namespace RollsMary.Settlement.ViewModel {
 
                 GetSettleInstantInfo_Invoke(LoginInfo.wCompNo, LoginInfo.wInputDate, LoginInfo.wInputShift,
                         __curYearMth, __pAgentCodeIn, LoginInfo.wLineGrp,
-                        //_seleCompLst, _seleRateLst, 
                         "D", "Y", "", "", base.UpdateUserRid ?? 0, _deductExpOpt,
                         _instantCardCodeIn, (IsForeignInstantPaidAtMacauCheck ? "Y" : "N"), Convert.ToDecimal(wFxRate == "" ? "0" : wFxRate),
                         LoginInfo.wCompLocationGrp, Convert.ToDecimal(wGlobalPointFxRate), SerializeObjLst(), __customerRid, _wRemark, IsCheckSettleType ? "MI" : "I",
-                        //_seleDrinkLst, 
                         _instantCardCodeInBPlay,
-                        //SerializeObj_ManilaLst(), 
                         SerializeObj_CompCurrencyLst(),
-                        //, _seleRateMILst
                         base.UpdateAuthRid ?? 0,
                         LoginInfo.wCageCodeIn,
-                        "1"
-                        );
-                //} else if (_seleCompLst == "") {
-                //    IsBusy = false;
-                //    ShowMessage(DialogType.Information, Lang.statusPlsSelect + " - " + DbLang.wCageCode);
-                //    return;
+                        "1");
             } else {
                 IsBusy = false;
                 ShowMessage(DialogType.Information, Lang.txtError + " - Expected");
@@ -1540,16 +1117,6 @@ namespace RollsMary.Settlement.ViewModel {
 
         private async Task<int> SetUpdateCustomerForSettleTranInstant() {
             int _rtn = 0;
-            /*
-            var pRt = new SetUpdateCustomerForSettleTranInstantRt() {
-                wCustomerCName = SettleInstantInfoSelectItem.wCustomerCName,
-                wAgentCodeIn = SettleInstantInfoSelectItem.wAgentCodeIn,
-                wCompNo = LoginInfo.wCompNo,
-                wIDNo = SettleInstantInfoSelectItem.wIDNo,
-                wUpdBy = SettleInstantInfoSelectItem.wUpdBy,
-                wUpdDt = DateTime.UtcNow.AddHours(8)
-            };
-            */
             if (!string.IsNullOrEmpty(UcCustomerVM.wCustCName) && string.IsNullOrEmpty(wBorrower))
                 wBorrower = UcCustomerVM.wCustCName;
 
@@ -1576,8 +1143,6 @@ namespace RollsMary.Settlement.ViewModel {
             string pYearMth,
             string pAgentCodeIn,
             string pLineGrp,
-            //string pCompLst,
-            //string pCommRateLst,
             string pShowType,
             string pCreateRec,
             string pMode,
@@ -1593,29 +1158,22 @@ namespace RollsMary.Settlement.ViewModel {
             long? pCustomerRid,
             string pRemark,
             string pSettleType,
-            // string pDrinkRateLst,
             string pInstantCardCodeInBPlay,
-            // List<eCommRateLstV2> pPlayTypeCardLst,
             List<CompCurrencyLstV2> pCompCurrencyLst,
-            // , string pCommRateMILst
             long? pAuthBy,
             string pCageCodeIn,
             string pCounter
             ) {
             var pRt = new SetSettleInstantV2Rt() {
-                //pCommRateLst = pCommRateLst,
-                //pPlayTypeCardLst = pPlayTypeCardLst.ToArray(),
                 pInstantCardCodeInBPlay = pInstantCardCodeInBPlay,
                 pCurrLst = pCurrLst.ToArray(),
                 pAgentCodeIn = pAgentCodeIn,
                 pCommToHKDFxRate = pCommToHKDFxRate,
-                //pCompLst = pCompLst,
                 pCompNo = pCompNo,
                 pCreateRec = pCreateRec,
                 pCustomerRid = pCustomerRid,
                 pDate = pDate,
                 pDeductExpOpt = pDeductExpOpt,
-                //pDrinkRateLst = pDrinkRateLst,
                 pGlobalPointFxRate = pGlobalPointFxRate,
                 pInstantCardCodeIn = pInstantCardCodeIn,
                 pLineGrp = pLineGrp,
@@ -1630,7 +1188,6 @@ namespace RollsMary.Settlement.ViewModel {
                 pUpdBy = pUpdBy,
                 pYearMth = pYearMth,
                 pCompCurrencyLst = pCompCurrencyLst.ToArray(),
-                // ,     pCommRateMILst = pCommRateMILst
                 pAuthBy = pAuthBy,
                 pCageCodeIn = pCageCodeIn,
                 pCounter = pCounter
@@ -1645,26 +1202,21 @@ namespace RollsMary.Settlement.ViewModel {
                         __SettleTranNo = rp.wLst.FirstOrDefault().wRtnSettleTran;
                         IsRefreshEnable = false;
                         IsYearMthEnable = false;
-                        //btnPreview.IsEnabled = false;
                         VisSpl1 = Visibility.Collapsed;
                         VisSpl2 = Visibility.Collapsed;
                         VisDgSettleCompLst = Visibility.Collapsed;
 
                         //send sms
-                        //InvokeOperation<vwSettleTranInstant> _vwSettleTranInstantIo = _wcf.GetVwSettleTranInstantBySettleTranNo(__SettleTranNo);
-                        //_vwSettleTranInstantIo.Completed += _vwSettleTranInstantIo_Completed;
                         GetSettleTranInstantBySettleTranNo(__SettleTranNo, pYearMth, pUpdBy);
                         IsBusy = false;
                         Run_CloseCommand(true);
                     } else {
-                        //if (rp.wLst.FirstOrDefault().wRtnStatus == "NO COMMISSION")
                         if (rp.wLst.FirstOrDefault().wRtnStatus.Contains("NO COMMISSION"))
                             ShowMessage(DialogType.Error, Lang.txtError + ":" + Lang.txtCommNotEnoughPaidExpense);
                         else if (string.IsNullOrEmpty(rp.wLst.FirstOrDefault().wRtnStatus))
                             ShowMessage(DialogType.Error, Lang.txtError + ": (Unexptected) No Error Message Return");
                         else
                             ShowMessage(DialogType.Information, rp.wLst.FirstOrDefault().wRtnStatus);
-                        // btnRefresh_Click(null, null);
                         IsBusy = false;
                         OnRefreshCommand();
                     }
@@ -1682,46 +1234,22 @@ namespace RollsMary.Settlement.ViewModel {
             var rp = await _repository.GetSettleTranInstantBySettleTranNo(pRt);
             var s = new RollsMary.Base.Model.SMSPreviewModel();
 
-            //MessageBox.Show("popup SMSPreviewModel");
             List<object> _smsResultList = new List<object>();
             List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
             Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-            //_smsModel.wAgentCodeIn = _data.wAgentCodeIn;
             _smsModel.pSettleTranNo = pSettleTranNo;
             _smsModel.SMSType = SMSTemplateType.SMS_SETTLE_TRAN_INSTANT;
             _smsModel.MainCompNo = LoginInfo.wCompMainNo;
             _smsModel.ActionType = 'I';
             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-            //.Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSIOUModel>()).ToList();
             smsModelList.Add(_smsModel);
             BaseSetSMS(smsModelList);
 
-            // SMS
-            //InvokeOperation<vwSettleTranInstant> _io = (InvokeOperation<vwSettleTranInstant>)sender;
-            //_io.Completed -= _vwSettleTranInstantIo_Completed;
-            //vwSettleTranInstant _data = _io.Value;
-            //PopupSMSPreview_MLang _popupSMS = new PopupSMSPreview_MLang();
-            //_popupSMS.DataContext = _data;
-            ////_popupSMS.tbUpdByActionCode.Password = __updByActionCode;
-            //_popupSMS.setTemplateMode(AcsSMSTemplateType.SMS_SETTLE_TRAN_INSTANT, _data.wUpdBy ?? 1);
-            //_popupSMS.Show();
-            //_popupSMS.Closed += _popupSMS_Closed;
+            // SMS            
             IsBusy = false;
 
 
-            // Print Out the commisssion Slip 列印佣金單
-
-            //if (MessageBox.Show(DbLang.wComplete + " " + DbLang.wPnt + "?", "", MessageBoxButton.OKCancel) == MessageBoxResult.OK) {
-            //SetUpdateInstantConfirmPrintOutRt _rt = new SetUpdateInstantConfirmPrintOutRt() {
-            //    pCompNo = LoginInfo.wCompNo,
-            //    pDate = LoginInfo.wInputDate,
-            //    pShift = LoginInfo.wInputShift,
-            //    pSettleTranNo = pSettleTranNo,
-            //    pUpdBy = pUpdBy,
-            //};
-            //SetUpdateInstantConfirmPrintOutRp _u = await _repository.SetUpdateInstantConfirmPrintOut(_rt);
-            //if (_u.wLst.Count() > 0) {
-            //if (_u.wLst.FirstOrDefault().wRtnStatus == "OK") {
+            // Print Out the commisssion Slip 列印佣金單            
             ShowMessage(DialogType.Information, Lang.global_msgSuccess);
             SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
             _symCrpt.Salt = Lang.wSalt;
@@ -1729,16 +1257,11 @@ namespace RollsMary.Settlement.ViewModel {
             string strReportName;
             _strExtend = "";
             strReportName = "rSettleTranInstantV2";
-            //if (LoginInfo.wCompLocationGrp != "mac01")
-            //    strReportName += "_Foregin";
 
             _strExtend = string.Format("pReport={0}&pYearMth={1}&pLineGrp={2}&pSettleTranNo={3}&pLocationGrp={4}&pUpdBy={5}&pIsConfirm=Y&pLangCode={6}",
                                      strReportName, pYearMth, LoginInfo.wLineGrp, pSettleTranNo, LoginInfo.wCompLocationGrp, pUpdBy, LoginInfo.wPrintoutLang);
             Call_ActiveReport(_strExtend, base.FunctionCd);
-            //  }
-            // } else
-            //     ShowMessage(DialogType.Information, Lang.txtProcessFailed);
-            //}
+
             OnRefreshCommand();
         }
         #endregion
@@ -1757,7 +1280,6 @@ namespace RollsMary.Settlement.ViewModel {
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
                     }
                 } else {
-                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
                 }
             } catch (CustomException _ce) {
                 ShowMessage(_ce.dialogType, _ce.Message);
@@ -1775,37 +1297,6 @@ namespace RollsMary.Settlement.ViewModel {
             OnRefreshCommand();
         }
 
-        ////private void Open_Files(byte[] pReportArr, string pFunctionCd, ExportFileType pFilesType = ExportFileType.PDF, int filterRowNumber = 0) {
-        ////    try {
-        ////        // Get temp file name (%TEMP% path)
-        ////        string _pathTemp = Path.GetTempPath();
-        ////        // Get random file name without extension                
-        ////        string _extention = ".pdf";
-        ////        string _file = "Pdf";
-        ////        if (pFilesType.Equals(ExportFileType.EXCEL)) {
-        ////            _extention = ".xlsx";
-        ////            _file = "Xls";
-        ////        }
-        ////        if (!string.IsNullOrWhiteSpace(pFunctionCd))
-        ////            _file = pFunctionCd + _file;
-        ////        else
-        ////            _file += "Report";
-        ////        _file += "_" + DateTime.Now.ToString(ConstantString.STR_RPT_DATETIME);
-        ////        // Get file path
-        ////        string _path = Path.Combine(_pathTemp, _file + _extention);
-
-        ////        File.WriteAllBytes(_path, pReportArr);
-
-        ////        Process _process = new Process();
-        ////        _process.StartInfo.FileName = _path;
-        ////        _process.Start();
-
-        ////    }
-        ////    catch (Exception) {
-        ////        throw;
-        ////    }
-        ////}
-
         private void _UcCustomerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             __customerRid = 0;
             wBorrower = "";
@@ -1813,7 +1304,6 @@ namespace RollsMary.Settlement.ViewModel {
                 wBorrower = UcCustomerVM.wCustCName;
                 if (UcCustomerVM.wCustomerRID != null) {
                     __customerRid = (long)UcCustomerVM.wCustomerRID;
-                    // wIDNo = UcCustomerVM.CustomerData.wIDNo;
                 }
             }
         }

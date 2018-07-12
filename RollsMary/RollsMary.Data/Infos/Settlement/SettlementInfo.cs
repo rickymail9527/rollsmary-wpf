@@ -1286,16 +1286,16 @@ namespace RollsMary.Data.Infos.Settlement {
                     }
                     _XML = XElement.Parse(_XMLStr);
                     // XML2
-                    string _XMLRateStr;
-                    XElement _XMLRate = null;
-                    List<eCommRateLstV2> _tempRateLst = new List<eCommRateLstV2>();
-                    if (pRt.pPlayTypeCardLst != null) {
-                        _tempRateLst.AddRange(pRt.pPlayTypeCardLst.ToList());
-                        _XMLRateStr = AcsUtils.ToXML<eCommRateLstV2>(_tempRateLst, "ArrayOfSettleCommRateLst", "SettleCommRateLst").InnerXml;
-                    } else {
-                        _XMLRateStr = "<ArrayOfSettleCommRateLst><SettleCommRateLst/></ArrayOfSettleCommRateLst>";
-                    }
-                    _XMLRate = XElement.Parse(_XMLRateStr);
+                    //string _XMLRateStr;
+                    //XElement _XMLRate = null;
+                    //List<eCommRateLstV2> _tempRateLst = new List<eCommRateLstV2>();
+                    //if (pRt.pPlayTypeCardLst != null) {
+                    //    _tempRateLst.AddRange(pRt.pPlayTypeCardLst.ToList());
+                    //    _XMLRateStr = AcsUtils.ToXML<eCommRateLstV2>(_tempRateLst, "ArrayOfSettleCommRateLst", "SettleCommRateLst").InnerXml;
+                    //} else {
+                    //    _XMLRateStr = "<ArrayOfSettleCommRateLst><SettleCommRateLst/></ArrayOfSettleCommRateLst>";
+                    //}
+                    //_XMLRate = XElement.Parse(_XMLRateStr);
 
                     // XML Selected Company with Currency
                     string _XMLCompCurrencyStr;
