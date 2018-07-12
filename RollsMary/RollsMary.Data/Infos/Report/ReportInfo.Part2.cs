@@ -1853,5 +1853,18 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetSysTable_ByItemCodeResult> GetSysTable_ByItemCode(string pItemCode) {
+            try {
+                List<GetSysTable_ByItemCodeResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetSysTable_ByItemCode(pItemCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
     }
 }
