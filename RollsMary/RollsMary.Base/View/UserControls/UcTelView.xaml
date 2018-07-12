@@ -1,0 +1,180 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcTelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+             xmlns:local="clr-namespace:RollsMary.Base.View"
+             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+             xmlns:base="clr-namespace:RollsMary.Base"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+             xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+             xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share">
+    <Grid>
+        <Grid.Resources>
+            <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        </Grid.Resources>
+        <StackPanel>
+            <TabControl>
+                <TabItem Header="{x:Static lang:Lang.txtSMSTypeSet}">
+                    <ListView ItemsSource="{Binding TelData}" base:ListViewBehavior.HideColumns="{Binding HideColumns}" >
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Style="{StaticResource ButtonStyle_ListView_Del}"                                                                   
+                                                    Command="{Binding DataContext.DelCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore},Mode=FindAncestor}}" CommandParameter="{Binding}"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.wTel}"  Width="Auto">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <ComboBox SelectedValue="{Binding wCountryCodeAndDialCode}" DisplayMemberPath="wCNameAndDialCode" SelectedValuePath="wCountryCodeAndDialCode" ItemsSource="{Binding Path=DataContext.CountryData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"/>
+                                                <TextBox Text="{Binding wTel}" Style="{StaticResource TextBoxStyle_Text}" Width="auto" MinWidth="250"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_ACCOUNT}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding SMS_GRP_ACCOUNT, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}"  VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_IOU}" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding SMS_GRP_IOU, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_ROLLING}" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding SMS_GRP_ROLLING, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_COMMISSION}" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding SMS_GRP_COMMISSION, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_STORE}" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding SMS_GRP_STORE, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_EXPENSE}" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding SMS_GRP_EXPENSE, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_TELEBET}" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding SMS_GRP_TELEBET, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_PROMO}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding SMS_GRP_PROMO, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="{x:Static lang:Lang.type_SMS_GRP_OTHER}" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding SMS_GRP_OTHER, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </TabItem>
+                <TabItem Header="{x:Static lang:Lang.global_btnSMS}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <b:ListViewEx ItemsSource="{Binding SMSData}">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn DisplayMemberBinding="{Binding wSMSGrp ,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SMSGroupTypeLst.Options_Agent}}" 
+                                                Header="{x:Static lang:Lang.wType}" Width="200"/>
+                                <GridViewColumn Header="{x:Static lang:Lang.wStatus}" Width="60">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </TabItem>
+                <TabItem Header="{x:Static lang:Lang.txtApp}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <b:ListViewEx ItemsSource="{Binding AppData}" >
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn DisplayMemberBinding="{Binding wSMSGrp ,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:SMSGroupTypeLst.Options_Agent}}" 
+                                                Header="{x:Static lang:Lang.wType}" Width="200"/>
+                                <GridViewColumn Header="{x:Static lang:Lang.wStatus}" Width="60">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </TabItem>
+                <TabItem Header="{x:Static lang:Lang.txtCRMSMS}" Visibility="{Binding IsAgent, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <b:ListViewEx 
+                        ItemsSource="{Binding SMSCRMData}"
+                        Height="300"                            
+                        ScrollViewer.VerticalScrollBarVisibility="Visible">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn DisplayMemberBinding="{Binding wTemplateTypeName}" 
+                                                Header="{x:Static lang:Lang.wType}" Width="200"/>
+                                <GridViewColumn Width="80">
+                                    <GridViewColumn.HeaderTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <CheckBox  Name="chkCheckedAll">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="Checked">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.CheckAllCommand,RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type local:BaseCore}}}"/>
+                                                        </i:EventTrigger>
+                                                        <i:EventTrigger EventName="Unchecked">
+                                                            <i:InvokeCommandAction Command="{Binding DataContext.UncheckAllCommand,RelativeSource={RelativeSource Mode=FindAncestor,AncestorType={x:Type local:BaseCore}}}"/>
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </CheckBox>
+                                                <TextBlock Text="{x:Static lang:Lang.wStatus}"></TextBlock>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.HeaderTemplate>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding wStatus, Converter={StaticResource CheckBoxValConverter}, ConverterParameter={x:Static opt:CheckBoxValLst.Options_ATrue}}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </TabItem>
+            </TabControl>
+        </StackPanel>
+    </Grid>
+</local:BaseCore>

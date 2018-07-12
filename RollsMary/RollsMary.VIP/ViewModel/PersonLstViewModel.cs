@@ -1,0 +1,347 @@
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.Model;
+using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using RollsMary.VIP.Helper;
+using RollsMary.VIP.Service;
+using RollsMary.VIP.View;
+using RollsMary.VIP.VIPService;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Controls;
+using System.Windows.Input;
+
+namespace RollsMary.VIP.ViewModel {
+    public sealed class PersonLstViewModel : MvvmObserver {
+        #region PRIVATE VARIABLES
+        private readonly IVIPRepository __repository;
+        #endregion
+
+        #region PROPERTY
+        private SearchPanelViewModel __searchPanelVM;
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (__searchPanelVM == null) {
+                    __searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
+                        SearchPanelModel = new List<SearchPanelModel>()
+                    };
+                    __searchPanelVM.ShowShortSearchPanel();
+                }
+                return __searchPanelVM;
+            }
+            private set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }
+        }
+
+        private UcPagerViewModel __ucPagerVM;
+        public UcPagerViewModel UcPagerVM {
+            get {
+                if (__ucPagerVM == null) {
+                    __ucPagerVM = new UcPagerViewModel { PageSize = 100, PageNum = 1 };
+                    __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
+                }
+                return __ucPagerVM;
+            }
+        }
+
+        private ObservableCollection<GetVIPPersonLstResult> __vipPersonLst;
+        public ObservableCollection<GetVIPPersonLstResult> VIPPersonLst {
+            get { return __vipPersonLst; }
+            set { this.SetValue(ref __vipPersonLst, value); }
+        }
+
+        private ReadOnlyCollection<Option> __agentIdentityLst;
+        public ReadOnlyCollection<Option> AgentIdentityLst {
+            get { return __agentIdentityLst; }
+            set { this.SetValue(ref __agentIdentityLst, value); }
+        }
+
+        private ReadOnlyCollection<Option> __personIdentityLst;
+        public ReadOnlyCollection<Option> PersonIdentityLst {
+            get { return __personIdentityLst; }
+            set { this.SetValue(ref __personIdentityLst, value); }
+        }
+
+        private ReadOnlyCollection<Option> __authorizerLst;
+        public ReadOnlyCollection<Option> AuthorizerLst {
+            get { return __authorizerLst; }
+            set { this.SetValue(ref __authorizerLst, value); }
+        }
+
+        private ReadOnlyCollection<Option> __relationshipLst;
+        public ReadOnlyCollection<Option> RelationshipLst {
+            get { return __relationshipLst; }
+            set { this.SetValue(ref __relationshipLst, value); }
+        }
+
+        private ReadOnlyCollection<Option> __genderLst;
+        public ReadOnlyCollection<Option> GenderLst {
+            get { return __genderLst; }
+            set { this.SetValue(ref __genderLst, value); }
+        }
+
+        private ReadOnlyCollection<Option> __calendarTypeLst;
+        public ReadOnlyCollection<Option> CalendarTypeLst {
+            get { return __calendarTypeLst; }
+            set { this.SetValue(ref __calendarTypeLst, value); }
+        }
+
+        private ReadOnlyCollection<Option> __contactWayLst;
+        public ReadOnlyCollection<Option> ContactWayLst {
+            get { return __contactWayLst; }
+            set { this.SetValue(ref __contactWayLst, value); }
+        }
+        #endregion
+
+        #region ICOMMAND
+        private ICommand __editPersonCommand;
+        public ICommand EditPersonCommand {
+            get { return __editPersonCommand ?? (__editPersonCommand = new RelayCommand<GetVIPPersonLstResult>(EditPerson)); }
+        }
+        #endregion
+
+        #region CONSTRUCTOR
+        public PersonLstViewModel() {
+            __repository = new VIPRepository();
+        }
+        #endregion
+
+        #region OVERRIDE
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.VIPPERSONLST;
+            ModuleTitle = ViewModelCode.VIPPERSONLST;
+            TitleName = Lang.typeVIPPERSONLST_Core;
+
+            base.Set_ViewModel();
+        }
+
+        public override void Preload() {
+            Set_CommandEnable(CommandLst.DelCommand, false);
+
+            this.SearchStr = null;
+
+            this.OnLoaded();
+        }
+
+        private async void OnLoaded() {
+            this.IsBusy = true;
+
+            await this.LoadSearchPanelData();
+            this.SearchPanelVM.ShowShortSearchPanel();
+
+            this.IsBusy = false;
+
+            Run_Base_Command(CommandLst.SearchCommand);
+        }
+
+        public override void Run_AddCommand() {
+            var _param = new ModelBase { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.VIPPERSONDTL };
+            CreatePopup(typeof(PersonDtlView), string.Empty, _param, true, ActionType.INSERT);
+
+            Run_Base_Command(CommandLst.SearchCommand);
+        }
+
+        public override void Run_ResetCommand() {
+            base.Run_ResetCommand();
+        }
+
+        public override void Run_SearchCommand() {
+            SearchStr = SearchPanelVM.GetSearchStr();
+
+            UcPagerVM.PageNum = 1;
+        }
+        #endregion
+
+        #region PROPERTY CHANGED EVENTS
+        private async void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            switch (e.PropertyName) {
+                case "PageNum":
+                case "PageSize":
+                case "SortParam":
+                    // 翻頁時，如果搜索條件有改變，必須要輸入行動碼才能Load數據
+                    if (SearchStr != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
+                    break;
+            }
+        }
+        #endregion
+
+        #region Load Search Panel Data
+        private async Task LoadSearchPanelData() {
+            try {
+                ReadOnlyCollection<Option> _genderLst = null;
+                ReadOnlyCollection<Option> _agentIdentityLst = null;
+                ReadOnlyCollection<Option> _calendarTypeLst = null;
+                ReadOnlyCollection<Option> _personIdentityLst = null;
+                ReadOnlyCollection<Option> _relationshipLst = null;
+                ReadOnlyCollection<Option> _contactWayLst = null;
+                ReadOnlyCollection<Option> _statusLst = null;
+
+                await Task.Run(() => {
+                    Parallel.Invoke(
+                        () => Thread.Sleep(500),
+                        () => _genderLst = Utils.LoadGender(false),
+                        () => _agentIdentityLst = Utils.LoadAgentIdentity(),
+                        () => _personIdentityLst = this.LoadPersonIdentity(),
+                        () => _calendarTypeLst = Utils.LoadCalendarType(),
+                        () => _relationshipLst = this.LoadRelationship(),
+                        () => _contactWayLst = this.LoadContactWay(),
+                        () => _statusLst = this.LoadStatus());
+                });
+
+                this.GenderLst = _genderLst;
+                this.AgentIdentityLst = _agentIdentityLst;
+                this.PersonIdentityLst = _personIdentityLst;
+                this.CalendarTypeLst = _calendarTypeLst;
+                this.RelationshipLst = _relationshipLst;
+                this.ContactWayLst = _contactWayLst;
+
+                this.SearchPanelVM = this.GetSearchPanelVM(_statusLst);
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
+        }
+
+        private ReadOnlyCollection<Option> LoadPersonIdentity() {
+            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_IDENTITY", false, false));
+        }
+
+        private ReadOnlyCollection<Option> LoadRelationship() {
+            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_RELATIONSHIP", false, false));
+        }
+
+        private ReadOnlyCollection<Option> LoadContactWay() {
+            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_CONTACTWAY", false, false));
+        }
+
+        private ReadOnlyCollection<Option> LoadStatus() {
+            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("COMMON_STATUS", true, false));
+        }
+
+        private SearchPanelViewModel GetSearchPanelVM(IEnumerable<Option> pStatusLst) {
+            var _spvm = new SearchPanelViewModel(this.FunctionCd) {
+                SearchPanelModel = new List<SearchPanelModel>()
+            };
+
+            _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                pName = "pAgentCode",
+                pControl = SearchControl.Text1,
+                pSeq = 1,
+                pVisibility = true,
+                pParentPanel = ParentPanel.NormalPanel,
+                pText_Text = Lang.txtAgentCodeInTitle
+            });
+
+            _spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pName = "pStatus",
+                    pControl = SearchControl.UcList1,
+                    pSeq = 2,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = pStatusLst.ToList(),
+                    pUcList_SelectionMode = SelectionMode.Single,
+                    pUcList_ShowType = UcListShowType.ComboBox,
+                    pUcList_ItemListName = Lang.wStatus
+                });
+
+            return _spvm;
+        }
+        #endregion
+
+        #region Load VIP Person
+        private async Task LoadData() {
+            try {
+                var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
+                var _lst = this.LoadDataCallback(_rp);
+                if (_lst?.Length > 0) {
+                    VIPPersonLst = new ObservableCollection<GetVIPPersonLstResult>(_lst);
+                    UcPagerVM.RecordCount = _lst.First().wRecordCount.GetValueOrDefault(0);
+
+                    SearchPanelVM.ShowShortSearchPanel();
+                } else {
+                    VIPPersonLst?.Clear();
+                    UcPagerVM.RecordCount = 0;
+                }
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
+        }
+
+        private GetVIPPersonLstRp LoadData(int pPageNum, int pPageSize) {
+            string _filterXML = this.GetFilter();
+
+            var _rt = new GetVIPPersonLstRt {
+                pFilterXML = _filterXML,
+                bPageNum = pPageNum,
+                bPageSize = pPageSize,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return __repository.GetVIPPersonLst(_rt);
+        }
+
+        private GetVIPPersonLstResult[] LoadDataCallback(GetVIPPersonLstRp _rp) {
+            GetVIPPersonLstResult[] _lst = null;
+
+            if (_rp.msg == "OK") {
+                if (_rp.wLst?.Length > 0) {
+                    _lst = _rp.wLst;
+                } else {
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+
+            return _lst;
+        }
+
+        private string GetFilter() {
+            var _filterLst = new Dictionary<string, string>();
+            var _spvm = this.SearchPanelVM;
+
+            foreach (var item in _spvm.SearchPanelModel) {
+                switch (item.pControl) {
+                    case SearchControl.Text1:
+                        if (!string.IsNullOrWhiteSpace(_spvm.wText1))
+                            _filterLst.Add(item.pName, _spvm.wText1);
+                        break;
+                    case SearchControl.UcList1:
+                        if (!string.IsNullOrWhiteSpace(_spvm.UcList1VM.Key))
+                            _filterLst.Add(item.pName, _spvm.UcList1VM.Key);
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+            return string.Concat("<Filter ", string.Join(" ", _filterLst.Select(filter => $"{filter.Key}=\"{filter.Value}\"")), "/>");
+        }
+        #endregion
+
+        #region PRIVATE FUNCTIONS
+
+        private void EditPerson(GetVIPPersonLstResult pResult) {
+            var _param = new ModelBase { bData = pResult, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.VIPPERSONDTL };
+            CreatePopup(typeof(PersonDtlView), string.Empty, _param, true, ActionType.UPDATE);
+
+            Run_Base_Command(CommandLst.SearchCommand);
+        }
+        #endregion
+    }
+}

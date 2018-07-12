@@ -1,0 +1,133 @@
+﻿<local:BaseCore
+    x:Class="CRM.Master.View.ExpenseSubTypeLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                    <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/MainSkin.xaml" />
+                </ResourceDictionary.MergedDictionaries>
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{x:Static lang:Lang.typeEXPENSESUBTYPELST_Core}" />
+        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
+        <StackPanel DockPanel.Dock="Bottom">
+            <uc:UcPagerView
+                x:Name="pvExpenseSubtype"
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}" />
+        </StackPanel>
+        <AdornerDecorator>
+            <DockPanel>
+                <b:ListViewEx
+                    x:Name="lvExpenseSubtype"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                    b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
+                    b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
+                    b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
+                    b:GridViewSort.PagerObj="{Binding ElementName=pvExpenseSubtype}"
+                    ItemsSource="{Binding ExpenseSubtypeData}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    SelectionMode="Single"
+                    Tag="ExpenseSubtype">
+                    <b:ListViewEx.InputBindings>
+                        <MouseBinding Command="{Binding Path=DataContext.editExpenseSubtype, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}" MouseAction="LeftDoubleClick" />
+                    </b:ListViewEx.InputBindings>
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button
+                                                Command="{Binding Path=DataContext.editExpenseSubtype, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                            <Button
+                                                Command="{Binding Path=DataContext.removeExpenseSubtype, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                                CommandParameter="{Binding}"
+                                                IsEnabled="{Binding wStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
+                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <!--  編碼  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wCode"
+                                DisplayMemberBinding="{Binding wCode}"
+                                Header="{x:Static lang:Lang.txtQueryCode}" />
+                            <!--  名稱  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wName"
+                                DisplayMemberBinding="{Binding wName}"
+                                Header="{x:Static lang:Lang.wName}" />
+                            <!--  消費類型  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wExpenseTypeName"
+                                DisplayMemberBinding="{Binding wExpenseTypeName}"
+                                Header="{x:Static lang:Lang.txtQueryExpenseTypeName}" />
+                            <!--  消費分類  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wExpCat"
+                                DisplayMemberBinding="{Binding wExpCat, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='EXPENSE_CATEGORY'}"
+                                Header="{x:Static lang:Lang.txtQueryExpCat}" />
+                            <!--  送禮/特批類型  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wGiftType"
+                                DisplayMemberBinding="{Binding wGiftType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='GIFT_TYPE'}"
+                                Header="{x:Static lang:Lang.txtQueryGiftType}" />
+                            <!--  送禮/特批副類型  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wGiftSubtype"
+                                DisplayMemberBinding="{Binding wGiftSubtype, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='GIFT_SUB_TYPE'}"
+                                Header="{x:Static lang:Lang.txtQueryGiftSubtype}" />
+                            <!--  狀態  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wStatus"
+                                DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='COMMON_STATUS'}"
+                                Header="{x:Static lang:Lang.txtQueryStatus}" />
+                            <!--  排序  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wSeqNo"
+                                DisplayMemberBinding="{Binding wSeqNo}"
+                                Header="{x:Static lang:Lang.txtQuerySeqNo}" />
+                            <!--  建立日子  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wCrtDt"
+                                DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                Header="{x:Static lang:Lang.txtQueryCrtDt}" />
+                            <!--  經手人  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wUpdByCName"
+                                DisplayMemberBinding="{Binding wUpdByCName}"
+                                Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                            <!--  經手日期  -->
+                            <GridViewColumn
+                                b:GridViewSort.PropertyName="wUpdDt"
+                                DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}}"
+                                Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

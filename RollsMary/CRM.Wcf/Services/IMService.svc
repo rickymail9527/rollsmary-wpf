@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="CRM.Wcf.Services.IMService" CodeBehind="IMService.svc.cs" %>

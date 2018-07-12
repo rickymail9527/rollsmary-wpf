@@ -1,0 +1,542 @@
+﻿using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using System;
+using System.Collections.Generic;
+
+namespace RollsMary.Share.Models.SMS {
+
+    public class SMSCentreModel {
+        public string wIsUpAgent { get; set; }
+
+        public Dictionary<string, decimal> wStoreAmtDict { get; set; }
+
+        public Dictionary<string, decimal> wStoreChangeAmtDict { get; set; }
+
+        public Dictionary<string, decimal> wChipIAmtDict { get; set; }
+
+        public Dictionary<string, decimal> wCapitalFAmtDict { get; set; }
+
+        public Dictionary<string, decimal> wCapitalMAmtDict { get; set; }
+
+        public Dictionary<string, decimal> wCapitalSAmtDict { get; set; }
+
+        public Dictionary<string, decimal> wCapitalCAmtDict { get; set; }
+
+        public Dictionary<string, decimal> wCapitalHAmtDict { get; set; }
+
+        public Dictionary<string, decimal> wCapitalOAmtDict { get; set; }
+
+        public Dictionary<string, decimal> wCapitalGAmtDict { get; set; }
+
+        public string wHasIOU { get; set; }
+
+        //std
+        public string wAgentCName { get; set; }
+
+        public string wAgentCode { get; set; }
+
+        public string wAgentCodeIn { get; set; }
+
+        public string wAgentEName { get; set; }
+
+        public string wAgentLine { get; set; }
+
+        public string wAuthByCName { get; set; }
+
+        public string wAuthByUsrId { get; set; }
+
+        public string wBPlayAgentPortionStr { get; set; }
+        public char wBPlayIsSecretPlay { get; set; }
+        public string wBPlayRefNo { get; set; }
+        public Nullable<long> wUpdBy { get; set; }
+
+        public string wUpdByCName { get; set; }
+
+        public Nullable<DateTime> wUpdDt { get; set; }
+
+        public string wUsrId { get; set; }
+
+        public string wWrittenLang { get; set; }
+
+        public DateTime wCurDateTime { get; set; }
+
+        public string wDepositor { get; set; }
+
+        public string wRemark { get; set; }
+
+        public string wChipBAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wStoreAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wStoreAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wStoreAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                //轉換
+                //foreach (string currKey in wStoreChangeAmtDict.Keys) {
+                //    if (!string.IsNullOrEmpty(rtnStr))
+                //        rtnStr += "  ";
+                //    rtnStr += "(";
+                //    if (wStoreChangeAmtDict[currKey] > 0)
+                //        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                //    else if (wStoreChangeAmtDict[currKey] < 0)
+                //        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                //    rtnStr += ")";
+                //}
+                return rtnStr;
+            }
+            set { wChipBAmountStr = value; }
+        }
+
+        public string wAction {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wStoreAmtDict.Keys) {
+                    if (wIsVoid == "Y") {
+                        if (!string.IsNullOrEmpty(rtnStr))
+                            rtnStr += "<wtxtCancel><wtxtActionWithdraw>";
+                        if (wStoreAmtDict[currKey] > 0)
+                            rtnStr += "<wtxtCancel><wtxtActionWithdraw>" + (wStoreAmtDict.Count > 1 ? currKey : "");
+                        else if (wStoreAmtDict[currKey] < 0)
+                            rtnStr += "<wtxtCancel><wtxtActionDeposit>" + (wStoreAmtDict.Count > 1 ? currKey : "");
+                    } else {
+                        if (!string.IsNullOrEmpty(rtnStr))
+                            rtnStr += "<wtxtActionDeposit>";
+                        if (wStoreAmtDict[currKey] > 0)
+                            rtnStr += "<wtxtActionDeposit>" + (wStoreAmtDict.Count > 1 ? currKey : "");
+                        else if (wStoreAmtDict[currKey] < 0)
+                            rtnStr += "<wtxtActionWithdraw>" + (wStoreAmtDict.Count > 1 ? currKey : "");
+                    }
+                }
+                //轉換
+                return rtnStr;
+            }
+            set { wChipBAmountStr = value; }
+        }
+        public string wChipIAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wChipIAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wChipIAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wChipIAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wChipIAmountStr = value; }
+        }
+        public string wCapitalFAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wCapitalFAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wCapitalFAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wCapitalFAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wCapitalFAmountStr = value; }
+        }
+        public string wCapitalMAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wCapitalMAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wCapitalMAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wCapitalMAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wCapitalMAmountStr = value; }
+        }
+        public string wCapitalHAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wCapitalHAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wCapitalHAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wCapitalHAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wCapitalHAmountStr = value; }
+        }
+        public string wCapitalCAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wCapitalCAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wCapitalCAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wCapitalCAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wCapitalCAmountStr = value; }
+        }
+        public string wCapitalSAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wCapitalSAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wCapitalSAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wCapitalSAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wCapitalSAmountStr = value; }
+        }
+        public string wCapitalOAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wCapitalOAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wCapitalOAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wCapitalOAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wCapitalOAmountStr = value; }
+        }
+
+        public string wCapitalGAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wCapitalGAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wCapitalGAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wCapitalGAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wCapitalGAmountStr = value; }
+        }
+
+        public string wIsVoid { get; set; }
+
+        private bool __wIsVoidRemark { get; set; }
+
+        public bool wIsVoidRemark {
+            get {
+                if (__wIsVoidRemark == null)
+                    return false;
+                return __wIsVoidRemark;
+            }
+            set { __wIsVoidRemark = value; }
+        }
+
+        public string wRollBackChipBAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wStoreAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wStoreAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wStoreAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                //轉換
+                foreach (string currKey in wStoreChangeAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    rtnStr += "(";
+                    if (wStoreChangeAmtDict[currKey] > 0)
+                        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wStoreChangeAmtDict[currKey] < 0)
+                        rtnStr += (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wStoreChangeAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    rtnStr += ")";
+                }
+                return rtnStr;
+            }
+            set { wRollBackChipBAmountStr = value; }
+        }
+
+        public string wRollBackChipIAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wChipIAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wChipIAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wChipIAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wChipIAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wRollBackChipIAmountStr = value; }
+        }
+        public string wRollBackCapitalFAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wCapitalFAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wCapitalFAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wCapitalFAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalFAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wRollBackCapitalFAmountStr = value; }
+        }
+        public string wRollBackCapitalMAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wCapitalMAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wCapitalMAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wCapitalMAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalMAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wRollBackCapitalMAmountStr = value; }
+        }
+        public string wRollBackCapitalHAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wCapitalHAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wCapitalHAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wCapitalHAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalHAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wRollBackCapitalHAmountStr = value; }
+        }
+        public string wRollBackCapitalCAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wCapitalCAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wCapitalCAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wCapitalCAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalCAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wRollBackCapitalCAmountStr = value; }
+        }
+        public string wRollBackCapitalSAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wCapitalSAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wCapitalSAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wCapitalSAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalSAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wRollBackCapitalSAmountStr = value; }
+        }
+        public string wRollBackCapitalOAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wCapitalOAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wCapitalOAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wCapitalOAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalOAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wRollBackCapitalOAmountStr = value; }
+        }
+
+        public string wRollBackCapitalGAmountStr {
+            get {
+                string rtnStr = "";
+                foreach (string currKey in wCapitalGAmtDict.Keys) {
+                    if (!string.IsNullOrEmpty(rtnStr))
+                        rtnStr += "  ";
+                    if (wCapitalGAmtDict[currKey] > 0)
+                        rtnStr += "<wtxtWithdraw> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey]), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                    else if (wCapitalGAmtDict[currKey] < 0)
+                        rtnStr += "<wtxtDeposit> " + (Func.SMSFormatAmtWithBillionString(Func.GetValueByBase(wCapitalGAmtDict[currKey] * -1), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currKey;
+                }
+                return rtnStr;
+            }
+            set { wRollBackCapitalGAmountStr = value; }
+        }
+
+        public string wRollBackRemark {
+            get {
+                string rtnStr = "<wtxtSystemRollBack> [";
+                if (!string.IsNullOrEmpty(wRollBackChipBAmountStr))
+                    rtnStr += " <wtxtChipB>" + wRollBackChipBAmountStr;
+                if (!string.IsNullOrEmpty(wRollBackChipIAmountStr))
+                    rtnStr += " <wtxtChipI>" + wRollBackChipIAmountStr;
+                if (!string.IsNullOrEmpty(wRollBackCapitalCAmountStr))
+                    rtnStr += " <wtxtCapitalCType>" + wRollBackCapitalCAmountStr;
+                if (!string.IsNullOrEmpty(wRollBackCapitalFAmountStr))
+                    rtnStr += " <wtxtCapitalFType>" + wRollBackCapitalFAmountStr;
+                if (!string.IsNullOrEmpty(wRollBackCapitalHAmountStr))
+                    rtnStr += " <wtxtCapitalHType>" + wRollBackCapitalHAmountStr;
+                if (!string.IsNullOrEmpty(wRollBackCapitalMAmountStr))
+                    rtnStr += " <wtxtCapitalMType>" + wRollBackCapitalMAmountStr;
+                if (!string.IsNullOrEmpty(wRollBackCapitalOAmountStr))
+                    rtnStr += " <wtxtCapitalOType>" + wRollBackCapitalOAmountStr;
+                if (!string.IsNullOrEmpty(wRollBackCapitalSAmountStr))
+                    rtnStr += " <wtxtCapitalSType>" + wRollBackCapitalSAmountStr;
+                if (!string.IsNullOrEmpty(wIOUTranStr)) {
+                    wIsVoidRemark = true;
+                    rtnStr += "\r\n" + wIOUTranStr;
+                    wIsVoidRemark = false;
+                }
+                return rtnStr + "]";
+            }
+            set { wRollBackRemark = value; }
+        }
+
+        public List<SMSCentreIOUAmountModel> wIOULst { get; set; }
+
+        public string wIOUTranStr {
+            get {
+                string _rtn = "";
+                string _rtnIOU = "";
+                string _rtnPenalty = "";
+                int _rtnIOUCount = 0;
+                int _rtnPenaltyCount = 0;
+                decimal _iouAmount = decimal.Zero;
+                string currCode = "";
+                if (wIOULst != null) {
+                    if (wIOULst.Count > 0) {
+                        _rtnIOU += "";
+                        string _strReturnType = "";
+                        string _PreReturnType = "";
+                        foreach (SMSCentreIOUAmountModel result in wIOULst) {
+                            if (result.wTranType.EndsWith("R")) {
+                                if (result.wType == "") {
+                                    if (result.wReturnType == "M") _strReturnType = "<wtxtReturnType_M>";
+                                    else if (result.wReturnType == "C") _strReturnType = "<wtxtReturnType_C>";
+                                    else if (result.wReturnType == "R") _strReturnType = "<wtxtReturnType_R>";
+                                    else if (result.wReturnType == "W") _strReturnType = "<wtxtReturnType_W>";
+                                    else if (result.wReturnType == "S") _strReturnType = "<wtxtReturnType_S>";
+
+                                    if (string.IsNullOrEmpty(_strReturnType)) _strReturnType = "<wtxtReturnType_M>";
+
+                                } else if (result.wType == "F") {
+                                    if (result.wReturnType == "M") _strReturnType = "<wtxtReturnType_M_Foreign>";
+                                    else if (result.wReturnType == "C") _strReturnType = "<wtxtReturnType_C_Foreign>";
+                                    else if (result.wReturnType == "R") _strReturnType = "<wtxtReturnType_R_Foreign>";
+                                    else if (result.wReturnType == "W") _strReturnType = "<wtxtReturnType_W_Foreign>";
+                                    else if (result.wReturnType == "S") _strReturnType = "<wtxtReturnType_S_Foreign>";
+
+                                    if (string.IsNullOrEmpty(_strReturnType)) _strReturnType = "<wtxtReturnType_M_Foreign>";
+                                } else {
+                                    if (result.wReturnType == "M") _strReturnType = "<wtxtReturnType_M_Operation>";
+                                    else if (result.wReturnType == "C") _strReturnType = "<wtxtReturnType_C_Operation>";
+                                    else if (result.wReturnType == "R") _strReturnType = "<wtxtReturnType_R_Operation>";
+                                    else if (result.wReturnType == "W") _strReturnType = "<wtxtReturnType_W_Operation>";
+                                    else if (result.wReturnType == "S") _strReturnType = "<wtxtReturnType_S_Operation>";
+
+                                    if (string.IsNullOrEmpty(_strReturnType)) _strReturnType = "<wtxtReturnType_M_Operation>";
+                                }
+                                if (_strReturnType != _PreReturnType && _PreReturnType != "") {
+                                    _rtn += string.IsNullOrEmpty(_rtnIOU) ? "" : ((string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + ((wIsVoid == "Y" && !wIsVoidRemark) ? "<wtxtCancel>" : "") + _PreReturnType);
+                                    _rtn += string.IsNullOrEmpty(_rtnIOU) ? "" : ("\r\n" + _rtnIOU);
+                                    _rtn += (string.IsNullOrEmpty(_rtnPenalty) ? "" : ((string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + ((wIsVoid == "Y" && !wIsVoidRemark) ? "<wtxtCancel>" : "") + "<wtxtRtnPanaltyAmt>" + "\r\n" + _rtnPenalty));
+                                    _rtnIOU = "";
+                                    _rtnPenalty = "";
+                                    _PreReturnType = _strReturnType;
+                                }
+                                //<wtxtRtnPanaltyAmt>
+                                if (result.wAmount > 0 || result.wAmount * -1 > 0) {
+                                    _rtnIOU += (_rtnIOUCount > 0 ? "\r\n" : "") + result.wCurrCode + ": " + (Func.SMSFormatAmtWithBillionString(Math.Abs(Func.GetValueByBase(result.wAmount)), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y'));
+                                    _rtnIOUCount++;
+                                }
+                                if (result.wPenaltyRtnAmount > 0 || result.wPenaltyRtnAmount * -1 > 0) {
+                                    _rtnPenalty += (_rtnPenaltyCount > 0 ? "\r\n" : "") + (result.wCurrCode + ": " + (Func.SMSFormatAmtWithBillionString(Math.Abs(Func.GetValueByBase(result.wPenaltyRtnAmount)), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')));
+                                    _rtnPenaltyCount++;
+                                }
+                            } else {
+                                _iouAmount += result.wAmount ?? decimal.Zero;
+                                currCode = result.wCurrCode;
+                            }
+                        }
+                        _rtn += string.IsNullOrEmpty(_rtnIOU) ? "" : ((string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + ((wIsVoid == "Y" && !wIsVoidRemark) ? "<wtxtCancel>" : "") + _strReturnType);
+                        _rtn += string.IsNullOrEmpty(_rtnIOU) ? "" : ("\r\n" + _rtnIOU);
+                        _rtn += (string.IsNullOrEmpty(_rtnPenalty) ? "" : ((string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + ((wIsVoid == "Y" && !wIsVoidRemark) ? "<wtxtCancel>" : "") + "<wtxtRtnPanaltyAmt>" + "\r\n" + _rtnPenalty));
+                        if (_iouAmount != decimal.Zero) {
+                            _rtn += ((wIsVoid == "Y" && !wIsVoidRemark) ? "<wtxtCancel>" : "") + "<wtxtWithdrawM>: " + (Func.SMSFormatAmtWithBillionString(Math.Abs(Func.GetValueByBase(_iouAmount)), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y')) + currCode;
+                        }
+                    }
+                }
+                return _rtn;
+            }
+            set { wIOUTranStr = value; }
+        }
+
+        public string wMthInterestAmtStr { get; set; }
+
+        private string _wtagCapitalMGrpTtlDtl;
+        public string wtagCapitalMGrpTtlDtl {
+            get {
+                string _rtn = "";
+                List<Share.Models.MultiCurrAmtModel> _multiStoreAmountLst = new List<Share.Models.MultiCurrAmtModel>();
+                if (!string.IsNullOrEmpty(wMthInterestAmtStr)) {
+                    string[] _multiCurrAmt = wMthInterestAmtStr.Split("||".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+                    for (int i = 0; i < _multiCurrAmt.Length; i++) {
+                        MultiCurrAmtModel _multiStoretotalAmount = new MultiCurrAmtModel();
+                        string[] _multiCurrAmtLst = _multiCurrAmt[i].Split(",".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+                        _multiStoretotalAmount.wCurrCode = _multiCurrAmtLst[0];
+                        _multiStoretotalAmount.wAmount = Convert.ToDecimal(_multiCurrAmtLst[1]);
+                        if (_multiStoretotalAmount.wAmount != 0) {
+                            _multiStoreAmountLst.Add(_multiStoretotalAmount);
+                        }
+                    }
+                    if (_multiStoreAmountLst.Count > 0) {
+                        string _msgStoretttl = "";
+                        foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
+                            //_rtn = "<wtxt" + _multiStoretotalAmt.wCurrCode + ">" + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                            _rtn += (string.IsNullOrEmpty(_rtn) ? "" : "\r\n") + _multiStoretotalAmt.wCurrCode + ": " + Func.FormatAmtWithBillionString(Func.GetValueByBase(_multiStoretotalAmt.wAmount), wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                        }
+                    }
+                }
+                return _rtn;
+            }
+            set { _wtagCapitalMGrpTtlDtl = value; }
+        }
+    }
+}

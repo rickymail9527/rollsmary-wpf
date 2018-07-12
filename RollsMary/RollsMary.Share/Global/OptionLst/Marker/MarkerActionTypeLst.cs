@@ -1,0 +1,25 @@
+﻿using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System.Collections.Generic;
+
+namespace RollsMary.Share.Global.OptionLst.Marker {
+
+    public class MarkerActionTypeLst {
+        private static List<Option> _lst = new List<Option>();
+
+        static MarkerActionTypeLst() {
+
+            _lst.Add(new Option() { Key = "IOU", Title = Lang.typeMarkerActionType_IOU });
+            _lst.Add(new Option() { Key = "HOLD_STORE", Title = Lang.typeMarkerActionType_HOLDSTORE });
+            _lst.Add(new Option() { Key = "HOLD_COMM", Title = Lang.typeMarkerActionType_HOLDCOMM });
+            _lst.Add(new Option() { Key = "HOLD_MAXIOU", Title = Lang.typeMarkerActionType_HOLDMAXIOU });
+
+        }
+
+        public static List<Option> Options {
+            get {
+                return _lst;
+            }
+        }      
+    }
+}

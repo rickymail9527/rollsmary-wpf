@@ -1,0 +1,183 @@
+﻿using Microstar.Navigator.MvvmSharp;
+using RollsMary.Share.Models;
+using System;
+using System.Collections.ObjectModel;
+using System.Linq;
+
+namespace RollsMary.Agent.Model {
+    public class FilterModel : MvvmObserver {
+        public FilterModel(string name, FilterType filterType, int sort) {
+            this.Name = name;
+            this.FilterType = filterType;
+            this.Sort = sort;
+        }
+
+        // 是否忽略此條件
+        public bool Inorge { get; set; }
+
+        // Filter名稱
+        public string Name { get; }
+
+        // Filter類型
+        public FilterType FilterType { get; }
+
+        // 排序
+        public int Sort { get; }
+
+        // Filter是系統默認，還是Usr自選
+        private bool __isManual;
+        public bool IsManual {
+            get { return __isManual; }
+            set { this.SetValue(ref __isManual, value); }
+        }
+
+        // Filter名稱
+        private string __title;
+        public string Title {
+            get { return __title; }
+            set { this.SetValue(ref __title, value); }
+        }
+
+        private double __titleWidth = double.NaN;
+        public double TitleWidth {
+            get { return __titleWidth; }
+            set { this.SetValue(ref __titleWidth, value); }
+        }
+
+        // 是否允許為空
+        private bool __allowNull;
+        public bool AllowNull {
+            get { return __allowNull; }
+            set { this.SetValue(ref __allowNull, value); }
+        }
+
+        #region TextBox
+        private string __text;
+        public string Text {
+            get { return __text; }
+            set { this.SetValue(ref __text, value); }
+        }
+        #endregion
+
+        #region DatePicker
+        private DateType __dateType;
+        public DateType DateType {
+            get { return __dateType; }
+            set { this.SetValue(ref __dateType, value); }
+        }
+
+        private DateTime? __selectedDate = DateTime.Today;
+        public DateTime? SelectedDate {
+            get { return __selectedDate?.Date; }
+            set { this.SetValue(ref __selectedDate, value?.Date); }
+        }
+
+        private DateTime? __startDate;
+        public DateTime? StartDate {
+            get { return __startDate; }
+            set { this.SetValue(ref __startDate, value); }
+        }
+
+        private DateTime? __endDate;
+        public DateTime? EndDate {
+            get { return __endDate; }
+            set { this.SetValue(ref __endDate, value); }
+        }
+        #endregion
+
+        #region ComboBox
+        public OptionType OptionType { get; set; }
+
+        private Option __selectedItem;
+        public Option SelectedItem {
+            get { return __selectedItem; }
+            set { this.SetValue(ref __selectedItem, value); }
+        }
+
+        private ObservableCollection<Option> __itemLst;
+        public ObservableCollection<Option> ItemLst {
+            get { return __itemLst; }
+            set { this.SetValue(ref __itemLst, value); }
+        }
+        #endregion
+
+        #region Override ToString
+        public string StringFormat { get; set; }
+
+        public override string ToString() {
+            string _result = string.Empty;
+
+            if (!Inorge) {
+                switch (this.FilterType) {
+                    case FilterType.TextBox:
+                        _result = string.IsNullOrWhiteSpace(this.Text) ? null : string.Format(this.StringFormat, this.Text);
+                        break;
+                    case FilterType.ComboBox:
+                        _result = string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
+                        break;
+                    case FilterType.Date:
+                        string dateFormat = "yyyy-MM-dd";
+                        if (this.DateType == DateType.Day)
+                            _result = this.SelectedDate == null ? null : string.Format(this.StringFormat, this.SelectedDate?.ToString(dateFormat));
+                        else if (this.DateType == DateType.Range)
+                            _result = this.StartDate == null && this.EndDate == null ? null : string.Format(this.StringFormat, this.StartDate?.ToString(dateFormat), this.EndDate?.ToString(dateFormat));
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+            return _result;
+        }
+        #endregion
+
+        public void SelectedItemChanged(string text) {
+            if (!string.IsNullOrWhiteSpace(text)) {
+                if (this.SelectedItem == null)
+                    this.SelectedItem = this.ItemLst?.FirstOrDefault(item => string.Compare(item.Key, text, true) == 0 || string.Compare(item.Title, text, true) == 0);
+                else {
+                    var selectedItem = this.ItemLst?.FirstOrDefault(item => string.Compare(item.Key, text, true) == 0);
+                    if (selectedItem == null)
+                        selectedItem = this.ItemLst?.FirstOrDefault(item => string.Compare(item.Title, text, true) == 0);
+
+                    this.SelectedItem = selectedItem;
+                }
+            }
+        }
+
+        public void Clearup() {
+            switch (this.FilterType) {
+                case FilterType.TextBox:
+                    this.Text = null;
+                    break;
+                case FilterType.Date:
+                    this.SelectedDate = null;
+                    this.StartDate = null;
+                    this.EndDate = null;
+                    break;
+                case FilterType.ComboBox:
+                    this.SelectedItem = null;
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    public enum FilterType : byte {
+        TextBox,
+        ComboBox,
+        Date
+    }
+
+    public enum DateType : byte {
+        Day,
+        Range
+    }
+
+    public enum OptionType {
+        Key,
+        KeyID,
+        Both
+    }
+}
