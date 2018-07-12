@@ -1306,12 +1306,12 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetRollingCentreAgentInfoRp GetRollingCentreAgentInfo(GetRollingCentreAgentInfoRt pRt) {
-            GetRollingCentreAgentInfoRp _rp = new GetRollingCentreAgentInfoRp();
+        public GetRollingCentreInfoRp GetRollingCentreInfo(GetRollingCentreInfoRt pRt) {
+            GetRollingCentreInfoRp _rp = new GetRollingCentreInfoRp();
             string _msg = string.Empty;
             try {
                 RollingInfo _info = new RollingInfo();
-                _rp.wLst = _info.GetRollingCentreAgentInfo(pRt, ref _msg);
+                _rp.wLst = _info.GetRollingCentreInfo(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count();
             } catch (Exception _ex) {

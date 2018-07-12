@@ -398,8 +398,8 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreAgentInfo")]
-        GetRollingCentreAgentInfoRp GetRollingCentreAgentInfo(GetRollingCentreAgentInfoRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreInfo")]
+        GetRollingCentreInfoRp GetRollingCentreInfo(GetRollingCentreInfoRt pRt);
 
 
         [OperationInspectorBehavior]

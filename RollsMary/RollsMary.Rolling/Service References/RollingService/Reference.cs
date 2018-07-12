@@ -12449,18 +12449,6 @@ namespace RollsMary.Rolling.RollingService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pBatchGuidField;
         
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pGuidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRefNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char pStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pTypeField;
-        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pBatchGuid {
             get {
@@ -12468,46 +12456,6 @@ namespace RollsMary.Rolling.RollingService {
             }
             set {
                 this.pBatchGuidField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pGuid {
-            get {
-                return this.pGuidField;
-            }
-            set {
-                this.pGuidField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRefNo {
-            get {
-                return this.pRefNoField;
-            }
-            set {
-                this.pRefNoField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char pStatus {
-            get {
-                return this.pStatusField;
-            }
-            set {
-                this.pStatusField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pType {
-            get {
-                return this.pTypeField;
-            }
-            set {
-                this.pTypeField = value;
             }
         }
     }
@@ -12560,37 +12508,12 @@ namespace RollsMary.Rolling.RollingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollingCentreAgentInfoRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollingCentreInfoRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
     [System.SerializableAttribute()]
-    public partial class GetRollingCentreAgentInfoRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pAgentCodeInField;
+    public partial class GetRollingCentreInfoRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pBatchGuidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int pCompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRefNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char pStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pTypeField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pAgentCodeIn {
-            get {
-                return this.pAgentCodeInField;
-            }
-            set {
-                this.pAgentCodeInField = value;
-            }
-        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pBatchGuid {
@@ -12599,46 +12522,6 @@ namespace RollsMary.Rolling.RollingService {
             }
             set {
                 this.pBatchGuidField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int pCompNo {
-            get {
-                return this.pCompNoField;
-            }
-            set {
-                this.pCompNoField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRefNo {
-            get {
-                return this.pRefNoField;
-            }
-            set {
-                this.pRefNoField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char pStatus {
-            get {
-                return this.pStatusField;
-            }
-            set {
-                this.pStatusField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pType {
-            get {
-                return this.pTypeField;
-            }
-            set {
-                this.pTypeField = value;
             }
         }
     }
@@ -34804,15 +34687,15 @@ namespace RollsMary.Rolling.RollingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollingCentreAgentInfoRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollingCentreInfoRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
     [System.SerializableAttribute()]
-    public partial class GetRollingCentreAgentInfoRp : RollsMary.Base.BaseService.BaseListRp {
+    public partial class GetRollingCentreInfoRp : RollsMary.Base.BaseService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Rolling.RollingService.GetRollingCentreAgentInfoResult[] wLstField;
+        private RollsMary.Rolling.RollingService.GetRollingCentreInfoResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Rolling.RollingService.GetRollingCentreAgentInfoResult[] wLst {
+        public RollsMary.Rolling.RollingService.GetRollingCentreInfoResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -34824,10 +34707,10 @@ namespace RollsMary.Rolling.RollingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollingCentreAgentInfoResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.RollingContext" +
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRollingCentreInfoResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.RollingContext" +
         "")]
     [System.SerializableAttribute()]
-    public partial class GetRollingCentreAgentInfoResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GetRollingCentreInfoResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -34842,10 +34725,10 @@ namespace RollsMary.Rolling.RollingService {
         private string wBatchGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wCardCodeField;
+        private string wChipCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wChipCodeField;
+        private System.Nullable<int> wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wCurDateTimeField;
@@ -34918,19 +34801,6 @@ namespace RollsMary.Rolling.RollingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wCardCode {
-            get {
-                return this.wCardCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wCardCodeField, value) != true)) {
-                    this.wCardCodeField = value;
-                    this.RaisePropertyChanged("wCardCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wChipCode {
             get {
                 return this.wChipCodeField;
@@ -34939,6 +34809,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.wChipCodeField, value) != true)) {
                     this.wChipCodeField = value;
                     this.RaisePropertyChanged("wChipCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCompNo {
+            get {
+                return this.wCompNoField;
+            }
+            set {
+                if ((this.wCompNoField.Equals(value) != true)) {
+                    this.wCompNoField = value;
+                    this.RaisePropertyChanged("wCompNo");
                 }
             }
         }
@@ -37240,11 +37123,11 @@ namespace RollsMary.Rolling.RollingService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetRollingCentreAgentIOU", ReplyAction="http://tempuri.org/IRollingService/GetRollingCentreAgentIOUResponse")]
         System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetRollingCentreAgentIOURp> GetRollingCentreAgentIOUAsync(RollsMary.Rolling.RollingService.GetRollingCentreAgentIOURt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetRollingCentreAgentInfo", ReplyAction="http://tempuri.org/IRollingService/GetRollingCentreAgentInfoResponse")]
-        RollsMary.Rolling.RollingService.GetRollingCentreAgentInfoRp GetRollingCentreAgentInfo(RollsMary.Rolling.RollingService.GetRollingCentreAgentInfoRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetRollingCentreInfo", ReplyAction="http://tempuri.org/IRollingService/GetRollingCentreInfoResponse")]
+        RollsMary.Rolling.RollingService.GetRollingCentreInfoRp GetRollingCentreInfo(RollsMary.Rolling.RollingService.GetRollingCentreInfoRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetRollingCentreAgentInfo", ReplyAction="http://tempuri.org/IRollingService/GetRollingCentreAgentInfoResponse")]
-        System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetRollingCentreAgentInfoRp> GetRollingCentreAgentInfoAsync(RollsMary.Rolling.RollingService.GetRollingCentreAgentInfoRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetRollingCentreInfo", ReplyAction="http://tempuri.org/IRollingService/GetRollingCentreInfoResponse")]
+        System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetRollingCentreInfoRp> GetRollingCentreInfoAsync(RollsMary.Rolling.RollingService.GetRollingCentreInfoRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetRollingBatchGuidByTranNo", ReplyAction="http://tempuri.org/IRollingService/GetRollingBatchGuidByTranNoResponse")]
         RollsMary.Rolling.RollingService.GetRollingBatchGuidByTranNoRp GetRollingBatchGuidByTranNo(RollsMary.Rolling.RollingService.GetRollingBatchGuidByTranNoRt pRt);
@@ -37908,12 +37791,12 @@ namespace RollsMary.Rolling.RollingService {
             return base.Channel.GetRollingCentreAgentIOUAsync(pRt);
         }
         
-        public RollsMary.Rolling.RollingService.GetRollingCentreAgentInfoRp GetRollingCentreAgentInfo(RollsMary.Rolling.RollingService.GetRollingCentreAgentInfoRt pRt) {
-            return base.Channel.GetRollingCentreAgentInfo(pRt);
+        public RollsMary.Rolling.RollingService.GetRollingCentreInfoRp GetRollingCentreInfo(RollsMary.Rolling.RollingService.GetRollingCentreInfoRt pRt) {
+            return base.Channel.GetRollingCentreInfo(pRt);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetRollingCentreAgentInfoRp> GetRollingCentreAgentInfoAsync(RollsMary.Rolling.RollingService.GetRollingCentreAgentInfoRt pRt) {
-            return base.Channel.GetRollingCentreAgentInfoAsync(pRt);
+        public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetRollingCentreInfoRp> GetRollingCentreInfoAsync(RollsMary.Rolling.RollingService.GetRollingCentreInfoRt pRt) {
+            return base.Channel.GetRollingCentreInfoAsync(pRt);
         }
         
         public RollsMary.Rolling.RollingService.GetRollingBatchGuidByTranNoRp GetRollingBatchGuidByTranNo(RollsMary.Rolling.RollingService.GetRollingBatchGuidByTranNoRt pRt) {

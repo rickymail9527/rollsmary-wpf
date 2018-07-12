@@ -2159,7 +2159,7 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRollingCenterSourceHistory(pRt.pBatchGuid, pRt.pGuid, pRt.pRefNo, pRt.pStatus, pRt.pType).ToList();
+                    _rtnList = _dc.GetRollingCenterSourceHistory(pRt.pBatchGuid).ToList();
                     pMsg = "OK";
                     return _rtnList;
                 }
@@ -2176,7 +2176,7 @@ namespace RollsMary.Data.Infos.Rolling {
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRollingCenterSourceHistory_RollingCard(pRt.pBatchGuid, pRt.pGuid).ToList();
+                    _rtnList = _dc.GetRollingCenterSourceHistory_RollingCard(pRt.pBatchGuid).ToList();
                     pMsg = "OK";
                     return _rtnList;
                 }
@@ -2205,18 +2205,18 @@ namespace RollsMary.Data.Infos.Rolling {
 
         }
 
-        public List<GetRollingCentreAgentInfoResult> GetRollingCentreAgentInfo(GetRollingCentreAgentInfoRt pRt, ref string pMsg) {
-            List<GetRollingCentreAgentInfoResult> _rtnList = null;
+        public List<GetRollingCentreInfoResult> GetRollingCentreInfo(GetRollingCentreInfoRt pRt, ref string pMsg) {
+            List<GetRollingCentreInfoResult> _rtnList = null;
             try {
                 using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetRollingCentreAgentInfo(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pBatchGuid, pRt.pRefNo, pRt.pType, pRt.pStatus).ToList();
+                    _rtnList = _dc.GetRollingCentreInfo(pRt.pBatchGuid).ToList();
                     pMsg = "OK";
                     return _rtnList;
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetRollingCentreAgentInfo", _ex);
+                AcsUtils.WriteEvtLog("GetRollingCentreInfo", _ex);
                 throw new Exception(_ex.Message);
             }
 

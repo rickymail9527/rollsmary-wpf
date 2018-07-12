@@ -199,7 +199,7 @@ namespace RollsMary.Rolling.Model {
                 if (IsSuspend && wCardStatus == "O") {
                     __wTmpStatus = "OR";
                 } else {
-                    __wTmpStatus = wCardStatus.ToString();
+                    __wTmpStatus = (wCardStatus ?? string.Empty).ToString();
                 }
 
                 return __wTmpStatus;

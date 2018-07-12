@@ -980,11 +980,11 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
-        public async Task<GetRollingCentreAgentInfoRp> GetRollingCentreAgentInfoAsync(GetRollingCentreAgentInfoRt pRt) {
-            GetRollingCentreAgentInfoRp _rtn = new GetRollingCentreAgentInfoRp();
+        public async Task<GetRollingCentreInfoRp> GetRollingCentreInfoAsync(GetRollingCentreInfoRt pRt) {
+            GetRollingCentreInfoRp _rtn = new GetRollingCentreInfoRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetRollingCentreAgentInfoAsync(pRt);
+                    _rtn = await _client.GetRollingCentreInfoAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

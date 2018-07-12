@@ -527,10 +527,10 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCenterSourceHistory_RollingCardRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCentreAgentInfoRp.datasource">
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCentreAgentIOURp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCentreAgentIOURp.datasource">
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCentreInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingTranDtlByTranNoRp.datasource">

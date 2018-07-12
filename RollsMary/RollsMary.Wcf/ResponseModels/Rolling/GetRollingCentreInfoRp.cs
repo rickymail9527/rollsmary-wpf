@@ -4,8 +4,8 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace RollsMary.Wcf.ResponseModels.Rolling {
-    public class GetRollingCentreAgentInfoRp : BaseListRp {
+    public class GetRollingCentreInfoRp : BaseListRp {
         [DataMember]
-        public List<GetRollingCentreAgentInfoResult> wLst { get; set; }
+        public List<GetRollingCentreInfoResult> wLst { get; set; }
     }
 }
