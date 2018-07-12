@@ -3550,8 +3550,10 @@ namespace RollsMary.Store.ViewModel {
                             wCageCodeIn = _Fm_CageCodeIn,
                             wCounter = _Fm_Counter,
                             //wAmount = UcAmountVM.wAmount + UcAmountVM.wAmount_Win 
-                            wAmount = UcAmount_DepositTypeVM.wAmount + UcAmount_DepositTypeVM.wAmount_Win + UcAmount_DepositTypeVM.wAmount_CashChip
-                                        + UcAmount_DepositTypeVM.wAmount_Cheque + UcAmount_DepositTypeVM.wAmount_Commission + UcAmount_DepositTypeVM.wAmount_RemittanceTran,
+                            wAmount = IsShowUCAmtDepositType ?
+                                        UcAmount_DepositTypeVM.wAmount + UcAmount_DepositTypeVM.wAmount_Win + UcAmount_DepositTypeVM.wAmount_CashChip
+                                        + UcAmount_DepositTypeVM.wAmount_Cheque + UcAmount_DepositTypeVM.wAmount_Commission + UcAmount_DepositTypeVM.wAmount_RemittanceTran
+                                        : UcAmountVM.wAmount + UcAmountVM.wAmount_Win,
                             wCurrCode = UcAmount_DepositTypeVM.wCurrCode,
                             wFxRate = UcAmount_DepositTypeVM.wFxRate,
                             wFxRateToHKD = UcAmount_DepositTypeVM.wFxRate,
