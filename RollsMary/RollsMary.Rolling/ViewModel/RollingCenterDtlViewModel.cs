@@ -508,7 +508,6 @@ namespace RollsMary.Rolling.ViewModel {
                 }
                 String _ucAgentVM_AgentData_wAgentCodeIn = UcAgentVM.AgentData == null ? "" : UcAgentVM.AgentData.wAgentCodeIn;
                 Reset();
-                curBatchGuid = GenGuid(__GuidType);
                 if (string.IsNullOrEmpty(curBatchGuid) && !string.IsNullOrEmpty(_ucAgentVM_AgentData_wAgentCodeIn)) {
 
                     wIsSkipNation = 'N';
@@ -1401,6 +1400,12 @@ namespace RollsMary.Rolling.ViewModel {
                     ATARefNo = ParamIn.bRefNo;
                     LoadAgentInfo(ParamIn.bGuid);
                     this.TitleName = wViewTitle = Lang.typeROLLCENTERDTL_Core_EDIT;
+                    break;
+                case ActionType.HISTORY:
+                    ATARefNo = ParamIn.bRefNo;
+                    LoadAgentInfo(ParamIn.bGuid);
+                    this.TitleName = wViewTitle = Lang.typeROLLCENTERDTL_Core_EDIT;
+                    Set_CommandEnable(CommandLst.SaveCommand, false);
                     break;
                 case ActionType.INSERT:
                     curBatchGuid = GenGuid(__GuidType);
@@ -2743,7 +2748,7 @@ namespace RollsMary.Rolling.ViewModel {
 
 
         private void Reset() {
-            curBatchGuid = "";
+            curBatchGuid = GenGuid(__GuidType);
             wDrawAmount = 0;
             GetRollingCenterLst_CR = new List<GetRollingCenterSourceHistoryModel>();
             SelectedGetRollingCenterLst_CR = new GetRollingCenterSourceHistoryModel();
