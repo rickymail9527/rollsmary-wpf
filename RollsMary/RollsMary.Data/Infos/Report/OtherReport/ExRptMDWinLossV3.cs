@@ -1140,7 +1140,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHdrTextColor,
                420, HorizontalAlignmentStyle.Center, true, "D");
 
-            _ws.Cells["E" + (CurrRow + 1)].Value = Lang.txtCRMTotalCredit + Environment.NewLine + "(" + Lang.txtNotIncludeTmpCredit + ")";
+            _ws.Cells["E" + (CurrRow + 1)].Value = Lang.txtCRMTotalCredit + " (" + Lang.txtNotIncludeTmpCredit + ")";
             FormatFreeStyle(_ws, "E", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHdrTextColor, 420, HorizontalAlignmentStyle.Center,
                 false, "", false, 0, 0, true);
 
