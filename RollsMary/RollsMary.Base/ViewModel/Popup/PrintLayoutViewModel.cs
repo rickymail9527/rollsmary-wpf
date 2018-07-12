@@ -1,0 +1,99 @@
+﻿using RollsMary.Base.Helpers;
+using RollsMary.Base.Model.Messages;
+using RollsMary.Base.Service;
+using System;
+using System.Linq;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+
+namespace RollsMary.Base.ViewModel.Popup {
+    public class PrintLayoutViewModel : RollsMary.Base.ViewModel.ViewModelPrintoutBase<PrintMessageBase> {
+
+        public override void Cleanup() {
+            base.Cleanup();
+
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PrintLayoutViewModel>(TypeKey);
+        }
+
+        private IBaseRepository _repository;
+        public PrintLayoutViewModel(IBaseRepository pRepository) {
+            _repository = pRepository;
+        }
+
+        protected override void LoadData() {
+            if (Msg.wTableName == "Marker" || Msg.wTableName == "SpecialMarker" || Msg.wTableName == "OperateMarkerReceipt") {
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU.jpg")));
+                Width = 680;
+                Height = 394;
+            } else if (Msg.wTableName == "Marker_Aust") {
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOUAust.jpg")));
+                Width = 775;
+                Height = 1200;
+            } else if (Msg.wTableName == "Return_Aust") {
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/AustReceipt.jpg")));
+                Width = 568;
+                Height = 351;
+            } else if (Msg.wTableName == "Marker_korea") {
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/IOU_Korea.PNG")));
+                Width = 742;
+                Height = 485;
+            } else if (Msg.wTableName == "Marker_Return") {
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/chipReceipt.jpg")));
+                Width = 680;
+                Height = 452;
+            } else if (Msg.wTableName == "ChipTran") {
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/chipDeposit.jpg")));
+                Width = 680;
+                Height = 442;
+            } else if (Msg.wTableName == "ChipTranReceipt") {
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/chipReceipt.jpg")));
+                Width = 680;
+                Height = 452;
+                BalanceVisibility = Visibility.Visible;
+            } else if (Msg.wTableName == "CapitalTran") {
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/chipDeposit.jpg")));
+                Width = 680;
+                Height = 442;
+            } else if (Msg.wTableName == "CapitalTranReceipt") {
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/chipReceipt.jpg")));
+                Width = 680;
+                Height = 452;
+                BalanceVisibility = Visibility.Visible;
+            } else if (Msg.wTableName == "CapitalTran_Wynn") {
+                PrintBackground = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/RollsMary.Share;component/Resources/Images/chipDepositWynn.jpg")));
+                Width = 804;
+                Height = 502;
+            }
+        }
+
+
+        private bool __IsShowBalance = false;
+        public bool IsShowBalance {
+            get {
+                return __IsShowBalance;
+            }
+            set {
+                Set(() => IsShowBalance, ref __IsShowBalance, value);
+                var field = Fields.Where(x => x.key == "wTxtGrpTotAmt_Cash" || x.key == "wTxtGrpTotAmt").FirstOrDefault();
+                if (field != null) {
+                    if (value == false) {
+                        field.Content = "";
+                    } else {
+                        field.Content = (BindingEvaluator.GetValue(field.wFieldName, Msg.wSource, field.wConverter, field.wConverterParam, field.wStringFormat) ?? "").ToString();
+                    }
+                }
+            }
+        }
+
+        private Visibility __BalanceVisibility = Visibility.Collapsed;
+        public Visibility BalanceVisibility {
+            get {
+                return __BalanceVisibility;
+            }
+            set {
+                Set(() => BalanceVisibility, ref __BalanceVisibility, value);
+            }
+        }
+    }
+}

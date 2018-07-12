@@ -1,0 +1,7 @@
+﻿1. [RollsMary].[spq].[GetAgentCardInfo] 
+
+2. [RollsMary].[spq].[GetExpenseDtl_EXP]
+
+3. [RollsMary].[spq].[GetExpTranByAgentCage]
+
+4. 需要deploy ExcelTemplate\RptCardExpense.xlsx  

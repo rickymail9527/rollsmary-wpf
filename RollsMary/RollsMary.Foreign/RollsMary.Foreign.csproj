@@ -1,0 +1,375 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{F26C19CF-D8F0-4C37-8BC5-E5B765BBA4EF}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.Foreign</RootNamespace>
+    <AssemblyName>RollsMary.Foreign</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GalaSoft.MvvmLight">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Platform">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvvmLightLibs.5.0.2.0\lib\net45\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="Xceed.Wpf.Toolkit, Version=2.9.15603.14400, Culture=neutral, PublicKeyToken=ba83ff368b7563c6, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Design\DesignDataService.cs" />
+    <Compile Include="Model\DataItem.cs" />
+    <Compile Include="Model\DataService.cs" />
+    <Compile Include="Model\ForeignModel.cs" />
+    <Compile Include="Model\ForeignSettleModel.cs" />
+    <Compile Include="Model\IDataService.cs" />
+    <Compile Include="Service References\ForeignService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\ForeignRepository.cs" />
+    <Compile Include="Service\IForeignRepository.cs" />
+    <Compile Include="ViewModel\ForeignGameSiteDtlViewModel.cs" />
+    <Compile Include="ViewModel\ForeignGameSiteLstViewModel.cs" />
+    <Compile Include="ViewModel\ForeignGameSiteViewModel.cs" />
+    <Compile Include="ViewModel\ForeignTourDtlViewModel.cs" />
+    <Compile Include="ViewModel\ForeignTranDtlV2ViewModel.cs" />
+    <Compile Include="ViewModel\ForeignTranDtlViewModel.cs" />
+    <Compile Include="ViewModel\ForeignTranLstViewModel.cs" />
+    <Compile Include="ViewModel\ForeignTourLstViewModel.cs" />
+    <Compile Include="ViewModel\ForeignTourViewModel.cs" />
+    <Compile Include="ViewModel\MainViewModel.cs" />
+    <Compile Include="ViewModel\Popup\ForeignRatioViewModel.cs" />
+    <Compile Include="ViewModel\Popup\ForeignSettleV2ViewModel.cs" />
+    <Compile Include="ViewModel\Popup\ForeignSettleViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupForeignTranDtlViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\ForeignGameSiteDtlView.xaml.cs">
+      <DependentUpon>ForeignGameSiteDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ForeignGameSiteView.xaml.cs">
+      <DependentUpon>ForeignGameSiteView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ForeignGameSiteLstView.xaml.cs">
+      <DependentUpon>ForeignGameSiteLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ForeignTranDtlV2View.xaml.cs">
+      <DependentUpon>ForeignTranDtlV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ForeignTranDtlView.xaml.cs">
+      <DependentUpon>ForeignTranDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ForeignTranLstView.xaml.cs">
+      <DependentUpon>ForeignTranLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ForeignTourView.xaml.cs">
+      <DependentUpon>ForeignTourView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ForeignTourDtlView.xaml.cs">
+      <DependentUpon>ForeignTourDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ForeignTourLstView.xaml.cs">
+      <DependentUpon>ForeignTourLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\ForeignRatioView.xaml.cs">
+      <DependentUpon>ForeignRatioView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\ForeignSettleV2View.xaml.cs">
+      <DependentUpon>ForeignSettleV2View.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\ForeignSettleView.xaml.cs">
+      <DependentUpon>ForeignSettleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupForeignTranDtlView.xaml.cs">
+      <DependentUpon>PopupForeignTranDtlView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Skins\MainSkin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ForeignGameSiteDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ForeignGameSiteView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ForeignGameSiteLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ForeignTranDtlV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ForeignTranDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ForeignTranLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ForeignTourView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ForeignTourDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ForeignTourLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\ForeignRatioView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\ForeignSettleV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\ForeignSettleView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupForeignTranDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="Properties\DataSources\RollsMary.Base.BaseService.OnlyMsgRp.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="Service References\ForeignService\ForeignService.wsdl" />
+    <None Include="Service References\ForeignService\ForeignService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ForeignService\ForeignService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ForeignService\ForeignService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ForeignService\ForeignService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ForeignService\ForeignService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ForeignService\ForeignService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ForeignService\ForeignService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ForeignService\ForeignService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ForeignService\ForeignService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByGameSiteRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignGameSiteDtl_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignGameSiteListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignGameSiteLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignGameSite_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignSiteCommDrinkRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTourByRowIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTourByTourNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTourDtlByRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTourDtlByTourRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTourLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtlInOutRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtlRollRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtlV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtl_ByRefNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranDtl_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranSettleRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.GetForeignTranSettleV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetForeignRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetForeignSettleRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetForeignSettleV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ForeignService\RollsMary.Foreign.ForeignService.SetForeignV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\ForeignService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ForeignService\ForeignService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ForeignService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ForeignService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ForeignService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

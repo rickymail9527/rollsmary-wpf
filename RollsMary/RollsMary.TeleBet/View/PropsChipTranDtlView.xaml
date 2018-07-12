@@ -1,0 +1,103 @@
+﻿<local:BaseCore x:Class="RollsMary.TeleBet.View.PropsChipTranDtlView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:optBPlay="clr-namespace:RollsMary.Share.Global.OptionLst.BPlay;assembly=RollsMary.Share"
+	    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:vm="clr-namespace:RollsMary.TeleBet.ViewModel"  
+        xmlns:behavior="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+        mc:Ignorable="d ignore">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
+        <!--<vm:IsEnabledConverter x:Key="IsEnabledConverter" />-->
+
+    </local:BaseCore.Resources>
+
+
+    <DockPanel Margin="0,10,1,0">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{Binding TitleName}" Style="{StaticResource Header1Style}"/>
+        </StackPanel>
+
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical"  x:Name="spAgent">
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5"/>
+                <StackPanel x:Name="spCbComp" Orientation="Horizontal"  Margin="0,0,0,5" >
+                    <TextBlock x:Name="lblComp" Text="{x:Static lang:Lang.wComp}" Style="{StaticResource LabelStyle}" />
+                    <ComboBox ItemsSource="{x:Static opt:CageLst.Options}" SelectedValue="{Binding wCageCodeIn,Mode=TwoWay}" DisplayMemberPath="wCageCName" SelectedValuePath="wCageCodeIn" Name="CageList" MinWidth="100"
+                               Margin="5,0,5,0" IsEnabled="False"/>
+                    <TextBlock x:Name="lblType" Text="{x:Static lang:Lang.wType}" Style="{StaticResource LabelStyle}" />
+                    <ComboBox ItemsSource="{x:Static opt:PropsChipTypeList.Options}" SelectedValue="{Binding wType,Mode=TwoWay}" DisplayMemberPath="Title" SelectedValuePath="Key" Name="TypeList" MinWidth="100"
+                               Margin="5,0,5,0" IsEnabled="{Binding  wIsInsert}" />
+                </StackPanel>
+
+                <StackPanel x:Name="spDate" Orientation="Horizontal"  Margin="0,0,0,5" >
+                    <TextBlock x:Name="lblDate" Text="{x:Static lang:Lang.txtDateOption}" Style="{StaticResource LabelStyle}"  />
+                    <DatePicker x:Name="tbDate" Width="100" SelectedDate="{Binding wDate}" Style="{StaticResource DatePickerStyle}" IsEnabled="False">
+
+                    </DatePicker>
+
+                    <TextBlock x:Name="lblShift" Text="{x:Static lang:Lang.wShift}" Style="{StaticResource LabelStyle}" />
+                    <ComboBox ItemsSource="{x:Static opt:ShiftLst.Options}" SelectedValue="{Binding wShift, Mode=TwoWay}" DisplayMemberPath="Title" SelectedValuePath="Key" Name="ShiftList" MinWidth="100"
+                               Margin="5,0,5,0" IsEnabled="False" />
+
+                </StackPanel>
+                <StackPanel x:Name="spCbRollCombo" Orientation="Horizontal"  Margin="0,0,0,5" >
+                    <TextBlock Text="{x:Static lang:Lang.txtRollChipOpt}" Style="{StaticResource LabelStyle}" />
+                    <ComboBox ItemsSource="{Binding RollComboLst}" DisplayMemberPath="wRollComboCName" SelectedValuePath="wRollCombo" 
+                                  SelectedValue="{Binding wRollCombo}" IsEnabled="{Binding wIsInsert}" />
+                </StackPanel>
+
+                <StackPanel x:Name="spCbCurrCode" Orientation="Horizontal"  Margin="0,0,0,5" >
+                    <TextBlock x:Name="lblChipCode" Text="{x:Static lang:Lang.wChipCode}" Style="{StaticResource LabelStyle}" />
+                    <ComboBox ItemsSource="{x:Static opt:CounterBalChipCodeTypeOptLst.Options}" SelectedValue="{Binding wChipCode,Mode=TwoWay}" DisplayMemberPath="Title" 
+                                                SelectedValuePath="Key" Name="ChipCodeLst" MinWidth="100"
+                               Margin="5,0,5,0" IsEnabled="False"/>
+                    
+                    <TextBlock x:Name="lblCurrCode" Text="{x:Static lang:Lang.global_txtCurrCode}" Style="{StaticResource LabelStyle}" />
+                    <ComboBox ItemsSource="{Binding CurrCodeSource}" SelectedValue="{Binding wCurrCode,Mode=TwoWay}" DisplayMemberPath="Title" SelectedValuePath="Key" Name="CurrCodeLst" MinWidth="100"
+                              Margin="5,0,5,0" IsEnabled="False"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock Text="{x:Static lang:Lang.wTranType}" Style="{StaticResource LabelStyle}" />
+                    <ComboBox x:Name="cbTranType" ItemsSource="{x:Static opt:PropsChipTranTypeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="100" Margin="5,0,5,0" IsEnabled="{Binding  wIsInsert}">
+                        <ComboBox.SelectedValue>
+                            <Binding Mode="TwoWay" Path="wTranType" NotifyOnValidationError="True" ValidatesOnExceptions="True" />
+                        </ComboBox.SelectedValue>
+                    </ComboBox>
+
+                    <TextBlock Text="{x:Static lang:Lang.global_txtAmount10k}" Style="{StaticResource LabelStyle}" />
+                    <!--<TextBox x:Name="numAmount" Width="100" Text="{Binding wAmount, Mode=TwoWay, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" 
+                             Margin="5,0,5,0"
+                             PreviewTextInput="NumberValidationTextBox" IsEnabled="{Binding  wIsInsert}" FontSize="16" >
+                      
+                    </TextBox>-->
+
+                    <b:TextBoxEx Width="100" IsEnabled="{Binding  wIsInsert}" Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextBoxStyle_Text}"
+                                                  FontSize="16"/>
+
+                </StackPanel>
+
+                <StackPanel  Margin="0,0,0,5" Orientation="Horizontal">
+
+                    <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}"></TextBlock>
+                    <TextBox Text="{Binding wRemark,Mode=TwoWay}" TextWrapping="Wrap" Style="{Binding TextContentStyle}" AcceptsReturn="True" Width="400" MinHeight="50" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" Margin="5,0,5,0"></TextBox>
+                </StackPanel>
+
+
+
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</local:BaseCore>

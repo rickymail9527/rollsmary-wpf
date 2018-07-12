@@ -1,0 +1,1117 @@
+﻿using RollsMary.Rolling.RollingService;
+using RollsMary.Share.Class;
+using RollsMary.Share.Global;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace RollsMary.Rolling.Service {
+    public class RollingRepository : IRollingRepository {
+        private RollingServiceClient CreateClient() {
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
+            RollingServiceClient _client = new RollingServiceClient(_certBaseBinding, ConnectionSet.RollingEndpointAddress);
+            Share.Utils.ConfigureCustomBinding<IRollingService>(_client);
+            return _client;
+        }
+
+        public async Task<GetRollTranForUpdateByCageRp> GetRollTranForUpdateByCage(GetRollTranForUpdateByCageRt pRt) {
+            GetRollTranForUpdateByCageRp _rtn = new GetRollTranForUpdateByCageRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetRollTranForUpdateByCageAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRollTranDtlForUpdateRp> GetRollTranDtlForUpdate(long pRollTranTranNo) {
+            GetRollTranDtlForUpdateRp _rtn = new GetRollTranDtlForUpdateRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollTranDtlForUpdateAsync(new GetRollTranDtlForUpdateRt() { pRollTranTranNo = pRollTranTranNo, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRollTranDtlRatioRp> GetRollTranDtlRatio(long pReferRID) {
+            GetRollTranDtlRatioRp _rtn = new GetRollTranDtlRatioRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollTranDtlRatioAsync(new GetRollTranDtlRatioRt() { pReferRID = pReferRID, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetIOUTranForRollingRefRp> GetIOUTranForRollingRef(GetIOUTranForRollingRefRt pRt) {
+            GetIOUTranForRollingRefRp _rtn = new GetIOUTranForRollingRefRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetIOUTranForRollingRefAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetIOUTranForRollingUpdateRp GetIOUTranForRollingUpdate(GetIOUTranForRollingUpdateRt pRt) {
+            GetIOUTranForRollingUpdateRp _rtn = new GetIOUTranForRollingUpdateRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetIOUTranForRollingUpdate(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentInfoForRollingRp> GetAgentInfoForRolling(GetAgentInfoForRollingRt pRt) {
+            GetAgentInfoForRollingRp _rtn = new GetAgentInfoForRollingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentInfoForRollingAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCounterRollingRollTranRp> GetCounterRollingRollTran(GetCounterRollingRollTranRt pRt) {
+            GetCounterRollingRollTranRp _rtn = new GetCounterRollingRollTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCounterRollingRollTranAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetForeignTranDtl_RollingRp> GetForeignTranDtl_Rolling(GetForeignTranDtl_RollingRt pRt) {
+            GetForeignTranDtl_RollingRp _rtn = new GetForeignTranDtl_RollingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetForeignTranDtl_RollingAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<string> SetRollingTranDtl(List<GetRollTranDtl_ByRowIDResult> pData, char pActionType) {
+            string _rtn = string.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetRollingTranDtlAsync(
+                        new SetRollingTranDtlRt() {
+                            pData = pData.ToArray(),
+                            bActionType = pActionType,
+                            bMainCompNo = LoginInfo.wCompMainNo,
+                            bUsrId = LoginInfo.wUserId
+                        });
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetTelebetRollingRequestRp> SetTelebetRollingRequest(GetTelebetRollingRequestResult pData, char pActionType) {
+            SetTelebetRollingRequestRp _rtn = new SetTelebetRollingRequestRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetTelebetRollingRequestAsync(
+                        new SetTelebetRollingRequestRt() {
+                            pData = pData,
+                            pRequestUpdBy = pData.wRequestUpdBy,
+                            pUpdateBy = pData.wUpdBy,
+                            bActionType = pActionType,
+                            bMainCompNo = LoginInfo.wCompMainNo,
+                            bCageCodeIn = LoginInfo.wCageCodeIn
+
+                        }
+                        );
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<string> SetRollingTranDtlUpd(List<GetRollTranDtlForUpdateResult> pData) {
+            string _rtn = string.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetRollingTranDtlUpdAsync(
+                        new SetRollingTranDtlUpdRt() {
+                            pData = pData.ToArray(),
+                            bMainCompNo = LoginInfo.wCompMainNo,
+                            bUsrId = LoginInfo.wUserId
+                        });
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCounterBalRp> GetCounterBal(GetCounterBalRt pRt) {
+            GetCounterBalRp _rtn = new GetCounterBalRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCounterBalAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCounterChipTranLstRp> GetCounterChipTranLst(GetCounterChipTranLstRt pRt) {
+            GetCounterChipTranLstRp _rtn = new GetCounterChipTranLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCounterChipTranLstAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCounterBalAuditRp> GetCounterBalAudit(GetCounterBalAuditRt pRt) {
+            GetCounterBalAuditRp _rtn = new GetCounterBalAuditRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCounterBalAuditAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetOperationCounterBalAuditRp> GetOperationCounterBalAudit(GetOperationCounterBalAuditRt pRt) {
+            GetOperationCounterBalAuditRp _rtn = new GetOperationCounterBalAuditRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetOperationCounterBalAuditAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetIOUTranForCounterRp> GetIOUTranForCounter(GetIOUTranForCounterRt pRt) {
+            GetIOUTranForCounterRp _rtn = new GetIOUTranForCounterRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetIOUTranForCounterAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetSpecialIOUTranForCounterRp> GetSpecialIOUTranForCounter(GetSpecialIOUTranForCounterRt pRt) {
+            GetSpecialIOUTranForCounterRp _rtn = new GetSpecialIOUTranForCounterRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetSpecialIOUTranForCounterAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCapitalTranForCounterRp> GetCapitalTranForCounter(GetCapitalTranForCounterRt pRt) {
+            GetCapitalTranForCounterRp _rtn = new GetCapitalTranForCounterRp();
+
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCapitalTranForCounterAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetOperateRollingForCounterRp> GetOperateRollingForCounter(GetOperateRollingForCounterRt pRt) {
+            GetOperateRollingForCounterRp _rtn = new GetOperateRollingForCounterRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetOperateRollingForCounterAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRollTranDtlForCounterRp> GetRollTranDtlForCounter(GetRollTranDtlForCounterRt pRt) {
+            GetRollTranDtlForCounterRp _rtn = new GetRollTranDtlForCounterRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetRollTranDtlForCounterAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetChipTranForCounterRp> GetChipTranForCounter(GetChipTranForCounterRt pRt) {
+            GetChipTranForCounterRp _rtn = new GetChipTranForCounterRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetChipTranForCounterAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetCounterChipTranRp> GetCounterChipTran(GetCounterChipTranRt pRt) {
+            GetCounterChipTranRp _rtn = new GetCounterChipTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCounterChipTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public async Task<GetCounterRollInfoRp> GetCounterRollInfo(GetCounterRollInfoRt pRt) {
+            GetCounterRollInfoRp _rtn = new GetCounterRollInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    // pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCounterRollInfoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCounterBalDtlRp> GetCounterBalDtl(GetCounterBalDtlRt pRt) {
+            GetCounterBalDtlRp _rtn = new GetCounterBalDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCounterBalDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<string> SetOperationCounterBal(SetOperationCounterBalRt pRt) {
+            string _rtn = String.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetOperationCounterBalAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCounterBalDetailsRp> GetCounterBalDetails(GetCounterBalDetailsRt pRt) {
+            GetCounterBalDetailsRp _rtn = new GetCounterBalDetailsRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCounterBalDetailsAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetCountbalDtlRp> SetCounterBalDtl(SetCounterBalDtlRt pRt) {
+            SetCountbalDtlRp _rtn = new SetCountbalDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetCounterBalDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetRollingTranRp> GetRollingTran(GetRollingTranRt pRt) {
+            GetRollingTranRp _rtn = new GetRollingTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetRollingTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRollingTranDtlByTranNoRp> GetRollingTranDtlByTranNo(GetRollingTranDtlByTranNoRt pRt) {
+            GetRollingTranDtlByTranNoRp _rtn = new GetRollingTranDtlByTranNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetRollTranDtlByTranNoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCounterRollingPrincipalDtlRp> GetCounterRollingPrincipalDtl(GetCounterRollingPrincipalDtlRt pRt) {
+            GetCounterRollingPrincipalDtlRp _rtn = new GetCounterRollingPrincipalDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCounterRollingPrincipalDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<String> UpdateRollTranDtlOperate(UpdateRollTranDtlOperateRt pRt) {
+            string _rtn = string.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.UpdateRollTranDtlOperateAsync(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<ERollTranRecordInsertXMLRp> ERollTranRecordInsertXML(ERollTranRecordInsertXMLRt pRt) {
+            ERollTranRecordInsertXMLRp _rtn = new ERollTranRecordInsertXMLRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.ERollTranRecordInsertXMLAsync(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<UpdateTelbStatusRp> UpdateTelbStatus(UpdateTelbStatusRt pRt) {
+            UpdateTelbStatusRp _rtn = new UpdateTelbStatusRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.UpdateTelbStatusAsync(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<PropsChipFundInRp> PropsChipFundIn(PropsChipFundInRt pRt) {
+            PropsChipFundInRp _rtn = new PropsChipFundInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.PropsChipFundInAsync(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<String> CounterRollOutSide(CounterRollOutSideRt pRt) {
+            string _rtn = string.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.CounterRollOutSideAsync(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GenAccessTokenRp> GenAccessToken(string pParam) {
+            GenAccessTokenRp _rtn = new GenAccessTokenRp();
+            using (var _client = CreateClient()) {
+                try {
+                    GenAccessTokenRt _rt = new GenAccessTokenRt() { pParam = pParam, bUsrId = LoginInfo.wUserId, bIp = LoginInfo.wCurrentIp, bMainCompNo = LoginInfo.wCompMainNo };
+                    _rtn = await _client.GenAccessTokenAsync(_rt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetExcelExportRp> GetExcelExport(string pToken) {
+            GetExcelExportRp _rtn = new GetExcelExportRp();
+            try {
+                using (var _client = CreateClient()) {
+                    GetExcelExportRt _rt = new GetExcelExportRt();
+                    _rt.wReportToken = pToken;
+                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.ExcelExportAsync(_rt);
+                }
+            } catch (Exception ex) {
+                throw ex;
+            }
+            return _rtn;
+        }
+        public async Task<GetActiveRptRp> GetActiveReport(string pToken) {
+            GetActiveRptRp _rtn = new GetActiveRptRp();
+            try {
+                using (var _client = CreateClient()) {
+                    GetExcelExportRt _rt = new GetExcelExportRt();
+                    _rt.wReportToken = pToken;
+                    _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.ActiveRptAsync(_rt);
+                }
+            } catch (Exception ex) {
+                throw ex;
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCompSummaryRp> GetCompSummary(GetCompSummaryRt pRt) {
+            GetCompSummaryRp _rtn = new GetCompSummaryRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCompSummaryAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCompSummaryTotalRp> GetCompSummaryTotal(GetCompSummaryTotalRt pRt) {
+            GetCompSummaryTotalRp _rtn = new GetCompSummaryTotalRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCompSummaryTotalAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<string> SetCounterBal(SetCounterBalRt pRt) {
+            string _rtn = String.Empty;
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetCounterBalAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        #region "CounterBalV2 櫃數表V2"
+        /// <summary>
+        /// 櫃數表V2 ->金額  Get/Save
+        /// </summary>
+        public async Task<SetCounterBalV3Rp> SetCounterBalV3Async(SetCounterBalV3Rt pRt) {
+            SetCounterBalV3Rp _rtn = new SetCounterBalV3Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bDelayTime = Params.DelayTimeLong;
+                    _rtn = await _client.SetCounterBalV3Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        /// <summary>
+        /// 櫃數表V2 -> ListView轉碼列表
+        /// </summary>
+        public async Task<GetCounterRollInfoV2Rp> GetCounterRollInfoV2(GetCounterRollInfoV2Rt pRt) {
+            GetCounterRollInfoV2Rp _rtn = new GetCounterRollInfoV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bDelayTime = Params.DelayTimeLong;
+                    _rtn = await _client.GetCounterRollInfoV2Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        /// <summary>
+        /// 櫃數表V2 -> 帳戶日結表
+        /// </summary>
+        public async Task<GetCounterBalAuditV2Rp> GetCounterBalAuditV2(GetCounterBalAuditV2Rt pRt) {
+            GetCounterBalAuditV2Rp _rtn = new GetCounterBalAuditV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bDelayTime = Params.DelayTimeLong;
+                    _rtn = await _client.GetCounterBalAuditV2Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCounterChipTranV2Rp> GetCounterChipTranV2(GetCounterChipTranV2Rt pRt) {
+            GetCounterChipTranV2Rp _rtn = new GetCounterChipTranV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bDelayTime = Params.DelayTimeLong;
+                    _rtn = await _client.GetCounterChipTranV2Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCounterCustChipTranRp> GetCounterCustChipTran(GetCounterCustChipTranRt pRt) {
+            GetCounterCustChipTranRp _rtn = new GetCounterCustChipTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bDelayTime = Params.DelayTimeLong;
+                    _rtn = await _client.GetCounterCustChipTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        /// <summary>
+        /// 櫃數表V2-->晚更及非B櫃數表 保存(SelectedShift == "3" && CounterBalV2Rt.pShowType != "B")
+        /// </summary>
+        public async Task<SetBaseRp> SetCounterBalAuditV2(SetCounterBalAuditV2Rt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetCounterBalAuditV2Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCompSummaryTotal_AppsPayRp> GetCompSummaryTotal_AppsPay(GetCompSummaryTotal_AppsPayRt pRt) {
+            GetCompSummaryTotal_AppsPayRp _rtn = new GetCompSummaryTotal_AppsPayRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCompSummaryTotal_AppsPayAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion "CounterBalV2 櫃數表V2"
+
+        public async Task<GetRemoteOperationRp> GetRemoteOperationLst(GetRemoteRollingLstRt pRt) {
+            var _rtn = new GetRemoteOperationRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetRemoteOperationAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetActionRemoteOperationRp> SetActionRemoteOperation(SetActionRemoteOperationRt pRt) {
+            var _rtn = new SetActionRemoteOperationRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetActionRemoteOperationAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetActionRemoteRollingRp> GetActionRemoteRolling(GetActionRemoteRollingRt pRt) {
+            var _rtn = new GetActionRemoteRollingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetActionRemoteRollingAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCustomerChipTranForCounterRp> GetCustomerChipTranForCounter(GetCustomerChipTranForCounterRt pRt) {
+            var _rtn = new GetCustomerChipTranForCounterRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCustomerChipTranForCounterAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAgentBPlayRollInfoRp GetAgentBPlayRollInfo(GetAgentBPlayRollInfoRt pRt) {
+            var _rtn = new GetAgentBPlayRollInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentBPlayRollInfo(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetRollingCashRp GetRollingCash(GetRollingCashRt pRt) {
+            GetRollingCashRp _rtn = new GetRollingCashRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetRollingCash(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetMCustomerTelbLogBySessionIDRp GetMCustomerTelbLogBySessionID(GetMCustomerTelbLogBySessionIDRt pRt) {
+            GetMCustomerTelbLogBySessionIDRp _rtn = new GetMCustomerTelbLogBySessionIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetMCustomerTelbLogBySessionID(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetTelebetRollingRequestRp> GetTelebetRollingRequest(GetTelebetRollingRequestRt pRt) {
+            GetTelebetRollingRequestRp _rtn = new GetTelebetRollingRequestRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetRollingRequestAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public GetCustomerTelebetLog_RollingRp GetCustomerTelebetLog_Rolling(GetCustomerTelebetLog_RollingRt pRt) {
+            GetCustomerTelebetLog_RollingRp _rtn = new GetCustomerTelebetLog_RollingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetCustomerTelebetLog_Rolling(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetProcessCustExternalRollRp> SetProcessCustExternalRoll(SetProcessCustExternalRollRt pRt) {
+            SetProcessCustExternalRollRp _rtn = new SetProcessCustExternalRollRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetProcessCustExternalRollAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetCounterRollingCheckOutRp> SetCounterRollingCheckOutAsync(SetCounterRollingCheckOutRt pRt) {
+            SetCounterRollingCheckOutRp _rtn = new SetCounterRollingCheckOutRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetCounterRollingCheckOutAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetCounterRollingRp> SetCounterRollingAsync(SetCounterRollingRt pRt) {
+            SetCounterRollingRp _rtn = new SetCounterRollingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetCounterRollingAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRollTranTBListRp> GetTbRollingAsync(GetRollTranTBListRt pRt) {
+            GetRollTranTBListRp _rtn = new GetRollTranTBListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTbRollingAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetAgentFollowForMDClientRp> SetAgentFollowForMDClientAsync(SetAgentFollowForMDClientRt pRt) {
+            SetAgentFollowForMDClientRp _rtn = new SetAgentFollowForMDClientRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetAgentFollowForMDClientAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetQuickTranRequestWithLoginUsrRp> SetQuickTranRequestWithLoginUsrAsync(SetQuickTranRequestWithLoginUsrRt pRt) {
+            SetQuickTranRequestWithLoginUsrRp _rtn = new SetQuickTranRequestWithLoginUsrRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetQuickTranRequestWithLoginUsrAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAgentExtByAgentCodeInRp GetAgentExtByAgentCodeIn(GetAgentExtByAgentCodeInRt pRt) {
+            GetAgentExtByAgentCodeInRp _rtn = new GetAgentExtByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetAgentExtByAgentCodeIn(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetAgentExtByAgentCodeInRp> GetAgentExtByAgentCodeInAsync(GetAgentExtByAgentCodeInRt pRt) {
+            GetAgentExtByAgentCodeInRp _rtn = new GetAgentExtByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetAgentExtByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetSMSIntroduceFollowStaffTemplateTypeRp> GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt) {
+            GetSMSIntroduceFollowStaffTemplateTypeRp _rtn = new GetSMSIntroduceFollowStaffTemplateTypeRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSMSIntroduceFollowStaffTemplateTypeAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetBPlayTranDtlRp> GetBPlayTranDtlAsync(GetBPlayTranDtlRt pRt) {
+            GetBPlayTranDtlRp _rtn = new GetBPlayTranDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBPlayTranDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetRollingCenterLstRp> GetRollingCenterLstAsync(GetRollingCenterLstRt pRt) {
+            GetRollingCenterLstRp _rtn = new GetRollingCenterLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollingCenterLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRollingCenterDetailsLstRp> GetRollingCenterDetailsLstAsync(GetRollingCenterDetailsLstRt pRt) {
+            GetRollingCenterDetailsLstRp _rtn = new GetRollingCenterDetailsLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollingCenterDetailsLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRollingCenterSourceHistoryRp> GetRollingCenterSourceHistoryAsync(GetRollingCenterSourceHistoryRt pRt) {
+            GetRollingCenterSourceHistoryRp _rtn = new GetRollingCenterSourceHistoryRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollingCenterSourceHistoryAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRollingCenterSourceHistory_RollingCardRp> GetRollingCenterSourceHistory_RollingCardAsync(GetRollingCenterSourceHistoryRt pRt) {
+            GetRollingCenterSourceHistory_RollingCardRp _rtn = new GetRollingCenterSourceHistory_RollingCardRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollingCenterSourceHistory_RollingCardAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRollingCentreAgentIOURp> GetRollingCentreAgentIOUAsync(GetRollingCentreAgentIOURt pRt) {
+            GetRollingCentreAgentIOURp _rtn = new GetRollingCentreAgentIOURp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollingCentreAgentIOUAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRollingCentreAgentInfoRp> GetRollingCentreAgentInfoAsync(GetRollingCentreAgentInfoRt pRt) {
+            GetRollingCentreAgentInfoRp _rtn = new GetRollingCentreAgentInfoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollingCentreAgentInfoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<SetRollingBatchRp> SetRollingV2(SetRollingBatchRt pRt) {
+            SetRollingBatchRp _rtn = new SetRollingBatchRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.SetRollingV2Async(pRt);
+
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetRollingBatchGuidByTranNoRp> GetRollingBatchGuidByTranNoAsync(GetRollingBatchGuidByTranNoRt pRt) {
+            GetRollingBatchGuidByTranNoRp _rtn = new GetRollingBatchGuidByTranNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollingBatchGuidByTranNoAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetRollingCentreChipIRp> SetRollingCentreChipIAsync(SetRollingCentreChipIRt pRt) {
+            SetRollingCentreChipIRp _rtn = new SetRollingCentreChipIRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
+                    pRt.bMainCounter = LoginInfo.wCounterMain;
+                    _rtn = await _client.SetRollingCentreChipIAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<GetRollingCenterSourceHistoryICR_RollingCardRp> GetRollingCenterSourceHistoryICR_RollingCardAsync(GetRollingCenterSourceHistoryICR_RollingCardRt pRt) {
+            GetRollingCenterSourceHistoryICR_RollingCardRp _rtn = new GetRollingCenterSourceHistoryICR_RollingCardRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollingCenterSourceHistoryICR_RollingCardAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetRollingCentreChipI_WithdrawRp> SetRollingCentreChipI_WithdrawAsync(SetRollingCentreChipI_WithdrawRt pRt) {
+            SetRollingCentreChipI_WithdrawRp _rtn = new SetRollingCentreChipI_WithdrawRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
+                    pRt.bMainCounter = LoginInfo.wCounterMain;
+                    _rtn = await _client.SetRollingCentreChipI_WithdrawAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public SetRollingCentreCheckOutRp SetRollingCentreCheckOut(SetRollingCentreCheckOutRt pRt) {
+            SetRollingCentreCheckOutRp _rtn = new SetRollingCentreCheckOutRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    pRt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
+                    pRt.bMainCounter = LoginInfo.wCounterMain;
+                    _rtn = _client.SetRollingCentreCheckOut(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetIOUOutstandingByAgentRp> GetIOUOutstandingByAgentAsync(GetIOUOutstandingByAgentRt pRt) {
+            GetIOUOutstandingByAgentRp _rtn = new GetIOUOutstandingByAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetIOUOutstandingByAgentAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+        public async Task<GetCardCodeV2Rp> GetCardCodeV2Async(GetCardCodeV2Rt pRt) {
+            GetCardCodeV2Rp _rtn = new GetCardCodeV2Rp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCardCodeV2Async(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCounterRollingPrincipalDtlForRollingCentreRp> GetCounterRollingPrincipalDtlForRollingCentre(GetCounterRollingPrincipalDtlForRollingCentreRt pRt) {
+            GetCounterRollingPrincipalDtlForRollingCentreRp _rtn = new GetCounterRollingPrincipalDtlForRollingCentreRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetCounterRollingPrincipalDtlForRollingCentreAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+    }
+}
+

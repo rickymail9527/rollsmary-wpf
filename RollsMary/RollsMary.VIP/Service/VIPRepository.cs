@@ -1,0 +1,60 @@
+﻿using RollsMary.Base.Service;
+using RollsMary.Share.Global;
+using RollsMary.VIP.VIPService;
+using System;
+
+namespace RollsMary.VIP.Service {
+    public class VIPRepository : IVIPRepository {
+        #region Service Client
+        private VIPServiceClient CreateClient() {
+            var _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
+            var _client = new VIPServiceClient(_certBaseBinding, ConnectionSet.VIPEndpointAddress);
+            Share.Utils.ConfigureCustomBinding<IVIPService>(_client);
+            return _client;
+        }
+        #endregion
+
+        private TResult Invoke<TResult>(Func<IVIPService, TResult> pMethod) {
+            try {
+                using (var _client = CreateClient()) {
+                    return pMethod.Invoke(_client);
+                }
+            } catch (Exception e) {
+                // 把異常拋出到上一層，不能直接吃掉
+                throw e;
+            }
+        }
+
+        #region VIP客戶
+        public SetVIPPersonRp SetVIPPerson(SetVIPPersonRt pRt) {
+            return this.Invoke(_client => _client.SetVIPPerson(pRt));
+        }
+
+        public GetVIPPersonLstRp GetVIPPersonLst(GetVIPPersonLstRt pRt) {
+            return this.Invoke(_client => _client.GetVIPPersonLst(pRt));
+        }
+
+        public GetAgentAuthLstForVIPRp GetAgentAuthLst(GetAgentAuthLstForVIPRt pRt) {
+            return this.Invoke(_client => _client.GetAgentAuthLstForVIP(pRt));
+        }
+
+        public GetAgentFollowForVIPRp GetAgentFollow(GetAgentFollowForVIPRt pRt) {
+            return this.Invoke(_client => _client.GetAgentFollowForVIP(pRt));
+        }
+        #endregion
+
+        #region VIP客戶生日
+        public ActionBirthdayRp ActionBirthday(ActionBirthdayRt pRt) {
+            return this.Invoke(_client => _client.ActionBirthday(pRt));
+        }
+
+        public GetBirthdayLstRp GetBirthdayLst(GetBirthdayLstRt pRt) {
+            return this.Invoke(_client => _client.GetBirthdayLst(pRt));
+        }
+
+        public GetBirthdayGiftLstRp GetBirthdayGiftLst(GetBirthdayGiftLstRt pRt) {
+            return this.Invoke(_client => _client.GetBirthdayGiftLst(pRt));
+        }
+        #endregion
+    }
+}

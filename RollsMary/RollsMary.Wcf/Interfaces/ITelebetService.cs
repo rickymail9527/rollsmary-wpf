@@ -1,0 +1,302 @@
+﻿using RollsMary.Data.RequestModels.Telebet;
+using RollsMary.Share.Models;
+using RollsMary.Wcf.Behaviors;
+using RollsMary.Wcf.ResponseModels.Telebet;
+using System.ServiceModel;
+using System.ServiceModel.Web;
+
+namespace RollsMary.Wcf.Interfaces {
+
+    [ServiceContract]
+    public interface ITelebetService {
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerTelb")]
+        GetCustomerTelbRp GetCustomerTelb(GetCustomerTelbRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerTelbInfo")]
+        GetCustomerTelbInfoRp GetCustomerTelbInfo(GetCustomerTelbInfoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerTelbV2")]
+        GetCustomerTelbV2Rp GetCustomerTelbV2(GetCustomerTelbV2Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranInfo")]
+        GetTelebetTranInfoRp GetTelebetTranInfo(GetTelebetTranInfoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPropsChipTran")]
+        GetPropsChipTranRp GetPropsChipTran(GetPropsChipTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetRollingRequest")]
+        GetTelebetRollingRequestRp GetTelebetRollingRequest(GetTelebetRollingRequestRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranLst")]
+        GetTelebetTranLstRp GetTelebetTranLst(GetTelebetTranLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranDtl")]
+        GetTelebetTranDtlRp GetTelebetTranDtl(GetTelebetTranDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranDtl_ByRowID")]
+        GetTelebetTranDtl_ByRowIDRp GetTelebetTranDtl_ByRowID(GetTelebetTranDtl_ByRowIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTelebetTranDtl")]
+        SetTelebetTranDtlRp SetTelebetTranDtl(SetTelebetTranDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessTelebetTranDtl")]
+        SetTelebetTranDtlRp SetProcessTelebetTranDtl(SetProcessTelebetTranDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessTelebetTran")]
+        SetProcessTelebetTranRp SetProcessTelebetTran(SetProcessTelebetTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetPropsChipTran")]
+        SetPropsChipTranRp SetPropsChipTran(SetPropsChipTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTelebetRollingRequest")]
+        SetTelebetRollingRequestRp SetTelebetRollingRequest(SetTelebetRollingRequestRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCustomerTelebetLog")]
+        SetCustomerTelebetLogRp SetCustomerTelebetLog(SetCustomerTelebetLogRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomer_ByRowID_Telebet")]
+        GetCustomer_ByRowID_TelebetRp GetCustomer_ByRowID_Telebet(RollsMary.Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ActionTelebetMovement")]
+        ActionTelebetMovementRp ActionTelebetMovement(ActionTelebetMovementRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/UpdateTelebetExtNo")]
+        UpdateTelebetExtNoRp UpdateTelebetExtNo(UpdateTelebetExtNoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CallPreFundInRequest")]
+        CallPreFundInRequestRp CallPreFundInRequest(CallPreFundInRequestRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/WriteCustTelebetLog")]
+        WriteCustTelebetLogRp WriteCustTelebetLog(WriteCustTelebetLogRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/RejectReserveRolling")]
+        RejectReserveRollingRp RejectReserveRolling(RejectReserveRollingRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerTelebetLog_Telebet")]
+        GetCustomerTelebetLog_TelebetRp GetCustomerTelebetLog_Telebet(GetCustomerTelebetLog_TelebetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerTelebetReservation_Telebet")]
+        GetCustomerTelebetReservation_TelebetRp GetCustomerTelebetReservation_Telebet(GetCustomerTelebetReservation_TelebetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerTelebetTran_Telebet")]
+        GetCustomerTelebetTran_TelebetRp GetCustomerTelebetTran_Telebet(GetCustomerTelebetTran_TelebetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerTelebetBuyChipLog")]
+        GetCustomerTelebetBuyChipLogRp GetCustomerTelebetBuyChipLog(RollsMary.Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetChkDuplicateCustomer")]
+        GetChkDuplicateCustomerRp GetChkDuplicateCustomer(GetChkDuplicateCustomerRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCheckAllCustomer")]
+        GetCheckAllCustomerRp GetCheckAllCustomer(GetCheckAllCustomerRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUsrSMSGroupSet_Telb")]
+        GetUsrSMSGroupSet_TelbRp GetUsrSMSGroupSet_Telb(GetUsrSMS_TelbRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUsrSMSTel_ByUser_Telb")]
+        GetUsrSMSTel_ByUser_TelbRp GetUsrSMSTel_ByUser_Telb(GetUsrSMS_TelbRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelbCustCredit")]
+        GetTelbCustCreditRp GetTelbCustCredit(GetTelbCustCreditRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCustomer")]
+        ResponseModels.SetBaseRp SetCustomer(SetCustomerRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerChipTranByCustRid")]
+        GetCustomerChipTranByCustRidRp GetCustomerChipTranByCustRid(GetCustomerChipTranByCustRidRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerChipTranByType")]
+        GetCustomerChipTranByTypeRp GetCustomerChipTranByType(GetCustomerChipTranByTypeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerChipTranByRowID_Telebet")]
+        GetCustomerChipTranByRowID_TelebetRp GetCustomerChipTranByRowID_Telebet(RollsMary.Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerChipTranReturn")]
+        GetCustomerChipTranReturnRp GetCustomerChipTranReturn(GetCustomerChipTranReturnRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/UpdateTelbStatus")]
+        UpdateTelbStatusRp UpdateTelbStatus(UpdateTelbStatusRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/LockCustomerTelebetRequest")]
+        LockCustomerTelebetRequestRp LockCustomerTelebetRequest(LockCustomerTelebetRequestRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CallFundInReadyFastStart")]
+        CallFundInReadyFastStartRp CallFundInReadyFastStart(CallFundInReadyFastStartRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CallPreFundInFastStart")]
+        CallPreFundInFastStartRp CallPreFundInFastStart(CallPreFundInFastStartRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCustomerChipTran")]
+        ResponseModels.SetBaseRp SetCustomerChipTran(SetCustomerChipTranRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerChipTranCurrAmtByCustRid_Telebet")]
+        GetCustomerChipTranCurrAmtByCustRid_TelebetRp GetCustomerChipTranCurrAmtByCustRid_Telebet(GetCustomerChipTranCurrAmtByCustRid_TelebetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerChipsByCage")]
+        GetCustomerChipsByCageRp GetCustomerChipsByCage(GetCustomerChipsByCageRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCustomerChipMovementCentre")]
+        SetCustomerChipMovementCentreRp SetCustomerChipMovementCentre(SetCustomerChipMovementCentreRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranLst_Telebet")]
+        GetTelebetTranLst_TelebetRp GetTelebetTranLst_Telebet(GetTelebetTranLst_TelebetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranDtlLst_Telebet")]
+        GetTelebetTranDtlLst_TelebetRp GetTelebetTranDtlLst_Telebet(GetTelebetTranLst_TelebetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetTranDtlLst_ByRowID")]
+        GetTelebetTranDtlLst_ByRowIDRp GetTelebetTranDtlLst_ByRowID(GetTelebetTranDtlLst_ByRowIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CallPreFundInComplete")]
+        SCMv2APIRespModel CallPreFundInComplete(CallPreFundInCompleteRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTelebetExchange")]
+        SetTelebetExchangeRp SetTelebetExchange(SetTelebetExchangeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CallPreFundInUpdate")]
+        SCMv2APIRespModel CallPreFundInUpdate(long pTelebetTranDtlRowID, decimal pAmount);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBPlayComm")]
+        GetBPlayCommRp GetBPlayComm(GetBPlayCommRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTelebetFundOut")]
+        SetTelebetFundOutRp SetTelebetFundOut(SetTelebetFundOutRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/PreFundOutComplete")]
+        SCMv2APIRespModel PreFundOutComplete(PreFundOutCompleteRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEasyBetGameHistBySessionID")]
+        GetEasyBetGameHistBySessionIDRp GetEasyBetGameHistBySessionID(GetEasyBetGameHistBySessionIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetEasyBetGameRollingHistBySessionID")]
+        GetEasyBetGameRollingHistBySessionIDRp GetEasyBetGameRollingHistBySessionID(GetEasyBetGameRollingHistBySessionIDRt pRt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetAgentWalletTranList")]
+        GetTelebetAgentWalletTranListRp GetTelebetAgentWalletTranList(GetTelebetAgentWalletTranListRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetAgentWalletTranByRowID")]
+        GetTelebetAgentWalletTranByRowIDRp GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessTelebetAgentWalletTran")]
+        SetProcessTelebetAgentWalletTranRp SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetTelebetAgentWalletCashout")]
+        SetTelebetAgentWalletCashoutRp SetTelebetAgentWalletCashout(SetTelebetAgentWalletCashoutRt pRt);
+    }
+}

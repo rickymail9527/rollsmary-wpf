@@ -1,0 +1,405 @@
+﻿using AcsFabric.Data.Helper;
+using RollsMary.Data.Infos.SMS;
+using RollsMary.Data.RequestModels.SMS;
+using Newtonsoft.Json;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
+using RollsMary.WebAPI.SUN.Models;
+using RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Web.Http;
+using System.Web.Http.Results;
+using System.Xml.Linq;
+using RollsMary.Share.Models;
+using System.Transactions;
+
+namespace RollsMary.WebAPI.SUN.Controllers.V1 {
+    public class ApiSUNVIPController : ApiController {
+        //write db
+        public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
+        //readonly db
+        public string __cs_API = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
+
+        [HttpPost]
+        public string GetVersion() {
+            return "V1";
+        }
+
+
+        // 1.1 GetTipsOptionList 一個option list 的API for 水錢系統
+        [HttpPost]
+        public JsonResult<GetTipsOptionListRp> GetTipsOptionList() {
+            GetTipsOptionListRp _rp = new GetTipsOptionListRp();
+            try {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    List<SUNVIP_GetTipsOptionLstResult> _result = _dc.SUNVIP_GetTipsOptionLst().ToList();
+                    if (_result != null) {
+                        _rp.wLst_currency = new List<GetTipsOptionLstDataModel>();
+                        _rp.wLst_paymentMethod = new List<GetTipsOptionLstDataModel>();
+                        _rp.wLst_region = new List<GetTipsOptionLstDataModel>();
+
+                        foreach (Option currency in VIPCurrencyLst.Options) {
+                            _rp.wLst_currency.Add(new GetTipsOptionLstDataModel {
+                                wCode = currency.Title,
+                                wName = currency.wDescr,
+                                wSorting = Convert.ToInt32(currency.KeyID)
+                            });
+                        }
+
+                        _rp.wLst_paymentMethod.AddRange(_result.Where(item => item.wType == "PAYMENTMETHOD").Select(item => item.CastWithPropertyNames<GetTipsOptionLstDataModel>()));
+                        _rp.wLst_region.AddRange(_result.Where(item => item.wType == "REGION").Select(item => item.CastWithPropertyNames<GetTipsOptionLstDataModel>()));
+
+                    }
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        //1.2 SetTipsTran 建立/修改水錢單記錄
+        [HttpPost]
+        public JsonResult<SetTipsTranRecordRp> SetTipsTran([FromBody]SetTipsTranRecordRt pRt) {
+            SetTipsTranRecordRp _rp = new SetTipsTranRecordRp();
+            if (pRt == null) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = "No Data";
+                return Json(_rp);
+            }
+
+            _rp.wResult = new ResultDataModel();
+
+            int? errorCode = 0;
+            string errorMsg = "";
+
+            SetTipsTranResult _rtn_TipsTran = null;
+            SetTipsTranDtlResult _rtn_TipsTranDtl = null;
+            XElement pXML = null;
+            string _pXMLStr = "";
+            char InsertUpdate_Mode = 'I';
+
+            List<GetTipsTranResult> TipsTranLst = new List<GetTipsTranResult>();
+            GetTipsTranResult TipsTran = new GetTipsTranResult() {
+                RowID = 0,
+                wRegion = pRt.pLocation,
+                wCompNo = 0, //no use empty
+                wCageCodeIn = "", //no use empty
+                wDate = DateTime.Now,
+                wShift = ' ', //no use empty
+                wCurDateTime = DateTime.Now,
+                wCrtBy = pRt.pManagerUsrId,
+                wCurrCode_Org = pRt.pCurrencyCode,
+                wAmount_Org = pRt.pAmount,
+                wPayMethod = pRt.pPaymentMethod,
+                wRemark_Org = pRt.pManagerRemark,
+                wRefNo = string.Empty,
+                wCurrCode = string.Empty,
+                wAmount = 0,
+                wRemark = string.Empty,
+                wTranDateTime = null,
+                wTranBy = null,
+                wUpdBy = pRt.pUpdUsrId,
+                wUpdDt = DateTime.Now,
+                wStatus = pRt.pStatus
+
+            };
+
+            //agentList
+            List<GetTipsTranDtlResult> AgentList = new List<GetTipsTranDtlResult>();
+            foreach (AgentLstDataModel AgentCodeIn in pRt.pAgentList) {
+                GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
+                    RowID = 0,
+                    // wTipsTranRowID = pRt.pRowID,
+                    wType = "AGENT",
+                    wAgentCodeIn = AgentCodeIn.wAgentCodeIn.ToString(),
+                };
+                AgentList.Add(TipsTranDtl);
+            }
+
+            //Staff List
+            List<GetTipsTranDtlResult> StaffList = new List<GetTipsTranDtlResult>();
+            foreach (StaffLstDataModel StaffAgentCodeIn in pRt.pStaffList) {
+                GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
+                    RowID = 0,
+                    // wTipsTranRowID = pRt.pRowID,
+                    wType = "STAFF",
+                    wUsrRID = StaffAgentCodeIn.wUsrID
+                };
+                StaffList.Add(TipsTranDtl);
+            }
+
+
+            try {
+
+                //using (var trans = new TransactionScope(
+                //         TransactionScopeOption.Required,
+                //         new TransactionOptions {
+                //             IsolationLevel = IsolationLevel.ReadCommitted
+                //         },
+                //         EnterpriseServicesInteropOption.Automatic)) {
+                using (TransactionScope trans = new TransactionScope()) {
+
+                    using (var _dc = new SUNVIPDataContext(__cs_API)) {
+
+
+                        if (pRt.pRowID != null) {
+                            //update
+                            InsertUpdate_Mode = 'U';
+
+                            //Update TipsTran table
+                            TipsTran.RowID = pRt.pRowID.GetValueOrDefault();
+                            TipsTranLst.Add(TipsTran);
+                            _pXMLStr = Transform.ToXML(TipsTranLst).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _rtn_TipsTran = _dc.SetTipsTran(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                            if (errorCode != 0) throw new Exception(errorMsg);
+
+                            //Update TipsTranDtl table -  Agent
+                            foreach (GetTipsTranDtlResult agent in AgentList) {
+                                agent.wTipsTranRowID = pRt.pRowID;
+                            }
+                            _pXMLStr = Transform.ToXML(AgentList).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                            if (errorCode != 0) throw new Exception(errorMsg);
+
+
+                            //Update TipsTranDtl table -  Staff
+                            foreach (GetTipsTranDtlResult staff in StaffList) {
+                                staff.wTipsTranRowID = pRt.pRowID;
+                            }
+                            _pXMLStr = Transform.ToXML(StaffList).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                            if (errorCode != 0) throw new Exception(errorMsg);
+
+
+                            _rp.wResult.wRowid = _rtn_TipsTran.RowID.GetValueOrDefault();
+                            trans.Complete();
+
+                        } else {
+                            //insert
+                            InsertUpdate_Mode = 'I';
+
+                            //insert TipsTran table
+                            TipsTranLst.Add(TipsTran);
+                            _pXMLStr = Transform.ToXML(TipsTranLst).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _rtn_TipsTran = _dc.SetTipsTran(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                            if (errorCode != 0) throw new Exception(errorMsg);
+
+                            //agentList
+                            foreach (GetTipsTranDtlResult agent in AgentList) {
+                                agent.wTipsTranRowID = _rtn_TipsTran.RowID;
+                            }
+                            _pXMLStr = Transform.ToXML(AgentList).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                            if (errorCode != 0) throw new Exception(errorMsg);
+
+                            //Staff List
+                            foreach (GetTipsTranDtlResult agent in AgentList) {
+                                agent.wTipsTranRowID = _rtn_TipsTran.RowID;
+                            }
+                            _pXMLStr = Transform.ToXML(StaffList).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _rtn_TipsTranDtl = _dc.SetTipsTranDtl(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                            if (errorCode != 0) throw new Exception(errorMsg);
+
+                            _rp.wResult.wRowid = _rtn_TipsTran.RowID.GetValueOrDefault();
+                            trans.Complete();
+                        }
+                    }
+                    _rp.wCode = 0;
+                    _rp.wSuccess = true;
+                    _rp.wMessage = "";
+                }
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+
+
+        //1.3 SetTipsTran_AfterDeposit 針對水錢單記錄做更新存錢記錄
+        [HttpPost]
+        public JsonResult<SetTipsTran_AfterDepositRp> SetTipsTran_AfterDeposit([FromBody]SetTipsTran_AfterDepositRt pRt) {
+            SetTipsTran_AfterDepositRp _rp = new SetTipsTran_AfterDepositRp();
+            _rp.wResult = new ResultDataModel();
+
+            if(pRt.pRowID == null) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = "Row ID cannot be null";
+                return Json(_rp);
+            }
+
+            int? errorCode = 0;
+            string errorMsg = "";
+
+            XElement pXML = null;
+            string _pXMLStr = "";
+            SetTipsTranResult _TipsTranResult;
+            try {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+
+                    GetTipsTranResult _Orgdata = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'O').FirstOrDefault();
+                    if(_Orgdata == null) {
+                        _rp.wCode = 999;
+                        _rp.wSuccess = false;
+                        _rp.wMessage = "Row ID not found";
+                        return Json(_rp);
+                    }
+                    //update original data 
+                    _Orgdata.RowID = pRt.pRowID.GetValueOrDefault();
+                    _Orgdata.wRefNo = pRt.pRefInvoiceNo;
+                    _Orgdata.wCurrCode = pRt.pRefCurrencyCode;
+                    _Orgdata.wAmount = pRt.pRefAmount;
+                    _Orgdata.wRemark = pRt.pDepositorRemark;
+                    _Orgdata.wTranDateTime = DateTime.Now;
+                    _Orgdata.wTranBy = pRt.pDepositorUsrId;
+                    _Orgdata.wUpdBy = pRt.pUpdUsrId;
+                    _Orgdata.wUpdDt = DateTime.Now;
+                    _Orgdata.wStatus = pRt.pStatus;
+
+
+                    List<GetTipsTranResult> TipsTranLst = new List<GetTipsTranResult>();
+                    TipsTranLst.Add(_Orgdata);
+
+                    _pXMLStr = Transform.ToXML(TipsTranLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _TipsTranResult = _dc.SetTipsTran(pXML, 'U', ref errorCode, ref errorMsg).FirstOrDefault();
+                    if (errorCode != 0) throw new Exception(errorMsg);
+                    _rp.wResult.wRowid = _TipsTranResult.RowID.GetValueOrDefault();
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+
+        }
+
+        //1.4 GetTipsTranFilter (By User get 相關水錢單記錄)
+        [HttpPost]
+        public JsonResult<GetTipsTranFilterRp> GetTipsTranFilter([FromBody]GetTipsTranFilterRt pRt) {
+            GetTipsTranFilterRp _rp = new GetTipsTranFilterRp();
+            _rp.wResult = new List<GetTipsTranFilterDataModel>();
+
+            if (pRt.pUsrID == null || pRt.pFromDate == null || pRt.pToDate == null) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = "usrId/fromDate/toDate cannnot be null";
+                return Json(_rp);
+            }
+
+
+            int? errorCode = 0;
+            string errorMsg = "";
+
+            XElement pXML = null;
+            string _pXMLStr = "";
+
+            try {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+
+                    List<GetTipsTranFilterResult> TipsTranFilter_result = _dc.GetTipsTranFilter(pRt.pUsrID, pRt.pFromDate, pRt.pToDate, pRt.pStatus).ToList();
+                    
+                    foreach (GetTipsTranFilterResult tipsTranFilter in TipsTranFilter_result) {
+
+                        List<AgentLstFilterDataModel> AgentDataList = new List<AgentLstFilterDataModel>();
+                        List<UsrLstFilterDataModel> usrDataList = new List<UsrLstFilterDataModel>();
+
+                        if (tipsTranFilter.wAgentLst != null) {
+                            List<string> AgentLst = tipsTranFilter.wAgentLst.Split(',').ToList();
+                            foreach (string AgentCodeIn in AgentLst) {
+                                GetAgent_ByKeyResult AgentData = _dc.GetAgent_ByKey(AgentCodeIn).FirstOrDefault();
+                                if (AgentData != null) {
+                                    AgentLstFilterDataModel AgentDataConvert = new AgentLstFilterDataModel() {
+                                        pAgentCodeIn = AgentData.wAgentCodeIn,
+                                        pAgentCodeDisplay = AgentData.wCName,
+                                        pName = AgentData.wNickName
+                                    };
+                                    AgentDataList.Add(AgentDataConvert);
+                                }
+                            }
+                        }
+                        if (tipsTranFilter.wUserLst != null) {
+                            List<string> UsrLst = tipsTranFilter.wUserLst.Split(',').ToList();
+                            foreach (string UsrRowID in UsrLst) {
+                                GetUsr_ByRowIDResult UsrData = _dc.GetUsr_ByRowID(long.Parse(UsrRowID)).FirstOrDefault();
+                                if (UsrData != null) {
+                                    UsrLstFilterDataModel UsrDataConvert = new UsrLstFilterDataModel() {
+                                        pUsrID = UsrData.RowID,
+                                        pUsrCName = UsrData.wCName,
+                                        pUsrEName = UsrData.wName
+                                    };
+                                }
+                            }
+                        }
+
+                        GetTipsTranFilterDataModel data = new GetTipsTranFilterDataModel() {
+                            wRowid = tipsTranFilter.RowID,
+                            wLocation = tipsTranFilter.wRegion,
+                            wLocationName = tipsTranFilter.wRegionTitle,
+                            pAgentList = AgentDataList,
+                            pStaffList = usrDataList,
+                            pCurrencyCode = tipsTranFilter.wCurrCode,
+                            pAmount = tipsTranFilter.wAmount,
+                            pPaymentMethod = tipsTranFilter.wPaymentMethod,
+                            pManagerRemark = tipsTranFilter.wRemark_Org,
+                            pManagerUsrId = tipsTranFilter.wCrtBy,
+                            pManagerCName = tipsTranFilter.wCrtByCName,
+                            pManagerEName = tipsTranFilter.wCrtByName,
+                            pRefInvoiceNo = tipsTranFilter.wRefNo,
+                            pDepositorRemark = tipsTranFilter.wRemark,
+                            pDepsitorUsrID = tipsTranFilter.wTranBy.GetValueOrDefault(),
+                            pDepsitorEName = tipsTranFilter.wTranByName,
+                            pDepsitorCName = tipsTranFilter.wTranByCName,
+                            pCreateDatetime = tipsTranFilter.wCurDateTime,
+                            pUpdateDatetime = tipsTranFilter.wUpdDt,
+                            pUpdUsrId = tipsTranFilter.wUpdBy,
+                            pStatus = tipsTranFilter.wStatus
+                        };
+
+                        _rp.wResult.Add(data);
+                    }
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+
+        }
+
+
+    }
+
+}
