@@ -4,8 +4,8 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Wcf.ResponseModels.Master {
     [DataContract]
-    public class GetServiceCounterRp : BaseListRp {
+    public class SetCompanyGPSRp : BaseListRp {
         [DataMember]
-        public List<GetServiceCounterResult> wLst { get; set; }
+        public List<SetCompanyGPSResult> wLst { get; set; }
     }
 }

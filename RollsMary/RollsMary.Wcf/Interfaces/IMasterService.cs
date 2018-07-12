@@ -506,17 +506,12 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounterGPSLst")]
-        GetServiceCounterGPSLstRp GetServiceCounterGPSLst(GetServiceCounterGPSLstRt pRt);
+        GetCompanyGPSLstRp GetCompanyGPSLst(GetCompanyGPSLstRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetServiceCounterGPS")]
-        SetServiceCounterGPSRp SetServiceCounterGPS(SetServiceCounterGPSRt pRt, Share.Global.Constants.ActionType type);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetServiceCounter")]
-        GetServiceCounterRp GetServiceCounter(GetServiceCounterRt pRt, string pLangCd);
+        SetCompanyGPSRp SetCompanyGPS(SetCompanyGPSRt pRt, Share.Global.Constants.ActionType type);
 
     }
 }

@@ -5,10 +5,10 @@ using System.Linq;
 using WpfControls.Editors;
 
 namespace RollsMary.Master.Provider {
-    public sealed class ServiceCounterProvider : ISuggestionProvider {
+    public sealed class CompanyLstProvider : ISuggestionProvider {
         public IEnumerable<Option> ItemsSource { get; }
 
-        public ServiceCounterProvider(IEnumerable<Option> lst) {
+        public CompanyLstProvider(IEnumerable<Option> lst) {
             this.ItemsSource = lst;
         }
 

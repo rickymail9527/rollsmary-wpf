@@ -4003,6 +4003,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 該場館已存在相同坐標記錄.
+        /// </summary>
+        public static string global_msgCompanyGPSRecordExist {
+            get {
+                return ResourceManager.GetString("global_msgCompanyGPSRecordExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不能修改其他公司.
         /// </summary>
         public static string global_msgCompanyNotMatch {
@@ -5835,15 +5844,6 @@ namespace RollsMary.Share.Resources {
         public static string global_msgSelectedMaster {
             get {
                 return ResourceManager.GetString("global_msgSelectedMaster", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 該場館已存在相同坐標記錄.
-        /// </summary>
-        public static string global_msgServiceCounterGPSRecordExist {
-            get {
-                return ResourceManager.GetString("global_msgServiceCounterGPSRecordExist", resourceCulture);
             }
         }
         
@@ -11410,6 +11410,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請先保存修改的記錄.
+        /// </summary>
+        public static string msg_saveCompanyGPSRecordFirst {
+            get {
+                return ResourceManager.GetString("msg_saveCompanyGPSRecordFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請先儲存訂務內容.
         /// </summary>
         public static string msg_saveFerryBookingFirst {
@@ -11478,15 +11487,6 @@ namespace RollsMary.Share.Resources {
         public static string msg_saveServiceCounterFirst {
             get {
                 return ResourceManager.GetString("msg_saveServiceCounterFirst", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 請先保存修改的記錄.
-        /// </summary>
-        public static string msg_saveServiceCounterGPSRecordFirst {
-            get {
-                return ResourceManager.GetString("msg_saveServiceCounterGPSRecordFirst", resourceCulture);
             }
         }
         
@@ -18169,6 +18169,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 全部場館.
+        /// </summary>
+        public static string txtAllCompanyTitle {
+            get {
+                return ResourceManager.GetString("txtAllCompanyTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 總客戶.
         /// </summary>
         public static string txtAllCountHead {
@@ -18273,15 +18282,6 @@ namespace RollsMary.Share.Resources {
         public static string txtAllRegionTitle {
             get {
                 return ResourceManager.GetString("txtAllRegionTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 全部場館.
-        /// </summary>
-        public static string txtAllServiceCounterTitle {
-            get {
-                return ResourceManager.GetString("txtAllServiceCounterTitle", resourceCulture);
             }
         }
         
@@ -22830,6 +22830,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCompanyDtl {
             get {
                 return ResourceManager.GetString("txtCompanyDtl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 場館列表.
+        /// </summary>
+        public static string txtCompanyGPSLst {
+            get {
+                return ResourceManager.GetString("txtCompanyGPSLst", resourceCulture);
             }
         }
         
@@ -47310,15 +47319,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 場館列表.
-        /// </summary>
-        public static string txtServiceCounterGPSLst {
-            get {
-                return ResourceManager.GetString("txtServiceCounterGPSLst", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 服務部.
         /// </summary>
         public static string txtServiceDpt {
@@ -58148,6 +58148,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 場館定位.
+        /// </summary>
+        public static string typeCOMPANYGPS_Core {
+            get {
+                return ResourceManager.GetString("typeCOMPANYGPS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 公司管理.
         /// </summary>
         public static string typeCOMPANYLST_Core {
@@ -65497,15 +65506,6 @@ namespace RollsMary.Share.Resources {
         public static string typeSERVICECOUNTERDTL_Core1 {
             get {
                 return ResourceManager.GetString("typeSERVICECOUNTERDTL_Core1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 場館定位.
-        /// </summary>
-        public static string typeSERVICECOUNTERGPS_Core {
-            get {
-                return ResourceManager.GetString("typeSERVICECOUNTERGPS_Core", resourceCulture);
             }
         }
         

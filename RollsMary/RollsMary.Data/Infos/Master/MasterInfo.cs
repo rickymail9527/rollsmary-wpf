@@ -1903,13 +1903,13 @@ namespace RollsMary.Data.Infos.Master {
         }
 
         #region crm 場館GPS
-        public List<GetServiceCounterGPSLstResult> GetServiceCounterGPSLst(GetServiceCounterGPSLstRt pRt, ref string pMsg) {
-            var _rtn = new List<GetServiceCounterGPSLstResult>();
+        public List<GetCompanyGPSLstResult> GetCompanyGPSLst(GetCompanyGPSLstRt pRt, ref string pMsg) {
+            var _rtn = new List<GetCompanyGPSLstResult>();
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-                    _rtn = _dc.GetServiceCounterGPSLst(pRt.pServiceCounterRid, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtn = _dc.GetCompanyGPSLst(pRt.pCompanyRid, pRt.bPageSize, pRt.bPageNum).ToList();
                     pMsg = "OK";
                 }
             } catch (System.Exception _ex) {
@@ -1920,15 +1920,15 @@ namespace RollsMary.Data.Infos.Master {
             return _rtn;
         }
 
-        public List<SetServiceCounterGPSResult> SetServiceCounterGPS(SetServiceCounterGPSRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetServiceCounterGPSResult> _rtnLst = null;
+        public List<SetCompanyGPSResult> SetCompanyGPS(SetCompanyGPSRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
+            List<SetCompanyGPSResult> _rtnLst = null;
             try {
                 using (MasterDataContext _dc = new MasterDataContext(crmconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<SetServiceCounterGPSResult>(pRt.pLst).InnerXml;
+                    string _pXMLStr = Transform.ToXML<SetCompanyGPSResult>(pRt.pLst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetServiceCounterGPS(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg).ToList();
+                    _rtnLst = _dc.SetCompanyGPS(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg).ToList();
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -1936,25 +1936,11 @@ namespace RollsMary.Data.Infos.Master {
                 return _rtnLst;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetServiceCounterGPS", _ex);
+                AcsUtils.WriteEvtLog("SetCompanyGPS", _ex);
                 throw new Exception(_ex.Message);
             }
         }
-        public List<GetServiceCounterResult> GetServiceCounter(GetServiceCounterRt pRt, string pLangCd, ref string pMsg) {
-            List<GetServiceCounterResult> _rtnList = null;
-            try {
-                using (MasterDataContext _dc = new MasterDataContext(crmconnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetServiceCounter(pRt.pDefaultHotelCode, pRt.pRegion, pRt.pName, pRt.pStatus, pLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
-                }
-                pMsg = "OK";
-                return _rtnList;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetServiceCounter", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+
         #endregion
 
 

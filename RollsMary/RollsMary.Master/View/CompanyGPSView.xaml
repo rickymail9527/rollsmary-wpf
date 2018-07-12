@@ -1,5 +1,5 @@
 ﻿<local:BaseCore
-    x:Class="RollsMary.Master.View.ServiceCounterGPSView"
+    x:Class="RollsMary.Master.View.CompanyGPSView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
@@ -22,10 +22,10 @@
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
-        <CollectionViewSource x:Key="ServiceCounterGPSLstDataSource" Source="{Binding ServiceCounterGPSLstData, Mode=TwoWay, IsAsync=True}">
+        <CollectionViewSource x:Key="CompanyGPSLstDataSource" Source="{Binding CompanyGPSLstData, Mode=TwoWay, IsAsync=True}">
             <CollectionViewSource.GroupDescriptions>
                 <!--  分组描述  -->
-                <PropertyGroupDescription PropertyName="wServiceCounterRid" />
+                <PropertyGroupDescription PropertyName="wCompanyRid" />
             </CollectionViewSource.GroupDescriptions>
         </CollectionViewSource>
 
@@ -84,8 +84,8 @@
                                 <i:Interaction.Triggers>
                                     <i:EventTrigger EventName="Click">
                                         <i:CallMethodAction
-                                            MethodName="ShowServiceCounterMap"
-                                            Parameter="{Binding Items[0].wServiceCounterRid}"
+                                            MethodName="ShowCompanyMap"
+                                            Parameter="{Binding Items[0].wCompanyRid}"
                                             TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
                                     </i:EventTrigger>
                                 </i:Interaction.Triggers>
@@ -99,27 +99,7 @@
 
         <DataTemplate x:Key="OptionDataTemplate">
             <TextBlock>
-                <Run Text="{Binding Key, Mode=OneTime, IsAsync=True}" /><Run>
-                    <Run.Style>
-                        <Style TargetType="{x:Type Run}">
-                            <Setter Property="Text" Value=" - " />
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding Key}" Value="">
-                                    <Setter Property="Text" Value="{x:Null}" />
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding Key}" Value="{x:Null}">
-                                    <Setter Property="Text" Value="{x:Null}" />
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding Title}" Value="">
-                                    <Setter Property="Text" Value="{x:Null}" />
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding Title}" Value="{x:Null}">
-                                    <Setter Property="Text" Value="{x:Null}" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Run.Style>
-                </Run><Run Text="{Binding Title, Mode=OneTime, IsAsync=True}" />
+                <Run Text="{Binding Title, Mode=OneTime, IsAsync=True}" />
             </TextBlock>
         </DataTemplate>
 
@@ -172,19 +152,19 @@
                             DockPanel.Dock="Right"
                             Orientation="Horizontal">
                             <editors:AutoCompleteTextBox
-                                x:Name="ServiceCounterLst"
+                                x:Name="CompanyLst"
                                 Width="150"
                                 Margin="0,0,10,0"
                                 Background="White"
                                 DisplayMember="Title"
                                 ItemTemplate="{StaticResource OptionDataTemplate}"
-                                Provider="{Binding ServiceCounterProvider, Mode=OneWay}"
-                                SelectedItem="{Binding SelectedServiceCounter, Mode=TwoWay}">
+                                Provider="{Binding CompanyLstProvider, Mode=OneWay}"
+                                SelectedItem="{Binding SelectedCompany, Mode=TwoWay}">
                                 <i:Interaction.Triggers>
                                     <i:EventTrigger EventName="SelectedItemChanged">
                                         <i:CallMethodAction
-                                            MethodName="SelectedServiceCounterChanged"
-                                            Parameter="{Binding ElementName=ServiceCounterLst, Path=Text}"
+                                            MethodName="SelectedCompanyChanged"
+                                            Parameter="{Binding ElementName=CompanyLst, Path=Text}"
                                             TargetObject="{Binding}" />
                                     </i:EventTrigger>
                                 </i:Interaction.Triggers>
@@ -219,7 +199,7 @@
                             FontSize="16"
                             FontWeight="Bold"
                             Foreground="#FF3A3F4B"
-                            Text="{x:Static lang:Lang.txtServiceCounterGPSLst}"
+                            Text="{x:Static lang:Lang.txtCompanyGPSLst}"
                             TextTrimming="CharacterEllipsis" />
                     </DockPanel>
                     <uc:UcPagerView
@@ -231,7 +211,7 @@
                         BorderBrush="{x:Null}"
                         BorderThickness="0"
                         DockPanel.Dock="Top"
-                        ItemsSource="{Binding Source={StaticResource ResourceKey=ServiceCounterGPSLstDataSource}}"
+                        ItemsSource="{Binding Source={StaticResource ResourceKey=CompanyGPSLstDataSource}}"
                         ScrollViewer.HorizontalScrollBarVisibility="Hidden"
                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                         SelectionMode="Extended">
@@ -276,7 +256,7 @@
                                                                 <TextBlock
                                                                     Margin="10,0,0,0"
                                                                     FontWeight="Bold"
-                                                                    Text="{Binding Items[0].wServiceCounterName}" />
+                                                                    Text="{Binding Items[0].wCompanyName}" />
 
                                                             </StackPanel>
                                                         </Expander.Header>

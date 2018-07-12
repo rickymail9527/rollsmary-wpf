@@ -109,7 +109,7 @@
     <Content Include="ExcelTemplate\RptGamblingIOU.xlsx" />
     <Content Include="HTMLPage\css\bootstrap.min.css" />
     <Content Include="HTMLPage\css\style.css" />
-    <Content Include="HTMLPage\SetServiceCounterGPSCoverageMap.html" />
+    <Content Include="HTMLPage\CompanyGPSCoverageMap.html" />
     <Content Include="HTMLPage\SetCompanyCoverageMap.html" />
     <Content Include="Image\RptRove_CheckBox.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked.PNG" />
@@ -743,10 +743,9 @@
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetReturnMCommSetUsrRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetEReturnMCommSetRp.cs" />
-    <Compile Include="ResponseModels\Master\GetServiceCounterGPSLstRp.cs" />
-    <Compile Include="ResponseModels\Master\GetServiceCounterRp.cs" />
+    <Compile Include="ResponseModels\Master\GetCompanyGPSLstRp.cs" />
     <Compile Include="ResponseModels\Master\SetCurrencyRateBatchRp.cs" />
-    <Compile Include="ResponseModels\Master\SetServiceCounterGPSRp.cs" />
+    <Compile Include="ResponseModels\Master\SetCompanyGPSRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHisListRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHis_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentQRCodeRp.cs" />

@@ -1657,13 +1657,13 @@ namespace RollsMary.Wcf.Services {
         }
 
         #region 場館GPS
-        public GetServiceCounterGPSLstRp GetServiceCounterGPSLst(GetServiceCounterGPSLstRt pRt) {
-            GetServiceCounterGPSLstRp _rp = new GetServiceCounterGPSLstRp();
+        public GetCompanyGPSLstRp GetCompanyGPSLst(GetCompanyGPSLstRt pRt) {
+            GetCompanyGPSLstRp _rp = new GetCompanyGPSLstRp();
             string _msg = String.Empty;
 
             try {
                 MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetServiceCounterGPSLst(pRt, ref _msg);
+                _rp.wLst = _info.GetCompanyGPSLst(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
             } catch (Exception _ex) {
@@ -1674,13 +1674,13 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public SetServiceCounterGPSRp SetServiceCounterGPS(SetServiceCounterGPSRt pRt, ActionType type) {
-            SetServiceCounterGPSRp _rp = new SetServiceCounterGPSRp();
+        public SetCompanyGPSRp SetCompanyGPS(SetCompanyGPSRt pRt, ActionType type) {
+            SetCompanyGPSRp _rp = new SetCompanyGPSRp();
             string _msg = String.Empty;
             int? _ErrCode = 0;
             try {
                 MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetServiceCounterGPS(pRt, type, ref _ErrCode, ref _msg);
+                _rp.wLst = _info.SetCompanyGPS(pRt, type, ref _ErrCode, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.ErrCode = _ErrCode;
@@ -1689,23 +1689,6 @@ namespace RollsMary.Wcf.Services {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
-            return _rp;
-        }
-        public GetServiceCounterRp GetServiceCounter(GetServiceCounterRt pRt, string pLangCd) {
-            GetServiceCounterRp _rp = new GetServiceCounterRp();
-            string _msg = String.Empty;
-
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.GetServiceCounter(pRt, pLangCd, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-
             return _rp;
         }
         #endregion

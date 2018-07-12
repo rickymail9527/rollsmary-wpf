@@ -38,10 +38,10 @@ namespace RollsMary.Master.ViewModel {
 
     }
 
-    public class ServiceCounterGPSViewModel : MvvmObserver {
+    public class CompanyGPSViewModel : MvvmObserver {
 
         public CallFromWebBroswer objCallFromWebBroswer = new CallFromWebBroswer();
-        public ServiceCounterGPSViewModel() {
+        public CompanyGPSViewModel() {
             Messenger.Default.Unregister("CallFromWebBroswer");
 
             CallFromWebBroswer.GPSChanged -= OnGPSChanged;
@@ -67,22 +67,22 @@ namespace RollsMary.Master.ViewModel {
             base.Cleanup();
 
             Messenger.Default.Unregister("CallFromWebBroswer");
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<ServiceCounterGPSViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<CompanyGPSViewModel>(TypeKey);
         }
         #endregion
 
         #region PRIVATE VARIABLES
         private MasterRepository _repository = new MasterRepository();
         private WebBrowser __webBrowser;
-        private List<GetServiceCounterGPSLstResult> __serviceCounterGPSLstDataHistory;
-        GetServiceCounterGPSLstResult pRecord;
+        private List<GetCompanyGPSLstResult> __companyGPSLstDataHistory;
+        GetCompanyGPSLstResult pRecord;
         #endregion
 
         #region PROPERTY
-        private ObservableCollection<GetServiceCounterGPSLstResult> __serviceCounterGPSLstData;
-        public ObservableCollection<GetServiceCounterGPSLstResult> ServiceCounterGPSLstData {
-            get { return __serviceCounterGPSLstData; }
-            set { Set(() => ServiceCounterGPSLstData, ref __serviceCounterGPSLstData, value); }
+        private ObservableCollection<GetCompanyGPSLstResult> __companyGPSLstData;
+        public ObservableCollection<GetCompanyGPSLstResult> CompanyGPSLstData {
+            get { return __companyGPSLstData; }
+            set { Set(() => CompanyGPSLstData, ref __companyGPSLstData, value); }
         }
 
         private string __WebAddress;
@@ -97,27 +97,27 @@ namespace RollsMary.Master.ViewModel {
             set { Set(() => IsAdd, ref __isAdd, value); }
         }
 
-        private ObservableCollection<Option> __serviceCounterLst;
-        public ObservableCollection<Option> ServiceCounterLst {
-            get { return __serviceCounterLst; }
+        private ObservableCollection<Option> __companyLst;
+        public ObservableCollection<Option> CompanyLst {
+            get { return __companyLst; }
             private set {
-                if (this.SetValue(ref __serviceCounterLst, value)) {
-                    this.ServiceCounterProvider = new ServiceCounterProvider(value);
+                if (this.SetValue(ref __companyLst, value)) {
+                    this.CompanyLstProvider = new CompanyLstProvider(value);
                 }
             }
         }
 
-        private ServiceCounterProvider __serviceCounterProvider;
-        public ServiceCounterProvider ServiceCounterProvider {
-            get { return __serviceCounterProvider; }
-            private set { this.SetValue(ref __serviceCounterProvider, value); }
+        private CompanyLstProvider __companyLstProvider;
+        public CompanyLstProvider CompanyLstProvider {
+            get { return __companyLstProvider; }
+            private set { this.SetValue(ref __companyLstProvider, value); }
         }
 
-        private Option __selectedServiceCounter;
-        public Option SelectedServiceCounter {
-            get { return __selectedServiceCounter; }
+        private Option __selectedCompany;
+        public Option SelectedCompany {
+            get { return __selectedCompany; }
             set {
-                if (this.SetValue(ref __selectedServiceCounter, value, value != null) && value != null) {
+                if (this.SetValue(ref __selectedCompany, value, value != null) && value != null) {
                     this.UcPagerVM.PageNum = 1;
                     this.LoadData();
                 }
@@ -157,9 +157,9 @@ namespace RollsMary.Master.ViewModel {
         #region OVERRIDE FUNCTIONS
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.SERVICECOUNTERGPS;
-            ModuleTitle = "SERVICECOUNTERGPS";
-            TitleName = Lang.typeSERVICECOUNTERGPS_Core;
+            FunctionCd = ViewModelCode.COMPANYGPS;
+            ModuleTitle = "COMPANYGPS";
+            TitleName = Lang.typeCOMPANYGPS_Core;
 
             base.Set_ViewModel();
         }
@@ -172,7 +172,7 @@ namespace RollsMary.Master.ViewModel {
 
             loadMap();
             LoadData();
-            LoadServiceCounterData();
+            LoadCompanyData();
             base.Preload();
             IsDirty = false;
 
@@ -180,11 +180,11 @@ namespace RollsMary.Master.ViewModel {
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pActionType) {
                 case "UPDATE":
-                    OnSaveServiceCounterData(pParam.bData as GetServiceCounterGPSLstResult);
+                    OnSaveCompanyData(pParam.bData as GetCompanyGPSLstResult);
                     break;
 
                 case "DELETE":
-                    OnDeleteServiceCounterData(pParam.bData as GetServiceCounterGPSLstResult);
+                    OnDeleteCompanyData(pParam.bData as GetCompanyGPSLstResult);
                     break;
             }
         }
@@ -193,23 +193,23 @@ namespace RollsMary.Master.ViewModel {
 
         #region  PRIVATE FUNCTIONS
         private async void LoadData() {
-            GetServiceCounterGPSLstRp _u = await _repository.GetServiceCounterGPSLst(new GetServiceCounterGPSLstRt() {
-                pServiceCounterRid = (this.SelectedServiceCounter?.Title == Lang.txtAllServiceCounterTitle || this.SelectedServiceCounter == null) ? 0 : (long)(this.SelectedServiceCounter.KeyID),
+            GetCompanyGPSLstRp _u = await _repository.GetCompanyGPSLst(new GetCompanyGPSLstRt() {
+                pCompanyRid = (this.SelectedCompany?.Title == Lang.txtAllCompanyTitle || this.SelectedCompany == null) ? 0 : (long)(this.SelectedCompany.KeyID),
                 bPageNum = UcPagerVM.PageNum,
                 bPageSize = UcPagerVM.PageSize
             });
 
             if (_u.msg == "OK") {
-                GetServiceCounterGPSLstResult[] _lst = _u.wLst;
-                ServiceCounterGPSLstData = new ObservableCollection<GetServiceCounterGPSLstResult>(_lst);
-                foreach (var item in ServiceCounterGPSLstData) {
+                GetCompanyGPSLstResult[] _lst = _u.wLst;
+                CompanyGPSLstData = new ObservableCollection<GetCompanyGPSLstResult>(_lst);
+                foreach (var item in CompanyGPSLstData) {
                     if (item.RowID > 0) {
                         item.IsButtonVisible = true;
                     }
                 }
 
-                __serviceCounterGPSLstDataHistory = _lst.Select(x => {
-                    var item = new GetServiceCounterGPSLstResult();
+                __companyGPSLstDataHistory = _lst.Select(x => {
+                    var item = new GetCompanyGPSLstResult();
                     RollsMary.Share.Utils.CopyClassProperties(x, ref item);
                     return item;
                 }).ToList();
@@ -220,17 +220,17 @@ namespace RollsMary.Master.ViewModel {
             }
 
         }
-        private async void LoadServiceCounterData() {
-            GetServiceCounterRp _u = await _repository.GetServiceCounterAsync(new GetServiceCounterRt() { pDefaultHotelCode = "", pRegion = "", pName = "", pStatus = 'A', bIp = LoginInfo.wCurrentIp });
+        private async void LoadCompanyData() {
+            GetCompanyRp _u = await _repository.GetCompany(new GetCompanyRt() { pLocation = null, pCName = null, bPageSize = int.MaxValue, bIp = LoginInfo.wCurrentIp });
             if (_u.msg == "OK") {
-                GetServiceCounterResult[] _lst = _u.wLst;
-                var _scLst = new ObservableCollection<Option> { new Option { Key = string.Empty, KeyID = 0, Title = Lang.txtAllServiceCounterTitle } };
+                GetCompanyResult[] _lst = _u.wLst;
+                var _scLst = new ObservableCollection<Option> { new Option { Key = string.Empty, KeyID = 0, Title = Lang.txtAllCompanyTitle } };
                 if (_u?.wLst?.Length > 0) {
-                    _scLst.AddRange(_u?.wLst?.Select(item => new Option { Key = item.wCode, KeyID = item.RowID, Title = item.wName }).OrderBy(item => item.Key).ThenBy(item => item.Title));
+                    _scLst.AddRange(_u.wLst.Where(obj => obj.wStatus == 'A')?.Select(item => new Option { Key = item.RowID.ToString(), KeyID = item.RowID, Title = item.wCName }).OrderBy(item => item.Key).ThenBy(item => item.Title));
                 }
 
-                this.ServiceCounterLst = _scLst;
-                this.SelectedServiceCounter = this.ServiceCounterLst?.FirstOrDefault();
+                this.CompanyLst = _scLst;
+                this.SelectedCompany = this.CompanyLst?.FirstOrDefault();
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
             }
@@ -245,20 +245,20 @@ namespace RollsMary.Master.ViewModel {
                 sEndPoint = sEndPoint.Substring(0, sEndPoint.Length - 9);
             }
 
-            WebAddress = sEndPoint + @"HTMLPage/SetServiceCounterGPSCoverageMap.html";
+            WebAddress = sEndPoint + @"HTMLPage/CompanyGPSCoverageMap.html";
         }
 
         private void ShowRecordMap(object param) {
 
-            GetServiceCounterGPSLstResult obj = param as GetServiceCounterGPSLstResult;
+            GetCompanyGPSLstResult obj = param as GetCompanyGPSLstResult;
 
-            if (obj != null && ServiceCounterGPSLstData != null) {
-                if (ServiceCounterGPSLstData.FirstOrDefault(item => item.IsEdit == true) != null) {
-                    ShowMessage(DialogType.Caution, Lang.msg_saveServiceCounterGPSRecordFirst);
+            if (obj != null && CompanyGPSLstData != null) {
+                if (CompanyGPSLstData.FirstOrDefault(item => item.IsEdit == true) != null) {
+                    ShowMessage(DialogType.Caution, Lang.msg_saveCompanyGPSRecordFirst);
                     return;
                 }
-                ServiceCounterGPSLstData.Where(item => item.RowID == obj.RowID && item.wServiceCounterRid == obj.wServiceCounterRid)?.Foreach(item => item.IsSelectedServiceCounter = true);
-                ServiceCounterGPSLstData.Where(item => item.RowID != obj.RowID || item.wServiceCounterRid != obj.wServiceCounterRid)?.Foreach(item => item.IsSelectedServiceCounter = false);
+                CompanyGPSLstData.Where(item => item.RowID == obj.RowID && item.wCompanyRid == obj.wCompanyRid)?.Foreach(item => item.IsSelectedServiceCounter = true);
+                CompanyGPSLstData.Where(item => item.RowID != obj.RowID || item.wCompanyRid != obj.wCompanyRid)?.Foreach(item => item.IsSelectedServiceCounter = false);
             }
             if (obj != null && ValidateData(obj)) {
                 string[,] arr = { { obj.wName, obj.wLongitude.ToString(), obj.wLatitude.ToString(), obj.wRadius.ToString() } };
@@ -272,19 +272,19 @@ namespace RollsMary.Master.ViewModel {
 
         }
 
-        private bool ValidateData(GetServiceCounterGPSLstResult record) {
+        private bool ValidateData(GetCompanyGPSLstResult record) {
             if (record != null) {
                 if (string.IsNullOrWhiteSpace(record.wName)) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeSERVICECOUNTERGPS_Core, " " + Lang.wName)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeCOMPANYGPS_Core, " " + Lang.wName)));
                     return false;
                 } else if (!Regex.IsMatch(record.wLongitude.ToString(), @"^\-?[1-9]\d*(?:\.\d+)?$") || record.wLongitude > 180 || record.wLongitude < -180) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.typeSERVICECOUNTERGPS_Core, " " + Lang.wLongitude)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.typeCOMPANYGPS_Core, " " + Lang.wLongitude)));
                     return false;
                 } else if (!Regex.IsMatch(record.wLatitude.ToString(), @"^\-?[1-9]\d*(?:\.\d+)?$") || record.wLatitude > 90 || record.wLatitude < -90) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.typeSERVICECOUNTERGPS_Core, " " + Lang.wLatitude)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.typeCOMPANYGPS_Core, " " + Lang.wLatitude)));
                     return false;
                 } else if (!Regex.IsMatch(record.wRadius.ToString(), @"^\-?[1-9]\d*(?:\.\d+)?$") || record.wRadius <= 0) {
-                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.typeSERVICECOUNTERGPS_Core, " " + Lang.wRadius)));
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.typeCOMPANYGPS_Core, " " + Lang.wRadius)));
                     return false;
                 }
             } else {
@@ -294,14 +294,14 @@ namespace RollsMary.Master.ViewModel {
             return true;
         }
 
-        private void OnSaveServiceCounterData(GetServiceCounterGPSLstResult result) {
+        private void OnSaveCompanyData(GetCompanyGPSLstResult result) {
             try {
-                List<SetServiceCounterGPSResult> list = new List<SetServiceCounterGPSResult>();
+                List<SetCompanyGPSResult> list = new List<SetCompanyGPSResult>();
                 list.Add(
-                    new SetServiceCounterGPSResult {
+                    new SetCompanyGPSResult {
                         RowID = (long)(result.RowID ?? 0),
                         wName = result.wName,
-                        wServiceCounterRid = (long)result.wServiceCounterRid,
+                        wCompanyRid = (long)result.wCompanyRid,
                         wLatitude = (decimal)result.wLatitude,
                         wLongitude = (decimal)result.wLongitude,
                         wRadius = (decimal)result.wRadius,
@@ -313,37 +313,37 @@ namespace RollsMary.Master.ViewModel {
 
                     });
 
-                SetServiceCounterGPSRt rt = new SetServiceCounterGPSRt();
+                SetCompanyGPSRt rt = new SetCompanyGPSRt();
                 var _actionType = (long)(list?.FirstOrDefault().RowID ?? 0) > 0 ? 'U' : 'I';
                 rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = _actionType;
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
 
-                var _rp = _repository.SetServiceCounterGPS(rt, _actionType == 'U' ? ActionType.UPDATE : ActionType.INSERT);
+                var _rp = _repository.SetCompanyGPS(rt, _actionType == 'U' ? ActionType.UPDATE : ActionType.INSERT);
                 if (_rp?.msg == "OK") {
                     LoadData();
                     pRecord.IsEdit = false;
                     IsAdd = false;
                     __webBrowser?.InvokeScript("clearAllCoverage", new object[] { });
-                    ShowMessage(DialogType.Information, string.Format("{0}{1}", Lang.typeSERVICECOUNTERGPS_Core, Lang.Msg_SaveSuccess));
+                    ShowMessage(DialogType.Information, string.Format("{0}{1}", Lang.typeCOMPANYGPS_Core, Lang.Msg_SaveSuccess));
                 } else {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeSERVICECOUNTERGPS_Core, ParamIn.bActionType.ToString(), _rp?.msg));
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeCOMPANYGPS_Core, ParamIn.bActionType.ToString(), _rp?.msg));
                 }
             } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeSERVICECOUNTERGPS_Core, ParamIn.bActionType.ToString(), ex.Message));
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeCOMPANYGPS_Core, ParamIn.bActionType.ToString(), ex.Message));
             } finally {
                 IsBusy = false;
             }
         }
-        private void OnDeleteServiceCounterData(GetServiceCounterGPSLstResult result) {
+        private void OnDeleteCompanyData(GetCompanyGPSLstResult result) {
             try {
-                List<SetServiceCounterGPSResult> list = new List<SetServiceCounterGPSResult>();
+                List<SetCompanyGPSResult> list = new List<SetCompanyGPSResult>();
                 list.Add(
-                    new SetServiceCounterGPSResult {
+                    new SetCompanyGPSResult {
                         RowID = (long)result.RowID,
                         wName = result.wName,
-                        wServiceCounterRid = (long)result.wServiceCounterRid,
+                        wCompanyRid = (long)result.wCompanyRid,
                         wLatitude = (decimal)result.wLatitude,
                         wLongitude = (decimal)result.wLongitude,
                         wRadius = (decimal)result.wRadius,
@@ -355,22 +355,22 @@ namespace RollsMary.Master.ViewModel {
 
                     });
 
-                SetServiceCounterGPSRt rt = new SetServiceCounterGPSRt();
+                SetCompanyGPSRt rt = new SetCompanyGPSRt();
                 rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
 
-                var _rp = _repository.SetServiceCounterGPS(rt, ActionType.DELETE);
+                var _rp = _repository.SetCompanyGPS(rt, ActionType.DELETE);
                 if (_rp?.msg == "OK") {
                     LoadData();
                     __webBrowser?.InvokeScript("clearAllCoverage", new object[] { });
-                    ShowMessage(DialogType.Information, string.Format("{0}{1}", Lang.typeSERVICECOUNTERGPS_Core, Lang.Msg_SaveSuccess));
+                    ShowMessage(DialogType.Information, string.Format("{0}{1}", Lang.typeCOMPANYGPS_Core, Lang.Msg_SaveSuccess));
                 } else {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeSERVICECOUNTERGPS_Core, ParamIn.bActionType.ToString(), _rp?.msg));
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeCOMPANYGPS_Core, ParamIn.bActionType.ToString(), _rp?.msg));
                 }
             } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeSERVICECOUNTERGPS_Core, ParamIn.bActionType.ToString(), ex.Message));
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeCOMPANYGPS_Core, ParamIn.bActionType.ToString(), ex.Message));
             } finally {
                 IsBusy = false;
             }
@@ -397,16 +397,16 @@ namespace RollsMary.Master.ViewModel {
         private void Sort(string propertyName, ListSortDirection direction) {
             if (!string.IsNullOrWhiteSpace(propertyName)) {
                 if (direction == ListSortDirection.Ascending) {
-                    var sortLst = ServiceCounterGPSLstData.Where(item => item.wServiceCounterRid > 0).OrderBy(item => item.wServiceCounterRid).ThenBy(item => item.GetType().GetProperty(propertyName).GetValue(item) as IComparable).ToArray();
+                    var sortLst = CompanyGPSLstData.Where(item => item.wCompanyRid > 0).OrderBy(item => item.wCompanyRid).ThenBy(item => item.GetType().GetProperty(propertyName).GetValue(item) as IComparable).ToArray();
 
-                    this.ServiceCounterGPSLstData.Remove(item => item.wServiceCounterRid > 0);
-                    this.ServiceCounterGPSLstData.AddRange(sortLst);
+                    this.CompanyGPSLstData.Remove(item => item.wCompanyRid > 0);
+                    this.CompanyGPSLstData.AddRange(sortLst);
 
                 } else {
-                    var sortLst = ServiceCounterGPSLstData.Where(item => item.wServiceCounterRid > 0).OrderBy(item => item.wServiceCounterRid).ThenByDescending(item => item.GetType().GetProperty(propertyName).GetValue(item) as IComparable).ToArray();
+                    var sortLst = CompanyGPSLstData.Where(item => item.wCompanyRid > 0).OrderBy(item => item.wCompanyRid).ThenByDescending(item => item.GetType().GetProperty(propertyName).GetValue(item) as IComparable).ToArray();
 
-                    this.ServiceCounterGPSLstData.Remove(item => item.wServiceCounterRid > 0);
-                    this.ServiceCounterGPSLstData.AddRange(sortLst);
+                    this.CompanyGPSLstData.Remove(item => item.wCompanyRid > 0);
+                    this.CompanyGPSLstData.AddRange(sortLst);
 
                 }
             }
@@ -422,30 +422,30 @@ namespace RollsMary.Master.ViewModel {
         public void WebBrowserLoadCompleted() {
             IsBusy = false;
         }
-        public void SelectedServiceCounterChanged(string text) {
-            if (this.SelectedServiceCounter == null) {
-                var hotel = string.IsNullOrWhiteSpace(text) ? null : this.ServiceCounterProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
-                this.SelectedServiceCounter = hotel == null ? this.ServiceCounterProvider?.ItemsSource?.FirstOrDefault() : hotel;
+        public void SelectedCompanyChanged(string text) {
+            if (this.SelectedCompany == null) {
+                var company = string.IsNullOrWhiteSpace(text) ? null : this.CompanyLstProvider?.ItemsSource?.FirstOrDefault(item => $"{item.Key} - {item.Title}" == text || item.Title == text || item.Key == text);
+                this.SelectedCompany = company == null ? this.CompanyLstProvider?.ItemsSource?.FirstOrDefault() : company;
             }
         }
 
-        public void CreateRecord(GetServiceCounterGPSLstResult pRecord) {
+        public void CreateRecord(GetCompanyGPSLstResult pRecord) {
             IsAdd = true;
-            if (ServiceCounterGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true) != null) {
-                ShowMessage(DialogType.Caution, Lang.msg_saveServiceCounterGPSRecordFirst);
+            if (CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true) != null) {
+                ShowMessage(DialogType.Caution, Lang.msg_saveCompanyGPSRecordFirst);
                 return;
             }
 
             if (pRecord != null) {
-                var _record = new GetServiceCounterGPSLstResult() {
+                var _record = new GetCompanyGPSLstResult() {
                     IsEdit = true,
                     IsButtonVisible = true,
-                    wServiceCounterRid = pRecord.wServiceCounterRid,
-                    wServiceCounterName = pRecord.wServiceCounterName,
+                    wCompanyRid = pRecord.wCompanyRid,
+                    wCompanyName = pRecord.wCompanyName,
                     wStatus = 'A'
                 };
 
-                var _exitRecord = this.ServiceCounterGPSLstData.FirstOrDefault(obj => obj.wServiceCounterRid == pRecord.wServiceCounterRid && obj.RowID == null);
+                var _exitRecord = this.CompanyGPSLstData.FirstOrDefault(obj => obj.wCompanyRid == pRecord.wCompanyRid && obj.RowID == null);
                 if (_exitRecord != null) {
                     this.pRecord = pRecord;
                     _exitRecord.IsEdit = true;
@@ -453,41 +453,41 @@ namespace RollsMary.Master.ViewModel {
 
                 } else {
                     this.pRecord = _record;
-                    this.ServiceCounterGPSLstData.Insert(0, _record);
+                    this.CompanyGPSLstData.Insert(0, _record);
                 }
 
             }
         }
 
-        public void EditRecord(GetServiceCounterGPSLstResult pRecord) {
-            if (ServiceCounterGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true) != null) {
-                ShowMessage(DialogType.Caution, Lang.msg_saveServiceCounterGPSRecordFirst);
+        public void EditRecord(GetCompanyGPSLstResult pRecord) {
+            if (CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true) != null) {
+                ShowMessage(DialogType.Caution, Lang.msg_saveCompanyGPSRecordFirst);
                 return;
             }
 
             this.pRecord = pRecord;
-            GetServiceCounterGPSLstResult result = pRecord;
+            GetCompanyGPSLstResult result = pRecord;
             if (ValidateData(result)) {
-                ServiceCounterGPSLstData?.Foreach(obj => obj.IsSelectedServiceCounter = false);
+                CompanyGPSLstData?.Foreach(obj => obj.IsSelectedServiceCounter = false);
                 pRecord.IsEdit = true;
                 __webBrowser?.InvokeScript("changeCircle", new object[] { result.wName, result.wLongitude, result.wLatitude, result.wRadius });
             }
         }
 
-        public void CancelEditRecord(GetServiceCounterGPSLstResult pRecord) {
+        public void CancelEditRecord(GetCompanyGPSLstResult pRecord) {
 
             if (pRecord != null) {
                 // 恢復顯示舊數據
                 IsAdd = false;
 
-                var _exitRecord = this.__serviceCounterGPSLstDataHistory?.FirstOrDefault(item => item.RowID > 0 && item.wServiceCounterRid == pRecord.wServiceCounterRid);
+                var _exitRecord = this.__companyGPSLstDataHistory?.FirstOrDefault(item => item.RowID > 0 && item.wCompanyRid == pRecord.wCompanyRid);
                 if (_exitRecord != null && (pRecord.RowID == null || pRecord.RowID <= 0)) {
-                    this.ServiceCounterGPSLstData.Remove(pRecord);
+                    this.CompanyGPSLstData.Remove(pRecord);
                     __webBrowser?.InvokeScript("clearAllCoverage", new object[] { });
                     return;
                 }
 
-                var historyRecord = this.__serviceCounterGPSLstDataHistory?.FirstOrDefault(item => item.RowID == pRecord.RowID && item.wServiceCounterRid == pRecord.wServiceCounterRid);
+                var historyRecord = this.__companyGPSLstDataHistory?.FirstOrDefault(item => item.RowID == pRecord.RowID && item.wCompanyRid == pRecord.wCompanyRid);
                 if (historyRecord != null) {
                     string oldValue = JsonConvert.SerializeObject(historyRecord);
                     string newValue = JsonConvert.SerializeObject(pRecord);
@@ -505,58 +505,58 @@ namespace RollsMary.Master.ViewModel {
             __webBrowser?.InvokeScript("clearAllCoverage", new object[] { });
         }
 
-        public void SaveRecord(GetServiceCounterGPSLstResult pRecord) {
+        public void SaveRecord(GetCompanyGPSLstResult pRecord) {
 
-            GetServiceCounterGPSLstResult result = pRecord;
+            GetCompanyGPSLstResult result = pRecord;
 
             if (ValidateData(result)) {
                 //判斷是否存在重複的坐標數據
-                if (ServiceCounterGPSLstData?.FirstOrDefault(obj => obj.RowID > 0 && obj.wServiceCounterRid == result.wServiceCounterRid && obj.wRadius == result.wRadius && obj.wLatitude == result.wLatitude && obj.wLongitude == result.wLongitude) != null) {
-                    ShowMessage(DialogType.Caution, Lang.global_msgServiceCounterGPSRecordExist);
+                if (__companyGPSLstDataHistory?.FirstOrDefault(obj => obj.RowID > 0 && obj.wCompanyRid == result.wCompanyRid && obj.wRadius == result.wRadius && obj.wLatitude == result.wLatitude && obj.wLongitude == result.wLongitude) != null) {
+                    ShowMessage(DialogType.Caution, Lang.global_msgCompanyGPSRecordExist);
                     return;
                 }
-                Check_ActionCodeProcess("UPDATE", new ModelBase() { bData = result }, "SERVICECOUNTERGPS");
+                Check_ActionCodeProcess("UPDATE", new ModelBase() { bData = result }, "COMPANYGPS");
             }
         }
 
-        public void DeleteRecord(GetServiceCounterGPSLstResult pRecord) {
+        public void DeleteRecord(GetCompanyGPSLstResult pRecord) {
             try {
-                if (ServiceCounterGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true) != null) {
-                    ShowMessage(DialogType.Caution, Lang.msg_saveServiceCounterGPSRecordFirst);
+                if (CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true) != null) {
+                    ShowMessage(DialogType.Caution, Lang.msg_saveCompanyGPSRecordFirst);
                     return;
                 }
 
-                GetServiceCounterGPSLstResult result = pRecord;
+                GetCompanyGPSLstResult result = pRecord;
 
                 if (ValidateData(result)) {
-                    ServiceCounterGPSLstData?.Foreach(obj => obj.IsSelectedServiceCounter = false);
-                    Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "SERVICECOUNTERGPS");
+                    CompanyGPSLstData?.Foreach(obj => obj.IsSelectedServiceCounter = false);
+                    Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "COMPANYGPS");
                 }
             } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeSERVICECOUNTERGPS_Core, ParamIn.bActionType.ToString(), ex.Message));
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeCOMPANYGPS_Core, ParamIn.bActionType.ToString(), ex.Message));
             } finally {
                 IsBusy = false;
             }
         }
 
-        public void ShowServiceCounterMap(long pServiceCounterRid) {
+        public void ShowCompanyMap(long pCompanyRid) {
             __webBrowser?.InvokeScript("clearAllCoverage", new object[] { });
 
-            if (pServiceCounterRid <= 0)
+            if (pCompanyRid <= 0)
                 return;
             if (IsAdd) {
                 __webBrowser?.InvokeScript("changeCircle", new object[] { "", "113.5609", "22.1910", "500.0000" });
             } else {
-                List<GetServiceCounterGPSLstResult> _result = __serviceCounterGPSLstDataHistory.Where(obj => obj.wServiceCounterRid == pServiceCounterRid && obj.RowID > 0).ToList();
+                List<GetCompanyGPSLstResult> _result = __companyGPSLstDataHistory.Where(obj => obj.wCompanyRid == pCompanyRid && obj.RowID > 0).ToList();
                 if (_result.Count() <= 0) {
                     return;
                 } else {
-                    if (ServiceCounterGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true) != null) {
-                        ShowMessage(DialogType.Caution, Lang.msg_saveServiceCounterGPSRecordFirst);
+                    if (CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true) != null) {
+                        ShowMessage(DialogType.Caution, Lang.msg_saveCompanyGPSRecordFirst);
                         return;
                     }
-                    ServiceCounterGPSLstData.Where(obj => obj.wServiceCounterRid == pServiceCounterRid && obj.RowID > 0)?.Foreach(obj => obj.IsSelectedServiceCounter = true);
-                    ServiceCounterGPSLstData.Where(obj => obj.wServiceCounterRid != pServiceCounterRid)?.Foreach(obj => obj.IsSelectedServiceCounter = false);
+                    CompanyGPSLstData.Where(obj => obj.wCompanyRid == pCompanyRid && obj.RowID > 0)?.Foreach(obj => obj.IsSelectedServiceCounter = true);
+                    CompanyGPSLstData.Where(obj => obj.wCompanyRid != pCompanyRid)?.Foreach(obj => obj.IsSelectedServiceCounter = false);
                     var _count = _result.Count();
                     string[,] arr = new string[_count, 4];
 

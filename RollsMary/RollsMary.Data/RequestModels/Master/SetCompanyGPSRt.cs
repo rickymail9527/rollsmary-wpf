@@ -5,10 +5,10 @@ using System.Runtime.Serialization;
 namespace RollsMary.Data.RequestModels.Master {
 
     [DataContract]
-    public class SetServiceCounterGPSRt : BaseListRt {
+    public class SetCompanyGPSRt : BaseListRt {
 
         [DataMember]
-        public List<SetServiceCounterGPSResult> pLst { get; set; }
+        public List<SetCompanyGPSResult> pLst { get; set; }
 
     }
 }

@@ -1092,33 +1092,22 @@ namespace RollsMary.Master.Service {
         }
 
         #region crm 場館GPS
-        public async Task<GetServiceCounterGPSLstRp> GetServiceCounterGPSLst(GetServiceCounterGPSLstRt pRt) {
-            GetServiceCounterGPSLstRp _rtn = new GetServiceCounterGPSLstRp();
+        public async Task<GetCompanyGPSLstRp> GetCompanyGPSLst(GetCompanyGPSLstRt pRt) {
+            GetCompanyGPSLstRp _rtn = new GetCompanyGPSLstRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = await _client.GetServiceCounterGPSLstAsync(pRt);
+                    _rtn = await _client.GetCompanyGPSLstAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
             }
             return _rtn;
         }
-        public SetServiceCounterGPSRp SetServiceCounterGPS(SetServiceCounterGPSRt pRt, ActionType pType) {
-            SetServiceCounterGPSRp _rtn = new SetServiceCounterGPSRp();
+        public SetCompanyGPSRp SetCompanyGPS(SetCompanyGPSRt pRt, ActionType pType) {
+            SetCompanyGPSRp _rtn = new SetCompanyGPSRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.SetServiceCounterGPS(pRt, pType);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-        public async Task<GetServiceCounterRp> GetServiceCounterAsync(GetServiceCounterRt GetServiceCounterRt) {
-            GetServiceCounterRp _rtn = new GetServiceCounterRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetServiceCounterAsync(GetServiceCounterRt, LoginInfo.wUsrSysLang);
+                    _rtn = _client.SetCompanyGPS(pRt, pType);
                 } catch (Exception ex) {
                     throw ex;
                 }

@@ -57,7 +57,7 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<CompanyDtlCompanyCoverageViewModel>();
 
                 SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
-                SimpleIoc.Default.Register<ServiceCounterGPSViewModel>();
+                SimpleIoc.Default.Register<CompanyGPSViewModel>();
             } else {
                 SimpleIoc.Default.Register<Master.Service.IMasterRepository, Master.Service.MasterRepository>();
                 SimpleIoc.Default.Register<AgentCategoryDtlViewModel>();
@@ -106,7 +106,7 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<CompanyDtlCompanyCoverageViewModel>();
 
                 SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
-                SimpleIoc.Default.Register<ServiceCounterGPSViewModel>();
+                SimpleIoc.Default.Register<CompanyGPSViewModel>();
             }
 
         }
@@ -419,9 +419,9 @@ namespace RollsMary.Master.ViewModel {
             return _vm;
         }
 
-        public static ServiceCounterGPSViewModel ServiceCounterGPS(string pKey) {
-            string _key = Func.Get_RealKey<ServiceCounterGPSViewModel>(pKey);
-            ServiceCounterGPSViewModel _vm = ServiceLocator.Current.GetInstance<ServiceCounterGPSViewModel>(_key);
+        public static CompanyGPSViewModel CompanyGPS(string pKey) {
+            string _key = Func.Get_RealKey<CompanyGPSViewModel>(pKey);
+            CompanyGPSViewModel _vm = ServiceLocator.Current.GetInstance<CompanyGPSViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -469,7 +469,7 @@ namespace RollsMary.Master.ViewModel {
 
             SimpleIoc.Default.Unregister<CompanyDtlCompanyCoverageViewModel>();
             SimpleIoc.Default.Register<CurrencyRateLstBatchViewModel>();
-            SimpleIoc.Default.Unregister<ServiceCounterGPSViewModel>();
+            SimpleIoc.Default.Unregister<CompanyGPSViewModel>();
 
         }
     }

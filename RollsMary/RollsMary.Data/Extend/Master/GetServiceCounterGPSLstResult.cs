@@ -2,7 +2,7 @@
 
 namespace RollsMary.Data.DataContext.MasterContext {
 
-    public partial class GetServiceCounterGPSLstResult {
+    public partial class GetCompanyGPSLstResult {
 
         [DataMember]
         public bool IsEdit { get; set; }

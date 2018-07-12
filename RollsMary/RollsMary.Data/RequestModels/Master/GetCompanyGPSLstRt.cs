@@ -3,10 +3,10 @@
 namespace RollsMary.Data.RequestModels.Master {
 
     [DataContract]
-    public class GetServiceCounterGPSLstRt : BaseListRt {
+    public class GetCompanyGPSLstRt : BaseListRt {
 
         [DataMember]
-        public long pServiceCounterRid { get; set; }
+        public long pCompanyRid { get; set; }
 
     }
 }

@@ -5,30 +5,30 @@ using System.Windows.Controls;
 
 namespace RollsMary.Master.View {
     /// <summary>
-    /// Description for ServiceCounterGPS.
+    /// Description for CompanyGPS.
     /// </summary>
-    public partial class ServiceCounterGPSView : BaseCore {
+    public partial class CompanyGPSView : BaseCore {
 
         /// <summary>
-        /// Initializes a new instance of the ServiceCounterGPS class.
+        /// Initializes a new instance of the CompanyGPS class.
         /// </summary>
-        public ServiceCounterGPSView() {
-            this.DataContext = Master.ViewModel.ViewModelLocator.ServiceCounterGPS(null);
+        public CompanyGPSView() {
+            this.DataContext = Master.ViewModel.ViewModelLocator.CompanyGPS(null);
             InitializeComponent();
         }
 
-        public ServiceCounterGPSView(string pKey = null) {
-            this.DataContext = Master.ViewModel.ViewModelLocator.ServiceCounterGPS(pKey);
+        public CompanyGPSView(string pKey = null) {
+            this.DataContext = Master.ViewModel.ViewModelLocator.CompanyGPS(pKey);
             InitializeComponent();
         }
 
         public override void ResetViewModel() {
             base.ResetViewModel();
-            this.DataContext = ViewModel.ViewModelLocator.ServiceCounterGPS(null);
+            this.DataContext = ViewModel.ViewModelLocator.CompanyGPS(null);
         }
         private void WebBrowser_LoadCompleted(object sender, System.Windows.Navigation.NavigationEventArgs e) {
             WebBrowser browser = sender as WebBrowser;
-            ((ViewModel.ServiceCounterGPSViewModel)browser.DataContext).WebBrowserLoadCompleted();
+            ((ViewModel.CompanyGPSViewModel)browser.DataContext).WebBrowserLoadCompleted();
 
         }
 
@@ -52,7 +52,7 @@ namespace RollsMary.Master.View {
                 string uri = e.NewValue as string;
                 browser.Source = !String.IsNullOrEmpty(uri) ? new Uri(uri) : null;
 
-                browser.ObjectForScripting = ((ViewModel.ServiceCounterGPSViewModel)browser.DataContext).objCallFromWebBroswer;
+                browser.ObjectForScripting = ((ViewModel.CompanyGPSViewModel)browser.DataContext).objCallFromWebBroswer;
             }
         }
 

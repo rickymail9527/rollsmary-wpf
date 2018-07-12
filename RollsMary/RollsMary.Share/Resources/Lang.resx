@@ -27853,10 +27853,10 @@
   <data name="msgCancelDepositError" xml:space="preserve">
     <value>扣數日期 不可早於 確認該筆按金時的日期</value>
   </data>
-  <data name="txtServiceCounterGPSLst" xml:space="preserve">
+  <data name="txtCompanyGPSLst" xml:space="preserve">
     <value>場館列表</value>
   </data>
-  <data name="typeSERVICECOUNTERGPS_Core" xml:space="preserve">
+  <data name="typeCOMPANYGPS_Core" xml:space="preserve">
     <value>場館定位</value>
   </data>
   <data name="typeCOMPANY_REPORT_Core" xml:space="preserve">
@@ -28147,13 +28147,13 @@
   <data name="wTtlChip" xml:space="preserve">
     <value>存卡月結的總額度</value>
   </data>
-  <data name="msg_saveServiceCounterGPSRecordFirst" xml:space="preserve">
+  <data name="msg_saveCompanyGPSRecordFirst" xml:space="preserve">
     <value>請先保存修改的記錄</value>
   </data>
-  <data name="txtAllServiceCounterTitle" xml:space="preserve">
+  <data name="txtAllCompanyTitle" xml:space="preserve">
     <value>全部場館</value>
   </data>
-  <data name="global_msgServiceCounterGPSRecordExist" xml:space="preserve">
+  <data name="global_msgCompanyGPSRecordExist" xml:space="preserve">
     <value>該場館已存在相同坐標記錄</value>
   </data>
 </root>
