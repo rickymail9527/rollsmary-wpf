@@ -49,11 +49,13 @@ namespace RollsMary.Data.Infos.Report {
                 if (_lst != null && _lst.Count > 0) {
                     int _StartRow = 7;
                     foreach (GetRptTelebetAgentWalletRemainAmountResult _item in _lst) {
+
                         _ws.Cells["A" + _StartRow].Value = _item.wAgentCode_Display;
                         _ws.Cells["B" + _StartRow].Value = _item.wAgentCName;
                         _ws.Cells["C" + _StartRow].Value = _item.wCurrCode;
-                        _ws.Cells["D" + _StartRow].Value = _item.wRatio.ToString();
-                        _ws.Cells["E" + _StartRow].Value = _item.wRemainAmount.ToString("0.######");
+                        _ws.Cells["D" + _StartRow].Value = _item.wRatio.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+                        _ws.Cells["E" + _StartRow].Value = _item.wRemainAmount.ToString(ConstantString.STR_AMT_FORMAT);
+                        _ws.Cells["E" + _StartRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
                         _StartRow++;
                     }
                 } else {
