@@ -255,7 +255,11 @@ namespace RollsMary.Data.Infos {
                 case "CHIPSTORE2RPT":
                     string _pSearchType = string.Empty;
                     if (__valCollect["pSearchType"] is string) _pSearchType = __valCollect["pSearchType"].ToString();
-                    if (_pSearchType == "F")
+                    if (_pSearchType == "FI")
+                        _rpt = new ExRptChipStore2F(__valCollect);
+                    else if (_pSearchType == "FY")
+                        _rpt = new ExRptChipStore2F(__valCollect);
+                    else if (_pSearchType == "FF")
                         _rpt = new ExRptChipStore2F(__valCollect);
                     else {
                         _rpt = new ExRptChipStore2(__valCollect);

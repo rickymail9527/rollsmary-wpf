@@ -79,7 +79,12 @@ namespace RollsMary.Data.Infos.Report.Store {
             AddLangDict("txtIOUNo", _info.GetRptTranslatedCode(_langList, pLangCode, "txtIOUNo", Lang.txtIOUNo, _langType));                                     // 借貸單No
             AddLangDict("txtIOUAgentCode", _info.GetRptTranslatedCode(_langList, pLangCode, "txtIOUAgentCode", Lang.txtRptIOUAgentCode, _langType));             // 借貸單代理號碼
             AddLangDict("txtIOUAgentName", _info.GetRptTranslatedCode(_langList, pLangCode, "txtIOUAgentName", Lang.txtRptIOUAgentName, _langType));             // 借貸單代理名稱
-            AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeF", Lang.txtFMSCard));                        // 凍M存卡
+            if (pSearchType == "FI")
+                AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeF", Lang.txtFMSCard_I));                        // 凍M存卡(面數)
+            else if (pSearchType == "FY")
+                AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeF", Lang.txtFMSCard_Y));                        // 凍M存卡(營運)
+            else
+                AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeF", Lang.txtFMSCard_F));                        // 凍M存卡(海外)
             AddLangDict("txtPlace", _info.GetRptTranslatedCode(_langList, pLangCode, "txtPlace", Lang.txtPlace));                        // 場館
             AddLangDict("txt10K", _info.GetRptTranslatedCode(_langList, pLangCode, "txt10K", Lang.global_txtTenk));            // 10K
 

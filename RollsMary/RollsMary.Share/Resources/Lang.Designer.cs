@@ -28913,6 +28913,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 凍M存卡(海外).
+        /// </summary>
+        public static string txtFMSCard_F {
+            get {
+                return ResourceManager.GetString("txtFMSCard_F", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 凍M存卡(面數).
+        /// </summary>
+        public static string txtFMSCard_I {
+            get {
+                return ResourceManager.GetString("txtFMSCard_I", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 凍M存卡(營運).
+        /// </summary>
+        public static string txtFMSCard_Y {
+            get {
+                return ResourceManager.GetString("txtFMSCard_Y", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 跟進部門.
         /// </summary>
         public static string txtFollowByDeptTitle {

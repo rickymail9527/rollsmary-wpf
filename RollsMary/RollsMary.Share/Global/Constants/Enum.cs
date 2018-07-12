@@ -54,9 +54,19 @@ namespace RollsMary.Share.Global.Constants {
         M,
 
         /// <summary>
-        /// Lang.txtFMSCard, 凍M存卡
+        /// Lang.txtFMSCard_I, 面數凍M存卡
         /// </summary>
-        F,
+        FI,
+
+        /// <summary>
+        /// Lang.txtFMSCard_Y, 營運凍M存卡
+        /// </summary>
+        FY,
+
+        /// <summary>
+        /// Lang.txtFMSCard_F, 海外凍M存卡
+        /// </summary>
+        FF,
 
         /// <summary>
         /// Lang.txtHSCard, 股本存卡

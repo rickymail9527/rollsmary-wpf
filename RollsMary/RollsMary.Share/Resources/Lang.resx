@@ -28213,6 +28213,15 @@
   <data name="txtRollTranAmtTenk" xml:space="preserve">
     <value>加彩金額(萬)</value>
   </data>
+  <data name="txtFMSCard_F" xml:space="preserve">
+    <value>凍M存卡(海外)</value>
+  </data>
+  <data name="txtFMSCard_I" xml:space="preserve">
+    <value>凍M存卡(面數)</value>
+  </data>
+  <data name="txtFMSCard_Y" xml:space="preserve">
+    <value>凍M存卡(營運)</value>
+  </data>
   <data name="typeROLLCENTERDTL_Core_INSERT" xml:space="preserve">
     <value>一條龍管理新增</value>
   </data>
