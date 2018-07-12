@@ -5839,6 +5839,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 該場館已存在相同坐標記錄.
+        /// </summary>
+        public static string global_msgServiceCounterGPSRecordExist {
+            get {
+                return ResourceManager.GetString("global_msgServiceCounterGPSRecordExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 截更更新.
         /// </summary>
         public static string global_msgShiftCutMessage {

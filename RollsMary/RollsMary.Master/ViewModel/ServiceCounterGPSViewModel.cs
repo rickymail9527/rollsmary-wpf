@@ -251,9 +251,14 @@ namespace RollsMary.Master.ViewModel {
         private void ShowRecordMap(object param) {
 
             GetServiceCounterGPSLstResult obj = param as GetServiceCounterGPSLstResult;
+
             if (obj != null && ServiceCounterGPSLstData != null) {
-                ServiceCounterGPSLstData.Where(item => item.RowID == obj.RowID&&item.wServiceCounterRid==obj.wServiceCounterRid)?.Foreach(item => item.IsSelectedServiceCounter = true);
-                ServiceCounterGPSLstData.Where(item => item.RowID != obj.RowID|| item.wServiceCounterRid != obj.wServiceCounterRid)?.Foreach(item => item.IsSelectedServiceCounter = false);
+                if (ServiceCounterGPSLstData.FirstOrDefault(item => item.IsEdit == true) != null) {
+                    ShowMessage(DialogType.Caution, Lang.msg_saveServiceCounterGPSRecordFirst);
+                    return;
+                }
+                ServiceCounterGPSLstData.Where(item => item.RowID == obj.RowID && item.wServiceCounterRid == obj.wServiceCounterRid)?.Foreach(item => item.IsSelectedServiceCounter = true);
+                ServiceCounterGPSLstData.Where(item => item.RowID != obj.RowID || item.wServiceCounterRid != obj.wServiceCounterRid)?.Foreach(item => item.IsSelectedServiceCounter = false);
             }
             if (obj != null && ValidateData(obj)) {
                 string[,] arr = { { obj.wName, obj.wLongitude.ToString(), obj.wLatitude.ToString(), obj.wRadius.ToString() } };
@@ -463,6 +468,7 @@ namespace RollsMary.Master.ViewModel {
             this.pRecord = pRecord;
             GetServiceCounterGPSLstResult result = pRecord;
             if (ValidateData(result)) {
+                ServiceCounterGPSLstData?.Foreach(obj => obj.IsSelectedServiceCounter = false);
                 pRecord.IsEdit = true;
                 __webBrowser?.InvokeScript("changeCircle", new object[] { result.wName, result.wLongitude, result.wLatitude, result.wRadius });
             }
@@ -504,6 +510,11 @@ namespace RollsMary.Master.ViewModel {
             GetServiceCounterGPSLstResult result = pRecord;
 
             if (ValidateData(result)) {
+                //判斷是否存在重複的坐標數據
+                if (ServiceCounterGPSLstData?.FirstOrDefault(obj => obj.RowID > 0 && obj.wServiceCounterRid == result.wServiceCounterRid && obj.wRadius == result.wRadius && obj.wLatitude == result.wLatitude && obj.wLongitude == result.wLongitude) != null) {
+                    ShowMessage(DialogType.Caution, Lang.global_msgServiceCounterGPSRecordExist);
+                    return;
+                }
                 Check_ActionCodeProcess("UPDATE", new ModelBase() { bData = result }, "SERVICECOUNTERGPS");
             }
         }
@@ -518,6 +529,7 @@ namespace RollsMary.Master.ViewModel {
                 GetServiceCounterGPSLstResult result = pRecord;
 
                 if (ValidateData(result)) {
+                    ServiceCounterGPSLstData?.Foreach(obj => obj.IsSelectedServiceCounter = false);
                     Check_ActionCodeProcess("DELETE", new ModelBase() { bData = result }, "SERVICECOUNTERGPS");
                 }
             } catch (Exception ex) {
@@ -528,7 +540,6 @@ namespace RollsMary.Master.ViewModel {
         }
 
         public void ShowServiceCounterMap(long pServiceCounterRid) {
-
             __webBrowser?.InvokeScript("clearAllCoverage", new object[] { });
 
             if (pServiceCounterRid <= 0)
@@ -540,6 +551,10 @@ namespace RollsMary.Master.ViewModel {
                 if (_result.Count() <= 0) {
                     return;
                 } else {
+                    if (ServiceCounterGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true) != null) {
+                        ShowMessage(DialogType.Caution, Lang.msg_saveServiceCounterGPSRecordFirst);
+                        return;
+                    }
                     ServiceCounterGPSLstData.Where(obj => obj.wServiceCounterRid == pServiceCounterRid && obj.RowID > 0)?.Foreach(obj => obj.IsSelectedServiceCounter = true);
                     ServiceCounterGPSLstData.Where(obj => obj.wServiceCounterRid != pServiceCounterRid)?.Foreach(obj => obj.IsSelectedServiceCounter = false);
                     var _count = _result.Count();

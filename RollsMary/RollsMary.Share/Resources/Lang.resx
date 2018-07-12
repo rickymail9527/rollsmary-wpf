@@ -28153,4 +28153,7 @@
   <data name="txtAllServiceCounterTitle" xml:space="preserve">
     <value>全部場館</value>
   </data>
+  <data name="global_msgServiceCounterGPSRecordExist" xml:space="preserve">
+    <value>該場館已存在相同坐標記錄</value>
+  </data>
 </root>
