@@ -65441,9 +65441,9 @@ namespace RollsMary.Share.Resources {
         /// <summary>
         ///   Looks up a localized string similar to 好e投結餘點報表.
         /// </summary>
-        public static string typeRTELEBWALLETTRAN_REMAINAMOUtypeRTELEBWALLETTRAN_REMAINAMOUNT_RPT_Report {
+        public static string typeRTELEBWALLETTRAN_REMAINAMOUNT_RPT_Report {
             get {
-                return ResourceManager.GetString("typeRTELEBWALLETTRAN_REMAINAMOUtypeRTELEBWALLETTRAN_REMAINAMOUNT_RPT_Report", resourceCulture);
+                return ResourceManager.GetString("typeRTELEBWALLETTRAN_REMAINAMOUNT_RPT_Report", resourceCulture);
             }
         }
         

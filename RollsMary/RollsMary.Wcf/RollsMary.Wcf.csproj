@@ -372,6 +372,7 @@
     <Content Include="ExcelTemplate\RptOperateTranCustEnquiry.xlsx" />
     <Content Include="ExcelTemplate\ExRptAgentCreditPreset.xlsx" />
     <Content Include="ExcelTemplate\AtRptBPlaySettleItemSet.xlsx" />
+    <Content Include="ExcelTemplate\RptTelebetAgentWalletRemainAmount.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

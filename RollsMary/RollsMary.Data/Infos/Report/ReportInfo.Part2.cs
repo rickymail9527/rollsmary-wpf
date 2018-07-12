@@ -1711,7 +1711,7 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
-		public List<GetRptReturnMCommResult> GetRptReturnMComm(string pYearMth, string pLineGrp, string pRole) {
+        public List<GetRptReturnMCommResult> GetRptReturnMComm(string pYearMth, string pLineGrp, string pRole) {
             List<GetRptReturnMCommResult> _rtnList = new List<GetRptReturnMCommResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
@@ -1848,6 +1848,20 @@ namespace RollsMary.Data.Infos {
                     _return = _db.GetRptEasyBetDailyInfo(pDate, pIncludeMonth, pIncludeAll).ToList();
                 }
                 return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //OP#20213 Feature  [好e投] 結餘點報表
+        public List<GetRptTelebetAgentWalletRemainAmountResult> GetRptTelebetAgentWalletRemainAmount(string pAgentCodeIn, string pCurrCode, decimal? pRatio, string pLineGrp) {
+            try {
+                List<GetRptTelebetAgentWalletRemainAmountResult> _rtnList = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _db.GetRptTelebetAgentWalletRemainAmount(pAgentCodeIn, pCurrCode, pRatio, pLineGrp).ToList();
+                    return _rtnList;
+                }
+
             } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }

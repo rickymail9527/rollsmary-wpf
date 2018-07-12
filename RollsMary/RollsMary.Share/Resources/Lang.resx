@@ -28220,7 +28220,7 @@
   <data name="txtTelbWalletCustFundOut" xml:space="preserve">
     <value>電投戶口錢包(好E投客人退點)</value>
   </data>
-  <data name="typeRTELEBWALLETTRAN_REMAINAMOUtypeRTELEBWALLETTRAN_REMAINAMOUNT_RPT_Report" xml:space="preserve">
+  <data name="typeRTELEBWALLETTRAN_REMAINAMOUNT_RPT_Report" xml:space="preserve">
     <value>好e投結餘點報表</value>
   </data>
 </root>
