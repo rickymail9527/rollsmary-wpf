@@ -1,0 +1,47 @@
+﻿
+
+
+--Data
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wDllName = 'RollsMary.Report.dll' AND wFunctionCd = 'TELEBWALLETTRAN_REMAINAMOUNT_RPT')
+BEGIN
+	INSERT INTO dbo.mFunction ( wFunctionCd,
+							wParentCd,
+							wNamespace,
+							wActionType,
+							wStatus,
+							wDllName,
+							wSort,
+							wChkStaffCard,
+							wChkActionCode,
+							wChkAuthStaffCard,
+							wChkAuthActionCode,
+							wChkIVR,
+							wIsKeepLog,
+							wReqAgentLock,
+							wDesc )
+	VALUES 
+	( 'RTELEBWALLETTRAN_REMAINAMOUNT_RPT', 'ETELEBETRPT', 'RollsMary.Report.View.ReportSummaryView', 'EXPORT', 'A', 'RollsMary.Report.dll', 4, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', NULL ), 
+	( 'RTELEBWALLETTRAN_REMAINAMOUNT_RPT', 'ETELEBETRPT', 'RollsMary.Report.View.ReportSummaryView', 'REPORT', 'A', 'RollsMary.Report.dll', 4, 'N', 'N', 'N', 'N', 'N', 'Y', 'N', NULL )
+END	
+
+--RTELEBWALLETTRAN_REMAINAMOUNT_RPT
+INSERT INTO dbo.mParam ( wFunctionCd,
+                         wParamName,
+                         wLabelName,
+                         wParamType,
+                         wDesc,
+                         wSourceType,
+                         wSource,
+                         wInputValidation,
+                         wIsNull,
+                         wInternalRemark,
+                         wHasAllOption,
+                         wSort )
+VALUES (  'RTELEBWALLETTRAN_REMAINAMOUNT_RPT', 'pAgentCodeIn={0}&pAgentCode={1}', 'txtAgentCode', 'UC_AGENT', N'', 'NULL', 'NULL', 'NULL', 'Y', N'', 'N', 1 ),
+('RTELEBWALLETTRAN_REMAINAMOUNT_RPT', 'pCurrCode={0}', 'wCurrCode', 'COMBOBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.CurrCodeLst', 'NULL', 'Y', N'貨幣', 'N', 2 ),
+('RTELEBWALLETTRAN_REMAINAMOUNT_RPT', 'pRatio={0}', 'txtProportion', 'COMBOBOX', N'', 'APP', 'RollsMary.Report.Helpers.RptOptionLst.TelbWalletTranRatioOptLst', 'NULL', 'Y', N'佔成', 'N', 3 )
+
+
+
+--這個是好E投錢包管理的
+UPDATE dbo.mFunction SET wChkStaffCard = 'N' WHERE wFunctionCd = 'TELBAGENTWALLETTRANLST' AND wActionType IN ('INSERT','MENU','RESET')

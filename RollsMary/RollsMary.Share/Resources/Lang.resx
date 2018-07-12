@@ -28160,7 +28160,6 @@
   <data name="txtCSAmt" xml:space="preserve">
     <value>存卡總提出</value>
   </data>
-
   <data name="typeCRMDASH_DEFAULTEXPANDBAR_Core" xml:space="preserve">
     <value>預設收起曲尺</value>
   </data>
@@ -28220,5 +28219,8 @@
   </data>
   <data name="txtTelbWalletCustFundOut" xml:space="preserve">
     <value>電投戶口錢包(好E投客人退點)</value>
+  </data>
+  <data name="typeRTELEBWALLETTRAN_REMAINAMOUtypeRTELEBWALLETTRAN_REMAINAMOUNT_RPT_Report" xml:space="preserve">
+    <value>好e投結餘點報表</value>
   </data>
 </root>
