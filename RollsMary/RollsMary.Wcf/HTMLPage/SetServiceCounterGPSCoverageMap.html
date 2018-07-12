@@ -48,6 +48,10 @@
 
     map.enableScrollWheelZoom(true);
 
+    //指定鱼骨头控件的位置，样式
+    var opts = { anchor: BMAP_ANCHOR_TOP_RIGHT, offset: new BMap.Size(10, 30), type: BMAP_NAVIGATION_CONTROL_SMALL };
+    map.addControl(new BMap.NavigationControl(opts));
+
     var inputlng = getParameterByName('lng');
     var inputlat = getParameterByName('lat');
     var inputradius = getParameterByName('radius');
