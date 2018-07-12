@@ -508,6 +508,7 @@ namespace RollsMary.Rolling.ViewModel {
                 }
                 String _ucAgentVM_AgentData_wAgentCodeIn = UcAgentVM.AgentData == null ? "" : UcAgentVM.AgentData.wAgentCodeIn;
                 Reset();
+                curBatchGuid = GenGuid(__GuidType);
                 if (string.IsNullOrEmpty(curBatchGuid) && !string.IsNullOrEmpty(_ucAgentVM_AgentData_wAgentCodeIn)) {
 
                     wIsSkipNation = 'N';
