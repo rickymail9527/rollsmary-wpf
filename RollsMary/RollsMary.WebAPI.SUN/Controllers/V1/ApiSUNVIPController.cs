@@ -901,7 +901,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wPublicIP = pRt.pPublicIP,
                 wRollTranNo = pRt.pRollTranNo.ToString(),
                 // wSeq = pRt.seq
-                wCurDateTime = pRt.pRecordDatetime,
+                wRecordDatetime = pRt.pRecordDatetime,
+                wCurDateTime = DateTime.Now,
                 wRemark = pRt.pRemark,
                 wStatus = InTouchStatusConverter(pRt.pStatus),
                 wUpdDt = pRt.pRecordDatetime,
@@ -1220,7 +1221,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         GetVIPServiceRecordByUsr_Detail data = new GetVIPServiceRecordByUsr_Detail() {
                             pRowID = VIPService.RowID,
-                            pRecordDatetime = VIPService.wCurDateTime.GetValueOrDefault(),
+                            pRecordDatetime = VIPService.wRecordDatetime.GetValueOrDefault(),
                             pAgentCodeIn = VIPService.wAgentCodeIn,
                             pAgentCodeDisplay = VIPService.wAgentCode_Display,
                             pName = VIPService.wCName,
@@ -1525,7 +1526,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public JsonResult<getVIPLiveCompStageListRp> getVIPLiveCompStageList([FromBody]getVIPLiveCompStageListRt pRt) {
             getVIPLiveCompStageListRp _rp = new getVIPLiveCompStageListRp();
             List<VIPLiveCompStageDataModel> resultLst = new List<VIPLiveCompStageDataModel>();
-
 
             //input validation
             if(pRt == null || pRt.pUsrId == 0) {

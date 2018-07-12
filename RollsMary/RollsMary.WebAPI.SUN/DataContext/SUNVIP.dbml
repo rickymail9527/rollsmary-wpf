@@ -580,35 +580,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUNVIP_GetVIPServiceRecordList" Method="SUNVIP_GetVIPServiceRecordList">
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pUsrRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="SUNVIP_GetVIPServiceRecordListResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wInTouchType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wInTouchTypeName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wServiceCategory" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wServiceCategoryName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wServiceSubCategory" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wServiceSubCategoryName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompNName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
-      <Column Name="wStatusEName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wStatusCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wRollTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wUpdUsrId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdUsrEmpNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wUpdUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdUsrEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUNVIP_GetVIPRealTimeWorkRecordList" Method="SUNVIP_GetVIPRealTimeWorkRecordList">
     <Parameter Name="pType" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pUsrRowID" Type="System.Int64" DbType="BigInt" />
@@ -654,6 +625,35 @@
       <Column Name="wStatus" Type="System.String" DbType="VarChar(7)" CanBeNull="true" />
       <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wStaffEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNVIP_GetVIPServiceRecordList" Method="SUNVIP_GetVIPServiceRecordList">
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pUsrRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUNVIP_GetVIPServiceRecordListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRecordDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wInTouchType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wInTouchTypeName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wServiceCategory" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wServiceCategoryName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wServiceSubCategory" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wServiceSubCategoryName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompNName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+      <Column Name="wStatusEName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wStatusCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRollTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wUpdUsrId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdUsrEmpNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wUpdUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdUsrEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
