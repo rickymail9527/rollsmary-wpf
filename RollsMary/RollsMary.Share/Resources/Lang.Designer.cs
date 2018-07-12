@@ -18790,6 +18790,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 欠消費.
+        /// </summary>
+        public static string txtArrearage {
+            get {
+                return ResourceManager.GetString("txtArrearage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 欠消費數.
+        /// </summary>
+        public static string txtArrearageAmount {
+            get {
+                return ResourceManager.GetString("txtArrearageAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 欠款(萬).
         /// </summary>
         public static string txtArrears_M {

@@ -28024,4 +28024,10 @@
   <data name="txtIncludeNonSettle" xml:space="preserve">
     <value>包括未結算</value>
   </data>
+  <data name="txtArrearage" xml:space="preserve">
+    <value>欠消費</value>
+  </data>
+  <data name="txtArrearageAmount" xml:space="preserve">
+    <value>欠消費數</value>
+  </data>
 </root>
