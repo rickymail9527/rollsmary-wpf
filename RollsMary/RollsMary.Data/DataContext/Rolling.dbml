@@ -2415,18 +2415,6 @@
       <Column Name="wSourceFxRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetCardCodeV2" Method="GetCardCodeV2">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pUsingCardCodeXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <Parameter Name="pPrefix" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetCardCodeV2Result">
-      <Column Name="wCardCode" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wIsNewCode" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetCounterRollingRollTran" Method="GetCounterRollingRollTran">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
@@ -2726,6 +2714,17 @@
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCardCodeV2" Method="GetCardCodeV2">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pUsingCardCodeXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="GetCardCodeV2Result">
+      <Column Name="wCardCode" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wIsNewCode" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

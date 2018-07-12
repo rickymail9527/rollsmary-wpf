@@ -1402,6 +1402,7 @@ namespace RollsMary.Rolling.ViewModel {
                     this.TitleName = wViewTitle = Lang.typeROLLCENTERDTL_Core_EDIT;
                     break;
                 case ActionType.INSERT:
+                    curBatchGuid = GenGuid(__GuidType);
                     //for creating new rollingcentre when other viewmodel passes agentcodein to this viewmodel
                     this.TitleName = wViewTitle = Lang.typeROLLCENTERDTL_Core_INSERT;
                     if (ParamIn.bFunctionCd == ViewModelCode.ROLLCENTERLST) {
@@ -2195,8 +2196,6 @@ namespace RollsMary.Rolling.ViewModel {
                 pAgentCodeIn = UcAgentVM.wAgentCodeIn,
                 pCompNo = LoginInfo.wCompNo,
                 pCardCodeXML = _cardLst.ToArray(),
-                pPrefix = "Y"
-
             };
 
             GetCardCodeV2Rp _a = await _repository.GetCardCodeV2Async(_rt);

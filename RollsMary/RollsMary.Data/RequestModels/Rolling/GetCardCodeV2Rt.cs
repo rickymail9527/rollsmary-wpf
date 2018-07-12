@@ -22,10 +22,6 @@ namespace RollsMary.Data.RequestModels.Rolling {
         [DataMember]
         public List<RollingCardCodeModel> pCardCodeXML { get; set; }
 
-        [DataMember]
-        public string pPrefix { get; set; }
-
-
     }
 }
 

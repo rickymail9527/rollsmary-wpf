@@ -7979,9 +7979,6 @@ namespace RollsMary.Rolling.RollingService {
         private int pCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pPrefixField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8032,19 +8029,6 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.pCompNoField.Equals(value) != true)) {
                     this.pCompNoField = value;
                     this.RaisePropertyChanged("pCompNo");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pPrefix {
-            get {
-                return this.pPrefixField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pPrefixField, value) != true)) {
-                    this.pPrefixField = value;
-                    this.RaisePropertyChanged("pPrefix");
                 }
             }
         }

@@ -844,13 +844,6 @@ namespace RollsMary.Data.DataContext.RollingContext
 			return ((ISingleResult<GetRollingCentreAgentIOUResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCardCodeV2")]
-		public ISingleResult<GetCardCodeV2Result> GetCardCodeV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pUsingCardCodeXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pPrefix)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pAgentCodeIn, pType, pRefNo, pUsingCardCodeXML, pPrefix);
-			return ((ISingleResult<GetCardCodeV2Result>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCounterRollingRollTran")]
 		public ISingleResult<GetCounterRollingRollTranResult> GetCounterRollingRollTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pTranNo)
 		{
@@ -918,6 +911,13 @@ namespace RollsMary.Data.DataContext.RollingContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBatchGuid);
 			return ((ISingleResult<GetRollingCenterSourceHistory_RollingCardResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCardCodeV2")]
+		public ISingleResult<GetCardCodeV2Result> GetCardCodeV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pUsingCardCodeXML)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pAgentCodeIn, pType, pRefNo, pUsingCardCodeXML);
+			return ((ISingleResult<GetCardCodeV2Result>)(result.ReturnValue));
 		}
 	}
 	
@@ -28491,50 +28491,6 @@ namespace RollsMary.Data.DataContext.RollingContext
 		}
 	}
 	
-	public partial class GetCardCodeV2Result
-	{
-		
-		private string _wCardCode;
-		
-		private System.Nullable<char> _wIsNewCode;
-		
-		public GetCardCodeV2Result()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCardCode", DbType="NVarChar(10)")]
-		public string wCardCode
-		{
-			get
-			{
-				return this._wCardCode;
-			}
-			set
-			{
-				if ((this._wCardCode != value))
-				{
-					this._wCardCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsNewCode", DbType="Char(1)")]
-		public System.Nullable<char> wIsNewCode
-		{
-			get
-			{
-				return this._wIsNewCode;
-			}
-			set
-			{
-				if ((this._wIsNewCode != value))
-				{
-					this._wIsNewCode = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetCounterRollingRollTranResult
 	{
 		
@@ -32688,6 +32644,50 @@ namespace RollsMary.Data.DataContext.RollingContext
 				if ((this._wCompNo != value))
 				{
 					this._wCompNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCardCodeV2Result
+	{
+		
+		private string _wCardCode;
+		
+		private System.Nullable<char> _wIsNewCode;
+		
+		public GetCardCodeV2Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCardCode", DbType="NVarChar(10)")]
+		public string wCardCode
+		{
+			get
+			{
+				return this._wCardCode;
+			}
+			set
+			{
+				if ((this._wCardCode != value))
+				{
+					this._wCardCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsNewCode", DbType="Char(1)")]
+		public System.Nullable<char> wIsNewCode
+		{
+			get
+			{
+				return this._wIsNewCode;
+			}
+			set
+			{
+				if ((this._wIsNewCode != value))
+				{
+					this._wIsNewCode = value;
 				}
 			}
 		}

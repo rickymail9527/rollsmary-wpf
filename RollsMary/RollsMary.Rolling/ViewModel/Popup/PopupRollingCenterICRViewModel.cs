@@ -508,8 +508,6 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 pAgentCodeIn = ICRRst.wAgentCodeIn,
                 pCompNo = LoginInfo.wCompNo,
                 pCardCodeXML = _cardLst.ToArray(),
-                pPrefix = "Y"
-
             };
 
             GetCardCodeV2Rp _a = await _repository.GetCardCodeV2Async(_rt);

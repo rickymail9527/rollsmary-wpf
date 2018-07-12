@@ -2363,7 +2363,7 @@ namespace RollsMary.Data.Infos.Rolling {
                     string _pXMLStr = Transform.ToXML<RollingCardCodeModel>(pRt.pCardCodeXML).InnerXml;
                     pCardCodeXML = XElement.Parse(_pXMLStr);
 
-                    _rtnList = _dc.GetCardCodeV2(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pType, pRt.pRefNo, pCardCodeXML, pRt.pPrefix).ToList();
+                    _rtnList = _dc.GetCardCodeV2(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pType, pRt.pRefNo, pCardCodeXML).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
