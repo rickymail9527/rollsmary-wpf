@@ -3357,5 +3357,18 @@ namespace RollsMary.Queue.Infos {
             return _rtnList;
         }
 
+        //2018-07-10 OP#20440,OPSMAN SMS 的發送次序調整
+        public void ReadyTo_OpsTotalWinLossRollingByDateSMS(long pRowID, ref string pIsBeginSMS) {
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
+                    _dc.ReadyTo_OpsTotalWinLossRollingByDateSMS(pRowID,ref pIsBeginSMS);
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("ReadyTo_OpsTotalWinLossRollingByDateSMS_Error", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

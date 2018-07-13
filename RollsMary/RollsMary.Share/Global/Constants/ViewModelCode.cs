@@ -197,6 +197,8 @@
         public const string CUSTWINLOSSTABLESTAFF = "CUSTWINLOSSTABLESTAFF";
 
         public const string EVOUCHERLST = "EVOUCHERLST";
+
+        public const string AGENT_SUMMARY_DICJ = "AGENT_SUMMARY_DICJ";
         //Master
 
         public const string AGENTCATEGORYLST = "AGENTCATEGORYLST";
@@ -259,6 +261,7 @@
         public const string SPECIALAGENTCATEGORYDTL = "SPECIALAGENTCATEGORYDTL";
         public const string SPECIALAGENTCATEGORYLST = "SPECIALAGENTCATEGORYLST";
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
+        public const string COMPANYGPS = "COMPANYGPS";
 
         //User Control
         public const string USRDTL = "USRDTL";

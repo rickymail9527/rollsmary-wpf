@@ -292,5 +292,7 @@ namespace RollsMary.Share.Global {
 
         public static long wIOUCallingList_RowID { get; set; }
 
+        public static bool wIsDICJ { get; set; }
+
     }
 }

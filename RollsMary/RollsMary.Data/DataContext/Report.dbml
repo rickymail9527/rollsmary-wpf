@@ -12565,4 +12565,16 @@
       <Column Name="wRemainAmount" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptMDWinLossInfo_AchieveChart" Method="GetRptMDWinLossInfo_AchieveChart">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pShowSubLevel" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetRptMDWinLossInfo_AchieveChartResult">
+      <Column Name="wGroupType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wGroupCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wGroupName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAllRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurMthRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

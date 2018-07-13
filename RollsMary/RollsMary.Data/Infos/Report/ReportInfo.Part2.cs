@@ -1866,6 +1866,30 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetRptMDWinLossInfo_AchieveChartResult> GetRptMDWinLossInfo_AchieveChart(string pAgentCodeIn, string pYearMth, string pShowSubLevel) {
+            try {
+                List<GetRptMDWinLossInfo_AchieveChartResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDWinLossInfo_AchieveChart(pAgentCodeIn, pYearMth, pShowSubLevel).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetSysTable_ByItemCodeResult> GetSysTable_ByItemCode(string pItemCode) {
+            try {
+                List<GetSysTable_ByItemCodeResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetSysTable_ByItemCode(pItemCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
     }
 }

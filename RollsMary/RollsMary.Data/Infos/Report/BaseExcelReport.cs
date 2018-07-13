@@ -1,9 +1,9 @@
-﻿using DataDynamics.ActiveReports.Document;
-using DataDynamics.ActiveReports.Export.Pdf;
+﻿using DataDynamics.ActiveReports.Export.Pdf;
 using GemBox.Spreadsheet;
 //using Ghostscript.NET;
 //using Ghostscript.NET.Rasterizer;
 using iTextSharp.text.pdf;
+using Microsoft.Office.Interop.Excel;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
@@ -492,11 +492,39 @@ namespace RollsMary.Data.Infos.Report {
             MemoryStream ms = new MemoryStream();
             var saveOptions = new PdfSaveOptions();
             saveOptions.SelectionType = SelectionType.EntireFile;
-
             excelFile.Save(ms, saveOptions);
-
             return ms.ToArray();
+
         }
+
+
+        protected byte[] ExportPDF_ExcelChart(ExcelFile excelFile, string pFolderName) {
+            string _fileName = __reportName ?? string.Empty + "Report.xlsx";
+            string _FolderPath = AppDomain.CurrentDomain.BaseDirectory + pFolderName + "\\";
+            string _time = DateTime.Now.ToString("yyyyMMddhhmmss");
+            excelFile.Save(_FolderPath + _time + _fileName);
+
+            string sourcexlsx = _FolderPath + _time + _fileName;
+            string targetpdf = (_FolderPath + _time + _fileName).Replace(".xlsx", ".pdf");
+
+            Microsoft.Office.Interop.Excel.Application appExcel;
+            appExcel = new Microsoft.Office.Interop.Excel.Application();
+            var xlsxDocument = appExcel.Workbooks.Open(sourcexlsx);
+            xlsxDocument.ExportAsFixedFormat(XlFixedFormatType.xlTypePDF, targetpdf);
+            xlsxDocument.Close();
+            appExcel.Quit();
+
+
+            byte[] bytes = File.ReadAllBytes(targetpdf);
+            File.Delete(sourcexlsx);
+            File.Delete(targetpdf);
+
+            return bytes;
+
+
+        }
+
+
 
         protected byte[] ExportPDF(ExcelFile excelFile, byte[] watermarkPic) {
             string _fileName = __reportName ?? string.Empty + "Report.xlsx";
@@ -599,7 +627,7 @@ namespace RollsMary.Data.Infos.Report {
             int _PointY = 0;
 
             foreach (var item in pImgLst) {
-                g.DrawImage(item, new Point(0, _PointY));
+                g.DrawImage(item, new System.Drawing.Point(0, _PointY));
                 _PointY = _PointY + item.Height;
             }
 
@@ -616,7 +644,7 @@ namespace RollsMary.Data.Infos.Report {
 
 
 
-        protected byte[] ExportPDF(Document _document) {
+        protected byte[] ExportPDF(DataDynamics.ActiveReports.Document.Document _document) {
             System.IO.MemoryStream m_stream = new System.IO.MemoryStream();
             PdfExport pdf = new DataDynamics.ActiveReports.Export.Pdf.PdfExport();
             //pdf.Security.Encrypt = true;
@@ -636,7 +664,7 @@ namespace RollsMary.Data.Infos.Report {
         public byte[] EmptyPDFDocument {
             get {
                 if (_emptyPDFDocument == null) {
-                    _emptyPDFDocument = ExportPDF(new Document());
+                    _emptyPDFDocument = ExportPDF(new DataDynamics.ActiveReports.Document.Document());
                 }
                 return _emptyPDFDocument;
             }
@@ -679,7 +707,7 @@ namespace RollsMary.Data.Infos.Report {
             //move image back
             g.TranslateTransform(-(float)b.Width / 2, -(float)b.Height / 2);
             //draw passed in image onto graphics object
-            g.DrawImage(b, new Point(0, 0));
+            g.DrawImage(b, new System.Drawing.Point(0, 0));
             return returnBitmap;
         }
 

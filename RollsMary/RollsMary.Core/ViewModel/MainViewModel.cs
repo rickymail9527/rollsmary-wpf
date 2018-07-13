@@ -195,6 +195,8 @@ namespace RollsMary.Core.ViewModel {
                     pActionType = ActionType.NONE,
                     pMenuFunctionCd = ViewModelCode.AGENTRECENTREMARKHIS
                 });
+
+                SetDICJ();
             }
 
             string _allowQRScan = SysInfo.mSysTable.Where(x => x.wItemCode == "ALLOW_QR_SCAN" && x.wType == "SYS" && x.wCompNo == LoginInfo.wCompMainNo).Select(s => s.wValue).FirstOrDefault() ?? "";
@@ -3558,7 +3560,16 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
-
+        private async void SetDICJ() {
+            if (LoginInfo.wIsDICJ) {
+                await Task.Delay(1000);
+                SysInfo.CurrencyList.RemoveAll(q => q.wCurrCode != "HKD");
+                SysInfo.CurrencyList_All.RemoveAll(q => q.wCurrCode != "HKD");
+                SysInfo.UcCompany.RemoveAll(q => q.wCompNo == 95 || q.wLocation != "macau");
+                SysInfo.UcCompany.Where(q => q.wCompNo != 0).Select(q => { q.wCurrCodeAvailable = "HKD"; return q; }).ToList();
+                SysInfo.vwCountry.RemoveAll(q => q.wLocation != "macau");
+            }
+        }
 
         #endregion private functions
 
