@@ -429,7 +429,7 @@ namespace RollsMary.TeleBet.ViewModel {
             }
         }
 
-        private void CreatePopupTelbWalletTranAmountInfo(GetTelebetAgentWalletBalByAgentCodeInResult m, decimal ratio) {
+        private void CreatePopupTelbWalletTranAmountInfo(GetTelebetAgentWalletBalByAgentCodeInResult m, decimal? ratio) {
             GetTelebetCustomerIDAmountInfoRt _rt = new GetTelebetCustomerIDAmountInfoRt() {
                 pAgentCodeIn = m.wAgentCodeIn,
                 pCurrCode = m.wCurrCode,

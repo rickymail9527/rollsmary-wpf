@@ -28223,4 +28223,7 @@
   <data name="typeRTELEBWALLETTRAN_REMAINAMOUNT_RPT_Report" xml:space="preserve">
     <value>好e投結餘點報表</value>
   </data>
+  <data name="wWinLossAmountPoint" xml:space="preserve">
+    <value>客人上下點數(萬)</value>
+  </data>
 </root>

@@ -21116,10 +21116,13 @@ namespace RollsMary.TeleBet.TelebetService {
         private System.Nullable<decimal> wOutAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wRatioField;
+        private System.Nullable<decimal> wRatioField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRemainAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wWinlossAmountField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -21223,7 +21226,7 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wRatio {
+        public System.Nullable<decimal> wRatio {
             get {
                 return this.wRatioField;
             }
@@ -21244,6 +21247,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((this.wRemainAmountField.Equals(value) != true)) {
                     this.wRemainAmountField = value;
                     this.RaisePropertyChanged("wRemainAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wWinlossAmount {
+            get {
+                return this.wWinlossAmountField;
+            }
+            set {
+                if ((this.wWinlossAmountField.Equals(value) != true)) {
+                    this.wWinlossAmountField = value;
+                    this.RaisePropertyChanged("wWinlossAmount");
                 }
             }
         }
@@ -21297,6 +21313,9 @@ namespace RollsMary.TeleBet.TelebetService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTelbCustomerIDField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wWinlossAmountField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -21342,6 +21361,19 @@ namespace RollsMary.TeleBet.TelebetService {
                 if ((object.ReferenceEquals(this.wTelbCustomerIDField, value) != true)) {
                     this.wTelbCustomerIDField = value;
                     this.RaisePropertyChanged("wTelbCustomerID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wWinlossAmount {
+            get {
+                return this.wWinlossAmountField;
+            }
+            set {
+                if ((this.wWinlossAmountField.Equals(value) != true)) {
+                    this.wWinlossAmountField = value;
+                    this.RaisePropertyChanged("wWinlossAmount");
                 }
             }
         }

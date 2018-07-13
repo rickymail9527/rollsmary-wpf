@@ -206,6 +206,18 @@ namespace RollsMary.TeleBet.ViewModel {
                 return _OutAmount_PopPageCommand;
             }
         }
+
+        private ICommand _WinLossAmount_PopPageCommand;
+        public ICommand WinLossAmount_PopPageCommand {
+            get {
+                if (_WinLossAmount_PopPageCommand == null) {
+
+                    _WinLossAmount_PopPageCommand = new RelayCommand<object>(OnWinLossAmount_PopPageCommand);
+
+                }
+                return _WinLossAmount_PopPageCommand;
+            }
+        }
         #endregion
 
         #region public functions
@@ -606,11 +618,18 @@ namespace RollsMary.TeleBet.ViewModel {
         private void OnOutAmount_PopPageCommand(object o) {
             if (o != null && o is GetTelebetAgentWalletBalByAgentCodeInResult) {
                 GetTelebetAgentWalletBalByAgentCodeInResult _m = (GetTelebetAgentWalletBalByAgentCodeInResult)o;
-                CreatePopupTelbWalletTranAmountInfo(_m, _m.wRatio);
+                CreatePopupTelbWalletTranAmountInfo(_m, _m.wRatio, "wOutAmount");
             }
         }
 
-        private void CreatePopupTelbWalletTranAmountInfo(GetTelebetAgentWalletBalByAgentCodeInResult m, decimal ratio) {
+        private void OnWinLossAmount_PopPageCommand(object o) {
+            if (o != null && o is GetTelebetAgentWalletBalByAgentCodeInResult) {
+                GetTelebetAgentWalletBalByAgentCodeInResult _m = (GetTelebetAgentWalletBalByAgentCodeInResult)o;
+                CreatePopupTelbWalletTranAmountInfo(_m, _m.wRatio, "wWinLossAmount");
+            }
+        }
+
+        private void CreatePopupTelbWalletTranAmountInfo(GetTelebetAgentWalletBalByAgentCodeInResult m, decimal? ratio, string pType = "wOutAmount") {
             GetTelebetCustomerIDAmountInfoRt _rt = new GetTelebetCustomerIDAmountInfoRt() {
                 pAgentCodeIn = m.wAgentCodeIn,
                 pCurrCode = m.wCurrCode,
@@ -619,6 +638,7 @@ namespace RollsMary.TeleBet.ViewModel {
 
             CreatePopup(typeof(View.Popup.PopupTelbWalletTranAmountInfoView), typeof(View.Popup.PopupTelbWalletTranAmountInfoView).Name, new ModelBase() {
                 bData = _rt,
+                bType = pType,
                 bFunctionCd = ViewModelCode.TELBAGENTWALLETTRANDTL,
                 bActionType = ActionType.SEARCH
             }, true, ActionType.SEARCH);
