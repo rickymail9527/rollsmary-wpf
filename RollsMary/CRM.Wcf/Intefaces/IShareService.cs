@@ -215,11 +215,16 @@ namespace CRM.Wcf.Interfaces {
         GetTravelPackageList_ShareRp GetTravelPackageList(GetTravelPackageList_ShareRt pRt);
         #endregion
 
-        #region SMS History
+        #region SMS 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetSMSHistory")]
         GetSMSHistory_ShareRp GetSMSHistory(GetSMSHistory_ShareRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSAdditionalExpensesBooking")]
+        GetSMSAdditionalExpensesBookingRp GetSMSAdditionalExpensesBooking(GetSMSAdditionalExpensesBookingRt pRt);
         #endregion
 
         #region SMS Template By Prefix

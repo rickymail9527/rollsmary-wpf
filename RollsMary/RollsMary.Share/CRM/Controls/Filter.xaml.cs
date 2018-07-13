@@ -17,6 +17,10 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         public ObservableCollection<FilterItem> FilterLst { get; } = new ObservableCollection<FilterItem>();
+
+        public FilterItem this[string name] => this.FilterLst.FirstOrDefault(item => item.Name == name);
+
+        public string FilterString => string.Join("  ", this.FilterLst.Select(item => item.ToTitleString()).Where(item => !string.IsNullOrWhiteSpace(item)));
     }
 
     public sealed class FilterItem : DependencyObject {
@@ -152,6 +156,34 @@ namespace RollsMary.Share.CRM.Controls {
                         break;
                     case FilterType.AutoCompleteTextBox:
                         _result = string.IsNullOrWhiteSpace(this.SelectedItem?.Key) ? null : string.Format(this.StringFormat, this.OptionType == OptionType.Key ? this.SelectedItem?.Key : this.SelectedItem?.KeyID.ToString());
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+            return _result;
+        }
+
+        internal string ToTitleString() {
+            string _result = string.Empty;
+            if (!Inorge) {
+                switch (this.FilterType) {
+                    case FilterType.TextBox:
+                        _result = string.IsNullOrWhiteSpace(this.Text) ? null : $"{this.Title}：{this.Text}";
+                        break;
+                    case FilterType.ComboBox:
+                        _result = string.IsNullOrWhiteSpace(this.SelectedItem?.Title) ? null : $"{this.Title}：{this.SelectedItem.Title}";
+                        break;
+                    case FilterType.Date:
+                        string dateFormat = "yyyy-MM-dd";
+                        if (this.DateType == DateType.Day)
+                            _result = this.SelectedDate == null ? null : $"{this.Title}：{this.SelectedDate?.ToString(dateFormat)}";
+                        else if (this.DateType == DateType.Range)
+                            _result = this.StartDate == null && this.EndDate == null ? null : $"{this.Title}：{this.StartDate?.ToString(dateFormat)} - {this.EndDate?.ToString(dateFormat)}";
+                        break;
+                    case FilterType.AutoCompleteTextBox:
+                        _result = string.IsNullOrWhiteSpace(this.SelectedItem?.Title) ? null : $"{this.Title}：{this.SelectedItem.Title}";
                         break;
                     default:
                         break;

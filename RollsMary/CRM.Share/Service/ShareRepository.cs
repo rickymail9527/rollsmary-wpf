@@ -577,6 +577,17 @@ namespace CRM.Share.Service {
             }
             return _rtn;
         }
+        public GetSMSAdditionalExpensesBookingRp GetSMSAdditionalExpensesBooking(GetSMSAdditionalExpensesBookingRt pRt) {
+            GetSMSAdditionalExpensesBookingRp _rtn = new GetSMSAdditionalExpensesBookingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSAdditionalExpensesBooking(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
         #endregion
 
         #region SMS Template By Prefix

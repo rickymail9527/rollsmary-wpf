@@ -143,7 +143,9 @@ namespace CRM.Booking.ViewModel {
                           wExtraRoom = HotelDailyCheckInResultData.wExtraRoom,
                           wStatus = HotelDailyCheckInResultData.wStatus,
                           wIncludeBreakfast = HotelDailyCheckInResultData.wIncludeBreakfast,
-                          wUpdBy = base.UpdateUserRid ?? 0
+                          wUpdBy = base.UpdateUserRid ?? 0,
+                          wBookingStatus=HotelDailyCheckInResultData.wBookingStatus
+
                       }
                 };
 
@@ -162,7 +164,6 @@ namespace CRM.Booking.ViewModel {
                     ParamIn.bActionType = ActionType.UPDATE;
                 } else
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Booking Details", ParamIn.bActionType.ToString(), _rp.msg));
-                Run_CloseCommand();
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel Booking", ParamIn.bActionType.ToString(), ex.Message));
             } finally {

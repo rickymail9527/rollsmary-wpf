@@ -19,7 +19,7 @@
     <UserControl.Resources>
         <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
     </UserControl.Resources>
-    
+
     <AdornerDecorator>
         <Grid Name="RootGrid">
             <Grid Margin="10,10,0,0">
@@ -33,8 +33,8 @@
                             FontSize="16"
                             FontWeight="Bold"
                             Foreground="{StaticResource Faded_Blue_FF347BCC}"
-                            VerticalAlignment="Center"
-                            Text="{x:Static lang:Lang.typeVIPBIRTHDAY_Core}" />
+                            Text="{x:Static lang:Lang.typeVIPBIRTHDAY_Core}"
+                            VerticalAlignment="Center" />
                         <Button
                             DockPanel.Dock="Right"
                             Width="90"
@@ -43,7 +43,7 @@
                             Style="{StaticResource StandardButtonStyle}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="Click">
-                                    <ei:CallMethodAction MethodName="ReLoadData" TargetObject="{Binding}"/>
+                                    <ei:CallMethodAction MethodName="ReLoadData" TargetObject="{Binding}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                             <TextBlock Padding="0,0,0,2">
@@ -69,8 +69,8 @@
                     Orientation="Horizontal"
                     Minimum="0"
                     Maximum="{Binding ElementName=BirthdayLst, Path=(skin:ListViewSkin.ScrollableWidth), Mode=OneWay}"
-                    Value="{Binding ElementName=BirthdayLst, Path=(skin:ListViewSkin.HorizontalOffset), Mode=TwoWay}" 
-                    ViewportSize="{Binding ElementName=BirthdayLst, Path=(skin:ListViewSkin.ViewportWidth), Mode=OneWay}"/>
+                    Value="{Binding ElementName=BirthdayLst, Path=(skin:ListViewSkin.HorizontalOffset), Mode=TwoWay}"
+                    ViewportSize="{Binding ElementName=BirthdayLst, Path=(skin:ListViewSkin.ViewportWidth), Mode=OneWay}" />
             </Grid>
         </Grid>
     </AdornerDecorator>
