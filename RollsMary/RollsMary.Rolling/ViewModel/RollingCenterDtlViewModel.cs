@@ -1348,60 +1348,11 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            if (pRtnType == PopupResultType.Success) {
+            if (pFunctionCd != ViewModelCode.TRANSFERCENTRE.ToString() && pRtnType == PopupResultType.Success) {
                 LoadInfo(curBatchGuid);
-            }
-
-            if (pFunctionCd == ViewModelCode.MARKERDTLV2.ToString() && pRtnType == PopupResultType.Success) {
-                //新增借貸
-                LoadHistory(curBatchGuid);
-                if (IOULst.Count > 0)
-                    IsEnableAgentInfo = false;
-                OnSwitchEditCommand();
-
-            }
-
-            if (pFunctionCd == ViewModelCode.FINANCIAL_CENTRE.ToString() && pRtnType == PopupResultType.Success) {
-                //新增綜合理財
-                LoadHistory(curBatchGuid);
-                if (ChipTranLst.Count > 0)
-                    IsEnableAgentInfo = false;
-                OnSwitchEditCommand();
-
-
-            }
-
-            if (pFunctionCd == ViewModelCode.POPROLLINGCHIPI.ToString() && pRtnType == PopupResultType.Success) {
-                //轉碼卡->新增存單
-                LoadCardHistory(curBatchGuid);
-                LoadICR(curBatchGuid);
-                OnSwitchEditCommand();
-
-
-            }
-
-            if (pFunctionCd == ViewModelCode.POPROLLINGICR.ToString() && pRtnType == PopupResultType.Success) {
-                //存單
-                LoadICR(curBatchGuid);
-                LoadCardHistory(curBatchGuid);
-                OnSwitchEditCommand();
-
-            }
-
-            if (pFunctionCd == ViewModelCode.TRANSFERALLTRAN.ToString() && pRtnType == PopupResultType.Success) {
-                //綜合理財或借貸詳情
-                LoadHistory(curBatchGuid);
-                OnSwitchEditCommand();
-
-            }
-
-            if (pFunctionCd == ViewModelCode.POPROLLINGOUTSIDE.ToString() && pRtnType == PopupResultType.Success) {
-                //離場
                 LoadData(curBatchGuid);
                 OnSwitchEditCommand();
-
             }
-
 
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
@@ -1510,7 +1461,7 @@ namespace RollsMary.Rolling.ViewModel {
                 pTCM.TransferCentreResult.Add(cardResult);
             }
 
-            bool rtn = CreatePopup(typeof(RollsMary.Rolling.View.Popup.PopupRollingTransferCentreView), "COUNTERROLLINGCHECKOUT", pTCM);
+            bool rtn = CreatePopup(typeof(RollsMary.Rolling.View.Popup.PopupRollingTransferCentreView), "ROLLINGCENTRE_ROLLING", pTCM);
 
 
             if (rtn) {
@@ -1603,7 +1554,7 @@ namespace RollsMary.Rolling.ViewModel {
                 if (_rtn.msg == "OK") {
 
                     LoadInfo(curBatchGuid);
-
+                    LoadData(curBatchGuid);
                     OnSwitchEditCommand();
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 } else {
@@ -1619,8 +1570,7 @@ namespace RollsMary.Rolling.ViewModel {
                 }
 
             } catch (Exception ex) {
-                //SaveStatus = "Error";
-
+                //SaveStatus = "Error";                
                 ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + ex.InnerException.Message);
 
             } finally {
