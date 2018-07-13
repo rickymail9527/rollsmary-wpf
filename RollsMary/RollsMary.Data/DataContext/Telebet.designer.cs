@@ -630,18 +630,18 @@ namespace RollsMary.Data.DataContext.TelebetContext
 			return ((ISingleResult<GetTelebetAgentWalletTranListResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.GetTelebetCustomerIDAmountInfo")]
-		public ISingleResult<GetTelebetCustomerIDAmountInfoResult> GetTelebetCustomerIDAmountInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pRatio)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode, pRatio);
-			return ((ISingleResult<GetTelebetCustomerIDAmountInfoResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.GetTelebetAgentWalletBalByAgentCodeIn")]
 		public ISingleResult<GetTelebetAgentWalletBalByAgentCodeInResult> GetTelebetAgentWalletBalByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<GetTelebetAgentWalletBalByAgentCodeInResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.GetTelebetCustomerIDAmountInfo")]
+		public ISingleResult<GetTelebetCustomerIDAmountInfoResult> GetTelebetCustomerIDAmountInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pRatio)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode, pRatio);
+			return ((ISingleResult<GetTelebetCustomerIDAmountInfoResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -21961,86 +21961,6 @@ namespace RollsMary.Data.DataContext.TelebetContext
 		}
 	}
 	
-	public partial class GetTelebetCustomerIDAmountInfoResult
-	{
-		
-		private string _wTelbCustomerID;
-		
-		private string _wCustCName;
-		
-		private System.Nullable<decimal> _wAmount;
-		
-		private System.Nullable<decimal> _wWinlossAmount;
-		
-		public GetTelebetCustomerIDAmountInfoResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCustomerID", DbType="VarChar(30)")]
-		public string wTelbCustomerID
-		{
-			get
-			{
-				return this._wTelbCustomerID;
-			}
-			set
-			{
-				if ((this._wTelbCustomerID != value))
-				{
-					this._wTelbCustomerID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustCName", DbType="NVarChar(30)")]
-		public string wCustCName
-		{
-			get
-			{
-				return this._wCustCName;
-			}
-			set
-			{
-				if ((this._wCustCName != value))
-				{
-					this._wCustCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wAmount
-		{
-			get
-			{
-				return this._wAmount;
-			}
-			set
-			{
-				if ((this._wAmount != value))
-				{
-					this._wAmount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinlossAmount", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wWinlossAmount
-		{
-			get
-			{
-				return this._wWinlossAmount;
-			}
-			set
-			{
-				if ((this._wWinlossAmount != value))
-				{
-					this._wWinlossAmount = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetTelebetAgentWalletBalByAgentCodeInResult
 	{
 		
@@ -22060,7 +21980,7 @@ namespace RollsMary.Data.DataContext.TelebetContext
 		
 		private System.Nullable<decimal> _wOutAmount;
 		
-		private System.Nullable<decimal> _wWinlossAmount;
+		private System.Nullable<decimal> _wWinLossAmount;
 		
 		private System.Nullable<decimal> _wRemainAmount;
 		
@@ -22196,18 +22116,18 @@ namespace RollsMary.Data.DataContext.TelebetContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinlossAmount", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wWinlossAmount
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLossAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wWinLossAmount
 		{
 			get
 			{
-				return this._wWinlossAmount;
+				return this._wWinLossAmount;
 			}
 			set
 			{
-				if ((this._wWinlossAmount != value))
+				if ((this._wWinLossAmount != value))
 				{
-					this._wWinlossAmount = value;
+					this._wWinLossAmount = value;
 				}
 			}
 		}
@@ -22224,6 +22144,86 @@ namespace RollsMary.Data.DataContext.TelebetContext
 				if ((this._wRemainAmount != value))
 				{
 					this._wRemainAmount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetTelebetCustomerIDAmountInfoResult
+	{
+		
+		private string _wTelbCustomerID;
+		
+		private string _wCustCName;
+		
+		private System.Nullable<decimal> _wAmount;
+		
+		private System.Nullable<decimal> _wWinLossAmount;
+		
+		public GetTelebetCustomerIDAmountInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCustomerID", DbType="VarChar(30)")]
+		public string wTelbCustomerID
+		{
+			get
+			{
+				return this._wTelbCustomerID;
+			}
+			set
+			{
+				if ((this._wTelbCustomerID != value))
+				{
+					this._wTelbCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustCName", DbType="NVarChar(30)")]
+		public string wCustCName
+		{
+			get
+			{
+				return this._wCustCName;
+			}
+			set
+			{
+				if ((this._wCustCName != value))
+				{
+					this._wCustCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAmount
+		{
+			get
+			{
+				return this._wAmount;
+			}
+			set
+			{
+				if ((this._wAmount != value))
+				{
+					this._wAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLossAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wWinLossAmount
+		{
+			get
+			{
+				return this._wWinLossAmount;
+			}
+			set
+			{
+				if ((this._wWinLossAmount != value))
+				{
+					this._wWinLossAmount = value;
 				}
 			}
 		}

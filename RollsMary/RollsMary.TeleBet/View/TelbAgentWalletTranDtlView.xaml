@@ -352,7 +352,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wWinLossAmountPoint}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wWinlossAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wWinLossAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                                             <TextBlock.InputBindings>
                                                 <MouseBinding
                                                     Command="{Binding DataContext.WinLossAmount_PopPageCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"

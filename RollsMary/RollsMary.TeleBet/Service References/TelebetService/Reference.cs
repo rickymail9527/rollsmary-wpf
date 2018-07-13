@@ -21122,7 +21122,7 @@ namespace RollsMary.TeleBet.TelebetService {
         private System.Nullable<decimal> wRemainAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wWinlossAmountField;
+        private System.Nullable<decimal> wWinLossAmountField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -21252,14 +21252,14 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wWinlossAmount {
+        public System.Nullable<decimal> wWinLossAmount {
             get {
-                return this.wWinlossAmountField;
+                return this.wWinLossAmountField;
             }
             set {
-                if ((this.wWinlossAmountField.Equals(value) != true)) {
-                    this.wWinlossAmountField = value;
-                    this.RaisePropertyChanged("wWinlossAmount");
+                if ((this.wWinLossAmountField.Equals(value) != true)) {
+                    this.wWinLossAmountField = value;
+                    this.RaisePropertyChanged("wWinLossAmount");
                 }
             }
         }
@@ -21314,7 +21314,7 @@ namespace RollsMary.TeleBet.TelebetService {
         private string wTelbCustomerIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wWinlossAmountField;
+        private System.Nullable<decimal> wWinLossAmountField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -21366,14 +21366,14 @@ namespace RollsMary.TeleBet.TelebetService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wWinlossAmount {
+        public System.Nullable<decimal> wWinLossAmount {
             get {
-                return this.wWinlossAmountField;
+                return this.wWinLossAmountField;
             }
             set {
-                if ((this.wWinlossAmountField.Equals(value) != true)) {
-                    this.wWinlossAmountField = value;
-                    this.RaisePropertyChanged("wWinlossAmount");
+                if ((this.wWinLossAmountField.Equals(value) != true)) {
+                    this.wWinLossAmountField = value;
+                    this.RaisePropertyChanged("wWinLossAmount");
                 }
             }
         }
