@@ -3636,9 +3636,9 @@ namespace RollsMary.Rolling.ViewModel {
                 return;
 
             if (pRecord is GetCounterRollingRollTranResult) {
-                CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.EDIT, bData = pRecord }, ActionType.EDIT);
+                CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.EDIT, bAgentCodeIn = (pRecord as GetCounterRollingRollTranResult).wAgentCodeIn, bGuid = (pRecord as GetCounterRollingRollTranResult).wBatchGuid, bRefNo = (pRecord as GetCounterRollingRollTranResult).wATARefNo }, ActionType.EDIT);
             } else if (pRecord is GetRollingCenterLstResult) {
-                CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.EDIT, bData = pRecord }, ActionType.EDIT);
+                CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.EDIT, bAgentCodeIn = (pRecord as GetRollingCenterLstResult).wAgentCodeIn, bGuid = (pRecord as GetRollingCenterLstResult).wBatchGuid, bRefNo = (pRecord as GetRollingCenterLstResult).wRefNo }, ActionType.EDIT);
             }
         }
 
