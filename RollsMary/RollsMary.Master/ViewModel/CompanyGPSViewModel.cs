@@ -265,6 +265,8 @@ namespace RollsMary.Master.ViewModel {
 
                 __webBrowser?.InvokeScript("clearAllCoverage", new object[] { });
 
+                __webBrowser?.InvokeScript("goToFirstZoom", new object[] { arr[0, 1], arr[0, 2] });
+
                 for (int i = 0; i < arr.Length / 4; i++) {
                     __webBrowser?.InvokeScript("showCircleForServiceCounter", new object[] { arr[i, 0], arr[i, 1], arr[i, 2], arr[i, 3] });
                 }
@@ -573,6 +575,7 @@ namespace RollsMary.Master.ViewModel {
                         arr[i, 3] = _result[i].wRadius.ToString();
                     }
 
+                    __webBrowser?.InvokeScript("goToFirstZoom", new object[] { arr[0, 1], arr[0, 2] });
 
                     for (int i = 0; i < arr.Length / 4; i++) {
                         __webBrowser?.InvokeScript("showCircleForServiceCounter", new object[] { arr[i, 0], arr[i, 1], arr[i, 2], arr[i, 3] });
