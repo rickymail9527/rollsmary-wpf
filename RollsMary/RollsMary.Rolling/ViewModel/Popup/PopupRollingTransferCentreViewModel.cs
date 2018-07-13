@@ -47,10 +47,14 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     wTranAgentCode_Display = KeyRollingTransferResult.FirstOrDefault().wTranAgentCode_Display;
                     wCName = KeyRollingTransferResult.FirstOrDefault().wCName;
                     ShowRollingList = Visibility.Visible;
-                } else {
-                    ShowRollingList = Visibility.Collapsed; ;
                 }
-                VisShowInternalTran = ((TransferCentreModel)ParamIn).TransferCentreResult.Where(q => q.wIsInternalTran == 'Y' && q.wTransferTranType != "CHECK").Any() ? Visibility.Visible : Visibility.Collapsed;
+
+                if (TransferResult.Any()) {
+                    ShowTranferFow = Visibility.Visible;
+                    ShowTickBox = Visibility.Visible;
+                }
+
+                VisShowInternalTran = ((TransferCentreModel)ParamIn).TransferCentreResult.Where(q => q.wIsInternalTran == 'Y' && q.wTransferTranType != "CHECK").Any() && TransferResult.Any() ? Visibility.Visible : Visibility.Collapsed;
                 Set_CommandEnable(CommandLst.SaveCommand, true, true);
             }
             base.Preload();
@@ -59,8 +63,14 @@ namespace RollsMary.Rolling.ViewModel.Popup {
         private bool __isBusy1;
         public bool IsBusy1 { get { return __isBusy1; } set { Set(() => IsBusy1, ref __isBusy1, value); } }
 
-        private Visibility __showRollingList;
+        private Visibility __showRollingList = Visibility.Collapsed;
         public Visibility ShowRollingList { get { return __showRollingList; } set { Set(() => ShowRollingList, ref __showRollingList, value); } }
+
+        private Visibility __showTranferFow = Visibility.Collapsed;
+        public Visibility ShowTranferFow { get { return __showTranferFow; } set { Set(() => ShowTranferFow, ref __showTranferFow, value); } }
+
+        private Visibility __showTickBox = Visibility.Collapsed;
+        public Visibility ShowTickBox { get { return __showTickBox; } set { Set(() => ShowTickBox, ref __showTickBox, value); } }
 
         private string __IsFlowTransferCentre = "N";
         public string IsFlowTransferCentre { get { return __IsFlowTransferCentre; } set { Set(() => IsFlowTransferCentre, ref __IsFlowTransferCentre, value); } }
@@ -198,6 +208,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                     case "POPROLLINGCHIPI":
                     case "POPROLLINGICR":
                     case "POPROLLINGOUTSIDE":
+                    case "ROLLCENTERDTL":
                         pTCM.pTM.wAuthBy = UpdateAuthRid;
                         ParamOut = pTCM;
                         Run_CloseCommand(true);

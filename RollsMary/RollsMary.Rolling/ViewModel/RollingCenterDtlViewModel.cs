@@ -1435,7 +1435,55 @@ namespace RollsMary.Rolling.ViewModel {
             base.Run_CloseCommand();
         }
         public override void Run_SaveCommand() {
-            SaveData();
+
+            TransferModel pTM = new TransferModel();
+
+            pTM.wMainCompNo = LoginInfo.wCompMainNo;
+            pTM.wMainCageCodeIn = LoginInfo.wCageMainCodeIn;
+            pTM.wMainCounter = LoginInfo.wCounterMain;
+
+            pTM.wCompNo = LoginInfo.wCompNo;
+            pTM.wCageCodeIn = LoginInfo.wCageCodeIn;
+            pTM.wCounter = LoginInfo.wCounter;
+
+            pTM.wUpdBy = UpdateUserRid;
+            pTM.wAuthBy = UpdateAuthRid;
+            pTM.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
+            pTM.wCheckGuid = 'Y';
+            pTM.wDepositor = UcAgentVM.wAgentCName;
+            pTM.wFuncCd = FunctionCd;
+            pTM.TransferDtl = new List<TransferModelDtl>();
+            pTM.wSearchOverSea = 'N';
+            pTM.wSMSRemark = "";
+            pTM.wRateBase = 'D';
+            pTM.wCanVoid = 'Y';
+
+            TransferCentreModel pTCM = new TransferCentreModel();
+            pTCM.pTM = pTM;
+
+            pTCM.TransferCentreResult = new System.Collections.ObjectModel.ObservableCollection<Base.BaseService.SetTransferCentreResult>();
+
+            foreach (var card in CardListData) {
+                Base.BaseService.SetTransferCentreResult cardResult = new Base.BaseService.SetTransferCentreResult();
+                cardResult.wTransferTranType = "ROLLING";
+                cardResult.wTranAgentCode_Display = UcAgentVM.wAgentCode_DisPlay;
+                cardResult.wCurrCode = UcCompanyVM.wCurrCode;
+                cardResult.wCName = UcAgentVM.wAgentCName;
+                cardResult.wCardCode = card.wCardCode;
+                cardResult.wRolling = card.wRolling;
+                cardResult.wKey = 'Y';
+                pTCM.TransferCentreResult.Add(cardResult);
+            }
+
+            bool rtn = CreatePopup(typeof(RollsMary.Rolling.View.Popup.PopupRollingTransferCentreView), "COUNTERROLLINGCHECKOUT", pTCM);
+
+
+            if (rtn) {
+                SaveData();
+            } else {
+                ShowMessage(DialogType.Information, Lang.global_btnCancel);
+            }
+
         }
         public override bool Before_SaveCommand() {
 
