@@ -1609,6 +1609,7 @@ namespace RollsMary.Rolling.ViewModel {
                     IsLoadFromAgent = false;
                     UcAgentVM.wAgentCodeIn = GetRollingCentreAgentInfoLst.FirstOrDefault().wAgentCodeIn;
                     SelectedGetRollingCentreAgentInfo = GetRollingCentreAgentInfoLst.Where(x => (x.wBatchGuid == pBatchGuid || string.IsNullOrEmpty(pBatchGuid))).FirstOrDefault();
+                    ATARefNo = SelectedGetRollingCentreAgentInfo.ATARefNo;
                     //SetAgent(SelectedGetRollingCentreAgentInfo);
 
                 } else {

@@ -34700,6 +34700,9 @@ namespace RollsMary.Rolling.RollingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ATARefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -34742,6 +34745,19 @@ namespace RollsMary.Rolling.RollingService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ATARefNo {
+            get {
+                return this.ATARefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ATARefNoField, value) != true)) {
+                    this.ATARefNoField = value;
+                    this.RaisePropertyChanged("ATARefNo");
+                }
             }
         }
         
