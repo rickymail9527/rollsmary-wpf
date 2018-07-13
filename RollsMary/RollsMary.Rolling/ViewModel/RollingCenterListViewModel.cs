@@ -185,7 +185,6 @@ namespace RollsMary.Rolling.ViewModel {
             base.Run_AddCommand();
         }
 
-
         private void EditData(object pObject) {
 
             GetRollingCenterLstResult rst = (GetRollingCenterLstResult)pObject;
@@ -208,13 +207,15 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-
-
-
         public override void Run_SearchCommand() {
 
             _UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
+        }
+
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            GetRollingCenterLstRst = null;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion

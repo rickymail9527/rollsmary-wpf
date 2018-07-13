@@ -159,7 +159,7 @@ namespace RollsMary.Rolling.ViewModel {
 
             Run_CloseCommand();
 
-            CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.EDIT, bData = pRecord }, ActionType.EDIT);
+            CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.EDIT, bAgentCodeIn = (pRecord as GetCounterRollingPrincipalDtlForRollingCentreResult).wAgentCodeIn, bGuid = (pRecord as GetCounterRollingPrincipalDtlForRollingCentreResult).wBatchGuid, bRefNo = (pRecord as GetCounterRollingPrincipalDtlForRollingCentreResult).wATARefNo }, ActionType.EDIT);
         }
         #endregion
 
