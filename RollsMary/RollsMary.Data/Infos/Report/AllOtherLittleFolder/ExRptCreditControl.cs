@@ -416,7 +416,7 @@ namespace RollsMary.Data.Infos.Report {
             _ws.Cells[i, 12].Value = Lang.txtTotal;
             //_ws.Cells[i, 11].Style.FillPattern.SetSolid(Color.FromArgb(255, 192, 0));
             _ws.Cells[i, 13].Value = Lang.wLstOverDueDay;
-            _ws.Cells[i, 14].Value = Lang.txtArrearage;
+            _ws.Cells[i, 14].Value = Lang.txtArrearage;  //欠消费  2018-7-11 OP#18519, 信用監控V2及報表加顯示欠消費數
             _ws.Cells[i, 15].Value = Lang.wDate;
 
             _ws.Cells[i, 16].Value = Lang.wRemark;
