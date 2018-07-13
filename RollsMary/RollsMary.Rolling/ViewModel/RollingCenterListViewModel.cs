@@ -7,7 +7,6 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Rolling.RollingService;
 using RollsMary.Rolling.Service;
 using RollsMary.Rolling.View;
-using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -188,23 +187,15 @@ namespace RollsMary.Rolling.ViewModel {
         private void EditData(object pObject) {
 
             GetRollingCenterLstResult rst = (GetRollingCenterLstResult)pObject;
-            if (LoginInfo.wCompNo == _spvm.UcCompanyVM.wCompNo) {
-                CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL,
-                    new ModelBase() {
-                        bActionType = ActionType.EDIT,
-                        bAgentCodeIn = rst.wAgentCodeIn,
-                        bGuid = rst.wBatchGuid,
-                        bRefNo = rst.wRefNo
-                    }, ActionType.EDIT);
-            } else {
-                CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL,
-                    new ModelBase() {
-                        bActionType = ActionType.HISTORY,
-                        bAgentCodeIn = rst.wAgentCodeIn,
-                        bGuid = rst.wBatchGuid,
-                        bRefNo = rst.wRefNo
-                    }, ActionType.HISTORY);
-            }
+
+            CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL,
+            new ModelBase() {
+                bActionType = ActionType.EDIT,
+                bAgentCodeIn = rst.wAgentCodeIn,
+                bGuid = rst.wBatchGuid,
+                bRefNo = rst.wRefNo
+            }, ActionType.EDIT);
+
         }
 
         public override void Run_SearchCommand() {

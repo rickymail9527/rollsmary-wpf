@@ -133,6 +133,12 @@ namespace RollsMary.Rolling.ViewModel {
 
         }
 
+        private bool __VisIsViewMode = false;
+        public bool VisIsViewMode {
+            get { return __VisIsViewMode; }
+            set { Set(() => VisIsViewMode, ref __VisIsViewMode, value); }
+        }
+
         private bool _isEnableChipCode;
         public bool isEnableChipCode {
             get { return _isEnableChipCode; }
@@ -1653,6 +1659,11 @@ namespace RollsMary.Rolling.ViewModel {
                     UcAgentVM.wAgentCodeIn = GetRollingCentreAgentInfoLst.FirstOrDefault().wAgentCodeIn;
                     wRefNo = GetRollingCentreAgentInfoLst.FirstOrDefault().wRefNo;
                     wRollCombo = GetRollingCentreAgentInfoLst.FirstOrDefault().wChipCode + "|" + GetRollingCentreAgentInfoLst.FirstOrDefault().wCurrCode;
+
+                    if (GetRollingCentreAgentInfoLst.FirstOrDefault().wCompNo != LoginInfo.wCompNo) {
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                        VisIsViewMode = true;
+                    }
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _a.msg);

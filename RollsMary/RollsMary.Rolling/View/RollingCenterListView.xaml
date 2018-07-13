@@ -258,6 +258,7 @@
                     </DataGrid.CellStyle>
                     <DataGrid.Columns>
 
+                        
                         <DataGridTemplateColumn>
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
@@ -297,6 +298,11 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
+                        <DataGridTextColumn
+                            Width="Auto"
+                            MinWidth="130"
+                            Binding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}"
+                            Header="{x:Static lang:Lang.txtCompany}" />
                         <DataGridTextColumn
                             Width="Auto"
                             MinWidth="130"
