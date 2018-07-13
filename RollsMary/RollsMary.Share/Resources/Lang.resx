@@ -28166,4 +28166,8 @@
   <data name="wTtlChip" xml:space="preserve">
     <value>存卡月結的總額度</value>
   </data>
+  <data name="txtArchiveChart" xml:space="preserve">
+    <value>業績圖表</value>
+  </data>
+  
 </root>

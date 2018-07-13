@@ -18844,6 +18844,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 業績圖表.
+        /// </summary>
+        public static string txtArchiveChart {
+            get {
+                return ResourceManager.GetString("txtArchiveChart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 地區.
         /// </summary>
         public static string txtArea {
