@@ -3066,6 +3066,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode, pRatio, pLineGrp);
 			return ((ISingleResult<GetRptTelebetAgentWalletRemainAmountResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDWinLossInfo_AchieveChart")]
+		public ISingleResult<GetRptMDWinLossInfo_AchieveChartResult> GetRptMDWinLossInfo_AchieveChart([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowSubLevel)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth, pShowSubLevel);
+			return ((ISingleResult<GetRptMDWinLossInfo_AchieveChartResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptAgentRoveTranResult
@@ -169395,6 +169402,104 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wRemainAmount != value))
 				{
 					this._wRemainAmount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptMDWinLossInfo_AchieveChartResult
+	{
+		
+		private string _wGroupType;
+		
+		private string _wGroupCode;
+		
+		private string _wGroupName;
+		
+		private System.Nullable<decimal> _wAllRollingHKD;
+		
+		private System.Nullable<decimal> _wCurMthRollingHKD;
+		
+		public GetRptMDWinLossInfo_AchieveChartResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupType", DbType="VarChar(30)")]
+		public string wGroupType
+		{
+			get
+			{
+				return this._wGroupType;
+			}
+			set
+			{
+				if ((this._wGroupType != value))
+				{
+					this._wGroupType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupCode", DbType="VarChar(50)")]
+		public string wGroupCode
+		{
+			get
+			{
+				return this._wGroupCode;
+			}
+			set
+			{
+				if ((this._wGroupCode != value))
+				{
+					this._wGroupCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupName", DbType="NVarChar(20)")]
+		public string wGroupName
+		{
+			get
+			{
+				return this._wGroupName;
+			}
+			set
+			{
+				if ((this._wGroupName != value))
+				{
+					this._wGroupName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAllRollingHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAllRollingHKD
+		{
+			get
+			{
+				return this._wAllRollingHKD;
+			}
+			set
+			{
+				if ((this._wAllRollingHKD != value))
+				{
+					this._wAllRollingHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurMthRollingHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCurMthRollingHKD
+		{
+			get
+			{
+				return this._wCurMthRollingHKD;
+			}
+			set
+			{
+				if ((this._wCurMthRollingHKD != value))
+				{
+					this._wCurMthRollingHKD = value;
 				}
 			}
 		}
