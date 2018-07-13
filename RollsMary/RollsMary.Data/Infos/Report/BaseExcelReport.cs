@@ -507,7 +507,8 @@ namespace RollsMary.Data.Infos.Report {
             string sourcexlsx = _FolderPath + _time + _fileName;
             string targetpdf = (_FolderPath + _time + _fileName).Replace(".xlsx", ".pdf");
 
-            Microsoft.Office.Interop.Excel.Application appExcel = new Microsoft.Office.Interop.Excel.Application();
+            Microsoft.Office.Interop.Excel.Application appExcel;
+            appExcel = new Microsoft.Office.Interop.Excel.Application();
             var xlsxDocument = appExcel.Workbooks.Open(sourcexlsx);
             xlsxDocument.ExportAsFixedFormat(XlFixedFormatType.xlTypePDF, targetpdf);
             xlsxDocument.Close();
