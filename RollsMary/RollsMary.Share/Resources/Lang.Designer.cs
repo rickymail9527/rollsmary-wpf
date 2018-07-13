@@ -8575,7 +8575,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ipad本金備註.
+        ///   Looks up a localized string similar to iPad本金備註.
         /// </summary>
         public static string global_txtIpadCapitalRemark {
             get {
@@ -8593,7 +8593,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ipad離枱備註.
+        ///   Looks up a localized string similar to iPad離枱備註.
         /// </summary>
         public static string global_txtIpadLeaveRemark {
             get {
@@ -8602,7 +8602,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to IPAD內部備註.
+        ///   Looks up a localized string similar to iPad內部備註.
         /// </summary>
         public static string global_txtIpadRemark {
             get {
@@ -8611,7 +8611,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ipad狀態.
+        ///   Looks up a localized string similar to iPad狀態.
         /// </summary>
         public static string global_txtIpadStatus {
             get {
@@ -8629,7 +8629,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ipad輸贏數(萬).
+        ///   Looks up a localized string similar to iPad輸贏數(萬).
         /// </summary>
         public static string global_txtIpadWinLoss10k {
             get {

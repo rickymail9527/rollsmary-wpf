@@ -1577,7 +1577,7 @@
                                                                                     Header="{x:Static lang:Lang.global_txtIpadStatus}" />
                                                                                 <GridViewColumn
                                                                                     Width="auto"
-                                                                                    DisplayMemberBinding="{Binding wTableAmt_IPad, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                                    DisplayMemberBinding="{Binding wTableAmt_IPad, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                                                     Header="{x:Static lang:Lang.txtTableAmt_IPad}" />
 
 
