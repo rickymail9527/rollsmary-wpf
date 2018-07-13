@@ -27787,9 +27787,6 @@
   <data name="txtUnitD" xml:space="preserve">
     <value>單位(元)</value>
   </data>
-  <data name="txtUnitD" xml:space="preserve">
-    <value>單位(元)</value>
-  </data>
   <data name="txtTotalScore" xml:space="preserve">
     <value>總分</value>
   </data>
@@ -27856,10 +27853,10 @@
   <data name="msgCancelDepositError" xml:space="preserve">
     <value>扣數日期 不可早於 確認該筆按金時的日期</value>
   </data>
-  <data name="txtServiceCounterGPSLst" xml:space="preserve">
+  <data name="txtCompanyGPSLst" xml:space="preserve">
     <value>場館列表</value>
   </data>
-  <data name="typeSERVICECOUNTERGPS_Core" xml:space="preserve">
+  <data name="typeCOMPANYGPS_Core" xml:space="preserve">
     <value>場館定位</value>
   </data>
   <data name="typeCOMPANY_REPORT_Core" xml:space="preserve">
@@ -27979,9 +27976,6 @@
   <data name="txtBirthdayGiftStatus" xml:space="preserve">
     <value>送禮狀態</value>
   </data>
-  <data name="txtBirthday" xml:space="preserve">
-    <value>慶生日期</value>
-  </data>
   <data name="txtPresetGiftDt" xml:space="preserve">
     <value>送出日期</value>
   </data>
@@ -28069,11 +28063,17 @@
   <data name="msgDuplicateRelateAgent" xml:space="preserve">
     <value>重複相關戶口</value>
   </data>
-  <data name="msgEmptyRelateAgentOrVIPPerson" xml:space="preserve">
-    <value>相關戶口或客戶為空</value>
+  <data name="msgRelateAgentWithNullVIPPerson" xml:space="preserve">
+    <value>相關戶口客戶姓名不能為空</value>
+  </data>
+  <data name="txtNoVIPPersonOfRelateAgent" xml:space="preserve">
+    <value>此戶口【{0}】沒有VIP客戶資料</value>
   </data>
   <data name="msgDeleteRelateAgent" xml:space="preserve">
     <value>確定要刪除此相關戶口？</value>
+  </data>
+  <data name="msgGiftTypeMessage002" xml:space="preserve">
+    <value>送禮券不能上傳禮物圖片。</value>
   </data>
   <data name="txtCustLoss" xml:space="preserve">
     <value>客下</value>
@@ -28099,7 +28099,7 @@
   <data name="txtTotalAgentMarkerNonOverdue" xml:space="preserve">
     <value>未過期額</value>
   </data>
-<data name="txtNationText" xml:space="preserve">
+  <data name="txtNationText" xml:space="preserve">
     <value>國</value>
   </data>
   <data name="txtChipCnt" xml:space="preserve">
@@ -28108,7 +28108,6 @@
   <data name="txtCSAmt" xml:space="preserve">
     <value>存卡總提出</value>
   </data>
-
   <data name="typeCRMDASH_DEFAULTEXPANDBAR_Core" xml:space="preserve">
     <value>預設收起曲尺</value>
   </data>
@@ -28133,7 +28132,7 @@
   <data name="wTtlCreditAmtDiff" xml:space="preserve">
     <value>批額總變動</value>
   </data>
-<data name="wCreditTranCnt" xml:space="preserve">
+  <data name="wCreditTranCnt" xml:space="preserve">
     <value>批額批出次數</value>
   </data>
   <data name="wNonOverdueAmt" xml:space="preserve">
@@ -28154,13 +28153,13 @@
   <data name="wRTNCnt" xml:space="preserve">
     <value>M還款次數</value>
   </data>
-    <data name="wIOUAmtM" xml:space="preserve">
+  <data name="wIOUAmtM" xml:space="preserve">
     <value>M借出額</value>
   </data>
-    <data name="wIOUCnt" xml:space="preserve">
+  <data name="wIOUCnt" xml:space="preserve">
     <value>M總借出次數</value>
   </data>
-<data name="wWINCSAmt" xml:space="preserve">
+  <data name="wWINCSAmt" xml:space="preserve">
     <value>總Win C</value>
   </data>
   <data name="wTtlChip" xml:space="preserve">
@@ -28169,5 +28168,13 @@
   <data name="txtArchiveChart" xml:space="preserve">
     <value>業績圖表</value>
   </data>
-  
+  <data name="msg_saveCompanyGPSRecordFirst" xml:space="preserve">
+    <value>請先保存修改的記錄</value>
+  </data>
+  <data name="txtAllCompanyTitle" xml:space="preserve">
+    <value>全部場館</value>
+  </data>
+  <data name="global_msgCompanyGPSRecordExist" xml:space="preserve">
+    <value>該場館已存在相同坐標記錄</value>
+  </data>
 </root>
