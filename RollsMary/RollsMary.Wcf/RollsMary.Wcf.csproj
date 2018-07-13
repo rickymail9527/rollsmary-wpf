@@ -1345,6 +1345,7 @@
     <Compile Include="ResponseModels\Settlement\GetSettleInstantRollingV3Rp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleItemDrinkSetLstRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetEasyBetMthEndInfoRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleTranComplex_HKDRp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleInstantV3Rp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleTranByGuidRp.cs" />

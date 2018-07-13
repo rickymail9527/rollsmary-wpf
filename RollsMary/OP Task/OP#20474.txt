@@ -1,3 +1,113 @@
+2018-0713 1834
+spq.GetSettleTranComplexLst_HKD
+
+INSERT INTO dbo.mFunction
+(
+    wFunctionCd,
+    wParentCd,
+    wNamespace,
+    wActionType,
+    wStatus,
+    wDllName,
+    wSort,
+    wChkStaffCard,
+    wChkActionCode,
+    wChkAuthStaffCard,
+    wChkAuthActionCode,
+    wChkIVR,
+    wIsKeepLog,
+    wReqAgentLock,
+    wDesc
+)
+SELECT mf.wFunctionCd + '_DICJ',
+       mf.wParentCd,
+       REPLACE(mf.wNamespace, 'LstView', 'Lst_DICJView') AS wNamespace,
+       mf.wActionType,
+       mf.wStatus,
+       mf.wDllName,
+       mf.wSort,
+       mf.wChkStaffCard,
+       mf.wChkActionCode,
+       mf.wChkAuthStaffCard,
+       mf.wChkAuthActionCode,
+       mf.wChkIVR,
+       mf.wIsKeepLog,
+       mf.wReqAgentLock,
+       mf.wDesc
+FROM dbo.mFunction mf 
+WHERE mf.wFunctionCd  = 'CHIPTRAN_I_LST' 
+OR mf.wFunctionCd = 'CHIPTRAN_B_LST';
+
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+SELECT mrf.wRoleRid,
+       mrf.wCompNo,
+       mrf.wCageCodeIn,
+       mrf.wRoleCd,
+       mrf.wFunctionCd + '_DICJ',
+       mrf.wActionType,
+       mrf.wStatus,
+       mrf.wCrtBy,
+       mrf.wCrtDt,
+       mrf.wUpdBy,
+       mrf.wUpdDt
+FROM dbo.mRoleFunction mrf 
+INNER JOIN (SELECT DISTINCT mf.wFunctionCd, mf.wActionType FROM dbo.mFunction mf WHERE mf.wFunctionCd  = 'CHIPTRAN_I_LST' OR mf.wFunctionCd = 'CHIPTRAN_B_LST') b ON b.wActionType = mrf.wActionType AND b.wFunctionCd = mrf.wFunctionCd
+WHERE mrf.wRoleCd = 'FanAnaManT';
+
+UPDATE mrf
+SET wStatus = 'T'
+FROM dbo.mRoleFunction mrf 
+INNER JOIN (SELECT DISTINCT mf.wFunctionCd, mf.wActionType FROM dbo.mFunction mf WHERE mf.wFunctionCd  = 'CHIPTRAN_I_LST' OR mf.wFunctionCd = 'CHIPTRAN_B_LST') b ON b.wActionType = mrf.wActionType AND b.wFunctionCd = mrf.wFunctionCd
+WHERE mrf.wRoleCd = 'FanAnaManT';
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+SELECT mrf.wRoleRid,
+       mrf.wCompNo,
+       mrf.wCageCodeIn,
+       mrf.wRoleCd,
+       mrf.wFunctionCd + '_DICJ',
+       mrf.wActionType,
+       mrf.wStatus,
+       mrf.wCrtBy,
+       mrf.wCrtDt,
+       mrf.wUpdBy,
+       mrf.wUpdDt 
+FROM dbo.mRoleFunction mrf WHERE mrf.wRoleCd = 'FanAnaManT' AND mrf.wFunctionCd = 'SETTLETRANCOMPLEXLST';
+
+UPDATE mrf
+SET mrf.wStatus = 'T'
+FROM dbo.mRoleFunction mrf 
+WHERE mrf.wRoleCd = 'FanAnaManT' AND mrf.wFunctionCd = 'SETTLETRANCOMPLEXLST';
+
+2018-0713 0941
+
 INSERT INTO dbo.mRoleFunction
 (
     wRoleRid,

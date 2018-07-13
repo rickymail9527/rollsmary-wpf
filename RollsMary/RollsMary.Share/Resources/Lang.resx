@@ -28177,4 +28177,13 @@
   <data name="global_msgCompanyGPSRecordExist" xml:space="preserve">
     <value>該場館已存在相同坐標記錄</value>
   </data>
+  <data name="typeCHIPTRAN_B_LST_DICJ_Core" xml:space="preserve">
+    <value>存卡管理</value>
+  </data>
+  <data name="typeCHIPTRAN_I_LST_DICJ_Core" xml:space="preserve">
+    <value>存單管理</value>
+  </data>
+  <data name="typeSETTLETRANCOMPLEXLST_DICJ_Core" xml:space="preserve">
+    <value>綜合出糧管理</value>
+  </data>
 </root>
