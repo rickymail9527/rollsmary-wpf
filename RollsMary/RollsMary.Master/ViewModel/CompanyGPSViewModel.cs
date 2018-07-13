@@ -442,7 +442,10 @@ namespace RollsMary.Master.ViewModel {
                     IsButtonVisible = true,
                     wCompanyRid = pRecord.wCompanyRid,
                     wCompanyName = pRecord.wCompanyName,
-                    wStatus = 'A'
+                    wStatus = 'A',
+                    wLongitude = (decimal)113.5609,
+                    wLatitude = (decimal)22.1910,
+                    wRadius = (decimal)500.0000
                 };
 
                 var _exitRecord = this.CompanyGPSLstData.FirstOrDefault(obj => obj.wCompanyRid == pRecord.wCompanyRid && obj.RowID == null);
@@ -450,6 +453,9 @@ namespace RollsMary.Master.ViewModel {
                     this.pRecord = pRecord;
                     _exitRecord.IsEdit = true;
                     _exitRecord.IsButtonVisible = true;
+                    _exitRecord.wLongitude = (decimal)113.5609;
+                    _exitRecord.wLatitude = (decimal)22.1910;
+                    _exitRecord.wRadius = (decimal)500.0000;
 
                 } else {
                     this.pRecord = _record;

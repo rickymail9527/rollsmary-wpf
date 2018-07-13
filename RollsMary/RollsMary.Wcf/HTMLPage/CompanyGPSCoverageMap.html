@@ -156,6 +156,10 @@
     }
     //按某個場館的時候，循環畫圓
     function showCircleForServiceCounter(name, lng, lat, radius) {
+        if (circle==null)
+        {
+             map.centerAndZoom(new BMap.Point(lng, lat), 15);
+        }
 
         var point = new BMap.Point(lng, lat)
         var marker = new BMap.Marker(point); // 创建标注
