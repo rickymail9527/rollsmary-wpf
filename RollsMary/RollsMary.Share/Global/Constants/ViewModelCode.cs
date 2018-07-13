@@ -197,6 +197,8 @@
         public const string CUSTWINLOSSTABLESTAFF = "CUSTWINLOSSTABLESTAFF";
 
         public const string EVOUCHERLST = "EVOUCHERLST";
+
+        public const string AGENT_SUMMARY_DICJ = "AGENT_SUMMARY_DICJ";
         //Master
 
         public const string AGENTCATEGORYLST = "AGENTCATEGORYLST";
