@@ -780,6 +780,237 @@
                         <!--  Edit part  -->
                         <DockPanel Visibility="{Binding VisEditForm}">
 
+                            <!--  轉碼比例  -->
+                            <AdornerDecorator Margin="0,0,0,10" DockPanel.Dock="Top">
+                                <StackPanel Margin="0,0,0,10">
+                                    <Border Style="{StaticResource BorderStyle_Header}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock
+                                                Margin="10,0,0,0"
+                                                HorizontalAlignment="Left"
+                                                Style="{StaticResource TextStyle_Header}"
+                                                Text="{x:Static lang:Lang.txtSourceAmount}" />
+
+                                        </StackPanel>
+
+                                    </Border>
+
+
+                                    <Border BorderBrush="DarkGray" BorderThickness="1">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+
+
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="*" />
+
+                                            </Grid.RowDefinitions>
+
+                                            <Border
+                                                Grid.Row="0"
+                                                Grid.Column="0"
+                                                Style="{StaticResource BorderStyle_LeftTop}">
+                                                <Border Style="{StaticResource BorderStyle_Label}">
+                                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.txtTotalAmount10k}" />
+                                                </Border>
+                                            </Border>
+
+
+                                            <Border
+                                                Grid.Row="0"
+                                                Grid.Column="1"
+                                                Style="{StaticResource BorderStyle_LeftTop}">
+                                                <Border Style="{StaticResource BorderStyle_Label}">
+                                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wCashAmt}" />
+                                                </Border>
+                                            </Border>
+
+                                            <Border
+                                                Grid.Row="0"
+                                                Grid.Column="2"
+                                                Style="{StaticResource BorderStyle_LeftTop}">
+                                                <Border Style="{StaticResource BorderStyle_Label}">
+                                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wCashRollS_10k}" />
+                                                </Border>
+                                            </Border>
+
+                                            <Border
+                                                Grid.Row="0"
+                                                Grid.Column="3"
+                                                Style="{StaticResource BorderStyle_LeftTop}">
+                                                <Border Style="{StaticResource BorderStyle_Label}">
+                                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wMthInterestAmt}" />
+                                                </Border>
+                                            </Border>
+
+                                            <Border
+                                                Grid.Row="0"
+                                                Grid.Column="4"
+                                                Style="{StaticResource BorderStyle_LeftTop}">
+                                                <Border Style="{StaticResource BorderStyle_Label}">
+                                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wIOUAmt}" />
+                                                </Border>
+                                            </Border>
+
+                                            <Border
+                                                Grid.Row="0"
+                                                Grid.Column="5"
+                                                Style="{StaticResource BorderStyle_LeftTop}">
+                                                <Border Style="{StaticResource BorderStyle_Label}">
+                                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wCIOUAmt}" />
+                                                </Border>
+                                            </Border>
+
+                                            <Border
+                                                Grid.Row="1"
+                                                Grid.Column="0"
+                                                Style="{StaticResource BorderStyle_LeftTop}">
+                                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                    <StackPanel Orientation="Horizontal">
+
+                                                        <TextBlock
+                                                            Margin="10,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="{Binding wTotalSourceAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </Border>
+
+                                            <Border
+                                                Grid.Row="1"
+                                                Grid.Column="1"
+                                                Style="{StaticResource BorderStyle_LeftTop}">
+                                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                    <StackPanel Orientation="Horizontal">
+
+                                                        <!--<TextBlock
+                                                            Margin="10,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="{Binding wCashAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+
+                                                        <TextBlock
+                                                            Margin="5,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="/" />-->
+
+                                                        <TextBlock
+                                                            Margin="10,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="{Binding wTotalCashAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+
+                                                    </StackPanel>
+                                                </Border>
+                                            </Border>
+
+                                            <Border
+                                                Grid.Row="1"
+                                                Grid.Column="2"
+                                                Style="{StaticResource BorderStyle_LeftTop}">
+                                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                    <StackPanel Orientation="Horizontal">
+
+                                                        <!--<TextBlock
+                                                            Margin="10,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        <TextBlock
+                                                            Margin="5,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="/" />-->
+                                                        <TextBlock
+                                                            Margin="10,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="{Binding wTotalCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </Border>
+
+                                            <Border
+                                                Grid.Row="1"
+                                                Grid.Column="3"
+                                                Style="{StaticResource BorderStyle_LeftTop}">
+                                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                    <StackPanel Orientation="Horizontal">
+
+                                                        <!--<TextBlock
+                                                            Margin="10,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="{Binding wMIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+
+                                                        <TextBlock
+                                                            Margin="5,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="/" />-->
+                                                        <TextBlock
+                                                            Margin="10,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="{Binding wTotalMIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </Border>
+
+
+                                            <Border
+                                                Grid.Row="1"
+                                                Grid.Column="4"
+                                                Style="{StaticResource BorderStyle_LeftTop}">
+                                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                    <StackPanel Orientation="Horizontal">
+
+                                                        <!--<TextBlock
+                                                            Margin="10,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="{Binding wIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        <TextBlock
+                                                            Margin="5,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="/" />-->
+                                                        <TextBlock
+                                                            Margin="10,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="{Binding wTotalIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </Border>
+
+                                            <Border
+                                                Grid.Row="1"
+                                                Grid.Column="5"
+                                                Style="{StaticResource BorderStyle_LeftTop}">
+                                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                                    <StackPanel Orientation="Horizontal">
+
+                                                        <!--<TextBlock
+                                                            Margin="10,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="{Binding wCIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        <TextBlock
+                                                            Margin="5,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="/" />-->
+                                                        <TextBlock
+                                                            Margin="10,0,0,0"
+                                                            Style="{StaticResource TextStyle_Data}"
+                                                            Text="{Binding wTotalCIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </Border>
+
+                                        </Grid>
+                                    </Border>
+
+
+                                </StackPanel>
+                            </AdornerDecorator>
+                            
                             <!--  資金來源 - 提卡  -->
                             <AdornerDecorator
                                 Margin="0,0,0,10"
@@ -1029,238 +1260,6 @@
                                 </StackPanel>
                             </AdornerDecorator>
 
-
-                            <!--  轉碼比例  -->
-                            <AdornerDecorator Margin="0,0,0,10" DockPanel.Dock="Top">
-                                <StackPanel Margin="0,0,0,10">
-                                    <Border Style="{StaticResource BorderStyle_Header}">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock
-                                                Margin="10,0,0,0"
-                                                HorizontalAlignment="Left"
-                                                Style="{StaticResource TextStyle_Header}"
-                                                Text="{x:Static lang:Lang.txtSourceAmount}" />
-
-                                        </StackPanel>
-
-                                    </Border>
-
-
-                                    <Border BorderBrush="DarkGray" BorderThickness="1">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-
-
-                                            </Grid.ColumnDefinitions>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="*" />
-                                                <RowDefinition Height="*" />
-
-                                            </Grid.RowDefinitions>
-
-                                            <Border
-                                                Grid.Row="0"
-                                                Grid.Column="0"
-                                                Style="{StaticResource BorderStyle_LeftTop}">
-                                                <Border Style="{StaticResource BorderStyle_Label}">
-                                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.txtTotalAmount10k}" />
-                                                </Border>
-                                            </Border>
-
-
-                                            <Border
-                                                Grid.Row="0"
-                                                Grid.Column="1"
-                                                Style="{StaticResource BorderStyle_LeftTop}">
-                                                <Border Style="{StaticResource BorderStyle_Label}">
-                                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wCashAmt}" />
-                                                </Border>
-                                            </Border>
-
-                                            <Border
-                                                Grid.Row="0"
-                                                Grid.Column="2"
-                                                Style="{StaticResource BorderStyle_LeftTop}">
-                                                <Border Style="{StaticResource BorderStyle_Label}">
-                                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wCashRollS_10k}" />
-                                                </Border>
-                                            </Border>
-
-                                            <Border
-                                                Grid.Row="0"
-                                                Grid.Column="3"
-                                                Style="{StaticResource BorderStyle_LeftTop}">
-                                                <Border Style="{StaticResource BorderStyle_Label}">
-                                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wMthInterestAmt}" />
-                                                </Border>
-                                            </Border>
-
-                                            <Border
-                                                Grid.Row="0"
-                                                Grid.Column="4"
-                                                Style="{StaticResource BorderStyle_LeftTop}">
-                                                <Border Style="{StaticResource BorderStyle_Label}">
-                                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wIOUAmt}" />
-                                                </Border>
-                                            </Border>
-
-                                            <Border
-                                                Grid.Row="0"
-                                                Grid.Column="5"
-                                                Style="{StaticResource BorderStyle_LeftTop}">
-                                                <Border Style="{StaticResource BorderStyle_Label}">
-                                                    <TextBlock Style="{StaticResource TextStyle_AgentSummary_Label}" Text="{x:Static lang:Lang.wCIOUAmt}" />
-                                                </Border>
-                                            </Border>
-
-                                            <Border
-                                                Grid.Row="1"
-                                                Grid.Column="0"
-                                                Style="{StaticResource BorderStyle_LeftTop}">
-                                                <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                                    <StackPanel Orientation="Horizontal">
-
-                                                        <TextBlock
-                                                            Margin="10,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="{Binding wTotalSourceAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                    </StackPanel>
-                                                </Border>
-                                            </Border>
-
-                                            <Border
-                                                Grid.Row="1"
-                                                Grid.Column="1"
-                                                Style="{StaticResource BorderStyle_LeftTop}">
-                                                <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                                    <StackPanel Orientation="Horizontal">
-
-                                                        <TextBlock
-                                                            Margin="10,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="{Binding wCashAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-
-                                                        <TextBlock
-                                                            Margin="5,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="/" />
-
-                                                        <TextBlock
-                                                            Margin="10,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="{Binding wTotalCashAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-
-                                                    </StackPanel>
-                                                </Border>
-                                            </Border>
-
-                                            <Border
-                                                Grid.Row="1"
-                                                Grid.Column="2"
-                                                Style="{StaticResource BorderStyle_LeftTop}">
-                                                <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                                    <StackPanel Orientation="Horizontal">
-
-                                                        <TextBlock
-                                                            Margin="10,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="{Binding wCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                        <TextBlock
-                                                            Margin="5,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="/" />
-                                                        <TextBlock
-                                                            Margin="10,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="{Binding wTotalCapitalAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                    </StackPanel>
-                                                </Border>
-                                            </Border>
-
-                                            <Border
-                                                Grid.Row="1"
-                                                Grid.Column="3"
-                                                Style="{StaticResource BorderStyle_LeftTop}">
-                                                <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                                    <StackPanel Orientation="Horizontal">
-
-                                                        <TextBlock
-                                                            Margin="10,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="{Binding wMIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-
-                                                        <TextBlock
-                                                            Margin="5,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="/" />
-                                                        <TextBlock
-                                                            Margin="10,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="{Binding wTotalMIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                    </StackPanel>
-                                                </Border>
-                                            </Border>
-
-
-                                            <Border
-                                                Grid.Row="1"
-                                                Grid.Column="4"
-                                                Style="{StaticResource BorderStyle_LeftTop}">
-                                                <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                                    <StackPanel Orientation="Horizontal">
-
-                                                        <TextBlock
-                                                            Margin="10,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="{Binding wIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                        <TextBlock
-                                                            Margin="5,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="/" />
-                                                        <TextBlock
-                                                            Margin="10,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="{Binding wTotalIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                    </StackPanel>
-                                                </Border>
-                                            </Border>
-
-                                            <Border
-                                                Grid.Row="1"
-                                                Grid.Column="5"
-                                                Style="{StaticResource BorderStyle_LeftTop}">
-                                                <Border Style="{StaticResource BorderStyle_RightBottom}">
-                                                    <StackPanel Orientation="Horizontal">
-
-                                                        <TextBlock
-                                                            Margin="10,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="{Binding wCIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                        <TextBlock
-                                                            Margin="5,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="/" />
-                                                        <TextBlock
-                                                            Margin="10,0,0,0"
-                                                            Style="{StaticResource TextStyle_Data}"
-                                                            Text="{Binding wTotalCIOUAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
-                                                    </StackPanel>
-                                                </Border>
-                                            </Border>
-
-                                        </Grid>
-                                    </Border>
-
-
-                                </StackPanel>
-                            </AdornerDecorator>
-
                             <!--  轉碼  -->
                             <AdornerDecorator Margin="0,0,0,10" DockPanel.Dock="Top">
 
@@ -1354,7 +1353,7 @@
                                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}">
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
-                                                                    <TextBox CharacterCasing="Upper" Text="{Binding wCardCode}">
+                                                                    <TextBox CharacterCasing="Upper" Text="{Binding wCardCode}" MaxLength="5">
                                                                         <TextBox.Style>
                                                                             <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
                                                                                 <Style.Triggers>
@@ -1393,7 +1392,7 @@
                                                                 <DataTemplate>
                                                                     <ComboBox
                                                                         DisplayMemberPath="Title"
-                                                                        ItemsSource="{x:Static opt:RollRefNoTypeOptLst.Options}"
+                                                                        ItemsSource="{Binding Path=DataContext.wRollRefNoType, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                                         SelectedValue="{Binding wTranType}"
                                                                         SelectedValuePath="Key" />
 
@@ -1423,12 +1422,29 @@
 
 
                                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSourceTotalAmount}" />
+
+                                                <TextBox
+                                                    IsReadOnly="True"
+                                                    Style="{StaticResource TextBoxStyle}"
+                                                    Text="{Binding wSourceAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="-" />
+
                                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRollingTotalM}" />
+
                                                 <TextBox
                                                     IsReadOnly="True"
                                                     Style="{StaticResource TextBoxStyle}"
                                                     Text="{Binding wTotalRollingAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="=" />
 
+                                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtLeft}" />
+
+                                                <TextBox
+                                                    IsReadOnly="True"
+                                                    Style="{StaticResource TextBoxStyle}"
+                                                    Text="{Binding wRemainBalance, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}, Mode=OneWay}" />
 
                                             </StackPanel>
 

@@ -28228,4 +28228,10 @@
   <data name="txtMsgInfoPlayTypeRequired" xml:space="preserve">
     <value>必需選取出碼類</value>
   </data>
+  <data name="txtRollingRatio" xml:space="preserve">
+    <value>轉碼比例</value>
+  </data>
+  <data name="txtSourceTotalAmount" xml:space="preserve">
+    <value>本次資金來源總額(萬)</value>
+  </data>
 </root>

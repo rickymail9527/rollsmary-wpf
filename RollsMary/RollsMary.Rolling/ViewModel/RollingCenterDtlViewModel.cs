@@ -200,7 +200,13 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-
+        private decimal _wSourceAmt = 0;
+        public decimal wSourceAmt {
+            get { return _wSourceAmt; }
+            set {
+                Set(() => wSourceAmt, ref _wSourceAmt, value);
+            }
+        }
         private decimal _wCashAmt = 0;
         public decimal wCashAmt {
             get { return _wCashAmt; }
@@ -282,6 +288,14 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private decimal _wRemainBalance = 0;
+
+        public decimal wRemainBalance {
+            get { return wSourceAmt - wTotalRollingAmt; }
+            set {
+                Set(() => wRemainBalance, ref _wRemainBalance, value);
+            }
+        }
         private char _wSetType;
         public char wSetType {
             get { return _wSetType; }
@@ -300,6 +314,17 @@ namespace RollsMary.Rolling.ViewModel {
                 Set(() => RateTypeOptions, ref __RateTypeOptions, value);
             }
         }
+
+        private List<Option> _wRollRefNoType;
+        public List<Option> wRollRefNoType {
+            get {
+                return _wRollRefNoType;
+            }
+            set {
+                Set(() => wRollRefNoType, ref _wRollRefNoType, value);
+            }
+        }
+
 
         private string _wSettleCurrCode = "";
         public string wSettleCurrCode {
@@ -1255,6 +1280,8 @@ namespace RollsMary.Rolling.ViewModel {
                 RateTypeOptions = Share.Global.OptionLst.RateTypeOption.Options.Where(x => x.Key == "D").ToList();
             }
 
+            wRollRefNoType = RollRefNoTypeOptLst.Options.Where(x => x.Key != "BPLAY").ToList();
+
             _UcCompanyCurrVM = null;
             wShowType = "";
 
@@ -2063,7 +2090,7 @@ namespace RollsMary.Rolling.ViewModel {
 
             wMIOUAmt = IOULst.Where(x => x.wSourceType == "MTHINT").Select(x => x.wAmount).Sum();
 
-            wTotalSourceAmt = wCashAmt + wCapitalAmt + wIOUAmt + wCIOUAmt + wMIOUAmt;
+            wSourceAmt = wCashAmt + wCapitalAmt + wIOUAmt + wCIOUAmt + wMIOUAmt;
 
 
             wTotalCashAmt = GetRollingCenterLst_CR.Select(x => x.wAmount).Sum() + GetRollingCenterLst_IOU.Where(x => x.wSourceType == "HOLD_STORE").Select(x => x.wAmount).Sum();
@@ -2085,13 +2112,17 @@ namespace RollsMary.Rolling.ViewModel {
             wTotalCIOUAmt = IOULst.Where(x => x.wSourceType == "CIO").Select(x => x.wAmount).Sum();
 
             wTotalMIOUAmt = IOULst.Where(x => x.wSourceType == "MTHINT").Select(x => x.wAmount).Sum();
+
+            wTotalSourceAmt = wTotalCashAmt + wTotalCapitalAmt + wTotalIOUAmt + wTotalCIOUAmt + wTotalMIOUAmt;
+
+            RaisePropertyChanged("wRemainBalance");
         }
 
         private void SetRollingAmount() {
             wTotalRollingAmt = 0;
             if (CardListData.Count > 0)
                 wTotalRollingAmt = CardListData.Select(x => x.wRolling).Sum();
-
+            RaisePropertyChanged("wRemainBalance");
         }
 
 
