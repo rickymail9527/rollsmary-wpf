@@ -1,8 +1,6 @@
 ﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
 namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
     public class setVIPRealTimeWorkRecordRt {
@@ -66,6 +64,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
         [JsonProperty(PropertyName = "type")]
         public string pType { get; set; }
 
+        [JsonProperty(PropertyName = "typeName")]
+        public string pTypeName { get; set; }
+
         [JsonProperty(PropertyName = "remark")]
         public string pRemark { get; set; }
     }
@@ -73,6 +74,9 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
     public class Attendance {
         [JsonProperty(PropertyName = "compNo")]
         public int pCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "compName")]
+        public string pCompCName { get; set; }
 
         [JsonProperty(PropertyName = "remark")]
         public string pRemark { get; set; }
@@ -113,6 +117,8 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
 
         [JsonProperty(PropertyName = "type")]
         public string pType { get; set; }
+        [JsonProperty(PropertyName = "typeName")]
+        public string pTypeName { get; set; }
 
         [JsonProperty(PropertyName = "remark")]
         public string pRemark { get; set; }
@@ -121,6 +127,15 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
     public class Meet {
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string pAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "agentCodeDisplay")]
+        public string pAgentCodeDisplay { get; set; }
+
+        [JsonProperty(PropertyName = "name")]
+        public string pName { get; set; }
+
+        [JsonProperty(PropertyName = "nickName")]
+        public string pNickName { get; set; }
 
         [JsonProperty(PropertyName = "remark")]
         public string pRemark { get; set; }
@@ -134,6 +149,14 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
     public class TwentyFourHr {
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string pAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "agentCodeDisplay")]
+        public string pAgentCodeDisplay { get; set; }
+
+        [JsonProperty(PropertyName = "name")]
+        public string pName { get; set; }
+
+        [JsonProperty(PropertyName = "nickName")]
+        public string pNickName { get; set; }
 
         [JsonProperty(PropertyName = "remark")]
         public string pRemark { get; set; }
@@ -142,6 +165,10 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
     public class Onsite {
         [JsonProperty(PropertyName = "compNo")]
         public int pCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "compName")]
+        public string pCompCName { get; set; }
+
 
         [JsonProperty(PropertyName = "remark")]
         public string pRemark { get; set; }

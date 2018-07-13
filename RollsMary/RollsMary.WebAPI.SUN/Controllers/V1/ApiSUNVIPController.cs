@@ -5,16 +5,15 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext;
 using RollsMary.WebAPI.SUN.Models;
+using RollsMary.WebAPI.SUN.Models.ApiSUNVIP;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Transactions;
 using System.Web.Http;
 using System.Web.Http.Results;
 using System.Xml.Linq;
-using RollsMary.WebAPI.SUN.Models.ApiSUNVIP;
 
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
@@ -385,7 +384,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
-#endregion
+        #endregion
 
         public List<SUNMD_GetVIPLiveOnSiteRollTranListResult> SUNMD_GetVIPLiveOnSiteRollTranList(int? pCompNo, long? pUsrId, string pRollTranNo) {
             List<SUNMD_GetVIPLiveOnSiteRollTranListResult> result = null;
@@ -446,6 +445,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return result;
         }
+
+
 
         [HttpPost]
         public JsonResult<GetVIPLiveOnSiteRollTranListRp> GetVIPLiveOnSiteRollTranList(GetVIPLiveOnSiteRollTranListRt pRt) {
@@ -1166,8 +1167,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                     return Json(_rp);
                 }
-            }
-            else {
+            } else {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
                 _rp.wMessage = MsgLang.err_Wrong_Type;
@@ -1280,14 +1280,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             string errorMsg = "";
 
             //input validation
-            if (pRt.pLatitude == 0 || pRt.pLongitude == 0 || string.IsNullOrEmpty(pRt.pPublicIP) || pRt.pRecordDatetime == DateTime.MinValue 
+            if (pRt.pLatitude == 0 || pRt.pLongitude == 0 || string.IsNullOrEmpty(pRt.pPublicIP) || pRt.pRecordDatetime == DateTime.MinValue
                 || string.IsNullOrEmpty(pRt.pType) || pRt.pBreak == null || pRt.pAttendance == null || pRt.pMove == null
-                || pRt.pNonAgentJob == null || pRt.pMeet == null || pRt.pOther == null || pRt.pTwentyFourHr == null || 
-                pRt.pOnsite == null || pRt.pStaffLst== null || pRt.pUpdUsrId == 0) {
-                    _rp.wCode = 999;
-                    _rp.wSuccess = false;
-                    _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
-                    return Json(_rp);
+                || pRt.pNonAgentJob == null || pRt.pMeet == null || pRt.pOther == null || pRt.pTwentyFourHr == null ||
+                pRt.pOnsite == null || pRt.pStaffLst == null || pRt.pUpdUsrId == 0) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
+                return Json(_rp);
             }
 
             if (pRt.pRowID != null) InsertUpdate_Mode = 'U';
@@ -1306,7 +1306,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
             List<GetVIPServiceStaffResult> ServiceStaffResult = new List<GetVIPServiceStaffResult>();
-            foreach(StaffLst staff in pRt.pStaffLst) {
+            foreach (StaffLst staff in pRt.pStaffLst) {
                 GetVIPServiceStaffResult staffData = new GetVIPServiceStaffResult() {
                     RowID = 0,
                     wTableRid = pRt.pRowID ?? 0,
@@ -1378,7 +1378,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _pXMLStr = Transform.ToXML(ServiceStaffResult).InnerXml;
                     pXML_Staff = XElement.Parse(_pXMLStr);
 
-                    SUNVIP_SetVIPRealTimeWorkRecordResult result =  _dc.SUNVIP_SetVIPRealTimeWorkRecord(pXML, pXML_Dtl, pXML_Staff, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                    SUNVIP_SetVIPRealTimeWorkRecordResult result = _dc.SUNVIP_SetVIPRealTimeWorkRecord(pXML, pXML_Dtl, pXML_Staff, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
 
                     if (errorCode != 0) throw new Exception(errorMsg);
                     _rp.wResult.wRowid = result.RowID.GetValueOrDefault();
@@ -1429,7 +1429,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 using (var _dc = new SUNVIPDataContext(__cs_API)) {
                     List<SUNVIP_GetVIPRealTimeWorkRecordListResult> WorkRecordLst = _dc.SUNVIP_GetVIPRealTimeWorkRecordList(pRt.pType, pRt.pUsrID, pRt.pRowID).ToList();
 
-                    foreach(SUNVIP_GetVIPRealTimeWorkRecordListResult WorkRecord in WorkRecordLst) {
+                    foreach (SUNVIP_GetVIPRealTimeWorkRecordListResult WorkRecord in WorkRecordLst) {
                         //handle staff lst
                         List<GetVIPServiceStaffResult> StaffLst = _dc.GetVIPServiceStaff(0, WorkRecord.RowID, "eVIPRealTimeWork").ToList();
                         List<StaffLstDetailDataModel> StaffList_Model = new List<StaffLstDetailDataModel>();
@@ -1528,7 +1528,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<VIPLiveCompStageDataModel> resultLst = new List<VIPLiveCompStageDataModel>();
 
             //input validation
-            if(pRt == null || pRt.pUsrId == 0) {
+            if (pRt == null || pRt.pUsrId == 0) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
                 _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
@@ -1537,13 +1537,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             try {
                 using (var _dc = new SUNVIPDataContext(__cs_API)) {
-                    List<SUNVIP_GetVIPLiveCompStageListResult> LiveCompStageLst =  _dc.SUNVIP_GetVIPLiveCompStageList(pRt.pUsrId).ToList();
+                    List<SUNVIP_GetVIPLiveCompStageListResult> LiveCompStageLst = _dc.SUNVIP_GetVIPLiveCompStageList(pRt.pUsrId).ToList();
                     List<SUNVIP_GetCompOnDutyVIPStaffResult> CompOnDutyVIPStaffLst = _dc.SUNVIP_GetCompOnDutyVIPStaff().ToList();
 
                     foreach (SUNVIP_GetVIPLiveCompStageListResult LiveCompStage in LiveCompStageLst) {
                         List<OnDutyVipStaffDataModel> OnDutyVipStaff = new List<OnDutyVipStaffDataModel>();
-                        foreach(SUNVIP_GetCompOnDutyVIPStaffResult CompOnDutyVIPStaff in CompOnDutyVIPStaffLst) {
-                            if(CompOnDutyVIPStaff.wCompNo == LiveCompStage.wCompNo) {
+                        foreach (SUNVIP_GetCompOnDutyVIPStaffResult CompOnDutyVIPStaff in CompOnDutyVIPStaffLst) {
+                            if (CompOnDutyVIPStaff.wCompNo == LiveCompStage.wCompNo) {
                                 OnDutyVipStaffDataModel staff = new OnDutyVipStaffDataModel() {
                                     wStaffEName = CompOnDutyVIPStaff.wStaffEName,
                                     wStatus = CompOnDutyVIPStaff.wStatus
@@ -1578,6 +1578,151 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
         #endregion
+
+        public List<SUNMD_GetVIPLiveStaffMonitorListResult> SUNMD_GetVIPLiveStaffMonitorList(long pUsrRId) {
+            List<SUNMD_GetVIPLiveStaffMonitorListResult> result = null;
+
+            using (SUNVIPDataContext _dc = new SUNVIPDataContext(__cs)) {
+                result = _dc.SUNMD_GetVIPLiveStaffMonitorList(pUsrRId).ToList();
+            }
+
+            return result;
+        }
+
+        public List<SUNMD_GetVIPTouchOptionResult> SUNMD_GetVIPTouchOption() {
+            List<SUNMD_GetVIPTouchOptionResult> result = null;
+
+            using (SUNVIPDataContext _dc = new SUNVIPDataContext(__cs)) {
+                result = _dc.SUNMD_GetVIPTouchOption().ToList();
+            }
+
+            return result;
+        }
+
+        // 員工工作匯報1.13  GetVIPLiveStaffMonitorList 
+        [HttpPost]
+        public JsonResult<getVIPLiveStaffMonitorListRp> GetVIPLiveStaffMonitorList(getVIPLiveStaffMonitorListRt pRt) {
+            getVIPLiveStaffMonitorListRp _rp = new getVIPLiveStaffMonitorListRp();
+            List<VIPLiveStaffMonitorListResultDataModel> _Model = new List<VIPLiveStaffMonitorListResultDataModel>();
+
+            bool _isValid = true;
+            try {
+
+                if (pRt != null) {
+
+                    if (pRt.pUsrID == null) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: usrId; ";
+                        _isValid = false;
+                    }
+
+                } else {
+
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    var Task1 = new Task<List<SUNMD_GetVIPLiveStaffMonitorListResult>>(() => SUNMD_GetVIPLiveStaffMonitorList(pRt.pUsrID ?? 0).ToList());
+                    var Task2 = new Task<List<SUNMD_GetVIPTouchOptionResult>>(() => SUNMD_GetVIPTouchOption().ToList());
+
+                    Task1.Start();
+                    Task2.Start();
+
+                    Task.WaitAll(Task1, Task2);
+
+                    List<SUNMD_GetVIPLiveStaffMonitorListResult> _lst = Task1.Result;
+                    List<SUNMD_GetVIPTouchOptionResult> _lst_Label = Task2.Result;
+
+
+
+                    foreach (var item in _lst) {
+                        VIPLiveStaffMonitorListResultDataModel _DataModel = new VIPLiveStaffMonitorListResultDataModel();
+
+                        _DataModel.wRecordDatetime = item.wCurDateTime;
+                        _DataModel.wUsrRId = item.wUsrRID;
+                        _DataModel.wUsrId = item.wUsrId;
+                        _DataModel.wUsrCName = item.wCName;
+                        _DataModel.wUsrName = item.wName;
+                        _DataModel.wIsOnDuty = item.wIsOnDuty;
+                        _DataModel.wType = item.wType;
+                        _DataModel.wTypeName = item.wTypeName;
+
+                        switch (item.wWorkType) {
+                            case "BREAK":
+                                _DataModel.wBreak = new Break();
+                                _DataModel.wBreak.pType = item.wWorkType;
+                                _DataModel.wBreak.pTypeName = _lst_Label.Where(x => x.wType == "BREAK_TYPE" && x.wCode == item.wWorkType).Select(x => x.wTitle).FirstOrDefault();
+                                _DataModel.wBreak.pRemark = item.wRemark;
+                                break;
+                            case "ATTENDANCE":
+                                _DataModel.wAttendance = new Attendance();
+                                _DataModel.wAttendance.pCompNo = item.wCompNo.GetValueOrDefault();
+                                _DataModel.wAttendance.pCompCName = item.wCompCName;
+                                _DataModel.wAttendance.pRemark = item.wRemark;
+                                break;
+                            case "MOVE":
+                                _DataModel.wMove = new Move();
+                                _DataModel.wMove.pLocationType = item.wLocationType;
+                                _DataModel.wMove.pLocationCompNo = item.wLocationCompNo.GetValueOrDefault();
+                                _DataModel.wMove.pLocationName = item.wLocationName;
+                                _DataModel.wMove.pToLocationType = item.wToLocationType;
+                                _DataModel.wMove.pToLocationCompNo = item.wToLocationCompNo.GetValueOrDefault();
+                                _DataModel.wMove.pToLocationName = item.wToLocationName;
+                                _DataModel.wMove.pRemark = item.wRemark;
+                                break;
+                            case "NONAGENTJOB":
+                                _DataModel.wNonAgentJob = new NonAgentJob();
+                                _DataModel.wNonAgentJob.pLocationType = item.wLocationType;
+                                _DataModel.wNonAgentJob.pLocationCompNo = item.wLocationCompNo.GetValueOrDefault();
+                                _DataModel.wNonAgentJob.pLocationName = item.wToLocationName;
+                                _DataModel.wNonAgentJob.pType = item.wType;
+                                _DataModel.wNonAgentJob.pTypeName = _lst_Label.Where(x => x.wType == "NON_JOB_TYPE" && x.wCode == item.wWorkType).Select(x => x.wTitle).FirstOrDefault();
+                                _DataModel.wNonAgentJob.pRemark = item.wRemark;
+                                break;
+                            case "MEET":
+                                _DataModel.wMeet = new Meet();
+                                _DataModel.wMeet.pAgentCodeIn = item.wAgentCodeIn;
+                                _DataModel.wMeet.pAgentCodeDisplay = item.wAgentCode_Display;
+                                _DataModel.wMeet.pName = item.wAgentCName;
+                                _DataModel.wMeet.pNickName = item.wNickName;
+                                _DataModel.wMeet.pRemark = item.wRemark;
+                                break;
+                            case "OTHER":
+                                _DataModel.wOther = new Other();
+                                _DataModel.wOther.pRemark = item.wRemark;
+                                break;
+                            case "24HR":
+                                _DataModel.wTwentyFourHr = new TwentyFourHr();
+                                _DataModel.wTwentyFourHr.pAgentCodeIn = item.wAgentCodeIn;
+                                _DataModel.wTwentyFourHr.pName = item.wAgentCName;
+                                _DataModel.wTwentyFourHr.pAgentCodeDisplay = item.wAgentCode_Display;
+                                _DataModel.wTwentyFourHr.pNickName = item.wNickName;
+                                _DataModel.wTwentyFourHr.pRemark = item.wRemark;
+                                break;
+                            case "ONSITE":
+                                _DataModel.wOnsite = new Onsite();
+                                _DataModel.wOnsite.pCompNo = item.wCompNo.GetValueOrDefault();
+                                _DataModel.wOnsite.pCompCName = item.wCompCName;
+                                _DataModel.wOnsite.pRemark = item.wRemark;
+                                break;
+                        }
+                        _Model.Add(_DataModel);
+                    }
+
+                    _rp.wResult = _Model;
+
+                    _rp.wCode = 0;
+                    _rp.wSuccess = true;
+                    _rp.wMessage = "";
+                }
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
 
     }
 }

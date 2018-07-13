@@ -1,8 +1,6 @@
 ﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
 namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
     public class getVIPRealTimeWorkRecordListRt {
@@ -78,6 +76,67 @@ namespace RollsMary.WebAPI.SUN.Models.ApiSUNVIP {
     }
 
 
+    public class getVIPLiveStaffMonitorListRt {
 
+        [JsonProperty(PropertyName = "usrId")]
+        public long? pUsrID { get; set; }
+    }
+
+    public class getVIPLiveStaffMonitorListRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public List<VIPLiveStaffMonitorListResultDataModel> wResult { get; set; }
+    }
+
+    public class VIPLiveStaffMonitorListResultDataModel {
+        [JsonProperty(PropertyName = "recordDatetime")]
+        public DateTime wRecordDatetime { get; set; }
+
+        [JsonProperty(PropertyName = "usrId")]
+        public long wUsrRId { get; set; }
+
+        [JsonProperty(PropertyName = "usrEmpNo")]
+        public string wUsrId { get; set; }
+
+        [JsonProperty(PropertyName = "usrCName")]
+        public string wUsrCName { get; set; }
+
+        [JsonProperty(PropertyName = "usrEName")]
+        public string wUsrName { get; set; }
+
+        [JsonProperty(PropertyName = "isOnDuty")]
+        public string wIsOnDuty { get; set; }
+
+        [JsonProperty(PropertyName = "type")]
+        public string wType { get; set; }
+
+        [JsonProperty(PropertyName = "TypeName")]
+
+        public string wTypeName { get; set; }
+
+
+        [JsonProperty(PropertyName = "break")]
+        public Break wBreak { get; set; }
+
+        [JsonProperty(PropertyName = "attendance")]
+        public Attendance wAttendance { get; set; }
+
+        [JsonProperty(PropertyName = "move")]
+        public Move wMove { get; set; }
+
+        [JsonProperty(PropertyName = "nonAgentJob")]
+        public NonAgentJob wNonAgentJob { get; set; }
+
+        [JsonProperty(PropertyName = "meet")]
+        public Meet wMeet { get; set; }
+
+        [JsonProperty(PropertyName = "other")]
+        public Other wOther { get; set; }
+
+        [JsonProperty(PropertyName = "24hr")]
+        public TwentyFourHr wTwentyFourHr { get; set; }
+
+        [JsonProperty(PropertyName = "onsite")]
+        public Onsite wOnsite { get; set; }
+    }
 
 }

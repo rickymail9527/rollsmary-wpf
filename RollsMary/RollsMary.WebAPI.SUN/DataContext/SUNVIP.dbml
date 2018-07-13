@@ -656,4 +656,34 @@
       <Column Name="wUpdUsrEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNMD_GetVIPLiveStaffMonitorList" Method="SUNMD_GetVIPLiveStaffMonitorList">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUNMD_GetVIPLiveStaffMonitorListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsOnDuty" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="RowID1" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wVIPRealTimeWorkRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wWorkType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLocationType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wLocationCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wToLocationType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wToLocationCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wToLocationName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
