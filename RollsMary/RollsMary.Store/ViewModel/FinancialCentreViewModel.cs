@@ -149,6 +149,7 @@ namespace RollsMary.Store.ViewModel {
 
                 wRollingBatchGuid = ((FinancialCentreModel)ParamIn).wRollingBatchGuid;
                 wRollingAgentCodeIn = ((FinancialCentreModel)ParamIn).wRollingAgentCodeIn;
+                RollingDtl = ((FinancialCentreModel)ParamIn).RollingDtl;
                 __DisplayType = ((FinancialCentreModel)ParamIn).pDisplayType;
                 __DisplayModel = FinancialDisplayLst.Options.Where(q => q.DisplayType == __DisplayType).FirstOrDefault();
 
@@ -1073,7 +1074,8 @@ namespace RollsMary.Store.ViewModel {
         private string __wRollingAgentCodeIn;
         public string wRollingAgentCodeIn { get { return __wRollingAgentCodeIn; } set { Set(() => wRollingAgentCodeIn, ref __wRollingAgentCodeIn, value); } }
 
-
+        private TransferRollingModel __RollingDtl;
+        public TransferRollingModel RollingDtl { get { return __RollingDtl; } set { Set(() => RollingDtl, ref __RollingDtl, value); } }
 
         private string __isEasyBetNewFlow;
         public string IsEastBetNewFlow { get { return __isEasyBetNewFlow; } set { Set(() => IsEastBetNewFlow, ref __isEasyBetNewFlow, value); } }
@@ -2772,6 +2774,7 @@ namespace RollsMary.Store.ViewModel {
                 pTM.wCanVoid = FinancialServiceType == "TRANSFER" ? 'N' : 'Y';
                 pTM.wRollingBatchGuid = wRollingBatchGuid;
                 pTM.wRollingAgentCodeIn = wRollingAgentCodeIn;
+                pTM.RollingDtl = RollingDtl;
 
                 if (Vis_WithStore && IsWithStore) {
                     pTM.wWithStore = 'Y';

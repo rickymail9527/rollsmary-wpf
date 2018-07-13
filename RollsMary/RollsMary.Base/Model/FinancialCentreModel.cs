@@ -42,5 +42,8 @@ namespace RollsMary.Base.Model {
         public string wRollingBatchGuid { get; set; }
         public string wRollingAgentCodeIn { get; set; }
 
+        public TransferRollingModel RollingDtl { get; set; }
+
+
     }
 }

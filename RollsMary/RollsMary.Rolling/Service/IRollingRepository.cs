@@ -142,7 +142,7 @@ namespace RollsMary.Rolling.Service {
 
         Task<GetRollingCentreAgentIOURp> GetRollingCentreAgentIOUAsync(GetRollingCentreAgentIOURt pRt);
 
-        Task<GetRollingCentreInfoRp> GetRollingCentreInfoAsync(GetRollingCentreInfoRt pRt);
+        GetRollingCentreInfoRp GetRollingCentreInfo(GetRollingCentreInfoRt pRt);
 
         Task<SetRollingBatchRp> SetRollingV2(SetRollingBatchRt pRt);
 

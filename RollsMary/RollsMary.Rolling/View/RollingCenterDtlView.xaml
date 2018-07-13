@@ -131,7 +131,7 @@
                                             VerticalAlignment="Center"
                                             IsReadOnly="True"
                                             Style="{StaticResource TextBoxStyle}"
-                                            Text="{Binding ATARefNo}" />
+                                            Text="{Binding wRefNo}" />
                                     </StackPanel>
 
                                     <StackPanel
@@ -351,98 +351,6 @@
                     HorizontalScrollBarVisibility="Auto"
                     VerticalScrollBarVisibility="Auto">
                     <StackPanel>
-                        <!--<StackPanel>
-                            <uc:UcAgentView DataContext="{Binding UcAgentVM}" />
-                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtRefTranNo}" />
-                                <TextBox
-                                    x:Name="tbRefNo"
-                                    Style="{StaticResource TextBoxStyle}"
-                                    Text="{Binding wRefTranNo}">
-                                    <i:Interaction.Triggers>
-                                        <i:EventTrigger EventName="LostFocus">
-                                            <i:InvokeCommandAction Command="{Binding GetBatchCommand}" />
-                                        </i:EventTrigger>
-                                    </i:Interaction.Triggers>
-                                    <TextBox.InputBindings>
-                                        <KeyBinding
-                                            Key="Enter"
-                                            Command="{Binding GetBatchCommand}"
-                                            CommandParameter="{Binding ElementName=tbRefNo, Path=Text}" />
-                                    </TextBox.InputBindings>
-                                </TextBox>
-
-                            </StackPanel>
-                        </StackPanel>
-                        <TextBlock
-                        Margin="5,0,0,0"
-                        HorizontalAlignment="Left"
-                        Style="{StaticResource TitleLabel_Style2}"
-                        Text="{x:Static lang:Lang.txtBatchNo}" />
-
-                        <Button
-                            Margin="5,0,0,0"
-                            HorizontalAlignment="Left"
-                            VerticalAlignment="Center"
-                            Command="{Binding AddCapitalCommand}"
-                            Style="{StaticResource ButtonStyle_ListView_Add}" />
-
-
-                        <b:ListViewEx
-                            Margin="0,0,0,10"
-                            VerticalAlignment="Stretch"
-                            b:GridViewSort.DataSort="True"
-                            ItemsSource="{Binding GetRollingCentreAgentInfoLst, Mode=TwoWay}"
-                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                            ScrollViewer.VerticalScrollBarVisibility="Visible"
-                            SelectedItem="{Binding SelectedGetRollingCentreAgentInfo, Mode=TwoWay}"
-                            SelectionMode="Single">
-                            <i:Interaction.Triggers>
-
-                                <i:EventTrigger EventName="PreviewMouseLeftButtonDown">
-
-                                    <i:InvokeCommandAction Command="{Binding OnSelectBatchGuidCommand}" CommandParameter="CASH" />
-
-                                </i:EventTrigger>
-
-                            </i:Interaction.Triggers>
-
-                            <ListView.Resources>
-                                <Style BasedOn="{StaticResource {x:Type ListViewItem}}" TargetType="ListViewItem">
-                                    <Style.Triggers>
-                                        <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
-                                            <BeginStoryboard>
-                                                <Storyboard>
-                                                    <BooleanAnimationUsingKeyFrames Storyboard.TargetProperty="(ListViewItem.IsSelected)">
-
-                                                        <DiscreteBooleanKeyFrame KeyTime="0" Value="True" />
-                                                    </BooleanAnimationUsingKeyFrames>
-                                                </Storyboard>
-                                            </BeginStoryboard>
-
-                                        </EventTrigger>
-                                    </Style.Triggers>
-
-                                </Style>
-                            </ListView.Resources>
-
-
-
-                            <b:ListViewEx.View>
-                                <GridView>
-
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wInDateTime}" />
-                        -->
-                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>-->
-                        <!--
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.wCurrCode}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wRateType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RateTypeOptLst.Options}}" Header="{x:Static lang:Lang.wRateType}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wCardCode}" Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" />
-
-
-                                </GridView>
-                            </b:ListViewEx.View>
-                        </b:ListViewEx>-->
 
                         <StackPanel>
 
@@ -1122,7 +1030,7 @@
                             </AdornerDecorator>
 
 
-                            <!--  資金來源 - 借貸  -->
+                            <!--  轉碼比例  -->
                             <AdornerDecorator Margin="0,0,0,10" DockPanel.Dock="Top">
                                 <StackPanel Margin="0,0,0,10">
                                     <Border Style="{StaticResource BorderStyle_Header}">
