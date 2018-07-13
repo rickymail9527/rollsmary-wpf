@@ -38,32 +38,34 @@
                 HorizontalAlignment="Right"
                 DataContext="{Binding UcPagerVM}"
                 DockPanel.Dock="Bottom" />
-            <b:ListViewEx
-                ItemsSource="{Binding TelebetCustomerIDAmountInfoLst}"
-                ScrollViewer.HorizontalScrollBarVisibility="Visible"
-                ScrollViewer.VerticalScrollBarVisibility="Auto"
-                Visibility="{Binding VisAmount}">
-                <b:ListViewEx.View>
-                    <GridView>
-                        <GridViewColumn DisplayMemberBinding="{Binding wTelbCustomerID}" Header="{x:Static lang:Lang.wTelbLoginID}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" Header="{x:Static lang:Lang.global_txtName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wOutAmountPoint}" />
-                    </GridView>
-                </b:ListViewEx.View>
-            </b:ListViewEx>
-            <b:ListViewEx
-                ItemsSource="{Binding TelebetCustomerIDAmountInfoLst}"
-                ScrollViewer.HorizontalScrollBarVisibility="Visible"
-                ScrollViewer.VerticalScrollBarVisibility="Auto"
-                Visibility="{Binding VisWinLossAmount}">
-                <b:ListViewEx.View>
-                    <GridView>
-                        <GridViewColumn DisplayMemberBinding="{Binding wTelbCustomerID}" Header="{x:Static lang:Lang.wTelbLoginID}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" Header="{x:Static lang:Lang.global_txtName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wWinLossAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wWinLossAmountPoint}" />
-                    </GridView>
-                </b:ListViewEx.View>
-            </b:ListViewEx>
+            <StackPanel>
+                <b:ListViewEx
+                    ItemsSource="{Binding TelebetCustomerIDAmountInfoLst}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                    Visibility="{Binding VisAmount}">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn DisplayMemberBinding="{Binding wTelbCustomerID}" Header="{x:Static lang:Lang.wTelbLoginID}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" Header="{x:Static lang:Lang.global_txtName}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wOutAmountPoint}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+                <b:ListViewEx
+                    ItemsSource="{Binding TelebetCustomerIDAmountInfoLst}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Visible"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                    Visibility="{Binding VisWinLossAmount}">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn DisplayMemberBinding="{Binding wTelbCustomerID}" Header="{x:Static lang:Lang.wTelbLoginID}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCustCName}" Header="{x:Static lang:Lang.global_txtName}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wWinLossAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wWinLossAmountPoint}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </StackPanel>
         </DockPanel>
     </AdornerDecorator>
 </local:BaseCore>
