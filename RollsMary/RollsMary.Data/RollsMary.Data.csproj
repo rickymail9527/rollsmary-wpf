@@ -422,7 +422,7 @@
     <Compile Include="Extend\Master\GetCurrencyRateResult.cs" />
     <Compile Include="Extend\Master\GetGiftResult.cs" />
     <Compile Include="Extend\Master\GetMUser_ByDeptResult.cs" />
-    <Compile Include="Extend\Master\GetServiceCounterGPSLstResult.cs" />
+    <Compile Include="Extend\Master\GetCompanyGPSLstResult.cs" />
     <Compile Include="Extend\Master\GetTeamLst_ByUsrResult.cs" />
     <Compile Include="Extend\Master\GetTeamTargetSetResult.cs" />
     <Compile Include="Extend\OperateDb\GetDocumentByCategoryTypeResult.cs" />
