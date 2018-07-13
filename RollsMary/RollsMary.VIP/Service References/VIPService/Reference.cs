@@ -3457,6 +3457,12 @@ namespace RollsMary.VIP.VIPService {
         private string wApprovedStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthorizerAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthorizerNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wBirthdayDayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3503,6 +3509,9 @@ namespace RollsMary.VIP.VIPService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsRefusedContactField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wOtherRelationshipField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPersonNameField;
@@ -3621,6 +3630,32 @@ namespace RollsMary.VIP.VIPService {
                 if ((object.ReferenceEquals(this.wApprovedStatusField, value) != true)) {
                     this.wApprovedStatusField = value;
                     this.RaisePropertyChanged("wApprovedStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthorizerAgentCodeIn {
+            get {
+                return this.wAuthorizerAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthorizerAgentCodeInField, value) != true)) {
+                    this.wAuthorizerAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAuthorizerAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthorizerName {
+            get {
+                return this.wAuthorizerNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthorizerNameField, value) != true)) {
+                    this.wAuthorizerNameField = value;
+                    this.RaisePropertyChanged("wAuthorizerName");
                 }
             }
         }
@@ -3829,6 +3864,19 @@ namespace RollsMary.VIP.VIPService {
                 if ((object.ReferenceEquals(this.wIsRefusedContactField, value) != true)) {
                     this.wIsRefusedContactField = value;
                     this.RaisePropertyChanged("wIsRefusedContact");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wOtherRelationship {
+            get {
+                return this.wOtherRelationshipField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wOtherRelationshipField, value) != true)) {
+                    this.wOtherRelationshipField = value;
+                    this.RaisePropertyChanged("wOtherRelationship");
                 }
             }
         }

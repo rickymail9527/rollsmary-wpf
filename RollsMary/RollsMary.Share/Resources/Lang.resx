@@ -28063,11 +28063,17 @@
   <data name="msgDuplicateRelateAgent" xml:space="preserve">
     <value>重複相關戶口</value>
   </data>
-  <data name="msgEmptyRelateAgentOrVIPPerson" xml:space="preserve">
-    <value>相關戶口或客戶為空</value>
+  <data name="msgRelateAgentWithNullVIPPerson" xml:space="preserve">
+    <value>相關戶口客戶姓名不能為空</value>
+  </data>
+  <data name="txtNoVIPPersonOfRelateAgent" xml:space="preserve">
+    <value>此戶口【{0}】沒有VIP客戶資料</value>
   </data>
   <data name="msgDeleteRelateAgent" xml:space="preserve">
     <value>確定要刪除此相關戶口？</value>
+  </data>
+  <data name="msgGiftTypeMessage002" xml:space="preserve">
+    <value>送禮券不能上傳禮物圖片。</value>
   </data>
   <data name="txtCustLoss" xml:space="preserve">
     <value>客下</value>

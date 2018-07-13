@@ -12148,15 +12148,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 相關戶口或客戶為空.
-        /// </summary>
-        public static string msgEmptyRelateAgentOrVIPPerson {
-            get {
-                return ResourceManager.GetString("msgEmptyRelateAgentOrVIPPerson", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 結束日期必須大於開始日期.
         /// </summary>
         public static string msgEndDateLargerThenStartday {
@@ -12360,6 +12351,15 @@ namespace RollsMary.Share.Resources {
         public static string msgGiftSubtypeError {
             get {
                 return ResourceManager.GetString("msgGiftSubtypeError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 送禮券不能上傳禮物圖片。.
+        /// </summary>
+        public static string msgGiftTypeMessage002 {
+            get {
+                return ResourceManager.GetString("msgGiftTypeMessage002", resourceCulture);
             }
         }
         
@@ -13026,6 +13026,15 @@ namespace RollsMary.Share.Resources {
         public static string msgRegNotMath {
             get {
                 return ResourceManager.GetString("msgRegNotMath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 相關戶口客戶姓名不能為空.
+        /// </summary>
+        public static string msgRelateAgentWithNullVIPPerson {
+            get {
+                return ResourceManager.GetString("msgRelateAgentWithNullVIPPerson", resourceCulture);
             }
         }
         
@@ -38646,6 +38655,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNovember {
             get {
                 return ResourceManager.GetString("txtNovember", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 此戶口【{0}】沒有VIP客戶資料.
+        /// </summary>
+        public static string txtNoVIPPersonOfRelateAgent {
+            get {
+                return ResourceManager.GetString("txtNoVIPPersonOfRelateAgent", resourceCulture);
             }
         }
         

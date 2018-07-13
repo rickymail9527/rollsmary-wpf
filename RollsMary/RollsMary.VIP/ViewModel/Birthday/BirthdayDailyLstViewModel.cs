@@ -85,7 +85,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         private void LoadDept() {
-            this.__deptLst = Utils.LoadDept();
+            this.__deptLst = Utils.LoadBirthdayDept();
         }
 
         private void LoadGiftType() {

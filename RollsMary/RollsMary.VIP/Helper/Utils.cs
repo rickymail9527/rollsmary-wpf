@@ -90,16 +90,19 @@ namespace RollsMary.VIP.Helper {
             return new ReadOnlyCollection<Option>(_giftTypeLst);
         }
 
-        public static ReadOnlyCollection<Option> LoadDept() {
+        public static ReadOnlyCollection<Option> LoadBirthdayDept(bool pEmptyOption = true) {
             var _deptLst = SysInfo.Department.Where(item => (item.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && item.wIsRealDept == 'Y')
-                                               .OrderBy(item => item.wSeqNo)
-                                               .Select(item => new Option() {
-                                                   Title = item.wCName,
-                                                   Key = string.IsNullOrWhiteSpace(item.wDeptCode_CRM) ? item.wCode : item.wDeptCode_CRM,
-                                                   KeyID = item.RowID
-                                               })
-                                               .ToList();
-            _deptLst.Insert(0, new Option { Key = string.Empty, KeyID = 0, Title = string.Empty });
+                                             .Where(item => item.wCode == "HOUSEKEEPER" || item.wCode == "DEVELOP")
+                                             .OrderByDescending(item => item.wCode)
+                                             .Select(item => new Option() {
+                                                 Key = item.wCode == "HOUSEKEEPER" ? "VIP" : "MD",
+                                                 KeyID = item.RowID,
+                                                 Title = item.wCName
+                                             })
+                                             .ToList();
+            if (pEmptyOption)
+                _deptLst.Insert(0, new Option { Key = string.Empty, KeyID = 0, Title = string.Empty });
+
             _deptLst.Foreach(item => {
                 item.wDescr = item.Key == "MD" ? "#FFF5A623" : "#FFB5A77E";
                 item.Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr));
@@ -133,10 +136,14 @@ namespace RollsMary.VIP.Helper {
             return _lst;
         }
 
-        public static ReadOnlyCollection<Option> LoadYNLst() {
-            return new ReadOnlyCollection<Option>(new[] {
-                    new Option { Key = "N", Title = Lang.global_txtNo },
-                    new Option { Key = "Y", Title = Lang.global_txtYes }
+        public static ReadOnlyCollection<Option> LoadYNLst(bool pEmptyOption) {
+            return pEmptyOption ? new ReadOnlyCollection<Option>(new[] {
+                new Option { Key = string.Empty, Title = string.Empty },
+                new Option { Key = "N", Title = Lang.global_txtNo },
+                new Option { Key = "Y", Title = Lang.global_txtYes }
+            }) : new ReadOnlyCollection<Option>(new[] {
+                new Option { Key = "N", Title = Lang.global_txtNo },
+                new Option { Key = "Y", Title = Lang.global_txtYes }
             });
         }
 

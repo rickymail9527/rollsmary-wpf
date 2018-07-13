@@ -120,7 +120,7 @@
                                                                         <i:ParameterCollection>
                                                                             <i:Parameter Key="Birthday" Value="{Binding Date}" />
                                                                             <i:Parameter Key="TargetType" Value="{x:Type local:BirthdayDailyLstView}" />
-                                                                            <i:Parameter Key="Parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=6}}" />
+                                                                            <i:Parameter Key="Parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=5}}" />
                                                                         </i:ParameterCollection>
                                                                     </i:CallMethodAction.Parameter>
                                                                 </i:CallMethodAction>

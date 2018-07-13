@@ -49,15 +49,25 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                         }
                     };
                 }
+
                 return __pageVM;
             }
         }
 
+        // 篩選條件（IsFilterExpanded = true）
         private Filter __filterVM;
         public Filter FilterVM {
             get { return __filterVM ?? (__filterVM = new Filter()); }
         }
 
+        // 篩選條件字符串（IsFilterExpanded = false）
+        private string __filterStr;
+        public string FilterStr {
+            get { return __filterStr; }
+            private set { this.SetValue(ref __filterStr, value); }
+        }
+
+        // 是否顯示篩選條件（默認顯示）
         private bool __isFilterExpanded = true;
         public bool IsFilterExpanded {
             get { return __isFilterExpanded; }
@@ -67,6 +77,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                         this.FilterStr = string.Empty;
                     } else {
                         var _filterStr = string.Empty;
+                        // 日曆類型（新曆、舊曆）
+                        // 什麽都沒選，則同時選擇新曆、舊曆
                         var _calendar = this.FilterVM["CalendarType"];
                         if (!string.IsNullOrWhiteSpace(_calendar?.SelectedItem?.Key)) {
                             if (_calendar.SelectedItem.Key == "Lunar") {
@@ -80,6 +92,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                             _filterStr += $"{ChineseCalendar.GetLunarYearMonthDay(this.__birthday)} ({Lang.txtLunarCalendarType})";
                         }
 
+                        // 地區
                         if (!string.IsNullOrWhiteSpace(this.__region?.Key))
                             _filterStr += $" {Lang.txtRegionTitle}：{this.__region.Title}";
 
@@ -93,11 +106,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
-        private string __filterStr;
-        public string FilterStr {
-            get { return __filterStr; }
-            private set { this.SetValue(ref __filterStr, value); }
-        }
+
 
         // 是否展開所有Record
         private bool __isExpandedAll;
@@ -110,6 +119,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
+        // 日曆類型，用來通知Calendar更新數據
         private string __calendarType;
         public string CalendarType {
             get { return __calendarType; }
@@ -158,7 +168,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         private ObservableCollection<Option> __ynLst;
         public ObservableCollection<Option> YNLst {
-            get { return __ynLst ?? (__ynLst = new ObservableCollection<Option>(Utils.LoadYNLst())); }
+            get { return __ynLst ?? (__ynLst = new ObservableCollection<Option>(Utils.LoadYNLst(false))); }
         }
 
         private ObservableCollection<Option> __genderLst;
@@ -214,8 +224,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         public override bool Before_SaveCommand() {
             var _edithBirthday = this.__edithBirthday;
             var _message = string.Empty;
-            if (!_edithBirthday.IsValid(out _message) || !_edithBirthday.BirthdayGiftLst.All(item => item.IsValid(out _message))) {
-                var _propValue = typeof(Lang).GetProperty(_message).GetValue(null, null);
+            if (!_edithBirthday.IsValid(out _message) || (_edithBirthday.GiftType != "001" && !_edithBirthday.BirthdayGiftLst.All(item => item.IsValid(out _message)))) {
+                var _propValue = typeof(Lang).GetProperty(_message)?.GetValue(null, null);
 
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, _propValue ?? _message));
                 return false;
@@ -225,10 +235,11 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         public async override void Run_SaveCommand() {
-            // 定義臨時變量，防止異常保存，其他操作把__edithBirthday清空了
             var _edithBirthday = this.__edithBirthday;
-            if (_edithBirthday?.IsBusy == false) {
+            if (_edithBirthday.IsBusy == false) {
                 _edithBirthday.IsBusy = true;
+
+                this.IsBusy = true;
 
                 var _rp = await Task.Run(() => this.SaveBirthdayResult(_edithBirthday, base.UpdateUserRid.GetValueOrDefault(0)));
                 if (_rp?.msg == "OK") {
@@ -238,10 +249,12 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     _edithBirthday.OnLoaded();
 
                     this.Saved?.Invoke(this, new EventArgs());
-                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                 } else {
                     ShowMessage(DialogType.Error, _rp.msg);
                 }
+
+                this.IsBusy = false;
 
                 _edithBirthday.IsBusy = false;
             }
@@ -282,7 +295,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     this.IsBusy = true;
 
                     Parallel.Invoke(
-                        () => _deptLst = this.__isInitial ? Utils.LoadDept() : null,
+                        () => _deptLst = this.__isInitial ? Utils.LoadBirthdayDept(false) : null,
                         () => _giftTypeLst = this.__isInitial ? Utils.LoadGiftType(false) : null,
                         () => _relationshipLst = this.__isInitial ? Utils.LoadRelationship(false) : null,
                         () => _approvedStatusLst = this.__isInitial ? Utils.LoadApprovedStatus(false) : null,
@@ -313,8 +326,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     this.LoadContactWayCallback(_contactWayLst, this.__isInitial);
                     this.LoadCurrencyCallback(_currencyLst, this.__isInitial);
                     this.LoadBirthdaySourceCallback(_birthdaySourceLst, this.__isInitial);
+                    // 篩選條件
                     this.SetFilter(this.__isInitial);
-
+                    // 加載數據
                     this.LoadVIPPersonBirthdayCallback(_rp, _agentFollowLst);
                     this.SetPage(_rp);
 
@@ -460,6 +474,41 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
         #endregion
 
+        #region Load Filter
+        private void SetFilter(bool shouldUpdate = false) {
+            if (shouldUpdate) {
+                this.FilterVM.FilterLst.Add(new FilterItem("AgentCode", FilterType.TextBox, 1, false) {
+                    Title = Lang.txtAgentCodeInTitle,
+                    StringFormat = "pAgentCode=\"{0}\""
+                });
+
+                this.FilterVM.FilterLst.Add(new FilterItem("CalendarType", FilterType.ComboBox, 2, false) {
+                    Title = $"{Lang.txtSolarCalendarType}/{Lang.txtLunarCalendarType}",
+                    ItemsSource = Utils.LoadCalendarType(true),
+                    StringFormat = "pCalendarType=\"{0}\""
+                });
+
+                this.FilterVM.FilterLst.Add(new FilterItem("ApprovedStatus", FilterType.ComboBox, 3, false) {
+                    Title = Lang.txtApprovedStatus,
+                    ItemsSource = Utils.LoadApprovedStatus(true),
+                    StringFormat = "pApprovedStatus=\"{0}\""
+                });
+
+                this.FilterVM.FilterLst.Add(new FilterItem("GiftType", FilterType.ComboBox, 4, false) {
+                    Title = Lang.txtBirthdayGiftType,
+                    ItemsSource = Utils.LoadGiftType(true),
+                    StringFormat = "pGiftType=\"{0}\""
+                });
+
+                this.FilterVM.FilterLst.Add(new FilterItem("GiftStatus", FilterType.ComboBox, 5, false) {
+                    Title = Lang.txtBirthdayGiftStatus,
+                    ItemsSource = Utils.LoadGiftStatus(true),
+                    StringFormat = "pGiftStatus=\"{0}\""
+                });
+            }
+        }
+        #endregion
+
         #region Load Birthday
         private GetBirthdayLstRp LoadVIPPersonBirthday(int pPageNum, int pPageSize, IEnumerable<string> filterLst) {
             var _xmlFilter = $"<Filter {(filterLst?.Any() == true ? string.Join(" ", filterLst.Where(filter => !string.IsNullOrWhiteSpace(filter))) : null)} />";
@@ -513,6 +562,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 AgentIdentity = result.wAgentIdentity,
                 PersonName = result.wPersonName,
                 Relationship = result.wRelationship,
+                AuthorizerName = result.wAuthorizerName,
                 ApprovedStatus = result.wApprovedStatus,
                 GiftStatus = result.wGiftStatus,
                 IsChineseCalendar = result.wCalendarType == "Lunar",
@@ -534,24 +584,37 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 _birthday.Birthday = new DateTime(result.wBirthdayYear, result.wBirthdayMonth, result.wBirthdayDay);
             }
 
-            // VIP客户关系
-            _birthday.Relationship = this.RelationshipLst.FirstOrDefault(item => item.Key == result.wRelationship)?.Title ?? result.wRelationship;
+            // VIP客户關係
+            // 其他關係
+            if (result.wRelationship == "999")
+                _birthday.Relationship = result.wOtherRelationship;
+            else
+                _birthday.Relationship = this.RelationshipLst.FirstOrDefault(item => item.Key == result.wRelationship)?.Title ?? result.wRelationship;
 
-            #region 戶口跟進組別、跟進人
+            // 跟進部門
+            _birthday.DeptLst.AddRange(this.DeptLst.Select(item => new Option {
+                Key = item.Key,
+                KeyID = item.KeyID,
+                Title = item.Title,
+                Color = item.Color
+            }));
+
             // 戶口跟進組別、跟進人
             {
                 var _lst = pAgentFollowLst?.Where(item => item.wAgentCodeIn == _birthday.AgentCodeIn).ToArray();
                 _birthday.AgentFollowLst = _lst?.Length > 0 ? new ReadOnlyCollection<GetAgentFollowForVIPResult>(_lst) : null;
             }
 
+            // 跟進部門
+            if (_birthday.FollowDeptRid <= 0) {
+                _birthday.FollowDeptRid = this.DeptLst.FirstOrDefault()?.KeyID ?? 0;
+            }
+
             // 如果組別不在當月，Insert一條記錄，此記錄為ReadOnly
             var _team = _birthday.FollowTeamLst?.FirstOrDefault(item => item.KeyID == result.wFollowTeamRid);
             if (_team == null) {
                 _team = new Option { KeyID = result.wFollowTeamRid, Title = result.wFollowTeamName, IsEnabled = false };
-
-                var _lst = _birthday.FollowTeamLst?.ToList() ?? new List<Option>();
-                _lst.Insert(0, _team);
-                _birthday.FollowTeamLst = new ReadOnlyCollection<Option>(_lst);
+                _birthday.FollowTeamLst.Add(_team);
             }
             _birthday.FollowTeam = _team;
 
@@ -559,13 +622,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             var _usr = _birthday.FollowUsrLst?.FirstOrDefault(item => item.KeyID == result.wFollowUsrRid);
             if (_usr == null) {
                 _usr = new Option { KeyID = result.wFollowUsrRid, Title = result.wFollowUsrName, IsEnabled = false };
-
-                var _lst = _birthday.FollowUsrLst?.ToList() ?? new List<Option>();
-                _lst.Insert(0, _usr);
-                _birthday.FollowUsrLst = new ReadOnlyCollection<Option>(_lst);
+                _birthday.FollowUsrLst.Add(_usr);
             }
             _birthday.FollowUsr = _usr;
-            #endregion
 
             return _birthday;
         }
@@ -579,39 +638,6 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
         #endregion
-
-        private void SetFilter(bool shouldUpdate = false) {
-            if (shouldUpdate) {
-                this.FilterVM.FilterLst.Add(new FilterItem("AgentCode", FilterType.TextBox, 1, false) {
-                    Title = Lang.txtAgentCodeInTitle,
-                    StringFormat = "pAgentCode=\"{0}\""
-                });
-
-                this.FilterVM.FilterLst.Add(new FilterItem("CalendarType", FilterType.ComboBox, 2, false) {
-                    Title = $"{Lang.txtSolarCalendarType}/{Lang.txtLunarCalendarType}",
-                    ItemsSource = Utils.LoadCalendarType(true),
-                    StringFormat = "pCalendarType=\"{0}\""
-                });
-
-                this.FilterVM.FilterLst.Add(new FilterItem("ApprovedStatus", FilterType.ComboBox, 3, false) {
-                    Title = Lang.txtApprovedStatus,
-                    ItemsSource = Utils.LoadApprovedStatus(true),
-                    StringFormat = "pApprovedStatus=\"{0}\""
-                });
-
-                this.FilterVM.FilterLst.Add(new FilterItem("GiftType", FilterType.ComboBox, 4, false) {
-                    Title = Lang.txtBirthdayGiftType,
-                    ItemsSource = Utils.LoadGiftType(true),
-                    StringFormat = "pGiftType=\"{0}\""
-                });
-
-                this.FilterVM.FilterLst.Add(new FilterItem("GiftStatus", FilterType.ComboBox, 5, false) {
-                    Title = Lang.txtBirthdayGiftStatus,
-                    ItemsSource = Utils.LoadGiftStatus(true),
-                    StringFormat = "pGiftStatus=\"{0}\""
-                });
-            }
-        }
         #endregion
 
         #region Save Result
@@ -622,7 +648,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     throw new ArgumentException(Lang.global_msgMissActionCode);
 
                 var _rt = new ActionBirthdayRt {
-                    pBirthdayLst = this.SetBirthdayResult(pBirthday, pUpdBy),
+                    pBirthdayLst = pBirthday.SetBirthdayResult(pUpdBy),
                     pBirthdayGiftLst = pBirthday.SetBirthdayGiftResult(pUpdBy),
                     pBirthdayGiftImgLst = pBirthday.SetBirthdayGiftImageResult(pUpdBy),
                     bMainCompNo = LoginInfo.wCompMainNo,
@@ -634,35 +660,14 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 return new ActionBirthdayRp { msg = e.Message };
             }
         }
-
-        private GetBirthdayResult[] SetBirthdayResult(BirthdayDtlViewModel pBirthday, long pUpdBy) {
-            return new[] {
-                new GetBirthdayResult {
-                    RowID = pBirthday.RowID,
-                    wVIPPersonRid = pBirthday.VIPPersonRid,
-                    wYear = pBirthday.Year,
-                    wIsLeapMonth = pBirthday.IsLeapMonth,
-                    wGiftType = pBirthday.GiftType,
-                    wIsPushWeChat = pBirthday.IsPushWeChat ? 'Y' : 'N',
-                    wIsRefusedContact = pBirthday.IsRefusedContact,
-                    wPresetGiftDt = pBirthday.PresetGiftDt,
-                    wCreditAmt = pBirthday.CreditAmt,
-                    wRegion = pBirthday.Region,
-                    wFollowDeptRid = pBirthday.FollowDeptRid,
-                    wFollowTeamRid = pBirthday.FollowTeamRid.Value,
-                    wFollowUsrRid = pBirthday.FollowUsrRid.Value,
-                    wApprovedStatus = pBirthday.ApprovedStatus,
-                    wGiftStatus = pBirthday.GiftStatus,
-                    wSMSStatus = pBirthday.SMSStatus,
-                    wCrtBy = pUpdBy,
-                    wCrtDt = DateTime.Now,
-                    wUpdBy = pUpdBy,
-                    wUpdDt = DateTime.Now,
-                    wStatus = 'A',
-                }
-            };
-        }
         #endregion
+
+        private void ShowRowDetail(BirthdayDtlViewModel birthday) {
+            if (this.BirthdayLst.All(item => item.IsGiftDetailVisible))
+                this.IsExpandedAll = true;
+            else if (this.BirthdayLst.All(item => !item.IsGiftDetailVisible))
+                this.IsExpandedAll = false;
+        }
 
         public void SetBirthday(DateTime pBirthday) {
             if (this.__birthday != pBirthday) {
@@ -681,7 +686,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         public void FilterButton_Click(object sender, RoutedEventArgs e) {
-            this.CalendarType = this.FilterVM.FilterLst.FirstOrDefault(item => item.Name == "CalendarType")?.SelectedItem?.Key;
+            this.CalendarType = this.FilterVM["CalendarType"]?.SelectedItem?.Key;
 
             this.PageVM.PageNum = 1;
         }
@@ -697,13 +702,6 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         public void SaveBirthday(BirthdayDtlViewModel birthday) {
             this.__edithBirthday = birthday;
-        }
-
-        private void ShowRowDetail(BirthdayDtlViewModel birthday) {
-            if (this.BirthdayLst.All(item => item.IsGiftDetailVisible))
-                this.IsExpandedAll = true;
-            else if (this.BirthdayLst.All(item => !item.IsGiftDetailVisible))
-                this.IsExpandedAll = false;
         }
     }
 }

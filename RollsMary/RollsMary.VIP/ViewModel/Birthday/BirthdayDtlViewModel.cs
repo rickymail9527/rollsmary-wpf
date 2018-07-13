@@ -18,6 +18,11 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         private DateTime __birthdayOfThisYear;
         private IVIPRepository __repository;
 
+        private BirthdayDtlViewModel(DateTime pBirthdayOfThisYear) {
+            this.__birthdayOfThisYear = pBirthdayOfThisYear;
+            this.__repository = new VIPRepository();
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -26,14 +31,11 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         /// <param name="pYear"></param>
         /// <param name="pIsLeapMonth"></param>
         /// <param name="pBirthdayOfThisYear">// 今年生日（日曆選擇新曆日曆），用來計算預算</param>
-        public BirthdayDtlViewModel(long pRowID, long pVIPPersonRid, int pYear, char pIsLeapMonth, DateTime pBirthdayOfThisYear) {
+        public BirthdayDtlViewModel(long pRowID, long pVIPPersonRid, int pYear, char pIsLeapMonth, DateTime pBirthdayOfThisYear) : this(pBirthdayOfThisYear) {
             this.RowID = pRowID;
             this.VIPPersonRid = pVIPPersonRid;
             this.Year = pYear;
             this.IsLeapMonth = pIsLeapMonth;
-
-            this.__birthdayOfThisYear = pBirthdayOfThisYear;
-            this.__repository = new VIPRepository();
         }
 
         public long RowID { get; }
@@ -63,30 +65,14 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __isGiftDetailVisible, value); }
         }
 
-        // 跟進部門
-        private long __followDeptRid;
-        public long FollowDeptRid {
-            get { return __followDeptRid; }
-            set { this.SetValue(ref __followDeptRid, value); }
-        }
-
-        // 部門綁定到客戶頭像顏色，不要刪除此屬性
-        private Option __followDept;
-        public Option FollowDept {
-            get { return __followDept; }
-            set { this.SetValue(ref __followDept, value); }
-        }
-
         // 禮物類別
         private string __giftType;
         [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtBirthdayGiftType))]
         public string GiftType {
             get { return __giftType; }
             set {
-                var _oldValue = __giftType;
-                var _newValue = value;
                 if (this.SetValue(ref __giftType, value))
-                    this.UpdateBirthdayGiftDate(_oldValue, _newValue);
+                    this.UpdateBirthdayGiftDate(value);
             }
         }
 
@@ -114,16 +100,25 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __agentIdentity, value); }
         }
 
+        // 客戶姓名
         private string __personName;
         public string PersonName {
             get { return __personName; }
             set { this.SetValue(ref __personName, value); }
         }
 
+        // 關係
         private string __relationship;
         public string Relationship {
             get { return __relationship; }
             set { this.SetValue(ref __relationship, value); }
+        }
+
+        // 授權人
+        private string __authorizerName;
+        public string AuthorizerName {
+            get { return __authorizerName; }
+            set { this.SetValue(ref __authorizerName, value); }
         }
 
         // 慶生日期為新曆/農曆
@@ -219,11 +214,37 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __isRefusedContact, value); }
         }
 
+        // 跟進部門
+        private long __followDeptRid;
+        public long FollowDeptRid {
+            get { return __followDeptRid; }
+            set {
+                this.SetValue(ref __followDeptRid, value);
+
+                // 跟進組別
+                this.FollowTeamLst.Clear();
+                this.FollowTeamLst.AddRange(this.AgentFollowLst?.Where(item => item.wDeptRid == value).GroupBy(item => new { item.wTeamRid, item.wTeamName }).Select(item => new Option { KeyID = item.Key.wTeamRid, Title = item.Key.wTeamName }));
+            }
+        }
+
+        // 部門綁定到客戶頭像顏色，不要刪除此屬性
+        private Option __followDept;
+        public Option FollowDept {
+            get { return __followDept; }
+            set { this.SetValue(ref __followDept, value); }
+        }
+
+        private ObservableCollection<Option> __deptLst;
+        public ObservableCollection<Option> DeptLst {
+            get { return __deptLst ?? (__deptLst = new ObservableCollection<Option>()); }
+        }
+
+        // 跟進組別
         [Required(ErrorMessage = nameof(Lang.txtAgentFollowTeam))]
         [Range(1, long.MaxValue, ErrorMessage = nameof(Lang.txtAgentFollowTeam))]
         public long? FollowTeamRid => FollowTeam?.KeyID;
 
-        // 排序
+        // 跟進組別排序
         public string FollowTeamName => FollowTeam?.Title;
 
         private Option __followTeam;
@@ -233,20 +254,23 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set {
                 this.SetValue(ref __followTeam, value);
 
-                // 更新跟進部門
-                this.FollowDeptRid = this.AgentFollowLst?.FirstOrDefault(item => item.wTeamRid == value?.KeyID)?.wDeptRid ?? 0;
-
                 // 更新跟進人
-                var _lst = this.AgentFollowLst?.Where(item => item.wTeamRid == value?.KeyID).Select(item => new Option { KeyID = item.wUsrRid, Title = item.wUsrName }).ToList();
-                this.FollowUsrLst = _lst?.Count > 0 ? new ReadOnlyCollection<Option>(_lst) : null;
+                this.FollowUsrLst.Clear();
+                this.FollowUsrLst.AddRange(this.AgentFollowLst?.Where(item => item.wTeamRid == value?.KeyID).Select(item => new Option { KeyID = item.wUsrRid, Title = item.wUsrName }));
             }
         }
 
+        private ObservableCollection<Option> __followTeamLst;
+        public ObservableCollection<Option> FollowTeamLst {
+            get { return __followTeamLst ?? (__followTeamLst = new ObservableCollection<Option>()); }
+        }
+
+        // 跟進人
         [Required(ErrorMessage = nameof(Lang.txtAgentFollowUsr))]
         [Range(1, long.MaxValue, ErrorMessage = nameof(Lang.txtAgentFollowUsr))]
         public long? FollowUsrRid => FollowUsr?.KeyID;
 
-        // 排序
+        // 跟進人排序
         public string FollowUsrName => FollowUsr?.Title;
 
         private Option __followUsr;
@@ -254,6 +278,11 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         public Option FollowUsr {
             get { return __followUsr; }
             set { this.SetValue(ref __followUsr, value); }
+        }
+
+        private ObservableCollection<Option> __followUsrLst;
+        public ObservableCollection<Option> FollowUsrLst {
+            get { return __followUsrLst ?? (__followUsrLst = new ObservableCollection<Option>()); }
         }
 
         private string __updBy;
@@ -268,27 +297,22 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __updDt, value); }
         }
 
-        private ReadOnlyCollection<Option> __followTeamLst;
-        public ReadOnlyCollection<Option> FollowTeamLst {
-            get { return __followTeamLst; }
-            set { this.SetValue(ref __followTeamLst, value); }
-        }
-
-        private ReadOnlyCollection<Option> __followUsrLst;
-        public ReadOnlyCollection<Option> FollowUsrLst {
-            get { return __followUsrLst; }
-            set { this.SetValue(ref __followUsrLst, value); }
-        }
-
         // 戶口下的所有跟進組別、跟進人
         private ReadOnlyCollection<GetAgentFollowForVIPResult> __agentFollowLst;
         public ReadOnlyCollection<GetAgentFollowForVIPResult> AgentFollowLst {
             get { return __agentFollowLst; }
             set {
                 this.SetValue(ref __agentFollowLst, value);
+                // 跟進組別
+                this.FollowTeamLst.Clear();
+                this.FollowTeamLst.AddRange(this.AgentFollowLst?.Where(item => item.wDeptRid == this.FollowDeptRid).GroupBy(item => new { item.wTeamRid, item.wTeamName }).Select(item => new Option { KeyID = item.Key.wTeamRid, Title = item.Key.wTeamName }));
 
-                var _lst = value?.GroupBy(item => new { item.wTeamRid, item.wTeamName }).Select(item => new Option { KeyID = item.Key.wTeamRid, Title = item.Key.wTeamName }).ToList();
-                this.FollowTeamLst = _lst?.Count > 0 ? new ReadOnlyCollection<Option>(_lst) : null;
+                // 如果戶口有跟進人，只顯示有跟進人的部門(IsEnabled=true)
+                // 如果戶口沒有跟進人，顯示所有部門
+                if (value?.Count > 0)
+                    this.DeptLst.Foreach(dept => dept.IsEnabled = value.Any(x => x.wDeptRid == dept.KeyID));
+                else
+                    this.DeptLst.Foreach(dept => dept.IsEnabled = true);
             }
         }
 
@@ -361,7 +385,35 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
         #endregion
 
-        #region Set Birthday Gift Result
+        #region Set Birthday Result
+        public GetBirthdayResult[] SetBirthdayResult(long pUpdBy) {
+            return new[] {
+                new GetBirthdayResult {
+                    RowID = this.RowID,
+                    wVIPPersonRid = this.VIPPersonRid,
+                    wYear = this.Year,
+                    wIsLeapMonth = this.IsLeapMonth,
+                    wGiftType = this.GiftType,
+                    wIsPushWeChat = this.IsPushWeChat ? 'Y' : 'N',
+                    wIsRefusedContact = this.IsRefusedContact,
+                    wPresetGiftDt = this.PresetGiftDt,
+                    wCreditAmt = this.CreditAmt,
+                    wRegion = this.Region,
+                    wFollowDeptRid = this.FollowDeptRid,
+                    wFollowTeamRid = this.FollowTeamRid.Value,
+                    wFollowUsrRid = this.FollowUsrRid.Value,
+                    wApprovedStatus = this.ApprovedStatus,
+                    wGiftStatus = this.GiftStatus,
+                    wSMSStatus = this.SMSStatus,
+                    wCrtBy = pUpdBy,
+                    wCrtDt = DateTime.Now,
+                    wUpdBy = pUpdBy,
+                    wUpdDt = DateTime.Now,
+                    wStatus = 'A',
+                }
+            };
+        }
+
         public GetBirthdayGiftResult[] SetBirthdayGiftResult(long pUpdBy) {
             return this.BirthdayGiftLst.Select(item => new GetBirthdayGiftResult {
                 RowID = item.RowID,
@@ -409,8 +461,17 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
         #endregion
 
-        private void UpdateBirthdayGiftDate(string oldGiftType, string newGiftType) {
-            if (oldGiftType != "002" && newGiftType == "002") {
+        private void UpdateBirthdayGiftDate(string newGiftType) {
+            if (newGiftType == "001") { // 不送禮
+                this.BirthdayGiftLst.Foreach(item => {
+                    item.BudgetAmt = 0M;
+                    item.CostAmt = 0M;
+                    item.GiftReason = string.Empty;
+                    item.GiftDescription = string.Empty;
+                    item.ImageName = null;
+                    item.ImageData = null;
+                });
+            } else if (newGiftType == "002") {// 送禮券
                 var _ratio = ((int)Math.Floor(this.RollingAvgAmt) / 5000) + 1;
                 var _budgetAmt = 1000 * _ratio;
                 this.BirthdayGiftLst.Foreach(item => {
@@ -420,7 +481,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     item.ImageName = null;
                     item.ImageData = null;
                 });
-            } else if (oldGiftType == "002" && newGiftType != "002") {
+            } else if (newGiftType == "003") { // 送禮物
                 var _budgetAmt = Math.Floor(this.RollingAvgAmt / 10000 * 6000) * this.BudgetRatio;
 
                 this.BirthdayGiftLst.Foreach(item => {

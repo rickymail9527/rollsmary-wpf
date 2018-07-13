@@ -28,7 +28,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         public char ActionType { get; }
 
         private string __giftReason;
-        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtGiftReason))]
+        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtBirthdayGiftReason))]
         public string GiftReason {
             get { return __giftReason; }
             set { this.SetValue(ref __giftReason, value); }
