@@ -460,6 +460,7 @@
     <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
+    <Compile Include="ResponseModels\Marketing\GetKPIReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetSpecifyDinnerRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPreferenceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRp.cs" />
@@ -547,6 +548,7 @@
     <Compile Include="ResponseModels\Agent\SetAgentContactMethodRp.cs" />
     <Compile Include="ResponseModels\Agent\SetAgentFollowInfoRp.cs" />
     <Compile Include="ResponseModels\Agent\MergeRoveTranRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetKPIReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetSpecifyDinnerRp.cs" />
     <Compile Include="ResponseModels\Agent\SetCRMAgentSMSPreferenceRp.cs" />
     <Compile Include="ResponseModels\Agent\SetGroupMarkerSetRp.cs" />
