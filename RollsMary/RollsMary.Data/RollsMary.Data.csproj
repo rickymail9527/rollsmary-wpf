@@ -368,6 +368,7 @@
     <Compile Include="Extend\Accounting\GetGlVou_ByRowIDResult.cs" />
     <Compile Include="Extend\Accounting\GetVouDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
+    <Compile Include="Extend\Marketing\GetKPIReturnMCommSetResult.cs" />
     <Compile Include="Extend\Marketing\GetSpecifyDinnerResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowResult.cs" />
     <Compile Include="Extend\Agent\GetAgentSummaryCredit_UpLvl_V3Result.cs" />
@@ -1595,6 +1596,8 @@
     <Compile Include="RequestModels\Agent\GetAgentSummary_PermitRt.cs" />
     <Compile Include="RequestModels\Master\GetCompanyGPSLstRt.cs" />
     <Compile Include="RequestModels\Master\SetCompanyGPSRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetKPIReturnMCommSetRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetKPIReturnMCommSetRt.cs" />
     <Compile Include="RequestModels\VIP\ActionBirthdayRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceLstRt.cs" />
