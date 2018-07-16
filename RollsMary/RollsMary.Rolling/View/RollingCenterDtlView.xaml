@@ -104,6 +104,7 @@
                                         <ColumnDefinition Width="auto" />
                                         <ColumnDefinition Width="auto" />
                                         <ColumnDefinition Width="auto" />
+                                        <ColumnDefinition Width="auto" />
 
                                     </Grid.ColumnDefinitions>
                                     <Grid.RowDefinitions>
@@ -254,6 +255,12 @@
                                         </TextBox>
                                     </StackPanel>
 
+                                    <StackPanel 
+                                        Grid.Row="1"
+                                        Grid.Column="3" Orientation="Horizontal">
+                                        <uc:UcCompanyView DataContext="{Binding UcCompanyVM}" />
+                                    </StackPanel>
+                                    
                                 </Grid>
 
                             </StackPanel>

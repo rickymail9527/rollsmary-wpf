@@ -357,6 +357,7 @@ namespace RollsMary.Rolling.ViewModel {
                     _UcCompanyVM.IsShowLocation = false;
                     _UcCompanyVM.wCompNo = LoginInfo.wCompNo;
                     _UcCompanyVM.IsShowComp = true;
+                    _UcCompanyVM.wIsEnabled = false;
                 }
                 return _UcCompanyVM;
             }
