@@ -106,26 +106,6 @@
                                                         BorderBrush="{TemplateBinding BorderBrush}"
                                                         BorderThickness="{TemplateBinding BorderThickness}"
                                                         Padding="{TemplateBinding Padding}">
-                                                        <i:Interaction.Triggers>
-                                                            <i:EventTrigger EventName="MouseLeftButtonDown">
-                                                                <i:Interaction.Behaviors>
-                                                                    <ei:ConditionBehavior>
-                                                                        <ei:ConditionalExpression>
-                                                                            <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected}" Operator="Equal" RightOperand="{x:True}" />
-                                                                        </ei:ConditionalExpression>
-                                                                    </ei:ConditionBehavior>
-                                                                </i:Interaction.Behaviors>
-                                                                <i:CallMethodAction MethodName="ShowBirthdayDaily" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
-                                                                    <i:CallMethodAction.Parameter>
-                                                                        <i:ParameterCollection>
-                                                                            <i:Parameter Key="Birthday" Value="{Binding Date}" />
-                                                                            <i:Parameter Key="TargetType" Value="{x:Type local:BirthdayDailyLstView}" />
-                                                                            <i:Parameter Key="Parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=5}}" />
-                                                                        </i:ParameterCollection>
-                                                                    </i:CallMethodAction.Parameter>
-                                                                </i:CallMethodAction>
-                                                            </i:EventTrigger>
-                                                        </i:Interaction.Triggers>
                                                         <DockPanel>
                                                             <TextBlock DockPanel.Dock="Top">
                                                                 <TextBlock
@@ -147,6 +127,28 @@
                                                             </TextBlock>
                                                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" DataContext="{Binding Schedule, Mode=OneWay}">
                                                                 <Label Background="{StaticResource Faded_Blue_FF347BCC}" Content="{x:Static lang:Lang.txtBirthdayCountTitle}" Tag="{Binding TotalCount, Mode=OneWay}">
+                                                                    <i:Interaction.Triggers>
+                                                                        <i:EventTrigger EventName="MouseLeftButtonDown">
+                                                                            <i:Interaction.Behaviors>
+                                                                                <ei:ConditionBehavior>
+                                                                                    <ei:ConditionalExpression>
+                                                                                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected}" Operator="Equal" RightOperand="{x:True}" />
+                                                                                    </ei:ConditionalExpression>
+                                                                                </ei:ConditionBehavior>
+                                                                            </i:Interaction.Behaviors>
+                                                                            <i:CallMethodAction MethodName="ShowBirthdayDaily" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
+                                                                                <i:CallMethodAction.Parameter>
+                                                                                    <i:ParameterCollection>
+                                                                                        <i:Parameter Key="Birthday" Value="{Binding DataContext.Date, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                                                                                        <i:Parameter Key="ApprovedStatus" Value="{x:Null}"/>
+                                                                                        <i:Parameter Key="GiftStatus" Value="{x:Null}"/>
+                                                                                        <i:Parameter Key="TargetType" Value="{x:Type local:BirthdayDailyLstView}" />
+                                                                                        <i:Parameter Key="Parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=5}}" />
+                                                                                    </i:ParameterCollection>
+                                                                                </i:CallMethodAction.Parameter>
+                                                                            </i:CallMethodAction>
+                                                                        </i:EventTrigger>
+                                                                    </i:Interaction.Triggers>
                                                                     <Label.Style>
                                                                         <Style TargetType="{x:Type Label}" BasedOn="{StaticResource CounterLabelStyle}">
                                                                             <Style.Triggers>
@@ -185,6 +187,28 @@
                                                                     </Label.Style>
                                                                 </Label>
                                                                 <Label Background="{StaticResource Faded_Orange_FFF5A623}" Content="{x:Static lang:Lang.txtPresentCountTitle}" Tag="{Binding ApprovedCount, Mode=OneWay}">
+                                                                    <i:Interaction.Triggers>
+                                                                        <i:EventTrigger EventName="MouseLeftButtonDown">
+                                                                            <i:Interaction.Behaviors>
+                                                                                <ei:ConditionBehavior>
+                                                                                    <ei:ConditionalExpression>
+                                                                                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected}" Operator="Equal" RightOperand="{x:True}" />
+                                                                                    </ei:ConditionalExpression>
+                                                                                </ei:ConditionBehavior>
+                                                                            </i:Interaction.Behaviors>
+                                                                            <i:CallMethodAction MethodName="ShowBirthdayDaily" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
+                                                                                <i:CallMethodAction.Parameter>
+                                                                                    <i:ParameterCollection>
+                                                                                        <i:Parameter Key="Birthday" Value="{Binding DataContext.Date, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                                                                                        <i:Parameter Key="ApprovedStatus" Value="Y"/>
+                                                                                        <i:Parameter Key="GiftStatus" Value="{x:Null}"/>
+                                                                                        <i:Parameter Key="TargetType" Value="{x:Type local:BirthdayDailyLstView}" />
+                                                                                        <i:Parameter Key="Parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=5}}" />
+                                                                                    </i:ParameterCollection>
+                                                                                </i:CallMethodAction.Parameter>
+                                                                            </i:CallMethodAction>
+                                                                        </i:EventTrigger>
+                                                                    </i:Interaction.Triggers>
                                                                     <Label.Style>
                                                                         <Style TargetType="{x:Type Label}" BasedOn="{StaticResource CounterLabelStyle}">
                                                                             <Style.Triggers>
@@ -218,6 +242,28 @@
                                                                     </Label.Style>
                                                                 </Label>
                                                                 <Label Background="{StaticResource Faded_Gray_FF8F8F8F}" Content="{x:Static lang:Lang.txtUnPresentCountTitle}" Tag="{Binding UnSendCount, Mode=OneWay}">
+                                                                    <i:Interaction.Triggers>
+                                                                        <i:EventTrigger EventName="MouseLeftButtonDown">
+                                                                            <i:Interaction.Behaviors>
+                                                                                <ei:ConditionBehavior>
+                                                                                    <ei:ConditionalExpression>
+                                                                                        <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected}" Operator="Equal" RightOperand="{x:True}" />
+                                                                                    </ei:ConditionalExpression>
+                                                                                </ei:ConditionBehavior>
+                                                                            </i:Interaction.Behaviors>
+                                                                            <i:CallMethodAction MethodName="ShowBirthdayDaily" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
+                                                                                <i:CallMethodAction.Parameter>
+                                                                                    <i:ParameterCollection>
+                                                                                        <i:Parameter Key="Birthday" Value="{Binding DataContext.Date, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                                                                                        <i:Parameter Key="ApprovedStatus" Value="Y"/>
+                                                                                        <i:Parameter Key="GiftStatus" Value="N"/>
+                                                                                        <i:Parameter Key="TargetType" Value="{x:Type local:BirthdayDailyLstView}" />
+                                                                                        <i:Parameter Key="Parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=5}}" />
+                                                                                    </i:ParameterCollection>
+                                                                                </i:CallMethodAction.Parameter>
+                                                                            </i:CallMethodAction>
+                                                                        </i:EventTrigger>
+                                                                    </i:Interaction.Triggers>
                                                                     <Label.Style>
                                                                         <Style TargetType="{x:Type Label}" BasedOn="{StaticResource CounterLabelStyle}">
                                                                             <Style.Triggers>

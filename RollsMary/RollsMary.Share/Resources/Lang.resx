@@ -28064,7 +28064,7 @@
     <value>重複相關戶口</value>
   </data>
   <data name="msgRelateAgentWithNullVIPPerson" xml:space="preserve">
-    <value>相關戶口客戶姓名不能為空</value>
+    <value>相關戶口客戶姓名為空或不存在</value>
   </data>
   <data name="txtNoVIPPersonOfRelateAgent" xml:space="preserve">
     <value>此戶口【{0}】沒有VIP客戶資料</value>

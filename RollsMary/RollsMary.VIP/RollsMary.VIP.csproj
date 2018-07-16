@@ -74,6 +74,7 @@
     <Compile Include="Model\CalendarModel.cs" />
     <Compile Include="Model\GetVIPPersonLstResult.cs" />
     <Compile Include="Model\GetVIPPersonShipLstResult.cs" />
+    <Compile Include="Provider\OptionProvider.cs" />
     <Compile Include="ViewModel\Birthday\BirthdayDailyLstViewModel.cs" />
     <Compile Include="ViewModel\Birthday\BirthdayDtlViewModel.cs" />
     <Compile Include="ViewModel\Birthday\BirthdayGiftDtlViewModel.cs" />

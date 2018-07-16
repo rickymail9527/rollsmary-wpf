@@ -8,6 +8,7 @@ using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.VIP.Helper;
+using RollsMary.VIP.Provider;
 using RollsMary.VIP.Service;
 using RollsMary.VIP.VIPService;
 using System;
@@ -22,8 +23,8 @@ using System.Windows.Input;
 
 namespace RollsMary.VIP.ViewModel {
     [CustomValidation(typeof(PersonValidator), nameof(PersonValidator.ValidateOtherRelationship), ErrorMessage = nameof(Lang.txtVIPPersonOtherRelationship))]
-    [CustomValidation(typeof(PersonValidator), nameof(PersonValidator.ValidateDuplicateRelateAgent), ErrorMessage = nameof(Lang.msgDuplicateRelateAgent))]
     [CustomValidation(typeof(PersonValidator), nameof(PersonValidator.ValidateRelateAgentVIPPerson), ErrorMessage = nameof(Lang.msgRelateAgentWithNullVIPPerson))]
+    [CustomValidation(typeof(PersonValidator), nameof(PersonValidator.ValidateDuplicateRelateAgent), ErrorMessage = nameof(Lang.msgDuplicateRelateAgent))]
     public sealed class PersonDtlViewModel : MvvmObserver {
         private long __vipPersonRid;
         private char __actionType;
@@ -381,7 +382,7 @@ namespace RollsMary.VIP.ViewModel {
                     () => _calendarTypeLst = Utils.LoadCalendarType(),
                     () => _relationshipLst = Utils.LoadRelationship(true, true),
                     () => _contactWayLst = Utils.LoadContactWay(false),
-                    () => _statusLst = this.LoadStatus());
+                    () => _statusLst = Utils.LoadCommonStatus(false));
             });
 
             this.GenderLst = _genderLst;
@@ -391,10 +392,6 @@ namespace RollsMary.VIP.ViewModel {
             this.RelationshipLst = _relationshipLst;
             this.ContactWayLst = _contactWayLst;
             this.StatusLst = _statusLst;
-        }
-
-        private ReadOnlyCollection<Option> LoadStatus() {
-            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("COMMON_STATUS", false));
         }
         #endregion
 
@@ -455,7 +452,7 @@ namespace RollsMary.VIP.ViewModel {
 
         private GetVIPPersonResult[] SetVIPPersonResult(long pUpdBy) {
             bool _isLunar = this.CalendarType == "Lunar";
-            DateTime _birthday = this.Birthday.Value;
+            var _birthday = this.Birthday.Value;
             int _year = 0;
             int _month = 0;
             int _day = 0;
@@ -662,8 +659,7 @@ namespace RollsMary.VIP.ViewModel {
                             result.wAgentCode_Display = _group.Key.wAgentCode_Display;
                             result.wAgentName = _group.Key.wAgentName;
                             result.wVIPPersonRefRid = 0;
-                            result.PersonLst.Clear();
-                            result.PersonLst.AddRange(_group.Select(item => new Option { KeyID = item.wVIPPersonRid, Title = item.wPersonName }));
+                            result.PersonProvider = new OptionProvider(_group.Select(item => new Option { KeyID = item.wVIPPersonRid, Title = item.wPersonName }).ToList());
                         } else {
                             _hasError = true;
 
@@ -680,7 +676,7 @@ namespace RollsMary.VIP.ViewModel {
                         result.wAgentCode_Display = string.Empty;
                         result.wAgentName = string.Empty;
                         result.wVIPPersonRefRid = 0;
-                        result.PersonLst.Clear();
+                        result.PersonProvider = null;
                     }
                 }
 
@@ -704,6 +700,9 @@ namespace RollsMary.VIP.ViewModel {
 
         // 相關戶口不能有空的Item
         public static ValidationResult ValidateRelateAgentVIPPerson(PersonDtlViewModel person) {
+            foreach (var item in person.RelatePersonLst.Where(item => !string.IsNullOrWhiteSpace(item.wAgentCodeIn)).Where(item => item.wIsEdit && !string.IsNullOrWhiteSpace(item.wPersonName)))
+                item.SelectedPerson = item.PersonProvider?.OptionLst?.FirstOrDefault(x => x.Title == item.wPersonName);
+
             bool _isValid = !person.RelatePersonLst.Where(item => !string.IsNullOrWhiteSpace(item.wAgentCodeIn)).Any(item => item.wIsSelf != "Y" && item.wVIPPersonRefRid <= 0);
 
             return SetValidationResult(_isValid);

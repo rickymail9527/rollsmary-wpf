@@ -296,6 +296,9 @@ namespace RollsMary.Data.Infos.VIP {
         }
 
         public List<GetBirthdayDailyLstResult> GetBirthdayDailyLst(GetBirthdayDailyLstRt pRt, ref string pMsg) {
+            var _xmlFilter = XElement.Parse(pRt.pXMLFilter);
+            var _birthday = DateTime.Parse(_xmlFilter.Attribute("pBirthday").Value).Date;
+
             int _solarYear = 0;
             int _solarMonth = 0;
             int _solarDay = 0;
@@ -304,22 +307,18 @@ namespace RollsMary.Data.Infos.VIP {
             int _lunarDay = 0;
             bool _isLeapMonth = false;
 
-            _solarYear = pRt.pBirthday.Year;
-            _solarMonth = pRt.pBirthday.Month;
-            _solarDay = pRt.pBirthday.Day;
-            this.GetLunarDate(pRt.pBirthday, out _lunarYear, out _lunarMonth, out _lunarDay, out _isLeapMonth);
+            _solarYear = _birthday.Year;
+            _solarMonth = _birthday.Month;
+            _solarDay = _birthday.Day;
+            this.GetLunarDate(_birthday, out _lunarYear, out _lunarMonth, out _lunarDay, out _isLeapMonth);
 
-            var _xmlFilter = new XElement("Filter",
-                new XAttribute("pCalendarType", pRt.pCalendarType ?? string.Empty),
-                new XAttribute("pSolarYear", _solarYear),
-                new XAttribute("pSolarMonth", _solarMonth),
-                new XAttribute("pSolarDay", _solarDay),
-                new XAttribute("pLunarYear", _lunarYear),
-                new XAttribute("pLunarMonth", _lunarMonth),
-                new XAttribute("pLunarDay", _lunarDay),
-                new XAttribute("pIsLeapMonth", _isLeapMonth ? 'Y' : 'N'),
-                new XAttribute("pRegion", pRt.pRegion ?? string.Empty)
-            );
+            _xmlFilter.SetAttributeValue("pSolarYear", _solarYear);
+            _xmlFilter.SetAttributeValue("pSolarMonth", _solarMonth);
+            _xmlFilter.SetAttributeValue("pSolarDay", _solarDay);
+            _xmlFilter.SetAttributeValue("pLunarYear", _lunarYear);
+            _xmlFilter.SetAttributeValue("pLunarMonth", _lunarMonth);
+            _xmlFilter.SetAttributeValue("pLunarDay", _lunarDay);
+            _xmlFilter.SetAttributeValue("pIsLeapMonth", _isLeapMonth ? 'Y' : 'N');
 
             var _lst = this.CRM_Invoke(_dc => _dc.GetBirthdayDailyLst(
                 _xmlFilter,

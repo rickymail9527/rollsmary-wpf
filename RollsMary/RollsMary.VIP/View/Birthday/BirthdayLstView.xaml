@@ -37,11 +37,13 @@
             <convert:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
             <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
             <convert:InverseCharYOrNToBoolConverter x:Key="InverseCharYOrNToBoolConverter" />
+            <convert:IsNullEmptyWhiteSpaceConverter x:Key="IsNullEmptyWhiteSpaceConverter"/>
             <convert:CalculationConverter x:Key="DivCalculationConverter" OperatorType="DividedByParam" />
             <convert:ComparisonConverter x:Key="EqualConverter" CompareType="Equals" IsInverse="False" />
 
             <Style x:Key="LabelTextBoxStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
                 <Setter Property="IsEnabled" Value="False" />
+                <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
                 <Style.Triggers>
                     <MultiDataTrigger>
                         <MultiDataTrigger.Conditions>
@@ -228,7 +230,7 @@
                             <Setter Property="Foreground" Value="White" />
                             <Setter Property="Padding" Value="8,2" />
                             <Setter Property="HorizontalContentAlignment" Value="Left" />
-                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Setter Property="Visibility" Value="Collapsed" />
                             <Setter Property="Background" Value="{Binding Color, Mode=OneWay}" />
                             <Setter Property="IsEnabled" Value="{Binding IsEnabled, Mode=OneWay}" />
                             <Setter Property="Template">
@@ -241,10 +243,13 @@
                                 </Setter.Value>
                             </Setter>
                             <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="{x:True}">
+                                    <Setter Property="Opacity" Value="0.8"/>
+                                </Trigger>
                                 <MultiTrigger>
                                     <MultiTrigger.Conditions>
-                                        <Condition Property="IsSelected" Value="{x:False}"/>
-                                        <Condition Property="IsEnabled" Value="{x:True}"/>
+                                        <Condition Property="IsSelected" Value="{x:False}" />
+                                        <Condition Property="IsEnabled" Value="{x:True}" />
                                     </MultiTrigger.Conditions>
                                     <Setter Property="Visibility" Value="Visible" />
                                 </MultiTrigger>
@@ -297,6 +302,20 @@
                                 </ControlTemplate>
                             </Setter.Value>
                         </Setter>
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEdit}" Value="False" />
+                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedItem}" Value="{x:Null}"/>
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Opacity" Value="0"/>
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEdit}" Value="False" />
+                            <Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedItem.KeyID}" Value="0"/>
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Opacity" Value="0"/>
                     </MultiDataTrigger>
                 </Style.Triggers>
             </Style>
@@ -525,8 +544,8 @@
                                                                         RadiusX="12"
                                                                         RadiusY="12"
                                                                         SnapsToDevicePixels="True"
-                                                                        UseLayoutRounding="True" 
-                                                                        Fill="{StaticResource Faded_Red_FFD0021B}"/>
+                                                                        UseLayoutRounding="True"
+                                                                        Fill="{StaticResource Faded_Red_FFD0021B}" />
                                                                 </VisualBrush.Visual>
                                                             </VisualBrush>
                                                         </TextBlock.Background>
@@ -637,10 +656,24 @@
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <TextBox
+                                                                        Name="BudgetAmt"
                                                                         Height="32"
                                                                         Style="{StaticResource LabelTextBoxStyle}"
                                                                         IsReadOnly="{Binding Value, Source={StaticResource GiftTypeProxy_002}}"
-                                                                        Text="{Binding BudgetAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                        Text="{Binding BudgetAmt, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                                        <i:Interaction.Triggers>
+                                                                            <i:EventTrigger EventName="LostFocus">
+                                                                                <i:Interaction.Behaviors>
+                                                                                    <ei:ConditionBehavior>
+                                                                                        <ei:ConditionalExpression>
+                                                                                            <ei:ComparisonCondition LeftOperand="{Binding ElementName=BudgetAmt, Path=Text, Converter={StaticResource IsNullEmptyWhiteSpaceConverter}}" RightOperand="{x:True}"/>
+                                                                                        </ei:ConditionalExpression>
+                                                                                    </ei:ConditionBehavior>
+                                                                                </i:Interaction.Behaviors>
+                                                                                <ei:ChangePropertyAction PropertyName="BudgetAmt" TargetObject="{Binding}" Value="{x:Null}"/>
+                                                                            </i:EventTrigger>
+                                                                        </i:Interaction.Triggers>
+                                                                    </TextBox>
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
@@ -768,10 +801,24 @@
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <TextBox
+                                                                        Name="CostAmt"
                                                                         Height="32"
                                                                         Style="{StaticResource LabelTextBoxStyle}"
                                                                         IsReadOnly="{Binding Value, Source={StaticResource GiftTypeProxy_002}}"
-                                                                        Text="{Binding CostAmt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                        Text="{Binding CostAmt, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" >
+                                                                        <i:Interaction.Triggers>
+                                                                            <i:EventTrigger EventName="LostFocus">
+                                                                                <i:Interaction.Behaviors>
+                                                                                    <ei:ConditionBehavior>
+                                                                                        <ei:ConditionalExpression>
+                                                                                            <ei:ComparisonCondition LeftOperand="{Binding ElementName=CostAmt, Path=Text, Converter={StaticResource IsNullEmptyWhiteSpaceConverter}}" RightOperand="{x:True}"/>
+                                                                                        </ei:ConditionalExpression>
+                                                                                    </ei:ConditionBehavior>
+                                                                                </i:Interaction.Behaviors>
+                                                                                <ei:ChangePropertyAction PropertyName="CostAmt" TargetObject="{Binding}" Value="{x:Null}"/>
+                                                                            </i:EventTrigger>
+                                                                        </i:Interaction.Triggers>
+                                                                    </TextBox>
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
@@ -857,7 +904,7 @@
                             </Setter>
                         </Style>
 
-                        <Style TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource ListViewItemWithDetailStyle}" >
+                        <Style TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource ListViewItemWithDetailStyle}">
                             <Setter Property="skin:ListViewItem.IsRowDetailVisible" Value="{Binding IsGiftDetailVisible, Mode=TwoWay}" />
                             <Setter Property="skin:ListViewItem.RowDetailStyle" Value="{StaticResource BirthdayGiftDtl}" />
                         </Style>
@@ -893,13 +940,13 @@
                                             Foreground="White"
                                             VerticalAlignment="Center"
                                             HorizontalContentAlignment="Center"
-                                            Style="{StaticResource HiddenSelectedItemCombBoxStyle}"
                                             Background="{Binding RelativeSource={RelativeSource Self}, Path=SelectedItem.Color}"
+                                            Style="{StaticResource HiddenSelectedItemCombBoxStyle}"
                                             DisplayMemberPath="Key"
                                             SelectedValuePath="KeyID"
                                             SelectedValue="{Binding FollowDeptRid, Mode=TwoWay}"
                                             SelectedItem="{Binding FollowDept, Mode=OneWayToSource}"
-                                            ItemsSource="{Binding DeptLst, Mode=OneWay}" />
+                                            ItemsSource="{Binding Value.DeptLst, Source={StaticResource DataContextProxy}, Mode=OneWay}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>

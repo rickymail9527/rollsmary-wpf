@@ -224,7 +224,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         public override bool Before_SaveCommand() {
             var _edithBirthday = this.__edithBirthday;
             var _message = string.Empty;
-            if (!_edithBirthday.IsValid(out _message) || (_edithBirthday.GiftType != "001" && !_edithBirthday.BirthdayGiftLst.All(item => item.IsValid(out _message)))) {
+            if (!_edithBirthday.IsValid(out _message)) {
                 var _propValue = typeof(Lang).GetProperty(_message)?.GetValue(null, null);
 
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, _propValue ?? _message));
@@ -295,7 +295,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     this.IsBusy = true;
 
                     Parallel.Invoke(
-                        () => _deptLst = this.__isInitial ? Utils.LoadBirthdayDept(false) : null,
+                        () => _deptLst = this.__isInitial ? Utils.LoadBirthdayDept(true) : null,
                         () => _giftTypeLst = this.__isInitial ? Utils.LoadGiftType(false) : null,
                         () => _relationshipLst = this.__isInitial ? Utils.LoadRelationship(false) : null,
                         () => _approvedStatusLst = this.__isInitial ? Utils.LoadApprovedStatus(false) : null,
@@ -304,9 +304,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                         () => _agentIdentityLst = this.__isInitial ? AgentIdentityDtlLst.Options : null,
                         () => _regionLst = this.__isInitial ? Utils.LoadBirthdayRegion(false) : null,
                         () => _genderLst = this.__isInitial ? Utils.LoadGender(false, false) : null,
-                        () => _contactWayLst = this.__isInitial ? Utils.LoadContactWay(false) : null,
-                        () => _currencyLst = this.__isInitial ? Utils.LoadBirthdayCurrency(false) : null,
-                        () => _birthdaySourceLst = this.__isInitial ? Utils.LoadBirthdaySource(false) : null,
+                        () => _contactWayLst = this.__isInitial ? Utils.LoadContactWay(true) : null,
+                        () => _currencyLst = this.__isInitial ? Utils.LoadBirthdayCurrency(true) : null,
+                        () => _birthdaySourceLst = this.__isInitial ? Utils.LoadBirthdaySource(true) : null,
                         () => _rp = this.LoadVIPPersonBirthday(this.PageVM.PageNum, this.PageVM.PageSize, filterLst)
                     );
 
@@ -592,12 +592,12 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 _birthday.Relationship = this.RelationshipLst.FirstOrDefault(item => item.Key == result.wRelationship)?.Title ?? result.wRelationship;
 
             // 跟進部門
-            _birthday.DeptLst.AddRange(this.DeptLst.Select(item => new Option {
-                Key = item.Key,
-                KeyID = item.KeyID,
-                Title = item.Title,
-                Color = item.Color
-            }));
+            //_birthday.DeptLst.AddRange(this.DeptLst.Select(item => new Option {
+            //    Key = item.Key,
+            //    KeyID = item.KeyID,
+            //    Title = item.Title,
+            //    Color = item.Color
+            //}));
 
             // 戶口跟進組別、跟進人
             {

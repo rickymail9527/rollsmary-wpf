@@ -13030,7 +13030,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 相關戶口客戶姓名不能為空.
+        ///   Looks up a localized string similar to 相關戶口客戶姓名為空或不存在.
         /// </summary>
         public static string msgRelateAgentWithNullVIPPerson {
             get {
