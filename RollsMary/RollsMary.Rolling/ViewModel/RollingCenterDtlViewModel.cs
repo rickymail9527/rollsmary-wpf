@@ -1450,15 +1450,18 @@ namespace RollsMary.Rolling.ViewModel {
             pTCM.TransferCentreResult = new System.Collections.ObjectModel.ObservableCollection<Base.BaseService.SetTransferCentreResult>();
 
             foreach (var card in CardListData) {
-                Base.BaseService.SetTransferCentreResult cardResult = new Base.BaseService.SetTransferCentreResult();
-                cardResult.wTransferTranType = "ROLLING";
-                cardResult.wTranAgentCode_Display = UcAgentVM.wAgentCode_DisPlay;
-                cardResult.wCurrCode = UcCompanyVM.wCurrCode;
-                cardResult.wCName = UcAgentVM.wAgentCName;
-                cardResult.wCardCode = card.wCardCode;
-                cardResult.wRolling = card.wRolling;
-                cardResult.wKey = 'Y';
-                pTCM.TransferCentreResult.Add(cardResult);
+                if (card.wRolling != 0) {
+                    Base.BaseService.SetTransferCentreResult cardResult = new Base.BaseService.SetTransferCentreResult();
+                    cardResult.wTransferTranType = "ROLLING";
+                    cardResult.wTranAgentCode_Display = UcAgentVM.wAgentCode_DisPlay;
+                    cardResult.wCurrCode = UcCompanyVM.wCurrCode;
+                    cardResult.wCName = UcAgentVM.wAgentCName;
+                    cardResult.wCardCode = card.wCardCode;
+                    cardResult.wRolling = card.wRolling;
+                    cardResult.wRemark = card.wRemark;
+                    cardResult.wKey = 'Y';
+                    pTCM.TransferCentreResult.Add(cardResult);
+                }
             }
 
             bool rtn = CreatePopup(typeof(RollsMary.Rolling.View.Popup.PopupRollingTransferCentreView), "ROLLINGCENTRE_ROLLING", pTCM);
