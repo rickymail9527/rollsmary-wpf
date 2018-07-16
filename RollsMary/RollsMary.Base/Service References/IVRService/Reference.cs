@@ -644,6 +644,7 @@ namespace RollsMary.Base.IVRService {
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.IVRService.GetIVRActionVerifyRequestDtlRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.IVRService.SetIVRActionVerifyRequestRt))]
     public partial class BaseListRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -807,6 +808,375 @@ namespace RollsMary.Base.IVRService {
                     this.pRequestLstField = value;
                     this.RaisePropertyChanged("pRequestLst");
                 }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetIVRActionVerifyRequestRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.IVR")]
+    [System.SerializableAttribute()]
+    public partial class SetIVRActionVerifyRequestRt : RollsMary.Base.IVRService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Base.IVRService.GetIVRActionVerifyRequestByRowIDResult[] pDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Base.IVRService.GetIVRActionVerifyRequestByRowIDResult[] pData {
+            get {
+                return this.pDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDataField, value) != true)) {
+                    this.pDataField = value;
+                    this.RaisePropertyChanged("pData");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetIVRActionVerifyRequestByRowIDResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.IVRContext")]
+    [System.SerializableAttribute()]
+    public partial class GetIVRActionVerifyRequestByRowIDResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_OldField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wCurDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGuidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsTeleBetField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLangField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTelExt_InField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCName {
+            get {
+                return this.wAgentCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCNameField, value) != true)) {
+                    this.wAgentCNameField = value;
+                    this.RaisePropertyChanged("wAgentCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode {
+            get {
+                return this.wAgentCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeField, value) != true)) {
+                    this.wAgentCodeField = value;
+                    this.RaisePropertyChanged("wAgentCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Display {
+            get {
+                return this.wAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
+                    this.wAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wAgentCode_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Old {
+            get {
+                return this.wAgentCode_OldField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_OldField, value) != true)) {
+                    this.wAgentCode_OldField = value;
+                    this.RaisePropertyChanged("wAgentCode_Old");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wCurDateTime {
+            get {
+                return this.wCurDateTimeField;
+            }
+            set {
+                if ((this.wCurDateTimeField.Equals(value) != true)) {
+                    this.wCurDateTimeField = value;
+                    this.RaisePropertyChanged("wCurDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGuid {
+            get {
+                return this.wGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
+                    this.wGuidField = value;
+                    this.RaisePropertyChanged("wGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsTeleBet {
+            get {
+                return this.wIsTeleBetField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsTeleBetField, value) != true)) {
+                    this.wIsTeleBetField = value;
+                    this.RaisePropertyChanged("wIsTeleBet");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLang {
+            get {
+                return this.wLangField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLangField, value) != true)) {
+                    this.wLangField = value;
+                    this.RaisePropertyChanged("wLang");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTelExt_In {
+            get {
+                return this.wTelExt_InField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTelExt_InField, value) != true)) {
+                    this.wTelExt_InField = value;
+                    this.RaisePropertyChanged("wTelExt_In");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpdCName {
+            get {
+                return this.wUpdCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpdCNameField, value) != true)) {
+                    this.wUpdCNameField = value;
+                    this.RaisePropertyChanged("wUpdCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetByRowIdRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
+    [System.SerializableAttribute()]
+    public partial class GetByRowIdRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int bPageNumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int bPageSizeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int bPageNum {
+            get {
+                return this.bPageNumField;
+            }
+            set {
+                if ((this.bPageNumField.Equals(value) != true)) {
+                    this.bPageNumField = value;
+                    this.RaisePropertyChanged("bPageNum");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int bPageSize {
+            get {
+                return this.bPageSizeField;
+            }
+            set {
+                if ((this.bPageSizeField.Equals(value) != true)) {
+                    this.bPageSizeField = value;
+                    this.RaisePropertyChanged("bPageSize");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
     }
@@ -3704,6 +4074,7 @@ namespace RollsMary.Base.IVRService {
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.IVRService.BaseListRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.IVRService.GetIVRActionVerifyRequestByRowIDRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.IVRService.GetIVRActionVerifyRequestDtlRp))]
     public partial class BaseRp : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -3782,6 +4153,7 @@ namespace RollsMary.Base.IVRService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseListRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
     [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.IVRService.GetIVRActionVerifyRequestByRowIDRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.IVRService.GetIVRActionVerifyRequestDtlRp))]
     public partial class BaseListRp : RollsMary.Base.IVRService.BaseRp {
         
@@ -3797,6 +4169,29 @@ namespace RollsMary.Base.IVRService {
                 if ((this.wRecordCountField.Equals(value) != true)) {
                     this.wRecordCountField = value;
                     this.RaisePropertyChanged("wRecordCount");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetIVRActionVerifyRequestByRowIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.IVR")]
+    [System.SerializableAttribute()]
+    public partial class GetIVRActionVerifyRequestByRowIDRp : RollsMary.Base.IVRService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Base.IVRService.GetIVRActionVerifyRequestByRowIDResult wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Base.IVRService.GetIVRActionVerifyRequestByRowIDResult wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
                 }
             }
         }
@@ -4285,6 +4680,9 @@ namespace RollsMary.Base.IVRService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string msgField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestResult[] wLstField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -4317,6 +4715,186 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.msgField, value) != true)) {
                     this.msgField = value;
                     this.RaisePropertyChanged("msg");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessIVRActionVerifyRequestResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.IVRContext")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessIVRActionVerifyRequestResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetIVRActionVerifyRequestRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.IVR")]
+    [System.SerializableAttribute()]
+    public partial class SetIVRActionVerifyRequestRp : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ErrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string msgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Base.IVRService.SetIVRActionVerifyRequestResult[] wLstField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> ErrCode {
+            get {
+                return this.ErrCodeField;
+            }
+            set {
+                if ((this.ErrCodeField.Equals(value) != true)) {
+                    this.ErrCodeField = value;
+                    this.RaisePropertyChanged("ErrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string msg {
+            get {
+                return this.msgField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.msgField, value) != true)) {
+                    this.msgField = value;
+                    this.RaisePropertyChanged("msg");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Base.IVRService.SetIVRActionVerifyRequestResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetIVRActionVerifyRequestResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.IVRContext")]
+    [System.SerializableAttribute()]
+    public partial class SetIVRActionVerifyRequestResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
                 }
             }
         }
@@ -4418,6 +4996,18 @@ namespace RollsMary.Base.IVRService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IIVRService/SetProcessIVRActionVerifyRequest", ReplyAction="http://tempuri.org/IIVRService/SetProcessIVRActionVerifyRequestResponse")]
         System.Threading.Tasks.Task<RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestRp> SetProcessIVRActionVerifyRequestAsync(RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IIVRService/GetIVRActionVerifyRequestByRowID", ReplyAction="http://tempuri.org/IIVRService/GetIVRActionVerifyRequestByRowIDResponse")]
+        RollsMary.Base.IVRService.GetIVRActionVerifyRequestByRowIDRp GetIVRActionVerifyRequestByRowID(RollsMary.Base.IVRService.GetByRowIdRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IIVRService/GetIVRActionVerifyRequestByRowID", ReplyAction="http://tempuri.org/IIVRService/GetIVRActionVerifyRequestByRowIDResponse")]
+        System.Threading.Tasks.Task<RollsMary.Base.IVRService.GetIVRActionVerifyRequestByRowIDRp> GetIVRActionVerifyRequestByRowIDAsync(RollsMary.Base.IVRService.GetByRowIdRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IIVRService/SetIVRActionVerifyRequest", ReplyAction="http://tempuri.org/IIVRService/SetIVRActionVerifyRequestResponse")]
+        RollsMary.Base.IVRService.SetIVRActionVerifyRequestRp SetIVRActionVerifyRequest(RollsMary.Base.IVRService.SetIVRActionVerifyRequestRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IIVRService/SetIVRActionVerifyRequest", ReplyAction="http://tempuri.org/IIVRService/SetIVRActionVerifyRequestResponse")]
+        System.Threading.Tasks.Task<RollsMary.Base.IVRService.SetIVRActionVerifyRequestRp> SetIVRActionVerifyRequestAsync(RollsMary.Base.IVRService.SetIVRActionVerifyRequestRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -4557,6 +5147,22 @@ namespace RollsMary.Base.IVRService {
         
         public System.Threading.Tasks.Task<RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestRp> SetProcessIVRActionVerifyRequestAsync(RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestRt pRt) {
             return base.Channel.SetProcessIVRActionVerifyRequestAsync(pRt);
+        }
+        
+        public RollsMary.Base.IVRService.GetIVRActionVerifyRequestByRowIDRp GetIVRActionVerifyRequestByRowID(RollsMary.Base.IVRService.GetByRowIdRt pRt) {
+            return base.Channel.GetIVRActionVerifyRequestByRowID(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Base.IVRService.GetIVRActionVerifyRequestByRowIDRp> GetIVRActionVerifyRequestByRowIDAsync(RollsMary.Base.IVRService.GetByRowIdRt pRt) {
+            return base.Channel.GetIVRActionVerifyRequestByRowIDAsync(pRt);
+        }
+        
+        public RollsMary.Base.IVRService.SetIVRActionVerifyRequestRp SetIVRActionVerifyRequest(RollsMary.Base.IVRService.SetIVRActionVerifyRequestRt pRt) {
+            return base.Channel.SetIVRActionVerifyRequest(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Base.IVRService.SetIVRActionVerifyRequestRp> SetIVRActionVerifyRequestAsync(RollsMary.Base.IVRService.SetIVRActionVerifyRequestRt pRt) {
+            return base.Channel.SetIVRActionVerifyRequestAsync(pRt);
         }
     }
 }

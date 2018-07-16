@@ -1151,6 +1151,9 @@ namespace RollsMary.Marker.ViewModel {
                         IOUTranResult.wAmount = ((MarkerModel)ParamIn).wAmount;
                         IOUTranResult.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
                         IOUTranResult.wCustomerRowID = ((MarkerModel)ParamIn).wCustomerRID;
+                    }else if (ParamIn is IVRActionVerifyRequestModel) {
+                        IOUTranResult.wAmount = ((IVRActionVerifyRequestModel)ParamIn).wAmount;
+                        IOUTranResult.wCurrCode = ((IVRActionVerifyRequestModel)ParamIn).wCurrCode;
                     }
 
                     IsEnableBtnReturn = false;

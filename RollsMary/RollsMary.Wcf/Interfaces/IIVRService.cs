@@ -79,5 +79,15 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessIVRActionVerifyRequest")]
         SetProcessIVRActionVerifyRequestRp SetProcessIVRActionVerifyRequest(SetProcessIVRActionVerifyRequestRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIVRActionVerifyRequestByRowID")]
+        GetIVRActionVerifyRequestByRowIDRp GetIVRActionVerifyRequestByRowID(Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetIVRActionVerifyRequest")]
+        SetIVRActionVerifyRequestRp SetIVRActionVerifyRequest(SetIVRActionVerifyRequestRt pRt);
     }
 }

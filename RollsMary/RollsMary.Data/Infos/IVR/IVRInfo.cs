@@ -998,7 +998,8 @@ namespace RollsMary.Data.Infos.IVR {
             }
         }
 
-        public void SetProcessIVRActionVerifyRequest(SetProcessIVRActionVerifyRequestRt pRt, ref int? pErrCode, ref string pMsg) {
+        public List<SetProcessIVRActionVerifyRequestResult> SetProcessIVRActionVerifyRequest(SetProcessIVRActionVerifyRequestRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetProcessIVRActionVerifyRequestResult> _rtnLst = null;
             try {
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
                     int? _errorCode = 0;
@@ -1013,8 +1014,9 @@ namespace RollsMary.Data.Infos.IVR {
                     string _pDtlXMLStr = Transform.ToXML<SetIVRActionVerifyRequestDtlModel>(pRt.pRequestDtlLst).InnerXml;
                     pDtlXML = XElement.Parse(_pDtlXMLStr);
 
-                    SetProcessIVRActionVerifyRequestResult _rtn = _dc.SetProcessIVRActionVerifyRequest(pXML, pDtlXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList().FirstOrDefault();
+                    _rtnLst = _dc.SetProcessIVRActionVerifyRequest(pXML, pDtlXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
 
+                    SetProcessIVRActionVerifyRequestResult _rtn = _rtnLst.FirstOrDefault();
                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && _rtn != null) {
                         List<GetIVRActionVerifyRequestDtlResult> _rtnList = _dc.GetIVRActionVerifyRequestDtl(-1, _rtn.RowID).ToList();
 
@@ -1113,9 +1115,48 @@ namespace RollsMary.Data.Infos.IVR {
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
                 }
+                return _rtnLst;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetProcessIVRActionVerifyRequest", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetIVRActionVerifyRequestByRowIDResult GetIVRActionVerifyRequestByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetIVRActionVerifyRequestByRowIDResult _rtn = null;
+
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    _rtn = _dc.GetIVRActionVerifyRequestByRowID(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIVRActionVerifyRequestByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetIVRActionVerifyRequestResult> SetIVRActionVerifyRequest(SetIVRActionVerifyRequestRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetIVRActionVerifyRequestResult> _rtnList = null;
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetIVRActionVerifyRequestByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.SetIVRActionVerifyRequest(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetIVRActionVerifyRequest", _ex);
                 throw new Exception(_ex.Message);
             }
         }

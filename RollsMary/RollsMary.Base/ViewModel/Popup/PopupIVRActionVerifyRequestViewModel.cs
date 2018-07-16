@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.IVRService;
+using RollsMary.Base.Model;
 using RollsMary.Base.Service;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
@@ -326,7 +327,6 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         private async void SaveData() {
             try {
-                Set_CommandEnable(CommandLst.SaveCommand, false);
                 IsBusy = true;
 
                 List<SetIVRActionVerifyRequestModel> _requestLst = new List<SetIVRActionVerifyRequestModel>();
@@ -373,8 +373,45 @@ namespace RollsMary.Base.ViewModel.Popup {
                 SetProcessIVRActionVerifyRequestRp _rp = await __repository.SetProcessIVRActionVerifyRequestAsync(_rt);
 
                 if (_rp.msg == "OK") {
-                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    Run_CloseCommand(PopupResultType.Success);
+                    bool _isFlowCompleted = true ;
+                    foreach (GetIVRActionVerifyRequestDtlResult temp in IVRActionVerifyRequestDtlList) {
+                        if (temp.wRatio > 0) {//B數
+                            if(!CreatePopupBPlay(UcAgentCdFrVM.wAgentCodeIn, temp.wAmount, temp.wCurrCode, temp.wRatio)) {
+                                _isFlowCompleted = false;
+                                break;
+                            }
+                        }
+
+                        if(temp.wActionType == "MARKER_ROLL") {//出M
+                            if(!CreatePageMarkerDtl(UcAgentCdFrVM.wAgentCodeIn, temp.wAmount, temp.wCurrCode)) {
+                                _isFlowCompleted = false;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (_rp.wLst != null && _rp.wLst.Count() > 0) {
+                        SetProcessIVRActionVerifyRequestResult _result = _rp.wLst.ToList().FirstOrDefault();
+                        GetByRowIdRt _getByRowIdRt = new GetByRowIdRt() { RowID = _result.RowID ?? 0 };
+                        GetIVRActionVerifyRequestByRowIDRp _getIVRActionVerifyRequestByRowIDRp = await __repository.GetIVRActionVerifyRequestByRowIDAsync(_getByRowIdRt);
+                        if (_getIVRActionVerifyRequestByRowIDRp.msg == "OK") {
+                            if (_getIVRActionVerifyRequestByRowIDRp.wLst != null) {
+                                GetIVRActionVerifyRequestByRowIDResult _getResult = _getIVRActionVerifyRequestByRowIDRp.wLst;
+                                _getResult.wStatus = _isFlowCompleted ? "S" : "F";
+                                SetIVRActionVerifyRequestRt _setRt = new SetIVRActionVerifyRequestRt() { pData = new List<GetIVRActionVerifyRequestByRowIDResult>() { _getResult }.ToArray() };
+                                SetIVRActionVerifyRequestRp _setRp = await __repository.SetIVRActionVerifyRequestAsync(_setRt);
+                                if (_setRp.msg == "OK") {
+                                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                                    base.Run_CloseCommand();
+                                } else {
+                                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _setRp.msg);
+                                }
+                            }
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _getIVRActionVerifyRequestByRowIDRp.msg);
+                        }
+
+                    }
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
@@ -427,6 +464,22 @@ namespace RollsMary.Base.ViewModel.Popup {
                 tempResult.wIsTeleBet = IsTelebetOrEasyBet ? "Y" : "N";
                 tempResult.RaiseActionStr();
             }
+        }
+
+        private bool CreatePopupBPlay(string pAgentCodeIn, decimal pAmount, string pCurrCode, decimal pRatio) {
+            bool _rtn = false;
+            _rtn = CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = pAgentCodeIn, wCapital = pAmount, wCurrCode = pCurrCode, wRatio = pRatio, wFmFunctionCd = "IVRACTIONVERIFYREQUEST" }, ActionType.INSERT);
+            return _rtn;
+        }
+
+        private bool CreatePageMarkerDtl(string pAgentCodeIn, decimal pAmount, string pCurrCode) {
+            bool _rtn = false;
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2", "") == "Y") {
+                _rtn = CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", ViewModelCode.MARKERDTLV2, new IVRActionVerifyRequestModel() { bAgentCodeIn = pAgentCodeIn, wAmount = pAmount, wCurrCode = pCurrCode, bActionType = ActionType.INSERT,bFunctionCd = ViewModelCode.MARKERDTLV2 },true, ActionType.INSERT);
+            } else {
+                _rtn = CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlView", ViewModelCode.MARKERDTL, new IVRActionVerifyRequestModel() { bAgentCodeIn = pAgentCodeIn, wAmount = pAmount, wCurrCode = pCurrCode, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTL }, true, ActionType.INSERT);
+            }
+            return _rtn;
         }
         #endregion
     }

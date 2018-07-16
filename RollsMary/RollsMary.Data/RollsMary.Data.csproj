@@ -1585,6 +1585,7 @@
     <Compile Include="RequestModels\Accounting\SetVoucherReviewStatusRt.cs" />
     <Compile Include="RequestModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRt.cs" />
     <Compile Include="RequestModels\IVR\GetIVRActionVerifyRequestDtlRt.cs" />
+    <Compile Include="RequestModels\IVR\SetIVRActionVerifyRequestRt.cs" />
     <Compile Include="RequestModels\IVR\SetProcessIVRActionVerifyRequestRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_PermitRt.cs" />
     <Compile Include="RequestModels\VIP\ActionBirthdayRt.cs" />

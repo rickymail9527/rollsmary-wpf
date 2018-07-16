@@ -7,8 +7,9 @@
 7.[RollsMary].[spq].[GetCiscoActionHistoryDtl_Enquiry]
 8.[RollsMary].[spq].[GetIVRActionVerifyRequestDtl_Enquiry]
 9.[RollsMary].[apiSet].[SUN_SetActionVerify]
+10.[RollsMary].[spq].[GetIVRActionVerifyRequestByRowID]
 
-10.insert data into mFunction 
+11.insert data into mFunction 
 IF NOT EXISTS(SELECT 1 FROM RollsMary.dbo.mFunction WHERE wFunctionCd = 'IVRACTIONVERIFYREQUEST')
 BEGIN
 	INSERT INTO RollsMary.dbo.mFunction (wFunctionCd, wParentCd, wNamespace, wActionType, wStatus, wDllName, wSort, wChkStaffCard, wChkActionCode, wChkAuthStaffCard,
@@ -31,7 +32,7 @@ BEGIN
 			 )
 END
 
-11.insert data into mSysTable 
+12.insert data into mSysTable 
 IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_USE_IVR_ACTIONVERIFYREQUEST')
 BEGIN
 	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
@@ -58,7 +59,7 @@ BEGIN
 			 )
 END
 
-12.insert data into mUniTest
+13.insert data into mUniTest
 IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetIVRActionVerifyRequestDtl')
 BEGIN
 	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)

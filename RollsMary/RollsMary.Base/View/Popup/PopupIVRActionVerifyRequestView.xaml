@@ -24,7 +24,7 @@
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{Binding TitleName}" />
         <AdornerDecorator>
-            <StackPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                 <StackPanel>
 
                     <StackPanel Margin="0,0,20,5">

@@ -1,7 +1,10 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Data.DataContext.IVRContext;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
 
 
 namespace RollsMary.Wcf.ResponseModels.IVR {
+    [DataContract]
     public class SetProcessIVRActionVerifyRequestRp {
         /// <summary>
         /// 0 = OK
@@ -14,5 +17,8 @@ namespace RollsMary.Wcf.ResponseModels.IVR {
         /// </summary>
         [DataMember]
         public string msg { get; set; }
+
+        [DataMember]
+        public List<SetProcessIVRActionVerifyRequestResult> wLst { get; set; }
     }
 }

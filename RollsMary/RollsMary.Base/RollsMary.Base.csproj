@@ -212,6 +212,7 @@
     <Compile Include="Model\DatePickerCalendarControl.cs" />
     <Compile Include="Model\Flow\FlowEasyBetWalletModel.cs" />
     <Compile Include="Model\IOUCallingListModel.cs" />
+    <Compile Include="Model\IVRActionVerifyRequestModel.cs" />
     <Compile Include="Model\IVRDirectCallingModel.cs" />
     <Compile Include="Model\MDAgentTripSubTtlModel.cs" />
     <Compile Include="Model\MDAgentTripDataList_Month_MDDModel.cs" />
@@ -2363,6 +2364,9 @@
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetAppsLatestStatusRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetIVRActionVerifyRequestByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetIVRActionVerifyRequestDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2388,6 +2392,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.Setdb_ivr_queueRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.SetIVRActionVerifyRequestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestRp.datasource">

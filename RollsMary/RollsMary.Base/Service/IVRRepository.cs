@@ -198,5 +198,29 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetIVRActionVerifyRequestByRowIDRp> GetIVRActionVerifyRequestByRowIDAsync(GetByRowIdRt pRt) {
+            GetIVRActionVerifyRequestByRowIDRp _rtn = new GetIVRActionVerifyRequestByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetIVRActionVerifyRequestByRowIDAsync(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetIVRActionVerifyRequestRp> SetIVRActionVerifyRequestAsync(SetIVRActionVerifyRequestRt pRt) {
+            SetIVRActionVerifyRequestRp _rtn = new SetIVRActionVerifyRequestRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetIVRActionVerifyRequestAsync(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
     }
 }
