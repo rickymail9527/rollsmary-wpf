@@ -40,11 +40,11 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
         public override void Preload() {
             if (ParamIn != null) {
                 if(ParamIn.bType == "wWinLossAmount") {
-                    VisAmount = Visibility.Collapsed;
-                    VisWinLossAmount = Visibility.Visible;
+                    IsShowAmount = "N";
+                    IsShowWinLossAmount = "Y";
                 } else {
-                    VisWinLossAmount = Visibility.Collapsed;
-                    VisAmount = Visibility.Visible;
+                    IsShowAmount = "Y";
+                    IsShowWinLossAmount = "N";
                 }
                 UcPagerVM.PageNum = 1;
             }
@@ -70,11 +70,11 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
         private ObservableCollection<GetTelebetCustomerIDAmountInfoResult> __TelebetCustomerIDAmountInfoLst;
         public ObservableCollection<GetTelebetCustomerIDAmountInfoResult> TelebetCustomerIDAmountInfoLst { get { return __TelebetCustomerIDAmountInfoLst; } set { Set(() => TelebetCustomerIDAmountInfoLst, ref __TelebetCustomerIDAmountInfoLst, value); } }
 
-        private Visibility __VisAmount;
-        public Visibility VisAmount { get { return __VisAmount; } set { Set(() => VisAmount, ref __VisAmount, value); } }
+        private string __IsShowAmount = "N";
+        public string IsShowAmount { get { return __IsShowAmount; } set { Set(() => IsShowAmount, ref __IsShowAmount, value); } }
 
-        private Visibility __VisWinLossAmount;
-        public Visibility VisWinLossAmount { get { return __VisWinLossAmount; } set { Set(() => VisWinLossAmount, ref __VisWinLossAmount, value); } }
+        private string __IsShowWinLossAmount = "N";
+        public string IsShowWinLossAmount { get { return __IsShowWinLossAmount; } set { Set(() => IsShowWinLossAmount, ref __IsShowWinLossAmount, value); } }
 
         void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
@@ -100,12 +100,12 @@ namespace RollsMary.TeleBet.ViewModel.Popup {
                 GetTelebetCustomerIDAmountInfoRp _rp = await __repository.GetTelebetCustomerIDAmountInfoAsync(_rt);
                 if (_rp.msg == "OK" && _rp.wLst.Count() > 0) {
                     TelebetCustomerIDAmountInfoLst = new ObservableCollection<GetTelebetCustomerIDAmountInfoResult>(_rp.wLst);
-                    _UcPagerVM.RecordCount = RecordCount = TelebetCustomerIDAmountInfoLst.Count();
+                    UcPagerVM.RecordCount = RecordCount = _rp.wLst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                 } else {
                     if (TelebetCustomerIDAmountInfoLst != null) {
                         TelebetCustomerIDAmountInfoLst.Clear();
                     }
-                    _UcPagerVM.RecordCount = RecordCount = 0;
+                    UcPagerVM.RecordCount = RecordCount = 0;
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
             } finally {

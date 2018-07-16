@@ -2234,7 +2234,7 @@ namespace RollsMary.Data.Infos.Telebet {
             List<GetTelebetCustomerIDAmountInfoResult> _rtnList = null;
             try {
                 using (TelebetDataContext _dc = new TelebetDataContext()) {
-                    _rtnList = _dc.GetTelebetCustomerIDAmountInfo(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pRatio).ToList();
+                    _rtnList = _dc.GetTelebetCustomerIDAmountInfo(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pRatio, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

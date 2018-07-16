@@ -638,9 +638,9 @@ namespace RollsMary.Data.DataContext.TelebetContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.GetTelebetCustomerIDAmountInfo")]
-		public ISingleResult<GetTelebetCustomerIDAmountInfoResult> GetTelebetCustomerIDAmountInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pRatio)
+		public ISingleResult<GetTelebetCustomerIDAmountInfoResult> GetTelebetCustomerIDAmountInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pRatio, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pSort, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode, pRatio);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode, pRatio, pSort, pPageNum, pPageSize);
 			return ((ISingleResult<GetTelebetCustomerIDAmountInfoResult>)(result.ReturnValue));
 		}
 	}
@@ -22152,6 +22152,8 @@ namespace RollsMary.Data.DataContext.TelebetContext
 	public partial class GetTelebetCustomerIDAmountInfoResult
 	{
 		
+		private System.Nullable<long> _wRowNum;
+		
 		private string _wTelbCustomerID;
 		
 		private string _wCustCName;
@@ -22160,8 +22162,26 @@ namespace RollsMary.Data.DataContext.TelebetContext
 		
 		private System.Nullable<decimal> _wWinLossAmount;
 		
+		private System.Nullable<int> _wRecordCount;
+		
 		public GetTelebetCustomerIDAmountInfoResult()
 		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRowNum", DbType="BigInt")]
+		public System.Nullable<long> wRowNum
+		{
+			get
+			{
+				return this._wRowNum;
+			}
+			set
+			{
+				if ((this._wRowNum != value))
+				{
+					this._wRowNum = value;
+				}
+			}
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCustomerID", DbType="VarChar(30)")]
@@ -22224,6 +22244,22 @@ namespace RollsMary.Data.DataContext.TelebetContext
 				if ((this._wWinLossAmount != value))
 				{
 					this._wWinLossAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
+		public System.Nullable<int> wRecordCount
+		{
+			get
+			{
+				return this._wRecordCount;
+			}
+			set
+			{
+				if ((this._wRecordCount != value))
+				{
+					this._wRecordCount = value;
 				}
 			}
 		}
