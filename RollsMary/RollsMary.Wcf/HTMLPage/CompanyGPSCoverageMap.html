@@ -56,12 +56,14 @@
     var inputlat = getParameterByName('lat');
     var inputradius = getParameterByName('radius');
     var circle;
+    var clickEnable=false;
 
 
-    //map.addEventListener("click", function (e) {
-    //    SetCircle(e.point.lng, e.point.lat, 500);
-
-    //});
+    map.addEventListener("click", function (e) {
+        if (clickEnable) {
+            SetCircle(e.point.lng, e.point.lat, 500);
+        }
+    });
 
     map.addEventListener("tilesloaded", function (e) {
 
@@ -152,7 +154,7 @@
         if (SetCircle(lng, lat, radius)) {
             map.centerAndZoom(new BMap.Point(lng, lat), map.getZoom());
         }
-
+        clickEnable = true;
     }
     //按某個場館的時候，循環畫圓
     function showCircleForServiceCounter(name, lng, lat, radius) {
