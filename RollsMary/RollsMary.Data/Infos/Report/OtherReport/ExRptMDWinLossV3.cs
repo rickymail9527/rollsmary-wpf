@@ -732,18 +732,18 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHeaderTextColor, 320, HorizontalAlignmentStyle.Right);
 
             CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtLastWorkingDay;
-            _ws.Cells["D" + (CurrRow + 1)].Value = LstMDLastCheckIn.wDaysAfterLastCheckInDate == null ? "" : LstMDLastCheckIn.wDaysAfterLastCheckInDate.Value.ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtCurrentMonth;
+            _ws.Cells["D" + (CurrRow + 1)].Value = (_pThisMthCompAmount ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
             FormatFreeStyle(_ws, "B", CurrRow, Color.White, Color.White, _TitleTextColor, 440, HorizontalAlignmentStyle.Left,
              false, "", true, 1, 2);
-            FormatFreeStyle(_ws, "D", CurrRow, Color.White, Color.White, _ValueTextColor, 440, HorizontalAlignmentStyle.Left,
+            FormatFreeStyle(_ws, "D", CurrRow, Color.White, Color.White, (_pThisMthCompAmount ?? 0) < 0 ? Color.Red : _ValueTextColor, 440, HorizontalAlignmentStyle.Left,
              false, "", true, 3, 4);
 
-            _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtCurrentMonth;
-            _ws.Cells["G" + (CurrRow + 1)].Value = "($" + (_pThisMthCompAmount ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + ")";
+            _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtHistoryCount;
+            _ws.Cells["H" + (CurrRow + 1)].Value = (_pCompAmount ?? 0).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
             FormatFreeStyle(_ws, "F", CurrRow, Color.White, Color.White, _TitleTextColor, 440, HorizontalAlignmentStyle.Left,
              false, "", true, 5, 6);
-            FormatFreeStyle(_ws, "G", CurrRow, Color.White, Color.White, _ValueTextColor, 440, HorizontalAlignmentStyle.Left,
+            FormatFreeStyle(_ws, "H", CurrRow, Color.White, Color.White, (_pCompAmount ?? 0) < 0 ? Color.Red : _ValueTextColor, 440, HorizontalAlignmentStyle.Left,
              false, "", true, 7, 8);
             #endregion
 
