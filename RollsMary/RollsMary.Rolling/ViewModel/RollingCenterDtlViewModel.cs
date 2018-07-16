@@ -844,13 +844,17 @@ namespace RollsMary.Rolling.ViewModel {
         private GetRollingCenterSourceHistoryModel _SelectedGetRollingCenterLst_CR;
         public GetRollingCenterSourceHistoryModel SelectedGetRollingCenterLst_CR {
             get {
-                if (_SelectedGetRollingCenterLst_CR == null)
-                    _SelectedGetRollingCenterLst_CR = new GetRollingCenterSourceHistoryModel();
                 return _SelectedGetRollingCenterLst_CR;
             }
             set {
-                // Set(() => SelectedGetRollingCenterLst_CR, ref _SelectedGetRollingCenterLst_CR, value);
+                Set(() => SelectedGetRollingCenterLst_CR, ref _SelectedGetRollingCenterLst_CR, value);
+
                 if (value != null && value != new GetRollingCenterSourceHistoryModel()) {
+                    SelectedGetRollingCenterLst_CHIPI = null;
+                    SelectedGetRollingCenterLst_IOU = null;
+                    SelectedGetRollingCenterLst_FOU = null;
+                    selectedRollCard = null;
+
                     LoadHistoryDtlByType("CASH", value);
                     HideColumns = "0";
                 }
@@ -876,13 +880,17 @@ namespace RollsMary.Rolling.ViewModel {
         private GetRollingCenterSourceHistoryICR_RollingCardResult _SelectedGetRollingCenterLst_CHIPI;
         public GetRollingCenterSourceHistoryICR_RollingCardResult SelectedGetRollingCenterLst_CHIPI {
             get {
-                if (_SelectedGetRollingCenterLst_CHIPI == null)
-                    _SelectedGetRollingCenterLst_CHIPI = new GetRollingCenterSourceHistoryICR_RollingCardResult();
                 return _SelectedGetRollingCenterLst_CHIPI;
             }
             set {
                 Set(() => SelectedGetRollingCenterLst_CHIPI, ref _SelectedGetRollingCenterLst_CHIPI, value);
 
+                if (value != null) {
+                    SelectedGetRollingCenterLst_CR = null;
+                    SelectedGetRollingCenterLst_IOU = null;
+                    SelectedGetRollingCenterLst_FOU = null;
+                    selectedRollCard = null;
+                }
             }
 
         }
@@ -905,13 +913,17 @@ namespace RollsMary.Rolling.ViewModel {
         private GetRollingCenterSourceHistoryResult _SelectedGetRollingCenterLst_IOU;
         public GetRollingCenterSourceHistoryResult SelectedGetRollingCenterLst_IOU {
             get {
-                if (_SelectedGetRollingCenterLst_IOU == null)
-                    _SelectedGetRollingCenterLst_IOU = new GetRollingCenterSourceHistoryResult();
                 return _SelectedGetRollingCenterLst_IOU;
             }
             set {
-                // Set(() => SelectedGetRollingCenterLst_IOU, ref _SelectedGetRollingCenterLst_IOU, value);
+                Set(() => SelectedGetRollingCenterLst_IOU, ref _SelectedGetRollingCenterLst_IOU, value);
+
                 if (value != null && value != new GetRollingCenterSourceHistoryResult()) {
+                    SelectedGetRollingCenterLst_CR = null;
+                    SelectedGetRollingCenterLst_CHIPI = null;
+                    SelectedGetRollingCenterLst_FOU = null;
+                    selectedRollCard = null;
+
                     LoadHistoryDtlByType("EIOU", value);
                     HideColumns = "";
                 }
@@ -936,13 +948,17 @@ namespace RollsMary.Rolling.ViewModel {
         private GetRollingCenterSourceHistoryResult _SelectedGetRollingCenterLst_FOU;
         public GetRollingCenterSourceHistoryResult SelectedGetRollingCenterLst_FOU {
             get {
-                if (_SelectedGetRollingCenterLst_FOU == null)
-                    _SelectedGetRollingCenterLst_FOU = new GetRollingCenterSourceHistoryResult();
                 return _SelectedGetRollingCenterLst_FOU;
             }
             set {
-                //Set(() => SelectedGetRollingCenterLst_FOU, ref _SelectedGetRollingCenterLst_FOU, value);
+                Set(() => SelectedGetRollingCenterLst_FOU, ref _SelectedGetRollingCenterLst_FOU, value);
+
                 if (value != null && value != new GetRollingCenterSourceHistoryResult()) {
+                    SelectedGetRollingCenterLst_CR = null;
+                    SelectedGetRollingCenterLst_CHIPI = null;
+                    SelectedGetRollingCenterLst_IOU = null;
+                    selectedRollCard = null;
+
                     LoadHistoryDtlByType("FIOU", value);
                     HideColumns = "";
                 }
@@ -977,12 +993,21 @@ namespace RollsMary.Rolling.ViewModel {
                 //if (selectedRollTran == value) return;
 
                 // if (value != null && value != _selectedRollCard) {
-                VisHistoryDtl = Visibility.Collapsed;
-                VisEditForm = Visibility.Collapsed;
-                VisCardDtl = Visibility.Visible;
+                Set(() => selectedRollCard, ref _selectedRollCard, value);
 
-                GetRollTranDtlListData(value.wRefNo);
-                SelectedCardCode = value.wCardCode;
+                if (value != null) {
+                    VisHistoryDtl = Visibility.Collapsed;
+                    VisEditForm = Visibility.Collapsed;
+                    VisCardDtl = Visibility.Visible;
+
+                    SelectedGetRollingCenterLst_CR = null;
+                    SelectedGetRollingCenterLst_CHIPI = null;
+                    SelectedGetRollingCenterLst_IOU = null;
+                    SelectedGetRollingCenterLst_FOU = null;
+
+                    GetRollTranDtlListData(value.wRefNo);
+                    SelectedCardCode = value.wCardCode;
+                }
                 // }
             }
         }
@@ -2403,6 +2428,11 @@ namespace RollsMary.Rolling.ViewModel {
             VisCardDtl = Visibility.Collapsed;
             VisEditForm = Visibility.Visible;
             VisHistoryDtl = Visibility.Collapsed;
+
+            SelectedGetRollingCenterLst_CR = null;
+            SelectedGetRollingCenterLst_CHIPI = null;
+            SelectedGetRollingCenterLst_IOU = null;
+            SelectedGetRollingCenterLst_FOU = null;
         }
 
         private void OnDelCardCommand(object pObject) {

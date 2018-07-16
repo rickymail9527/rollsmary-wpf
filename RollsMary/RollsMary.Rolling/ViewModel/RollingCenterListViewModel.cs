@@ -67,14 +67,11 @@ namespace RollsMary.Rolling.ViewModel {
                     });
 
                     _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.Company
-    ,
+                        pControl = SearchControl.Company,
                         pSeq = 3,
-                        pVisibility = true
-    ,
-                        pParentPanel = ParentPanel.NormalPanel
-    ,
-                        pCompIsShowAllLocation = false
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pCompIsShowAllLocation = false,
                     });
 
                     //編號
@@ -95,9 +92,7 @@ namespace RollsMary.Rolling.ViewModel {
                         pParentPanel = ParentPanel.NormalPanel
                     });
 
-
-                    //InitControl();
-
+                    _spvm.UcCompanyVM.IsShowAllCurrency = true;
                 }
                 if (_spvm != null) {
 
@@ -209,6 +204,11 @@ namespace RollsMary.Rolling.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
+        public override void Run_ResetCommand() {
+            _spvm.Reset();
+            _UcPagerVM.PageNum = 1;
+            base.Run_ResetCommand();
+        }
         #endregion
 
 
