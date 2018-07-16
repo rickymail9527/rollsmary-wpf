@@ -28184,6 +28184,9 @@
     <value>綜合出糧管理</value>
   </data>
   <data name="typeAGENT_SUMMARY_DICJ_Core" xml:space="preserve">
-    <value>查數易</value>
+    <value>DICJ</value>
+  </data>
+  <data name="txtDICJ" xml:space="preserve">
+    <value>(DICJ)</value>
   </data>
 </root>
