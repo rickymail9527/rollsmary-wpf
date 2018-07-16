@@ -199,11 +199,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     GenSection5(_PrintDate, _showsub, _region, __excel.Worksheets[3], AllLstMDDtl);
 
 
-                    if (!_PrintPDF) {
-                        GetPieChart(LstAchieveChart, __excel.Worksheets["ChartData"]);
-                        __excel.Worksheets["Sheet5"].Cells["H1"].Value = _PrintDate;
-                        __excel.Worksheets["Sheet5"].Name = Lang.txtArchiveChart;
-                    }
+                    //if (!_PrintPDF) {
+                    GetPieChart(LstAchieveChart, __excel.Worksheets["ChartData"]);
+                    __excel.Worksheets["Sheet5"].Cells["H1"].Value = _PrintDate;
+                    __excel.Worksheets["Sheet5"].Name = Lang.txtArchiveChart;
+                    //}
                     //else {
                     //    __excel.Worksheets["Sheet5"].Delete();
                     // }
@@ -366,7 +366,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
             if (wPhoto != null)
                 _ws.Pictures.Add(wPhoto, PositioningMode.FreeFloating,
-                new AnchorCell(_ws.Columns["H"], _ws.Rows[2], 100000, 50000), _PrintPDF ? 240 : 230, _PrintPDF ? 140 : 140,
+                new AnchorCell(_ws.Columns["H"], _ws.Rows[2], 100000, 50000), _PrintPDF ? 240 : 230, _PrintPDF ? 160 : 160,
                 ExcelPictureFormat.Jpeg);
 
 
@@ -383,7 +383,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
                 if (wBossPhoto != null)
                     _ws.Pictures.Add(wBossPhoto, PositioningMode.FreeFloating,
-                    new AnchorCell(_ws.Columns["H"], _ws.Rows[CurrRow], 100000, 50000), _PrintPDF ? 240 : 230, _PrintPDF ? 140 : 140,
+                    new AnchorCell(_ws.Columns["H"], _ws.Rows[CurrRow], 100000, 50000), _PrintPDF ? 240 : 230, _PrintPDF ? 160 : 160,
                     ExcelPictureFormat.Jpeg);
 
                 CurrRow++;
