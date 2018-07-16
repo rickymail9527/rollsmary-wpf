@@ -1111,10 +1111,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
                 //臨時額
-                if ((item.wCreditAmtHKD ?? 0) > 0) {
+                if ((item.wCreditCapitalPresetAmtHKD ?? 0) > 0) {
                     if (_remark != "") _remark = _remark + " | ";
-                    _remark = _remark + item.wURemark == "CIOU" ? "(" + Lang.txtTemp + ") " + Lang.txtMDCIOU + " " + ((item.wCreditAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT)
-                                : _remark + Lang.txtTmpAmt + " " + ((item.wCreditAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                    _remark = _remark + item.wURemark == "CIOU" ? "(" + Lang.txtTemp + ") " + Lang.txtMDCIOU + " " + ((item.wCreditCapitalPresetAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT)
+                                : _remark + Lang.txtTmpAmt + " " + ((item.wCreditCapitalPresetAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                 }
 
                 if (item.wIsFirst == "Y") _remark = _remark + " | " + Lang.txtFirst;
