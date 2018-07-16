@@ -177,8 +177,10 @@
     <Compile Include="ViewModel\MDVIPAgentFollowActionViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewUsrModel.cs" />
+    <Compile Include="ViewModel\KPICommSetDtlViewModel.cs" />
     <Compile Include="ViewModel\RoleTargetDtlViewModel.cs" />
     <Compile Include="ViewModel\CRMContactTranLstViewModel.cs" />
+    <Compile Include="ViewModel\KPICommSetLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartNotStandardViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartExcelPerformanceViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartAppointDinnerViewModel.cs" />
@@ -209,8 +211,14 @@
     <Compile Include="View\ReturnMCommisionSettingView.xaml.cs">
       <DependentUpon>ReturnMCommisionSettingView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\KPICommSetDtlView.xaml.cs">
+      <DependentUpon>KPICommSetDtlView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\RoleTargetDtlView.xaml.cs">
       <DependentUpon>RoleTargetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\KPICommSetLstView.xaml.cs">
+      <DependentUpon>KPICommSetLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\RoleTargetLstView.xaml.cs">
       <DependentUpon>RoleTargetLstView.xaml</DependentUpon>
@@ -513,6 +521,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetExcelExportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetKPICommSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -726,6 +737,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetEReturnMCommSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetKPICommSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -795,7 +809,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\KPICommSetDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\RoleTargetDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\KPICommSetLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -1149,5 +1149,10 @@
         // VIP
         public const string VIPPERSONLST = "VIPPERSONLST";
         public const string VIPPERSONDTL = "VIPPERSONDTL";
+
+        // KPI
+        public const string KPICOMMSETLST = "KPICOMMSETLST";
+        public const string KPICOMMSETDTL = "KPICOMMSETDTL";
+
     }
 }

@@ -32826,6 +32826,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 佣金(每10萬).
+        /// </summary>
+        public static string txtKPICommissionRate {
+            get {
+                return ResourceManager.GetString("txtKPICommissionRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 韓語.
         /// </summary>
         public static string txtKR {
@@ -33713,6 +33722,15 @@ namespace RollsMary.Share.Resources {
         public static string txtLongestOverdueDays {
             get {
                 return ResourceManager.GetString("txtLongestOverdueDays", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 下數.
+        /// </summary>
+        public static string txtLoss {
+            get {
+                return ResourceManager.GetString("txtLoss", resourceCulture);
             }
         }
         
@@ -54512,7 +54530,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 羸錢.
+        ///   Looks up a localized string similar to 上數.
         /// </summary>
         public static string txtWin {
             get {
@@ -61285,6 +61303,24 @@ namespace RollsMary.Share.Resources {
         public static string typeIVR_Core {
             get {
                 return ResourceManager.GetString("typeIVR_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to KPI業績佣金設置詳情.
+        /// </summary>
+        public static string typeKPICOMMSETDTL_Core {
+            get {
+                return ResourceManager.GetString("typeKPICOMMSETDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to KPI業績佣金設置.
+        /// </summary>
+        public static string typeKPICOMMSETLST_Core {
+            get {
+                return ResourceManager.GetString("typeKPICOMMSETLST_Core", resourceCulture);
             }
         }
         

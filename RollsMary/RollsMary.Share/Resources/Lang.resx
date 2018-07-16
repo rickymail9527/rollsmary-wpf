@@ -28160,5 +28160,20 @@
   <data name="txtArchiveChart" xml:space="preserve">
     <value>業績圖表</value>
   </data>
+  <data name="typeKPICOMMSETLST_Core" xml:space="preserve">
+    <value>KPI業績佣金設置</value>
+  </data>
+  <data name="typeKPICOMMSETDTL_Core" xml:space="preserve">
+    <value>KPI業績佣金設置詳情</value>
+  </data>
+  <data name="txtWin" xml:space="preserve">
+    <value>上數</value>
+  </data>
+  <data name="txtLoss" xml:space="preserve">
+    <value>下數</value>
+  </data>
+  <data name="txtKPICommissionRate" xml:space="preserve">
+    <value>佣金(每10萬)</value>
+  </data>
   
 </root>

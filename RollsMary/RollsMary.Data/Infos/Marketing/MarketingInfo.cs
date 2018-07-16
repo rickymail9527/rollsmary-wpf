@@ -3,7 +3,6 @@ using RollsMary.Data.DataContext.MarketingContext;
 using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.Marketing;
 using RollsMary.Share.Models;
-//using RollsMary.Data.RequestModels.Marketing;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -1710,6 +1709,48 @@ namespace RollsMary.Data.Infos.Marketing {
             }
 
         }
+
+
+        public List<GetKPICommSetResult> GetKPICommSet(GetKPICommSetRt pRt, ref string pMsg) {
+            List<GetKPICommSetResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetKPICommSet(pRt.pRowID, pRt.pYear, pRt.pMth, pRt.pDeptRID, pRt.pGroup).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetKPICommSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetKPICommSetResult> SetKPICommSet(SetKPICommSetRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetKPICommSetResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+
+                    string _pXMLStr = Transform.ToXML<GetKPICommSetResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnLst = _dc.SetKPICommSet(pXML, pRt.bActionType, pRt.bMainCompNo, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetKPICommSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
     }
 }

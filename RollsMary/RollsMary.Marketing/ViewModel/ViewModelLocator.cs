@@ -41,7 +41,8 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
-
+                SimpleIoc.Default.Register<KPICommSetLstViewModel>();
+                SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
 
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
@@ -69,7 +70,8 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
-
+                SimpleIoc.Default.Register<KPICommSetLstViewModel>();
+                SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
             }
 
         }
@@ -248,6 +250,22 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static KPICommSetLstViewModel KPICommSetLstView(string pKey) {
+            string _key = Func.Get_RealKey<KPICommSetLstViewModel>(pKey);
+            KPICommSetLstViewModel _vm = ServiceLocator.Current.GetInstance<KPICommSetLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static KPICommSetDtlViewModel KPICommSetDtlView(string pKey) {
+            string _key = Func.Get_RealKey<KPICommSetDtlViewModel>(pKey);
+            KPICommSetDtlViewModel _vm = ServiceLocator.Current.GetInstance<KPICommSetDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -276,6 +294,9 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<AgentAppointDinnerViewModel>();
             SimpleIoc.Default.Unregister<MDVIPAgentFollowActionViewModel>();
             SimpleIoc.Default.Unregister<MDVIPAgentFollowActionDtlViewModel>();
+            SimpleIoc.Default.Unregister<KPICommSetLstViewModel>();
+            SimpleIoc.Default.Unregister<KPICommSetDtlViewModel>();
+
         }
     }
 }

@@ -248,4 +248,7 @@
   <data name="err_NO_POWER" xml:space="preserve">
     <value>沒有權限</value>
   </data>
+  <data name="err_MonthlyRecord_Exist" xml:space="preserve">
+    <value>本月設定已存在</value>
+  </data>
 </root>

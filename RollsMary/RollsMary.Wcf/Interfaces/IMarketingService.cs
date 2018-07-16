@@ -510,6 +510,11 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetKPIReturnMCommSet")]
         SetKPIReturnMCommSetRp SetKPIReturnMCommSet(SetKPIReturnMCommSetRt pRt);
 
+        [WebInvoke(Method = "POST", UriTemplate = "/GetKPICommSet")]
+        GetKPICommSetRp GetKPICommSet(GetKPICommSetRt pRt);
+
+        [WebInvoke(Method = "POST", UriTemplate = "/SetKPICommSet")]
+        SetKPICommSetRp SetKPICommSet(SetKPICommSetRt pRt);
 
 
 
