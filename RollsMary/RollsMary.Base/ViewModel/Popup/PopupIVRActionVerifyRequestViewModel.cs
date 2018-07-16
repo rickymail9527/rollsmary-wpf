@@ -398,6 +398,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                             if (_getIVRActionVerifyRequestByRowIDRp.wLst != null) {
                                 GetIVRActionVerifyRequestByRowIDResult _getResult = _getIVRActionVerifyRequestByRowIDRp.wLst;
                                 _getResult.wStatus = _isFlowCompleted ? "S" : "F";
+                                _getResult.wUpdBy = base.UpdateUserRid ?? 0;
+                                _getResult.RecordState = "U";
                                 SetIVRActionVerifyRequestRt _setRt = new SetIVRActionVerifyRequestRt() { pData = new List<GetIVRActionVerifyRequestByRowIDResult>() { _getResult }.ToArray() };
                                 SetIVRActionVerifyRequestRp _setRp = await __repository.SetIVRActionVerifyRequestAsync(_setRt);
                                 if (_setRp.msg == "OK") {

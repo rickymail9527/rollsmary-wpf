@@ -78,3 +78,22 @@ BEGIN
 	         N''  -- wDesc - nvarchar(200)
 	         )
 END
+
+IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetIVRActionVerifyRequestByRowID')
+BEGIN
+	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
+	VALUES  ('', -- wNamespace - varchar(50)
+	         'IVR', -- wModule - varchar(200)
+	         '', -- wVersion - varchar(50)
+	         N'GetIVRActionVerifyRequestByRowID', -- wFunctionName - nvarchar(100)
+	         N'{"RowID":"10000000010001"}', -- wInputJson - nvarchar(max)
+	         N'', -- wResultJson - nvarchar(max)
+	         2, -- wMaxSec - int
+	         'N', -- wIsCoreCase - char(1)
+	         '0', -- wResultCode - varchar(10)
+	         'A', -- wStatus - char(1)
+	         '', -- wType - varchar(50)
+	         0, -- wSeq - int
+	         N''  -- wDesc - nvarchar(200)
+	         )
+END
