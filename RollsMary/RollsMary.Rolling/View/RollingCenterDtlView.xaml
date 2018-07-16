@@ -1367,7 +1367,9 @@
                                                             <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}">
                                                                 <GridViewColumn.CellTemplate>
                                                                     <DataTemplate>
-                                                                        <TextBox CharacterCasing="Upper" Text="{Binding wCardCode}" MaxLength="5">
+                                                                        <TextBox CharacterCasing="Upper" 
+                                                                                 PreviewTextInput="CharValidationTextBox"                                                                                 
+                                                                                 Text="{Binding wCardCode}" MaxLength="5">
                                                                             <TextBox.Style>
                                                                                 <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
                                                                                     <Style.Triggers>
