@@ -26853,6 +26853,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to (DICJ).
+        /// </summary>
+        public static string txtDICJ {
+            get {
+                return ResourceManager.GetString("txtDICJ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 佣金減去積分結餘.
         /// </summary>
         public static string txtDiffBetCommPoint {
@@ -56043,6 +56052,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to DICJ.
+        /// </summary>
+        public static string typeAGENT_SUMMARY_DICJ_Core {
+            get {
+                return ResourceManager.GetString("typeAGENT_SUMMARY_DICJ_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 現金充值.
         /// </summary>
         public static string typeAGENTCARDCASHTRAN_Core {
@@ -58086,6 +58104,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 存卡管理.
+        /// </summary>
+        public static string typeCHIPTRAN_B_LST_DICJ_Core {
+            get {
+                return ResourceManager.GetString("typeCHIPTRAN_B_LST_DICJ_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 股本卡.
         /// </summary>
         public static string typeChipTran_CAPITAL {
@@ -58163,6 +58190,15 @@ namespace RollsMary.Share.Resources {
         public static string typeCHIPTRAN_I_LST_Core {
             get {
                 return ResourceManager.GetString("typeCHIPTRAN_I_LST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存單管理.
+        /// </summary>
+        public static string typeCHIPTRAN_I_LST_DICJ_Core {
+            get {
+                return ResourceManager.GetString("typeCHIPTRAN_I_LST_DICJ_Core", resourceCulture);
             }
         }
         
@@ -65966,6 +66002,15 @@ namespace RollsMary.Share.Resources {
         public static string typeSETTLETRANCOMPLEXLST_Core {
             get {
                 return ResourceManager.GetString("typeSETTLETRANCOMPLEXLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 綜合出糧管理.
+        /// </summary>
+        public static string typeSETTLETRANCOMPLEXLST_DICJ_Core {
+            get {
+                return ResourceManager.GetString("typeSETTLETRANCOMPLEXLST_DICJ_Core", resourceCulture);
             }
         }
         
