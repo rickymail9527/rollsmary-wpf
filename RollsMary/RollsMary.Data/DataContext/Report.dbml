@@ -12467,8 +12467,8 @@
       <Column Name="wCreditDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wArrearageAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
- </Function>
- <Function Name="spq.GetRptAccountingShareExpByComp" Method="GetRptAccountingShareExpByComp"> 
+  </Function>
+  <Function Name="spq.GetRptAccountingShareExpByComp" Method="GetRptAccountingShareExpByComp">
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
     <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(30)" />
     <ElementType Name="GetRptAccountingShareExpByCompResult">

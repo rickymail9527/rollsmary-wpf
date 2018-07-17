@@ -6710,8 +6710,9 @@
       <Column Name="wOrgExpDesc" Type="System.String" DbType="NVarChar(96)" CanBeNull="true" />
       <Column Name="wAuthorizer_CRM" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
       <Column Name="wAmountHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
   </Function>
-  
+  <Function Name="spq.GetAgentSummary" Method="GetAgentSummary">
     <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
     <Parameter Name="pAgentCName" Type="System.String" DbType="NVarChar(60)" />

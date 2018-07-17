@@ -19796,7 +19796,9 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetExpTran_DtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
+    public partial class GetExpTran_DtlRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
@@ -19811,6 +19813,7 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<int> pCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCurCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pExcludePrePayCardField;
@@ -19871,9 +19874,12 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCurCode {
             get {
+                return this.pCurCodeField;
             }
             set {
+                this.pCurCodeField = value;
             }
         }
         
@@ -19934,6 +19940,39 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.pYearMthField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummary_PermitRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentSummary_PermitRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUsrRidField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUsrRid {
+            get {
+                return this.pUsrRidField;
+            }
+            set {
+                this.pUsrRidField = value;
             }
         }
     }
@@ -49695,26 +49734,35 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetExpTranSummaryByAgentCageRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
     [System.SerializableAttribute()]
+    public partial class GetExpTranSummaryByAgentCageRp : RollsMary.Base.BaseService.BaseListRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Agent.AgentService.GetExpTranSummaryByAgentCageResult[] wLstField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Agent.AgentService.GetExpTranSummaryByAgentCageResult[] wLst {
             get {
+                return this.wLstField;
             }
             set {
+                this.wLstField = value;
             }
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetExpTranSummaryByAgentCageResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.AgentContext")]
     [System.SerializableAttribute()]
+    public partial class GetExpTranSummaryByAgentCageResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wAmountHKDField;
@@ -49729,6 +49777,7 @@ namespace RollsMary.Agent.AgentService {
         private int wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurCodeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -49741,6 +49790,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wAmount {
             get {
                 return this.wAmountField;
             }
@@ -49768,6 +49818,7 @@ namespace RollsMary.Agent.AgentService {
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCompCName {
             get {
+                return this.wCompCNameField;
             }
             set {
                 if ((object.ReferenceEquals(this.wCompCNameField, value) != true)) {
@@ -49796,14 +49847,22 @@ namespace RollsMary.Agent.AgentService {
                 return this.wCompNoField;
             }
             set {
+                if ((this.wCompNoField.Equals(value) != true)) {
+                    this.wCompNoField = value;
+                    this.RaisePropertyChanged("wCompNo");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurCode {
             get {
+                return this.wCurCodeField;
             }
             set {
+                if ((object.ReferenceEquals(this.wCurCodeField, value) != true)) {
+                    this.wCurCodeField = value;
+                    this.RaisePropertyChanged("wCurCode");
                 }
             }
         }
@@ -51149,6 +51208,87 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wYearMthField, value) != true)) {
                     this.wYearMthField = value;
                     this.RaisePropertyChanged("wYearMth");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummary_PermitRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentSummary_PermitRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Agent.AgentService.GetAgentSummary_PermitResult[] wDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Agent.AgentService.GetAgentSummary_PermitResult[] wData {
+            get {
+                return this.wDataField;
+            }
+            set {
+                this.wDataField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummary_PermitResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.AgentContext")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentSummary_PermitResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMsgField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCode {
+            get {
+                return this.wCodeField;
+            }
+            set {
+                if ((this.wCodeField.Equals(value) != true)) {
+                    this.wCodeField = value;
+                    this.RaisePropertyChanged("wCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMsg {
+            get {
+                return this.wMsgField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMsgField, value) != true)) {
+                    this.wMsgField = value;
+                    this.RaisePropertyChanged("wMsg");
                 }
             }
         }
@@ -96102,13 +96242,23 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetFollowUserByUsrId", ReplyAction="http://tempuri.org/IAgentService/GetFollowUserByUsrIdResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetFollowUserByUsrIdRp> GetFollowUserByUsrIdAsync(RollsMary.Agent.AgentService.GetFollowUserByUsrIdRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetExpTranSummaryByAgentCage", ReplyAction="http://tempuri.org/IAgentService/GetExpTranSummaryByAgentCageResponse")]
+        RollsMary.Agent.AgentService.GetExpTranSummaryByAgentCageRp GetExpTranSummaryByAgentCage(RollsMary.Agent.AgentService.GetExpTranSummaryByAgentCageRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetExpTranSummaryByAgentCage", ReplyAction="http://tempuri.org/IAgentService/GetExpTranSummaryByAgentCageResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetExpTranSummaryByAgentCageRp> GetExpTranSummaryByAgentCageAsync(RollsMary.Agent.AgentService.GetExpTranSummaryByAgentCageRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetExpTran_Dtl", ReplyAction="http://tempuri.org/IAgentService/GetExpTran_DtlResponse")]
         RollsMary.Agent.AgentService.GetExpTran_DtlRp GetExpTran_Dtl(RollsMary.Agent.AgentService.GetExpTran_DtlRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetExpTran_Dtl", ReplyAction="http://tempuri.org/IAgentService/GetExpTran_DtlResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetExpTran_DtlRp> GetExpTran_DtlAsync(RollsMary.Agent.AgentService.GetExpTran_DtlRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Permit", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_PermitResponse")]
+        RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Permit", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_PermitResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentSummary_PermitRp> GetAgentSummary_PermitAsync(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Exist", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_ExistResponse")]
         RollsMary.Agent.AgentService.GetAgentSummary_ExistRp GetAgentSummary_Exist(RollsMary.Agent.AgentService.GetAgentSummaryRt pRt);
@@ -97554,8 +97704,12 @@ namespace RollsMary.Agent.AgentService {
             return base.Channel.GetFollowUserByUsrIdAsync(pRt);
         }
         
+        public RollsMary.Agent.AgentService.GetExpTranSummaryByAgentCageRp GetExpTranSummaryByAgentCage(RollsMary.Agent.AgentService.GetExpTranSummaryByAgentCageRt pRt) {
+            return base.Channel.GetExpTranSummaryByAgentCage(pRt);
         }
         
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetExpTranSummaryByAgentCageRp> GetExpTranSummaryByAgentCageAsync(RollsMary.Agent.AgentService.GetExpTranSummaryByAgentCageRt pRt) {
+            return base.Channel.GetExpTranSummaryByAgentCageAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetExpTran_DtlRp GetExpTran_Dtl(RollsMary.Agent.AgentService.GetExpTran_DtlRt pRt) {
@@ -97564,6 +97718,14 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetExpTran_DtlRp> GetExpTran_DtlAsync(RollsMary.Agent.AgentService.GetExpTran_DtlRt pRt) {
             return base.Channel.GetExpTran_DtlAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt) {
+            return base.Channel.GetAgentSummary_Permit(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetAgentSummary_PermitRp> GetAgentSummary_PermitAsync(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt) {
+            return base.Channel.GetAgentSummary_PermitAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetAgentSummary_ExistRp GetAgentSummary_Exist(RollsMary.Agent.AgentService.GetAgentSummaryRt pRt) {
