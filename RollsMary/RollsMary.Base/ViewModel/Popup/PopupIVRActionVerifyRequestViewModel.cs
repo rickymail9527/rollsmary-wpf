@@ -286,7 +286,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     return;
                 }
             }
-            
+
 
             IVRActionVerifyRequestDtlResult.wFrAgentCode_Display = UcAgentCdFrVM.wAgentCode_DisPlay;
             IVRActionVerifyRequestDtlResult.wFrAgentCName = UcAgentCdFrVM.wAgentCName;
@@ -296,7 +296,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             IVRActionVerifyRequestDtlResult.wAmount = TxtAmount ?? 0;
             IVRActionVerifyRequestDtlResult.wRatio = TxtRatio ?? 0;
             IVRActionVerifyRequestDtlResult.wSeqNo = __curSeqNo;
-            if(IVRActionVerifyRequestDtlResult.wActionType == "MARKER_ROLL" || IVRActionVerifyRequestDtlResult.wActionType == "CHIPB_ROLL") {
+            if (IVRActionVerifyRequestDtlResult.wActionType == "MARKER_ROLL" || IVRActionVerifyRequestDtlResult.wActionType == "CHIPB_ROLL") {
                 IVRActionVerifyRequestDtlResult.wIsTeleBet = IsTelebetOrEasyBet ? "Y" : "N";
             }
             IVRActionVerifyRequestDtlResult.RaiseActionStr();
@@ -373,17 +373,43 @@ namespace RollsMary.Base.ViewModel.Popup {
                 SetProcessIVRActionVerifyRequestRp _rp = await __repository.SetProcessIVRActionVerifyRequestAsync(_rt);
 
                 if (_rp.msg == "OK") {
-                    bool _isFlowCompleted = true ;
+                    bool _isFlowCompleted = true;
                     foreach (GetIVRActionVerifyRequestDtlResult temp in IVRActionVerifyRequestDtlList) {
+
+                        // 1.提取：WITHDRAW
+                        //2.轉賬：TRANSFER
+                        if (temp.wActionType == "WITHDRAW") {
+                            CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+                                bAgentCodeIn = temp.wFrAgentCodeIn,
+                                bFlowCd = "IVR_Chip_WithDrawal",
+                                wCurrCode = temp.wCurrCode,
+                                wAmount = temp.wAmount,
+                                wTranType = FinancialDisplayType.CHIP_B.ToString(),
+                                pDisplayType = FinancialDisplayType.CHIP_B,
+                            }, true, ActionType.NONE, false);
+                        } else if (temp.wActionType == "TRANSFER") {
+                            CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+                                bAgentCodeIn = temp.wFrAgentCodeIn,
+                                bFlowCd = "IVR_Chip_transfer",
+                                wCurrCode = temp.wCurrCode,
+                                wAmount = temp.wAmount,
+                                wTranType = FinancialDisplayType.CHIP_B.ToString(),
+                                wPropsChipAgentCodeIn = temp.wFrAgentCodeIn,
+                                pDisplayType = FinancialDisplayType.CHIP_B,
+                                wFinancialServiceType = "TRANSFER"
+                            }, true, ActionType.NONE, false);
+                        }
+
+
                         if (temp.wRatio > 0) {//B數
-                            if(!CreatePopupBPlay(UcAgentCdFrVM.wAgentCodeIn, temp.wAmount, temp.wCurrCode, temp.wRatio)) {
+                            if (!CreatePopupBPlay(UcAgentCdFrVM.wAgentCodeIn, temp.wAmount, temp.wCurrCode, temp.wRatio)) {
                                 _isFlowCompleted = false;
                                 break;
                             }
                         }
 
-                        if(temp.wActionType == "MARKER_ROLL") {//出M
-                            if(!CreatePageMarkerDtl(UcAgentCdFrVM.wAgentCodeIn, temp.wAmount, temp.wCurrCode)) {
+                        if (temp.wActionType == "MARKER_ROLL") {//出M
+                            if (!CreatePageMarkerDtl(UcAgentCdFrVM.wAgentCodeIn, temp.wAmount, temp.wCurrCode)) {
                                 _isFlowCompleted = false;
                                 break;
                             }
@@ -462,7 +488,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private void RaiseLstProperty() {
-            foreach(GetIVRActionVerifyRequestDtlResult tempResult in IVRActionVerifyRequestDtlList) {
+            foreach (GetIVRActionVerifyRequestDtlResult tempResult in IVRActionVerifyRequestDtlList) {
                 tempResult.wIsTeleBet = IsTelebetOrEasyBet ? "Y" : "N";
                 tempResult.RaiseActionStr();
             }
@@ -477,7 +503,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         private bool CreatePageMarkerDtl(string pAgentCodeIn, decimal pAmount, string pCurrCode) {
             bool _rtn = false;
             if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2", "") == "Y") {
-                _rtn = CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", ViewModelCode.MARKERDTLV2, new IVRActionVerifyRequestModel() { bAgentCodeIn = pAgentCodeIn, wAmount = pAmount, wCurrCode = pCurrCode, bActionType = ActionType.INSERT,bFunctionCd = ViewModelCode.MARKERDTLV2 },true, ActionType.INSERT);
+                _rtn = CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", ViewModelCode.MARKERDTLV2, new IVRActionVerifyRequestModel() { bAgentCodeIn = pAgentCodeIn, wAmount = pAmount, wCurrCode = pCurrCode, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTLV2 }, true, ActionType.INSERT);
             } else {
                 _rtn = CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlView", ViewModelCode.MARKERDTL, new IVRActionVerifyRequestModel() { bAgentCodeIn = pAgentCodeIn, wAmount = pAmount, wCurrCode = pCurrCode, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTL }, true, ActionType.INSERT);
             }
