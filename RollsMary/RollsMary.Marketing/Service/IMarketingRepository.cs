@@ -114,7 +114,7 @@ namespace RollsMary.Marketing.Service {
         Task<GetMD_AgentDataAnalysis_V2_MarkerCommRp> GetMD_AgentDataAnalysis_V2_MarkerComm(GetMD_AgentDataAnalysis_V2_MarkerCommRt rt);
         Task<GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp> GetMD_AgentDataAnalysis_V2_Top_MarkerCommAsync(GetMD_AgentDataAnalysis_V2Rt rt);
         Task<GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioRp> GetMD_AgentDataAnalysis_V2_MarkerComm_IOURTNRatioAsync(GetMD_AgentDataAnalysis_V2Rt rt);
-		Task<SetLinkEAgentMDRp> SetLinkEAgentMDAsync(SetLinkEAgentMDRt pRt);
+        Task<SetLinkEAgentMDRp> SetLinkEAgentMDAsync(SetLinkEAgentMDRt pRt);
         Task<GetMD_AgentDataAnalysis_V2_AppointDinnerRp> GetMD_AgentDataAnalysis_V2_AppointDinnerAsync(GetMD_AgentDataAnalysis_V2Rt rt);
 
         Task<GetReturnMCommSetUsrRp> GetReturnMCommSetUsr(GetReturnMCommSetUsrRt rt);
@@ -123,6 +123,10 @@ namespace RollsMary.Marketing.Service {
 
         Task<GetSpecifyDinnerRp> GetSpecifyDinnerAsync(GetSpecifyDinnerRt pRt);
         SetSpecifyDinnerRp SetSpecifyDinner(SetSpecifyDinnerRt pRt);
+
+        Task<GetKPIReturnMCommSetRp> GetKPIReturnMCommSetAsync(GetKPIReturnMCommSetRt pRt);
+
+        Task<SetKPIReturnMCommSetRp> SetKPIReturnMCommSetAsync(SetKPIReturnMCommSetRt pRt);
 
 
 

@@ -118,6 +118,7 @@
     <Compile Include="Helpers\InsertMComboBox.cs" />
     <Compile Include="Helpers\RptOptionLst\TelbWalletTranRatioOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TelebCurrCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\DepCondSearchTypeLst_DICJ.cs" />
     <Compile Include="Helpers\RptOptionLst\DeptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\EasyBetStatusOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\CustWinLossTranStatusOpLst.cs" />

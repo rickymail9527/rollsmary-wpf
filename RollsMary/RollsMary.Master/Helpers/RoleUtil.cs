@@ -1,9 +1,9 @@
-﻿using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using RollsMary.Master.MasterService;
+﻿using RollsMary.Master.MasterService;
 using RollsMary.Master.Model;
 using RollsMary.Share.Global;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace RollsMary.Master.Helpers {
     public class RoleUtil {
@@ -54,6 +54,9 @@ namespace RollsMary.Master.Helpers {
                 //}
                 //add Row
                 string _title = Func.GetFunctionCodeLang(item.wFunctionCd);
+                if (item.wParentCd != "ROOT" && item.wFunctionCd.Contains("DICJ")) {
+                    _title = _title + Share.Resources.Lang.txtDICJ;
+                }
                 string _fullTitle = GetFullTitle(_title, item.wParentCd, pList);
                 _list.Add(new FunctionRowItemModel() { wFunctionCd = item.wFunctionCd, wTitle = _title, wFullTitle = _fullTitle, wParentCd = item.wParentCd, wSort = item.wSort, ActionTypeList = _itemList, OtherActionTypeList = _otherItemList });
             }
@@ -109,9 +112,9 @@ namespace RollsMary.Master.Helpers {
 
 
         public static void SetFunctionItemLevel(List<FunctionRowItemModel> pNewList, List<FunctionRowItemModel> pList, string pParentCd, int pParentLevel) {
-            foreach (var item in pList) {              
+            foreach (var item in pList) {
                 if (item.wParentCd == pParentCd) {
-                    if (IsNewLineExist(pNewList,item)) {
+                    if (IsNewLineExist(pNewList, item)) {
                         continue;
                     }
                     item.wLevel = pParentLevel + 1;
@@ -122,7 +125,7 @@ namespace RollsMary.Master.Helpers {
         }
         private static bool IsNewLineExist(List<FunctionRowItemModel> pNewList, FunctionRowItemModel pItem) {
             foreach (var item in pNewList) {
-                if (pItem.wFunctionCd==item.wFunctionCd&&pItem.wParentCd==item.wParentCd) {
+                if (pItem.wFunctionCd == item.wFunctionCd && pItem.wParentCd == item.wParentCd) {
                     return true;
                 }
             }

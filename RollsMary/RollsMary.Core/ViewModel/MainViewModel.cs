@@ -1251,6 +1251,12 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        public bool IsNotDICJ {
+            get {
+                return !LoginInfo.wIsDICJ;
+            }
+            set { }
+        }
 
         #endregion getters and setters
 

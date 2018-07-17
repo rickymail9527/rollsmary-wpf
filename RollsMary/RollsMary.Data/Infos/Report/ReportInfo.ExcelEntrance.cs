@@ -20,7 +20,8 @@ namespace RollsMary.Data.Infos {
             byte[] _rtnArr = new byte[0];
 
             //Get Update: http://www.gemboxsoftware.com/Spreadsheet/downloads/BugFixes.htm
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");  3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT");
 
             try {
                 if (__valCollect == null) {
