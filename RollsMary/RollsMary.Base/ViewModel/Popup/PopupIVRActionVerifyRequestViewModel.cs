@@ -253,6 +253,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                             VisIsTelebetOrEasyBet = Visibility.Collapsed;
                         }
                         VisAgent = Visibility.Collapsed;
+                        UcAgentCdToVM.wAgentCode = string.Empty;//因為只wAgentCodeIn會報ERROR,暫時加這個處理
                         UcAgentCdToVM.wAgentCodeIn = string.Empty;
                     }
                     break;
@@ -310,6 +311,11 @@ namespace RollsMary.Base.ViewModel.Popup {
         private void OnSubmitCommand() {
             if (string.IsNullOrEmpty(IVRLang)) {
                 ShowMessage(DialogType.Warning, Lang.msgInfoPlsInput + Lang.wLangCd);
+                return;
+            }
+
+            if (IVRActionVerifyRequestDtlList.Count == 0) {
+                ShowMessage(DialogType.Warning, Lang.global_msgMissData);
                 return;
             }
             Check_ActionCodeProcess("SUBMIT", null);
@@ -374,44 +380,47 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                 if (_rp.msg == "OK") {
                     bool _isFlowCompleted = true;
-                    foreach (GetIVRActionVerifyRequestDtlResult temp in IVRActionVerifyRequestDtlList) {
+                    if (!IsTelebetOrEasyBet) {//電投/好E投 不需要popup
+                        foreach (GetIVRActionVerifyRequestDtlResult temp in IVRActionVerifyRequestDtlList) {
 
-                        // 1.提取：WITHDRAW
-                        //2.轉賬：TRANSFER
-                        if (temp.wActionType == "WITHDRAW") {
-                            CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
-                                bAgentCodeIn = temp.wFrAgentCodeIn,
-                                bFlowCd = "IVR_Chip_WithDrawal",
-                                wCurrCode = temp.wCurrCode,
-                                wAmount = temp.wAmount,
-                                wTranType = FinancialDisplayType.CHIP_B.ToString(),
-                                pDisplayType = FinancialDisplayType.CHIP_B,
-                            }, true, ActionType.NONE, false);
-                        } else if (temp.wActionType == "TRANSFER") {
-                            CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
-                                bAgentCodeIn = temp.wFrAgentCodeIn,
-                                bFlowCd = "IVR_Chip_transfer",
-                                wCurrCode = temp.wCurrCode,
-                                wAmount = temp.wAmount,
-                                wTranType = FinancialDisplayType.CHIP_B.ToString(),
-                                wPropsChipAgentCodeIn = temp.wFrAgentCodeIn,
-                                pDisplayType = FinancialDisplayType.CHIP_B,
-                                wFinancialServiceType = "TRANSFER"
-                            }, true, ActionType.NONE, false);
-                        }
-
-
-                        if (temp.wRatio > 0) {//B數
-                            if (!CreatePopupBPlay(UcAgentCdFrVM.wAgentCodeIn, temp.wAmount, temp.wCurrCode, temp.wRatio)) {
-                                _isFlowCompleted = false;
-                                break;
-                            }
-                        }
-
-                        if (temp.wActionType == "MARKER_ROLL") {//出M
-                            if (!CreatePageMarkerDtl(UcAgentCdFrVM.wAgentCodeIn, temp.wAmount, temp.wCurrCode)) {
-                                _isFlowCompleted = false;
-                                break;
+                            // 1.提取：WITHDRAW
+                            //2.轉賬：TRANSFER
+                            if (temp.wActionType == "WITHDRAW") {
+                                if (!CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+                                    bAgentCodeIn = temp.wFrAgentCodeIn,
+                                    bFlowCd = "IVR_Chip_WithDrawal",
+                                    wCurrCode = temp.wCurrCode,
+                                    wAmount = temp.wAmount,
+                                    wTranType = FinancialDisplayType.CHIP_B.ToString(),
+                                    pDisplayType = FinancialDisplayType.CHIP_B,
+                                }, true, ActionType.NONE, false)) {
+                                    _isFlowCompleted = false;
+                                    break;
+                                }
+                            } else if (temp.wActionType == "TRANSFER") {
+                                if (!CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+                                    bAgentCodeIn = temp.wFrAgentCodeIn,
+                                    bFlowCd = "IVR_Chip_transfer",
+                                    wCurrCode = temp.wCurrCode,
+                                    wAmount = temp.wAmount,
+                                    wTranType = FinancialDisplayType.CHIP_B.ToString(),
+                                    wPropsChipAgentCodeIn = temp.wFrAgentCodeIn,
+                                    pDisplayType = FinancialDisplayType.CHIP_B,
+                                    wFinancialServiceType = "TRANSFER"
+                                }, true, ActionType.NONE, false)) {
+                                    _isFlowCompleted = false;
+                                    break;
+                                }
+                            } else if (IsTelebetOrEasyBet = false && temp.wRatio > 0) {//B數
+                                if (!CreatePopupBPlay(UcAgentCdFrVM.wAgentCodeIn, temp.wAmount, temp.wCurrCode, temp.wRatio)) {
+                                    _isFlowCompleted = false;
+                                    break;
+                                }
+                            } else if (IsTelebetOrEasyBet = false && temp.wActionType == "MARKER_ROLL") {//出M
+                                if (!CreatePageMarkerDtl(UcAgentCdFrVM.wAgentCodeIn, temp.wAmount, temp.wCurrCode)) {
+                                    _isFlowCompleted = false;
+                                    break;
+                                }
                             }
                         }
                     }
@@ -467,6 +476,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             VisRatio = Visibility.Collapsed;
             VisIsTelebetOrEasyBet = Visibility.Collapsed;
             IsTelebetOrEasyBet = false;
+            UcAgentCdToVM.wAgentCode = string.Empty;//因為只wAgentCodeIn會報ERROR,暫時加這個處理
             UcAgentCdToVM.wAgentCodeIn = string.Empty;
             TxtAmount = null;
             TxtRatio = null;
@@ -478,6 +488,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private void ResetActionType(string pActionType) {
+            UcAgentCdToVM.wAgentCode = string.Empty;//因為只wAgentCodeIn會報ERROR,暫時加這個處理
             UcAgentCdToVM.wAgentCodeIn = string.Empty;
             TxtAmount = null;
             TxtRatio = null;
