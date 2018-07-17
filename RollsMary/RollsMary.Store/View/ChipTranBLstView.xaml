@@ -19,6 +19,7 @@
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <!--<converter:GuidConverter x:Key="GuidConverter" />-->
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top">
             <TextBlock Text="{x:Static lang:Lang.txtChipTranB}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
@@ -121,6 +122,17 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.global_txtIsSystemProcess}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox x:Name="chkSending" IsEnabled="False">
+                                        <CheckBox.IsChecked>
+                                            <Binding Mode="TwoWay" Path="wGuid" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource GuidConverter }" />
+                                        </CheckBox.IsChecked>
+                                    </CheckBox>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>-->
                         <GridViewColumn DisplayMemberBinding="{Binding wDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
                                                     Header="{x:Static lang:Lang.global_txtInputDate}" 
                                           b:GridViewSort.PropertyName="wDate"/>

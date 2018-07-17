@@ -1559,20 +1559,16 @@ namespace RollsMary.Wcf.Services {
 
 
 
-        public GetCompanyPublicIPRp GetCompanyPublicIP(GetCompanyPublicIPRt pRt)
-        {
+        public GetCompanyPublicIPRp GetCompanyPublicIP(GetCompanyPublicIPRt pRt) {
             GetCompanyPublicIPRp _rp = new GetCompanyPublicIPRp();
             string _msg = String.Empty;
 
-            try
-            {
+            try {
                 MasterInfo _info = new MasterInfo();
                 _rp.wData = _info.GetCompanyPublicIPLst(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wData.Count;
-            }
-            catch (Exception _ex)
-            {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wData = null;
             }
@@ -1580,21 +1576,17 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public SetCompanyPublicIPRp SetCompanyPublicIP(SetCompanyPublicIPRt pRt)
-        {
+        public SetCompanyPublicIPRp SetCompanyPublicIP(SetCompanyPublicIPRt pRt) {
             SetCompanyPublicIPRp _rp = new SetCompanyPublicIPRp();
             string _msg = String.Empty;
             int? _ErrCode = 0;
-            try
-            {
+            try {
                 MasterInfo _info = new MasterInfo();
                 _rp.wLst = _info.SetCompanyPublicIPLst(pRt, ref _ErrCode, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.ErrCode = _ErrCode;
                 _rp.wRecordCount = _rp.wLst.Count;
-            }
-            catch (Exception _ex)
-            {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
@@ -1664,7 +1656,42 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-      
+        #region 場館GPS
+        public GetCompanyGPSLstRp GetCompanyGPSLst(GetCompanyGPSLstRt pRt) {
+            GetCompanyGPSLstRp _rp = new GetCompanyGPSLstRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetCompanyGPSLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetCompanyGPSRp SetCompanyGPS(SetCompanyGPSRt pRt, ActionType type) {
+            SetCompanyGPSRp _rp = new SetCompanyGPSRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.SetCompanyGPS(pRt, type, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        #endregion
 
 
     }

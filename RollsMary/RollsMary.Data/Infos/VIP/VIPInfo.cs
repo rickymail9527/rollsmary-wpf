@@ -5,6 +5,7 @@ using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
 using System.Data.Linq;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -14,8 +15,8 @@ using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.VIP {
     public class VIPInfo {
-        private string rmConnectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
-        private string crmConnectionString = RollsMary.Data.Properties.Settings.Default.CRMConnectionString;
+        private readonly string rmConnectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private readonly string crmConnectionString = RollsMary.Data.Properties.Settings.Default.CRMConnectionString;
 
         #region Invoker
         private TResult Invoke<TResult>(string pConnectionString, Func<VIPDataContext, TResult> pMethod, BaseRt pRt, ref string pMsg, [CallerMemberName] string pCallerMemberName = default(string)) {
@@ -47,22 +48,26 @@ namespace RollsMary.Data.Infos.VIP {
         #endregion
 
         #region VIP客戶
-        public List<SetVIPPersonResult> SetVIPPerson(SetVIPPersonRt pRt, ref int? pErrCode, ref string pMsg) {
+        public List<ActionVIPPersonResult> ActionVIPPerson(ActionVIPPersonRt pRt, ref long? pVIPPersonRid, ref int? pErrCode, ref string pMsg) {
+            long? _vipPersonRid = 0;
             int? _errCode = 0;
             var _msg = string.Empty;
 
-            XElement pXML = this.CastToXML(pRt.pVIPPersonLst, "DataSet", "Record");
+            XElement pXMLVIPPerson = this.CastToXML(pRt.pVIPPersonLst, "DataSet", "Record");
+            XElement pXMLVIPPersonAgent = this.CastToXML(pRt.pVIPPersonShipLst, "DataSet", "Record");
 
-            var _lst = this.CRM_Invoke(_dc => _dc.SetVIPPerson(
-                pXML,
+            var _lst = this.CRM_Invoke(_dc => _dc.ActionVIPPerson(
+                pXMLVIPPerson,
+                pXMLVIPPersonAgent,
                 pRt.bActionType,
                 pRt.bMainCompNo,
                 pRt.bNonceToken,
-                'Y',
+                ref _vipPersonRid,
                 ref _errCode,
                 ref _msg
             ), pRt, ref _msg);
 
+            pVIPPersonRid = _vipPersonRid;
             pErrCode = _errCode;
             pMsg = _msg;
 
@@ -71,11 +76,29 @@ namespace RollsMary.Data.Infos.VIP {
 
         public List<GetVIPPersonLstResult> GetVIPPersonLst(GetVIPPersonLstRt pRt, ref string pMsg) {
             var _lst = this.CRM_Invoke(_dc => _dc.GetVIPPersonLst(
-                XElement.Parse(pRt.pFilterXML),
+                XElement.Parse(pRt.pXMLFilter),
                 pRt.bLangCd,
                 pRt.bPageNum,
                 pRt.bPageSize
-                ), pRt, ref pMsg);
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetVIPPersonLstByAgentCodeResult> GetVIPPersonLstByAgentCode(GetVIPPersonLstByAgentCodeRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Invoke(_dc => _dc.GetVIPPersonLstByAgentCode(
+                pRt.pAgentCode,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetVIPPersonShipLstResult> GetVIPPersonShipLst(GetVIPPersonShipLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Invoke(_dc => _dc.GetVIPPersonShipLst(
+                pRt.pVIPPersonRid,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
 
             return _lst;
         }
@@ -83,17 +106,6 @@ namespace RollsMary.Data.Infos.VIP {
         public List<GetAgentAuthLstForVIPResult> GetAgentAuthLstForVIP(GetAgentAuthLstForVIPRt pRt, ref string pMsg) {
             var _lst = this.CRM_Invoke(_dc => _dc.GetAgentAuthLstForVIP(
                 pRt.pAgentCodeIn,
-                pRt.pLangCd
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetAgentFollowForVIPResult> GetAgentFollowForVIP(GetAgentFollowForVIPRt pRt, ref string pMsg) {
-            var _xmlAgentCodeIn = XElement.Parse($"<DataSet>{(pRt.pAgentCodeIn?.Length > 0 ? string.Join("", pRt.pAgentCodeIn.Select(item => $"<Filter pAgentCodeIn=\"{item}\"/>")) : null)}</DataSet>");
-
-            var _lst = this.CRM_Invoke(_dc => _dc.GetAgentFollowForVIP(
-                _xmlAgentCodeIn,
                 pRt.pLangCd
             ), pRt, ref pMsg);
 
@@ -107,13 +119,15 @@ namespace RollsMary.Data.Infos.VIP {
             int? _errCode = 0;
             var _msg = string.Empty;
 
-
             XElement pXMLBirthday = this.CastToXML(pRt.pBirthdayLst, "DataSet", "Record");
             XElement pXMLBirthdayGift = this.CastToXML(pRt.pBirthdayGiftLst, "DataSet", "Record");
+            XElement pXMLBirthdayGiftImg = this.CastToXML(pRt.pBirthdayGiftImgLst, "DataSet", "Record");
 
             var _lst = this.CRM_Invoke(_dc => _dc.ActionBirthday(
                 pXMLBirthday,
                 pXMLBirthdayGift,
+                pXMLBirthdayGiftImg,
+                pRt.pBirthdayGiftImgLst?.FirstOrDefault()?.wFileData,
                 pRt.bMainCompNo,
                 pRt.bNonceToken,
                 ref _birthdayRid,
@@ -129,8 +143,31 @@ namespace RollsMary.Data.Infos.VIP {
         }
 
         public List<GetBirthdayLstResult> GetBirthdayLst(GetBirthdayLstRt pRt, ref string pMsg) {
+            var _xmlFilter = XElement.Parse(pRt.pXMLFilter);
+            var _birthday = DateTime.Parse(_xmlFilter.Attribute("pBirthday").Value).Date;
+            int _year = 0;
+            int _month = 0;
+            int _day = 0;
+            bool _isLeap = false;
+
+            _year = _birthday.Year;
+            _month = _birthday.Month;
+            _day = _birthday.Day;
+
+            // 新曆生日
+            _xmlFilter.SetAttributeValue("pSolarYear", _year);
+            _xmlFilter.SetAttributeValue("pSolarMonth", _month);
+            _xmlFilter.SetAttributeValue("pSolarDay", _day);
+
+            // 舊曆生日
+            this.GetLunarDate(_birthday, out _year, out _month, out _day, out _isLeap);
+            _xmlFilter.SetAttributeValue("pLunarYear", _year);
+            _xmlFilter.SetAttributeValue("pLunarMonth", _month);
+            _xmlFilter.SetAttributeValue("pLunarDay", _day);
+            _xmlFilter.SetAttributeValue("pIsLeapMonth", _isLeap ? 'Y' : 'N');
+
             var _lst = this.CRM_Invoke(_dc => _dc.GetBirthdayLst(
-                XElement.Parse(pRt.pFilterXML),
+                _xmlFilter,
                 pRt.bLangCd,
                 pRt.bPageSize,
                 pRt.bPageNum
@@ -142,8 +179,162 @@ namespace RollsMary.Data.Infos.VIP {
         public List<GetBirthdayGiftLstResult> GetBirthdayGiftLst(GetBirthdayGiftLstRt pRt, ref string pMsg) {
             var _lst = this.CRM_Invoke(_dc => _dc.GetBirthdayGiftLst(
                 pRt.pBirthdayRid,
-                pRt.pVIPPersonRid,
+                pRt.pBirthday,
                 pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetAgentFollowForVIPResult> GetAgentFollowForVIP(GetAgentFollowForVIPRt pRt, ref string pMsg) {
+            var _xmlAgentCodeIn = XElement.Parse($"<DataSet>{(pRt.pAgentCodeIn?.Length > 0 ? string.Join("", pRt.pAgentCodeIn.Select(item => $"<Record pAgentCodeIn=\"{item}\"/>")) : null)}</DataSet>");
+
+            var _lst = this.CRM_Invoke(_dc => _dc.GetAgentFollowForVIP(
+                _xmlAgentCodeIn,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetBirthdayDailySummaryResult> GetBirthdayDailySummary(GetBirthdayDailySummaryRt pRt, ref string pMsg) {
+            var _xmlBirthday = new XElement("DataSet");
+            var _xmlFilter = XElement.Parse(pRt.pXMLFilter);
+            var _startDate = DateTime.Parse(_xmlFilter.Attribute("pStartDate").Value).Date;
+            var _endDate = DateTime.Parse(_xmlFilter.Attribute("pEndDate").Value).Date;
+            int _year = 0;
+            int _month = 0;
+            int _day = 0;
+            bool _isLeap = false;
+
+            var _birthdayLst = new List<Tuple<string, DateTime, int, int, int, char>>();
+
+            while (_startDate <= _endDate) {
+                _year = _startDate.Year;
+                _month = _startDate.Month;
+                _day = _startDate.Day;
+                _isLeap = false;
+
+                // 新曆生日
+                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Solar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
+                // 舊曆生日
+                this.GetLunarDate(_startDate, out _year, out _month, out _day, out _isLeap);
+                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Lunar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
+
+                _startDate = _startDate.AddDays(1);
+            }
+
+            foreach (var item in _birthdayLst) {
+                _xmlBirthday.Add(
+                    new XElement("Record",
+                        new XAttribute("pCalendarType", item.Item1),
+                        new XAttribute("pBirthday", item.Item2),
+                        new XAttribute("pYear", item.Item3),
+                        new XAttribute("pMonth", item.Item4),
+                        new XAttribute("pDay", item.Item5),
+                        new XAttribute("pIsLeapMonth", item.Item6)
+                    )
+                );
+            }
+
+            var _lst = this.CRM_Invoke(_dc => _dc.GetBirthdayDailySummary(
+                _xmlBirthday,
+                _xmlFilter
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetBirthdayMonthSummaryResult> GetBirthdayMonthSummary(GetBirthdayMonthSummaryRt pRt, ref string pMsg) {
+            var _xmlBirthday = new XElement("DataSet");
+            var _xmlFilter = XElement.Parse(pRt.pXMLFilter);
+            var _birthdayYear = int.Parse(_xmlFilter.Attribute("pYear").Value);
+            var _birthdayMonth = int.Parse(_xmlFilter.Attribute("pMonth").Value);
+            var _startDate = new DateTime(_birthdayYear, _birthdayMonth, 1);
+            var _endDate = new DateTime(_birthdayYear, _birthdayMonth, 1).AddMonths(1);
+            int _year = 0;
+            int _month = 0;
+            int _day = 0;
+            bool _isLeap = false;
+
+            var _birthdayLst = new List<Tuple<string, DateTime, int, int, int, char>>();
+
+            while (_startDate < _endDate) {
+                _year = _startDate.Year;
+                _month = _startDate.Month;
+                _day = _startDate.Day;
+                _isLeap = false;
+
+                // 新曆生日
+                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Solar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
+                // 舊曆生日
+                this.GetLunarDate(_startDate, out _year, out _month, out _day, out _isLeap);
+                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Lunar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
+
+                _startDate = _startDate.AddDays(1);
+            }
+
+            foreach (var item in _birthdayLst) {
+                _xmlBirthday.Add(
+                    new XElement("Record",
+                        new XAttribute("pCalendarType", item.Item1),
+                        new XAttribute("pBirthday", item.Item2),
+                        new XAttribute("pYear", item.Item3),
+                        new XAttribute("pMonth", item.Item4),
+                        new XAttribute("pDay", item.Item5),
+                        new XAttribute("pIsLeapMonth", item.Item6)
+                    )
+                );
+            }
+
+            var _lst = this.CRM_Invoke(_dc => _dc.GetBirthdayMonthSummary(
+                _xmlBirthday,
+                _xmlFilter
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetBirthdayDailyLstResult> GetBirthdayDailyLst(GetBirthdayDailyLstRt pRt, ref string pMsg) {
+            int _solarYear = 0;
+            int _solarMonth = 0;
+            int _solarDay = 0;
+            int _lunarYear = 0;
+            int _lunarMonth = 0;
+            int _lunarDay = 0;
+            bool _isLeapMonth = false;
+
+            _solarYear = pRt.pBirthday.Year;
+            _solarMonth = pRt.pBirthday.Month;
+            _solarDay = pRt.pBirthday.Day;
+            this.GetLunarDate(pRt.pBirthday, out _lunarYear, out _lunarMonth, out _lunarDay, out _isLeapMonth);
+
+            var _xmlFilter = new XElement("Filter",
+                new XAttribute("pCalendarType", pRt.pCalendarType ?? string.Empty),
+                new XAttribute("pSolarYear", _solarYear),
+                new XAttribute("pSolarMonth", _solarMonth),
+                new XAttribute("pSolarDay", _solarDay),
+                new XAttribute("pLunarYear", _lunarYear),
+                new XAttribute("pLunarMonth", _lunarMonth),
+                new XAttribute("pLunarDay", _lunarDay),
+                new XAttribute("pIsLeapMonth", _isLeapMonth ? 'Y' : 'N'),
+                new XAttribute("pRegion", pRt.pRegion ?? string.Empty)
+            );
+
+            var _lst = this.CRM_Invoke(_dc => _dc.GetBirthdayDailyLst(
+                _xmlFilter,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+        #endregion
+
+        #region 文檔
+        public List<GetDocumentForVIPResult> GetDocumentForVIP(GetDocumentForVIPRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Invoke(_dc => _dc.GetDocumentForVIP(
+                pRt.pRefRid,
+                pRt.pRefTable
             ), pRt, ref pMsg);
 
             return _lst;
@@ -219,10 +410,42 @@ namespace RollsMary.Data.Infos.VIP {
                 _attribute.Value = (_value as byte[] == null) ? null : Convert.ToBase64String(_value as Byte[]);
             else if (_value is char)
                 _attribute.Value = Regex.IsMatch(_value.ToString(), "[0-9A-Za-z]") ? _value.ToString() : null;
+            else if (_value is Binary)
+                _attribute.Value = string.Empty;
             else
                 _attribute.Value = _value.ToString();
 
             return _attribute;
+        }
+        #endregion
+
+        #region Private Method
+        private bool GetLunarDate(DateTime datetime, out int year, out int month, out int day, out bool isleap) {
+            year = 0;
+            month = 0;
+            day = 0;
+            isleap = false;
+            var _chineseCalendar = new ChineseLunisolarCalendar();
+
+            if (datetime >= _chineseCalendar.MinSupportedDateTime && datetime <= _chineseCalendar.MaxSupportedDateTime) {
+                year = _chineseCalendar.GetYear(datetime);
+                month = _chineseCalendar.GetMonth(datetime);
+                day = _chineseCalendar.GetDayOfMonth(datetime);
+                int _leapMonth = _chineseCalendar.GetLeapMonth(year);
+
+                if (_leapMonth > 0) {
+                    if (_leapMonth == month) {
+                        isleap = true;
+                        month--;
+                    } else if (month > _leapMonth) {
+                        month--;
+                    }
+                }
+
+                return true;
+            }
+
+            return false;
         }
         #endregion
     }

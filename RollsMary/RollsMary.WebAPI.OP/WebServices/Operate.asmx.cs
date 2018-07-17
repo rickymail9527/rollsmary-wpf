@@ -2,6 +2,7 @@
 using RollsMary.Data.Infos.WebApi;
 using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.Share.Models;
+using System;
 using System.Collections.Generic;
 using System.Web.Script.Services;
 using System.Web.Services;
@@ -413,6 +414,15 @@ namespace RollsMary.WebAPI.OP.WebServices {
             Data.Infos.WebApi.WebApiInfo _webApiInfo = new Data.Infos.WebApi.WebApiInfo();
             List<OP_GetValue_GetSMSOperateTableHisResult> _rtnList = _webApiInfo.OP_GetValue_GetSMSOperateTableHis(pRt, ref pMsg);
             return _rtnList;
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<OP_GetOpsSettlePeriod_ByDateTimeResult> OP_GetOpsSettlePeriod_ByDateTime(DateTime pDateTime, ref string pMsg) {
+            Data.Infos.WebApi.WebApiInfo _webApiInfo = new Data.Infos.WebApi.WebApiInfo();
+            List<OP_GetOpsSettlePeriod_ByDateTimeResult> _rtnList = _webApiInfo.OP_GetOpsSettlePeriod_ByDateTime(pDateTime, ref pMsg);
+            return _rtnList;
+
         }
     }
 }

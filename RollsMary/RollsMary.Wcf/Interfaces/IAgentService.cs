@@ -12,6 +12,11 @@ namespace RollsMary.Wcf.Interfaces {
         //Agent
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummary_Permit")]
+        GetAgentSummary_PermitRp GetAgentSummary_Permit(GetAgentSummary_PermitRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentSummary_Exist")]
         GetAgentSummary_ExistRp GetAgentSummary_Exist(GetAgentSummaryRt pRt);
 

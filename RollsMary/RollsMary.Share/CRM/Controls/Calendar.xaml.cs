@@ -69,7 +69,7 @@ namespace RollsMary.Share.CRM.Controls {
             set { this.SetValue(SelectedDateProperty, value); }
         }
         public static readonly DependencyProperty SelectedDateProperty = DependencyProperty.Register(
-            "SelectedDate", typeof(DateTime?), typeof(Calendar), new FrameworkPropertyMetadata(DateTime.Now, (sender, e) => {
+            "SelectedDate", typeof(DateTime?), typeof(Calendar), new FrameworkPropertyMetadata((sender, e) => {
                 var _calendar = sender as Calendar;
                 if (_calendar?.Items != null) {
                     _calendar.SelectedItem = _calendar.Items.FirstOrDefault(item => item.Date == (DateTime?)e.NewValue);
@@ -372,7 +372,10 @@ namespace RollsMary.Share.CRM.Controls {
         public static readonly DependencyProperty IsInactiveProperty = DependencyProperty.Register("IsInactive", typeof(bool), typeof(CalendarItem));
 
         // 行程安排
-        public object Schedule { get; set; }
+        public object Schedule {
+            get { return this.GetValue(ScheduleProperty); }
+            set { this.SetValue(ScheduleProperty, value); }
+        }
         public static readonly DependencyProperty ScheduleProperty = DependencyProperty.Register("Schedule", typeof(object), typeof(CalendarItem));
 
         #region 內部類
@@ -393,7 +396,7 @@ namespace RollsMary.Share.CRM.Controls {
 
             //返回农历日
             private static string GetLunisolarDay(int day) {
-                if (1 <= day && day <= 31) {
+                if (1 <= day && day < 31) {
                     if (day != 20 && day != 30) {
                         return string.Concat(days1[(day - 1) / 10], days[(day - 1) % 10]);
                     } else {
@@ -413,6 +416,7 @@ namespace RollsMary.Share.CRM.Controls {
 
                 bool isleap = false;
 
+                // 闰月，多一个月，大于等于闰月，应该要减一个月
                 if (leapMonth > 0) {
                     if (leapMonth == month) {
                         //闰月
@@ -427,7 +431,7 @@ namespace RollsMary.Share.CRM.Controls {
                 var _month = GetLunisolarMonth(month);
 
                 if (_day == "初一")
-                    return string.Concat(isleap ? "（闰）" : string.Empty, _month, "月");
+                    return string.Concat(isleap ? "(閏)" : string.Empty, _month, "月");
                 else
                     return _day;
             }

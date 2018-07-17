@@ -409,6 +409,7 @@
     <Compile Include="ResponseModels\Report\GetRoute_ReportRp.cs" />
     <Compile Include="ResponseModels\Report\GetServiceCounter_ReportRp.cs" />
     <Compile Include="ResponseModels\Report\GetTravelAgencyList_ReportRp.cs" />
+    <Compile Include="ResponseModels\Share\GetSMSAdditionalExpensesBookingRp.cs" />
     <Compile Include="ResponseModels\Share\GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetAirportListForShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetBookingRelatedExpTranLstRp.cs" />

@@ -749,6 +749,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             CheckField(txtGrandTotalCNY_M);
             CheckField(txtGrandTotalHKDNonShare_M);
             CheckField(txtGrandTotalCNYNonShare_M);
+
             CheckField(txtGrandTotalPHP_P);
             CheckField(txtGrandTotalHKD_P);
             CheckField(txtGrandTotalCNY_P);
@@ -759,7 +760,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             CheckField(txtGrandTotalKRW_K);
             CheckField(txtGrandTotalCNY_K);
             CheckField(txtGrandTotalHKD_V);
-            CheckField(txtGrandTotalUSD_C);
+            CheckField(txtGrandTotalCNY_V);
             CheckField(txtGrandTotalHKD_C);
             CheckField(txtGrandTotalCNY_C);
             CheckField(txtGrandTotalUSD_C);

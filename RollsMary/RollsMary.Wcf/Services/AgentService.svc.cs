@@ -21,6 +21,22 @@ namespace RollsMary.Wcf.Services {
     [ServiceBehavior(AddressFilterMode = AddressFilterMode.Any)]
     public class AgentService : IAgentService {
 
+        public GetAgentSummary_PermitRp GetAgentSummary_Permit(GetAgentSummary_PermitRt pRt) {
+            GetAgentSummary_PermitRp _rp = new GetAgentSummary_PermitRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wData = _info.GetAgentSummary_Permit(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
         public GetAgentSummary_ExistRp GetAgentSummary_Exist(GetAgentSummaryRt pRt) {
             GetAgentSummary_ExistRp _rp = new GetAgentSummary_ExistRp();
 

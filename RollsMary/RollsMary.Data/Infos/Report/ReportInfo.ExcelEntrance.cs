@@ -20,7 +20,8 @@ namespace RollsMary.Data.Infos {
             byte[] _rtnArr = new byte[0];
 
             //Get Update: http://www.gemboxsoftware.com/Spreadsheet/downloads/BugFixes.htm
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");  3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT");
 
             try {
                 if (__valCollect == null) {
@@ -692,7 +693,7 @@ namespace RollsMary.Data.Infos {
                     break;
                 // MD - 殺數報表V3 RMDWINLOSSRPTV3
                 case "RMDWINLOSSRPTV3":
-                    _rpt = new ExRptMDWinLossV3(__valCollect, false);
+                    _rpt = new ExRptMDWinLossV3(__valCollect, "EXCEL");
                     break;
                 // MD - 客戶數據表 
                 case "RAGENTDATARPT":
@@ -772,6 +773,9 @@ namespace RollsMary.Data.Infos {
                     break;
                 case "RETELEBTMTHRPT":
                     _rpt = new ExRptEasyBetMth(__valCollect);
+                    break;
+                case "RETELEBTDAILYRPT":
+                    _rpt = new ExRptEasyBetDaily(__valCollect);
                     break;
                 #endregion
 

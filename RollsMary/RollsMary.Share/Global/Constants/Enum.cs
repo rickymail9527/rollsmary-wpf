@@ -2253,6 +2253,10 @@ namespace RollsMary.Share.Global.Constants {
         /// </summary>
         TargetAreaAustralia,
         /// <summary>
+        /// 74.所有跟進戶口總未過期M大數 (HKD)
+        /// </summary>
+        TotalNonOverdueMarkerAmtHKD,
+        /// <summary>
         /// 有效
         /// </summary>
         ActiveCnt,

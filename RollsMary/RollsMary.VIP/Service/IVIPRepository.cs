@@ -3,13 +3,15 @@
 namespace RollsMary.VIP.Service {
     interface IVIPRepository {
         #region VIP客戶
-        SetVIPPersonRp SetVIPPerson(SetVIPPersonRt pRt);
+        ActionVIPPersonRp ActionVIPPerson(ActionVIPPersonRt pRt);
 
         GetVIPPersonLstRp GetVIPPersonLst(GetVIPPersonLstRt pRt);
 
-        GetAgentAuthLstForVIPRp GetAgentAuthLst(GetAgentAuthLstForVIPRt pRt);
+        GetVIPPersonLstByAgentCodeRp GetVIPPersonLstByAgentCode(GetVIPPersonLstByAgentCodeRt pRt);
 
-        GetAgentFollowForVIPRp GetAgentFollow(GetAgentFollowForVIPRt pRt);
+        GetVIPPersonShipLstRp GetVIPPersonShipLst(GetVIPPersonShipLstRt pRt);
+
+        GetAgentAuthLstForVIPRp GetAgentAuthLst(GetAgentAuthLstForVIPRt pRt);
         #endregion
 
         #region VIP客戶生日
@@ -18,6 +20,18 @@ namespace RollsMary.VIP.Service {
         GetBirthdayLstRp GetBirthdayLst(GetBirthdayLstRt pRt);
 
         GetBirthdayGiftLstRp GetBirthdayGiftLst(GetBirthdayGiftLstRt pRt);
+
+        GetAgentFollowForVIPRp GetAgentFollow(GetAgentFollowForVIPRt pRt);
+
+        GetBirthdayDailySummaryRp GetBirthdayDailySummary(GetBirthdayDailySummaryRt pRt);
+
+        GetBirthdayMonthSummaryRp GetBirthdayMonthSummary(GetBirthdayMonthSummaryRt pRt);
+
+        GetBirthdayDailyLstRp GetBirthdayDailyLst(GetBirthdayDailyLstRt pRt);
+        #endregion
+
+        #region 文檔
+        GetDocumentForVIPRp GetDocumentForVIP(GetDocumentForVIPRt pRt);
         #endregion
     }
 }

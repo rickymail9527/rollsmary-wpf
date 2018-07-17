@@ -1,4 +1,21 @@
-﻿==============================================================================================
+﻿OP#19325, [市場部系統] 客戶數據分析 - 借貸Dashboard優化, David, 3/7/2018
+SP:
+[spq].[GetMD_AgentDataAnalysis_V2_Top_Marker]
+==============================================================================================
+OP#18225, [查數易] [MD復甦 x ?] [不活躍-90日流失x ?] [不活躍流失x ?] 標籤, David, 28/06/2018
+SP:
+util.CalMDAgentLossRecover
+spq.GetAgentLabel
+Table:
+dbo.mAgentLossRecover
+Data:
+dbo.mAgentLabel
+==============================================================================================
+OP#19258, [SUNPEOPLE] 戶口批量管理 修改跟進人後要有[戶口歸屬變動群組]訊息, David, 27/06/2018
+SP:
+spq.GetSMSMDAgentFollowMovementDtl
+spa.SetProcessMDAgentFollowMovement
+==============================================================================================
 OP#18907, #R48232, #R48231, #R48263, #R48305, KPI回M佣金, Chart SP, MD Top Bar SP and UI, Chart to Agent List, KPI List, David, 17/05/2018
 SP:
 spq.GetMDAgentList_MDD_V2

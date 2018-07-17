@@ -12,7 +12,6 @@ namespace RollsMary.VIP.Service {
             Share.Utils.ConfigureCustomBinding<IVIPService>(_client);
             return _client;
         }
-        #endregion
 
         private TResult Invoke<TResult>(Func<IVIPService, TResult> pMethod) {
             try {
@@ -20,26 +19,30 @@ namespace RollsMary.VIP.Service {
                     return pMethod.Invoke(_client);
                 }
             } catch (Exception e) {
-                // 把異常拋出到上一層，不能直接吃掉
                 throw e;
             }
         }
+        #endregion
 
         #region VIP客戶
-        public SetVIPPersonRp SetVIPPerson(SetVIPPersonRt pRt) {
-            return this.Invoke(_client => _client.SetVIPPerson(pRt));
+        public ActionVIPPersonRp ActionVIPPerson(ActionVIPPersonRt pRt) {
+            return this.Invoke(_client => _client.ActionVIPPerson(pRt));
         }
 
         public GetVIPPersonLstRp GetVIPPersonLst(GetVIPPersonLstRt pRt) {
             return this.Invoke(_client => _client.GetVIPPersonLst(pRt));
         }
 
-        public GetAgentAuthLstForVIPRp GetAgentAuthLst(GetAgentAuthLstForVIPRt pRt) {
-            return this.Invoke(_client => _client.GetAgentAuthLstForVIP(pRt));
+        public GetVIPPersonLstByAgentCodeRp GetVIPPersonLstByAgentCode(GetVIPPersonLstByAgentCodeRt pRt) {
+            return this.Invoke(_client => _client.GetVIPPersonLstByAgentCode(pRt));
         }
 
-        public GetAgentFollowForVIPRp GetAgentFollow(GetAgentFollowForVIPRt pRt) {
-            return this.Invoke(_client => _client.GetAgentFollowForVIP(pRt));
+        public GetVIPPersonShipLstRp GetVIPPersonShipLst(GetVIPPersonShipLstRt pRt) {
+            return this.Invoke(_client => _client.GetVIPPersonShipLst(pRt));
+        }
+
+        public GetAgentAuthLstForVIPRp GetAgentAuthLst(GetAgentAuthLstForVIPRt pRt) {
+            return this.Invoke(_client => _client.GetAgentAuthLstForVIP(pRt));
         }
         #endregion
 
@@ -54,6 +57,28 @@ namespace RollsMary.VIP.Service {
 
         public GetBirthdayGiftLstRp GetBirthdayGiftLst(GetBirthdayGiftLstRt pRt) {
             return this.Invoke(_client => _client.GetBirthdayGiftLst(pRt));
+        }
+
+        public GetAgentFollowForVIPRp GetAgentFollow(GetAgentFollowForVIPRt pRt) {
+            return this.Invoke(_client => _client.GetAgentFollowForVIP(pRt));
+        }
+
+        public GetBirthdayDailySummaryRp GetBirthdayDailySummary(GetBirthdayDailySummaryRt pRt) {
+            return this.Invoke(_client => _client.GetBirthdayDailySummary(pRt));
+        }
+
+        public GetBirthdayMonthSummaryRp GetBirthdayMonthSummary(GetBirthdayMonthSummaryRt pRt) {
+            return this.Invoke(_client => _client.GetBirthdayMonthSummary(pRt));
+        }
+
+        public GetBirthdayDailyLstRp GetBirthdayDailyLst(GetBirthdayDailyLstRt pRt) {
+            return this.Invoke(_client => _client.GetBirthdayDailyLst(pRt));
+        }
+        #endregion
+
+        #region 文檔
+        public GetDocumentForVIPRp GetDocumentForVIP(GetDocumentForVIPRt pRt) {
+            return this.Invoke(_client => _client.GetDocumentForVIP(pRt));
         }
         #endregion
     }
