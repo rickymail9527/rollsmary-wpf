@@ -12,6 +12,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows.Media.Imaging;
 
 namespace RollsMary.Data.Infos.Report.OtherReport {
     public class ExRptMDWinLossV3 : BaseExcelReport, IExcelReport {
@@ -364,9 +365,34 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
 
             }
+
+            var _image = new BitmapImage();
+            var _imageBoss = new BitmapImage();
+
+            double _imageSizeRate = 0;
+            double _imageBossSizeRate = 0;
+            double _imageResizeWidth = 0;
+
+            if (wPhoto != null) {
+                _image.BeginInit();
+                _image.StreamSource = wPhoto;
+                _image.EndInit();
+                _imageSizeRate = _image.Height / 165;
+                _imageResizeWidth = _image.Width / _imageSizeRate;
+            }
+
+            if (wBossPhoto != null) {
+                _imageBoss.BeginInit();
+                _imageBoss.StreamSource = wBossPhoto;
+                _imageBoss.EndInit();
+                _imageBossSizeRate = _imageBoss.Height / 165;
+            }
+
+
+
             if (wPhoto != null)
                 _ws.Pictures.Add(wPhoto, PositioningMode.FreeFloating,
-                new AnchorCell(_ws.Columns["H"], _ws.Rows[2], 100000, 50000), _PrintPDF ? 240 : 230, _PrintPDF ? 160 : 160,
+                new AnchorCell(_ws.Columns["H"], _ws.Rows[2], 100000, 50000), (int)_imageResizeWidth, _PrintPDF ? 160 : 160,
                 ExcelPictureFormat.Jpeg);
 
 
@@ -383,7 +409,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
                 if (wBossPhoto != null)
                     _ws.Pictures.Add(wBossPhoto, PositioningMode.FreeFloating,
-                    new AnchorCell(_ws.Columns["H"], _ws.Rows[CurrRow], 100000, 50000), _PrintPDF ? 240 : 230, _PrintPDF ? 160 : 160,
+                    new AnchorCell(_ws.Columns["H"], _ws.Rows[CurrRow], 100000, 50000), (int)(_imageBoss.Width / _imageBossSizeRate), _PrintPDF ? 160 : 160,
                     ExcelPictureFormat.Jpeg);
 
                 CurrRow++;
@@ -1464,6 +1490,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         private void GenSection5(string pPrintDate, string pShowSubLevel, string pRegion, ExcelWorksheet _ws, List<GetRptMDWinLossMthDtlResult> AllLstMDDtl) {
             int CurrRow = 0;
             string _SubTitle = "";
+            int yearCount = 0;
+
             List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl = new List<GetRptMDWinLossMthDtl_ByYearResult>();
 
             // Get All Year
@@ -1503,7 +1531,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 280, HorizontalAlignmentStyle.Left, false, "", true, 2, 5);
             FormatFreeStyle(_ws, "G", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 280, HorizontalAlignmentStyle.Center);
 
+            yearCount = 0;
             foreach (var _year in _YearLst) {
+                if (yearCount == 2) {
+                    CurrRow++;
+                    _ws.HorizontalPageBreaks.Add(CurrRow);
+                    yearCount = 0;
+                }
                 LstMDDtl = AllLstMDDtl.Where(m => m.wYearMth.Contains(_year)).Select(s => s.CastWithPropertyNames<GetRptMDWinLossMthDtl_ByYearResult>()).ToList();
                 CurrRow++;
                 _ws.Cells["B" + (CurrRow + 1)].Value = _year;
@@ -1543,6 +1577,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "C", CurrRow - 1, _GridHeaderColor, _ValueTextColor, _ValueTextColor,
                   400, HorizontalAlignmentStyle.Center, true, "G", false, 0, 0, false, VerticalAlignmentStyle.Center,
                    UnderlineStyle.None, 700, MultipleBorders.Bottom);
+
+                yearCount++;
             }
 
             #endregion
@@ -1561,7 +1597,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 280, HorizontalAlignmentStyle.Left, false, "", true, 2, 5);
             FormatFreeStyle(_ws, "G", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 280, HorizontalAlignmentStyle.Center);
 
+            yearCount = 0;
             foreach (var _year in _YearLst) {
+                if (yearCount == 2) {
+                    CurrRow++;
+                    _ws.HorizontalPageBreaks.Add(CurrRow);
+                    yearCount = 0;
+                }
                 LstMDDtl = AllLstMDDtl.Where(m => m.wYearMth.Contains(_year)).Select(s => s.CastWithPropertyNames<GetRptMDWinLossMthDtl_ByYearResult>()).ToList();
 
                 CurrRow++;
@@ -1601,6 +1643,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "C", CurrRow - 1, _GridHeaderColor, _GridHeaderColor, _ValueTextColor,
                   400, HorizontalAlignmentStyle.Center, true, "G", false, 0, 0, false, VerticalAlignmentStyle.Center,
                    UnderlineStyle.None, 700, MultipleBorders.Bottom);
+
+                yearCount++;
             }
 
             #endregion
@@ -1618,7 +1662,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 280, HorizontalAlignmentStyle.Left, false, "", true, 2, 5);
             FormatFreeStyle(_ws, "G", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 280, HorizontalAlignmentStyle.Center);
 
+            yearCount = 0;
             foreach (var _year in _YearLst) {
+                if (yearCount == 2) {
+                    CurrRow++;
+                    _ws.HorizontalPageBreaks.Add(CurrRow);
+                    yearCount = 0;
+                }
                 LstMDDtl = AllLstMDDtl.Where(m => m.wYearMth.Contains(_year)).Select(s => s.CastWithPropertyNames<GetRptMDWinLossMthDtl_ByYearResult>()).ToList();
                 CurrRow++;
                 _ws.Cells["B" + (CurrRow + 1)].Value = _year.ToString();
@@ -1655,6 +1705,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "C", CurrRow - 1, _GridHeaderColor, _ValueTextColor, _ValueTextColor,
                   400, HorizontalAlignmentStyle.Center, true, "G", false, 0, 0, false, VerticalAlignmentStyle.Center,
                    UnderlineStyle.None, 700, MultipleBorders.Bottom);
+
+                yearCount++;
             }
 
             #endregion
@@ -1672,7 +1724,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 280, HorizontalAlignmentStyle.Left, false, "", true, 2, 5);
             FormatFreeStyle(_ws, "G", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 280, HorizontalAlignmentStyle.Center);
 
+            yearCount = 0;
             foreach (var _year in _YearLst) {
+                if (yearCount == 2) {
+                    CurrRow++;
+                    _ws.HorizontalPageBreaks.Add(CurrRow);
+                    yearCount = 0;
+                }
                 LstMDDtl = AllLstMDDtl.Where(m => m.wYearMth.Contains(_year)).Select(s => s.CastWithPropertyNames<GetRptMDWinLossMthDtl_ByYearResult>()).ToList();
                 CurrRow++;
                 _ws.Cells["B" + (CurrRow + 1)].Value = _year.ToString();
@@ -1721,6 +1779,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                   400, HorizontalAlignmentStyle.Center, false, "", true, 4, 5);
                 FormatFreeStyle(_ws, "G", CurrRow - 1, _GridHeaderColor, _ValueTextColor, _ValueTextColor,
                   400, HorizontalAlignmentStyle.Center);
+
+                yearCount++;
             }
 
             #endregion
@@ -1739,7 +1799,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 280, HorizontalAlignmentStyle.Left, false, "", true, 2, 5);
             FormatFreeStyle(_ws, "G", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 280, HorizontalAlignmentStyle.Center);
 
+            yearCount = 0;
             foreach (var _year in _YearLst) {
+                if (yearCount == 2) {
+                    CurrRow++;
+                    _ws.HorizontalPageBreaks.Add(CurrRow);
+                    yearCount = 0;
+                }
                 LstMDDtl = AllLstMDDtl.Where(m => m.wYearMth.Contains(_year)).Select(s => s.CastWithPropertyNames<GetRptMDWinLossMthDtl_ByYearResult>()).ToList();
                 CurrRow++;
                 _ws.Cells["B" + (CurrRow + 1)].Value = _year.ToString();
@@ -1788,6 +1854,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                   400, HorizontalAlignmentStyle.Center, false, "", true, 4, 5);
                 FormatFreeStyle(_ws, "G", CurrRow - 1, _GridHeaderColor, _ValueTextColor, _ValueTextColor,
                   400, HorizontalAlignmentStyle.Center);
+
+                yearCount++;
             }
 
             #endregion
