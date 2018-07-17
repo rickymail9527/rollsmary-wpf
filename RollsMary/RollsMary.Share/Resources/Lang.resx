@@ -28075,6 +28075,12 @@
   <data name="msgGiftTypeMessage002" xml:space="preserve">
     <value>送禮券不能上傳禮物圖片。</value>
   </data>
+  <data name="msgConfirmSaveOrNotBeforeExit" xml:space="preserve">
+    <value>資料已修改，是否需要保存？</value>
+  </data>
+  <data name="msgConfirmGiveUpNewRecord" xml:space="preserve">
+    <value>是否放棄新增資料？</value>
+  </data>
   <data name="txtCustLoss" xml:space="preserve">
     <value>客下</value>
   </data>

@@ -282,7 +282,9 @@
                         <Run Text="{x:Static lang:Lang.txtBudgetRatio}" />
                         <Run Text="*" Foreground="Red" />
                     </TextBlock>
-                    <TextBox Width="200" Text="{Binding BudgetRatio, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    <TextBox Width="200"
+                             IsEnabled="{Binding IsPresentGift, Mode=OneWay}"
+                             Text="{Binding BudgetRatio, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}">
