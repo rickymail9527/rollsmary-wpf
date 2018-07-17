@@ -211,9 +211,9 @@ namespace RollsMary.Marketing.ViewModel {
             CreatePage(typeof(KPICommSetDtlView).Module.Name, typeof(KPICommSetDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
         }
 
-        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            CreatePage(typeof(RoleTargetDtlView).Module.Name, typeof(RoleTargetDtlView).FullName, ViewModelCode.ROLETARGETDTL, pParam, pParam.bActionType);
-        }
+        //public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+        //    CreatePage(typeof(RoleTargetDtlView).Module.Name, typeof(RoleTargetDtlView).FullName, ViewModelCode.ROLETARGETDTL, pParam, pParam.bActionType);
+        //}
 
         void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {

@@ -1153,6 +1153,8 @@
         // KPI
         public const string KPICOMMSETLST = "KPICOMMSETLST";
         public const string KPICOMMSETDTL = "KPICOMMSETDTL";
+        public const string KPIROLECOMMSET = "KPIROLECOMMSET";
+
 
     }
 }

@@ -1288,7 +1288,6 @@ namespace RollsMary.Marketing.Service {
             return _rp;
         }
 
-
         public SetKPICommSetRp SetKPICommSet(SetKPICommSetRt pRt) {
             SetKPICommSetRp _rtn = new SetKPICommSetRp();
             using (var _client = CreateClient()) {
@@ -1301,6 +1300,31 @@ namespace RollsMary.Marketing.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetKPIRoleCommSetRp> GetKPIRoleCommSetAsync(GetKPIRoleCommSetRt pRt) {
+            GetKPIRoleCommSetRp _rp = new GetKPIRoleCommSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetKPIRoleCommSetAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public SetKPIRoleCommSetRp SetKPIRoleCommSet(SetKPIRoleCommSetRt pRt) {
+            SetKPIRoleCommSetRp _rtn = new SetKPIRoleCommSetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetKPIRoleCommSet(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
 
 
     }

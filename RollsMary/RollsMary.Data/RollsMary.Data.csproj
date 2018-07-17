@@ -368,6 +368,7 @@
     <Compile Include="Extend\Accounting\GetGlVou_ByRowIDResult.cs" />
     <Compile Include="Extend\Accounting\GetVouDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
+    <Compile Include="Extend\Marketing\GetKPIRoleCommSetResult.cs" />
     <Compile Include="Extend\Marketing\GetKPIReturnMCommSetResult.cs" />
     <Compile Include="Extend\Marketing\GetKPICommSetResult.cs" />
     <Compile Include="Extend\Marketing\GetSpecifyDinnerResult.cs" />
@@ -1594,6 +1595,8 @@
     <Compile Include="RequestModels\Accounting\SetGlCoaRt.cs" />
     <Compile Include="RequestModels\Accounting\SetVoucherReviewStatusRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_PermitRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetKPIRoleCommSetRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetKPIRoleCommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\SetKPICommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPIReturnMCommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />

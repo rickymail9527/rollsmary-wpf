@@ -460,6 +460,8 @@
     <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
+    <Compile Include="ResponseModels\Marketing\GetKPIRoleCommSetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetKPIRoleCommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetKPICommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPIReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPICommSetRp.cs" />

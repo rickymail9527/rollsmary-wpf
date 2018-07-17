@@ -318,7 +318,8 @@ namespace RollsMary.Marketing.ViewModel {
 
                 SetKPICommSetRt _rt = new SetKPICommSetRt() {
                     pData = updateData.ToArray(),
-                    bActionType = __ActionType == ActionType.INSERT ? 'I' : 'U'
+                    bActionType = __ActionType == ActionType.INSERT ? 'I' : 'U',
+                    bMainCompNo = LoginInfo.wCompNo
                 };
 
                 SetKPICommSetRp _u =  _repository.SetKPICommSet(_rt);

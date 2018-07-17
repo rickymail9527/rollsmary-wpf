@@ -23,8 +23,8 @@
         <StackPanel DockPanel.Dock="Top">
             <TextBlock Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
         </StackPanel>
-
-        <b:ListViewEx x:Name="lvRoleTargetLst" ItemsSource="{Binding DataSet_KPICommSet}"
+        <AdornerDecorator>
+            <b:ListViewEx x:Name="lvRoleTargetLst" ItemsSource="{Binding DataSet_KPICommSet}"
                               SelectionMode="Single" 
                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
                               ScrollViewer.HorizontalScrollBarVisibility="Auto"
@@ -32,41 +32,42 @@
                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                               VerticalAlignment="Stretch" VirtualizingPanel.IsVirtualizing="False">
-            <!--IsVirtualizing=False for column width auto fit-->
-            <b:ListViewEx.View>
-                <GridView>
-                    <GridViewColumn DisplayMemberBinding="{Binding wDeptCName}" Header="{x:Static lang:Lang.txtQueryDepartment}"/>
-                    <GridViewColumn DisplayMemberBinding="{Binding wYear}" Header="{x:Static lang:Lang.txtYearOption}"/>
-                    <GridViewColumn DisplayMemberBinding="{Binding wMonth}" Header="{x:Static lang:Lang.wMontly}"/>
-                    <GridViewColumn DisplayMemberBinding="{Binding wGroup, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDTeamLst.Options}}" 
+                <!--IsVirtualizing=False for column width auto fit-->
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn DisplayMemberBinding="{Binding wDeptCName}" Header="{x:Static lang:Lang.txtQueryDepartment}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wYear}" Header="{x:Static lang:Lang.txtYearOption}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wMonth}" Header="{x:Static lang:Lang.wMontly}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wGroup, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDTeamLst.Options}}" 
                                                     Header="{x:Static lang:Lang.txtGroup}" />
 
-                    <GridViewColumn DisplayMemberBinding="{Binding wCommType}" Header="{x:Static lang:Lang.txtGroup}" />
-                    
-                    <GridViewColumn DisplayMemberBinding="{Binding wLocation, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationLst.Options}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wCommType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:KPICommType.Options}}" 
+                                        Header="{x:Static lang:Lang.txtCommType}" />
+
+                        <GridViewColumn DisplayMemberBinding="{Binding wLocation, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:LocationLst.Options}}" 
                                     Header="{x:Static lang:Lang.txtArea}" />
-                    <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipTypeOptLst.Options}}"
+                        <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipTypeOptLst.Options}}"
                                     Header="{x:Static lang:Lang.txtChipType}" />
-                    <GridViewColumn DisplayMemberBinding="{Binding wWinLossType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:KPIWinLossTypeLst.Options}}"  
+                        <GridViewColumn DisplayMemberBinding="{Binding wWinLossType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:KPIWinLossTypeLst.Options}}"  
                                     Header="{x:Static lang:Lang.txtWinLoss}" />
 
-                    <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" 
+                        <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" 
                                     Header="{x:Static lang:Lang.wCurrCode}" />
 
 
-                    <GridViewColumn Header="{x:Static lang:Lang.txtKPICommissionRate}">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBox Text="{Binding wCommRate}" Style="{StaticResource TextBoxStyle_Text}"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
-                   
+                        <GridViewColumn Header="{x:Static lang:Lang.txtKPICommissionRate}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding wCommRate}" Style="{StaticResource TextBoxStyle_Text}" IsEnabled="{Binding wEnableEdit}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
 
-                </GridView>
-            </b:ListViewEx.View>
-        </b:ListViewEx>
 
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
 
 
 

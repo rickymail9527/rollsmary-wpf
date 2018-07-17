@@ -175,6 +175,7 @@
     <Compile Include="ViewModel\MDAgentInfoViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionDtlViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionViewModel.cs" />
+    <Compile Include="ViewModel\KPIRoleCommissionSettingViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewUsrModel.cs" />
     <Compile Include="ViewModel\KPICommSetDtlViewModel.cs" />
@@ -207,6 +208,9 @@
     </Compile>
     <Compile Include="View\ReturnMCommisionSettingUsrView.xaml.cs">
       <DependentUpon>ReturnMCommisionSettingUsrView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\KPIRoleCommissionSettingView.xaml.cs">
+      <DependentUpon>KPIRoleCommissionSettingView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ReturnMCommisionSettingView.xaml.cs">
       <DependentUpon>ReturnMCommisionSettingView.xaml</DependentUpon>
@@ -527,6 +531,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetKPIRoleCommSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentCredit_AgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -743,6 +750,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetKPIRoleCommSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetLinkEAgentMDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -802,6 +812,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\ReturnMCommisionSettingUsrView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\KPIRoleCommissionSettingView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

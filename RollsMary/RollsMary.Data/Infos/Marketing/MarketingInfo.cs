@@ -1717,6 +1717,19 @@ namespace RollsMary.Data.Infos.Marketing {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetKPICommSet(pRt.pRowID, pRt.pYear, pRt.pMth, pRt.pDeptRID, pRt.pGroup).ToList();
+
+                    foreach (GetKPICommSetResult rtn in _rtnList) {
+                        rtn.wEnableEdit = false;
+                        if (int.Parse(rtn.wYear) < DateTime.Now.Year) {
+                            rtn.wEnableEdit = false;
+                        } else if (int.Parse(rtn.wYear) == DateTime.Now.Year && int.Parse(rtn.wMonth) < DateTime.Now.Month) {
+                            rtn.wEnableEdit = false;
+                        } else {
+                            rtn.wEnableEdit = true;
+                        }
+
+                    }
+
                     pMsg = "OK";
                     return _rtnList;
                 }
@@ -1750,6 +1763,63 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
+
+
+        public List<GetKPIRoleCommSetResult> GetKPIRoleCommSet(GetKPIRoleCommSetRt pRt, ref string pMsg) {
+            List<GetKPIRoleCommSetResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetKPIRoleCommSet(pRt.pRowID, pRt.pYearMth, pRt.pRole, pRt.pGroupID).ToList();
+
+                    foreach (GetKPIRoleCommSetResult rtn in _rtnList) {
+                        rtn.wEnableEdit = false;
+                        if (int.Parse(rtn.YearMth_Year) < DateTime.Now.Year) {
+                            rtn.DeleteVisibility = System.Windows.Visibility.Collapsed;
+                        } else if (int.Parse(rtn.YearMth_Year) == DateTime.Now.Year && int.Parse(rtn.YearMth_Month) <= DateTime.Now.Month) {
+                            rtn.DeleteVisibility = System.Windows.Visibility.Collapsed;
+                        } else {
+                            rtn.DeleteVisibility = System.Windows.Visibility.Visible;
+                            rtn.wEnableEdit = true;
+                        }
+                    }
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetKPIRoleCommSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetKPIRoleCommSetResult> SetKPIRoleCommSet(SetKPIRoleCommSetRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetKPIRoleCommSetResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+
+                    string _pXMLStr = Transform.ToXML<GetKPIRoleCommSetResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnLst = _dc.SetKPIRoleCommSet(pXML, pRt.bMainCompNo, ref pErrCode, ref pMsg).ToList();
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetKPIRoleCommSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
 
 
     }

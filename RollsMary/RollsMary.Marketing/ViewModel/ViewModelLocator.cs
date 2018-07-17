@@ -43,7 +43,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
                 SimpleIoc.Default.Register<KPICommSetLstViewModel>();
                 SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
-
+                SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -72,6 +72,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
                 SimpleIoc.Default.Register<KPICommSetLstViewModel>();
                 SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
+                SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
             }
 
         }
@@ -264,7 +265,12 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
-
+        public static KPIRoleCommissionSettingViewModel KPIRoleCommissionSettingView(string pKey) {
+            string _key = Func.Get_RealKey<KPIRoleCommissionSettingViewModel>(pKey);
+            KPIRoleCommissionSettingViewModel _vm = ServiceLocator.Current.GetInstance<KPIRoleCommissionSettingViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         /// <summary>
         /// Cleans up all the resources.
@@ -296,7 +302,7 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<MDVIPAgentFollowActionDtlViewModel>();
             SimpleIoc.Default.Unregister<KPICommSetLstViewModel>();
             SimpleIoc.Default.Unregister<KPICommSetDtlViewModel>();
-
+            SimpleIoc.Default.Unregister<KPIRoleCommissionSettingViewModel>();
         }
     }
 }

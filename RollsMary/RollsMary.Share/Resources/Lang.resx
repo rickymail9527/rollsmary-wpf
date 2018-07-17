@@ -28175,5 +28175,11 @@
   <data name="txtKPICommissionRate" xml:space="preserve">
     <value>佣金(每10萬)</value>
   </data>
-  
+  <data name="txtCommType" xml:space="preserve">
+    <value>轉碼種類</value>
+  </data>
+   <data name="typeKPIROLECOMMSET_Core" xml:space="preserve">
+    <value>職級佣金佔成設定</value>
+  </data>
+
 </root>
