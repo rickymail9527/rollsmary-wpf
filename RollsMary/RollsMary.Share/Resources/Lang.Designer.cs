@@ -26786,6 +26786,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to (DICJ).
+        /// </summary>
+        public static string txtDICJ {
+            get {
+                return ResourceManager.GetString("txtDICJ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 佣金減去積分結餘.
         /// </summary>
         public static string txtDiffBetCommPoint {
@@ -55903,6 +55912,15 @@ namespace RollsMary.Share.Resources {
         public static string typeAGENT_SUMMARY_Core {
             get {
                 return ResourceManager.GetString("typeAGENT_SUMMARY_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to DICJ.
+        /// </summary>
+        public static string typeAGENT_SUMMARY_DICJ_Core {
+            get {
+                return ResourceManager.GetString("typeAGENT_SUMMARY_DICJ_Core", resourceCulture);
             }
         }
         

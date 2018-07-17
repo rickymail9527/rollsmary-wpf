@@ -75,7 +75,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\FaceProcess.Share.dll</HintPath>
     </Reference>
-    <Reference Include="GemBox.Spreadsheet">
+    <Reference Include="GemBox.Spreadsheet, Version=43.0.35.1036, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\GemBox.Spreadsheet.dll</HintPath>
     </Reference>
     <Reference Include="Ghostscript.NET, Version=1.2.1.0, Culture=neutral, PublicKeyToken=f85051de34525b59, processorArchitecture=MSIL">

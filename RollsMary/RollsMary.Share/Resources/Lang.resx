@@ -18955,7 +18955,7 @@
     <value>已過期</value>
   </data>
   <data name="wOverdueAmt" xml:space="preserve">
-    <value>過期數</value>
+    <value>M月結總額度過期</value>
   </data>
   <data name="wOverdueDay" xml:space="preserve">
     <value>過期日數</value>
@@ -25046,19 +25046,19 @@
     <value>房間類型</value>
   </data>
   <data name="txtBigBedRoomAmtTitle" xml:space="preserve">
-    <value>大床&#x000D;房型</value>
+    <value>大床房型</value>
   </data>
   <data name="txtDoubleBedRoomAmtTitle" xml:space="preserve">
-    <value>雙床&#x000D;房型</value>
+    <value>雙床房型</value>
   </data>
   <data name="txtSuiteRoomAmtTitle" xml:space="preserve">
     <value>套房</value>
   </data>
   <data name="txtTotalRoomAmtTitle" xml:space="preserve">
-    <value>房間&#x000D;數量</value>
+    <value>房間數量</value>
   </data>
   <data name="txtDayOffsetTitle" xml:space="preserve">
-    <value>入住&#x000D;天數</value>
+    <value>入住天數</value>
   </data>
   <data name="txtCheckInDateTitle" xml:space="preserve">
     <value>入住日期</value>
@@ -25091,10 +25091,10 @@
     <value>跟進人</value>
   </data>
   <data name="txtUpdateByTitle" xml:space="preserve">
-    <value>最後&#x000D;修改人</value>
+    <value>最後修改人</value>
   </data>
   <data name="txtUpdateDtTitle" xml:space="preserve">
-    <value>最後&#x000D;修改日期</value>
+    <value>最後修改日期</value>
   </data>
   <data name="txtLstTitle" xml:space="preserve">
     <value>列表</value>
@@ -27965,7 +27965,7 @@
     <value>VIP客戶資料保存成功</value>
   </data>
   <data name="txtBirthdayFollowDept" xml:space="preserve">
-    <value>MD/VIP&#x000D;跟進</value>
+    <value>MD/VIP跟進</value>
   </data>
   <data name="txtBirthdayGiftType" xml:space="preserve">
     <value>是否送禮</value>
@@ -27980,13 +27980,13 @@
     <value>送出日期</value>
   </data>
   <data name="txtBirthdaySMSStatus" xml:space="preserve">
-    <value>發信息&#x000D;狀態</value>
+    <value>發信息狀態</value>
   </data>
   <data name="txtPushWeChat" xml:space="preserve">
-    <value>微信推&#x000D;送名片</value>
+    <value>微信推送名片</value>
   </data>
   <data name="txtRefusedContact" xml:space="preserve">
-    <value>拒絕&#x000D;接觸</value>
+    <value>拒絕接觸</value>
   </data>
   <data name="txtActionType" xml:space="preserve">
     <value>操作</value>
@@ -28138,9 +28138,6 @@
   <data name="wNonOverdueAmt" xml:space="preserve">
     <value>M月結總額度未過期</value>
   </data>
-   <data name="wOverdueAmt" xml:space="preserve">
-    <value>M月結總額度過期</value>
-  </data>
   <data name="wSTORECAmt" xml:space="preserve">
     <value>存卡回</value>
   </data>
@@ -28185,5 +28182,11 @@
   </data>
   <data name="typeSETTLETRANCOMPLEXLST_DICJ_Core" xml:space="preserve">
     <value>綜合出糧管理</value>
+  </data>
+  <data name="typeAGENT_SUMMARY_DICJ_Core" xml:space="preserve">
+    <value>DICJ</value>
+  </data>
+  <data name="txtDICJ" xml:space="preserve">
+    <value>(DICJ)</value>
   </data>
 </root>
