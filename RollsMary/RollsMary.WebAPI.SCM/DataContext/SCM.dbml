@@ -710,7 +710,7 @@
     </ElementType>
   </Function>
   <Function Name="apiGet.SCM_GetTelebetAgentWalletTran" Method="SCM_GetTelebetAgentWalletTran">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
     <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
     <Parameter Name="pFDate" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pTDate" Type="System.DateTime" DbType="DateTime2" />

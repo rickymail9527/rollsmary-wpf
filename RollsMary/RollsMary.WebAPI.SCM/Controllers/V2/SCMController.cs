@@ -1047,7 +1047,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     _dc.CommandTimeout = 15;
 
                     List<SCM_GetTelebetAgentWalletTranResult> _lst = new List<SCM_GetTelebetAgentWalletTranResult>();
-                    _lst = _dc.SCM_GetTelebetAgentWalletTran(pRt.pAgentCodeIn, pRt.pCurrCode, pRt.pFDate, pRt.pTDate, "").ToList();
+                    _lst = _dc.SCM_GetTelebetAgentWalletTran(pRt.pAgentCode, pRt.pCurrCode, pRt.pFDate, pRt.pTDate, "").ToList();
 
                     if (_lst.Any()) {
                         _lst.ForEach(s => _rp.wData.wTelebetAgentWalletTranList.Add(s.CastWithPropertyNames<GetTelebetAgentWalletTranListModel>()));

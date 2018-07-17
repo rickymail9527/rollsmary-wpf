@@ -2,29 +2,35 @@
 using RollsMary.Share.Helper;
 using System.Collections.Generic;
 
-namespace RollsMary.WebAPI.SCM.Models.ResponseModels {
-    public class GetTelebetAgentWalletTranRp : WebApiRpMsg {
+namespace RollsMary.WebAPI.SCM.Models.ResponseModels
+{
+    public class GetTelebetAgentWalletTranRp : WebApiRpMsg
+    {
         private GetTelebetAgentWalletTranDataModel _wData = new GetTelebetAgentWalletTranDataModel();
         [JsonProperty(PropertyName = "data")]
         public GetTelebetAgentWalletTranDataModel wData { get { return _wData; } set { _wData = value; } }
 
-        public GetTelebetAgentWalletTranRp() {
+        public GetTelebetAgentWalletTranRp()
+        {
             this.Reset();
         }
 
-        public override void Reset() {
+        public override void Reset()
+        {
             base.Reset();
         }
 
     }
 
-    public class GetTelebetAgentWalletTranDataModel {
+    public class GetTelebetAgentWalletTranDataModel
+    {
         private List<GetTelebetAgentWalletTranListModel> _wData = new List<GetTelebetAgentWalletTranListModel>();
         [JsonProperty(PropertyName = "TelebetAgentWalletTranList")]
         public List<GetTelebetAgentWalletTranListModel> wTelebetAgentWalletTranList { get { return _wData; } set { _wData = value; } }
     }
 
-    public class GetTelebetAgentWalletTranListModel {
+    public class GetTelebetAgentWalletTranListModel
+    {
         [JsonProperty(PropertyName = "curDateTime")]
         public System.DateTime wCurDateTime { get; set; }
         [JsonProperty(PropertyName = "agentCodeIn")]

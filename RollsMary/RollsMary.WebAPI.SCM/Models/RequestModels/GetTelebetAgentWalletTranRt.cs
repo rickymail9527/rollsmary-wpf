@@ -1,9 +1,11 @@
 ﻿using Newtonsoft.Json;
 
-namespace RollsMary.WebAPI.SCM.Models.RequestModels {
-    public class GetTelebetAgentWalletTranRt {
-        [JsonProperty(PropertyName = "agentCodeIn")]
-        public string pAgentCodeIn { get; set; }
+namespace RollsMary.WebAPI.SCM.Models.RequestModels
+{
+    public class GetTelebetAgentWalletTranRt
+    {
+        [JsonProperty(PropertyName = "agentCode")]
+        public string pAgentCode { get; set; }
 
         [JsonProperty(PropertyName = "currCode")]
         public string pCurrCode { get; set; }
