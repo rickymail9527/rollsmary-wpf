@@ -29,13 +29,22 @@ namespace RollsMary.VIP.ViewModel {
                 case nameof(CalendarVM.SelectedDate):
                     BirthdayLstVM.SetBirthday(CalendarVM.SelectedDate);
                     break;
+                case nameof(CalendarVM.SelectedRegion):
+                    BirthdayLstVM.SetRegion(CalendarVM.SelectedRegion);
+                    break;
                 default:
                     break;
             }
         }
 
         private void BirthdayLstVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-
+            switch (e.PropertyName) {
+                case nameof(BirthdayLstVM.CalendarType):
+                    CalendarVM.SetCalendarType(BirthdayLstVM.CalendarType);
+                    break;
+                default:
+                    break;
+            }
         }
 
         private void BirthdayLstVM_Saved(object sender, EventArgs e) {

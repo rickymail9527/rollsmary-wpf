@@ -69,7 +69,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Helper\Clip.cs" />
-    <Compile Include="Helper\InstanceActivatorExtension.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Model\BirthdayDailyModel.cs" />
     <Compile Include="Model\CalendarModel.cs" />

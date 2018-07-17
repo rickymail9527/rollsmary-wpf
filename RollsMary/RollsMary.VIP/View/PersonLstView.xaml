@@ -2,34 +2,26 @@
     x:Class="RollsMary.VIP.View.PersonLstView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share">
     <base:BaseCore.Resources>
-        <ResourceDictionary>
-            <uc:UcBusyCtrl x:Key="BusyCtrl" />
-
-            <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter"/>
-            <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
-
-            <convert:CRMOptionConverter x:Key="GenderConverter" OptionLst="{Binding GenderLst}"/>
-            <convert:CRMOptionConverter x:Key="AgentIdentityConverter" OptionLst="{Binding AgentIdentityLst}"/>
-            <convert:CRMOptionConverter x:Key="PersonIdentityConverter" OptionLst="{Binding PersonIdentityLst}"/>
-            <convert:CRMOptionConverter x:Key="CalendarTypeConverter" OptionLst="{Binding CalendarTypeLst}"/>
-            <convert:CRMOptionConverter x:Key="RelationshipConverter" OptionLst="{Binding RelationshipLst}"/>
-            <convert:CRMOptionConverter x:Key="ContactWayConverter" OptionLst="{Binding ContactWayLst}"/>
-        </ResourceDictionary>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+        <convert:CRMOptionConverter x:Key="GenderConverter" OptionLst="{Binding GenderLst, Mode=OneWay}" />
+        <convert:CRMOptionConverter x:Key="CalendarTypeConverter" OptionLst="{Binding CalendarTypeLst, Mode=OneWay}" />
+        <convert:CRMOptionConverter x:Key="ContactWayConverter" OptionLst="{Binding ContactWayLst, Mode=OneWay}" />
     </base:BaseCore.Resources>
 
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy, Mode=OneWay}">
             <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeVIPPERSONLST_Core}" />
-            <base:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
-            <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" />
-            <b:ListViewEx ItemsSource="{Binding VIPPersonLst, Mode=OneWay}">
+            <base:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM, Mode=OneWay}" />
+            <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM, Mode=OneWay}" />
+            <b:ListViewEx ItemsSource="{Binding VIPPersonLst, Mode=OneWay, IsAsync=True}">
                 <b:ListViewEx.View>
                     <GridView>
                         <GridViewColumn Header="">
@@ -42,27 +34,27 @@
                         <!--  戶口號碼  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wAgentCode_Display}" Header="{x:Static lang:Lang.txtVIPAgentCode}" />
                         <!--  戶口名稱  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wAuthorizerName}" Header="{x:Static lang:Lang.txtVIPAgentCName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentName}" Header="{x:Static lang:Lang.txtVIPAgentCName}" />
                         <!--  客戶姓名  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wPersonName}" Header="{x:Static lang:Lang.txtVIPPersonName}" />
                         <GridViewColumn Header="{x:Static lang:Lang.AuthIdentityAUTH}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <CheckBox IsChecked="{Binding wIsAuthorizer, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False"/>
+                                    <CheckBox IsChecked="{Binding wIsAuthorizer, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  身份  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wPersonIdentity, Converter={StaticResource PersonIdentityConverter}}" Header="{x:Static lang:Lang.txtVIPPersonIdentity}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wPersonIdentityName}" Header="{x:Static lang:Lang.txtVIPPersonIdentity}" />
                         <!--  關係  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wRelationshipName}" Header="{x:Static lang:Lang.txtVIPPersonRelationship}" />
                         <!--  性別  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wGender, Converter={StaticResource GenderConverter}}" Header="{x:Static lang:Lang.txtVIPPersonGender}" />
                         <!--  出生日期  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtVIPBirthday}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtVIPBirthday}" />
                         <!--  新歷/舊歷  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wCalendarType, Converter={StaticResource CalendarTypeConverter}}" Header="{x:Static lang:Lang.txtCalendarType}"/>
-                        <!--  慶生日期 -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wCalendarType, Converter={StaticResource CalendarTypeConverter}}" Header="{x:Static lang:Lang.txtCalendarType}" />
+                        <!--  慶生日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wBirthday}" Header="{x:Static lang:Lang.txtBirthday}" />
                         <!--  聯繫方式  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wContactWay, Converter={StaticResource ContactWayConverter}}" Header="{x:Static lang:Lang.txtContactWay}" />
@@ -78,15 +70,15 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtIsWeChatVerify}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <CheckBox IsChecked="{Binding wIsWeChatVerify, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False"/>
+                                    <CheckBox IsChecked="{Binding wIsWeChatVerify, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  是否送禮  -->
-                        <GridViewColumn Header="{x:Static lang:Lang.txtPresentGift}" >
+                        <GridViewColumn Header="{x:Static lang:Lang.txtPresentGift}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <CheckBox IsChecked="{Binding wIsPresentGift, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False"/>
+                                    <CheckBox IsChecked="{Binding wIsPresentGift, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
