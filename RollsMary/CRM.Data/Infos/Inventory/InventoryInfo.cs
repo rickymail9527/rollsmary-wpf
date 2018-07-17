@@ -1334,7 +1334,7 @@ namespace CRM.Data.Infos.Inventory {
 
                             if (_rtnLst?.Count > 0 && pRt.pDtlLst?.Count > 0) {
                                 long _lstRid = _rtnLst.FirstOrDefault().RowID;
-                                long _updBy = pRt.pLst.Select(s => s.wUpdBy).FirstOrDefault(); ;
+                                long _updBy = pRt.pLst.Select(s => s.wUpdBy).FirstOrDefault();
 
                                 //删除新增但又被删除的记录
                                 pRt.pDtlLst.RemoveAll(item => item.RowID < 9999 && item.RecordState == "D");

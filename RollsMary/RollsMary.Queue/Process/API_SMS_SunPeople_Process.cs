@@ -48,6 +48,37 @@ namespace RollsMary.Queue {
             //}
         }
 
+        public void ProcessOpsTotalWinLossRollingSMS(object data) {
+            var _apiLog = data as GetApiLogQueueResult;
+            string __res = string.Empty;
+            //foreach (var _apiLog in list) {
+            try {
+                var _rtn = PostDataToSunPeopleSMS(_apiLog);
+                __res = _rtn.wResponse;
+
+                _apiLog.wStatus = _rtn.wStatus;
+
+                _apiLog.wResponse = __res;
+                _apiLog.wUpdDt = DateTime.UtcNow.AddHours(8);
+                if (_rtn.wStatus == "C") {
+                    QueueInfo.AddApiLogDone(_apiLog.RowID, __res);
+                }
+            } catch (Exception ex) {
+                _apiLog.wFailCnt = _apiLog.wFailCnt + 1;
+
+                _apiLog.wResponse = "Catch " + (string.IsNullOrEmpty(__res) ? "" : __res + Environment.NewLine + Environment.NewLine) +
+                    ex.Message + Environment.NewLine + Environment.NewLine +
+                    (ex.InnerException == null ? "" : ex.InnerException.ToString()) + Environment.NewLine + Environment.NewLine +
+                    ex.StackTrace;
+                LogUtil.Log(LogType.Error, ex, _apiLog, "Error To Call ProcessOpsTotalWinLossRollingSMS");
+
+                //WriteEventLog("Enhandled Exception: [" + _apiLog.wApiName + "]" + _apiLog.wResponse);
+            }
+
+            __info.UpdateApiLog(_apiLog);
+            //}
+        }
+
         private GetApiLogQueueResult PostDataToSunPeopleSMS(GetApiLogQueueResult pApiLog) {
             // this is what we are sending
             string _postData = pApiLog.wPostData;

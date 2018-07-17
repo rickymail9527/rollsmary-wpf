@@ -26,6 +26,24 @@ namespace RollsMary.Data.Infos.Agent {
         private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
         private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
 
+        public List<GetAgentSummary_PermitResult> GetAgentSummary_Permit(GetAgentSummary_PermitRt pRt, ref string pMsg) {
+            List<GetAgentSummary_PermitResult> _rtn = null;
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetAgentSummary_Permit(pRt.pAgentCodeIn, pRt.pUsrRid).ToList();
+                }
+
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //  AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetAgentSummary_ExistResult> GetAgentSummary_Exist(GetAgentSummaryRt pRt, ref string pMsg) {
             List<GetAgentSummary_ExistResult> _rtn = null;
 

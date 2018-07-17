@@ -1415,9 +1415,22 @@ namespace RollsMary.Report.ViewModel {
                 if (string.IsNullOrWhiteSpace(pSource))
                     return _lst;
 
+
+
                 OptionLstBase _op = null;
                 Assembly _assembly = Assembly.GetExecutingAssembly();
-                Type _Type = _assembly.GetType(pSource);
+                Type _Type;
+
+                if (LoginInfo.wIsDICJ) {
+                    string _tmpSource = pSource;
+                    pSource += "_DICJ";
+                    _Type = _assembly.GetType(pSource);
+                    if (_Type == null) {
+                        pSource = _tmpSource;
+                    }
+                }
+
+                _Type = _assembly.GetType(pSource);
 
                 _op = (OptionLstBase)Activator.CreateInstance(_Type);
 

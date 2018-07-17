@@ -30,7 +30,7 @@
         <GradientStop Offset="0.05" Color="#FFDA7790" />
         <GradientStop Offset="1" Color="#FFBB344E" />
     </LinearGradientBrush>
-    
+
     <LinearGradientBrush x:Key="Faded_FF347BCC_FF2CA4DE" StartPoint="0,0" EndPoint="1,0">
         <GradientStop Offset="0" Color="#FF347BCC"/>
         <GradientStop Offset="1" Color="#FF2CA4DE"/>

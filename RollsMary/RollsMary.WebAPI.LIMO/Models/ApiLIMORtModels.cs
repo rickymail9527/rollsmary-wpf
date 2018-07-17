@@ -202,7 +202,7 @@ namespace RollsMary.WebAPI.LIMO.Models {
     [DataContract]
     public class LIMO_GetServiceCounterRt {
         [DataMember]
-        public DateTime? pUpdDt { get; set; }
+        public DateTime? LstUpdDt { get; set; }
     }
 
 }

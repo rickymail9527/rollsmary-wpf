@@ -60,6 +60,11 @@ namespace RollsMary.Agent.ViewModel {
                 __UcAgentLabelVM = null;
             }
 
+            if (__UcAgentLabel_MDRecoverVM != null) {
+                __UcAgentLabel_MDRecoverVM.Cleanup();
+                __UcAgentLabel_MDRecoverVM = null;
+            }
+
             if (__ucAgentIDVM != null) {
                 __ucAgentIDVM.Cleanup();
                 __ucAgentIDVM = null;
@@ -741,6 +746,17 @@ namespace RollsMary.Agent.ViewModel {
                     __UcAgentLabelVM = new UcAgentLabelViewModel();
                 }
                 return __UcAgentLabelVM;
+            }
+        }
+
+        private UcAgentLabelViewModel __UcAgentLabel_MDRecoverVM;
+
+        public UcAgentLabelViewModel UcAgentLabel_MDRecoverVM {
+            get {
+                if (__UcAgentLabel_MDRecoverVM == null) {
+                    __UcAgentLabel_MDRecoverVM = new UcAgentLabelViewModel();
+                }
+                return __UcAgentLabel_MDRecoverVM;
             }
         }
 
@@ -2246,6 +2262,9 @@ namespace RollsMary.Agent.ViewModel {
                     UcAgentLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
                     UcAgentCreditLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
 
+					UcAgentLabel_MDRecoverVM.wType = "AGENTSUMMARY_MD";
+                	UcAgentLabel_MDRecoverVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+				
                     Load_AgentRemark();
                     PopUpAgentRemark(GetAgentSummaryRt.pAgentCodeIn);
 
@@ -4227,7 +4246,14 @@ namespace RollsMary.Agent.ViewModel {
             __Authorized = null;
 
             SearchStr = "查數易 - 數碼通訊";
-            Check_ActionCodeProcess("VIEW", new ModelBase { bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION, bType = "ShoweCommunication" }, ViewModelCode.AGENT_ECOMMUNICATION, _Authorized);
+
+            if (Check_RoleFunction("VIEW", ViewModelCode.AGENT_FOLLOW_ECOMMUNICATION) && AgentFollowDtlList.Any(x => x.wUsrRid.Equals(LoginInfo.wUserRid))) {
+                Check_ActionCodeProcess("VIEW", new ModelBase { bFunctionCd = ViewModelCode.AGENT_FOLLOW_ECOMMUNICATION, bType = "ShoweCommunication" }, ViewModelCode.AGENT_FOLLOW_ECOMMUNICATION, _Authorized);
+            } else {
+                Check_ActionCodeProcess("VIEW", new ModelBase { bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION, bType = "ShoweCommunication" }, ViewModelCode.AGENT_ECOMMUNICATION, _Authorized);
+            }
+
+
             SearchStr = "";
         }
 
@@ -4389,6 +4415,7 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.AGENT_ECOMMUNICATION:
+                case ViewModelCode.AGENT_FOLLOW_ECOMMUNICATION:
 
                     CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView), "",
                         new ModelBase() {
@@ -4399,7 +4426,7 @@ namespace RollsMary.Agent.ViewModel {
                             bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION
 
                         },
-                       true, ActionType.EDIT);
+                            true, ActionType.EDIT);
 
                     break;
 
