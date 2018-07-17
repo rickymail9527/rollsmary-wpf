@@ -26330,6 +26330,8 @@ namespace RollsMary.Operate.OperateDbService {
         
         private string bCageCodeInFieldField;
         
+        private string bClientRtDtFieldField;
+        
         private string bCounterFieldField;
         
         private int bDelayTimeFieldField;
@@ -26401,6 +26403,19 @@ namespace RollsMary.Operate.OperateDbService {
                 if ((object.ReferenceEquals(this.bCageCodeInFieldField, value) != true)) {
                     this.bCageCodeInFieldField = value;
                     this.RaisePropertyChanged("bCageCodeInField");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
+        public string bClientRtDtField {
+            get {
+                return this.bClientRtDtFieldField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.bClientRtDtFieldField, value) != true)) {
+                    this.bClientRtDtFieldField = value;
+                    this.RaisePropertyChanged("bClientRtDtField");
                 }
             }
         }

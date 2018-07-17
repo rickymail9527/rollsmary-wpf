@@ -416,6 +416,9 @@
 
         public const string GROUP_MARKER_INFO = "GROUP_MARKER_INFO";
 
+        public const string CHIPTRAN_B_LST_DICJ = "CHIPTRAN_B_LST_DICJ";
+        public const string CHIPTRAN_I_LST_DICJ = "CHIPTRAN_I_LST_DICJ";
+
         //MARKER
         public const string CREDITLST = "CREDITLST";
 
@@ -567,6 +570,7 @@
         public const string SETTLEINSTANTCARDSETLST = "SETTLEINSTANTCARDSETLST";
         public const string POPUPCUSTOMER = "POPUPCUSTOMER";
         public const string SETTLEOUTLINEITEMSETLST = "SETTLEOUTLINEITEMSETLST";
+        public const string SETTLETRANCOMPLEXLST_DICJ = "SETTLETRANCOMPLEXLST_DICJ";
         //SMSENQUIRY
         //SMS查詢-add
         public const string SMSENQUIRY = "SMSENQUIRY";
@@ -1055,6 +1059,7 @@
         public const string MDAGENTINFO = "MDAGENTINFO";
         public const string RETURNMCOMMISSIONSETTING = "RETURNMCOMMISSIONSETTING";
         public const string RETURNMCOMMISSIONSETTING_USR = "RETURNMCOMMISSIONSETTING_USR";
+        public const string KPIRETURNMCOMMISSIONSETTING = "KPIRETURNMCOMMISSIONSETTING";
 
         //Contact Tran
         public const string CRM_CONTACTTRANLST = "CRM_CONTACTTRANLST";
