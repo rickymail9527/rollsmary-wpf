@@ -1,0 +1,18 @@
+﻿1.spq.GetRptSpecialMarker
+2.spq.GetRptSpecialMarkerTran
+3.spq.GetRptSpecialMarkerLst
+4.spq.GetRptMarkerReturnTypeLst
+
+5.insert data to dbo.mParam 
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mParam WHERE wFunctionCd = 'RFORSPECIALMARKERRPT' AND wLabelName = 'txtIncludeNonSettle')
+BEGIN
+INSERT INTO dbo.mParam(wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption, wSort)
+VALUES('RFORSPECIALMARKERRPT','pIncludeNonSettle={0}','txtIncludeNonSettle','CHECKBOX','',NULL,NULL,NULL,'N','包括未結算','N', 2)
+INSERT INTO dbo.mParam(wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption, wSort)
+VALUES('RFORSPECMARKTRANRPT','pIncludeNonSettle={0}','txtIncludeNonSettle','CHECKBOX','',NULL,NULL,NULL,'N','包括未結算','N', 2)
+INSERT INTO dbo.mParam(wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption, wSort)
+VALUES('RFORSPECMARKLSTRPT','pIncludeNonSettle={0}','txtIncludeNonSettle','CHECKBOX','',NULL,NULL,NULL,'N','包括未結算','N', 2)
+INSERT INTO dbo.mParam(wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption, wSort)
+VALUES('RMARKRETTYFLSTRPT','pIncludeNonSettle={0}','txtIncludeNonSettle','CHECKBOX','',NULL,NULL,NULL,'N','包括未結算','N', 2)
+END

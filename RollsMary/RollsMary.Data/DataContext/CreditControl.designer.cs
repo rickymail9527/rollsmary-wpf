@@ -693,67 +693,6 @@ namespace RollsMary.Data.DataContext.CreditControlContext
 			return ((ISingleResult<GetCreditControlAgentListResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCreditControlAgentListV2")]
-		public ISingleResult<GetCreditControlAgentListV2Result> GetCreditControlAgentListV2(
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pShowSubsidiary, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pShowType, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pTeam, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1000)")] string pLabel, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pOnlyOverdue, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsBookmark, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pNotShowHoldComm, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pFailFm, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pFailTo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pDisConnectFm, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pDisConnectTo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pAppointmentFm, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pAppointmentTo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pDayPassedFm, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pDayPassedTo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pNoReturnFm, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pNoReturnTo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pOutStandingPenaltyFm, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pOutStandingPenaltyTo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pOverdueFm, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pOverdueTo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pOverdueOrderPc, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pOverdueAmtPc, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCreditExpDay, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pAppointmentDateFm, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pAppointmentDateTo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pFollowDateFm, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pFollowDateTo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pSolutionExpDateFm, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pSolutionExpDateTo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pBadDebtOnly, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pInterestOnly, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pFreezeOnly, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pShowALL, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pCheckPlan, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pAppointmentStatus, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pHaveStoreNoInt, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pNonNotice, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pSmallAmount, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pAttention, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pGroup, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pCreditFull, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pFirstCreditMarkerExpire, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pHoldComm, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pWithoutFreezeAmt, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pContactMethordType, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pResponseStatus, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pDayMissingContactFm, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pDayMissingContactTo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pSuccessFm, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pSuccessTo, 
-					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pType, pShowSubsidiary, pShowType, pAgentCodeIn, pTeam, pLabel, pOnlyOverdue, pIsBookmark, pNotShowHoldComm, pFailFm, pFailTo, pDisConnectFm, pDisConnectTo, pAppointmentFm, pAppointmentTo, pDayPassedFm, pDayPassedTo, pNoReturnFm, pNoReturnTo, pOutStandingPenaltyFm, pOutStandingPenaltyTo, pOverdueFm, pOverdueTo, pOverdueOrderPc, pOverdueAmtPc, pCreditExpDay, pAppointmentDateFm, pAppointmentDateTo, pFollowDateFm, pFollowDateTo, pSolutionExpDateFm, pSolutionExpDateTo, pBadDebtOnly, pInterestOnly, pFreezeOnly, pShowALL, pCheckPlan, pAppointmentStatus, pHaveStoreNoInt, pNonNotice, pSmallAmount, pAttention, pGroup, pCreditFull, pFirstCreditMarkerExpire, pHoldComm, pWithoutFreezeAmt, pContactMethordType, pResponseStatus, pDayMissingContactFm, pDayMissingContactTo, pSuccessFm, pSuccessTo, pLineGrp);
-			return ((ISingleResult<GetCreditControlAgentListV2Result>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCreditControlAgentListByFilterSet")]
 		public ISingleResult<GetCreditControlAgentListByFilterSetResult> GetCreditControlAgentListByFilterSet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pShowSubsidiary, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp)
 		{
@@ -894,6 +833,75 @@ namespace RollsMary.Data.DataContext.CreditControlContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
 			pErrMsg = ((string)(result.GetParameterValue(7)));
 			return ((ISingleResult<SetLyncsonReportResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCreditControlAgentListV2")]
+		public ISingleResult<GetCreditControlAgentListV2Result> GetCreditControlAgentListV2(
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pShowSubsidiary, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pShowType, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pTeam, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1000)")] string pLabel, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pOnlyOverdue, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pIsBookmark, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pNotShowHoldComm, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pFailFm, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pFailTo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pDisConnectFm, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pDisConnectTo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pAppointmentFm, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pAppointmentTo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pDayPassedFm, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pDayPassedTo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pNoReturnFm, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pNoReturnTo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pOutStandingPenaltyFm, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pOutStandingPenaltyTo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pOverdueFm, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pOverdueTo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pOverdueOrderPc, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pOverdueAmtPc, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCreditExpDay, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pAppointmentDateFm, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pAppointmentDateTo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pFollowDateFm, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pFollowDateTo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pSolutionExpDateFm, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pSolutionExpDateTo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pBadDebtOnly, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pInterestOnly, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pFreezeOnly, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pShowALL, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pCheckPlan, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pAppointmentStatus, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pHaveStoreNoInt, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pNonNotice, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pSmallAmount, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pAttention, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pGroup, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pCreditFull, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pFirstCreditMarkerExpire, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pHoldComm, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pWithoutFreezeAmt, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pContactMethordType, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pResponseStatus, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pDayMissingContactFm, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pDayMissingContactTo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pSuccessFm, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pSuccessTo, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pArrearage)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pType, pShowSubsidiary, pShowType, pAgentCodeIn, pTeam, pLabel, pOnlyOverdue, pIsBookmark, pNotShowHoldComm, pFailFm, pFailTo, pDisConnectFm, pDisConnectTo, pAppointmentFm, pAppointmentTo, pDayPassedFm, pDayPassedTo, pNoReturnFm, pNoReturnTo, pOutStandingPenaltyFm, pOutStandingPenaltyTo, pOverdueFm, pOverdueTo, pOverdueOrderPc, pOverdueAmtPc, pCreditExpDay, pAppointmentDateFm, pAppointmentDateTo, pFollowDateFm, pFollowDateTo, pSolutionExpDateFm, pSolutionExpDateTo, pBadDebtOnly, pInterestOnly, pFreezeOnly, pShowALL, pCheckPlan, pAppointmentStatus, pHaveStoreNoInt, pNonNotice, pSmallAmount, pAttention, pGroup, pCreditFull, pFirstCreditMarkerExpire, pHoldComm, pWithoutFreezeAmt, pContactMethordType, pResponseStatus, pDayMissingContactFm, pDayMissingContactTo, pSuccessFm, pSuccessTo, pLineGrp, pArrearage);
+			return ((ISingleResult<GetCreditControlAgentListV2Result>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBFTranOutstanding_ByAgentCodeIn")]
+		public ISingleResult<GetBFTranOutstanding_ByAgentCodeInResult> GetBFTranOutstanding_ByAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pPageNum, pPageSize);
+			return ((ISingleResult<GetBFTranOutstanding_ByAgentCodeInResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -22999,860 +23007,6 @@ namespace RollsMary.Data.DataContext.CreditControlContext
 		}
 	}
 	
-	public partial class GetCreditControlAgentListV2Result
-	{
-		
-		private string _wAgentCName;
-		
-		private string _wAgentCode_Display;
-		
-		private string _wAgentCode;
-		
-		private string _wLineGrp;
-		
-		private string _wIntroducerCredit;
-		
-		private string _wOutsideCreditRemark;
-		
-		private string _wAgentCodeIn;
-		
-		private System.Nullable<decimal> _wAmountHKD;
-		
-		private System.Nullable<decimal> _wOverdueHKD;
-		
-		private System.Nullable<decimal> _wAlmostDueHKD;
-		
-		private System.Nullable<decimal> _wActualOverdueAmtHKD;
-		
-		private System.Nullable<int> _wDayPassed;
-		
-		private System.Nullable<char> _wBookmarkTeam;
-		
-		private System.Nullable<decimal> _wOverdueAmtPc;
-		
-		private System.Nullable<decimal> _wOverdueOrderPc;
-		
-		private System.Nullable<System.DateTime> _wLatestContactDT;
-		
-		private System.Nullable<System.DateTime> _wLatestReminderDt;
-		
-		private System.Nullable<System.DateTime> _wFirstFollowDt;
-		
-		private System.Nullable<System.DateTime> _wFirstAppointmentDt;
-		
-		private System.Nullable<System.DateTime> _wFirstSolutionExpDt;
-		
-		private System.Nullable<decimal> _wPenalty;
-		
-		private System.Nullable<decimal> _wPenaltyHKD;
-		
-		private System.Nullable<decimal> _wIsFreezedAmtHKD;
-		
-		private System.Nullable<decimal> _wFreezeStoreAmtHKD;
-		
-		private System.Nullable<decimal> _wFreezeStoreAmtLineHKD;
-		
-		private System.Nullable<int> _wCreditExpDay;
-		
-		private System.Nullable<int> _wLastSettleDay;
-		
-		private System.Nullable<int> _wIOUCount;
-		
-		private System.Nullable<int> _wOverdueCount;
-		
-		private System.Nullable<int> _wAppointmentCount;
-		
-		private System.Nullable<int> _wFailCount;
-		
-		private System.Nullable<int> _wDisConnectCount;
-		
-		private System.Nullable<int> _wHoldCommCount;
-		
-		private System.Nullable<char> _wIsBlackList;
-		
-		private string _wIsBookmark;
-		
-		private string _wIsAttention;
-		
-		private string _wIsGroup;
-		
-		private string _wIsComing;
-		
-		private string _wIsAppointmentExpire;
-		
-		private string _wIsFollow;
-		
-		private string _wIsSolutionExpire;
-		
-		private string _wIsExprie;
-		
-		private string _wStatus;
-		
-		private string _wAppointmentStatus;
-		
-		private System.Nullable<char> _wHasPlan;
-		
-		private System.Nullable<char> _wShowSubsidiary;
-		
-		private System.Nullable<char> _wShowType;
-		
-		public GetCreditControlAgentListV2Result()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
-		public string wAgentCName
-		{
-			get
-			{
-				return this._wAgentCName;
-			}
-			set
-			{
-				if ((this._wAgentCName != value))
-				{
-					this._wAgentCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(60)")]
-		public string wAgentCode_Display
-		{
-			get
-			{
-				return this._wAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wAgentCode_Display != value))
-				{
-					this._wAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
-		public string wAgentCode
-		{
-			get
-			{
-				return this._wAgentCode;
-			}
-			set
-			{
-				if ((this._wAgentCode != value))
-				{
-					this._wAgentCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLineGrp", DbType="NVarChar(10)")]
-		public string wLineGrp
-		{
-			get
-			{
-				return this._wLineGrp;
-			}
-			set
-			{
-				if ((this._wLineGrp != value))
-				{
-					this._wLineGrp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIntroducerCredit", DbType="NVarChar(40)")]
-		public string wIntroducerCredit
-		{
-			get
-			{
-				return this._wIntroducerCredit;
-			}
-			set
-			{
-				if ((this._wIntroducerCredit != value))
-				{
-					this._wIntroducerCredit = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutsideCreditRemark", DbType="NVarChar(200)")]
-		public string wOutsideCreditRemark
-		{
-			get
-			{
-				return this._wOutsideCreditRemark;
-			}
-			set
-			{
-				if ((this._wOutsideCreditRemark != value))
-				{
-					this._wOutsideCreditRemark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountHKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wAmountHKD
-		{
-			get
-			{
-				return this._wAmountHKD;
-			}
-			set
-			{
-				if ((this._wAmountHKD != value))
-				{
-					this._wAmountHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverdueHKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wOverdueHKD
-		{
-			get
-			{
-				return this._wOverdueHKD;
-			}
-			set
-			{
-				if ((this._wOverdueHKD != value))
-				{
-					this._wOverdueHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAlmostDueHKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wAlmostDueHKD
-		{
-			get
-			{
-				return this._wAlmostDueHKD;
-			}
-			set
-			{
-				if ((this._wAlmostDueHKD != value))
-				{
-					this._wAlmostDueHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActualOverdueAmtHKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wActualOverdueAmtHKD
-		{
-			get
-			{
-				return this._wActualOverdueAmtHKD;
-			}
-			set
-			{
-				if ((this._wActualOverdueAmtHKD != value))
-				{
-					this._wActualOverdueAmtHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDayPassed", DbType="Int")]
-		public System.Nullable<int> wDayPassed
-		{
-			get
-			{
-				return this._wDayPassed;
-			}
-			set
-			{
-				if ((this._wDayPassed != value))
-				{
-					this._wDayPassed = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBookmarkTeam", DbType="Char(1)")]
-		public System.Nullable<char> wBookmarkTeam
-		{
-			get
-			{
-				return this._wBookmarkTeam;
-			}
-			set
-			{
-				if ((this._wBookmarkTeam != value))
-				{
-					this._wBookmarkTeam = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverdueAmtPc", DbType="Decimal(12,6)")]
-		public System.Nullable<decimal> wOverdueAmtPc
-		{
-			get
-			{
-				return this._wOverdueAmtPc;
-			}
-			set
-			{
-				if ((this._wOverdueAmtPc != value))
-				{
-					this._wOverdueAmtPc = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverdueOrderPc", DbType="Decimal(12,6)")]
-		public System.Nullable<decimal> wOverdueOrderPc
-		{
-			get
-			{
-				return this._wOverdueOrderPc;
-			}
-			set
-			{
-				if ((this._wOverdueOrderPc != value))
-				{
-					this._wOverdueOrderPc = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLatestContactDT", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wLatestContactDT
-		{
-			get
-			{
-				return this._wLatestContactDT;
-			}
-			set
-			{
-				if ((this._wLatestContactDT != value))
-				{
-					this._wLatestContactDT = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLatestReminderDt", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wLatestReminderDt
-		{
-			get
-			{
-				return this._wLatestReminderDt;
-			}
-			set
-			{
-				if ((this._wLatestReminderDt != value))
-				{
-					this._wLatestReminderDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFirstFollowDt", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wFirstFollowDt
-		{
-			get
-			{
-				return this._wFirstFollowDt;
-			}
-			set
-			{
-				if ((this._wFirstFollowDt != value))
-				{
-					this._wFirstFollowDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFirstAppointmentDt", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wFirstAppointmentDt
-		{
-			get
-			{
-				return this._wFirstAppointmentDt;
-			}
-			set
-			{
-				if ((this._wFirstAppointmentDt != value))
-				{
-					this._wFirstAppointmentDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFirstSolutionExpDt", DbType="Date")]
-		public System.Nullable<System.DateTime> wFirstSolutionExpDt
-		{
-			get
-			{
-				return this._wFirstSolutionExpDt;
-			}
-			set
-			{
-				if ((this._wFirstSolutionExpDt != value))
-				{
-					this._wFirstSolutionExpDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPenalty", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wPenalty
-		{
-			get
-			{
-				return this._wPenalty;
-			}
-			set
-			{
-				if ((this._wPenalty != value))
-				{
-					this._wPenalty = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPenaltyHKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wPenaltyHKD
-		{
-			get
-			{
-				return this._wPenaltyHKD;
-			}
-			set
-			{
-				if ((this._wPenaltyHKD != value))
-				{
-					this._wPenaltyHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsFreezedAmtHKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wIsFreezedAmtHKD
-		{
-			get
-			{
-				return this._wIsFreezedAmtHKD;
-			}
-			set
-			{
-				if ((this._wIsFreezedAmtHKD != value))
-				{
-					this._wIsFreezedAmtHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezeStoreAmtHKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wFreezeStoreAmtHKD
-		{
-			get
-			{
-				return this._wFreezeStoreAmtHKD;
-			}
-			set
-			{
-				if ((this._wFreezeStoreAmtHKD != value))
-				{
-					this._wFreezeStoreAmtHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezeStoreAmtLineHKD", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wFreezeStoreAmtLineHKD
-		{
-			get
-			{
-				return this._wFreezeStoreAmtLineHKD;
-			}
-			set
-			{
-				if ((this._wFreezeStoreAmtLineHKD != value))
-				{
-					this._wFreezeStoreAmtLineHKD = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditExpDay", DbType="Int")]
-		public System.Nullable<int> wCreditExpDay
-		{
-			get
-			{
-				return this._wCreditExpDay;
-			}
-			set
-			{
-				if ((this._wCreditExpDay != value))
-				{
-					this._wCreditExpDay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastSettleDay", DbType="Int")]
-		public System.Nullable<int> wLastSettleDay
-		{
-			get
-			{
-				return this._wLastSettleDay;
-			}
-			set
-			{
-				if ((this._wLastSettleDay != value))
-				{
-					this._wLastSettleDay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUCount", DbType="Int")]
-		public System.Nullable<int> wIOUCount
-		{
-			get
-			{
-				return this._wIOUCount;
-			}
-			set
-			{
-				if ((this._wIOUCount != value))
-				{
-					this._wIOUCount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverdueCount", DbType="Int")]
-		public System.Nullable<int> wOverdueCount
-		{
-			get
-			{
-				return this._wOverdueCount;
-			}
-			set
-			{
-				if ((this._wOverdueCount != value))
-				{
-					this._wOverdueCount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppointmentCount", DbType="Int")]
-		public System.Nullable<int> wAppointmentCount
-		{
-			get
-			{
-				return this._wAppointmentCount;
-			}
-			set
-			{
-				if ((this._wAppointmentCount != value))
-				{
-					this._wAppointmentCount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFailCount", DbType="Int")]
-		public System.Nullable<int> wFailCount
-		{
-			get
-			{
-				return this._wFailCount;
-			}
-			set
-			{
-				if ((this._wFailCount != value))
-				{
-					this._wFailCount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDisConnectCount", DbType="Int")]
-		public System.Nullable<int> wDisConnectCount
-		{
-			get
-			{
-				return this._wDisConnectCount;
-			}
-			set
-			{
-				if ((this._wDisConnectCount != value))
-				{
-					this._wDisConnectCount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHoldCommCount", DbType="Int")]
-		public System.Nullable<int> wHoldCommCount
-		{
-			get
-			{
-				return this._wHoldCommCount;
-			}
-			set
-			{
-				if ((this._wHoldCommCount != value))
-				{
-					this._wHoldCommCount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBlackList", DbType="Char(1)")]
-		public System.Nullable<char> wIsBlackList
-		{
-			get
-			{
-				return this._wIsBlackList;
-			}
-			set
-			{
-				if ((this._wIsBlackList != value))
-				{
-					this._wIsBlackList = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBookmark", DbType="VarChar(1)")]
-		public string wIsBookmark
-		{
-			get
-			{
-				return this._wIsBookmark;
-			}
-			set
-			{
-				if ((this._wIsBookmark != value))
-				{
-					this._wIsBookmark = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAttention", DbType="VarChar(1)")]
-		public string wIsAttention
-		{
-			get
-			{
-				return this._wIsAttention;
-			}
-			set
-			{
-				if ((this._wIsAttention != value))
-				{
-					this._wIsAttention = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsGroup", DbType="VarChar(1)")]
-		public string wIsGroup
-		{
-			get
-			{
-				return this._wIsGroup;
-			}
-			set
-			{
-				if ((this._wIsGroup != value))
-				{
-					this._wIsGroup = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsComing", DbType="VarChar(1)")]
-		public string wIsComing
-		{
-			get
-			{
-				return this._wIsComing;
-			}
-			set
-			{
-				if ((this._wIsComing != value))
-				{
-					this._wIsComing = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAppointmentExpire", DbType="VarChar(1)")]
-		public string wIsAppointmentExpire
-		{
-			get
-			{
-				return this._wIsAppointmentExpire;
-			}
-			set
-			{
-				if ((this._wIsAppointmentExpire != value))
-				{
-					this._wIsAppointmentExpire = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsFollow", DbType="VarChar(1)")]
-		public string wIsFollow
-		{
-			get
-			{
-				return this._wIsFollow;
-			}
-			set
-			{
-				if ((this._wIsFollow != value))
-				{
-					this._wIsFollow = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSolutionExpire", DbType="VarChar(1)")]
-		public string wIsSolutionExpire
-		{
-			get
-			{
-				return this._wIsSolutionExpire;
-			}
-			set
-			{
-				if ((this._wIsSolutionExpire != value))
-				{
-					this._wIsSolutionExpire = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsExprie", DbType="VarChar(1)")]
-		public string wIsExprie
-		{
-			get
-			{
-				return this._wIsExprie;
-			}
-			set
-			{
-				if ((this._wIsExprie != value))
-				{
-					this._wIsExprie = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(1)")]
-		public string wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppointmentStatus", DbType="VarChar(10)")]
-		public string wAppointmentStatus
-		{
-			get
-			{
-				return this._wAppointmentStatus;
-			}
-			set
-			{
-				if ((this._wAppointmentStatus != value))
-				{
-					this._wAppointmentStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasPlan", DbType="Char(1)")]
-		public System.Nullable<char> wHasPlan
-		{
-			get
-			{
-				return this._wHasPlan;
-			}
-			set
-			{
-				if ((this._wHasPlan != value))
-				{
-					this._wHasPlan = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShowSubsidiary", DbType="Char(1)")]
-		public System.Nullable<char> wShowSubsidiary
-		{
-			get
-			{
-				return this._wShowSubsidiary;
-			}
-			set
-			{
-				if ((this._wShowSubsidiary != value))
-				{
-					this._wShowSubsidiary = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShowType", DbType="Char(1)")]
-		public System.Nullable<char> wShowType
-		{
-			get
-			{
-				return this._wShowType;
-			}
-			set
-			{
-				if ((this._wShowType != value))
-				{
-					this._wShowType = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetCreditControlAgentListByFilterSetResult
 	{
 		
@@ -31562,6 +30716,1048 @@ namespace RollsMary.Data.DataContext.CreditControlContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCreditControlAgentListV2Result
+	{
+		
+		private string _wAgentCName;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAgentCode;
+		
+		private string _wLineGrp;
+		
+		private string _wIntroducerCredit;
+		
+		private string _wOutsideCreditRemark;
+		
+		private string _wAgentCodeIn;
+		
+		private System.Nullable<decimal> _wAmountHKD;
+		
+		private System.Nullable<decimal> _wOverdueHKD;
+		
+		private System.Nullable<decimal> _wAlmostDueHKD;
+		
+		private System.Nullable<decimal> _wActualOverdueAmtHKD;
+		
+		private System.Nullable<int> _wDayPassed;
+		
+		private System.Nullable<char> _wBookmarkTeam;
+		
+		private System.Nullable<decimal> _wOverdueAmtPc;
+		
+		private System.Nullable<decimal> _wOverdueOrderPc;
+		
+		private System.Nullable<System.DateTime> _wLatestContactDT;
+		
+		private System.Nullable<System.DateTime> _wLatestReminderDt;
+		
+		private System.Nullable<System.DateTime> _wFirstFollowDt;
+		
+		private System.Nullable<System.DateTime> _wFirstAppointmentDt;
+		
+		private System.Nullable<System.DateTime> _wFirstSolutionExpDt;
+		
+		private System.Nullable<decimal> _wPenalty;
+		
+		private System.Nullable<decimal> _wPenaltyHKD;
+		
+		private System.Nullable<decimal> _wIsFreezedAmtHKD;
+		
+		private System.Nullable<decimal> _wFreezeStoreAmtHKD;
+		
+		private System.Nullable<decimal> _wFreezeStoreAmtLineHKD;
+		
+		private System.Nullable<int> _wCreditExpDay;
+		
+		private System.Nullable<int> _wLastSettleDay;
+		
+		private System.Nullable<int> _wIOUCount;
+		
+		private System.Nullable<int> _wOverdueCount;
+		
+		private System.Nullable<int> _wAppointmentCount;
+		
+		private System.Nullable<int> _wFailCount;
+		
+		private System.Nullable<int> _wDisConnectCount;
+		
+		private System.Nullable<int> _wHoldCommCount;
+		
+		private System.Nullable<char> _wIsBlackList;
+		
+		private string _wIsBookmark;
+		
+		private string _wIsAttention;
+		
+		private string _wIsGroup;
+		
+		private string _wIsComing;
+		
+		private string _wIsAppointmentExpire;
+		
+		private string _wIsFollow;
+		
+		private string _wIsSolutionExpire;
+		
+		private string _wIsExprie;
+		
+		private string _wStatus;
+		
+		private string _wAppointmentStatus;
+		
+		private System.Nullable<char> _wHasPlan;
+		
+		private System.Nullable<char> _wShowSubsidiary;
+		
+		private System.Nullable<char> _wShowType;
+		
+		private System.Nullable<decimal> _wArrearageAmount;
+		
+		public GetCreditControlAgentListV2Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(60)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLineGrp", DbType="NVarChar(10)")]
+		public string wLineGrp
+		{
+			get
+			{
+				return this._wLineGrp;
+			}
+			set
+			{
+				if ((this._wLineGrp != value))
+				{
+					this._wLineGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIntroducerCredit", DbType="NVarChar(40)")]
+		public string wIntroducerCredit
+		{
+			get
+			{
+				return this._wIntroducerCredit;
+			}
+			set
+			{
+				if ((this._wIntroducerCredit != value))
+				{
+					this._wIntroducerCredit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutsideCreditRemark", DbType="NVarChar(200)")]
+		public string wOutsideCreditRemark
+		{
+			get
+			{
+				return this._wOutsideCreditRemark;
+			}
+			set
+			{
+				if ((this._wOutsideCreditRemark != value))
+				{
+					this._wOutsideCreditRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmountHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAmountHKD
+		{
+			get
+			{
+				return this._wAmountHKD;
+			}
+			set
+			{
+				if ((this._wAmountHKD != value))
+				{
+					this._wAmountHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverdueHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wOverdueHKD
+		{
+			get
+			{
+				return this._wOverdueHKD;
+			}
+			set
+			{
+				if ((this._wOverdueHKD != value))
+				{
+					this._wOverdueHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAlmostDueHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wAlmostDueHKD
+		{
+			get
+			{
+				return this._wAlmostDueHKD;
+			}
+			set
+			{
+				if ((this._wAlmostDueHKD != value))
+				{
+					this._wAlmostDueHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActualOverdueAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wActualOverdueAmtHKD
+		{
+			get
+			{
+				return this._wActualOverdueAmtHKD;
+			}
+			set
+			{
+				if ((this._wActualOverdueAmtHKD != value))
+				{
+					this._wActualOverdueAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDayPassed", DbType="Int")]
+		public System.Nullable<int> wDayPassed
+		{
+			get
+			{
+				return this._wDayPassed;
+			}
+			set
+			{
+				if ((this._wDayPassed != value))
+				{
+					this._wDayPassed = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBookmarkTeam", DbType="Char(1)")]
+		public System.Nullable<char> wBookmarkTeam
+		{
+			get
+			{
+				return this._wBookmarkTeam;
+			}
+			set
+			{
+				if ((this._wBookmarkTeam != value))
+				{
+					this._wBookmarkTeam = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverdueAmtPc", DbType="Decimal(12,6)")]
+		public System.Nullable<decimal> wOverdueAmtPc
+		{
+			get
+			{
+				return this._wOverdueAmtPc;
+			}
+			set
+			{
+				if ((this._wOverdueAmtPc != value))
+				{
+					this._wOverdueAmtPc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverdueOrderPc", DbType="Decimal(12,6)")]
+		public System.Nullable<decimal> wOverdueOrderPc
+		{
+			get
+			{
+				return this._wOverdueOrderPc;
+			}
+			set
+			{
+				if ((this._wOverdueOrderPc != value))
+				{
+					this._wOverdueOrderPc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLatestContactDT", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wLatestContactDT
+		{
+			get
+			{
+				return this._wLatestContactDT;
+			}
+			set
+			{
+				if ((this._wLatestContactDT != value))
+				{
+					this._wLatestContactDT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLatestReminderDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wLatestReminderDt
+		{
+			get
+			{
+				return this._wLatestReminderDt;
+			}
+			set
+			{
+				if ((this._wLatestReminderDt != value))
+				{
+					this._wLatestReminderDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFirstFollowDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wFirstFollowDt
+		{
+			get
+			{
+				return this._wFirstFollowDt;
+			}
+			set
+			{
+				if ((this._wFirstFollowDt != value))
+				{
+					this._wFirstFollowDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFirstAppointmentDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wFirstAppointmentDt
+		{
+			get
+			{
+				return this._wFirstAppointmentDt;
+			}
+			set
+			{
+				if ((this._wFirstAppointmentDt != value))
+				{
+					this._wFirstAppointmentDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFirstSolutionExpDt", DbType="Date")]
+		public System.Nullable<System.DateTime> wFirstSolutionExpDt
+		{
+			get
+			{
+				return this._wFirstSolutionExpDt;
+			}
+			set
+			{
+				if ((this._wFirstSolutionExpDt != value))
+				{
+					this._wFirstSolutionExpDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPenalty", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wPenalty
+		{
+			get
+			{
+				return this._wPenalty;
+			}
+			set
+			{
+				if ((this._wPenalty != value))
+				{
+					this._wPenalty = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPenaltyHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wPenaltyHKD
+		{
+			get
+			{
+				return this._wPenaltyHKD;
+			}
+			set
+			{
+				if ((this._wPenaltyHKD != value))
+				{
+					this._wPenaltyHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsFreezedAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wIsFreezedAmtHKD
+		{
+			get
+			{
+				return this._wIsFreezedAmtHKD;
+			}
+			set
+			{
+				if ((this._wIsFreezedAmtHKD != value))
+				{
+					this._wIsFreezedAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezeStoreAmtHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wFreezeStoreAmtHKD
+		{
+			get
+			{
+				return this._wFreezeStoreAmtHKD;
+			}
+			set
+			{
+				if ((this._wFreezeStoreAmtHKD != value))
+				{
+					this._wFreezeStoreAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFreezeStoreAmtLineHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wFreezeStoreAmtLineHKD
+		{
+			get
+			{
+				return this._wFreezeStoreAmtLineHKD;
+			}
+			set
+			{
+				if ((this._wFreezeStoreAmtLineHKD != value))
+				{
+					this._wFreezeStoreAmtLineHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditExpDay", DbType="Int")]
+		public System.Nullable<int> wCreditExpDay
+		{
+			get
+			{
+				return this._wCreditExpDay;
+			}
+			set
+			{
+				if ((this._wCreditExpDay != value))
+				{
+					this._wCreditExpDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastSettleDay", DbType="Int")]
+		public System.Nullable<int> wLastSettleDay
+		{
+			get
+			{
+				return this._wLastSettleDay;
+			}
+			set
+			{
+				if ((this._wLastSettleDay != value))
+				{
+					this._wLastSettleDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUCount", DbType="Int")]
+		public System.Nullable<int> wIOUCount
+		{
+			get
+			{
+				return this._wIOUCount;
+			}
+			set
+			{
+				if ((this._wIOUCount != value))
+				{
+					this._wIOUCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverdueCount", DbType="Int")]
+		public System.Nullable<int> wOverdueCount
+		{
+			get
+			{
+				return this._wOverdueCount;
+			}
+			set
+			{
+				if ((this._wOverdueCount != value))
+				{
+					this._wOverdueCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppointmentCount", DbType="Int")]
+		public System.Nullable<int> wAppointmentCount
+		{
+			get
+			{
+				return this._wAppointmentCount;
+			}
+			set
+			{
+				if ((this._wAppointmentCount != value))
+				{
+					this._wAppointmentCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFailCount", DbType="Int")]
+		public System.Nullable<int> wFailCount
+		{
+			get
+			{
+				return this._wFailCount;
+			}
+			set
+			{
+				if ((this._wFailCount != value))
+				{
+					this._wFailCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDisConnectCount", DbType="Int")]
+		public System.Nullable<int> wDisConnectCount
+		{
+			get
+			{
+				return this._wDisConnectCount;
+			}
+			set
+			{
+				if ((this._wDisConnectCount != value))
+				{
+					this._wDisConnectCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHoldCommCount", DbType="Int")]
+		public System.Nullable<int> wHoldCommCount
+		{
+			get
+			{
+				return this._wHoldCommCount;
+			}
+			set
+			{
+				if ((this._wHoldCommCount != value))
+				{
+					this._wHoldCommCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBlackList", DbType="Char(1)")]
+		public System.Nullable<char> wIsBlackList
+		{
+			get
+			{
+				return this._wIsBlackList;
+			}
+			set
+			{
+				if ((this._wIsBlackList != value))
+				{
+					this._wIsBlackList = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBookmark", DbType="VarChar(1)")]
+		public string wIsBookmark
+		{
+			get
+			{
+				return this._wIsBookmark;
+			}
+			set
+			{
+				if ((this._wIsBookmark != value))
+				{
+					this._wIsBookmark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAttention", DbType="VarChar(1)")]
+		public string wIsAttention
+		{
+			get
+			{
+				return this._wIsAttention;
+			}
+			set
+			{
+				if ((this._wIsAttention != value))
+				{
+					this._wIsAttention = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsGroup", DbType="VarChar(1)")]
+		public string wIsGroup
+		{
+			get
+			{
+				return this._wIsGroup;
+			}
+			set
+			{
+				if ((this._wIsGroup != value))
+				{
+					this._wIsGroup = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsComing", DbType="VarChar(1)")]
+		public string wIsComing
+		{
+			get
+			{
+				return this._wIsComing;
+			}
+			set
+			{
+				if ((this._wIsComing != value))
+				{
+					this._wIsComing = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAppointmentExpire", DbType="VarChar(1)")]
+		public string wIsAppointmentExpire
+		{
+			get
+			{
+				return this._wIsAppointmentExpire;
+			}
+			set
+			{
+				if ((this._wIsAppointmentExpire != value))
+				{
+					this._wIsAppointmentExpire = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsFollow", DbType="VarChar(1)")]
+		public string wIsFollow
+		{
+			get
+			{
+				return this._wIsFollow;
+			}
+			set
+			{
+				if ((this._wIsFollow != value))
+				{
+					this._wIsFollow = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSolutionExpire", DbType="VarChar(1)")]
+		public string wIsSolutionExpire
+		{
+			get
+			{
+				return this._wIsSolutionExpire;
+			}
+			set
+			{
+				if ((this._wIsSolutionExpire != value))
+				{
+					this._wIsSolutionExpire = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsExprie", DbType="VarChar(1)")]
+		public string wIsExprie
+		{
+			get
+			{
+				return this._wIsExprie;
+			}
+			set
+			{
+				if ((this._wIsExprie != value))
+				{
+					this._wIsExprie = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(1)")]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppointmentStatus", DbType="VarChar(10)")]
+		public string wAppointmentStatus
+		{
+			get
+			{
+				return this._wAppointmentStatus;
+			}
+			set
+			{
+				if ((this._wAppointmentStatus != value))
+				{
+					this._wAppointmentStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasPlan", DbType="Char(1)")]
+		public System.Nullable<char> wHasPlan
+		{
+			get
+			{
+				return this._wHasPlan;
+			}
+			set
+			{
+				if ((this._wHasPlan != value))
+				{
+					this._wHasPlan = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShowSubsidiary", DbType="Char(1)")]
+		public System.Nullable<char> wShowSubsidiary
+		{
+			get
+			{
+				return this._wShowSubsidiary;
+			}
+			set
+			{
+				if ((this._wShowSubsidiary != value))
+				{
+					this._wShowSubsidiary = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShowType", DbType="Char(1)")]
+		public System.Nullable<char> wShowType
+		{
+			get
+			{
+				return this._wShowType;
+			}
+			set
+			{
+				if ((this._wShowType != value))
+				{
+					this._wShowType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wArrearageAmount", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wArrearageAmount
+		{
+			get
+			{
+				return this._wArrearageAmount;
+			}
+			set
+			{
+				if ((this._wArrearageAmount != value))
+				{
+					this._wArrearageAmount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetBFTranOutstanding_ByAgentCodeInResult
+	{
+		
+		private string _wMType;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wCName;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wCurrCode;
+		
+		private System.Nullable<decimal> _wOutstandAmt;
+		
+		private System.Nullable<decimal> _wOutstandAmtHKD;
+		
+		private string _wYearMth;
+		
+		private System.Nullable<System.DateTime> _wLastSettleDate;
+		
+		public GetBFTranOutstanding_ByAgentCodeInResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMType", DbType="VarChar(15)")]
+		public string wMType
+		{
+			get
+			{
+				return this._wMType;
+			}
+			set
+			{
+				if ((this._wMType != value))
+				{
+					this._wMType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstandAmt", DbType="Decimal(19,4)")]
+		public System.Nullable<decimal> wOutstandAmt
+		{
+			get
+			{
+				return this._wOutstandAmt;
+			}
+			set
+			{
+				if ((this._wOutstandAmt != value))
+				{
+					this._wOutstandAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutstandAmtHKD", DbType="Decimal(19,4)")]
+		public System.Nullable<decimal> wOutstandAmtHKD
+		{
+			get
+			{
+				return this._wOutstandAmtHKD;
+			}
+			set
+			{
+				if ((this._wOutstandAmtHKD != value))
+				{
+					this._wOutstandAmtHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6)")]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastSettleDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wLastSettleDate
+		{
+			get
+			{
+				return this._wLastSettleDate;
+			}
+			set
+			{
+				if ((this._wLastSettleDate != value))
+				{
+					this._wLastSettleDate = value;
 				}
 			}
 		}

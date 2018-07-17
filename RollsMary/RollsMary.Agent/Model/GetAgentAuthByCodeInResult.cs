@@ -12,9 +12,9 @@ namespace RollsMary.Agent.AgentService {
             get { return Lang.txtRelatedRemark + Environment.NewLine + wAuOtherRemark; }
         }
 
-        //public ObservableCollection<string> wRoomAuthDataList { get; set; }
+        public ObservableCollection<string> wRoomAuthDataList { get; set; }
 
-        //public ObservableCollection<string> wExpAuthDataList { get; set; }
+        public ObservableCollection<string> wExpAuthDataList { get; set; }
 
         public string wExpAuthDataStr { get; set; }
 

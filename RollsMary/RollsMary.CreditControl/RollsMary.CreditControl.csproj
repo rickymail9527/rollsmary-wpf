@@ -168,6 +168,7 @@
     <Compile Include="ViewModel\CCAgentContactHistoryViewModel.cs" />
     <Compile Include="ViewModel\CCAgentAssetsRecordViewModel.cs" />
     <Compile Include="ViewModel\CCAgentFreezeViewModel.cs" />
+    <Compile Include="ViewModel\CCAgentIOUArViewModel.cs" />
     <Compile Include="ViewModel\CCAgentStoreViewModel.cs" />
     <Compile Include="ViewModel\CCAgentIOUReturnViewModel.cs" />
     <Compile Include="ViewModel\CCAgentCreditViewModel.cs" />
@@ -216,6 +217,9 @@
     </Compile>
     <Compile Include="View\CCAgentFreezeView.xaml.cs">
       <DependentUpon>CCAgentFreezeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CCAgentIOUArView.xaml.cs">
+      <DependentUpon>CCAgentIOUArView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\CCAgentStoreView.xaml.cs">
       <DependentUpon>CCAgentStoreView.xaml</DependentUpon>
@@ -378,6 +382,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetAgentSummary_MthInterestByCompRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetBFTranOutstanding_ByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CreditControlService\RollsMary.CreditControl.CreditControlService.GetCapitalTranDtl_ByCompRp.datasource">
@@ -668,6 +675,10 @@
     <Page Include="View\CCAgentFreezeView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CCAgentIOUArView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\CCAgentStoreView.xaml">
       <Generator>MSBuild:Compile</Generator>
