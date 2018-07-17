@@ -466,7 +466,7 @@ namespace CRM.Master.ViewModel {
 
         private void UcList1VM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             __hotelRidKey = long.Parse(SearchPanelVM.UcList1VM.Key ?? "0");
-            LoadRoom(__hotelRidKey);
+            RoomLst = LoadRoom(__hotelRidKey);
             SearchPanelVM.UcList2VM.ItemList = RoomLst.ToList();
         }
         #endregion

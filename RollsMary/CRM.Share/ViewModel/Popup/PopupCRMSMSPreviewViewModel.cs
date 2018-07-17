@@ -81,6 +81,11 @@ namespace CRM.Share.ViewModel.Popup {
             get { return __isTelNoVisible; }
             set { Set(() => IsTelNoVisible, ref __isTelNoVisible, value); }
         }
+        private Visibility __isExtraNumberVisible = Visibility.Visible;
+        public Visibility IsExtraNumberVisible {
+            get { return __isExtraNumberVisible; }
+            set { Set(() => IsExtraNumberVisible, ref __isExtraNumberVisible, value); }
+        }
 
 
         private ObservableCollection<Option> __TemplateTypeLst;
@@ -245,6 +250,16 @@ namespace CRM.Share.ViewModel.Popup {
                     SMSHistoryData = new ObservableCollection<GetSMSHistoryResult>(_lst.OrderByDescending(q => q.wSendDateTime));
                 }
 
+                GetSMSAdditionalExpensesBookingRp _smsAdditionalExpenses = __repository.GetSMSAdditionalExpensesBooking(new GetSMSAdditionalExpensesBookingRt() {
+                    pBookingRid = ParamIn.bRowID,
+                    pGuid = null,
+                    bLangCd = "zh-tw",
+                    bIp = LoginInfo.wCurrentIp
+                });
+                if (_smsAdditionalExpenses != null && _smsAdditionalExpenses.wLst.Count() > 0) {
+                    IsExtraNumberVisible = _smsAdditionalExpenses.wLst[0].wExpenseTypeCode == "000" ? Visibility.Collapsed : Visibility.Visible;
+                }
+
                 // Default Language
                 __SmsLang = "zh-TW";
                 //------------------------------------------------------
@@ -388,7 +403,7 @@ namespace CRM.Share.ViewModel.Popup {
                     if (string.IsNullOrEmpty(__agentCodeIn))
                         __agentCodeIn = _sms.wAgentCodeIn;
 
-                    if (string.IsNullOrEmpty(wExtraNumber))
+                    if (string.IsNullOrEmpty(wExtraNumber) && (IsExtraNumberVisible == Visibility.Visible))
                         wExtraNumber = _sms.wTelNo;
 
                     if (string.IsNullOrEmpty(wExtraTelNo))

@@ -135,7 +135,8 @@ namespace RollsMary.Data.Infos.Report {
 
         public BaseExcelReport() {
             //Get Update: http://www.gemboxsoftware.com/Spreadsheet/downloads/BugFixes.htm
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
             // __valCollect = valCollect;
             __currDirectory = System.AppDomain.CurrentDomain.BaseDirectory;
             __excel = new ExcelFile();
@@ -507,7 +508,8 @@ namespace RollsMary.Data.Infos.Report {
             string sourcexlsx = _FolderPath + _time + _fileName;
             string targetpdf = (_FolderPath + _time + _fileName).Replace(".xlsx", ".pdf");
 
-            Microsoft.Office.Interop.Excel.Application appExcel = new Microsoft.Office.Interop.Excel.Application();
+            Microsoft.Office.Interop.Excel.Application appExcel;
+            appExcel = new Microsoft.Office.Interop.Excel.Application();
             var xlsxDocument = appExcel.Workbooks.Open(sourcexlsx);
             xlsxDocument.ExportAsFixedFormat(XlFixedFormatType.xlTypePDF, targetpdf);
             xlsxDocument.Close();

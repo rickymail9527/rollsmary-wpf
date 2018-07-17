@@ -873,7 +873,6 @@ namespace RollsMary.Core.ViewModel {
                 LoginInfo.wLastMthEndYearMth = _rtn.mLoginInfo.wLastMthEndYearMth;
                 LoginInfo.wActionCode = _rtn.mLoginInfo.wActionCode;
 
-
                 //AllowLogin = true;
             }
 
@@ -895,6 +894,7 @@ namespace RollsMary.Core.ViewModel {
 
                 }
                 LoginInfo.RoleFunctionList = _convertList;
+                LoginInfo.wIsDICJ = Check_RoleFunction("VIEW", "AGENT_SUMMARY_DICJ");
 
                 // Save Setting file again becasue of isCounter
                 WriteSettingXML();
