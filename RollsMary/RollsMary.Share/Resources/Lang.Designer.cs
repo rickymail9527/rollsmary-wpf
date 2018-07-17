@@ -11887,11 +11887,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 是否放棄新增資料？.
+        /// </summary>
+        public static string msgConfirmGiveUpNewRecord {
+            get {
+                return ResourceManager.GetString("msgConfirmGiveUpNewRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 確定儲存記錄?.
         /// </summary>
         public static string msgConfirmSave {
             get {
                 return ResourceManager.GetString("msgConfirmSave", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 資料已修改，是否需要保存？.
+        /// </summary>
+        public static string msgConfirmSaveOrNotBeforeExit {
+            get {
+                return ResourceManager.GetString("msgConfirmSaveOrNotBeforeExit", resourceCulture);
             }
         }
         
