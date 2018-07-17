@@ -56,12 +56,13 @@
     var inputlat = getParameterByName('lat');
     var inputradius = getParameterByName('radius');
     var circle;
-    var clickEnable=false;
+    var clickEnable = false;
+    var defaultradius = 500;
 
 
     map.addEventListener("click", function (e) {
         if (clickEnable) {
-            SetCircle(e.point.lng, e.point.lat, 500);
+            SetCircle(e.point.lng, e.point.lat, defaultradius);
         }
     });
 
@@ -154,6 +155,7 @@
         if (SetCircle(lng, lat, radius)) {
             map.centerAndZoom(new BMap.Point(lng, lat), map.getZoom());
         }
+        defaultradius = radius;
         clickEnable = true;
     }
     //按某個場館的時候，循環畫圓
@@ -175,6 +177,7 @@
             map.removeOverlay(allOverlay[i]);
         }
         allOverlay.length = 0;
+        defaultradius = 500;
         clickEnable = false;
     }
 
