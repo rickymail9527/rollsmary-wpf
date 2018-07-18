@@ -299,6 +299,11 @@
 
                                 <TextBlock Margin="5,0" Text="New SP" />
                                 <CheckBox x:Name="db1_new_sp" />
+                                <TextBlock Margin="12,0" Text="Connection String" />
+                                <TextBox
+                                    x:Name="db1_connectionString"
+                                    Width="1000"
+                                    Text="" />
                             </StackPanel>
                         </Border>
                         <Border
@@ -320,6 +325,11 @@
                                     Text="Rollsmary_0828_New_SP" />
                                 <TextBlock Margin="5,0" Text="New SP" />
                                 <CheckBox x:Name="db2_new_sp" />
+                                <TextBlock Margin="12,0" Text="Connection String" />
+                                <TextBox
+                                    x:Name="db2_connectionString"
+                                    Width="1000"
+                                    Text="" />
                             </StackPanel>
                         </Border>
                     </StackPanel>

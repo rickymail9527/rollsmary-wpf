@@ -71,6 +71,9 @@ namespace SPTest {
             list_name_in_case.Text = "List_" + _dateValue;
             case_name_in_case.Text = "eTestCase_" + _dateValue;
             case_name_in_run.Text = "eTestCase_" + _dateValue;
+
+            db1_connectionString.Text = ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString;
+            db2_connectionString.Text = ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString;
         }
 
         private object AddNewCaseTab(string pTableName, bool pIsOneByOne) {
@@ -463,7 +466,8 @@ namespace SPTest {
                         XmlDocument _doc = Utils.JsonToXML(pData.wParams);
                         string _pXMLStr = _doc.InnerXml;
 
-                        using (SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString)) {
+                        //using (SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString)) {
+                        using (SqlConnection connection = new SqlConnection(pData.wConnectionString)) {
                             connection.Open();
 
                             using (SqlCommand testcase = new SqlCommand("dbo.ExecuteTestCaseXML", connection)) {
@@ -556,6 +560,16 @@ namespace SPTest {
                 return;
             }
 
+            if (string.IsNullOrEmpty(db1_connectionString.Text) || string.IsNullOrWhiteSpace(db1_connectionString.Text)) {
+                MessageBox.Show("Please input Current Connection String.");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(db2_connectionString.Text) || string.IsNullOrWhiteSpace(db2_connectionString.Text)) {
+                MessageBox.Show("Please input Current Connection String.");
+                return;
+            }
+
             run_case.IsEnabled = false;
             run_case_obo.IsEnabled = false;
 
@@ -568,6 +582,7 @@ namespace SPTest {
                     wParamRID = q.RowID ?? 0,
                     wVersion = string.Empty,
                     wDBName = db1_name.Text,
+                    wConnectionString = db1_connectionString.Text,
                     wSPName = _isDB1NewSP ? q.wNewSPName : q.wSPName,
                     wParams = q.wParams,
                     wStartTime = null,
@@ -590,6 +605,7 @@ namespace SPTest {
                         wParamRID = q.RowID ?? 0,
                         wVersion = string.Empty,
                         wDBName = db2_name.Text,
+                        wConnectionString = db2_connectionString.Text,
                         wSPName = _isDB2NewSP ? q.wNewSPName : q.wSPName,
                         wParams = q.wParams,
                         wStartTime = null,
@@ -684,6 +700,16 @@ namespace SPTest {
                 return;
             }
 
+            if (string.IsNullOrEmpty(db1_connectionString.Text) || string.IsNullOrWhiteSpace(db1_connectionString.Text)) {
+                MessageBox.Show("Please input New DB.");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(db2_connectionString.Text) || string.IsNullOrWhiteSpace(db2_connectionString.Text)) {
+                MessageBox.Show("Please input Current DB.");
+                return;
+            }
+
             run_case.IsEnabled = false;
             run_case_obo.IsEnabled = false;
 
@@ -697,10 +723,10 @@ namespace SPTest {
             var _itemListView = AddNewCaseTab(_tableName, false);
 
             if (_itemListView != null && _itemListView is ListView) {
-                _rtn1 = await Run_OBO(db1_name.Text, test_case: case_name_in_run.Text, tbl: 'C', pIsNewSP: _isDB1NewSP, pListView: _itemListView, pTableName: _tableName);
+                _rtn1 = await Run_OBO(db1_name.Text, pConnectionString: db1_connectionString.Text, test_case: case_name_in_run.Text, tbl: 'C', pIsNewSP: _isDB1NewSP, pListView: _itemListView, pTableName: _tableName);
 
                 if (_isBothDB) {
-                    _rtn2 = await Run_OBO(db2_name.Text, test_case: case_name_in_run.Text, tbl: 'N', pIsNewSP: _isDB2NewSP, pListView: _itemListView, pTableName: _tableName);
+                    _rtn2 = await Run_OBO(db2_name.Text, pConnectionString: db2_connectionString.Text, test_case: case_name_in_run.Text, tbl: 'N', pIsNewSP: _isDB2NewSP, pListView: _itemListView, pTableName: _tableName);
                 }
             }
 
@@ -708,7 +734,7 @@ namespace SPTest {
             run_case_obo.IsEnabled = true;
         }
 
-        private async Task<bool> Run_OBO(string dbname, string test_case = "", char tbl = 'C', bool pIsNewSP = false, object pListView = null, string pTableName = "") {
+        private async Task<bool> Run_OBO(string dbname, string pConnectionString = "", string test_case = "", char tbl = 'C', bool pIsNewSP = false, object pListView = null, string pTableName = "") {
             try {
                 int _cnt = 0;
                 int _idx = 0;
@@ -739,6 +765,7 @@ namespace SPTest {
                     _GetUnitTestModel.Add(_item);
                     UpdateDataDict[pTableName].Add(_item);
                 });
+                con.ConnectionString = pConnectionString;
                 con.Open();
 
                 _cnt = _GetUnitTestModel.Count;
