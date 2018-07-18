@@ -1818,7 +1818,58 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
+        public List<GetKPITeamTargetLstResult> GetKPITeamTargetLst(GetKPITeamTargetLstRt pRt, ref string pMsg) {
+            List<GetKPITeamTargetLstResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetKPITeamTargetLst(pRt.pYearMth, pRt.pDeptRID, pRt.bPageNum, pRt.bPageSize).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetKPITeamTargetLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
+        public List<GetKPITeamTargetDtlResult> GetKPITeamTargetDtl(GetKPITeamTargetLstRt pRt, ref string pMsg) {
+            List<GetKPITeamTargetDtlResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetKPITeamTargetDtl(pRt.pYearMth, pRt.pDeptRID).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetKPITeamTargetDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetKPITeamTargetResult> SetKPITeamTarget(SetKPITeamTargetRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetKPITeamTargetResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement _pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetKPITeamTargetDtlResult>(pRt.pData).InnerXml;
+                    _pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetKPITeamTarget(_pXML, pRt.bMainCompNo, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetKPITeamTarget", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
 
 

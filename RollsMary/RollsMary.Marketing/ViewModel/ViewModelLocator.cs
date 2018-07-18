@@ -44,6 +44,8 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<KPICommSetLstViewModel>();
                 SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
                 SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
+                SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
+                SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -73,6 +75,8 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<KPICommSetLstViewModel>();
                 SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
                 SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
+                SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
+                SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
             }
 
         }
@@ -272,6 +276,20 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static KPITeamTargetSettingDtlViewModel KPITeamTargetSettingDtlView(string pKey) {
+            string _key = Func.Get_RealKey<KPITeamTargetSettingDtlViewModel>(pKey);
+            KPITeamTargetSettingDtlViewModel _vm = ServiceLocator.Current.GetInstance<KPITeamTargetSettingDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static KPITeamTargetSettingViewModel KPITeamTargetSettingView(string pKey) {
+            string _key = Func.Get_RealKey<KPITeamTargetSettingViewModel>(pKey);
+            KPITeamTargetSettingViewModel _vm = ServiceLocator.Current.GetInstance<KPITeamTargetSettingViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -303,6 +321,8 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<KPICommSetLstViewModel>();
             SimpleIoc.Default.Unregister<KPICommSetDtlViewModel>();
             SimpleIoc.Default.Unregister<KPIRoleCommissionSettingViewModel>();
+            SimpleIoc.Default.Unregister<KPITeamTargetSettingViewModel>();
+            SimpleIoc.Default.Unregister<KPITeamTargetSettingDtlViewModel>();
         }
     }
 }

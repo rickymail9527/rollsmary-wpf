@@ -1292,7 +1292,7 @@ namespace RollsMary.Marketing.Service {
             SetKPICommSetRp _rtn = new SetKPICommSetRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn =  _client.SetKPICommSet(pRt);
+                    _rtn = _client.SetKPICommSet(pRt);
 
                 } catch (Exception ex) {
                     throw ex;
@@ -1325,7 +1325,43 @@ namespace RollsMary.Marketing.Service {
             return _rtn;
         }
 
+        public async Task<GetKPITeamTargetLstRp> GetKPITeamTargetLstAsync(GetKPITeamTargetLstRt pRt) {
+            GetKPITeamTargetLstRp _rp = new GetKPITeamTargetLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetKPITeamTargetLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
 
+        public async Task<GetKPITeamTargetDtlRp> GetKPITeamTargetDtlAsync(GetKPITeamTargetLstRt pRt) {
+            GetKPITeamTargetDtlRp _rp = new GetKPITeamTargetDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetKPITeamTargetDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+
+
+        public async Task<SetKPITeamTargetRp> SetKPITeamTargetAsync(SetKPITeamTargetRt pRt) {
+            SetKPITeamTargetRp _rp = new SetKPITeamTargetRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.SetKPITeamTargetAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
 
     }
 }

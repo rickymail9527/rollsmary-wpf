@@ -28220,5 +28220,12 @@
    <data name="typeKPIROLECOMMSET_Core" xml:space="preserve">
     <value>職級佣金佔成設定</value>
   </data>
+  <data name="typeKPIRETURNMCOMMISSIONSETTING_Core" xml:space="preserve">
+      <value>KPI回M佣金設定</value>
+    </data>
+  <data name="typeKPITEAMTARGETLST_Core" xml:space="preserve">
+      <value>KPI職級佣金佔成設定</value>
+    </data>
+
 
 </root>

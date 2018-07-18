@@ -522,6 +522,13 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetKPIRoleCommSet")]
         SetKPIRoleCommSetRp SetKPIRoleCommSet(SetKPIRoleCommSetRt pRt);
 
+        [WebInvoke(Method = "POST", UriTemplate = "/GetKPITeamTargetLst")]
+        GetKPITeamTargetLstRp GetKPITeamTargetLst(GetKPITeamTargetLstRt pRt);
 
+        [WebInvoke(Method = "POST", UriTemplate = "/GetKPITeamTargetDtl")]
+        GetKPITeamTargetDtlRp GetKPITeamTargetDtl(GetKPITeamTargetLstRt pRt);
+
+        [WebInvoke(Method = "POST", UriTemplate = "/SetKPITeamTarget")]
+        SetKPITeamTargetRp SetKPITeamTarget(SetKPITeamTargetRt pRt);
     }
 }

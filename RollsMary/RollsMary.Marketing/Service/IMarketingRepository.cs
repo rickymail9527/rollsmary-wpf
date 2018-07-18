@@ -133,7 +133,10 @@ namespace RollsMary.Marketing.Service {
         Task<GetKPIRoleCommSetRp> GetKPIRoleCommSetAsync(GetKPIRoleCommSetRt pRt);
         SetKPIRoleCommSetRp SetKPIRoleCommSet(SetKPIRoleCommSetRt pRt);
 
+        Task<GetKPITeamTargetLstRp> GetKPITeamTargetLstAsync(GetKPITeamTargetLstRt pRt);
+        Task<GetKPITeamTargetDtlRp> GetKPITeamTargetDtlAsync(GetKPITeamTargetLstRt pRt);
 
+        Task<SetKPITeamTargetRp> SetKPITeamTargetAsync(SetKPITeamTargetRt pRt);
 
     }
 }

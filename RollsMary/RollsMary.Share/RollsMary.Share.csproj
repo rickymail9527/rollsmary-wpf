@@ -668,6 +668,7 @@
     <Compile Include="Helper\Converters\LogDescConverter.cs" />
     <Compile Include="Helper\Converters\MultiBooleanConverter.cs" />
     <Compile Include="Helper\Converters\OptionConverter.cs" />
+    <Compile Include="Helper\Converters\PercentConvertor.cs" />
     <Compile Include="Helper\Converters\PhotoExpiryVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\ScheduleConverter.cs" />
     <Compile Include="Helper\Converters\SmallerGreenElseRedConverter.cs" />
