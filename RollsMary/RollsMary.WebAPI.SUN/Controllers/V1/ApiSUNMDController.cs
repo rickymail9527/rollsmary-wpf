@@ -1634,35 +1634,38 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     List<SUNMD_GetCurActiveRollTranV2_RollingKeyDtlResult> _lst_RollKey = Task4.Result;
 
                     foreach (var item in _lst) {
-                        _Model.Add(new GetCurActiveRollTranDataModelV2 {
-                            wAgentCodeIn = item.wAgentCodeIn,
-                            wAgentCodeDisplay = item.wAgentCode_Display,
-                            wAgentCName = item.wAgentCName,
-                            wAgentLevel = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == item.wAgentLevel.ToString()).Select(x => x.Title).FirstOrDefault(),
-                            wagentLevelBgColor = item.wAgentLevelBgColor,
-                            wAgentLevelFontColor = item.wAgentLevelTxtColor,
-                            wAgentType = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.Title).FirstOrDefault(),
-                            wAgentTypeBgColor = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.wDescr).FirstOrDefault(),
-                            wAgentTypeFontColor = "#ffffff",
-                            wCompCName = item.wCompCName,
-                            wCompNo = item.wCompNo ?? 0,
-                            wCurrCode = item.wCurrCode,
-                            wHasFollowRecord = Convert.ToChar(item.wHasFollowRecord),
-                            wHasOnsiteRecord = Convert.ToChar(item.wHasOnsiteRecord),
-                            wInDateTime = item.wInDateTime.Value,
-                            wNickName = item.wNickName,
-                            wOutDateTime = item.wOutDateTime,
-                            wRolling = item.wTotalRolling ?? 0,
-                            wRollingKey = item.wRollingKey ?? 0,
-                            wTranNo = item.wTranNo,
-                            wWinLoss = item.wWinLoss ?? 0,
-                            wAgentIdLst = GetAcriveRollTranModel_Agent(_lst_Label, item.wAgentCodeIn),
-                            wRollingKeyLst = GetAcriveRollTranModel_KeyDtl(_lst_RollKey, item.wAgentCodeIn, item.wTranNo),
-                            wLocationLst = GetAcriveRollTranModel_Location(_lst_Loc, item.wAgentCodeIn, item.wTranNo),
+                        List<GetCurActiveRollTranDataModelV2_Location> _LocList = GetAcriveRollTranModel_Location(_lst_Loc, item.wAgentCodeIn, item.wTranNo);
+
+                        if (_LocList.Count > 0) {
+                            _Model.Add(new GetCurActiveRollTranDataModelV2 {
+                                wAgentCodeIn = item.wAgentCodeIn,
+                                wAgentCodeDisplay = item.wAgentCode_Display,
+                                wAgentCName = item.wAgentCName,
+                                wAgentLevel = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == item.wAgentLevel.ToString()).Select(x => x.Title).FirstOrDefault(),
+                                wagentLevelBgColor = item.wAgentLevelBgColor,
+                                wAgentLevelFontColor = item.wAgentLevelTxtColor,
+                                wAgentType = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.Title).FirstOrDefault(),
+                                wAgentTypeBgColor = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.wDescr).FirstOrDefault(),
+                                wAgentTypeFontColor = "#ffffff",
+                                wCompCName = item.wCompCName,
+                                wCompNo = item.wCompNo ?? 0,
+                                wCurrCode = item.wCurrCode,
+                                wHasFollowRecord = Convert.ToChar(item.wHasFollowRecord),
+                                wHasOnsiteRecord = Convert.ToChar(item.wHasOnsiteRecord),
+                                wInDateTime = item.wInDateTime.Value,
+                                wNickName = item.wNickName,
+                                wOutDateTime = item.wOutDateTime,
+                                wRolling = item.wTotalRolling ?? 0,
+                                wRollingKey = item.wRollingKey ?? 0,
+                                wTranNo = item.wTranNo,
+                                wWinLoss = item.wWinLoss ?? 0,
+                                wAgentIdLst = GetAcriveRollTranModel_Agent(_lst_Label, item.wAgentCodeIn),
+                                wRollingKeyLst = GetAcriveRollTranModel_KeyDtl(_lst_RollKey, item.wAgentCodeIn, item.wTranNo),
+                                wLocationLst = _LocList
 
 
-                        });
-
+                            });
+                        }
                     }
 
                     _rp.wLst = _Model;
