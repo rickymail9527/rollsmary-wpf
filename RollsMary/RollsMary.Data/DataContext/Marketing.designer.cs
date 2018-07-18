@@ -805,6 +805,29 @@ namespace RollsMary.Data.DataContext.MarketingContext
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SetKPIRoleCommSetResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetKPITeamTarget")]
+		public ISingleResult<SetKPITeamTargetResult> SetKPITeamTarget([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pMainCompNo, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<SetKPITeamTargetResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetKPITeamTargetDtl")]
+		public ISingleResult<GetKPITeamTargetDtlResult> GetKPITeamTargetDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pDeptRID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pDeptRID);
+			return ((ISingleResult<GetKPITeamTargetDtlResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetKPITeamTargetLst")]
+		public ISingleResult<GetKPITeamTargetLstResult> GetKPITeamTargetLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pDeptRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pDeptRID, pPageNum, pPageSize);
+			return ((ISingleResult<GetKPITeamTargetLstResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetAgent_MDMonthlyReportResult
@@ -25014,6 +25037,372 @@ namespace RollsMary.Data.DataContext.MarketingContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetKPITeamTargetResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetKPITeamTargetResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetKPITeamTargetDtlResult
+	{
+		
+		private long _RowID;
+		
+		private System.DateTime _wCurDateTime;
+		
+		private long _wDeptRid;
+		
+		private long _wTeamRid;
+		
+		private string _wYearMth;
+		
+		private string _wType;
+		
+		private decimal _wTarget;
+		
+		private int _wPoint;
+		
+		private char _wStatus;
+		
+		private long _wUpdBy;
+		
+		private System.DateTime _wUpdDt;
+		
+		private string _wKPIType;
+		
+		public GetKPITeamTargetDtlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCurDateTime
+		{
+			get
+			{
+				return this._wCurDateTime;
+			}
+			set
+			{
+				if ((this._wCurDateTime != value))
+				{
+					this._wCurDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptRid", DbType="BigInt NOT NULL")]
+		public long wDeptRid
+		{
+			get
+			{
+				return this._wDeptRid;
+			}
+			set
+			{
+				if ((this._wDeptRid != value))
+				{
+					this._wDeptRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamRid", DbType="BigInt NOT NULL")]
+		public long wTeamRid
+		{
+			get
+			{
+				return this._wTeamRid;
+			}
+			set
+			{
+				if ((this._wTeamRid != value))
+				{
+					this._wTeamRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTarget", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wTarget
+		{
+			get
+			{
+				return this._wTarget;
+			}
+			set
+			{
+				if ((this._wTarget != value))
+				{
+					this._wTarget = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPoint", DbType="Int NOT NULL")]
+		public int wPoint
+		{
+			get
+			{
+				return this._wPoint;
+			}
+			set
+			{
+				if ((this._wPoint != value))
+				{
+					this._wPoint = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wKPIType", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wKPIType
+		{
+			get
+			{
+				return this._wKPIType;
+			}
+			set
+			{
+				if ((this._wKPIType != value))
+				{
+					this._wKPIType = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetKPITeamTargetLstResult
+	{
+		
+		private long _wDeptRid;
+		
+		private string _wDeptCName;
+		
+		private string _wYearMth;
+		
+		private string _wUpdtName;
+		
+		private System.DateTime _wUpdDt;
+		
+		private System.Nullable<int> _wRecordCount;
+		
+		public GetKPITeamTargetLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptRid", DbType="BigInt NOT NULL")]
+		public long wDeptRid
+		{
+			get
+			{
+				return this._wDeptRid;
+			}
+			set
+			{
+				if ((this._wDeptRid != value))
+				{
+					this._wDeptRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptCName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wDeptCName
+		{
+			get
+			{
+				return this._wDeptCName;
+			}
+			set
+			{
+				if ((this._wDeptCName != value))
+				{
+					this._wDeptCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdtName", DbType="NVarChar(30)")]
+		public string wUpdtName
+		{
+			get
+			{
+				return this._wUpdtName;
+			}
+			set
+			{
+				if ((this._wUpdtName != value))
+				{
+					this._wUpdtName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
+		public System.Nullable<int> wRecordCount
+		{
+			get
+			{
+				return this._wRecordCount;
+			}
+			set
+			{
+				if ((this._wRecordCount != value))
+				{
+					this._wRecordCount = value;
 				}
 			}
 		}

@@ -61470,11 +61470,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to KPI回M佣金設定.
+        /// </summary>
+        public static string typeKPIRETURNMCOMMISSIONSETTING_Core {
+            get {
+                return ResourceManager.GetString("typeKPIRETURNMCOMMISSIONSETTING_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to KPI 職級佣金佔成設定.
         /// </summary>
         public static string typeKPIROLECOMMSET_Core {
             get {
                 return ResourceManager.GetString("typeKPIROLECOMMSET_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to KPI職級佣金佔成設定.
+        /// </summary>
+        public static string typeKPITEAMTARGETLST_Core {
+            get {
+                return ResourceManager.GetString("typeKPITEAMTARGETLST_Core", resourceCulture);
             }
         }
         
