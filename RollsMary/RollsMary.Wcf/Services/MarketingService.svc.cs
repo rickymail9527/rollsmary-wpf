@@ -1542,6 +1542,39 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetKPIReturnMCommSetRp GetKPIReturnMCommSet(GetKPIReturnMCommSetRt pRt) {
+            GetKPIReturnMCommSetRp _rp = new GetKPIReturnMCommSetRp();
+
+            string _msg = String.Empty;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetKPIReturnMCommSet(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetKPIReturnMCommSetRp SetKPIReturnMCommSet(SetKPIReturnMCommSetRt pRt) {
+            SetKPIReturnMCommSetRp _rp = new SetKPIReturnMCommSetRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _info.SetKPIReturnMCommSet(pRt, ref _errCode, ref _msg);
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+            }
+
+            return _rp;
+        }
+
 
     }
 }

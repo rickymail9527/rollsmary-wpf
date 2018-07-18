@@ -28055,7 +28055,7 @@
     <value>未送出</value>
   </data>
   <data name="txtAvgRollingOfThreeMonthTitle" xml:space="preserve">
-    <value>近3個月平均（萬）</value>
+    <value>近3個月平均</value>
   </data>
   <data name="txtNoReturnTitle" xml:space="preserve">
     <value>欠M</value>
@@ -28114,6 +28114,15 @@
   <data name="txtCSAmt" xml:space="preserve">
     <value>存卡總提出</value>
   </data>
+  <data name="typeCRMDASH_DEFAULTEXPANDBAR_Core" xml:space="preserve">
+    <value>預設收起曲尺</value>
+  </data>
+  <data name="typeAGENT_FOLLOW_ECOMMUNICATION_Core" xml:space="preserve">
+    <value>數碼通訊(跟進人)</value>
+  </data>
+  <data name="global_txtIsSystemProcess" xml:space="preserve">
+    <value>系統操作</value>
+  </data>
   <data name="wCRAmt" xml:space="preserve">
     <value>存卡總存入</value>
   </data>
@@ -28159,6 +28168,9 @@
   <data name="wTtlChip" xml:space="preserve">
     <value>存卡月結的總額度</value>
   </data>
+  <data name="txtArchiveChart" xml:space="preserve">
+    <value>業績圖表</value>
+  </data>
   <data name="msg_saveCompanyGPSRecordFirst" xml:space="preserve">
     <value>請先保存修改的記錄</value>
   </data>
@@ -28167,5 +28179,20 @@
   </data>
   <data name="global_msgCompanyGPSRecordExist" xml:space="preserve">
     <value>該場館已存在相同坐標記錄</value>
+  </data>
+  <data name="typeCHIPTRAN_B_LST_DICJ_Core" xml:space="preserve">
+    <value>存卡管理</value>
+  </data>
+  <data name="typeCHIPTRAN_I_LST_DICJ_Core" xml:space="preserve">
+    <value>存單管理</value>
+  </data>
+  <data name="typeSETTLETRANCOMPLEXLST_DICJ_Core" xml:space="preserve">
+    <value>綜合出糧管理</value>
+  </data>
+  <data name="typeAGENT_SUMMARY_DICJ_Core" xml:space="preserve">
+    <value>DICJ</value>
+  </data>
+  <data name="txtDICJ" xml:space="preserve">
+    <value>(DICJ)</value>
   </data>
 </root>

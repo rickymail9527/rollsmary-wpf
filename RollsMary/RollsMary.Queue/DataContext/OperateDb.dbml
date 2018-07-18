@@ -33,4 +33,9 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
+  <Function Name="spa.ReadyTo_OpsTotalWinLossRollingByDateSMS" Method="ReadyTo_OpsTotalWinLossRollingByDateSMS">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pIsBeginSMS" Type="System.String" DbType="VarChar(1)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
 </Database>

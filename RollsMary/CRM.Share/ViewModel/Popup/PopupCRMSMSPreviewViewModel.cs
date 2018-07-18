@@ -250,14 +250,16 @@ namespace CRM.Share.ViewModel.Popup {
                     SMSHistoryData = new ObservableCollection<GetSMSHistoryResult>(_lst.OrderByDescending(q => q.wSendDateTime));
                 }
 
-                GetSMSAdditionalExpensesBookingRp _smsAdditionalExpenses = __repository.GetSMSAdditionalExpensesBooking(new GetSMSAdditionalExpensesBookingRt() {
-                    pBookingRid = ParamIn.bRowID,
-                    pGuid = null,
-                    bLangCd = "zh-tw",
-                    bIp = LoginInfo.wCurrentIp
-                });
-                if (_smsAdditionalExpenses != null && _smsAdditionalExpenses.wLst.Count() > 0) {
-                    IsExtraNumberVisible = _smsAdditionalExpenses.wLst[0].wExpenseTypeCode == "000" ? Visibility.Collapsed : Visibility.Visible;
+                if (ParamIn?.bRefNo != null && ParamIn.bRefNo.Contains("SMS_CRM_ADDITIONALEXPENSES")) {
+                    GetSMSAdditionalExpensesBookingRp _smsAdditionalExpenses = __repository.GetSMSAdditionalExpensesBooking(new GetSMSAdditionalExpensesBookingRt() {
+                        pBookingRid = ParamIn.bRowID,
+                        pGuid = null,
+                        bLangCd = "zh-tw",
+                        bIp = LoginInfo.wCurrentIp
+                    });
+                    if (_smsAdditionalExpenses != null && _smsAdditionalExpenses.wLst.Count() > 0) {
+                        IsExtraNumberVisible = _smsAdditionalExpenses.wLst[0].wExpenseTypeCode == "000" ? Visibility.Collapsed : Visibility.Visible;
+                    }
                 }
 
                 // Default Language
