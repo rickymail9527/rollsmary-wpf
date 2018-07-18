@@ -2371,10 +2371,12 @@ namespace RollsMary.Rolling.ViewModel {
             int _SeqNo = 0;
 
             if (CardListData.Count > 0) {
-                if (CardListData.Where(x => x.wCardCode == "").Any()) {
+                /*Disabled. Should allow blank card code
+                if (CardListData.Where(x => x.wCardCode == "" && x.wIsKeyType == false).Any()) {
                     ShowMessage(DialogType.Warning, Lang.msgFillCardNo);
                     return;
                 }
+                */
                 _SeqNo = CardListData.Max(x => x.wSeqNo) + 1;
             }
 
@@ -2393,10 +2395,13 @@ namespace RollsMary.Rolling.ViewModel {
                 });
             }
 
+
+
             GetCardCodeV2Rt _rt = new GetCardCodeV2Rt {
                 pAgentCodeIn = UcAgentVM.wAgentCodeIn,
                 pCompNo = LoginInfo.wCompNo,
                 pCardCodeXML = _cardLst.ToArray(),
+                pType = UcCompanyCurrVM.wCurrCode == "CNY" ? "APLAY_CNY" : UcCompanyCurrVM.wCurrCode
             };
 
             GetCardCodeV2Rp _a = await _repository.GetCardCodeV2Async(_rt);
