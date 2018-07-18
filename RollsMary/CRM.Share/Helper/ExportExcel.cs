@@ -14,7 +14,8 @@ namespace CRM.Share.Helper {
 
         public void ExportToExcel(string TemplatePath, Dictionary<string, string> pDataItems, bool pIsGrid, Int16 pFromColumn, Int16 pRowNumber, DataTable PDataTable, string pFileName) {
             try {
-                SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+                //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
+                SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
 
                 ExcelFile ef = ExcelFile.Load(TemplatePath);
                 ExcelWorksheet ws = ef.Worksheets[0];

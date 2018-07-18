@@ -114,6 +114,8 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetUsrFilterRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetSpecifyDinnerRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetSpecifyDinnerRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(System.Windows.Visibility))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgent_MDMonthlyReportResult[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgent_MDMonthlyReportResult))]
@@ -289,6 +291,9 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetUsrFilterResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetSpecifyDinnerResult[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetSpecifyDinnerResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.BaseListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.BaseRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GenAccessTokenRp))]
@@ -358,6 +363,8 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetUsrFilterRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetSpecifyDinnerRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetSpecifyDinnerRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRt))]
     public partial class GetAgent_MDMonthlyReportRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -2395,6 +2402,46 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public RollsMary.Marketing.MarketingService.GetSpecifyDinnerResult wResult {
+            get {
+                return this.wResultField;
+            }
+            set {
+                this.wResultField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetKPIReturnMCommSetRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Marketing")]
+    [System.SerializableAttribute()]
+    public partial class GetKPIReturnMCommSetRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetKPIReturnMCommSetRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Marketing")]
+    [System.SerializableAttribute()]
+    public partial class SetKPIReturnMCommSetRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetResult wResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetResult wResult {
             get {
                 return this.wResultField;
             }
@@ -25476,6 +25523,290 @@ namespace RollsMary.Marketing.MarketingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetKPIReturnMCommSetResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.MarketingConte" +
+        "xt")]
+    [System.SerializableAttribute()]
+    public partial class GetKPIReturnMCommSetResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Windows.Visibility DeleteVisibilityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string YearMth_MonthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string YearMth_YearField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wCommRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGroupIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRoleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdByCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wYearMthField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Windows.Visibility DeleteVisibility {
+            get {
+                return this.DeleteVisibilityField;
+            }
+            set {
+                if ((this.DeleteVisibilityField.Equals(value) != true)) {
+                    this.DeleteVisibilityField = value;
+                    this.RaisePropertyChanged("DeleteVisibility");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string YearMth_Month {
+            get {
+                return this.YearMth_MonthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.YearMth_MonthField, value) != true)) {
+                    this.YearMth_MonthField = value;
+                    this.RaisePropertyChanged("YearMth_Month");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string YearMth_Year {
+            get {
+                return this.YearMth_YearField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.YearMth_YearField, value) != true)) {
+                    this.YearMth_YearField = value;
+                    this.RaisePropertyChanged("YearMth_Year");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wCommRate {
+            get {
+                return this.wCommRateField;
+            }
+            set {
+                if ((this.wCommRateField.Equals(value) != true)) {
+                    this.wCommRateField = value;
+                    this.RaisePropertyChanged("wCommRate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGroupID {
+            get {
+                return this.wGroupIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGroupIDField, value) != true)) {
+                    this.wGroupIDField = value;
+                    this.RaisePropertyChanged("wGroupID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRole {
+            get {
+                return this.wRoleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRoleField, value) != true)) {
+                    this.wRoleField = value;
+                    this.RaisePropertyChanged("wRole");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpdByCName {
+            get {
+                return this.wUpdByCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpdByCNameField, value) != true)) {
+                    this.wUpdByCNameField = value;
+                    this.RaisePropertyChanged("wUpdByCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wYearMth {
+            get {
+                return this.wYearMthField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wYearMthField, value) != true)) {
+                    this.wYearMthField = value;
+                    this.RaisePropertyChanged("wYearMth");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetKPIReturnMCommSetResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.MarketingConte" +
+        "xt")]
+    [System.SerializableAttribute()]
+    public partial class SetKPIReturnMCommSetResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GenAccessTokenRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
     [System.SerializableAttribute()]
     public partial class GenAccessTokenRp : RollsMary.Base.BaseService.BaseRp {
@@ -25758,6 +26089,8 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetUsrFilterRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetSpecifyDinnerRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetSpecifyDinnerRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(System.Windows.Visibility))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgent_MDMonthlyReportResult[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgent_MDMonthlyReportResult))]
@@ -25933,6 +26266,9 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetUsrFilterResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetSpecifyDinnerResult[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetSpecifyDinnerResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.BaseListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.BaseRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GenAccessTokenRp))]
@@ -26002,6 +26338,8 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetUsrFilterRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetSpecifyDinnerRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetSpecifyDinnerRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRt))]
     public partial class GetTeamTarget_MDMonthlyReportRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -26160,6 +26498,8 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetUsrFilterRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetSpecifyDinnerRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetSpecifyDinnerRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(System.Windows.Visibility))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgent_MDMonthlyReportResult[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetAgent_MDMonthlyReportResult))]
@@ -26335,6 +26675,9 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetUsrFilterResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetSpecifyDinnerResult[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetSpecifyDinnerResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.BaseListRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Base.BaseService.BaseRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GenAccessTokenRp))]
@@ -26404,6 +26747,8 @@ namespace RollsMary.Marketing.MarketingService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetUsrFilterRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetSpecifyDinnerRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetSpecifyDinnerRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRt))]
     public partial class GetTeamRolling_MDMonthlyReportRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -29256,6 +29601,84 @@ namespace RollsMary.Marketing.MarketingService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetKPIReturnMCommSetRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marketing")]
+    [System.SerializableAttribute()]
+    public partial class GetKPIReturnMCommSetRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRoleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pYearMthField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRole {
+            get {
+                return this.pRoleField;
+            }
+            set {
+                this.pRoleField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pYearMth {
+            get {
+                return this.pYearMthField;
+            }
+            set {
+                this.pYearMthField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetKPIReturnMCommSetRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marketing")]
+    [System.SerializableAttribute()]
+    public partial class SetKPIReturnMCommSetRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetResult[] pDataField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetResult[] pData {
+            get {
+                return this.pDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDataField, value) != true)) {
+                    this.pDataField = value;
+                    this.RaisePropertyChanged("pData");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="MarketingService.IMarketingService")]
     public interface IMarketingService {
@@ -29901,6 +30324,18 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/SetSpecifyDinner", ReplyAction="http://tempuri.org/IMarketingService/SetSpecifyDinnerResponse")]
         System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.SetSpecifyDinnerRp> SetSpecifyDinnerAsync(RollsMary.Marketing.MarketingService.SetSpecifyDinnerRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetKPIReturnMCommSet", ReplyAction="http://tempuri.org/IMarketingService/GetKPIReturnMCommSetResponse")]
+        RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRp GetKPIReturnMCommSet(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/GetKPIReturnMCommSet", ReplyAction="http://tempuri.org/IMarketingService/GetKPIReturnMCommSetResponse")]
+        System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRp> GetKPIReturnMCommSetAsync(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/SetKPIReturnMCommSet", ReplyAction="http://tempuri.org/IMarketingService/SetKPIReturnMCommSetResponse")]
+        RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRp SetKPIReturnMCommSet(RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarketingService/SetKPIReturnMCommSet", ReplyAction="http://tempuri.org/IMarketingService/SetKPIReturnMCommSetResponse")]
+        System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRp> SetKPIReturnMCommSetAsync(RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -30704,6 +31139,22 @@ namespace RollsMary.Marketing.MarketingService {
         
         public System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.SetSpecifyDinnerRp> SetSpecifyDinnerAsync(RollsMary.Marketing.MarketingService.SetSpecifyDinnerRt pRt) {
             return base.Channel.SetSpecifyDinnerAsync(pRt);
+        }
+        
+        public RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRp GetKPIReturnMCommSet(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRt pRt) {
+            return base.Channel.GetKPIReturnMCommSet(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRp> GetKPIReturnMCommSetAsync(RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRt pRt) {
+            return base.Channel.GetKPIReturnMCommSetAsync(pRt);
+        }
+        
+        public RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRp SetKPIReturnMCommSet(RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRt pRt) {
+            return base.Channel.SetKPIReturnMCommSet(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRp> SetKPIReturnMCommSetAsync(RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRt pRt) {
+            return base.Channel.SetKPIReturnMCommSetAsync(pRt);
         }
     }
 }

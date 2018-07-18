@@ -265,6 +265,8 @@ namespace RollsMary.Master.ViewModel {
 
                 __webBrowser?.InvokeScript("clearAllCoverage", new object[] { });
 
+                __webBrowser?.InvokeScript("goToFirstZoom", new object[] { arr[0, 1], arr[0, 2] });
+
                 for (int i = 0; i < arr.Length / 4; i++) {
                     __webBrowser?.InvokeScript("showCircleForServiceCounter", new object[] { arr[i, 0], arr[i, 1], arr[i, 2], arr[i, 3] });
                 }
@@ -442,7 +444,10 @@ namespace RollsMary.Master.ViewModel {
                     IsButtonVisible = true,
                     wCompanyRid = pRecord.wCompanyRid,
                     wCompanyName = pRecord.wCompanyName,
-                    wStatus = 'A'
+                    wStatus = 'A',
+                    wLongitude = (decimal)113.5609,
+                    wLatitude = (decimal)22.1910,
+                    wRadius = (decimal)500.0000
                 };
 
                 var _exitRecord = this.CompanyGPSLstData.FirstOrDefault(obj => obj.wCompanyRid == pRecord.wCompanyRid && obj.RowID == null);
@@ -450,6 +455,9 @@ namespace RollsMary.Master.ViewModel {
                     this.pRecord = pRecord;
                     _exitRecord.IsEdit = true;
                     _exitRecord.IsButtonVisible = true;
+                    _exitRecord.wLongitude = (decimal)113.5609;
+                    _exitRecord.wLatitude = (decimal)22.1910;
+                    _exitRecord.wRadius = (decimal)500.0000;
 
                 } else {
                     this.pRecord = _record;
@@ -460,7 +468,7 @@ namespace RollsMary.Master.ViewModel {
         }
 
         public void EditRecord(GetCompanyGPSLstResult pRecord) {
-            if (CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true) != null) {
+            if (CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true && obj.RowID != pRecord.RowID) != null) {
                 ShowMessage(DialogType.Caution, Lang.msg_saveCompanyGPSRecordFirst);
                 return;
             }
@@ -471,6 +479,16 @@ namespace RollsMary.Master.ViewModel {
                 CompanyGPSLstData?.Foreach(obj => obj.IsSelectedServiceCounter = false);
                 pRecord.IsEdit = true;
                 __webBrowser?.InvokeScript("changeCircle", new object[] { result.wName, result.wLongitude, result.wLatitude, result.wRadius });
+            }
+        }
+        public void RadiusChanged(string pRadius) {
+            if (string.IsNullOrWhiteSpace(pRadius)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.typeCOMPANYGPS_Core, " " + Lang.wRadius)));
+                return;
+            }
+            GetCompanyGPSLstResult _record = CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true);
+            if (_record != null) {
+                __webBrowser?.InvokeScript("changeCircle", new object[] { _record.wName, _record.wLongitude, _record.wLatitude, Convert.ToDecimal(pRadius) });
             }
         }
 
@@ -567,6 +585,7 @@ namespace RollsMary.Master.ViewModel {
                         arr[i, 3] = _result[i].wRadius.ToString();
                     }
 
+                    __webBrowser?.InvokeScript("goToFirstZoom", new object[] { arr[0, 1], arr[0, 2] });
 
                     for (int i = 0; i < arr.Length / 4; i++) {
                         __webBrowser?.InvokeScript("showCircleForServiceCounter", new object[] { arr[i, 0], arr[i, 1], arr[i, 2], arr[i, 3] });

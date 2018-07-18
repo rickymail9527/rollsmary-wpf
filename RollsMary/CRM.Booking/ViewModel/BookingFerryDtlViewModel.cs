@@ -3289,6 +3289,12 @@ namespace CRM.Booking.ViewModel {
                 } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser))) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wUser)));
                     return false;
+                } else if (string.IsNullOrWhiteSpace(URLTypeCd)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wURLType)));
+                    return false;
+                } else if ((URLTypeCd == "QRCODE" || URLTypeCd == "LETTER") && string.IsNullOrWhiteSpace(BookingFerryResult.wURLAddress)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wURLAddress)));
+                    return false;
                 }
 
                 if (UcTravelPackageVM.SelectedEventCode == null && !string.IsNullOrEmpty(UcTravelPackageVM.EventCodeText)) {

@@ -1224,7 +1224,7 @@ namespace RollsMary.VIP.VIPService {
         private long wBirthdayRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wBudgetAmtField;
+        private System.Nullable<decimal> wBudgetAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wBudgetCurrencyField;
@@ -1233,7 +1233,7 @@ namespace RollsMary.VIP.VIPService {
         private string wContactWayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wCostAmtField;
+        private System.Nullable<decimal> wCostAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCostCurrencyField;
@@ -1327,7 +1327,7 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wBudgetAmt {
+        public System.Nullable<decimal> wBudgetAmt {
             get {
                 return this.wBudgetAmtField;
             }
@@ -1366,7 +1366,7 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wCostAmt {
+        public System.Nullable<decimal> wCostAmt {
             get {
                 return this.wCostAmtField;
             }
@@ -1595,13 +1595,13 @@ namespace RollsMary.VIP.VIPService {
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wFollowDeptRidField;
+        private System.Nullable<long> wFollowDeptRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wFollowTeamRidField;
+        private System.Nullable<long> wFollowTeamRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wFollowUsrRidField;
+        private System.Nullable<long> wFollowUsrRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGiftStatusField;
@@ -1718,7 +1718,7 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wFollowDeptRid {
+        public System.Nullable<long> wFollowDeptRid {
             get {
                 return this.wFollowDeptRidField;
             }
@@ -1731,7 +1731,7 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wFollowTeamRid {
+        public System.Nullable<long> wFollowTeamRid {
             get {
                 return this.wFollowTeamRidField;
             }
@@ -1744,7 +1744,7 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wFollowUsrRid {
+        public System.Nullable<long> wFollowUsrRid {
             get {
                 return this.wFollowUsrRidField;
             }
@@ -2173,16 +2173,10 @@ namespace RollsMary.VIP.VIPService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime pBirthdayField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pCalendarTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLangCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pRegionField;
+        private string pXMLFilterField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -2191,32 +2185,6 @@ namespace RollsMary.VIP.VIPService {
             }
             set {
                 this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime pBirthday {
-            get {
-                return this.pBirthdayField;
-            }
-            set {
-                if ((this.pBirthdayField.Equals(value) != true)) {
-                    this.pBirthdayField = value;
-                    this.RaisePropertyChanged("pBirthday");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pCalendarType {
-            get {
-                return this.pCalendarTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pCalendarTypeField, value) != true)) {
-                    this.pCalendarTypeField = value;
-                    this.RaisePropertyChanged("pCalendarType");
-                }
             }
         }
         
@@ -2234,14 +2202,14 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pRegion {
+        public string pXMLFilter {
             get {
-                return this.pRegionField;
+                return this.pXMLFilterField;
             }
             set {
-                if ((object.ReferenceEquals(this.pRegionField, value) != true)) {
-                    this.pRegionField = value;
-                    this.RaisePropertyChanged("pRegion");
+                if ((object.ReferenceEquals(this.pXMLFilterField, value) != true)) {
+                    this.pXMLFilterField = value;
+                    this.RaisePropertyChanged("pXMLFilter");
                 }
             }
         }
@@ -3481,19 +3449,19 @@ namespace RollsMary.VIP.VIPService {
         private decimal wCreditAmtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wFollowDeptRidField;
+        private System.Nullable<long> wFollowDeptRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFollowTeamNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wFollowTeamRidField;
+        private System.Nullable<long> wFollowTeamRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFollowUsrNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wFollowUsrRidField;
+        private System.Nullable<long> wFollowUsrRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGiftStatusField;
@@ -3739,7 +3707,7 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wFollowDeptRid {
+        public System.Nullable<long> wFollowDeptRid {
             get {
                 return this.wFollowDeptRidField;
             }
@@ -3765,7 +3733,7 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wFollowTeamRid {
+        public System.Nullable<long> wFollowTeamRid {
             get {
                 return this.wFollowTeamRidField;
             }
@@ -3791,7 +3759,7 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wFollowUsrRid {
+        public System.Nullable<long> wFollowUsrRid {
             get {
                 return this.wFollowUsrRidField;
             }
@@ -4884,19 +4852,19 @@ namespace RollsMary.VIP.VIPService {
         private string wAgentNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wFollowDeptRidField;
+        private System.Nullable<long> wFollowDeptRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFollowTeamNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wFollowTeamRidField;
+        private System.Nullable<long> wFollowTeamRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFollowUsrNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wFollowUsrRidField;
+        private System.Nullable<long> wFollowUsrRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wGiftStatusField;
@@ -4986,7 +4954,7 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wFollowDeptRid {
+        public System.Nullable<long> wFollowDeptRid {
             get {
                 return this.wFollowDeptRidField;
             }
@@ -5012,7 +4980,7 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wFollowTeamRid {
+        public System.Nullable<long> wFollowTeamRid {
             get {
                 return this.wFollowTeamRidField;
             }
@@ -5038,7 +5006,7 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wFollowUsrRid {
+        public System.Nullable<long> wFollowUsrRid {
             get {
                 return this.wFollowUsrRidField;
             }

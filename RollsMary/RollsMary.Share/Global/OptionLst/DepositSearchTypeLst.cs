@@ -7,6 +7,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
     public class DepositSearchTypeLst {
         private static List<Option> __lst = new List<Option>();
+        private static List<Option> __lstDIJC = new List<Option>();
 
         static DepositSearchTypeLst() {
             __lst.Add(new Option() { Key = DepCondSearchType.I.ToString(), Title = Lang.global_txtChipTranTypeI });
@@ -19,8 +20,14 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = DepCondSearchType.O.ToString(), Title = Lang.txtOpCard });
             __lst.Add(new Option() { Key = DepCondSearchType.TB.ToString(), Title = Lang.txtCustChipTranTypeTB });
             __lst.Add(new Option() { Key = DepCondSearchType.G.ToString(), Title = Lang.txtGMCard });
+
+            __lstDIJC.Add(new Option() { Key = DepCondSearchType.I.ToString(), Title = Lang.global_txtChipTranTypeI });
+            __lstDIJC.Add(new Option() { Key = DepCondSearchType.B.ToString(), Title = Lang.txtChipTranTypeB });
+            __lstDIJC.Add(new Option() { Key = DepCondSearchType.F.ToString(), Title = Lang.txtFMSCard });
         }
 
         public static List<Option> Options { get { return __lst; } }
+
+        public static List<Option> OptionsDIJC { get { return __lstDIJC; } }
     }
 }

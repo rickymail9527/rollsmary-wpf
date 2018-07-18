@@ -22,7 +22,7 @@ namespace RollsMary.Data.Infos.Core {
         public string HealthCheck() {
             try {
                 if (AcsUtils.GetWebConfigValue("DisableIIS").ToUpper() == "Y") {
-                    return "FAILURE, UNDER MAINTENANCE";
+                    return "UNDER_MAINTENANCE";
                 }
 
                 using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
@@ -31,7 +31,7 @@ namespace RollsMary.Data.Infos.Core {
                 return "SUCCESS";
 
             } catch (System.Exception _ex) {
-                return "FAILURE, " + _ex.Message;
+                return "CANNOT_CONNECT_DB";
             }
         }
 

@@ -95,6 +95,14 @@ namespace RollsMary.Queue.DataContext
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((int)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.ReadyTo_OpsTotalWinLossRollingByDateSMS")]
+		public int ReadyTo_OpsTotalWinLossRollingByDateSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] ref string pIsBeginSMS)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pIsBeginSMS);
+			pIsBeginSMS = ((string)(result.GetParameterValue(1)));
+			return ((int)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetSMSOperateTableHisResult

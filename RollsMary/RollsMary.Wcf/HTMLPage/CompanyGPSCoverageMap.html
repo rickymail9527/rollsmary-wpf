@@ -56,12 +56,15 @@
     var inputlat = getParameterByName('lat');
     var inputradius = getParameterByName('radius');
     var circle;
+    var clickEnable = false;
+    var defaultradius = 500;
 
 
-    //map.addEventListener("click", function (e) {
-    //    SetCircle(e.point.lng, e.point.lat, 500);
-
-    //});
+    map.addEventListener("click", function (e) {
+        if (clickEnable) {
+            SetCircle(e.point.lng, e.point.lat, defaultradius);
+        }
+    });
 
     map.addEventListener("tilesloaded", function (e) {
 
@@ -76,7 +79,7 @@
 
 
         map.addOverlay(circle);
-        circle.enableEditing();
+        circle.disableEditing();
         circle.addEventListener('lineupdate', UpdateCircleInfo);
 
     }
@@ -105,7 +108,7 @@
             circle = new BMap.Circle(point, radius, { strokeColor: "#7379EA", strokeWeight: 2, fillColor: "#B5B7DD" }); //创建圆
 
             map.addOverlay(circle);
-            circle.enableEditing();
+            circle.disableEditing();
             circle.addEventListener('lineupdate', UpdateCircleInfo);
 
         }
@@ -114,7 +117,7 @@
             var newpoint = new BMap.Point(lng, lat);
             circle.setCenter(newpoint);
             circle.setRadius(radius);
-            circle.enableEditing();
+            //circle.enableEditing();
             circle.addEventListener('lineupdate', UpdateCircleInfo);
         }
 
@@ -148,11 +151,13 @@
     //按編輯的時候，提供给CS调用
     function changeCircle(name, lng, lat, radius) {
         clearAllCoverage();
-        circle = null;
-        if (SetCircle(lng, lat, radius)) {
-            map.centerAndZoom(new BMap.Point(lng, lat), map.getZoom());
-        }
+        var point = new BMap.Point(lng, lat)
+        circle = new BMap.Circle(point, radius, { strokeColor: "#7379EA", strokeWeight: 2, fillColor: "#B5B7DD" }); //创建圆
 
+        map.addOverlay(circle);
+
+        defaultradius = radius;
+        clickEnable = true;
     }
     //按某個場館的時候，循環畫圓
     function showCircleForServiceCounter(name, lng, lat, radius) {
@@ -172,7 +177,14 @@
         for (var i = 0; i < allOverlay.length; i++) {
             map.removeOverlay(allOverlay[i]);
         }
-        allOverlay.length = 0
+        allOverlay.length = 0;
+        defaultradius = 500;
+        clickEnable = false;
+    }
+
+    //地圖跳到指定範圍第一條記錄的地方
+    function goToFirstZoom(lng, lat) {
+        map.centerAndZoom(new BMap.Point(lng, lat), 15);
     }
 
 </script>
