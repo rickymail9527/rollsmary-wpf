@@ -179,7 +179,7 @@ namespace RollsMary.Data.Infos.VIP {
         public List<GetBirthdayGiftLstResult> GetBirthdayGiftLst(GetBirthdayGiftLstRt pRt, ref string pMsg) {
             var _lst = this.CRM_Invoke(_dc => _dc.GetBirthdayGiftLst(
                 pRt.pBirthdayRid,
-                pRt.pVIPPersonRid,
+                pRt.pBirthday,
                 pRt.pLangCd
             ), pRt, ref pMsg);
 

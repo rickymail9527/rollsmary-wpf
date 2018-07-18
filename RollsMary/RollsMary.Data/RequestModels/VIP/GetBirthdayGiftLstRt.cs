@@ -1,4 +1,5 @@
 ﻿using RollsMary.Share.Models;
+using System;
 using System.Runtime.Serialization;
 
 namespace RollsMary.Data.RequestModels.VIP {
@@ -8,7 +9,7 @@ namespace RollsMary.Data.RequestModels.VIP {
         public long pBirthdayRid { get; set; }
 
         [DataMember]
-        public long pVIPPersonRid { get; set; }
+        public DateTime pBirthday { get; set; }
 
         [DataMember]
         public string pLangCd { get; set; }

@@ -2262,9 +2262,9 @@ namespace RollsMary.Agent.ViewModel {
                     UcAgentLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
                     UcAgentCreditLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
 
-					UcAgentLabel_MDRecoverVM.wType = "AGENTSUMMARY_MD";
-                	UcAgentLabel_MDRecoverVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
-				
+                    UcAgentLabel_MDRecoverVM.wType = "AGENTSUMMARY_MD";
+                    UcAgentLabel_MDRecoverVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+
                     Load_AgentRemark();
                     PopUpAgentRemark(GetAgentSummaryRt.pAgentCodeIn);
 
@@ -3993,26 +3993,19 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnEditAgentExtCommand() {
-            CreatePopup(typeof(AgentExtView), "", new ModelBase() {
-                bRowID = AgentSummaryData.RowID,
-                bData = AgentSummaryData,
-                bFunctionCd = ViewModelCode.AGENTEXT,
-            }, true, ActionType.EDIT);
+            Check_ActionCodeProcess("VIEW", null, ViewModelCode.AGENTEXT);
         }
 
         //OP#17327 修改戶口記錄里的會籍部搬到查數易 20180320
         private void OnEditAgentExtMembershipCommand() {
-            CreatePopup(typeof(AgentExtMembershipView), "", new ModelBase() {
-                bRowID = AgentSummaryData.RowID,
-                bData = AgentSummaryData,
-                bFunctionCd = ViewModelCode.AGENTEXTMEMBERSHIPDTL,
-            }, true, ActionType.EDIT);
+            Check_ActionCodeProcess("VIEW", null, ViewModelCode.AGENTEXTMEMBERSHIPDTL);
         }
 
 
         private void OnEditAgentIDCommand() {
             CreatePopup(typeof(AgentIdentityLstView), "", new ModelBase() {
                 bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                bData = AgentSummaryData,
                 bFunctionCd = ViewModelCode.AGENTIDENTITYLST,
             }, true, ActionType.EDIT);
         }
@@ -4229,7 +4222,14 @@ namespace RollsMary.Agent.ViewModel {
             __Authorized = null;
 
             SearchStr = "查數易 - 數碼通訊";
-            Check_ActionCodeProcess("VIEW", new ModelBase { bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION, bType = "ShoweCommunication" }, ViewModelCode.AGENT_ECOMMUNICATION, _Authorized);
+
+            if (Check_RoleFunction("VIEW", ViewModelCode.AGENT_FOLLOW_ECOMMUNICATION) && AgentFollowDtlList.Any(x => x.wUsrRid.Equals(LoginInfo.wUserRid))) {
+                Check_ActionCodeProcess("VIEW", new ModelBase { bFunctionCd = ViewModelCode.AGENT_FOLLOW_ECOMMUNICATION, bType = "ShoweCommunication" }, ViewModelCode.AGENT_FOLLOW_ECOMMUNICATION, _Authorized);
+            } else {
+                Check_ActionCodeProcess("VIEW", new ModelBase { bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION, bType = "ShoweCommunication" }, ViewModelCode.AGENT_ECOMMUNICATION, _Authorized);
+            }
+
+
             SearchStr = "";
         }
 
@@ -4391,6 +4391,7 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.AGENT_ECOMMUNICATION:
+                case ViewModelCode.AGENT_FOLLOW_ECOMMUNICATION:
 
                     CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_eCommunicationView), "",
                         new ModelBase() {
@@ -4401,7 +4402,7 @@ namespace RollsMary.Agent.ViewModel {
                             bFunctionCd = ViewModelCode.AGENT_ECOMMUNICATION
 
                         },
-                       true, ActionType.EDIT);
+                            true, ActionType.EDIT);
 
                     break;
 
@@ -4416,6 +4417,22 @@ namespace RollsMary.Agent.ViewModel {
                            },
                           true, ActionType.EDIT);
 
+                    break;
+                case ViewModelCode.AGENTEXT:
+                    CreatePopup(typeof(AgentExtView), "", new ModelBase() {
+                        bRowID = AgentSummaryData.RowID,
+                        bData = AgentSummaryData,
+                        bFunctionCd = ViewModelCode.AGENTEXT,
+                    }, true, ActionType.EDIT);
+
+                    break;
+
+                case ViewModelCode.AGENTEXTMEMBERSHIPDTL:
+                    CreatePopup(typeof(AgentExtMembershipView), "", new ModelBase() {
+                        bRowID = AgentSummaryData.RowID,
+                        bData = AgentSummaryData,
+                        bFunctionCd = ViewModelCode.AGENTEXTMEMBERSHIPDTL,
+                    }, true, ActionType.EDIT);
                     break;
             }
         }

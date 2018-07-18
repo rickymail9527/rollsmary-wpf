@@ -331,7 +331,8 @@ namespace CRM.Marketing.ViewModel {
 
         #region Constructor
         static CorpEventDtlViewModel() {
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
         }
         #endregion
         public override void Set_ViewModel() {
