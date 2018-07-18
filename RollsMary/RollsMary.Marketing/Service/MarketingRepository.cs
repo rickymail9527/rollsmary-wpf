@@ -1262,20 +1262,6 @@ namespace RollsMary.Marketing.Service {
         }
 
 
-        public async Task<SetKPIReturnMCommSetRp> SetKPIReturnMCommSetAsync(SetKPIReturnMCommSetRt pRt) {
-            SetKPIReturnMCommSetRp _rtn = new SetKPIReturnMCommSetRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.SetKPIReturnMCommSetAsync(pRt);
-
-                } catch (Exception ex) {
-
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
         public async Task<GetKPICommSetRp> GetKPICommSetAsync(GetKPICommSetRt pRt) {
             GetKPICommSetRp _rp = new GetKPICommSetRp();
             using (var _client = CreateClient()) {
@@ -1313,17 +1299,6 @@ namespace RollsMary.Marketing.Service {
             return _rp;
         }
 
-        public SetKPIRoleCommSetRp SetKPIRoleCommSet(SetKPIRoleCommSetRt pRt) {
-            SetKPIRoleCommSetRp _rtn = new SetKPIRoleCommSetRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.SetKPIRoleCommSet(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
 
         public async Task<GetKPITeamTargetLstRp> GetKPITeamTargetLstAsync(GetKPITeamTargetLstRt pRt) {
             GetKPITeamTargetLstRp _rp = new GetKPITeamTargetLstRp();

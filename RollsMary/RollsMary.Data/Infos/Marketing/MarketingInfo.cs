@@ -1461,9 +1461,9 @@ namespace RollsMary.Data.Infos.Marketing {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
-                    foreach (GetReturnMCommSetResult data in pRt.pData) {
-                        data.wYearMth = data.YearMth_Year + data.YearMth_Month;
-                    }
+                    //foreach (GetReturnMCommSetResult data in pRt.pData) {
+                    //    data.wYearMth = data.YearMth_Year + data.YearMth_Month;
+                    //}
 
                     string _pXMLStr = Transform.ToXML<GetReturnMCommSetResult>(pRt.pData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
@@ -1682,34 +1682,6 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
-        public List<SetKPIReturnMCommSetResult> SetKPIReturnMCommSet(SetKPIReturnMCommSetRt pRt, ref int? pErrCode, ref string pMsg) {
-            List<SetKPIReturnMCommSetResult> _rtnLst = null;
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-
-                    string _pXMLStr = Transform.ToXML<GetKPIReturnMCommSetResult>(pRt.pData).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-
-                    foreach (GetKPIReturnMCommSetResult data in pRt.pData) {
-                        data.wYearMth = data.YearMth_Year + data.YearMth_Month;
-                    }
-                    _rtnLst = _dc.SetKPIReturnMCommSet(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
-
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetKPIReturnMCommSet", _ex);
-                throw new Exception(_ex.Message);
-            }
-
-        }
-
 
         public List<GetKPICommSetResult> GetKPICommSet(GetKPICommSetRt pRt, ref string pMsg) {
             List<GetKPICommSetResult> _rtnList = null;
@@ -1790,30 +1762,6 @@ namespace RollsMary.Data.Infos.Marketing {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetKPIRoleCommSet", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        public List<SetKPIRoleCommSetResult> SetKPIRoleCommSet(SetKPIRoleCommSetRt pRt, ref int? pErrCode, ref string pMsg) {
-            List<SetKPIRoleCommSetResult> _rtnLst = null;
-            try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-
-                    string _pXMLStr = Transform.ToXML<GetKPIRoleCommSetResult>(pRt.pData).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-
-                    _rtnLst = _dc.SetKPIRoleCommSet(pXML, pRt.bMainCompNo, ref pErrCode, ref pMsg).ToList();
-                }
-
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetKPIRoleCommSet", _ex);
                 throw new Exception(_ex.Message);
             }
         }

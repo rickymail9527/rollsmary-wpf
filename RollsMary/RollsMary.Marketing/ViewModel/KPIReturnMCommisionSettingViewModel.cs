@@ -263,15 +263,36 @@ namespace RollsMary.Marketing.ViewModel {
                 __AddedRecord = 0;
                 IsBusy = true;
                 DataList<GetKPIReturnMCommSetResult> UpdateData = EReturnMCommSetData.GetChange();
+                List<GetReturnMCommSetResult> _rtData = new List<GetReturnMCommSetResult>();
 
-                UpdateData.Foreach(x => {
-                    x.wUpdBy = UpdateUserRid ?? 0;
-                    x.wYearMth = (x.YearMth_Year + x.YearMth_Month);
-                });
+                foreach (var item in UpdateData) {
+                    item.wUpdBy = UpdateUserRid ?? 0;
+                    item.wYearMth = item.YearMth_Year + item.YearMth_Month;
+
+                    GetReturnMCommSetResult data = new GetReturnMCommSetResult() {
+                        RowID = item.RowID,
+                        wYearMth = item.wYearMth,
+                        wRole = item.wRole,
+                        wCommRate = item.wCommRate,
+                        wStatus = item.wStatus,
+                        wUpdBy = item.wUpdBy,
+                        wUpdDt = item.wUpdDt,
+                        wGroupID = item.wGroupID,
+                        wKPIType = "RollComm_MD",
+                        RecordState = item.RecordState
+
+                    };
+                    _rtData.Add(data);
+                }
 
                 UpdateData.OrderBy(a => a.RecordState);
 
-                SetKPIReturnMCommSetRp _u = await _repository.SetKPIReturnMCommSetAsync(new SetKPIReturnMCommSetRt() { bMainCompNo = LoginInfo.wCompMainNo, pData = UpdateData.ToArray() });
+                SetEReturnMCommSetRt _rt = new SetEReturnMCommSetRt() {
+                    pData = _rtData.ToArray(),
+                    bMainCompNo = LoginInfo.wCompNo
+                };
+
+                SetEReturnMCommSetRp _u = _repository.SetEReturnMCommSet(_rt);
 
                 if (_u.msg == "OK") {
                     Load_Data();
