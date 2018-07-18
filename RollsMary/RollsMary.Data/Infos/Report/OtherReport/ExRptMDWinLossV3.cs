@@ -1399,24 +1399,24 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wOverdueAmt;
             _ws.Cells["C" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow1.wOverdueAmt ?? 0))
-                + " (" + GetPercent(LstAgentFundFlow1.wOverdueAmt, ((LstAgentFundFlow1.wOverdueAmt ?? 0) + (LstAgentFundFlow2.wNonOverdueAmt ?? 0))) + ")";
+                + " (" + GetPercent(LstAgentFundFlow1.wOverdueAmt, ((LstAgentFundFlow1.wOverdueAmt ?? 0) + (LstAgentFundFlow1.wNonOverdueAmt ?? 0))) + ")";
             _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow2.wOverdueAmt ?? 0))
                 + " (" + GetPercent(LstAgentFundFlow2.wOverdueAmt, ((LstAgentFundFlow2.wOverdueAmt ?? 0) + (LstAgentFundFlow2.wNonOverdueAmt ?? 0))) + ")";
             _ws.Cells["G" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow3.wOverdueAmt ?? 0))
-                + " (" + GetPercent(LstAgentFundFlow3.wOverdueAmt, ((LstAgentFundFlow3.wOverdueAmt ?? 0) + (LstAgentFundFlow2.wNonOverdueAmt ?? 0))) + ")";
-            _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wOverdueAmt ?? 0))
-                + " (" + GetPercent(LstAgentFundFlowTotal.wOverdueAmt, ((LstAgentFundFlowTotal.wOverdueAmt ?? 0) + (LstAgentFundFlow2.wNonOverdueAmt ?? 0))) + ")";
+                + " (" + GetPercent(LstAgentFundFlow3.wOverdueAmt, ((LstAgentFundFlow3.wOverdueAmt ?? 0) + (LstAgentFundFlow3.wNonOverdueAmt ?? 0))) + ")";
+            _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wOverdueAmt ?? 0))
+                + " (" + GetPercent(LstAgentFundFlowTotal.wOverdueAmt, ((LstAgentFundFlowTotal.wOverdueAmt ?? 0) + (LstAgentFundFlowTotal.wNonOverdueAmt ?? 0))) + ")";
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wNonOverdueAmt;
             _ws.Cells["C" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow1.wNonOverdueAmt ?? 0))
-                + " (" + GetPercent(LstAgentFundFlow1.wNonOverdueAmt, ((LstAgentFundFlow1.wOverdueAmt ?? 0) + (LstAgentFundFlow2.wNonOverdueAmt ?? 0))) + ")";
+                + " (" + GetPercent(LstAgentFundFlow1.wNonOverdueAmt, ((LstAgentFundFlow1.wOverdueAmt ?? 0) + (LstAgentFundFlow1.wNonOverdueAmt ?? 0))) + ")";
             _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow2.wNonOverdueAmt ?? 0))
                 + " (" + GetPercent(LstAgentFundFlow2.wNonOverdueAmt, ((LstAgentFundFlow2.wOverdueAmt ?? 0) + (LstAgentFundFlow2.wNonOverdueAmt ?? 0))) + ")";
             _ws.Cells["G" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow3.wNonOverdueAmt ?? 0))
-                + " (" + GetPercent(LstAgentFundFlow3.wNonOverdueAmt, ((LstAgentFundFlow3.wOverdueAmt ?? 0) + (LstAgentFundFlow2.wNonOverdueAmt ?? 0))) + ")";
+                + " (" + GetPercent(LstAgentFundFlow3.wNonOverdueAmt, ((LstAgentFundFlow3.wOverdueAmt ?? 0) + (LstAgentFundFlow3.wNonOverdueAmt ?? 0))) + ")";
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wNonOverdueAmt ?? 0))
-                + " (" + GetPercent(LstAgentFundFlowTotal.wNonOverdueAmt, ((LstAgentFundFlowTotal.wOverdueAmt ?? 0) + (LstAgentFundFlow2.wNonOverdueAmt ?? 0))) + ")";
+                + " (" + GetPercent(LstAgentFundFlowTotal.wNonOverdueAmt, ((LstAgentFundFlowTotal.wOverdueAmt ?? 0) + (LstAgentFundFlowTotal.wNonOverdueAmt ?? 0))) + ")";
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wCreditTranCnt;
@@ -2662,7 +2662,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string _rtn = "0%";
 
             if ((wTotalValue ?? 0) > 0)
-                _rtn = ((pValue ?? 0) / (wTotalValue ?? 0)).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+                _rtn = (((pValue ?? 0) / (wTotalValue ?? 0)) * 100).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
 
             return _rtn;
         }

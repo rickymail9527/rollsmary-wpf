@@ -13,7 +13,8 @@ namespace CRM.Booking.BookingReceipt {
         private readonly string currDirectory = PathUtils.CurrentPath();
 
         public BookingReceipt() {
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
         }
 
         public async Task<GetBookingReceiptRp> GetExcelReceipt(GetBookingReceiptRt pRt) {
@@ -55,7 +56,9 @@ namespace CRM.Booking.BookingReceipt {
         }
 
         private byte[] PrintToExcel(string receiptName, Dictionary<string, string> fillItems, BookingRt[] bookings, string templateXlsx, ref string msg) {
-            var excel = ExcelFile.Load(templateXlsx);
+            Stream _ms = GetType().Assembly.GetManifestResourceStream("CRM.Booking.BookingReceipt.BookingReceiptTemplate.xlsx");
+
+            var excel = ExcelFile.Load(_ms, LoadOptions.XlsxDefault);
             var sheet = excel.Worksheets[0];
 
             var ws = excel.Worksheets.AddCopy(receiptName, sheet);
