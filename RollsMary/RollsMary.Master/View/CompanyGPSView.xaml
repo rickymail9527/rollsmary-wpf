@@ -360,12 +360,23 @@
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBox
+                                                x:Name="Radius"
                                                 Height="32"
                                                 IsEnabled="{Binding IsEdit}"
-                                                Text="{Binding wRadius, Mode=TwoWay}" />
+                                                Text="{Binding wRadius, Mode=TwoWay}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:CallMethodAction
+                                                            MethodName="RadiusChanged"
+                                                            Parameter="{Binding ElementName=Radius, Path=Text}"
+                                                            TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
+
                                 <GridViewColumn Width="100">
                                     <GridViewColumnHeader Width="100" />
                                     <GridViewColumn.CellTemplate>

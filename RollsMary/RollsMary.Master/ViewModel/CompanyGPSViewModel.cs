@@ -468,7 +468,7 @@ namespace RollsMary.Master.ViewModel {
         }
 
         public void EditRecord(GetCompanyGPSLstResult pRecord) {
-            if (CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true) != null) {
+            if (CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true && obj.RowID != pRecord.RowID) != null) {
                 ShowMessage(DialogType.Caution, Lang.msg_saveCompanyGPSRecordFirst);
                 return;
             }
@@ -479,6 +479,12 @@ namespace RollsMary.Master.ViewModel {
                 CompanyGPSLstData?.Foreach(obj => obj.IsSelectedServiceCounter = false);
                 pRecord.IsEdit = true;
                 __webBrowser?.InvokeScript("changeCircle", new object[] { result.wName, result.wLongitude, result.wLatitude, result.wRadius });
+            }
+        }
+        public void RadiusChanged(string pRadius) {
+            GetCompanyGPSLstResult _record = CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true);
+            if (_record != null && !string.IsNullOrEmpty(pRadius)) {
+                __webBrowser?.InvokeScript("changeCircle", new object[] { _record.wName, _record.wLongitude, _record.wLatitude, Convert.ToDecimal(pRadius) });
             }
         }
 

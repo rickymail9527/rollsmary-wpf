@@ -79,7 +79,7 @@
 
 
         map.addOverlay(circle);
-        circle.enableEditing();
+        circle.disableEditing();
         circle.addEventListener('lineupdate', UpdateCircleInfo);
 
     }
@@ -108,7 +108,7 @@
             circle = new BMap.Circle(point, radius, { strokeColor: "#7379EA", strokeWeight: 2, fillColor: "#B5B7DD" }); //创建圆
 
             map.addOverlay(circle);
-            circle.enableEditing();
+            circle.disableEditing();
             circle.addEventListener('lineupdate', UpdateCircleInfo);
 
         }
@@ -117,7 +117,7 @@
             var newpoint = new BMap.Point(lng, lat);
             circle.setCenter(newpoint);
             circle.setRadius(radius);
-            circle.enableEditing();
+            //circle.enableEditing();
             circle.addEventListener('lineupdate', UpdateCircleInfo);
         }
 
@@ -151,10 +151,11 @@
     //按編輯的時候，提供给CS调用
     function changeCircle(name, lng, lat, radius) {
         clearAllCoverage();
-        circle = null;
-        if (SetCircle(lng, lat, radius)) {
-            map.centerAndZoom(new BMap.Point(lng, lat), map.getZoom());
-        }
+        var point = new BMap.Point(lng, lat)
+        circle = new BMap.Circle(point, radius, { strokeColor: "#7379EA", strokeWeight: 2, fillColor: "#B5B7DD" }); //创建圆
+
+        map.addOverlay(circle);
+
         defaultradius = radius;
         clickEnable = true;
     }
