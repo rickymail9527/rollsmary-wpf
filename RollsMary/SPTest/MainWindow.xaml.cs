@@ -117,6 +117,7 @@ namespace SPTest {
                     HeaderTemplate = new DataTemplate() { VisualTree = _hdrFactory }
                 });
                 _gdView.Columns.Add(new GridViewColumn() { Width = 150, DisplayMemberBinding = new Binding("wDBName"), Header = "DBName" });
+                _gdView.Columns.Add(new GridViewColumn() { Width = 400, DisplayMemberBinding = new Binding("wConnectionString"), Header = "wConnectionString" });
                 _gdView.Columns.Add(new GridViewColumn() { Width = 50, DisplayMemberBinding = new Binding("RowID"), Header = "RowID" });
                 _gdView.Columns.Add(new GridViewColumn() { Width = 250, DisplayMemberBinding = new Binding("wSPName"), Header = "wSPName" });
                 _gdView.Columns.Add(new GridViewColumn() { Width = 150, DisplayMemberBinding = new Binding("wStartTime"), Header = "wStartTime" });
@@ -561,12 +562,12 @@ namespace SPTest {
             }
 
             if (string.IsNullOrEmpty(db1_connectionString.Text) || string.IsNullOrWhiteSpace(db1_connectionString.Text)) {
-                MessageBox.Show("Please input Current Connection String.");
+                MessageBox.Show("Please input Current DB Connection String.");
                 return;
             }
 
             if (string.IsNullOrEmpty(db2_connectionString.Text) || string.IsNullOrWhiteSpace(db2_connectionString.Text)) {
-                MessageBox.Show("Please input Current Connection String.");
+                MessageBox.Show("Please input New DB Connection String.");
                 return;
             }
 
@@ -806,15 +807,18 @@ namespace SPTest {
 
                                     _t.wSpentTime = _t.wEndTime - _t.wStartTime;
                                     _t.wStatus = 'S';
+                                    _t.wRemark = " - Success";
                                 }
                             });
                         } catch (Exception _ex) {
                             _t.wResponse = _ex.Message;
                             _t.wStatus = 'F';
+                            _t.wRemark = " - Fail - " + _t.wResponse;
                         }
                     } else {
                         _t.wResponse = "No Params";
                         _t.wStatus = 'F';
+                        _t.wRemark = " - Fail - No Params";
                     }
 
                     await System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Send,
@@ -824,6 +828,11 @@ namespace SPTest {
                         }
                     );
                 }
+                if (connection.State == ConnectionState.Open) {
+                    connection.Close();
+                }
+
+
 
                 XElement pXML = null;
                 _pXMLStr = Transform.ToXML<GetUnitTestModel>(_GetUnitTestModel.ToList()).InnerXml;
@@ -832,7 +841,8 @@ namespace SPTest {
                 //var _json = JsonConvert.SerializeObject(_GetUnitTestModel);
 
                 //Create the SqlCommand object
-                using (SqlCommand setCmd = new SqlCommand("dbo.SetTestResultXML", connection)) {
+                con.Open();
+                using (SqlCommand setCmd = new SqlCommand("dbo.SetTestResultXML", con)) {
                     //Specify that the SqlCommand is a stored procedure
                     setCmd.CommandTimeout = 3600;
                     setCmd.CommandType = CommandType.StoredProcedure;
@@ -870,8 +880,8 @@ namespace SPTest {
                     //Retrieve the value of the output parameter
                     _errorCode = (int)errCode.Value;
                 }
-                if (connection.State == ConnectionState.Open) {
-                    connection.Close();
+                if (con.State == ConnectionState.Open) {
+                    con.Close();
                 }
 
                 return _errorCode == 0;
@@ -880,6 +890,9 @@ namespace SPTest {
             } finally {
                 if (connection.State == ConnectionState.Open) {
                     connection.Close();
+                }
+                if (con.State == ConnectionState.Open) {
+                    con.Close();
                 }
             }
 
