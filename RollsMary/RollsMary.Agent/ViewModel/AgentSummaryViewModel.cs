@@ -4013,6 +4013,7 @@ namespace RollsMary.Agent.ViewModel {
         private void OnEditAgentIDCommand() {
             CreatePopup(typeof(AgentIdentityLstView), "", new ModelBase() {
                 bAgentCodeIn = AgentSummaryData.wAgentCodeIn,
+                bData = AgentSummaryData,
                 bFunctionCd = ViewModelCode.AGENTIDENTITYLST,
             }, true, ActionType.EDIT);
         }
