@@ -3977,20 +3977,12 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnEditAgentExtCommand() {
-            CreatePopup(typeof(AgentExtView), "", new ModelBase() {
-                bRowID = AgentSummaryData.RowID,
-                bData = AgentSummaryData,
-                bFunctionCd = ViewModelCode.AGENTEXT,
-            }, true, ActionType.EDIT);
+            Check_ActionCodeProcess("VIEW", null, ViewModelCode.AGENTEXT);
         }
 
         //OP#17327 修改戶口記錄里的會籍部搬到查數易 20180320
         private void OnEditAgentExtMembershipCommand() {
-            CreatePopup(typeof(AgentExtMembershipView), "", new ModelBase() {
-                bRowID = AgentSummaryData.RowID,
-                bData = AgentSummaryData,
-                bFunctionCd = ViewModelCode.AGENTEXTMEMBERSHIPDTL,
-            }, true, ActionType.EDIT);
+            Check_ActionCodeProcess("VIEW", null, ViewModelCode.AGENTEXTMEMBERSHIPDTL);
         }
 
 
@@ -4400,6 +4392,23 @@ namespace RollsMary.Agent.ViewModel {
                            },
                           true, ActionType.EDIT);
 
+                    break;
+
+                case ViewModelCode.AGENTEXT:
+                    CreatePopup(typeof(AgentExtView), "", new ModelBase() {
+                        bRowID = AgentSummaryData.RowID,
+                        bData = AgentSummaryData,
+                        bFunctionCd = ViewModelCode.AGENTEXT,
+                    }, true, ActionType.EDIT);
+
+                    break;
+
+                case ViewModelCode.AGENTEXTMEMBERSHIPDTL:
+                    CreatePopup(typeof(AgentExtMembershipView), "", new ModelBase() {
+                        bRowID = AgentSummaryData.RowID,
+                        bData = AgentSummaryData,
+                        bFunctionCd = ViewModelCode.AGENTEXTMEMBERSHIPDTL,
+                    }, true, ActionType.EDIT);
                     break;
             }
         }

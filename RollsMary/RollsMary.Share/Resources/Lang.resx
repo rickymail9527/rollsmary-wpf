@@ -28234,4 +28234,7 @@
   <data name="txtSourceTotalAmount" xml:space="preserve">
     <value>本次資金來源總額(萬)</value>
   </data>
+  <data name="typeROLLCENTERDTL_Core" xml:space="preserve">
+    <value>一條龍管理修改/新增</value>
+  </data>
 </root>

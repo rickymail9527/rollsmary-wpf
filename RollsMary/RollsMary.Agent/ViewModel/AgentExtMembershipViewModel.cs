@@ -351,7 +351,7 @@ namespace RollsMary.Agent.ViewModel {
 
             UcNationVM.StartAddressList = new AddressList();
             UcNationVM.VisDetail = Visibility.Collapsed;
-            Set_CommandEnable(CommandLst.SaveCommand, _paramIn_AgentCodeIn == null ? false : true);
+       
             if (_paramIn_AgentCodeIn != null) {
                 LoadAgentExt();
                 LoadMethodLst();
