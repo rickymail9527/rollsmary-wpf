@@ -253,6 +253,14 @@ namespace RollsMary.Data.Infos.SMS {
             }
         }
 
+        public void GetSMSLvlTemplate_Manage(string SMSTemplateType, int RecipientType, string lang, ref List<SMSStage1Model> lv1List, ref List<SMSStage2Model> lv2List, ref List<SMSStage3Model> lv3List) {
+            using (SMSDataContext _dc = new SMSDataContext(connectionString)) {
+                lv1List = _dc.GetSMSLvl1Template(SMSTemplateType, RecipientType, lang, 99999, 1).Select(s => s.CastWithPropertyNames<SMSStage1Model>()).ToList();
+                lv2List = _dc.GetSMSLvl2Template(SMSTemplateType, RecipientType, "zh-TW", 99999, 1).Select(s => s.CastWithPropertyNames<SMSStage2Model>()).ToList();
+                lv3List = _dc.GetSMSLvl3Template(SMSTemplateType, RecipientType, "zh-TW", 99999, 1).Select(s => s.CastWithPropertyNames<SMSStage3Model>()).ToList();
+            }
+        }
+
         public List<RollsMary.Share.Models.SMS.SMSResultModel> SetTransferSMS(SetTransferSMSRt pRt, ref string pMsg) {
             List<string> _rtnStrList = new List<string>();
             List<RollsMary.Share.Models.SMS.SMSResultModel> _rtnSMSList = new List<RollsMary.Share.Models.SMS.SMSResultModel>();
@@ -334,6 +342,7 @@ namespace RollsMary.Data.Infos.SMS {
                         List<GetSMSAgentFollowResult> _SMSAgentFollow = new List<GetSMSAgentFollowResult>();
                         List<GetSMSAgentAuth_BOSSResult> _SMSAgentAuthBoss = new List<GetSMSAgentAuth_BOSSResult>();
                         List<GetAgentIdentityLstResult> _AgentIdentityLst = new List<GetAgentIdentityLstResult>();
+                        List<GetSMSAgentIdentityLstResult> _SMSAgentIdentityLst = new List<GetSMSAgentIdentityLstResult>();
                         string _custWrittenLang = "zh-TW";
                         string _telStr = "";
                         string _commStr = "";
@@ -1850,7 +1859,13 @@ namespace RollsMary.Data.Infos.SMS {
                                     _dataLatest = new SMSWinLossModel();
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
 
-                                //_AgentIdentityLst = _dc.GetAgentIdentityLst(pRt.pAgentCodeIn, 0).ToList();
+                                _SMSAgentIdentityLst = _dc.GetSMSAgentIdentityLst(pRt.pAgentCodeIn, 0).Where(m => m.wValue == "Y").ToList();
+
+                                string _identityStr = "";
+                                foreach (GetSMSAgentIdentityLstResult identityLst in _SMSAgentIdentityLst) {
+                                    _identityStr += (_identityStr == "" ? "" : " ") + "[" + identityLst.wTitle + "]";
+                                }
+                                _dataHeader.wAgentIdentityLstStr = _identityStr;
 
                                 _smsEbolaKey = "WinLossHeader";
                                 _smsEbolaTemplateType = TemplateType.SMS_CUSTWINLOSS_OPEN;
@@ -1915,6 +1930,8 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 if (pRt.pLocation != "macau")
                                     ManageSMSTypeList.Add("SMS_FOREIGN_FOLLOW");
+
+                                ManageSMSTypeList.Add("SMS_CUSTWINLOSS_FOR_AD");
 
                                 _dataHeader.wPrevStatus = pRt.pPrevStatus;
 
@@ -2728,9 +2745,27 @@ namespace RollsMary.Data.Infos.SMS {
                             //發送管理層, 只有中文, 不分語言 _rtnStrList[0] 已是中文
                             #region 管理層 SMS
                             isSendBD = true;
+                            string _ManageSMSLang = "zh-TW";
+                            string _ManageLang = "HKG";
+                            string[] _smsSpecialCustWinLossTemp = { SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2,
+                                                                    SMSTemplateType.SMS_PLACE_LOCATION,
+                                                                    SMSTemplateType.SMS_PLACE_POTENTIAL_AGENT,
+                                                                    SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_AGENT,
+                                                                    SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS,
+                                                                    SMSTemplateType.SMS_PLACE_POTENTIAL_GAMBLERS };
                             foreach (string _manageSMSType in ManageSMSTypeList) {
                                 #region  管理層 Template
-                                GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)RecipientType.MANAGEMENT, "zh-TW", ref _l1List, ref _l2List, ref _l3List);
+                                _ManageSMSLang = "zh-TW";
+                                _ManageLang = "HKG";
+                                if (_smsSpecialCustWinLossTemp.Contains(_manageSMSType)) {
+                                    _ManageSMSLang = "en-US";
+                                    //_ManageLang = "ENG";
+                                }
+
+                                GetSMSLvlTemplate_Manage(_smsTemplateType.ToString(), (int)RecipientType.MANAGEMENT, _ManageSMSLang, ref _l1List, ref _l2List, ref _l3List);
+
+                                _l1List.FirstOrDefault().wLang = "zh-TW";
+
                                 _se.SetRules(_l1List, _l2List, _l3List);
                                 _ReturnSMSEbola = new SMSEbola() {
                                     Lang = "zh-TW",//pRt.bLang,
@@ -2794,7 +2829,9 @@ namespace RollsMary.Data.Infos.SMS {
                                     AgentFollowLst = new List<GetSMSAgentFollowResult>();
                                     TeamFollowLst = new List<string>();
 
-                                    if (isSendBD) {
+                                    if ((isSendBD && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN) ||
+                                        (isSendBD && pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_OPEN && _manageSMSType == "SMS_CUSTWINLOSS_FOR_AD")
+                                        ) {
                                         if (_SMSAgentFollow.Count > 0) {
                                             AgentFollowLst = _SMSAgentFollow; // _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID).ToList();
                                             TeamFollowLst = _SMSAgentFollow.Select(s => s.wTeamSunPeopleID).Distinct().ToList();
