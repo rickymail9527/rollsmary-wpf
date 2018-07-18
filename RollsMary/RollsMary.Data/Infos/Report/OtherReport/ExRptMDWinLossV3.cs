@@ -1127,16 +1127,15 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // if (item.wURemark == "CIOU") _backColor = Color.FromArgb(255, 255, 204);
 
-                //批額
+                //信貸額
                 if ((item.wCreditAmtHKD ?? 0) > 0)
-                    _remark = Lang.RollSourceType_CREDIT + " " + ((item.wCreditAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
-
+                    _remark = Lang.txtCredit + " " + ((item.wCreditAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                 //U可簽額
                 if ((item.wCreditCapitalAmtHKD ?? 0) > 0) {
                     if (_remark != "") _remark = _remark + " | ";
                     _remark = _remark +
                         item.wURemark == "CIOU" ? Lang.txtMDCIOU + " " + ((item.wCreditCapitalAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT)
-                                                : _remark + Lang.RollSourceType_CREDIT + " " + ((item.wCreditCapitalAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                                                : _remark + Lang.global_txtCreditAmtU + " " + ((item.wCreditCapitalAmtHKD ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
                 }
 
                 //股本 
