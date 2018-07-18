@@ -2230,6 +2230,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     ValCollect["pLineGrp"] = "";
                     ValCollect["pLocation"] = "";
                     ValCollect["pIncludeDecimal"] = "N";
+                    ValCollect["pUsrRid"] = pRt.wUsrID.ToString();
                     //byte[] pdfReportByte = File.ReadAllBytes(AppDomain.CurrentDomain.BaseDirectory + "\\MDV3.pdf");
                     byte[] pdfReportByte = new Data.Infos.Report.OtherReport.ExRptMDWinLossV3(ValCollect, "PDF").ExportExcelReport();
                     _rp.wResult = Convert.ToBase64String(pdfReportByte, 0, pdfReportByte.Length);

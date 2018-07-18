@@ -554,6 +554,10 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "performanceFlag")]
         public string wPerformanceFlag { get; set; }
+
+        [JsonProperty(PropertyName = "usrId")]
+        public long wUsrID { get; set; }
+
     }
     #endregion
 

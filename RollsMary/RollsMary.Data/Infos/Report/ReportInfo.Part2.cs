@@ -1865,6 +1865,18 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetUsr_ByRowIDResult> GetUsr_ByRowID(long? pUsrRid) {
+            try {
+                List<GetUsr_ByRowIDResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetUsr_ByRowID(pUsrRid ?? 0).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
     }
 }
