@@ -274,16 +274,37 @@ namespace RollsMary.Marketing.ViewModel
             {
                 IsBusy = true;
                 DataList<GetKPIRoleCommSetResult> UpdateData = DataSet.GetChange();
+                List<GetReturnMCommSetResult> _rtData = new List<GetReturnMCommSetResult>();
+
                 foreach (var item in UpdateData) {
                     item.wUpdBy = UpdateUserRid ?? 0;
                     item.wYearMth = item.YearMth_Year + item.YearMth_Month;
-                }
-                UpdateData.OrderBy(a => a.RecordState);
 
-                SetKPIRoleCommSetRp _u = _repository.SetKPIRoleCommSet(new SetKPIRoleCommSetRt() {
-                     pData = UpdateData.ToArray(),
-                     bMainCompNo = LoginInfo.wCompNo
-                });
+                    GetReturnMCommSetResult data = new GetReturnMCommSetResult() {
+                        RowID = item.RowID,
+                        wYearMth = item.wYearMth,
+                        wRole = item.wRole,
+                        wCommRate = item.wCommRate,
+                        wStatus = item.wStatus,
+                        wUpdBy = item.wUpdBy,
+                        wUpdDt = item.wUpdDt,
+                        wGroupID = item.wGroupID,
+                        wKPIType = "RollComm_MD",
+                        RecordState = item.RecordState
+
+                    };
+                    _rtData.Add(data);
+                }
+
+                UpdateData.OrderBy(a => a.RecordState); //allow delete record run first
+
+                SetEReturnMCommSetRt _rt = new SetEReturnMCommSetRt() {
+                    pData = _rtData.ToArray(),
+                    bMainCompNo = LoginInfo.wCompNo
+                };
+
+
+                SetEReturnMCommSetRp _u = _repository.SetEReturnMCommSet(_rt);
 
                 if (_u.msg == "OK")
                 {

@@ -100,7 +100,8 @@ namespace RollsMary.Marketing.ViewModel {
             if (_spvm != null) {
                 _spvm.Reset();
             }
-            Run_Base_Command(CommandLst.SearchCommand);
+            //Run_Base_Command(CommandLst.SearchCommand);
+            LoadData();
             base.Run_ResetCommand();
         }
 
@@ -155,7 +156,7 @@ namespace RollsMary.Marketing.ViewModel {
                         pYear = string.IsNullOrEmpty(_spvm.UcDateVM.wYear) ? null : _spvm.UcDateVM.wYear,
                         pMth = string.IsNullOrEmpty(_spvm.UcDateVM.wMonth) ? null : _spvm.UcDateVM.wMonth,
                         pDeptRID = _spvm.UcDepartmentVM.wDepartmentRid,
-                        pGroup = string.IsNullOrEmpty(_spvm.UcList2VM.SelectedItem.Key) ? null : _spvm.UcList2VM.SelectedItem.Key
+                        pGroup = string.IsNullOrEmpty(_spvm.UcList2VM.SelectedItem.Key) ? null : _spvm.UcList2VM.SelectedItem.Key,
                     };
                     _IsSearch = false;
                 } else {
