@@ -701,12 +701,12 @@ namespace SPTest {
             }
 
             if (string.IsNullOrEmpty(db1_connectionString.Text) || string.IsNullOrWhiteSpace(db1_connectionString.Text)) {
-                MessageBox.Show("Please input New DB.");
+                MessageBox.Show("Please input Current DB connection string.");
                 return;
             }
 
             if (string.IsNullOrEmpty(db2_connectionString.Text) || string.IsNullOrWhiteSpace(db2_connectionString.Text)) {
-                MessageBox.Show("Please input Current DB.");
+                MessageBox.Show("Please input New DB connection string.");
                 return;
             }
 
@@ -721,30 +721,30 @@ namespace SPTest {
 
             UpdateDataDict.Add(_tableName, new ObservableCollection<GetUnitTestModel>());
             var _itemListView = AddNewCaseTab(_tableName, false);
-
+            List<GetCustomTestCaseModel> _lstTestCase_db1 = GetCustomTestCase(case_name_in_run.Text);
+            List<GetCustomTestCaseModel> _lstTestCase_db2 = GetCustomTestCase(case_name_in_run.Text);
+            SPCount = _lstTestCase_db1.Count + _lstTestCase_db2.Count;
             if (_itemListView != null && _itemListView is ListView) {
-                _rtn1 = await Run_OBO(db1_name.Text, pConnectionString: db1_connectionString.Text, test_case: case_name_in_run.Text, tbl: 'C', pIsNewSP: _isDB1NewSP, pListView: _itemListView, pTableName: _tableName);
+                _rtn1 = await Run_OBO(db1_name.Text, _lstTestCase_db1, pConnectionString: db1_connectionString.Text, test_case: case_name_in_run.Text, tbl: 'C', pIsNewSP: _isDB1NewSP, pListView: _itemListView, pTableName: _tableName);
 
                 if (_isBothDB) {
-                    _rtn2 = await Run_OBO(db2_name.Text, pConnectionString: db2_connectionString.Text, test_case: case_name_in_run.Text, tbl: 'N', pIsNewSP: _isDB2NewSP, pListView: _itemListView, pTableName: _tableName);
+                    _rtn2 = await Run_OBO(db2_name.Text, _lstTestCase_db2, pConnectionString: db2_connectionString.Text, test_case: case_name_in_run.Text, tbl: 'N', pIsNewSP: _isDB2NewSP, pListView: _itemListView, pTableName: _tableName);
                 }
             }
-
+            SPCount = 0;
+            LoopCount = 0;
             run_case.IsEnabled = true;
             run_case_obo.IsEnabled = true;
         }
 
-        private async Task<bool> Run_OBO(string dbname, string pConnectionString = "", string test_case = "", char tbl = 'C', bool pIsNewSP = false, object pListView = null, string pTableName = "") {
+        private async Task<bool> Run_OBO(string dbname, List<GetCustomTestCaseModel> _lstTestCase, string pConnectionString = "", string test_case = "", char tbl = 'C', bool pIsNewSP = false, object pListView = null, string pTableName = "") {
+            SqlConnection connection = new SqlConnection(pConnectionString);
             try {
-                int _cnt = 0;
-                int _idx = 0;
                 int _errorCode = 0;
                 string _pXMLStr = string.Empty;
 
-                List<GetCustomTestCaseModel> _lstTestCase;
                 ObservableCollection<GetUnitTestModel> _GetUnitTestModel = new ObservableCollection<GetUnitTestModel>();
 
-                _lstTestCase = GetCustomTestCase(test_case);
                 _lstTestCase.ForEach(q => {
                     GetUnitTestModel _item = new GetUnitTestModel() {
                         RowID = q.RowID ?? 0,
@@ -752,6 +752,7 @@ namespace SPTest {
                         wParamRID = q.RowID ?? 0,
                         wVersion = string.Empty,
                         wDBName = dbname,
+                        wConnectionString = pConnectionString,
                         wSPName = pIsNewSP ? q.wNewSPName : q.wSPName,
                         wParams = q.wParams,
                         wStartTime = null,
@@ -760,19 +761,18 @@ namespace SPTest {
                         wResponse = null,
                         wStatus = null,
                         wRemark = null,
-                        task = null
+                        task = null,
+                        tbl = tbl
                     };
                     _GetUnitTestModel.Add(_item);
                     UpdateDataDict[pTableName].Add(_item);
                 });
-                con.ConnectionString = pConnectionString;
-                con.Open();
 
-                _cnt = _GetUnitTestModel.Count;
+                connection.Open();
                 (pListView as ListView).ItemsSource = UpdateDataDict[pTableName];
 
                 foreach (var _t in _GetUnitTestModel) {
-                    _idx++;
+                    LoopCount++;
 
                     _t.wParams.Replace("\"\\u0000\"", "null");
                     XmlDocument _doc = Utils.JsonToXML(_t.wParams);
@@ -781,7 +781,7 @@ namespace SPTest {
                     if (_t.wParamRID != 0) {
                         try {
                             await Task.Run(() => {
-                                using (SqlCommand testcase = new SqlCommand("dbo.ExecuteTestCaseXML", con)) {
+                                using (SqlCommand testcase = new SqlCommand("dbo.ExecuteTestCaseXML", connection)) {
                                     testcase.CommandTimeout = 3600;
                                     testcase.CommandType = CommandType.StoredProcedure;
 
@@ -819,7 +819,7 @@ namespace SPTest {
 
                     await System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Send,
                         (ThreadStart)delegate () {
-                            txtLoopCount.Text = _idx.ToString() + " / " + _cnt.ToString();
+                            txtLoopCount.Text = LoopCount.ToString() + " / " + SPCount.ToString();
                             Reset(pTableName, pListView);
                         }
                     );
@@ -832,7 +832,7 @@ namespace SPTest {
                 //var _json = JsonConvert.SerializeObject(_GetUnitTestModel);
 
                 //Create the SqlCommand object
-                using (SqlCommand setCmd = new SqlCommand("dbo.SetTestResultXML", con)) {
+                using (SqlCommand setCmd = new SqlCommand("dbo.SetTestResultXML", connection)) {
                     //Specify that the SqlCommand is a stored procedure
                     setCmd.CommandTimeout = 3600;
                     setCmd.CommandType = CommandType.StoredProcedure;
@@ -870,16 +870,16 @@ namespace SPTest {
                     //Retrieve the value of the output parameter
                     _errorCode = (int)errCode.Value;
                 }
-                if (con.State == ConnectionState.Open) {
-                    con.Close();
+                if (connection.State == ConnectionState.Open) {
+                    connection.Close();
                 }
 
                 return _errorCode == 0;
             } catch (Exception _ex) {
                 throw _ex;
             } finally {
-                if (con.State == ConnectionState.Open) {
-                    con.Close();
+                if (connection.State == ConnectionState.Open) {
+                    connection.Close();
                 }
             }
 
