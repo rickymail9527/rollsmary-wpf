@@ -482,8 +482,12 @@ namespace RollsMary.Master.ViewModel {
             }
         }
         public void RadiusChanged(string pRadius) {
+            if (string.IsNullOrWhiteSpace(pRadius)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.typeCOMPANYGPS_Core, " " + Lang.wRadius)));
+                return;
+            }
             GetCompanyGPSLstResult _record = CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true);
-            if (_record != null && !string.IsNullOrEmpty(pRadius)) {
+            if (_record != null) {
                 __webBrowser?.InvokeScript("changeCircle", new object[] { _record.wName, _record.wLongitude, _record.wLatitude, Convert.ToDecimal(pRadius) });
             }
         }
