@@ -258,6 +258,7 @@ namespace RollsMary.Marketing.ViewModel
                 wStatus = "A",
                 wUpdBy = 0,
                 wUpdDt = DateTime.Now,
+                wEnableEdit = true,
                 RecordState = "I"
             });
         }

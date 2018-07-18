@@ -11212,6 +11212,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to (身份Manager 包括Manager,Senior Manager 1,2).
+        /// </summary>
+        public static string msg_KPIManagerInclude {
+            get {
+                return ResourceManager.GetString("msg_KPIManagerInclude", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 未能儲存，現時沒有足夠房額.
         /// </summary>
         public static string msg_NoAllotmentPresent {
@@ -61443,7 +61452,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to KPI業績佣金設置詳情.
+        ///   Looks up a localized string similar to KPI 業績佣金設置詳情.
         /// </summary>
         public static string typeKPICOMMSETDTL_Core {
             get {
@@ -61452,7 +61461,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to KPI業績佣金設置.
+        ///   Looks up a localized string similar to KPI 業績佣金設置.
         /// </summary>
         public static string typeKPICOMMSETLST_Core {
             get {
@@ -61470,7 +61479,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 職級佣金佔成設定.
+        ///   Looks up a localized string similar to KPI 職級佣金佔成設定.
         /// </summary>
         public static string typeKPIROLECOMMSET_Core {
             get {

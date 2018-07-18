@@ -22,7 +22,10 @@
         
         <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}"/>
 
-        <TextBlock  DockPanel.Dock="Top" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <StackPanel  DockPanel.Dock="Top" Orientation="Horizontal">
+            <TextBlock  Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+            <TextBlock  Text="{x:Static lang:Lang.msg_KPIManagerInclude}" Style="{StaticResource TextStyle_ModuleHeader}" />
+        </StackPanel>
 
         <StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>

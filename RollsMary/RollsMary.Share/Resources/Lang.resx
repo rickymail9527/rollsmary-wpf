@@ -28176,10 +28176,10 @@
     <value>業績圖表</value>
   </data>
   <data name="typeKPICOMMSETLST_Core" xml:space="preserve">
-    <value>KPI業績佣金設置</value>
+    <value>KPI 業績佣金設置</value>
   </data>
   <data name="typeKPICOMMSETDTL_Core" xml:space="preserve">
-    <value>KPI業績佣金設置詳情</value>
+    <value>KPI 業績佣金設置詳情</value>
   </data>
   <data name="txtWin" xml:space="preserve">
     <value>上數</value>
@@ -28218,14 +28218,16 @@
     <value>轉碼種類</value>
   </data>
    <data name="typeKPIROLECOMMSET_Core" xml:space="preserve">
-    <value>職級佣金佔成設定</value>
+    <value>KPI 職級佣金佔成設定</value>
   </data>
+   <data name="msg_KPIManagerInclude" xml:space="preserve">
+    <value>(身份Manager 包括Manager,Senior Manager 1,2)</value>
+  </data>
+
   <data name="typeKPIRETURNMCOMMISSIONSETTING_Core" xml:space="preserve">
       <value>KPI回M佣金設定</value>
     </data>
   <data name="typeKPITEAMTARGETLST_Core" xml:space="preserve">
       <value>KPI職級佣金佔成設定</value>
     </data>
-
-
 </root>
