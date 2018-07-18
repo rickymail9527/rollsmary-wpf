@@ -590,9 +590,9 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                             DeptRid = _item.wDeptRid,
                             Type = _item.wType,
                             Value = _item.wValue,
-                            CurDateTime = ((DateTime)_item.wCurDateTime).ToString(__dtFormat),
+                            CurDateTime = ((DateTime)_item.wCurDateTime).ToString(__dtFormat_detail),
                             UpdBy = _item.wUpdBy,
-                            UpdDt = ((DateTime)_item.wUpdDt).ToString(__dtFormat),
+                            UpdDt = ((DateTime)_item.wUpdDt).ToString(__dtFormat_detail),
                             Remark = _item.wRemark
 
                         };
@@ -636,9 +636,9 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                             CounterCd = _item.CounterCd,
                             CounterName = _item.CounterName,
                             SeqNo = _item.SeqNo,
-                            DateCreated = _item.DateCreated.ToString("yyyy-MM-dd HH:mm:ss"),
+                            DateCreated = _item.DateCreated.ToString(__dtFormat_detail),
                             CreatedBy = _item.CreatedBy,
-                            DateUpdated = _item.DateUpdated.ToString("yyyy-MM-dd HH:mm:ss"),
+                            DateUpdated = _item.DateUpdated.ToString(__dtFormat_detail),
                             UpdatedBy = _item.UpdatedBy,
                             State = _item.State,
                             CompNo = _item.CompNo,

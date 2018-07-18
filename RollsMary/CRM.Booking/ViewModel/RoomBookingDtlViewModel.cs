@@ -1632,8 +1632,13 @@ namespace CRM.Booking.ViewModel {
 
         private void UcStrCounterAndAccountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             RaisePropertyChanged("UcStrCounterAndAccountViewModel" + "_" + e.PropertyName);
-            if (e.PropertyName == "wDebitStrCounter")
+            if (e.PropertyName == "wDebitStrCounter") {
                 LoadRoomAllotmentNameList();
+
+                // 如果扣數戶口改變，則需要選擇性地清空房間配額（如果沒有）
+                if (this.SelectedAllotmentRoom != null)
+                    this.SelectedAllotmentRoom = this.AllotmentRoomProvider.Resultlst?.FirstOrDefault(item => item.Key == this.SelectedAllotmentRoom.Key);
+            }
         }
 
         private void __UcTaskSheetLstVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -3122,9 +3127,9 @@ namespace CRM.Booking.ViewModel {
             if (HotelCheckInListData != null && HotelCheckInListData.Count > 0) {
                 if (UseAgencyAllotment) {
                     if (!(new[] { "CL", "UQ", "C", "RF" }.Contains(__originalBookingStatus))) {
-                        TotalCost = HotelCheckInListData.Sum(x => x.wCost);
                         TotalAmount = HotelCheckInListData.Sum(x => x.wPrice);
                     }
+                    TotalCost = HotelCheckInListData.Sum(x => x.wCost);//成本開放在任何的狀態下都可以修改, 而且修改後要update 大單的總成本
                 } else {
                     if (RoomBookingDetailsResultData.wBookingStatus == "C") {
                         TotalCost = HotelCheckInListData.Sum(x => x.wCost);
@@ -3726,6 +3731,9 @@ namespace CRM.Booking.ViewModel {
                 BookingResultData.wStaffTelephone = pActionRoomBookingData.pBookingResult.wStaffTelephone;
                 BookingResultData.wOwnerAuthTelephone = pActionRoomBookingData.pBookingResult.wOwnerAuthTelephone;
                 BookingResultData.wDepositAmt = 0;
+                BookingResultData.wCoordinator = pActionRoomBookingData.pBookingResult.wCoordinator;
+                BookingResultData.wIsUser = pActionRoomBookingData.pBookingResult.wIsUser;
+                BookingResultData.wUser = pActionRoomBookingData.pBookingResult.wUser;
                 await UcStrCounterAndAccountVM.SetServiceCounterAndAccount(BookingResultData.wDebitCounterRid, BookingResultData.wReqCounterRid,
                         BookingResultData.wReqAgentCodeIn, BookingResultData.wDebitAgentCodeIn, BookingResultData.wAsstBooker,
                         BookingResultData.wAssBookerTel, BookingResultData.wReqCustomerRid, BookingResultData.wReqDepartment,

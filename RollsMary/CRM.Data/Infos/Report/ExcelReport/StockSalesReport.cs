@@ -9,7 +9,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         protected ExcelFile excel;
 
         public StockSalesReport() {
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
             this.currDirectory = AppDomain.CurrentDomain.BaseDirectory;
             this.excel = new ExcelFile();
             this.excel.GroupMethodsAffectedCellsLimit = 50000;
@@ -59,11 +60,11 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     //貨幣
                     sheet.Cells[_lstRow, 12].Value = item.wCurrCode;
                     //總成本
-                    sheet.Cells[_lstRow, 13].Value = item.wTotalCost;
+                    sheet.Cells[_lstRow, 13].Value = item.wTotalCost.ToString();
                     //總值
-                    sheet.Cells[_lstRow, 14].Value = item.wSalesTotalPrice;
+                    sheet.Cells[_lstRow, 14].Value = item.wSalesTotalPrice.ToString();
                     //消費額
-                    sheet.Cells[_lstRow, 15].Value = item.wExpenseAmount;
+                    sheet.Cells[_lstRow, 15].Value = item.wExpenseAmount.ToString();
                     //狀態
                     sheet.Cells[_lstRow, 16].Value = item.wStatusName;
                     //建立日期
@@ -84,13 +85,13 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     //產品名稱
                     itemsheet.Cells[_itemlstRow, 2].Value = item.wItemName;
                     //數量
-                    itemsheet.Cells[_itemlstRow, 3].Value = item.wQty;
+                    itemsheet.Cells[_itemlstRow, 3].Value = item.wQty.ToString();
                     //單價
-                    itemsheet.Cells[_itemlstRow, 4].Value = item.wUnitPriceHKD;
+                    itemsheet.Cells[_itemlstRow, 4].Value = item.wUnitPriceHKD.ToString();
                     //總成本
-                    itemsheet.Cells[_itemlstRow, 5].Value = item.wTotalCostHKD;
+                    itemsheet.Cells[_itemlstRow, 5].Value = item.wTotalCostHKD.ToString();
                     //總值
-                    itemsheet.Cells[_itemlstRow, 6].Value = item.wTotalPriceHKD;
+                    itemsheet.Cells[_itemlstRow, 6].Value = item.wTotalPriceHKD.ToString();
 
                     itemsheet.Rows[_itemlstRow].Style.WrapText = true;//自動換行
                 }

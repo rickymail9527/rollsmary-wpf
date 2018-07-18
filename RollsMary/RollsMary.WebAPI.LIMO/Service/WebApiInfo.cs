@@ -298,7 +298,7 @@ namespace RollsMary.WebAPI.LIMO.Service {
             List<LIMO_GetServiceCounterResult> _rtn = new List<LIMO_GetServiceCounterResult>();
             try {
                 using (LIMODBDataContext _dc = new LIMODBDataContext(connectionString_api)) {
-                    _rtn = _dc.LIMO_GetServiceCounter(pRt.wUpdDt).ToList();
+                    _rtn = _dc.LIMO_GetServiceCounter(pRt.LstUpdDt).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {

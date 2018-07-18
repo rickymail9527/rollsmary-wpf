@@ -610,6 +610,7 @@
     <Compile Include="RequestModels\Report\GetTravelAgencyList_ReportRt.cs" />
     <Compile Include="RequestModels\Share\CRM_GetUsrSMSGroupBySMSTypeRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt.cs" />
+    <Compile Include="RequestModels\Share\GetSMSAdditionalExpensesBookingRt.cs" />
     <Compile Include="RequestModels\Share\GetAirportListForShareRt.cs" />
     <Compile Include="RequestModels\Share\GetBookingRelatedExpTranLstRt.cs" />
     <Compile Include="RequestModels\Report\GetHotel_ReportRt.cs" />

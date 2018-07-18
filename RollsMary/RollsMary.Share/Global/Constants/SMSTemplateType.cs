@@ -129,6 +129,7 @@
         public const string SMS_EASYBET_FUNDIN = "SMS_EASYBET_FUNDIN";
         public const string SMS_EASYBET_AGENTDAILY = "SMS_EASYBET_AGENTDAILY";
         public const string SMS_TELB_AGENT_WALLET = "SMS_TELB_AGENT_WALLET";
+        public const string SMS_EASYBET_SUNPEOPLEDAILY = "SMS_EASYBET_SUNPEOPLEDAILY";
 
         public const string SMS_CUSTSTORE = "SMS_CUSTSTORE";
         public const string SMS_MONTH_END_SETTLE_COMPLEX = "SMS_MONTH_END_SETTLE_COMPLEX";

@@ -54,7 +54,8 @@
         sms_TelbRequest,
         CENTROID_API,
         sms_sunpeople,
-        sms_sunsms
+        sms_sunsms,
+        OpsTotalWinLossRollingToOpsMan
     }
 
     public enum LogSourceType {

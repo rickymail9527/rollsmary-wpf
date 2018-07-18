@@ -950,6 +950,15 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_TicketCollectionCommand() {
+            //如在大單或是乘客小單做了其他操作，要先保存才能取票
+            if (BookingAirTicketResult?.wBookingStatus == "RF") {
+                ShowMessage(DialogType.Caution, Lang.msg_saveAirTicketRefundFirst);
+                return;
+            } else if (__passengerChangedTicketActionLst?.Count > 0) {
+                ShowMessage(DialogType.Caution, Lang.msg_savePassengerInfoFirst);
+                return;
+            }
+
             if (string.IsNullOrWhiteSpace(TicketCollectionResult.wTicCollPoint)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wTicketCollection, " " + Lang.wTicketCollectionPoint)));
             } else {

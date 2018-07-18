@@ -169,6 +169,7 @@ namespace CRM.Master.ViewModel {
                     if (_u.wLst?.Any() == true) {
                         ServiceCounterLogData = new ObservableCollection<GetCounterLogSheetResult>(_u.wLst);
                         _UcPagerVM.RecordCount = _u.wLst.First().wRecordCount ?? 0;
+                        SetDICJ();
                         __spvm?.ShowShortSearchPanel();
                     } else {
                         ServiceCounterLogData?.Clear();
@@ -186,6 +187,15 @@ namespace CRM.Master.ViewModel {
                 IsBusy = false;
             }
 
+        }
+
+        private void SetDICJ() {
+            if (LoginInfo.wIsDICJ) {
+                ServiceCounterLogData = new ObservableCollection<GetCounterLogSheetResult>(from data in ServiceCounterLogData
+                                                                                           join uc in SysInfo.UcCompany on data.wCompNo equals uc.wCompNo
+                                                                                           select data);
+                _UcPagerVM.RecordCount = ServiceCounterLogData.Count();
+            }
         }
 
         #endregion
