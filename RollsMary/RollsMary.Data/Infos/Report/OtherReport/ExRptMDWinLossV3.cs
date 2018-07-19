@@ -201,6 +201,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     __excel.Worksheets["Sheet3"].Name = Lang.txtAssetsRecord + " • " + Lang.txtCashFlow;
                     GenSection4(_PrintDate, DateTime.Now.AddMonths(-2), DateTime.Now.AddMonths(-1), DateTime.Now, __excel.Worksheets[2], LstMDAsset, LstAgentFundFlow1, LstAgentFundFlow2, LstAgentFundFlow3, LstAgentFundFlowTotal);
                 }
+
+                if (pProvideServiceFlag == "Y") {
+                    __excel.Worksheets["Sheet6"].Name = Lang.txtContect + " • " + Lang.typeCRMBAR_SCHEDULE_Core + " • " + Lang.txtCOMP + " • " + Lang.txtPoint;
+                    GenSection2(_PrintDate, __excel.Worksheets[5], LstContactCount, LstContactDtl, LstMDLastCheckIn, LstMDpoint);
+                }
+
                 if (pPerformanceFlag == "Y") {
                     __excel.Worksheets["Sheet4"].Name = Lang.typeCRMDASH_AGENTACHIEVE_Core;
                     //GenSection5(_PrintDate, pYear, DateTime.Now.AddYears(-1).Year.ToString(), _showsub, _region, __excel.Worksheets[3], LstMDDtl, LstMDDtl2);
@@ -226,11 +232,6 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 } else {
                     __excel.Worksheets["Sheet5"].Delete();
-                }
-
-                if (pProvideServiceFlag == "Y") {
-                    __excel.Worksheets["Sheet6"].Name = Lang.txtContect + " • " + Lang.typeCRMBAR_SCHEDULE_Core + " • " + Lang.txtCOMP + " • " + Lang.txtPoint;
-                    GenSection2(_PrintDate, __excel.Worksheets[5], LstContactCount, LstContactDtl, LstMDLastCheckIn, LstMDpoint);
                 }
 
                 // }
