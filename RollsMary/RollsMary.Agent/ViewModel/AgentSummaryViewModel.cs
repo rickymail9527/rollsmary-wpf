@@ -4,7 +4,6 @@ using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
 using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Model;
-using RollsMary.Agent.Service.Model;
 using RollsMary.Agent.View;
 using RollsMary.Agent.ViewModel.UserControls;
 using RollsMary.Base.Model;
@@ -2262,9 +2261,9 @@ namespace RollsMary.Agent.ViewModel {
                     UcAgentLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
                     UcAgentCreditLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
 
-					UcAgentLabel_MDRecoverVM.wType = "AGENTSUMMARY_MD";
-                	UcAgentLabel_MDRecoverVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
-				
+                    UcAgentLabel_MDRecoverVM.wType = "AGENTSUMMARY_MD";
+                    UcAgentLabel_MDRecoverVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+
                     Load_AgentRemark();
                     PopUpAgentRemark(GetAgentSummaryRt.pAgentCodeIn);
 
@@ -5122,12 +5121,23 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wAmountOrg = new GridViewColumn { Header = Lang.OriginalBorrowAmount, DisplayMemberBinding = new Binding("wAmountOrg") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wOutstandingOrg = new GridViewColumn { Header = Lang.OriginalOutstanding, DisplayMemberBinding = new Binding("wOutstandingOrg") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
+            //PopGetExpTranByAgentCage_Int
+            GridViewColumn _Col_wAmount_Exp = new GridViewColumn { Header = Lang.wAmount, DisplayMemberBinding = new Binding("wAmount") { Converter = new ProperDecimalConverter(), ConverterParameter = "N2" } };
+            GridViewColumn _Col_wAmountHKD = new GridViewColumn { Header = Lang.txtAmountToHKD, DisplayMemberBinding = new Binding("wAmountHKD") { Converter = new ProperDecimalConverter(), ConverterParameter = "N2" } };
 
             #endregion Define GridViewColumn
 
             #region Grid Template
 
             switch (_pPage) {
+                case "PopGetExpTranByAgentCage_Int":
+                case "PopGetExpTranByAgentCage_Ext":
+                    _GridView.Columns.Add(_Col_wCompCName);
+                    _GridView.Columns.Add(_Col_wCurCode);
+                    _GridView.Columns.Add(_Col_wAmount_Exp);
+                    _GridView.Columns.Add(_Col_wAmountHKD);
+                    break;
+
                 case "PopCredit_Summary_UpLv":
                 case "PopCS_TtlOutstanding":
                 case "PopCS_TtlExpireOutstanding":
@@ -7404,21 +7414,58 @@ namespace RollsMary.Agent.ViewModel {
 
                     break;
 
-                case "PopGetExpTranByAgentCage_Int":
-                    _pRecord.ToString();
-                    CreatePopup(typeof(Agent.Popup.View.PopupByCageItemView),
-                                        "",
-                                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = AgentCodeIn, pCardCodeIn = ((GetAgentCardInfoResult)_pRecord).wCardCodeIn, pYearMth = UcMCardDateVM.wYearMth, pCardExpType = "I" },
-                                        true,
-                                        ActionType.NONE);
-                    break;
+                //case "PopGetExpTranByAgentCage_Int":
+                //    _pRecord.ToString();
+                //    CreatePopup(typeof(Agent.Popup.View.PopupByCageItemView),
+                //                        "",
+                //                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = AgentCodeIn, pCardCodeIn = ((GetAgentCardInfoResult)_pRecord).wCardCodeIn, pYearMth = UcMCardDateVM.wYearMth, pCardExpType = "I" },
+                //                        true,
+                //                        ActionType.NONE);
+                //    break;
 
+                //case "PopGetExpTranByAgentCage_Ext":
+                //    CreatePopup(typeof(Agent.Popup.View.PopupByCageItemView),
+                //                        "",
+                //                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = AgentCodeIn, pCardCodeIn = ((GetAgentCardInfoResult)_pRecord).wCardCodeIn, pYearMth = UcMCardDateVM.wYearMth, pCardExpType = "E" },
+                //                        true,
+                //                        ActionType.NONE);
+                //  break;
+                case "PopGetExpTranByAgentCage_Int":
                 case "PopGetExpTranByAgentCage_Ext":
-                    CreatePopup(typeof(Agent.Popup.View.PopupByCageItemView),
-                                        "",
-                                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = AgentCodeIn, pCardCodeIn = ((GetAgentCardInfoResult)_pRecord).wCardCodeIn, pYearMth = UcMCardDateVM.wYearMth, pCardExpType = "E" },
-                                        true,
-                                        ActionType.NONE);
+                    GetExpTranSummaryByAgentCageRp _rp1 =
+                        __repository.GetExpTranSummaryByAgentCage(new GetExpTranSummaryByAgentCageRt() {
+                            pAgentCodeIn = AgentCodeIn,
+                            pCardCodeIn = ((GetAgentCardInfoResult)_pRecord).wCardCodeIn,
+                            pExpGroup = "UO",
+                            pExpType = _pPage == "PopGetExpTranByAgentCage_Int" ? "I" : "E",
+                            pLineGrp = LoginInfo.wLineGrp,
+                            pYearMth = UcTopDateVM.wYearMth,
+                            pLocationGrp = "",
+                            pExcludePrePayCard = "",
+                            pCageCodeIn = ""
+                        });
+
+                    if (_rp1.msg == "OK") {
+                        if (_rp1.wRecordCount > 0) {
+                            CreatePopup(typeof(View.Popup.PopupAgentSummaryListView), "",
+                            new PopupAgentSummaryListModel() {
+                                pView = _GridView,
+                                pDataSet = new List<object>(_rp1.wLst),
+                                pTitle = Lang.txtDetailInfo,
+                                pAgentCodeIn = AgentCodeIn,
+                                pPage = _pPage,
+                                pExpGroup = "UO",
+                                pExpType = _pPage == "PopGetExpTranByAgentCage_Int" ? "I" : "E",
+                                pYearMth = UcTopDateVM.wYearMth,
+                                pCardCodeIn = ((GetAgentCardInfoResult)_pRecord).wCardCodeIn
+                            },
+                            true, ActionType.INSERT);
+                        } else {
+                            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp1.msg);
+                    }
                     break;
 
                 case "PopBFDrink":
