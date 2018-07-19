@@ -30306,6 +30306,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 以M現金，本地現金出碼及數類 分類.
+        /// </summary>
+        public static string txtGroupByComM_DICJ {
+            get {
+                return ResourceManager.GetString("txtGroupByComM_DICJ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 集團企業.
         /// </summary>
         public static string txtGroupCompanies {
