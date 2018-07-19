@@ -1690,8 +1690,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             foreach (var item in pRst.Where(x => x.wAgentCodeIn == pAgentCodeIn && x.wTranNo == pTranNo)) {
                 _Model.Add(new GetCurActiveRollTranDataModelV2_Location {
+                    wCustomerIdentityName = item.wAgentType,
+                    wCustomerName = item.wCustName,
                     wSeatID = item.wSeatID.ToString(),
-                    wTableCName = item.wTableCName
+                    wTableCName = item.wTableCName,
+                    wStatus = item.wStatus
+
 
                 });
             }
