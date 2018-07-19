@@ -107,10 +107,10 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        
-                    
 
-                        <GridViewColumn Header="{x:Static lang:Lang.txtRepayMarkerCommissionRate}">
+
+
+                        <GridViewColumn Header="{x:Static lang:Lang.wCommRate}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBox Text="{Binding wCommRate}" 

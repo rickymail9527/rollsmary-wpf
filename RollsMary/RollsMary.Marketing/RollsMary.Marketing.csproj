@@ -761,12 +761,6 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetKPICommSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetKPIRoleCommSetRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetKPITeamTargetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

@@ -1561,21 +1561,6 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public SetKPIReturnMCommSetRp SetKPIReturnMCommSet(SetKPIReturnMCommSetRt pRt) {
-            SetKPIReturnMCommSetRp _rp = new SetKPIReturnMCommSetRp();
-            string _msg = string.Empty;
-            int? _errCode = 0;
-
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _info.SetKPIReturnMCommSet(pRt, ref _errCode, ref _msg);
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-            }
-
-            return _rp;
-        }
 
         public GetKPICommSetRp GetKPICommSet(GetKPICommSetRt pRt) {
             GetKPICommSetRp _rp = new GetKPICommSetRp();
@@ -1629,21 +1614,6 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public SetKPIRoleCommSetRp SetKPIRoleCommSet(SetKPIRoleCommSetRt pRt) {
-            SetKPIRoleCommSetRp _rp = new SetKPIRoleCommSetRp();
-            string _msg = string.Empty;
-            int? _errCode = 0;
-
-            try {
-                MarketingInfo _info = new MarketingInfo();
-                _info.SetKPIRoleCommSet(pRt, ref _errCode, ref _msg);
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
 
         public GetKPITeamTargetLstRp GetKPITeamTargetLst(GetKPITeamTargetLstRt pRt) {
             GetKPITeamTargetLstRp _rp = new GetKPITeamTargetLstRp();

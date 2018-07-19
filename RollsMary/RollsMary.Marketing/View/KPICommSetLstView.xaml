@@ -50,18 +50,10 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wDeptCName}" Header="{x:Static lang:Lang.txtQueryDepartment}"/>
-
                         <GridViewColumn DisplayMemberBinding="{Binding wYear}" Header="{x:Static lang:Lang.txtYearOption}"/>
                         <GridViewColumn DisplayMemberBinding="{Binding wMonth}" Header="{x:Static lang:Lang.wMontly}"/>
-                        
-                        <!--<GridViewColumn DisplayMemberBinding="{Binding wRole, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TeamRoleLst.RoleTargetOptions}}" 
-                                                    Header="{x:Static lang:Lang.wRole}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wYearMth}" 
-                                                    Header="{x:Static lang:Lang.wYearMth}" />-->
-
                         <GridViewColumn DisplayMemberBinding="{Binding wGroup, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDTeamLst.Options}}" 
                                                     Header="{x:Static lang:Lang.txtGroup}" />
-
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByCName}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
                                                     Header="{x:Static lang:Lang.wUpdDt}" />
@@ -70,5 +62,4 @@
             </b:ListViewEx>
         </AdornerDecorator>
     </DockPanel>
-
 </local:BaseCore>

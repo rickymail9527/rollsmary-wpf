@@ -294,6 +294,9 @@ namespace RollsMary.Marketing.ViewModel
                 DataList<GetReturnMCommSetResult> UpdateData = EReturnMCommSetData.GetChange();
                 foreach (var item in UpdateData) {
                     item.wUpdBy = UpdateUserRid ?? 0;
+                    item.wYearMth = item.YearMth_Year + item.YearMth_Month;
+                    item.wGroupID = "";
+                    item.wKPIType = "";
                 }
                 UpdateData.OrderBy(a => a.RecordState);
 
