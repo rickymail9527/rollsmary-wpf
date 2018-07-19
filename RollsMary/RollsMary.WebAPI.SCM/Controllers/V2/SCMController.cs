@@ -1045,9 +1045,9 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
                     _dc.CommandTimeout = 15;
-
+                    //2018-07-19 Telebet_agent_wallet_tran API, 需要加兩個PARAMETER...pNo, pSize
                     List<SCM_GetTelebetAgentWalletTranResult> _lst = new List<SCM_GetTelebetAgentWalletTranResult>();
-                    _lst = _dc.SCM_GetTelebetAgentWalletTran(pRt.pAgentCode, pRt.pCurrCode, pRt.pFDate, pRt.pTDate, "").ToList();
+                    _lst = _dc.SCM_GetTelebetAgentWalletTran(pRt.pAgentCode, pRt.pCurrCode, pRt.pFDate, pRt.pTDate, "", pRt.pPageNumber, pRt.pPageSize).ToList();
 
                     if (_lst.Any()) {
                         _lst.ForEach(s => _rp.wData.wTelebetAgentWalletTranList.Add(s.CastWithPropertyNames<GetTelebetAgentWalletTranListModel>()));

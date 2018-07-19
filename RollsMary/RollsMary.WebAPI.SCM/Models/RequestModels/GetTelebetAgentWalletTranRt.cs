@@ -1,9 +1,7 @@
 ﻿using Newtonsoft.Json;
 
-namespace RollsMary.WebAPI.SCM.Models.RequestModels
-{
-    public class GetTelebetAgentWalletTranRt
-    {
+namespace RollsMary.WebAPI.SCM.Models.RequestModels {
+    public class GetTelebetAgentWalletTranRt {
         [JsonProperty(PropertyName = "agentCode")]
         public string pAgentCode { get; set; }
 
@@ -15,6 +13,12 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels
 
         [JsonProperty(PropertyName = "toDate")]
         public System.DateTime? pTDate { get; set; }
+
+        [JsonProperty(PropertyName = "pNo")]
+        public int pPageNumber { get; set; }
+
+        [JsonProperty(PropertyName = "pSize")]
+        public int pPageSize { get; set; }
 
     }
 }
