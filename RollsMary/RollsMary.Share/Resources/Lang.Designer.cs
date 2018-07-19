@@ -26790,6 +26790,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 開發目標設定.
+        /// </summary>
+        public static string txtDevlopTarget {
+            get {
+                return ResourceManager.GetString("txtDevlopTarget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 撥號.
         /// </summary>
         public static string txtDial {
@@ -44995,6 +45004,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 回M目標設定.
+        /// </summary>
+        public static string txtReturnMTarget {
+            get {
+                return ResourceManager.GetString("txtReturnMTarget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 還息.
         /// </summary>
         public static string txtReturnPenalty {
@@ -61488,7 +61506,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to KPI職級佣金佔成設定.
+        ///   Looks up a localized string similar to KPI回M及開發目標設定.
         /// </summary>
         public static string typeKPITEAMTARGETLST_Core {
             get {

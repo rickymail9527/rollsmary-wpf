@@ -28228,6 +28228,12 @@
       <value>KPI回M佣金設定</value>
     </data>
   <data name="typeKPITEAMTARGETLST_Core" xml:space="preserve">
-      <value>KPI職級佣金佔成設定</value>
+      <value>KPI回M及開發目標設定</value>
+    </data>
+  <data name="txtReturnMTarget" xml:space="preserve">
+      <value>回M目標設定</value>
+    </data>
+ <data name="txtDevlopTarget" xml:space="preserve">
+      <value>開發目標設定</value>
     </data>
 </root>

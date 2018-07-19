@@ -181,7 +181,7 @@ namespace RollsMary.Marketing.ViewModel {
         private void EditData(object pRecord) {
             var _r = ((GetKPITeamTargetLstResult)pRecord);
             Check_ActionCodeProcess("EDIT", new ModelBase() {
-                bData = new GetRoleTargetRt { pDeptRid = _r.wDeptRid, pYearMth = _r.wYearMth },
+                bData = new GetKPITeamTargetLstRt { pDeptRID = _r.wDeptRid, pYearMth = _r.wYearMth },
                 bActionType = ActionType.EDIT
             });
         }
