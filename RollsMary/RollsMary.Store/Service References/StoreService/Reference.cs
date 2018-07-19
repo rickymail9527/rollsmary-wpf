@@ -47,6 +47,9 @@ namespace RollsMary.Store.StoreService {
         private string pIsShowBPlay_BField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsSysTranField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -154,6 +157,16 @@ namespace RollsMary.Store.StoreService {
             }
             set {
                 this.pIsShowBPlay_BField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsSysTran {
+            get {
+                return this.pIsSysTranField;
+            }
+            set {
+                this.pIsSysTranField = value;
             }
         }
         
@@ -4908,6 +4921,9 @@ namespace RollsMary.Store.StoreService {
         private char wIsInternalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsSysTranField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsTransferField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5495,6 +5511,19 @@ namespace RollsMary.Store.StoreService {
                 if ((this.wIsInternalField.Equals(value) != true)) {
                     this.wIsInternalField = value;
                     this.RaisePropertyChanged("wIsInternal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsSysTran {
+            get {
+                return this.wIsSysTranField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsSysTranField, value) != true)) {
+                    this.wIsSysTranField = value;
+                    this.RaisePropertyChanged("wIsSysTran");
                 }
             }
         }

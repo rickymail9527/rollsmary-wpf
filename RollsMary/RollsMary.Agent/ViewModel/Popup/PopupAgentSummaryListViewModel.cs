@@ -147,6 +147,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             GridViewColumn _Col_wMthInterestAmt = new GridViewColumn { Header = Lang.wMthInterestAmt, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wAmountRatedTo = new GridViewColumn { Header = Lang.wAmountRatedTo10K, DisplayMemberBinding = new Binding("wAmountRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wUpdDt = new GridViewColumn { Header = Lang.wUpdDt, DisplayMemberBinding = new Binding("wUpdDt") { StringFormat = ConstantString.STR_DATETIME } };
+            GridViewColumn _Col_wIsSysTran = new GridViewColumn { Header = Lang.global_txtIsSystemProcess, DisplayMemberBinding = new Binding("wIsSysTran") };
 
             DisplayView_Detail = new GridView();
             switch (pPageName) {
@@ -167,11 +168,13 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         else
                             DisplayView_Detail.Columns.Add(_Col_wLocGrpTotAmt_Cash);
                     }
+                    DisplayView_Detail.Columns.Add(_Col_wIsSysTran);
                     DisplayView_Detail.Columns.Add(_Col_wRemark);
                     DisplayView_Detail.Columns.Add(_Col_wSysRemark);
                     DisplayView_Detail.Columns.Add(_Col_wDate);
                     DisplayView_Detail.Columns.Add(_Col_wUpdByCName);
                     break;
+
                 case "PopCS_CA_HoldChipAmt":
                     //DisplayView_Detail.Columns.Add(_Col_wCompCName);
                     DisplayView_Detail.Columns.Add(_Col_wCageCName);
@@ -381,12 +384,14 @@ namespace RollsMary.Agent.ViewModel.Popup {
                           pLocation = wLocation,
                           pIsInternal = IsShowInternalTran ? 'Y' : 'N',
                           bPageNum = __UcPagerVM.PageNum,
-                          bPageSize = __UcPagerVM.PageSize
+                          bPageSize = __UcPagerVM.PageSize,
+                          pIsSysTran = IsThisSysTran ? "Y" : "N"
                       });
                     if (__PopChipTranRp.msg == "OK") {
                         if (__PopChipTranRp.wRecordCount > 0) {
                             DataSet_Detail = new List<object>(__PopChipTranRp.wLst);
                             __UcPagerVM.RecordCount = __PopChipTranRp.wLst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                            VisIsSysTran = Visibility.Visible;
                             DetailRecordCount = __UcPagerVM.RecordCount;
                         } else {
                             DetailRecordCount = 0;
@@ -603,6 +608,20 @@ namespace RollsMary.Agent.ViewModel.Popup {
             get { return _IsShowInternalTran; }
             set {
                 Set(() => IsShowInternalTran, ref _IsShowInternalTran, value);
+                LoadDetail();
+            }
+        }
+
+        private Visibility _VisIsSysTran = Visibility.Visible;
+
+        public Visibility VisIsSysTran { get { return _VisIsSysTran; } set { Set(() => VisIsSysTran, ref _VisIsSysTran, value); } }
+
+        private bool _IsSysTran;
+
+        public bool IsThisSysTran {
+            get { return _IsSysTran; }
+            set {
+                Set(() => IsThisSysTran, ref _IsSysTran, value);
                 LoadDetail();
             }
         }

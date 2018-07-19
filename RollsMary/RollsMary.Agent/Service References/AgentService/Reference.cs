@@ -21036,6 +21036,9 @@ namespace RollsMary.Agent.AgentService {
         private string pIsShowBPlay_BField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsSysTranField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLocationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -21154,6 +21157,16 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsSysTran {
+            get {
+                return this.pIsSysTranField;
+            }
+            set {
+                this.pIsSysTranField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string pLocation {
             get {
                 return this.pLocationField;
@@ -21242,6 +21255,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<char> pIsInternalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsSysTranField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLocationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -21326,6 +21342,16 @@ namespace RollsMary.Agent.AgentService {
             }
             set {
                 this.pIsInternalField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsSysTran {
+            get {
+                return this.pIsSysTranField;
+            }
+            set {
+                this.pIsSysTranField = value;
             }
         }
         
@@ -74250,6 +74276,9 @@ namespace RollsMary.Agent.AgentService {
         private char wIsInternalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsSysTranField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsTransferField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -74828,6 +74857,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wIsInternalField.Equals(value) != true)) {
                     this.wIsInternalField = value;
                     this.RaisePropertyChanged("wIsInternal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsSysTran {
+            get {
+                return this.wIsSysTranField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsSysTranField, value) != true)) {
+                    this.wIsSysTranField = value;
+                    this.RaisePropertyChanged("wIsSysTran");
                 }
             }
         }
@@ -75432,6 +75474,9 @@ namespace RollsMary.Agent.AgentService {
         private char wIsInternalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsSysTranField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsTransferField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -75997,6 +76042,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wIsInternalField.Equals(value) != true)) {
                     this.wIsInternalField = value;
                     this.RaisePropertyChanged("wIsInternal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsSysTran {
+            get {
+                return this.wIsSysTranField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsSysTranField, value) != true)) {
+                    this.wIsSysTranField = value;
+                    this.RaisePropertyChanged("wIsSysTran");
                 }
             }
         }
