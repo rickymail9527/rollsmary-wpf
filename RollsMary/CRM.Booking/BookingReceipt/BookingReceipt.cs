@@ -48,14 +48,10 @@ namespace CRM.Booking.BookingReceipt {
         }
 
         private byte[] PrintToExcel(string receiptName, Dictionary<string, string> fillItems, BookingRt[] bookings, string templateXlsx, ref string msg) {
-            Stream _ms = GetType().Assembly.GetManifestResourceStream($"CRM.Booking.BookingReceipt.{templateXlsx}");
-
+            var _ms = GetType().Assembly.GetManifestResourceStream($"CRM.Booking.BookingReceipt.{templateXlsx}");
             var excel = ExcelFile.Load(_ms, LoadOptions.XlsxDefault);
             var ws = excel.Worksheets[0];
             ws.Name = receiptName;
-
-            while (ws.Columns.Count > 32)
-                ws.Columns[32].Delete();
 
             var templateRow = ws.Rows[18];
             int row = 0;
@@ -72,7 +68,7 @@ namespace CRM.Booking.BookingReceipt {
 
             if (bookings?.Length > 0) {
                 foreach (var booking in bookings) {
-                    ws.Rows[row].InsertCopy(1, templateRow);
+                    ws.Rows.InsertCopy(row, 1, templateRow);
                     ws.Cells[row, 2].Value = booking.DebitDate?.ToString("yyyy-M-d");
                     ws.Cells[row, 5].Value = booking.BookingType;
                     ws.Cells[row, 8].Value = booking.BookingRefNo;
@@ -82,16 +78,16 @@ namespace CRM.Booking.BookingReceipt {
 
                     for (int i = 0; i < booking.Contents.Length; i++) {
                         var strs = booking.Contents[i].ToString().Split(new string[] { "\r\n" }, StringSplitOptions.None);
-                        ws.Rows[row + 1].InsertCopy(i == 0 ? strs.Length - 1 : strs.Length + 1, templateRow);
+                        ws.Rows.InsertCopy(row + 1, i == 0 ? strs.Length - 1 : strs.Length + 1, templateRow);
                         foreach (var str in strs) {
                             ws.Cells[row++, 11].Value = str;
                         }
                         row++;
                     }
 
-                    ws.Rows[row].InsertCopy(1, templateRow);
+                    ws.Rows.InsertCopy(row, 1, templateRow);
                 }
-                ws.Rows[row].Delete();
+                ws.Rows.Remove(row);
             }
 
             msg = "OK";
