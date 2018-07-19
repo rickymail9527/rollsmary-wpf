@@ -43,6 +43,7 @@ namespace RollsMary.Rolling.ViewModel {
             wAgentCodeIn = (((RollingTranModel)ParamIn).wAgentCodeIn);
             wTranNo = (((RollingTranModel)ParamIn).wTranNo);
             wAgentCardCodeDisplay = (((RollingTranModel)ParamIn).wAgentCardCodeDisplay);
+            wAgentCName = (((RollingTranModel)ParamIn).wCName);
             __wAgentCode_Display = (((RollingTranModel)ParamIn).wAgentCode_Display);
             __wAgentCode = (((RollingTranModel)ParamIn).wAgentCode);
             __wshowType = (((RollingTranModel)ParamIn).wShowType);
@@ -144,6 +145,11 @@ namespace RollsMary.Rolling.ViewModel {
         public decimal? wWinLoss {
             get { return wTableCheckOutAmt - wRollingKey + wTips; }
             set { }
+        }
+
+        public string wAgentCName {
+            get { return __CName; }
+            set { Set(() => wAgentCName, ref __CName, value); }
         }
         #endregion
 

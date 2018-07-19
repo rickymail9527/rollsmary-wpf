@@ -1,21 +1,21 @@
 ﻿CREATE PROCEDURE [spa].[SetClientInfo]
-(
-  @pXML XML ,
-  @pActionType CHAR(1) , -- I/U/D
-  @pMainCompNo INT ,
-  @pNonceToken VARCHAR(64), 
-  @pReturnResultSet CHAR(1) = 'N',
-  @pPersonId BigINT OUTPUT,
-  @pErrCode INT = 0 OUTPUT,
-  @pErrMsg NVARCHAR(200) = '' OUTPUT	
-)
+    (
+      @pXML XML ,
+      @pActionType CHAR(1) , -- I/U/D
+      @pMainCompNo INT ,
+      @pNonceToken VARCHAR(64) ,
+      @pReturnResultSet CHAR(1) = 'N' ,
+      @pPersonId BIGINT OUTPUT ,
+      @pErrCode INT = 0 OUTPUT ,
+      @pErrMsg NVARCHAR(200) = '' OUTPUT	
+    )
 AS
     BEGIN
         SET NOCOUNT ON;
 
 		--select * from mPerson;
 
-	    DECLARE @sThisTableName VARCHAR(50) = 'mPerson' , -- For RowID
+        DECLARE @sThisTableName VARCHAR(50) = 'mPerson' , -- For RowID
             @sBeginTranCount INT = 0 ,
             @sRecCount INT = 0 ,
             @sRuningIndex INT = 1 ,
@@ -24,7 +24,7 @@ AS
 	        
         DECLARE @sReturnRowID TABLE ( RowID BIGINT ); 
 		
-		SET @sBeginTranCount = @@trancount;       
+        SET @sBeginTranCount = @@trancount;       
        	    
         EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
 	    
@@ -54,7 +54,7 @@ AS
 				wUpdDt DATETIME2(7)
 			);  
 
-		BEGIN TRY
+        BEGIN TRY
 		    -- Try to make the transaction scope as small as possible to reduce locking
             IF @sBeginTranCount = 0
                 BEGIN
@@ -70,8 +70,7 @@ AS
                     FROM    #sDataSet_SetClientInfo;
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
-                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName,
-                                @sRowID OUTPUT;
+                            EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
 					
                             UPDATE  #sDataSet_SetClientInfo
                             SET     RowID = @sRowID
@@ -79,96 +78,94 @@ AS
                             SET @sRuningIndex = @sRuningIndex + 1;
                         END;
 						        
-				SET @pPersonId = @sRowID;
+                    SET @pPersonId = @sRowID;
 
 				-- MAIN Logic here, example here is inserting dataset to eIOUPenalty
                     INSERT  INTO dbo.[mPerson]
-                            (
-								[RowID],
-							    [wAgentCodeIn],
-								[wCName],
-								[wEName],
-								[wNickname],
-								[wRole],
-								[wSpeakLangCd],
-								[wWritenLangCd],
-								[wGender],
-								[wBirthdate],
-								[wNationality],
-								[wProvince],
-								[wAddress],
-								[wTelBusiness],
-								[wTelHome],
-								[wTelOther],
-								[wStatus],
-								[wCrtBy],
-								[wCrtDt],
-								[wUpdBy],
-								[wUpdDt]
+                            ( [RowID] ,
+                              [wAgentCodeIn] ,
+                              [wCName] ,
+                              [wEName] ,
+                              [wNickname] ,
+                              [wRole] ,
+                              [wSpeakLangCd] ,
+                              [wWritenLangCd] ,
+                              [wGender] ,
+                              [wBirthdate] ,
+                              [wNationality] ,
+                              [wProvince] ,
+                              [wAddress] ,
+                              [wTelBusiness] ,
+                              [wTelHome] ,
+                              [wTelOther] ,
+                              [wStatus] ,
+                              [wCrtBy] ,
+                              [wCrtDt] ,
+                              [wUpdBy] ,
+                              [wUpdDt]
 							    
 							)
-                            SELECT
-	            	                s.RowID ,
-									s.wAgentCodeIn ,
-									s.wCName ,
-									s.wEName ,
-									s.wNickname ,
-									s.wRole ,
-									s.wSpeakLangCd ,
-									s.wWritenLangCd ,
-									s.wGender ,
-									s.wBirthdate ,
-									s.wNationality ,
-									s.wProvince ,
-									s.wAddress ,
-									s.wTelBusiness ,
-									s.wTelHome ,
-									s.wTelOther ,
-									s.wStatus ,
-									s.wUpdBy ,
-									dbo.fnUTC8Now(),
-									s.wUpdBy ,
-									dbo.fnUTC8Now()
+                            SELECT  s.RowID ,
+                                    s.wAgentCodeIn ,
+                                    s.wCName ,
+                                    s.wEName ,
+                                    s.wNickname ,
+                                    s.wRole ,
+                                    s.wSpeakLangCd ,
+                                    s.wWritenLangCd ,
+                                    s.wGender ,
+                                    s.wBirthdate ,
+                                    s.wNationality ,
+                                    s.wProvince ,
+                                    s.wAddress ,
+                                    s.wTelBusiness ,
+                                    s.wTelHome ,
+                                    s.wTelOther ,
+                                    s.wStatus ,
+                                    s.wUpdBy ,
+                                    dbo.fnUTC8Now() ,
+                                    s.wUpdBy ,
+                                    dbo.fnUTC8Now()
                             FROM    #sDataSet_SetClientInfo s;
                 END;
             ELSE
                 IF @pActionType = 'U'
                     BEGIN
                         UPDATE  met
-              SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string
-								met.wAgentCodeIn = tmp.wAgentCodeIn ,				
-								met.wCName = tmp.wCName ,
-								met.wEName = tmp.wEName ,
-								met.wNickname = tmp.wNickname ,
-								met.wRole = tmp.wRole ,
-								met.wSpeakLangCd = tmp.wSpeakLangCd ,
-								met.wWritenLangCd = tmp.wWritenLangCd ,
-								met.wGender = tmp.wGender ,
-								met.wBirthdate = tmp.wBirthdate ,
-								met.wNationality = tmp.wNationality ,
-								met.wProvince = tmp.wProvince ,
-								met.wAddress = tmp.wAddress ,
-								met.wTelBusiness = tmp.wTelBusiness ,
-								met.wTelHome = tmp.wTelHome ,
-								met.wTelOther = tmp.wTelOther ,
-								met.wStatus = tmp.wStatus ,
+                        SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string
+                                met.wAgentCodeIn = tmp.wAgentCodeIn ,
+                                met.wCName = tmp.wCName ,
+                                met.wEName = tmp.wEName ,
+                                met.wNickname = tmp.wNickname ,
+                                met.wRole = tmp.wRole ,
+                                met.wSpeakLangCd = tmp.wSpeakLangCd ,
+                                met.wWritenLangCd = tmp.wWritenLangCd ,
+                                met.wGender = tmp.wGender ,
+                                met.wBirthdate = tmp.wBirthdate ,
+                                met.wNationality = tmp.wNationality ,
+                                met.wProvince = tmp.wProvince ,
+                                met.wAddress = tmp.wAddress ,
+                                met.wTelBusiness = tmp.wTelBusiness ,
+                                met.wTelHome = tmp.wTelHome ,
+                                met.wTelOther = tmp.wTelOther ,
+                                met.wStatus = tmp.wStatus ,
                                 met.wUpdBy = tmp.wUpdBy ,
                                 met.wUpdDt = dbo.fnUTC8Now()
                         FROM    dbo.mPerson AS met
                                 INNER JOIN #sDataSet_SetClientInfo tmp ON met.RowID = tmp.RowID
                         WHERE   met.RowID = tmp.RowID;
                     END;
-                ELSE                  
-					IF @pActionType = 'D'
+                ELSE
+                    IF @pActionType = 'D'
                         BEGIN						
-                           UPDATE dbo.mPerson
-								SET 
-								wStatus='T',
-								wUpdDt = dbo.fnUTC8Now()  
-								WHERE   RowID IN (SELECT RowID FROM #sDataSet_SetClientInfo );
-                   END;	
+                            UPDATE  dbo.mPerson
+                            SET     wStatus = 'T' ,
+                                    wUpdDt = dbo.fnUTC8Now()
+                            WHERE   RowID IN ( SELECT   RowID
+                                               FROM     #sDataSet_SetClientInfo );
+                        END;	
 
-		  IF @sBeginTranCount = 0
+            IF @sBeginTranCount = 0
                 AND @@trancount > 0
                 BEGIN
                     COMMIT;
@@ -181,7 +178,7 @@ AS
           
             RETURN;    
 			
-		END TRY
+        END TRY
         BEGIN CATCH
             DECLARE @vErrorNum INT ,
                 @vCatchErrorMessage NVARCHAR(4000) ,
@@ -190,30 +187,31 @@ AS
                 @vRtnCodeLog INT ,
                 @vErrMessageLog NVARCHAR(4000);
 	        
-			SET  @vErrorNum = ERROR_NUMBER();
-			SET  @vCatchErrorMessage = ERROR_MESSAGE();
-			SET  @xstate = XACT_STATE();
-			SET  @vProcedureName = OBJECT_NAME(@@PROCID);
+            SET @vErrorNum = ERROR_NUMBER();
+            SET @vCatchErrorMessage = ERROR_MESSAGE();
+            SET @xstate = XACT_STATE();
+            SET @vProcedureName = OBJECT_NAME(@@PROCID);
 			
             IF ISNULL(@pErrCode, 0) = 0
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ',
-                                  @vCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
 			
-			IF @sBeginTranCount = 0 BEGIN
-				IF @xstate != 0
-					ROLLBACK;
-	            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
-			END
-			ELSE
-				THROW;
+            IF @sBeginTranCount = 0
+                BEGIN
+                    IF @xstate != 0
+                        ROLLBACK;
+                    EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @vProcedureName, @pErrMsg, @vRtnCodeLog OUTPUT, @vErrMessageLog OUTPUT;
+                END;
+            ELSE
+                THROW;
 
         END CATCH;
 	
         EXEC sp_xml_removedocument @sDocHandle;
 
-		IF OBJECT_ID('tempdb..#sDataSet_SetClientInfo') IS NOT NULL DROP TABLE #sDataSet_SetClientInfo    
+        IF OBJECT_ID('tempdb..#sDataSet_SetClientInfo') IS NOT NULL
+            DROP TABLE #sDataSet_SetClientInfo;    
 		
     END;

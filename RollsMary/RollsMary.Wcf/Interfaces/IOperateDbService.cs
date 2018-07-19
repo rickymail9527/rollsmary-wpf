@@ -373,5 +373,33 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetOperateTranCustFace")]
         ResponseModels.OnlyMsgRp SetOperateTranCustFace(SetOperateTranCustFaceRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerMappingByCustRID")]
+        GetCustomerMappingByCustRIDRp GetCustomerMappingByCustRID(GetCustomerMappingByCustRIDRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetCustomerMapping")]
+        ResponseModels.OnlyMsgRp SetCustomerMapping(SetCustomerMappingRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerMappingLst")]
+        GetCustomerMappingLstRp GetCustomerMappingLst(GetCustomerMappingLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOperateTableHisList")]
+        GetOperateTableHisListRp GetOperateTableHisList(GetOperateTableHisListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOperateTableHis_ByRowID")]
+        GetOperateTableHis_ByRowIDRp GetOperateTableHis_ByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetOperateTableHis")]
+        ResponseModels.OnlyMsgRp SetOperateTableHis(SetOperateTableHisRt pRt);
+
     }
 }

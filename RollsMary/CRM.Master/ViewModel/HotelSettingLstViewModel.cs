@@ -99,7 +99,8 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadHotelSettingData();
+            //LoadHotelSettingData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -121,7 +122,6 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadHotelSettingData();
             base.Run_ResetCommand();
         }
         #endregion
@@ -134,6 +134,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadHotelSettingData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -142,9 +143,7 @@ namespace CRM.Master.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = HotelResultData, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.HOTELSETTINGDTL };
             CreatePopup(typeof(HotelSettingDtlView), "", _param, true, ActionType.INSERT);
-            LoadHotelSettingData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -200,9 +199,15 @@ namespace CRM.Master.ViewModel {
                         wIsBase = '0',
                     });
                 SetHotelRt rt = new SetHotelRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
-                __repository.SetHotel(rt, ActionType.DELETE);
+                var _rp = __repository.SetHotel(rt, ActionType.DELETE);
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel ", ParamIn.bActionType.ToString(), _rp.msg));
+                } else {
+                    CRM.Share.Global.OptionLst.HotelLst.ClearHotelLst();//酒店設定有更改就要清空HotelLst,以便從新Load數據
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Hotel Delete", ex.Message));
             } finally {
@@ -322,7 +327,8 @@ namespace CRM.Master.ViewModel {
                     pSort = SortedCustomQueryColumn,
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = __UcPagerVM.PageNum,
-                    bPageSize = __UcPagerVM.PageSize
+                    bPageSize = __UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetHotelRp _u = await __repository.GetHotelAsync(_rt);
 
@@ -469,9 +475,7 @@ namespace CRM.Master.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                __UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -651,7 +655,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadHotelSettingData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadHotelSettingData();
+                    }
+
                     break;
             }
         }

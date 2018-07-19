@@ -9,6 +9,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -65,7 +66,7 @@ namespace CRM.Booking.ViewModel {
         private bool AmountLock = false;
         private bool IsStoreCard = false; //Check if Store Card then unlock Checking --如果公司內部卡, 需要顯示相同場館ONLY
         private bool IsStoreNegative = false;
-
+        private bool _isFirstLoad;
         private TransferModel __tcm;
         #endregion PRIVATE VARIABLES
 
@@ -109,7 +110,10 @@ namespace CRM.Booking.ViewModel {
         private bool __isShowCashTransfer;
         public bool IsShowCashTransfer {
             get { return __isShowCashTransfer; }
-            set { Set(() => IsShowCashTransfer, ref __isShowCashTransfer, value); }
+            set {
+                Set(() => IsShowCashTransfer, ref __isShowCashTransfer, value);
+                IsIVRProcessEnable = !value;
+            }
         }
 
         private bool __IsWithStore = true;
@@ -153,6 +157,65 @@ namespace CRM.Booking.ViewModel {
             get { return __isEnable; }
             set { Set(() => IsEnable, ref __isEnable, value); }
         }
+        private bool __isShowByPassAgent;
+        public bool IsShowByPassAgent {
+            get { return __isShowByPassAgent; }
+            set { Set(() => IsShowByPassAgent, ref __isShowByPassAgent, value); }
+        }
+        private bool __isByPass;
+        public bool IsByPass {
+            get { return __isByPass; }
+            set {
+                Set(() => IsByPass, ref __isByPass, value);
+                CashTransferResultData.wIsByPass = value ? 'Y' : 'N';
+                IsShowIVRProcess = !value;
+
+
+                if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                    IsShowCashTransfer = value;
+
+                    if (UcAmountVM_To != null && UcAmountVM_To.wAmount_Win > 0) {
+                        UcAmountVM_To.wAmount_Win = 0;
+                    }
+                    if (UcCustomerVM != null) {
+                        UcCustomerVM.wCustCName = string.Empty;
+                        UcCustomerVM.wCustomerRID = 0;
+                    }
+                    if (UcAmountVM != null) {
+                        if (UcAmountVM.wAmount_Win > 0)
+                            UcAmountVM.wAmount_Win = 0;
+                        if (UcAmountVM.wAmount > 0)
+                            UcAmountVM.wAmount = 0;
+                        UcAmountVM.wCurrCode = "";
+                    }
+                    if (CashTransferResultData != null && !string.IsNullOrEmpty(CashTransferResultData.wRemark)) {
+                        CashTransferResultData.wRemark = CashTransferResultData.wRefNo;
+                    }
+                    wExchangeFxRate = 1;
+                }
+
+            }
+        }
+        private bool __isShowIVRProcess;
+        public bool IsShowIVRProcess {
+            get { return __isShowIVRProcess; }
+            set { Set(() => IsShowIVRProcess, ref __isShowIVRProcess, value); }
+        }
+        private bool __isIVRProcess;
+        public bool IsIVRProcess {
+            get { return __isIVRProcess; }
+            set {
+                Set(() => IsIVRProcess, ref __isIVRProcess, value);
+                CashTransferResultData.wIsIVRProcess = value ? 'Y' : 'N';
+                IsShowByPassAgent = !value;
+            }
+        }
+        private bool __isIVRProcessEnable;
+        public bool IsIVRProcessEnable {
+            get { return __isIVRProcessEnable; }
+            set { Set(() => IsIVRProcessEnable, ref __isIVRProcessEnable, value); }
+        }
+
         private DataList<GetBookingByCashTransferResult> __bookingRefNoLstData;
         public DataList<GetBookingByCashTransferResult> BookingRefNoLstData {
             get { return __bookingRefNoLstData; }
@@ -380,6 +443,7 @@ namespace CRM.Booking.ViewModel {
                     if (!AmountLock) {
                         AmountLock = true;
                         UcAmountVM_To.wAmount_Win = UcAmountVM.wAmount_Win * wExchangeFxRate ?? 1;
+                        UcAmountVM_To.wAmount_Win = Math.Round(UcAmountVM_To.wAmount_Win, 0);
                         AmountLock = false;
                     }
                     Gen_Remark();
@@ -470,6 +534,13 @@ namespace CRM.Booking.ViewModel {
         public string wSysRemark { get { return __wSysRemark; } set { Set(() => wSysRemark, ref __wSysRemark, value); } }
         private string __wSysRemark_Org = "";
         public string wSysRemark_Org { get { return __wSysRemark_Org; } set { Set(() => wSysRemark_Org, ref __wSysRemark_Org, value); } }
+
+        private string __inAgentName;
+        public string InAgentName {
+            get { return __inAgentName; }
+            set { Set(() => InAgentName, ref __inAgentName, value); }
+        }
+
         private decimal? __wExchangeFxRate = 1;
         public decimal? wExchangeFxRate {
             get { return __wExchangeFxRate; }
@@ -575,6 +646,12 @@ namespace CRM.Booking.ViewModel {
             get { return __AgentChipsByCage_Data_Item; }
             set { Set(() => AgentChipsByCage_Data_Item, ref __AgentChipsByCage_Data_Item, value); }
         }
+
+        private ObservableCollection<Option> __inAgentLst;
+        public ObservableCollection<Option> InAgentLst {
+            get { return this.__inAgentLst; }
+            set { Set(() => InAgentLst, ref __inAgentLst, value); }
+        }
         #endregion PROPERTY
 
         #region CONSTRUCTOR
@@ -595,26 +672,36 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
+
             if (SelectedServiceCounter == null) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeCASHTRANSFERDTL_Core, " " + Lang.txtInCounterRidByName)));
                 return false;
             } else if (string.IsNullOrEmpty(UcOutAgentVM.wAgentCodeIn)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeCASHTRANSFERDTL_Core, " " + Lang.txtOutAgentCodeIn)));
                 return false;
-            } else if (string.IsNullOrEmpty(UcInAgentVM.wAgentCodeIn)) {
+            } else if (string.IsNullOrEmpty(InAgentName) || string.IsNullOrEmpty(UcInAgentVM.wAgentCodeIn)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeCASHTRANSFERDTL_Core, " " + Lang.txtInAgentCodeIn)));
                 return false;
             } else if (CashTransferResultData.wIsAuthorized == 'N') {
                 ShowMessage(DialogType.Caution, Lang.msgIVRError);
                 return false;
             }
-            //else if (string.IsNullOrEmpty(CashTransferResultData.wCurrCd)) {
-            //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeCASHTRANSFERDTL_Core, " " + Lang.wCurrCode)));
-            //    return false;
-            //} else if (CashTransferResultData.wAmount <= 0) {
-            //    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeCASHTRANSFERDTL_Core, " " + Lang.wAmount)));
-            //    return false;
-            //}
+
+            if (IsByPass == false && IsIVRProcess == false) {
+                //提示選擇一種認證方式
+                ShowMessage(DialogType.Caution, Lang.global_msgInfoPlsChoose + Lang.txtCheckUserActionMode);
+                return false;
+            } else if (IsIVRProcess && IsShowCashTransfer == false) {
+                ShowMessage(DialogType.Caution, Lang.msgIVRError);
+                return false;
+            } else if (string.IsNullOrEmpty(UcAmountVM.wCurrCode)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeCASHTRANSFERDTL_Core, " " + Lang.txtTransferOut + Lang.wCurrCode)));
+                return false;
+            } else if (UcAmountVM.wAmount_Win <= 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeCASHTRANSFERDTL_Core, " " + Lang.txtTransferOut + Lang.global_txtAmount)));
+                return false;
+            }
+
             //Check 存卡提款額
             if ((ParamIn.bActionType.Equals(ActionType.INSERT)) && wTotalWithDraw > 0 && wTotalWithDraw != Math.Round(UcAmountVM.wAmount) + Math.Round(UcAmountVM.wAmount_Win)) {
                 ShowMessage(DialogType.Caution, string.Concat(Lang.global_msgInputAmountError, "-", Lang.ChipTranTypeB));
@@ -635,7 +722,10 @@ namespace CRM.Booking.ViewModel {
             IsCashTransferEnabled = true;
             IsShowCashTransfer = false;
             IsShowAutoTransferMsg = false;
+            IsShowByPassAgent = true;
+            IsShowIVRProcess = true;
             SelectedBookingRefNoLstData = new DataList<GetBookingByCashTransferResult>();
+            //LoadInAgentLst();
 
             if (ParamIn != null)
                 PageActionType = ParamIn.bActionType;
@@ -647,9 +737,13 @@ namespace CRM.Booking.ViewModel {
                 IsShowCashTransfer = true;
                 IsEnable = false;
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
+                _isFirstLoad = true;
                 IsEnable = true;
                 UcAmountVM.wCurrCode = "";
-                GenTransferGuid();
+                TransferGuid = GenGuid("CTC");
+                CashTransferResultData.wCrtDt = DateTime.Now;
+                CashTransferResultData.wRefNo = __repository.GetCashTransferRefNo();
+                CashTransferResultData.wRemark = string.IsNullOrEmpty(CashTransferResultData.wRefNo) ? CashTransferResultData.wRemark : string.Concat(CashTransferResultData.wRefNo, "\r\n", CashTransferResultData.wRemark);
                 if (ParamIn.bData != null && ParamIn.bData is GetBookingByCashTransferResult) {
                     GetBookingByCashTransferResult _r = ParamIn.bData as GetBookingByCashTransferResult;
                     UcOutAgentVM.wAgentCodeIn = CashTransferResultData.wOutAgentCodeIn = _r.wDebitAgentCodeIn;
@@ -664,7 +758,6 @@ namespace CRM.Booking.ViewModel {
                 CashTransferResultData.wStatus = 'A';
                 CashTransferResultData.wInCurrCd = SysInfo.mServiceCounter.Where(obj => obj.RowID == CashTransferResultData.wInCounterRid).Select(obj => obj.wCurrCode).FirstOrDefault();
                 CashTransferResultData.wCashTransferStatus = "P";
-                CashTransferResultData.wCrtDt = DateTime.Now;
             }
 
             __oldCashTransferResultData = CashTransferResultData;
@@ -693,6 +786,17 @@ namespace CRM.Booking.ViewModel {
         #region EVENTS
         private void __ucOutAgentVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             try {
+                if (e.PropertyName == "wAgentCode" || e.PropertyName == "wAgentCodeIn") {
+                    if (!string.IsNullOrEmpty(UcOutAgentVM?.wAgentCodeIn) && !string.IsNullOrEmpty(UcOutAgentVM?.wAgentCode)) {
+
+                        if (InAgentLst == null || (InAgentLst?.Count(obj => obj.Key == UcOutAgentVM.wAgentCodeIn) <= 0)) {
+                            InAgentLst?.Clear();
+                            LoadInAgentLst();
+                            InAgentLst.Add(new Option { Title = UcOutAgentVM.wAgentCode, Key = UcOutAgentVM.wAgentCodeIn });
+                        }
+                    }
+                }
+
                 if (e.PropertyName != "wAgentCodeIn") {
                     return;
                 } else {
@@ -716,6 +820,7 @@ namespace CRM.Booking.ViewModel {
                         IsStoreNegative = UcOutAgentVM.AgentData.wStoreNegative == 'Y' && UcOutAgentVM.AgentData.wStoreNegativeAmt < 0;
                     }
                 }
+
                 CashTransferResultData.wOutAgentCodeIn = UcOutAgentVM.wAgentCodeIn;
                 if (!string.IsNullOrEmpty(UcOutAgentVM.wAgentCodeIn) && UcOutAgentVM.AgentData != null) {
                     if (UcOutAgentVM.AgentData.wExpAutoTransfer == 'Y') {
@@ -729,22 +834,15 @@ namespace CRM.Booking.ViewModel {
                 IsAllChosenRefNoSelected = false;
                 LoadBookingByCashTransfer();
 
-                if (ParamIn.bActionType.Equals(ActionType.INSERT) && ParamIn.bData != null && ParamIn.bData is GetBookingByCashTransferResult) {
-                    long _bookingRefNo = (ParamIn.bData as GetBookingByCashTransferResult).RowID;
-                    if (BookingRefNoLstData.Any(obj => obj.RowID == _bookingRefNo) && !CashTransferDtlData.Any(obj => obj.wBookingRid == _bookingRefNo)) {
-                        IsDirty = true;
-                        GetBookingByCashTransferResult _itemCopy = (GetBookingByCashTransferResult)RollsMary.Share.Utils.CloneObject(BookingRefNoLstData.Where(obj => obj.RowID == _bookingRefNo).FirstOrDefault());
-                        CashTransferDtlData.Add(new GetCashTransferDtlLstResult() {
-                            RowID = 0,
-                            wCashTransferRid = CashTransferResultData.RowID,
-                            wBookingRid = _itemCopy.RowID,
-                            wStatus = 'A',
-                            wCrtBy = base.UpdateUserRid ?? 0,
-                            RecordState = "I"
-                        });
-                        BookingRefNoLstData.Where(obj => obj.RowID == _bookingRefNo).Foreach(obj => obj.wIsSelected = 'Y');
-                        SelectedBookingRefNoLstData.Add(_itemCopy);
-                    }
+                if (IsByPass) {
+                    IsByPass = false;
+                } else if (IsIVRProcess) {
+                    IsIVRProcess = false;
+                    IsByPass = false;
+                }
+                if (_isFirstLoad && !string.IsNullOrEmpty(UcOutAgentVM?.wAgentCodeIn)) {
+                    IsByPass = true;
+                    _isFirstLoad = false;
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -762,14 +860,15 @@ namespace CRM.Booking.ViewModel {
                 GetBookingByCashTransferRt _rt = new GetBookingByCashTransferRt() {
                     pCrtDt = CashTransferResultData.wCrtDt,
                     pDebitAgentCodeIn = CashTransferResultData.wOutAgentCodeIn,
-                    pLangCd = LoginInfo.wUsrSysLang,
-                    pPageNum = 1,
-                    pPageSize = Int32.MaxValue
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bPageNum = 1,
+                    bPageSize = Int32.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
                 };
-                GetBookingByCashTransferRp _u = await __repository.GetBookingByCashTransferAsync(_rt);
+                var _u = await Task.Factory.StartNew(() => __repository.GetBookingByCashTransfer(_rt));
 
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         BookingRefNoLstData = new DataList<GetBookingByCashTransferResult>(_u.wLst);
                         // Set SelectedBookingRefNoLstData
                         if (CashTransferDtlData != null && CashTransferDtlData.Count() > 0) {
@@ -784,6 +883,23 @@ namespace CRM.Booking.ViewModel {
                             BookingRefNoLstData.Clear();
                         if (SelectedBookingRefNoLstData != null)
                             SelectedBookingRefNoLstData.Clear();
+                    }
+                    if (ParamIn.bActionType.Equals(ActionType.INSERT) && ParamIn.bData != null && ParamIn.bData is GetBookingByCashTransferResult) {
+                        long _bookingRefNo = (ParamIn.bData as GetBookingByCashTransferResult).RowID;
+                        if (BookingRefNoLstData.Any(obj => obj.RowID == _bookingRefNo) && !CashTransferDtlData.Any(obj => obj.wBookingRid == _bookingRefNo)) {
+                            IsDirty = true;
+                            GetBookingByCashTransferResult _itemCopy = (GetBookingByCashTransferResult)RollsMary.Share.Utils.CloneObject(BookingRefNoLstData.Where(obj => obj.RowID == _bookingRefNo).FirstOrDefault());
+                            CashTransferDtlData.Add(new GetCashTransferDtlLstResult() {
+                                RowID = 0,
+                                wCashTransferRid = CashTransferResultData.RowID,
+                                wBookingRid = _itemCopy.RowID,
+                                wStatus = 'A',
+                                wCrtBy = base.UpdateUserRid ?? 0,
+                                RecordState = "I"
+                            });
+                            BookingRefNoLstData.Where(obj => obj.RowID == _bookingRefNo).Foreach(obj => obj.wIsSelected = 'Y');
+                            SelectedBookingRefNoLstData.Add(_itemCopy);
+                        }
                     }
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
@@ -804,9 +920,10 @@ namespace CRM.Booking.ViewModel {
                 }
 
                 GetCashTransferRt _rt = new GetCashTransferRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
-                GetCashTransferRp _u = await __repository.GetCashTransferAsync(_rt);
+                GetCashTransferRp _u = await Task.Factory.StartNew(() => __repository.GetCashTransfer(_rt));
 
                 if (_u.msg == "OK") {
                     CashTransferResultData = _u.wLst.FirstOrDefault();
@@ -823,6 +940,9 @@ namespace CRM.Booking.ViewModel {
                     UcAmountVM.wFxRate = CashTransferResultData.wOutCurrRate;
                     UcAmountVM.wAmount_Win = CashTransferResultData.wOutAmount;
                     IsAutoAdjust = CashTransferResultData.wIsAutoAdjust == 'Y' ? true : false;
+                    IsIVRProcess = CashTransferResultData.wIsIVRProcess == 'Y' ? true : false;
+                    IsShowByPassAgent = !IsIVRProcess;
+                    IsByPass = CashTransferResultData.wIsByPass == 'Y' ? true : false;
                     UcDateVM.wDate = CashTransferResultData.wTranDt;
                     UcCompanyVM.wCompNo = CashTransferResultData.wRollexCompNo;
                     UcCustomerVM.wCustCName = CashTransferResultData.wDepositor;
@@ -834,9 +954,10 @@ namespace CRM.Booking.ViewModel {
 
                     if (!IsAutoAdjust) {
                         GetCashTransferCageDtlRt _getcageRt = new GetCashTransferCageDtlRt() {
-                            pCashTranID = CashTransferResultData.RowID
+                            pCashTranRid = CashTransferResultData.RowID,
+                            bIp = LoginInfo.wCurrentIp
                         };
-                        GetCashTransferCageDtlRp _getcageRp = await __repository.GetCashTransferCageDtlAsync(_getcageRt);
+                        GetCashTransferCageDtlRp _getcageRp = await Task.Factory.StartNew(() => __repository.GetCashTransferCageDtl(_getcageRt));
                         if (_getcageRp.msg == "OK" && _getcageRp.wLst.Count() > 0) {
                             foreach (var item in _getcageRp.wLst) {
                                 AgentChipsByCage_Full_Data.Where(c => c.wCageCodeIn == item.wCageCodeIn).FirstOrDefault().wWithdrawAmt = item.wAmount;
@@ -865,14 +986,15 @@ namespace CRM.Booking.ViewModel {
                 GetCashTransferDtlLstRt _rt = new GetCashTransferDtlLstRt() {
                     pCashTransferRid = pRowID,
                     pBookingRid = 0,
-                    pLangCd = LoginInfo.wUsrSysLang,
-                    pPageNum = 1,
-                    pPageSize = Int32.MaxValue
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bPageNum = 1,
+                    bPageSize = Int32.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
                 };
-                GetCashTransferDtlLstRp _u = await __repository.GetCashTransferDtlLstAsync(_rt);
+                GetCashTransferDtlLstRp _u = await Task.Factory.StartNew(() => __repository.GetCashTransferDtlLst(_rt));
 
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         CashTransferDtlData = new DataList<GetCashTransferDtlLstResult>(_u.wLst);
                     } else {
                         if (CashTransferDtlData != null)
@@ -894,7 +1016,7 @@ namespace CRM.Booking.ViewModel {
                 if (__tcm != null) {
                     ActionCashTransferRt _rt = new ActionCashTransferRt();
                     _rt.pCashTransferResult = GetUpdatedCashTransferResultData();
-                    _rt.pCashTransferDtlResult = GetUpdatedCashTransferDtlResultData();
+                    _rt.pCashTransferDtlLst = GetUpdatedCashTransferDtlResultData();
                     _rt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rt.bMainCageCodeIn = LoginInfo.wCageMainCodeIn;
                     _rt.bMainCounter = LoginInfo.wCounterMain;
@@ -905,7 +1027,8 @@ namespace CRM.Booking.ViewModel {
                     _rt.pRemark = string.Empty;
                     _rt.bNonceToken = __nonceGuid;
                     _rt.pTransferModel = __tcm;
-                    ActionCashTransferRp _rp = await __repository.ActionCashTransferAsync(_rt);
+                    _rt.bIp = LoginInfo.wCurrentIp;
+                    ActionCashTransferRp _rp = await Task.Factory.StartNew(() => __repository.ActionCashTransfer(_rt));
 
                     if (!_rp.msg.Equals("OK")) {
                         ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Cash Transfer Details", ParamIn.bActionType.ToString(), _rp.msg));
@@ -918,12 +1041,13 @@ namespace CRM.Booking.ViewModel {
                             CashTransferDtlData.Clear();
                             SelectedBookingRefNoLstData.Clear();
 
+                            PageActionType = ParamIn.bActionType = ActionType.UPDATE;
+
                             LoadCashTransfer(_rowID);
                             LoadCashTransferDtl(_rowID);
                             await Task.Delay(500);
                             LoadBookingByCashTransfer();
 
-                            ParamIn.bActionType = ActionType.UPDATE;
                             IsEnable = false;
                             ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
                         }
@@ -990,6 +1114,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool ConfirmTransfer() {
+            if (CashTransferResultData != null)
+                wRemark = CashTransferResultData.wRemark;
             TransferCentreModel pTCM = new TransferCentreModel();
             pTCM.pGUID = CashTransferResultData.wTransferGUID;
             bool _isConfirmTransfer = false;
@@ -1019,6 +1145,8 @@ namespace CRM.Booking.ViewModel {
             pTM.wCheckGuid = 'Y';
             pTM.wWithStore = 'Y';
             pTM.wWinFirst = 'Y';
+            pTM.wType = "CRMTRAN";
+            pTM.wCRMSkipIVR = IsByPass ? 'Y' : 'N';
 
             if (wTotalWithDraw > 0) {
                 foreach (GetAgentChipsByCage_CRMResult item in AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt > 0)) {
@@ -1036,7 +1164,7 @@ namespace CRM.Booking.ViewModel {
                         wCounter = item.wCounter,
                         wAmount = item.wWithdrawAmt ?? 0,
                         wCurrCode = UcAmountVM.wCurrCode,
-                        wFxRate = UcAmountVM.wFxRate,
+                        wFxRate = UcAmountVM.wCurrCode == UcAmountVM_To.wCurrCode ? 1 : wExchangeFxRate ?? 1,
                         wFxRateToHKD = UcAmountVM.wFxRate,
                         wRefNo = "",
                         wRemark = _Final_Remark,
@@ -1061,7 +1189,7 @@ namespace CRM.Booking.ViewModel {
                     wCounter = "",
                     wAmount = UcAmountVM.wAmount_Win,
                     wCurrCode = UcAmountVM.wCurrCode,
-                    wFxRate = UcAmountVM.wFxRate,
+                    wFxRate = UcAmountVM.wCurrCode == UcAmountVM_To.wCurrCode ? 1 : wExchangeFxRate ?? 1,
                     wFxRateToHKD = UcAmountVM.wFxRate,
                     wRefNo = "",
                     wRemark = _Final_Remark,
@@ -1072,8 +1200,44 @@ namespace CRM.Booking.ViewModel {
                 _tmpDtlCount++;
             }
 
+            //如果自己轉自己, 需要加入CASH OUT
+            int _SpecialTran = 1;
+
+            if (UcOutAgentVM.wAgentCodeIn == CashTransferResultData.wInAgentCodeIn) {
+
+                //要Set 返wSelfTransfer = 'Y'
+                pTM.wSelfTransfer = 'Y';
+                _SpecialTran = 2;
+
+                pTM.TransferDtl.Add(new TransferModelDtl() {
+                    //自己轉自己..用第二條TRAN
+                    TranID = 1,
+                    DtlID = _tmpDtlCount,
+                    wTranSeq = _tmpDtlCount,
+                    wTransferTranType = TransferTranType.TO,
+                    wTransferType = TransferType.CHIP,
+                    RowID = 0,
+                    wAgentCodeIn = CashTransferResultData.wInAgentCodeIn,
+                    wType = "B",
+                    wCompNo = UcAmountVM_To.wCompNo,
+                    wCageCodeIn = UcAmountVM_To.wCageCodeIn,
+                    wCounter = LoginInfo.wCounter,
+                    wAmount = UcAmountVM_To.wAmount_Win,
+                    wCurrCode = UcAmountVM_To.wCurrCode,
+                    wFxRate = 1,
+                    wFxRateToHKD = UcAmountVM_To.wFxRate,
+                    wRefNo = "",
+                    wRemark = _Final_Remark,
+                    wSysRemark = wSysRemark_Org,
+                    ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" } //轉帳後一定係STORE_C
+                });
+
+                _tmpDtlCount++;
+            }
+
+
             pTM.TransferDtl.Add(new TransferModelDtl() {
-                TranID = 1,
+                TranID = _SpecialTran,
                 DtlID = _tmpDtlCount,
                 wTranSeq = _tmpDtlCount,
                 wTransferTranType = TransferTranType.TO,
@@ -1086,10 +1250,10 @@ namespace CRM.Booking.ViewModel {
                 wCounter = LoginInfo.wCounter,
                 wAmount = UcAmountVM_To.wAmount_Win,
                 wCurrCode = UcAmountVM_To.wCurrCode,
-                wFxRate = UcAmountVM_To.wFxRate,
+                wFxRate = 1,
                 wFxRateToHKD = UcAmountVM_To.wFxRate,
                 wRefNo = "",
-                wRemark = "",
+                wRemark = _Final_Remark,
                 wSysRemark = wSysRemark_Org,
                 ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" } //轉帳後一定係STORE_C
             });
@@ -1140,6 +1304,8 @@ namespace CRM.Booking.ViewModel {
                 wInAgentCodeIn = CashTransferResultData.wInAgentCodeIn,
                 wOutAgentCodeIn = CashTransferResultData.wOutAgentCodeIn,
                 wIsAuthorized = CashTransferResultData.wIsAuthorized,
+                wIsByPass = CashTransferResultData.wIsByPass,
+                wIsIVRProcess = CashTransferResultData.wIsIVRProcess,
                 wInCurrCd = CashTransferResultData.wInCurrCd,
                 wInCurrRate = CashTransferResultData.wInCurrRate,
                 wInAmount = CashTransferResultData.wInAmount,
@@ -1174,36 +1340,19 @@ namespace CRM.Booking.ViewModel {
         private void ProcessIVR(object param) {
             if (!string.IsNullOrEmpty(UcOutAgentVM.wAgentCodeIn)) {
                 bool _rtnResult = false;
-                _rtnResult = CreatePopup(typeof(PopupIVRView), "CheckIVR", new ActionByModel() {
+                var ActionModel = new ActionByModel() {
                     IVRType = IVRType.CHECKING_PWD,
                     pAgentCodeIn = UcOutAgentVM.wAgentCodeIn,
                     pUpLvlAgentCodeIn = UcOutAgentVM.AgentData.wUpLvlAgentCodeIn,
                     pType = UcOutAgentVM.AgentData.wType
-                });
+                };
+                _rtnResult = CreatePopup(typeof(PopupIVRView), "CheckIVR", ActionModel);
 
                 if (CashTransferResultData.wIsAuthorized != 'Y')
                     CashTransferResultData.wIsAuthorized = _rtnResult ? 'Y' : 'N';
 
                 if (CashTransferResultData.wIsAuthorized == 'Y') {
                     IsShowCashTransfer = true;
-
-                    if (ParamIn.bActionType.Equals(ActionType.INSERT) && ParamIn.bData != null && ParamIn.bData is GetBookingByCashTransferResult) {
-                        long _bookingRefNo = (ParamIn.bData as GetBookingByCashTransferResult).RowID;
-                        if (BookingRefNoLstData.Any(obj => obj.RowID == _bookingRefNo) && !CashTransferDtlData.Any(obj => obj.wBookingRid == _bookingRefNo)) {
-                            IsDirty = true;
-                            GetBookingByCashTransferResult _itemCopy = (GetBookingByCashTransferResult)RollsMary.Share.Utils.CloneObject(BookingRefNoLstData.Where(obj => obj.RowID == _bookingRefNo).FirstOrDefault());
-                            CashTransferDtlData.Add(new GetCashTransferDtlLstResult() {
-                                RowID = 0,
-                                wCashTransferRid = CashTransferResultData.RowID,
-                                wBookingRid = _itemCopy.RowID,
-                                wStatus = 'A',
-                                wCrtBy = base.UpdateUserRid ?? 0,
-                                RecordState = "I"
-                            });
-                            BookingRefNoLstData.Where(obj => obj.RowID == _bookingRefNo).Foreach(obj => obj.wIsSelected = 'Y');
-                            SelectedBookingRefNoLstData.Add(_itemCopy);
-                        }
-                    }
                 }
             }
         }
@@ -1360,7 +1509,8 @@ namespace CRM.Booking.ViewModel {
                     pAgentCodeIn = pAgentCodeIn,
                     pCurrCode = pCurrCode,
                     //pLocationGrp = "",
-                    puserRid = LoginInfo.wUserRid
+                    pUserRid = LoginInfo.wUserRid,
+                    bIp = LoginInfo.wCurrentIp
                 });
                 if (_u.msg == "OK") {
                     if (_u.wLst != null && _u.wLst.Count() > 0) {
@@ -1397,7 +1547,8 @@ namespace CRM.Booking.ViewModel {
                 IsBusy1 = true;
                 GetAgentHoldAmount_ByCurrCode_CRMRp _u = __repository.GetAgentHoldAmount_ByCurrCode_CRM(new GetAgentHoldAmount_ByCurrCode_CRMRt() {
                     pAgentCodeIn = pAgentCodeIn,
-                    pCurrCode = pCurrCode
+                    pCurrCode = pCurrCode,
+                    bIp = LoginInfo.wCurrentIp
                 });
                 if (_u.msg == "OK") {
 
@@ -1463,6 +1614,20 @@ namespace CRM.Booking.ViewModel {
                 }
 
                 _data.wWithdrawAmt = _data.wWithdrawAmt_Store + _data.wWithdrawAmt_Win;
+            }
+        }
+        private void LoadInAgentLst() {
+            try {
+                ObservableCollection<Option> __lst = new ObservableCollection<Option>();
+                __lst.Add(new Option { Title = string.Empty, Key = " " });
+                GetCashTransferInAgentLstRp _u = __repository.GetCashTransferInAgentLst();
+                if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
+                    foreach (var result in _u.wLst)
+                        __lst.Add(new Option { Title = result.wAgentCode, Key = result.wAgentCodeIn });
+                }
+                InAgentLst = __lst;
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
         }
         #endregion PRIVATE FUNCTIONS

@@ -32,10 +32,10 @@ namespace RollsMary.Settlement.ViewModel {
         #region Override
 
         public override void Set_ViewModel() {
-            base.Set_ViewModel();
             FunctionCd = ViewModelCode.BONUSPOINTSAPPROVE;
             //@@ModuleTitle = Lang.typeBONUSPOINTSAPPROVE_Core;
             SetDtlTitleName(Lang.typeBONUSPOINTSAPPROVE_Core);
+            base.Set_ViewModel();
         }
 
         public override void Preload() {

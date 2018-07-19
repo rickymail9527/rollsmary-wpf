@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -67,7 +68,9 @@ namespace CRM.Booking.ViewModel {
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
             Set_CommandEnable(CommandLst.SaveCommand, false);
-            LoadHotelAllotmentDailyRecordData();
+
+            Run_Base_Command(CommandLst.SearchCommand);
+            //LoadHotelAllotmentDailyRecordData();
             base.Preload();
         }
 
@@ -160,6 +163,7 @@ namespace CRM.Booking.ViewModel {
                 SetRoomAllotmentDailyRecordRt rt = new SetRoomAllotmentDailyRecordRt();
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
+                rt.bIp = LoginInfo.wCurrentIp;
                 __repository.SetRoomAllotmentDailyRecord(rt, ActionType.DELETE);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Hotel Room Delete", ex.Message));
@@ -213,11 +217,11 @@ namespace CRM.Booking.ViewModel {
                     bPageNum = 1,//__UcPagerVM.PageNum,
                     bPageSize = 999,//__UcPagerVM.PageSize
                     bLangCd = LoginInfo.wUsrSysLang,
-                    pwLangCd = LoginInfo.wUsrSysLang
+                    bIp = LoginInfo.wCurrentIp
                 };
-                GetHotelAllotmentDailyRecordRp _u = await __repository.GetHotelAllotmentDailyRecordAsync(_rt);
+                GetHotelAllotmentDailyRecordRp _u = await Task.Factory.StartNew(() => __repository.GetHotelAllotmentDailyRecord(_rt));
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         GetHotelAllotmentDailyRecordResult[] _lst = _u.wLst;
                         string _sort = __UcPagerVM.SortParam ?? "";
                         if (!string.IsNullOrEmpty(_sort)) {

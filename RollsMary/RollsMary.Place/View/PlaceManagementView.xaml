@@ -295,6 +295,11 @@
                             <b:ListBoxEx ItemsSource="{Binding PlaceManagementTypeLst}"  SelectionMode="Single" SelectedIndex="0"
                                  SelectedValuePath="Key" DisplayMemberPath="Title" SelectedValue="{Binding SelectedPlayType}"
                                  ItemContainerStyle="{StaticResource ListBoxItemPlaceTypeStyle}" b:IgnoreMouseWheelBehavior.IgnoreMouseWheel="True" DockPanel.Dock="Right" Cursor="Hand">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding DataContext.SearchCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"  />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
 
                             </b:ListBoxEx>
 

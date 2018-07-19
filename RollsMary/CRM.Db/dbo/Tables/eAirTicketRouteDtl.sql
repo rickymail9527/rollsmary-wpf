@@ -31,3 +31,11 @@
 
 
 
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eAirTicketRouteDtl_01]
+    ON [dbo].[eAirTicketRouteDtl]([wType] ASC, [wStatus] ASC)
+    INCLUDE([wArrivalAirportRid], [wArrivalDt], [wDepartureAirportRid], [wTakeOffDt], [wTypeRid]);
+

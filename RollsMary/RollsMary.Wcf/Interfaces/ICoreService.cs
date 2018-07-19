@@ -253,6 +253,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCRMBookingByBookingRefNo")]
+        GetCRMBookingByBookingRefNoRp GetCRMBookingByBookingRefNo(GetCRMBookingByBookingRefNoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCreditControlAppointmentNotice")]
         GetCreditControlAppointmentNoticeRp GetCreditControlAppointmentNotice();
 

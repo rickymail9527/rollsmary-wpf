@@ -26,19 +26,25 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_org.Add(new Tuple<string, string, string, string>("mac01", "CNYA", "A", "27,80,50,23,28"));
             __lst_org.Add(new Tuple<string, string, string, string>("mac01", "CNYB", "B", "27,80,50,23,28"));
 
-            __lst_org.Add(new Tuple<string, string, string, string>("philip01", "CNYA", "A", ""));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip01", "CNYB", "B", ""));
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "CNYA", "A", "30"));
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "CNYB", "B", "30"));
 
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKDCNYA", "A", ""));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKDCNYB", "B", ""));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHPA", "A", ""));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHPB", "B", ""));
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKDCNYA", "A", "33,34,36,37,38,39,41,43,96,97"));
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKDCNYB", "B", "33,34,36,37,38,39,41,43,96,97"));
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHPA", "A", "33,34,36,37,38,39,41,43,96,97"));
+            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "PHPB", "B", "33,34,36,37,38,39,41,43,96,97"));
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "TWDA", "A", "43"));
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "TWDB", "B", "43"));
 
             __lst_org.Add(new Tuple<string, string, string, string>("viet01", "HKDCNYA", "A", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("viet01", "HKDCNYB", "B", ""));
 
+            __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYA", "A", ""));
+            __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYB", "B", ""));
+            __lst_org.Add(new Tuple<string, string, string, string>("camb01", "USDA", "A", ""));
+            __lst_org.Add(new Tuple<string, string, string, string>("camb01", "USDB", "B", ""));
+            __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYT", "A", ""));
+            __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYT", "B", ""));
         }
 
         public static List<Option> Options {
@@ -78,5 +84,18 @@ namespace RollsMary.Share.Global.OptionLst {
             }
         }
 
+        public static List<Option> Options_B_CounterBal {
+            get {
+                List<Option> __lst = new List<Option>();
+
+                foreach (var item in __lst_org.Where(q => q.Item3 == "B" && q.Item1 == LoginInfo.wCompLocationGrp && (q.Item4.Contains(LoginInfo.wCompNo.ToString()) || string.IsNullOrEmpty(q.Item4)))) {
+                    if (LoginInfo.wCompNo == 52 && item.Item2 == "HKDCNYT") //柬埔寨櫃數表電AB數合併，B數櫃不會出電B
+                        continue;
+                    __lst.Add(new Option() { Key = item.Item2, Title = Utils.GetLangByKey(string.Concat("type_CounterChipCode_", item.Item2)) });
+                }
+
+                return __lst;
+            }
+        }
     }
 }

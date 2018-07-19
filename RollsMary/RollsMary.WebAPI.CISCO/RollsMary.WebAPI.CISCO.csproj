@@ -105,6 +105,8 @@
     <Compile Include="Models\GetCallerInfoModel.cs" />
     <Compile Include="Models\GetCiscoActionHistoryModel.cs" />
     <Compile Include="Models\GetCiscoActionHistoryResultModel.cs" />
+    <Compile Include="Models\GetTranslatePwdModel.cs" />
+    <Compile Include="Models\GetTranslatePwdResultModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SystemClass\WebApiLogHandler.cs" />
   </ItemGroup>

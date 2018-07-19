@@ -28,12 +28,25 @@ BEGIN
                     BEGIN TRAN;
                 END;
 				
+                IF @pXMLBooking IS NOT NULL AND @pXMLBookingAdditionalExpenses IS NOT NULL
+                BEGIN
+                    DECLARE @sBookingStatus VARCHAR(10);
+                    SET @sBookingStatus = @pXMLBookingAdditionalExpenses.value('(DataSet/Record/@wBookingStatus)[1]', 'VARCHAR(10)');
+                    -- 如果是以下幾種狀態，強制把按金設置為0
+                    IF @sBookingStatus IN ('C', 'CL', 'UQ', 'RF')
+                    BEGIN
+                        SET @pXMLBooking.modify('replace value of (/DataSet/SetBookingResult/@wDepositAmt)[1] with ("0")');
+                    END;
+                END;
+
 				IF @pXMLBooking IS NOT NULL
 					EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
 				IF @pXMLBookingAdditionalExpenses IS NOT NULL
 					EXEC [spa].[SetBookingAdditionalExpenses] @pXMLBookingAdditionalExpenses, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
-				IF @pXMLVoucher IS NOT NULL
-					EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+                
+                -- 當@pXMLVoucher IS NULL時也要Call，因為刪除的時候，可能不會傳值過來
+                -- @pXMLVoucher IS NULL 刪除所有eVoucher.wBookingRid = @pBookingRid 的消費券
+                EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 				--EXEC [spa].[SetActivityLog] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
 
 			-- Update RollsMary.dbo.eExpTran 中的 remark.
@@ -88,8 +101,7 @@ BEGIN
                 BEGIN
                     SET @pErrCode = 999;
                 END;
-            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ',
-                                  @sCatchErrorMessage);
+            SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 			
             IF @sBeginTranCount = 0
                 AND ( @xstate = 1
@@ -101,7 +113,6 @@ BEGIN
                 END;
 	        
 	        -- Write Log
-            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName,
-                @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
+            EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
         END CATCH;
 END

@@ -821,8 +821,19 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
         #region Data List
         //<!--信貸額概況 CreditStatus V2-->
-        private ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result> __agentSummaryCredit_Summary_UpLv_V2 = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result>();
-        public ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result> AgentSummaryCredit_Summary_UpLv_V2 { get { return __agentSummaryCredit_Summary_UpLv_V2; } set { Set(() => AgentSummaryCredit_Summary_UpLv_V2, ref __agentSummaryCredit_Summary_UpLv_V2, value); } }
+        //private ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result> __agentSummaryCredit_Summary_UpLv_V2 = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result>();
+        //public ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result> AgentSummaryCredit_Summary_UpLv_V2
+        //{
+        //    get { return __agentSummaryCredit_Summary_UpLv_V2; }
+        //    set { Set(() => AgentSummaryCredit_Summary_UpLv_V2, ref __agentSummaryCredit_Summary_UpLv_V2, value); }
+        //}
+
+        private ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result> __agentSummaryCredit_Summary_UpLv_V3 = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result>();
+        public ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result> AgentSummaryCredit_Summary_UpLv_V3 {
+            get { return __agentSummaryCredit_Summary_UpLv_V3; }
+            set { Set(() => AgentSummaryCredit_Summary_UpLv_V3, ref __agentSummaryCredit_Summary_UpLv_V3, value); }
+        }
+
 
         private ObservableCollection<GetCreditControlAgent_UpLvlResult> __PopCredit_Summary = new ObservableCollection<GetCreditControlAgent_UpLvlResult>();
         public ObservableCollection<GetCreditControlAgent_UpLvlResult> PopCredit_Summary { get { return __PopCredit_Summary; } set { Set(() => PopCredit_Summary, ref __PopCredit_Summary, value); } }
@@ -1014,6 +1025,17 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
             get { return _creditDate; }
             private set {
                 Set(() => CreditDate, ref _creditDate, value);
+            }
+        }
+
+        private string __SelectedCurrency = "HKD";
+        public string SelectedCurrency {
+            get {
+                return __SelectedCurrency;
+            }
+            set {
+                Set(() => SelectedCurrency, ref __SelectedCurrency, value);
+                Load_AgentSummary_CreditInfo_V3(_SelectedAgentCodeIn, __SelectedCurrency);
             }
         }
 
@@ -1693,7 +1715,9 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
         #region 還款記錄
         private void Load_ReturnInfo(string pAgentCodeIn) {
-            Load_AgentSummary_CreditInfo_V2(pAgentCodeIn);
+            //Load_AgentSummary_CreditInfo_V2(pAgentCodeIn);
+            Load_AgentSummary_CreditInfo_V3(pAgentCodeIn);
+
             Load_CreditControlContract(pAgentCodeIn);
             Load_Document(pAgentCodeIn);
             Load_CreditControlAppointment(pAgentCodeIn);
@@ -1703,27 +1727,56 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
         #region 批額資料
         private void Load_CreditInfo(string pAgentCodeIn) {
-            Load_AgentSummary_CreditInfo_V2(pAgentCodeIn);
+            //Load_AgentSummary_CreditInfo_V2(pAgentCodeIn);
+            Load_AgentSummary_CreditInfo_V3(pAgentCodeIn);
             Load_CreditControlContract(pAgentCodeIn);
             Load_Document(pAgentCodeIn);
             Load_CreditControlAppointment(pAgentCodeIn);
             //Load_CreditMarker(pAgentCodeIn);
         }
 
-        private async void Load_AgentSummary_CreditInfo_V2(string pAgentCodeIn) {
+        //private async void Load_AgentSummary_CreditInfo_V2(string pAgentCodeIn) {
+        //    IsCreditStatusBusy = true;
+        //    try {
+        //        if (string.IsNullOrEmpty(pAgentCodeIn))
+        //            return;
+
+        //        GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt = new GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A' };
+
+        //        GetAgentSummaryCredit_UpLvl_V2Rp _u = await GetAgentSummaryCredit_UpLvl_V2Async(_pRt);
+
+        //        AgentSummaryCredit_Summary_UpLv_V2 = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result>(_u.wLst);
+
+        //        decimal _outstanding_OD_Sum = 0;
+        //        _outstanding_OD_Sum = AgentSummaryCredit_Summary_UpLv_V2.Where(x => x.wAgentCodeIn == pAgentCodeIn).FirstOrDefault().wRealOutstanding_OD_Sum;
+        //        if (_outstanding_OD_Sum == 0) {
+        //            ContactDtlResult.wAppointmentDate = null;
+        //            ContactDtlResult.wAppointmentDay = 0;
+        //            ContactDtlResult.wAppointmentStatus = "NONE";
+        //        }
+
+        //    } catch (Exception) {
+        //        AgentSummaryCredit_Summary_UpLv_V2 = null;
+        //        ShowMessage(DialogType.Error, Lang.global_msgError);
+        //    } finally {
+        //        IsCreditStatusBusy = false;
+        //    }
+        //}
+
+        private async void Load_AgentSummary_CreditInfo_V3(string pAgentCodeIn, string currencyCode = "HKD") {
             IsCreditStatusBusy = true;
             try {
                 if (string.IsNullOrEmpty(pAgentCodeIn))
                     return;
 
-                GetAgentSummaryCredit_UpLvl_Dtl_V2Rt _pRt = new GetAgentSummaryCredit_UpLvl_Dtl_V2Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A' };
+                GetAgentSummaryCredit_UpLvl_Dtl_V3Rt _pRt = new GetAgentSummaryCredit_UpLvl_Dtl_V3Rt() { pAgentCodeIn = pAgentCodeIn, pIsUpAgent = 'Y', pCreditType = 'A', pCurrCode = currencyCode };
 
-                GetAgentSummaryCredit_UpLvl_V2Rp _u = await GetAgentSummaryCredit_UpLvl_V2Async(_pRt);
+                GetAgentSummaryCredit_UpLvl_V3Rp _u = await GetAgentSummaryCredit_UpLvl_V3Async(_pRt);
 
-                AgentSummaryCredit_Summary_UpLv_V2 = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V2Result>(_u.wLst);
+                AgentSummaryCredit_Summary_UpLv_V3 = new ObservableCollection<GetAgentSummaryCredit_UpLvl_V3Result>(_u.wLst);
 
                 decimal _outstanding_OD_Sum = 0;
-                _outstanding_OD_Sum = AgentSummaryCredit_Summary_UpLv_V2.Where(x => x.wAgentCodeIn == pAgentCodeIn).FirstOrDefault().wRealOutstanding_OD_Sum;
+                _outstanding_OD_Sum = AgentSummaryCredit_Summary_UpLv_V3.Where(x => x.wAgentCodeIn == pAgentCodeIn).FirstOrDefault().wRealOutstanding_OD_Sum;
                 if (_outstanding_OD_Sum == 0) {
                     ContactDtlResult.wAppointmentDate = null;
                     ContactDtlResult.wAppointmentDay = 0;
@@ -1731,12 +1784,15 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                 }
 
             } catch (Exception) {
-                AgentSummaryCredit_Summary_UpLv_V2 = null;
+                AgentSummaryCredit_Summary_UpLv_V3 = null;
                 ShowMessage(DialogType.Error, Lang.global_msgError);
             } finally {
                 IsCreditStatusBusy = false;
             }
         }
+
+
+
 
         public async void Load_CreditControlContract(string pAgentCodeIn) {
             GetCreditControlContact_ByAgentCodeInRp _u = await _repository.GetCreditControlContact_ByAgentCodeInAsync(new GetCreditControlContact_ByAgentCodeInRt() { pAgentCodeIn = pAgentCodeIn });
@@ -2524,10 +2580,12 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
             // Amount
             GridViewColumn _Col_wCapitalAmt = new GridViewColumn { Header = Lang.wCapitalAmt, DisplayMemberBinding = new Binding("wCapitalAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wCapitalAmtHKD = new GridViewColumn { Header = Lang.wCapitalAmtHKD, DisplayMemberBinding = new Binding("wCapitalAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wCapitalAmtHKD = new GridViewColumn { Header = Lang.wCapitalAmtHKD, DisplayMemberBinding = new Binding("wCapitalAmtRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wForeignCapitalAmt = new GridViewColumn { Header = Lang.wForeignCapitalAmt, DisplayMemberBinding = new Binding("wForeignCapitalAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCreditAmt = new GridViewColumn { Header = Lang.wCreditAmt, DisplayMemberBinding = new Binding("wCreditAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCreditAmtHKD = new GridViewColumn { Header = Lang.wCreditAmtHKD, DisplayMemberBinding = new Binding("wCreditAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wCapitalAmtRatedTo = new GridViewColumn { Header = Lang.txtCapitalAmtRatedTo10K, DisplayMemberBinding = new Binding("wCapitalAmtRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wCreditAmtRatedTo = new GridViewColumn { Header = Lang.wCreditAmtRatedTo, DisplayMemberBinding = new Binding("wCreditAmtRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wAmount = new GridViewColumn { Header = Lang.txtIOU10k, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wPendingAmount = new GridViewColumn { Header = Lang.wPendingAmount, DisplayMemberBinding = new Binding("wOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wFreezeAmt = new GridViewColumn { Header = Lang.wFreezeAmt, DisplayMemberBinding = new Binding("wOutstanding") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -2544,6 +2602,7 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
             //Type
             GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridViewColumn _Col_wToCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wToCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
             GridViewColumn _Col_wTranType_Chip = new GridViewColumn { Header = Lang.wType, DisplayMemberBinding = new Binding("wTranType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.ChipTranTypeLst.Options } };
             GridViewColumn _Col_wContactMethod = new GridViewColumn { Header = Lang.wContactMethod, DisplayMemberBinding = new Binding("wType") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CreidtControlContactsV2TypeLst.Options } };
             GridViewColumn _Col_wAppointmentStatus = new GridViewColumn { Header = Lang.wAppointmentStatus, DisplayMemberBinding = new Binding("wAppointmentStatus") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CreditControlAppointmentStatusLst.Options } };
@@ -2555,6 +2614,7 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
             //PopCS_CI_M_Amount
             GridViewColumn _Col_wMthInterest = new GridViewColumn { Header = Lang.wMthInterestAmt, DisplayMemberBinding = new Binding("wMthInterestAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wMthInterestAmtHKD = new GridViewColumn { Header = Lang.txtToHKD, DisplayMemberBinding = new Binding("wMthInterestAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wMthInterestAmtRatedTo = new GridViewColumn { Header = Lang.wMthInterestAmt, DisplayMemberBinding = new Binding("wMthInterestAmtRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
             GridViewColumn _Col_wHoldChipAmt = new GridViewColumn { Header = Lang.global_txtHoldChipAmt10K, DisplayMemberBinding = new Binding("wHoldChipAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wHoldChipAmtHKD = new GridViewColumn { Header = Lang.txtToHKD, DisplayMemberBinding = new Binding("wHoldChipAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -2626,7 +2686,7 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
             // Amount
             GridColumn _Dev_Col_wCapitalAmt = new GridColumn { Header = Lang.wCapitalAmt, Binding = new Binding("wCapitalAmt") { Converter = __converter_10K }, EditSettings = Application.Current.FindResource("Mask_Num4") as DevExpress.Xpf.Editors.Settings.BaseEditSettings };
-            GridColumn _Dev_Col_wCapitalAmtHKD = new GridColumn { Header = Lang.wCapitalAmtHKD, Binding = new Binding("wCapitalAmtHKD") { Converter = __converter_10K }, EditSettings = Application.Current.FindResource("Mask_Num4") as DevExpress.Xpf.Editors.Settings.BaseEditSettings };
+            GridColumn _Dev_Col_wCapitalAmtHKD = new GridColumn { Header = Lang.wCapitalAmtHKD, Binding = new Binding("wCapitalAmtRatedTo") { Converter = __converter_10K }, EditSettings = Application.Current.FindResource("Mask_Num4") as DevExpress.Xpf.Editors.Settings.BaseEditSettings };
             GridColumn _Dev_Col_wForeignCapitalAmt = new GridColumn { Header = Lang.wForeignCapitalAmt, Binding = new Binding("wForeignCapitalAmt") { Converter = __converter_10K }, EditSettings = Application.Current.FindResource("Mask_Num4") as DevExpress.Xpf.Editors.Settings.BaseEditSettings };
             GridColumn _Dev_Col_wCreditAmt = new GridColumn { Header = Lang.wCreditAmt, Binding = new Binding("wCreditAmt") { Converter = __converter_10K }, EditSettings = Application.Current.FindResource("Mask_Num4") as DevExpress.Xpf.Editors.Settings.BaseEditSettings };
             GridColumn _Dev_Col_wCreditAmtHKD = new GridColumn { Header = Lang.wCreditAmtHKD, Binding = new Binding("wCreditAmtHKD") { Converter = __converter_10K }, EditSettings = Application.Current.FindResource("Mask_Num4") as DevExpress.Xpf.Editors.Settings.BaseEditSettings };
@@ -2713,6 +2773,7 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
             GridColumn _Dev_Col_wMthInterest = new GridColumn { Header = Lang.wMthInterestAmt, Binding = new Binding("wMthInterestAmt") { Converter = __converter_10K }, EditSettings = Application.Current.FindResource("Mask_Num4") as DevExpress.Xpf.Editors.Settings.BaseEditSettings };
             GridColumn _Dev_Col_wMthInterestAmtHKD = new GridColumn { Header = Lang.txtToHKD, Binding = new Binding("wMthInterestAmtHKD") { Converter = __converter_10K }, EditSettings = Application.Current.FindResource("Mask_Num4") as DevExpress.Xpf.Editors.Settings.BaseEditSettings };
 
+
             //PopupGetAgentComm, PopupGetAgentSharePoint, PopupGetAgentNonSharePoint
             GridColumn _Dev_Col_wCommRate = new GridColumn { Header = Lang.wCommRate, Binding = new Binding("wCommRate") };
             GridColumn _Dev_Col_wDrinkRate = new GridColumn { Header = Lang.wDrinkRate, Binding = new Binding("wDrinkRate") };
@@ -2730,7 +2791,8 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wCapitalAmt);
                     _GridView.Columns.Add(_Col_wForeignCapitalAmt);
-                    _GridView.Columns.Add(_Col_wCapitalAmtHKD);
+                    _GridView.Columns.Add(_Col_wToCurrCode);
+                    _GridView.Columns.Add(_Col_wCapitalAmtRatedTo);
                     break;
 
                 case "PopCS_CI_M_Amount":
@@ -2738,13 +2800,16 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                     _GridView.Columns.Add(_Col_wCageCName);
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wMthInterest);
-                    _GridView.Columns.Add(_Col_wMthInterestAmtHKD);
+                    //_GridView.Columns.Add(_Col_wMthInterestAmtHKD);
+                    _GridView.Columns.Add(_Col_wMthInterestAmtRatedTo);
                     break;
 
                 case "PopCS_CI_CREDITAMT_Amount":
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wCreditAmt);
-                    _GridView.Columns.Add(_Col_wCreditAmtHKD);
+                    _GridView.Columns.Add(_Col_wToCurrCode);
+                    _GridView.Columns.Add(_Col_wCreditAmtRatedTo);
+                    //_GridView.Columns.Add(_Col_wCreditAmtHKD);
                     break;
 
                 //已簽額
@@ -3474,7 +3539,7 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
                 case "PopCS_CI_SO_Amount":
                     #region PopCS_CI_SO_Amount
-                    GetAgentCapitalRp _PopCS_CI_SO_AmountData = _repository.GetAgentCapital(new GetByAgentCodeIn() { pAgentCodeIn = _pValue });
+                    GetAgentCapitalRp _PopCS_CI_SO_AmountData = _repository.GetAgentCapital(new GetAgentCapitalRt() { pAgentCodeIn = _pValue, pCurrCode = "HKD" });
                     if (_PopCS_CI_SO_AmountData.wRecordCount > 0) {
                         CreatePopup_List(new PopupListModel() {
                             pView = _GridView,
@@ -3490,7 +3555,8 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
                 case "PopCS_CI_M_Amount":
                     #region PopCS_CI_M_Amount
                     GetAgentSummary_MthInterestByCompRp _PopMthInterestByCompRp = _repository.GetAgentSummary_MthInterestByComp(new GetAgentSummary_MthInterestByCompRt() {
-                        pAgentCodeIn = _pValue
+                        pAgentCodeIn = _pValue,
+                        pCurrCode = "HKD"
                     });
 
                     if (_PopMthInterestByCompRp.msg == "OK") {
@@ -3521,7 +3587,7 @@ namespace RollsMary.CreditControl.ViewModel.UserControls {
 
                 case "PopCS_CI_CREDITAMT_Amount":
                     #region PopCS_CI_CREDITAMT_Amount
-                    GetAgentCredit_AgentSummaryRp _PopCS_CI_CREDITAMT_AmountData = _repository.GetAgentCredit_AgentSummary(new GetByAgentCodeIn() { pAgentCodeIn = _pValue });
+                    GetAgentCredit_AgentSummaryRp _PopCS_CI_CREDITAMT_AmountData = _repository.GetAgentCredit_AgentSummary(new GetAgentCapitalRt() { pAgentCodeIn = _pValue, pCurrCode = "HKD" });
                     if (_PopCS_CI_CREDITAMT_AmountData.wRecordCount > 0) {
                         CreatePopup_List(new PopupListModel() {
                             pView = _GridView,

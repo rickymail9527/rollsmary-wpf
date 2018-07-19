@@ -259,6 +259,7 @@ namespace CRM.Master.ViewModel {
                      });
                 SetShiftDetailsRt rt = new SetShiftDetailsRt();
                 SetShiftDetailsRp rp = new SetShiftDetailsRp();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -301,6 +302,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetShiftDetailsRt rt = new SetShiftDetailsRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;

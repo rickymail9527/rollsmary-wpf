@@ -1,6 +1,5 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
-using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
@@ -255,12 +254,19 @@ namespace CRM.Master.ViewModel {
                      });
 
                 SetTicketCollectionPointRt rt = new SetTicketCollectionPointRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
-                __repository.SetTicketCollectionPoint(rt, ParamIn.bActionType);
-                Common.TicketCollectionPointList = null;//取票地点有更新，则清空重新Load 取票地点
-                Run_CloseCommand();
+                var _rp = __repository.SetTicketCollectionPoint(rt, ParamIn.bActionType);
+
+                if (_rp?.msg == "OK") {
+                    CRM.Share.Global.OptionLst.TicketCollectionPointLst.ClearTicketCollectionPointLst();//取票地点有更新，则清空重新Load 取票地点
+                    ShowMessage(DialogType.Information, string.Format("{0} - {1}", ParamIn.bActionType.ToString(), Lang.global_msgSuccess));
+                    Run_CloseCommand();
+                } else {
+                    ShowMessage(DialogType.Error, string.Format("{0} - {1}", ParamIn.bActionType.ToString(), _rp?.msg));
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Travel Agency", ParamIn.bActionType.ToString(), ex.Message));
             } finally {
@@ -300,6 +306,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0,
                     });
                 SetTicketCollectionPointRt rt = new SetTicketCollectionPointRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 SetTicketCollectionPointRp _rp = __repository.SetTicketCollectionPoint(rt, ActionType.DELETE);

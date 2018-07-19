@@ -259,6 +259,8 @@ namespace RollsMary.WebAPI.SC.Models {
         public string wComplaintStatus { get; set; }
         public string wCancelRemark { get; set; }
         public long wUpdBy { get; set; }
+        public string wRefNo { get; set; }
+        public string wIntroduction { get; set; }
     }
     public class FollowList_Data {
         public long RowID { get; set; }
@@ -300,6 +302,65 @@ namespace RollsMary.WebAPI.SC.Models {
         public string wNickName { get; set; }
         public int wMsgNo { get; set; }
         public string wMsg { get; set; }
+    }
+
+    public class SC_GetCompPerformanceInfoRtn : WsMsg {
+        public int wMsgNo { get; set; }
+        public List<SC_GetCompPerformanceInfoData> wData { get; set; }
+    }
+
+    public class SC_GetCompPerformanceInfoOverviewRtn : WsMsg {
+        public int wMsgNo { get; set; }
+        public List<SC_GetCompPerformanceInfoOverviewData> wData { get; set; }
+    }
+
+    public class SC_GetCompPerformanceInfoData {
+        public int? wRowNum { get; set; }
+        public int? wRollTableCompNo { get; set; }
+        public decimal? wRollTableAmt { get; set; }
+        public decimal? wRollTablePercent { get; set; }
+        public int? wRoll_CCompNo { get; set; }
+        public decimal? wRoll_CAmt { get; set; }
+        public decimal? wRoll_CPercent { get; set; }
+        public int? wDailyInPlaceTimeCompNo { get; set; }
+        public decimal? wDailyInPlaceTimeAmt { get; set; }
+        public decimal? wDailyInPlaceTimePercent { get; set; }
+        public int? wAvgWorkingHourCompNo { get; set; }
+        public decimal? wAvgWorkingHourAmt { get; set; }
+        public decimal? wAvgWorkingHourPercent { get; set; }
+        public int? wAgentCntCompNo { get; set; }
+        public int? wAgentCntAmt { get; set; }
+        public decimal? wAgentCntPercent { get; set; }
+        public int? wRollTranCntCompNo { get; set; }
+        public int? wRollTranCntAmt { get; set; }
+        public decimal? wRollTranCntPercent { get; set; }
+        public int? wWinLossCompNo { get; set; }
+        public decimal? wWinLossAmt { get; set; }
+        public decimal? wWinLossPercent { get; set; }
+        public int? wRollCNYCompNo { get; set; }
+        public decimal? wRollCNYAmt { get; set; }
+        public decimal? wRollCNYPercent { get; set; }
+        public int? wAgentCntCNYCompNo { get; set; }
+        public int? wAgentCntCNYAmt { get; set; }
+        public decimal? wAgentCntCNYPercent { get; set; }
+        public int? wRollTranCntCNYCompNo { get; set; }
+        public int? wRollTranCntCNYAmt { get; set; }
+        public decimal? wRollTranCntCNYPercent { get; set; }
+        public int? wBookingCntCompNo { get; set; }
+        public int? wBookingCntAmt { get; set; }
+        public decimal? wBookingCntPercent { get; set; }
+    }
+
+    public class SC_GetCompPerformanceInfoOverviewData {
+        public int? wRowNum { get; set; }
+        public string wLocation { get; set; }
+        public int? wCompNo { get; set; }
+        public decimal? wRolling { get; set; }
+        public decimal? wWinLoss { get; set; }
+        public decimal? wWinLossRatio { get; set; }
+        public decimal? wRollingLastMth { get; set; }
+        public decimal? wRollingPercent { get; set; }
+        public decimal? wTargetAmt { get; set; }
     }
 
     /*
@@ -598,3 +659,108 @@ public class GameInfo {
 }
 
 */
+
+public class SC_SetResetAgentLockRtn : WsMsg {
+
+    public int wMsgNo { get; set; }
+    public SC_SetResetAgentLockRtn() {
+        this.Reset();
+    }
+    public override void Reset() {
+        base.Reset();
+
+    }
+}
+
+public class SyncExpenseRt {
+    public long acsRowId { get; set; }
+
+    public string dataSource { get; set; }
+
+    public int compNo { get; set; }
+
+    public string agentCodeIn { get; set; }
+
+    public string customerName { get; set; }
+
+    public DateTime debitDate { get; set; }
+
+    public DateTime expenseDatetime { get; set; }
+
+    public EXP_TYPE type { get; set; }
+
+    public int unit { get; set; }
+
+    public Decimal unitPrice { get; set; }
+
+    public string voucherNo { get; set; }
+    public string referenceNo { get; set; }
+
+    public Decimal debitAmount { get; set; }
+
+    public Decimal expenseAmount { get; set; }
+
+    public string remark { get; set; }
+
+    public EXP_CATEGORY expCategory { get; set; }
+
+    public OPERATION operation { get; set; }
+    public long? acsRefundRid { get; set; }
+}
+
+public class SyncExpenseRtn : WsMsg {
+    public long wAcsRowId { get; set; }
+}
+
+public class SC_GetAgentTelLstRt {
+    public string pADAccount { get; set; }
+}
+
+public class SC_GetAgentTelLstRp : WsMsg {
+    public List<AgentTelInfo> wList { get; set; }
+}
+
+public class AgentTelInfo {
+    public string wAgentCodeIn { get; set; }
+    public string wAgentCode_Display { get; set; }
+    public string wCName { get; set; }
+    public string wNickname { get; set; }
+    public string wIsMDBoss { get; set; }
+    public List<TelInfo> wTelList { get; set; }
+}
+
+public class TelInfo {
+    public string wDialCode { get; set; }
+    public string wTel { get; set; }
+}
+
+public enum EXP_TYPE {
+    LIMO,
+    HOTEL,
+    PLANE,
+    HELICOPTER,
+    PRIVATE_PLANE,
+    SHOW,
+    RESTAURANT,
+    FERRY,
+    YACHT,
+    LEADING,
+    PICKUP,
+    TOUR_GUIDE,
+    VISA
+}
+
+public enum EXP_CATEGORY {
+    DINE,
+    ENTERTAINMENT,
+    OTHER,
+    SHOPPING,
+    STAY,
+    TRAVEL,
+}
+
+public enum OPERATION {
+    INSERT,
+    UPDATE,
+    REFUND
+}

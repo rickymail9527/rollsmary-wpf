@@ -137,9 +137,12 @@ namespace RollsMary.Share.Global {
         public static EndpointAddress CRM_ShareEndpointAddress { get { return new EndpointAddress(Global.SysInfo.CRM_STR_ENDPOINT + "ShareService.svc"); } }
         public static EndpointAddress CRM_ManagementEndpointAddress { get { return new EndpointAddress(Global.SysInfo.CRM_STR_ENDPOINT + "ManagementService.svc"); } }
         public static EndpointAddress CRM_InventoryEndpointAddress { get { return new EndpointAddress(Global.SysInfo.CRM_STR_ENDPOINT + "InventoryService.svc"); } }
+        public static EndpointAddress CRM_IMEndpointAddress { get { return new EndpointAddress(Global.SysInfo.CRM_STR_ENDPOINT + "IMService.svc"); } }
         #endregion
 
-
+        #region VIP
+        public static EndpointAddress VIPEndpointAddress { get { return new EndpointAddress(Global.SysInfo.STR_ENDPOINT + "VIPService.svc"); } }
+        #endregion
 
 
     }

@@ -189,6 +189,7 @@ namespace RollsMary.Share.Global.Constants {
         public static readonly string STR_AMT_FORMAT10k = string.Format("#,##0.#### {0}", Lang.global_txt10k);
         public static readonly string STR_AMT_FORMAT10k_EXT = string.Format("#,##0.#### ({0})", Lang.global_txt10k);
         public static readonly string STR_AMT_FORMAT100M = string.Format("#,##0.#### {0}", Lang.txtHundredm);
+        public static readonly string STR_AMT_FORMAT10k_ONE = string.Format("#,##0.# {0}", Lang.global_txt10k);
 
 
         public static readonly string STR_PERCENT_FORMAT = string.Format("#,##0.####{0}", "\\%");
@@ -198,7 +199,7 @@ namespace RollsMary.Share.Global.Constants {
 
         public const string STR_AMT_FORMAT_ONE = "#,##0.#";//one digit										
         public const string STR_AMT_ZEROFOUR_FORMAT = "0.####";//顯示decimal 小數點后4位
-        public const string STR_AMT_FORMAT_THREE = "#.##0";//顯示decimal 小數點后三位
+        public const string STR_AMT_FORMAT_THREE = "#,##0.##0";//顯示decimal 小數點后三位
         public const string STR_AMT_FORMAT_Sep_10k = "#,###";//顯示decimal 小數點后三位
         public const string STR_AMT_FORMAT_Zero = "#,##0.0###";
         public const string STR_AMT_FORMAT_NoZero = "#,###.####";
@@ -216,9 +217,9 @@ namespace RollsMary.Share.Global.Constants {
         public const string wSaltStaffCard = "RollexCardCode";
 
         //decimal
-        public const double FloatMax = 9999999999.9999;
+        public const double FloatMax = 999999999999999999.9999;
 
-        public const double FloatMin = -9999999999.9999;
+        public const double FloatMin = -999999999999999999.9999;
 
         //int
         public const string STR_DAY_FORMAT = "N1";

@@ -78,7 +78,8 @@ namespace CRM.Booking.ViewModel {
             //Set_CommandEnable(CommandLst.ResetCommand, true);
 
             GetFilterResult(true);
-            LoadData();
+            //LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -131,11 +132,8 @@ namespace CRM.Booking.ViewModel {
 
         #region Command
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            GetFilterResult(true);
-            LoadData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -149,6 +147,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             //LoadUpdateFerryHelicopterTicketsCostData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -157,14 +156,10 @@ namespace CRM.Booking.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = new GetUpdateFerryHelicopterTicketsCostResult(), bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
             CreatePopup(typeof(UpdateFerryHelicopterTicketsCostDtlView), "", _param, true, ActionType.INSERT);
-            GetFilterResult(false);
-            LoadData();
-            base.Run_AddCommand();
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            GetFilterResult(false);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
         #endregion
@@ -227,6 +222,7 @@ namespace CRM.Booking.ViewModel {
                     rt.pLst = list.ToArray();
                     rt.bActionType = 'D';
                     rt.bMainCompNo = LoginInfo.wCompMainNo;
+                    rt.bIp = LoginInfo.wCurrentIp;
                     SetUpdateFerryHelicopterTicketsCostRp _rp = __repository.SetUpdateFerryHelicopterTicketsCost(rt, ActionType.DELETE);
                     if (!_rp.msg.Equals("OK")) {
                         ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Update Ticket Cost Details", ActionType.DELETE.ToString(), _rp.msg));
@@ -293,13 +289,14 @@ namespace CRM.Booking.ViewModel {
                 pStatus = __statusKey,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
-                bPageSize = pageSize
+                bPageSize = pageSize,
+                bIp = LoginInfo.wCurrentIp
             };
 
             try {
-                var response = await __repository.GetUpdateFerryHelicopterTicketsCostAsync(request);
+                var response = await Task.Factory.StartNew(() => __repository.GetUpdateFerryHelicopterTicketsCost(request));
                 if (response.msg == "OK") {
-                    if (response.wRecordCount > 0) {
+                    if (response.wLst?.Length > 0) {
                         var list = response.wLst;
 
                         string _sort = _UcPagerVM.SortParam ?? "";
@@ -443,7 +440,7 @@ namespace CRM.Booking.ViewModel {
                             pVisibility = true,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = TicketTypeLst.ToList(),
-                            pUcList_ItemListName = Lang.wTicketType,
+                            pUcList_ItemListName = Lang.txtFerryTicketType,
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
                             pUcList_ShowType = UcListShowType.ComboBox
                         });
@@ -514,7 +511,12 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

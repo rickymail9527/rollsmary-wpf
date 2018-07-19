@@ -29,8 +29,9 @@ BEGIN
 			FROM dbo.mTravelPackageType AS mec
 			LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = mec.wUpdBy
 			LEFT JOIN [RollsMary].[dbo].[mUsr] crusr ON crusr.RowID = mec.wCrtBy
-			WHERE (NULLIF(@pStatus, '') IS NULL OR mec.wStatus = @pStatus) 
-			 AND (mec.wValidDate>=convert(varchar(10),getdate(),120) OR NULLIF(wValidDate, '0001-01-01 00:00:00.0000000') IS NULL) -- Usr不填有效時間時為默認時間，也要返回記錄
+			WHERE NULLIF(@pStatus, '') IS NULL 
+            OR (mec.wStatus = @pStatus
+			   AND (mec.wValidDate>=convert(varchar(10),getdate(),120) OR NULLIF(wValidDate, '0001-01-01 00:00:00.0000000') IS NULL)) -- Usr不填有效時間時為默認時間，也要返回記錄
 		),
 		tCount AS (
 			SELECT wRecordCount = COUNT(*)

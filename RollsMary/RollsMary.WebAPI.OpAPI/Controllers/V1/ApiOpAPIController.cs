@@ -26,7 +26,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
         }
 
         [HttpPost]
-         public byte[] GetOpsDemoImage()        {
+        public byte[] GetOpsDemoImage() {
             byte[] _photo = null;
             System.Drawing.Image _image = System.Drawing.Image.FromFile(@"C:\\Temp\1.jpg");
 
@@ -160,6 +160,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                         while (thread.IsAlive) {
                             System.Threading.Thread.Sleep(50);
                         }
+                        _rtn.CustName = _custName;
                         _rtn.Photo = _rtnPhoto;
 
 
@@ -198,9 +199,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                         _rtn.RefNo = _dbResult.wRefNo;
                         _rtn.CustName = _dbResult.wCustCName;
                         _rtn.CustNo = _dbResult.wCustomerRID;
-                    }
-                    else
-                    {
+                    } else {
                         _rtn.RefNo = pRt.RefNo;
                         if (string.IsNullOrEmpty(_msg) || _msg == "OK") {
                             _msg = "Not Record";
@@ -256,5 +255,91 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
         public string GetList(ListRt pRt) {
             return pRt.AgentCodeIn;
         }
+
+        [HttpPost]
+        public Share.Helper.WsMsg OPAPI_SetOperateTableHis(OPAPI_SetOperateTableHisRt pRt) {
+            Share.Helper.WsMsg _rtn = new Share.Helper.WsMsg();
+            bool _isValid = true;
+            string pMsg = string.Empty;
+            try {
+                if (pRt == null || String.IsNullOrWhiteSpace(pRt.pXMLStr)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: pXMLStr; ";
+                        _isValid = false;
+                }
+
+                if (_isValid) {
+                    Data.WS_OPDB.OPAPI_SetOperateTableHisRt _rt = new Data.WS_OPDB.OPAPI_SetOperateTableHisRt() {
+                        pXMLStr = pRt.pXMLStr,
+                        bMainCompNo = pRt.bMainCompNo,
+                        bNonceToken = pRt.bNonceToken,
+                    };
+                    _webApiInfo.OPAPI_SetOperateTableHis(_rt, ref pMsg);
+                    if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
+                        _rtn.wSuccess = true;
+                    }
+                    else {
+                        _rtn.wSuccess = false;
+                    }
+                    _rtn.wMsg = pMsg;
+                }
+            }
+            catch (Exception _ex) {
+                _rtn.wMsg = _ex.Message;
+            }
+            return _rtn;
+        }
+
+        [HttpPost]
+        public OperateTableHisList OPAPI_GetOperateTableHisList(OPAPI_GetOperateTableHisListRt pRt) {
+            OperateTableHisList _rtn = new OperateTableHisList();
+            List<OperateTableHis> _othList = new List<OperateTableHis>();
+            bool _isValid = true;
+            string pMsg = string.Empty;
+            try {
+                if (pRt == null || pRt.pOperateTranRID == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: pOperateTranRID; ";
+                        _isValid = false;
+                }
+
+                if (_isValid) {
+                    Data.WS_OPDB.OPAPI_GetOperateTableHisListRt _rt = new Data.WS_OPDB.OPAPI_GetOperateTableHisListRt() {
+                        pOperateTranRID = pRt.pOperateTranRID
+                    };
+                    var retList = _webApiInfo.OPAPI_GetOperateTableHisList(_rt, ref pMsg);
+                    if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
+                        foreach (var item in retList) {
+                            _othList.Add(new OperateTableHis() {
+                                row_id = item.RowID,
+                                operate_tran_rid = item.wOperateTranRID,
+                                cur_datetime = item.wCurDateTime,
+                                table_name = item.wTableName,
+                                table_limit = item.wTableLimit,
+                                table_amt = item.wTableAmt,
+                                winloss = item.wWinLoss,
+                                rolling = item.wRolling,
+                                update_by = item.wUpdBy,
+                                update_datetime = item.wUpdDt,
+                                status = item.wStatus,
+                                update_by_cname = item.wUpdByCName
+                            });
+                        }
+
+                        _rtn.data = _othList;
+                        _rtn.wSuccess = true;
+                    }
+                    else {
+                        _rtn.wSuccess = false;
+                    }
+                    _rtn.wMsg = pMsg;
+                }
+            }
+            catch (Exception _ex) {
+                _rtn.wMsg = _ex.Message;
+            }
+            return _rtn;
+        }
+
     }
 }

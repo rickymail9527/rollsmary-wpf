@@ -5,9 +5,12 @@ namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public sealed class GetBookingHotelByBookingRidRt : BaseRt {
         [DataMember]
-        public string pLangCd { get; set; }
+        public long pBookingRid { get; set; }
 
         [DataMember]
-        public long pBookingRid { get; set; }
+        public long? pBookingHotelRid { get; set; }
+
+        [DataMember]
+        public string pLangCd { get; set; }
     }
 }

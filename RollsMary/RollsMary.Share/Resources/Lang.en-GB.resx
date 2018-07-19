@@ -13967,4 +13967,7 @@ If the value of processing fee column is 0, the processing fee will be calculate
   <data name="txtMsgOnlyEnglishCharacterAllowed" xml:space="preserve">
     <value>Only english character allowed</value>
   </data>
+  <data name="wHadStockGoods" xml:space="preserve">
+    <value>Had Stock Goods</value>
+  </data>
 </root>

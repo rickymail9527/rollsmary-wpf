@@ -1566,6 +1566,68 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+        public GetDocumentByGuidRp GetDocumentByGuid(GetDocumentByGuidRt pRt) {
+            GetDocumentByGuidRp _rp = new GetDocumentByGuidRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetDocumentByGuid(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        public GetAgentFollowMD_ByAgentCodeInRp GetAgentFollowMD_ByAgentCodeIn(GetAgentFollowMD_ByAgentCodeInRt pRt) {
+            GetAgentFollowMD_ByAgentCodeInRp _rp = new GetAgentFollowMD_ByAgentCodeInRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetAgentFollowMD_ByAgentCodeIn(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+
+
+
+        public void Add_ErrorLog(Add_ErrorLogRt pRt) {
+
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _info.Add_ErrorLog(pRt, ref _msg);
+            } catch (Exception _ex) {
+
+            }
+
+        }
+
+        public GetSMSCustWinLossTripRp GetSMSCustWinLossTrip(GetSMSCustWinLossTripRt pRt) {
+            GetSMSCustWinLossTripRp _rp = new GetSMSCustWinLossTripRp();
+            string _msg = String.Empty;
+            long? _TripRid = 0;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetSMSCustWinLossTrip(pRt, ref _TripRid, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.wTripRid = _TripRid;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 
 

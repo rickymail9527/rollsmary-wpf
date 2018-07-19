@@ -286,5 +286,13 @@ namespace RollsMary.Share.Global {
         /// 場面管理-> N:現金確認Y:客戶接觸
         /// </summary>
         public static bool wIsPlaceNotifyTranMD { get; set; }
+        public static string wIOUCallingList_AgentCodeIn { get; set; }
+
+        public static string wIsMDAgent { get; set; }
+
+        public static long wIOUCallingList_RowID { get; set; }
+
+        public static bool wIsDICJ { get; set; }
+
     }
 }

@@ -74,6 +74,8 @@
   <ItemGroup>
     <Compile Include="Converters\StatusSymbolConverter.cs" />
     <Compile Include="Model\ErrorMessageLstViewResult.cs" />
+    <Compile Include="Model\GetSettleInstantCommSetLstResult.cs" />
+    <Compile Include="Model\GetSettleInstantRollingV3Result.cs" />
     <Compile Include="Model\GetSettleItemDrinkSetResult.cs" />
     <Compile Include="Model\GetSettleTranComplexLstResult.cs" />
     <Compile Include="Model\Messages\EditBFDrinkMessage.cs" />
@@ -97,7 +99,12 @@
     <Compile Include="Service\ISettlementRepository.cs" />
     <Compile Include="Service\SettlementRepository.cs" />
     <Compile Include="ViewModel\GroupMarkerSettleLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopCustomerLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupAddSettleInstantCommViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupSettleListViewModel.cs" />
+    <Compile Include="ViewModel\SettleInstantCardSetLstViewModel.cs" />
+    <Compile Include="ViewModel\SettleInstantLstViewModel.cs" />
+    <Compile Include="ViewModel\SettleInstantV3ViewModel.cs" />
     <Compile Include="ViewModel\SettleItemDrinkSetDtlViewModel.cs" />
     <Compile Include="ViewModel\SettleItemDrinkSetLstViewModel.cs" />
     <Compile Include="ViewModel\BonusPointsApproveViewModel.cs" />
@@ -110,7 +117,9 @@
     <Compile Include="ViewModel\BFTranTransferLstViewModel.cs" />
     <Compile Include="ViewModel\SettleInstantV2ViewModel.cs" />
     <Compile Include="ViewModel\SettleItemSetDtlViewModel.cs" />
+    <Compile Include="ViewModel\SettleOutlineItemSetLstViewModel.cs" />
     <Compile Include="ViewModel\SettleTranAdminModeViewModel.cs" />
+    <Compile Include="ViewModel\SettleTranComplexLst_DICJViewModel.cs" />
     <Compile Include="ViewModel\SettleTranComplexPreviewViewModel.cs" />
     <Compile Include="ViewModel\DrinkBFLstViewModel.cs" />
     <Compile Include="ViewModel\InterestRateLstViewModel.cs" />
@@ -139,8 +148,23 @@
     <Compile Include="View\GroupMarkerSettleLstView.xaml.cs">
       <DependentUpon>GroupMarkerSettleLstView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\Popup\PopupAddSettleInstantCommView.xaml.cs">
+      <DependentUpon>PopupAddSettleInstantCommView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupCustomerLstView.xaml.cs">
+      <DependentUpon>PopupCustomerLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PopupSettleListView.xaml.cs">
       <DependentUpon>PopupSettleListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleInstantCardSetLstView.xaml.cs">
+      <DependentUpon>SettleInstantCardSetLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleInstantLstView.xaml.cs">
+      <DependentUpon>SettleInstantLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleInstantV3View.xaml.cs">
+      <DependentUpon>SettleInstantV3View.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SettleItemDrinkSetDtlView.xaml.cs">
       <DependentUpon>SettleItemDrinkSetDtlView.xaml</DependentUpon>
@@ -178,8 +202,14 @@
     <Compile Include="View\SettleItemSetDtlView.xaml.cs">
       <DependentUpon>SettleItemSetDtlView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\SettleOutlineItemSetLstView.xaml.cs">
+      <DependentUpon>SettleOutlineItemSetLstView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\SettleTranAdminModeView.xaml.cs">
       <DependentUpon>SettleTranAdminModeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettleTranComplexLst_DICJView.xaml.cs">
+      <DependentUpon>SettleTranComplexLst_DICJView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SettleTranComplexPreviewView.xaml.cs">
       <DependentUpon>SettleTranComplexPreviewView.xaml</DependentUpon>
@@ -269,9 +299,29 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\Popup\PopupAddSettleInstantCommView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupCustomerLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\Popup\PopupSettleListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleInstantCardSetLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettleInstantLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SettleInstantV3View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\SettleItemDrinkSetDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -313,7 +363,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\SettleOutlineItemSetLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\SettleTranAdminModeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SettleTranComplexLst_DICJView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -515,6 +573,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetChipTranInterestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetChip_ByCompNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetChip_ByLocationRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -587,6 +648,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetMthEndServiceLogRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetOutLineSettleItemSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetOutstandingBFPointListByAgent_SettlementRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -597,6 +661,15 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetServiceLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantCardSetLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantCardSetLst_ByAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantCommSetLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantInfoRp.datasource">
@@ -615,6 +688,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantRollingV2Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantRollingV3Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantSetManilaRp.datasource">
@@ -651,6 +727,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranComplexRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranComplex_HKDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranDtlSumRp.datasource">
@@ -707,6 +786,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleInstantV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleInstantV3Rp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.SetSettleItemSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -760,12 +842,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SettlementService\SettlementService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService92.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\SettlementService\SettlementService94.xsd">
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>

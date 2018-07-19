@@ -167,5 +167,75 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCompExpShare")]
         ResponseModels.OnlyMsgRp SetCompExpShare(SetCompExpShareRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingMiscItem")]
+        GetAccountingMiscItemRp GetAccountingMiscItem(GetAccountingMiscItemRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingMiscLst")]
+        GetAccountingMiscLstRp GetAccountingMiscLst(GetAccountingMiscLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingMiscLstByGrp")]
+        GetAccountingMiscLstByGrpRp GetAccountingMiscLstByGrp(GetAccountingMiscLstByGrpRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingMisc")]
+        GetAccountingMiscRp GetAccountingMisc(GetAccountingMiscRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAccountingMisc")]
+        SetAccountingMiscRp SetAccountingMisc(SetAccountingMiscRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingIncomeItem")]
+        GetAccountingIncomeItemRp GetAccountingIncomeItem(GetAccountingIncomeItemRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingIncomeLst")]
+        GetAccountingIncomeLstRp GetAccountingIncomeLst(GetAccountingIncomeLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingIncomeLstByGrp")]
+        GetAccountingIncomeLstByGrpRp GetAccountingIncomeLstByGrp(GetAccountingIncomeLstByGrpRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingIncome")]
+        GetAccountingIncomeRp GetAccountingIncome(GetAccountingIncomeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAccountingIncome")]
+        SetAccountingIncomeRp SetAccountingIncome(SetAccountingIncomeRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingConditionLst")]
+        GetAccountingConditionLstRp GetAccountingConditionLst(GetAccountingConditionLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingCondition")]
+        GetAccountingConditionRp GetAccountingCondition(GetAccountingConditionRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetAccountingCondition")]
+        SetAccountingConditionRp SetAccountingCondition(SetAccountingConditionRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAccountingAgentShare")]
+        GetAccountingAgentShareRp GetAccountingAgentShare(GetAccountingAgentShareRt pRt);
     }
 }

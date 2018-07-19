@@ -89,5 +89,12 @@ namespace RollsMary.Share.Models.SMS {
         public List<string> pOrgSMSTel { get; set; }
 
         public SMSAgentFollowUpdModel pSMSAgentFollowUpdModel { get; set; }
+
+        public SMSSpecialAgentCategoryModel pSMSSpecialAgentCategoryModel { get; set; }
+		
+		public string pTripTableName { get; set; }
+
+        public bool pResend { get; set; }
+
     }
 }

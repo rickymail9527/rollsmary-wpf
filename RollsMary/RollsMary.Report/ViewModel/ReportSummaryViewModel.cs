@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Helpers;
+using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Report.Helpers;
@@ -19,6 +20,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Data;
 
@@ -94,8 +96,9 @@ namespace RollsMary.Report.ViewModel {
         private bool __isShowUC_CUST;
         private bool __isShowUC_FXRATE;
         private bool __isShowUC_LABEL;
-        private bool __isShowUC_DEPT_MD;
+        private bool __isShowUC_DEPT;
         private bool __isShowUC_QUE;
+        private bool __IsShowSearchPanelVM;
 
         private bool __isShowTitle = false;
         private string __curTitleName;
@@ -173,6 +176,103 @@ namespace RollsMary.Report.ViewModel {
                 SetButtonExpendedProperty();
             }
 
+        }
+
+        private SearchPanelViewModel _spvm;
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (_spvm == null) {
+                    _spvm = new SearchPanelViewModel(this.FunctionCd);
+                    _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
+
+                    Task.Run(async () => { await GetTeamList(); }).Wait();
+                    Task.Run(async () => { await LoadTeamMemberList(); }).Wait();
+
+                    if (TeamList != null && TeamList.Count() > 0)
+                        IsLeader = TeamList.Where(s => s.wYearMth == LoginInfo.wYearMth).Select(s => s.wRole).FirstOrDefault() != "MEMBER";
+
+                    //UserId(臨時僅用于特別用戶Demo)
+                    if (LoginInfo.wUserRid == 1000001124 || LoginInfo.wUserRid == 10000000019732) {
+                        _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                            pControl = SearchControl.Text1,
+                            pVisibility = false,
+                            pSeq = 1,
+                            pText_Text = Lang.global_txtUserID + "(臨時，僅用于Demo)",
+                            pParentPanel = ParentPanel.NormalPanel,
+                        });
+                    }
+
+                    //日期
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.Date,
+                        pVisibility = true,
+                        pSeq = 2,
+                        pDateIsShowYearMth = true,
+                        pDate_YearMthText = Lang.wVouYearMth,
+                        pParentPanel = ParentPanel.NormalPanel,
+
+                    });
+
+                    _spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.CheckBox1,
+                        pVisibility = false,
+                        pSeq = 3,
+                        pCheckBox_Text = "用Demo數據(臨時，僅用于Demo)",
+                        pParentPanel = ParentPanel.NormalPanel,
+                    });
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.UcList1,
+                        pSeq = 4,
+                        pVisibility = IsLeader,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = new List<Option>(),
+                        pUcList_ItemListName = Lang.global_txtTeam,
+                        pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                        pUcList_ShowType = UcListShowType.ComboBox
+                    });
+
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.UcList2,
+                        pSeq = 5,
+                        pVisibility = IsLeader,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pUcList_ItemList = MemberList,
+                        pUcList_ItemListName = Lang.global_txtTeamMember,
+                        pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                        pUcList_ShowType = UcListShowType.ComboBox
+                    });
+
+                    _spvm.UcDateVM.PropertyChanged += UcDateVM_PropertyChanged;
+                    _spvm.UcList1VM.PropertyChanged += UcList1VM_PropertyChanged;
+
+                    filterTeamListByYearMonth();
+
+                    // _spvm.UcDateVM.wIsEnabled = false;
+                    // InitControl();
+                }
+                return _spvm;
+            }
+        }
+
+        private List<GetTeamListByUsrIdResult> __teamListByUsrIdResultList;
+        public List<GetTeamListByUsrIdResult> TeamList {
+            get { return __teamListByUsrIdResultList; }
+            set { Set(() => TeamList, ref __teamListByUsrIdResultList, value); }
+        }
+
+        private bool __IsLeader = false;
+        public bool IsLeader {
+            get { return __IsLeader; }
+            set { Set(() => IsLeader, ref __IsLeader, value); }
+        }
+
+        private List<Option> _MemberList;
+        public List<Option> MemberList {
+            get { return _MemberList; }
+            set { Set(() => MemberList, ref _MemberList, value); }
         }
 
         private ObservableCollection<InsertTextBox> __insertTextBoxs;
@@ -521,10 +621,10 @@ namespace RollsMary.Report.ViewModel {
             }
         }
 
-        public bool IsShowUC_DEPT_MD {
-            get { return __isShowUC_DEPT_MD; }
+        public bool IsShowUC_DEPT {
+            get { return __isShowUC_DEPT; }
             set {
-                Set(() => IsShowUC_DEPT_MD, ref __isShowUC_DEPT_MD, value);
+                Set(() => IsShowUC_DEPT, ref __isShowUC_DEPT, value);
             }
         }
 
@@ -532,6 +632,13 @@ namespace RollsMary.Report.ViewModel {
             get { return __isShowUC_QUE; }
             set {
                 Set(() => IsShowUC_QUE, ref __isShowUC_QUE, value);
+            }
+        }
+
+        public bool IsShowSearchPanelVM {
+            get { return __IsShowSearchPanelVM; }
+            set {
+                Set(() => IsShowSearchPanelVM, ref __IsShowSearchPanelVM, value);
             }
         }
 
@@ -651,8 +758,9 @@ namespace RollsMary.Report.ViewModel {
             IsShowUC_CUST = false;
             IsShowUC_FXRATE = false;
             IsShowUC_LABEL = false;
-            IsShowUC_DEPT_MD = false;
+            IsShowUC_DEPT = false;
             IsShowUC_QUE = false;
+            IsShowSearchPanelVM = false;
 
             UcCompanyVM = null;
             UcAgentCdVM = null;
@@ -666,6 +774,7 @@ namespace RollsMary.Report.ViewModel {
             UcAgentSummaryLabelVM = null;
             UcDepartmentVM = null;
             UcQuestionnaireVM = null;
+            _spvm = null;
 
         }
 
@@ -961,6 +1070,7 @@ namespace RollsMary.Report.ViewModel {
                     if (_rp.msg == "OK") {
                         if (_rp.mLst != null && _rp.mLst.Any()) {
                             __paramList = _rp.mLst.ToList();
+                            SetDICJ(pFunctionCd, __paramList);
                             IsSelected = true;
                             foreach (var _item in __paramList) {
                                 ParamType _tmpType = Utils.ParseEnum<ParamType>(_item.wParamType);
@@ -1043,26 +1153,52 @@ namespace RollsMary.Report.ViewModel {
                                         string[] _reportShowCurrCodeFilter = new string[5] { "ROLLING1RPT", "ROLLING2RPT", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT", "RBUSINESSRPT" };
                                         string[] _reportShowFilter = new string[4] { "ROLLING1RPT", "ROLLING2RPT", "RROLLINGLISTDTLRPT", "RROLLINGDAILYRPT" };
                                         string[] _reportNotShowAllLocationFilter = new string[1] { "RACCOUNTRATEDIFFREPORT" };
+                                        string[] _reportLocationSelectedAll = new string[1] { "RMDCONTACTNOTESRPT" };
                                         bool _showUcCompanyCurrCodeFilter = _reportShowCurrCodeFilter.Contains(pFunctionCd);
                                         bool _showUcCompanyAdvFilter = _reportShowFilter.Contains(pFunctionCd);
                                         bool _showUcCompanyAllLocFilter = !_reportNotShowAllLocationFilter.Contains(pFunctionCd);
-                                        if (UcCompanyVM == null)
+                                        bool _isLocationSelectedAll = _reportLocationSelectedAll.Contains(pFunctionCd);
+                                        if (UcCompanyVM == null) {
 
-                                            UcCompanyVM = new UcCompanyViewModel() {
-                                                IsShowComp = false,
-                                                IsShowCage = !_tmpType.Equals(ParamType.UC_DISTIC),
-                                                IsShowDropDownComp = _isShowDropDownComp,
-                                                IsShowAllLocation = _showUcCompanyAllLocFilter,
-                                                IsShowCurrCode = _showUcCompanyCurrCodeFilter,
-                                                IsShowChipCode = _showUcCompanyAdvFilter,
-                                                IsShowChipType = _showUcCompanyAdvFilter,
-                                                IsShowPlayType = _showUcCompanyAdvFilter,
-                                                IsShowDoubleIdentity = _showUcCompanyAdvFilter
-                                            };
+                                            if (pFunctionCd == "RCOMPWINLOSSROLLINGRPT") {
+                                                UcCompanyVM = new UcCompanyViewModel() {
+                                                    // Default All 
+                                                    wCageCodeIn = "",
+                                                    wLocation = "",
+                                                    IsShowComp = false,
+                                                    IsShowCage = !_tmpType.Equals(ParamType.UC_DISTIC),
+                                                    IsShowDropDownComp = _isShowDropDownComp,
+                                                    IsShowAllLocation = _showUcCompanyAllLocFilter,
+                                                    IsShowCurrCode = _showUcCompanyCurrCodeFilter,
+                                                    IsShowChipCode = _showUcCompanyAdvFilter,
+                                                    IsShowChipType = _showUcCompanyAdvFilter,
+                                                    IsShowPlayType = _showUcCompanyAdvFilter,
+                                                    IsShowDoubleIdentity = _showUcCompanyAdvFilter
+                                                };
+                                            } else {
+                                                UcCompanyVM = new UcCompanyViewModel() {
+                                                    IsShowComp = false,
+                                                    IsShowCage = !_tmpType.Equals(ParamType.UC_DISTIC),
+                                                    IsShowDropDownComp = _isShowDropDownComp,
+                                                    IsShowAllLocation = _showUcCompanyAllLocFilter,
+                                                    IsShowCurrCode = _showUcCompanyCurrCodeFilter,
+                                                    IsShowChipCode = _showUcCompanyAdvFilter,
+                                                    IsShowChipType = LoginInfo.wIsDICJ ? false : _showUcCompanyAdvFilter,
+                                                    IsShowPlayType = _showUcCompanyAdvFilter,
+                                                    IsShowDoubleIdentity = _showUcCompanyAdvFilter
+                                                };
+                                                if (_isLocationSelectedAll) {
+                                                    UcCompanyVM.wLocation = "";
+                                                }
+                                            }
+                                        }
                                         IsShowUC_COMP = true;
                                         break;
                                     case ParamType.UC_AGENT:
                                         if (UcAgentCdVM == null) UcAgentCdVM = new UcAgentViewModel() { wAgentCodeText = Utils.GetLangByKey(_item.wLabelName) };
+                                        if (pFunctionCd == "RMDWINLOSSRPTV2") {
+                                            UcAgentCdVM.IncludeTerminate = "Y";
+                                        }
                                         IsShowUC_AGENT = true;
                                         break;
                                     case ParamType.UC_AGENT_R:
@@ -1206,7 +1342,7 @@ namespace RollsMary.Report.ViewModel {
                                         if (UcMthEndFxRateVM == null) {
                                             UcMthEndFxRateVM = new UcMthEndFxRateViewModel() {
                                                 //HasAllYearMthLst = true,
-                                                wType = MthEndFxRateType.ACCT_WL.ToString(),
+                                                wType = pFunctionCd == "RCOMPWINLOSSROLLINGRPT" ? MthEndFxRateType.MTH_END_SETTLE.ToString() : MthEndFxRateType.ACCT_WL.ToString(),
                                                 wCurrCode = "HKD"
                                             };
                                         }
@@ -1226,19 +1362,30 @@ namespace RollsMary.Report.ViewModel {
                                         }
                                         IsShowUC_LABEL = true;
                                         break;
-                                    case ParamType.UC_DEPT_MD:
+                                    case ParamType.UC_DEPT:
                                         if (UcDepartmentVM == null) {
                                             UcDepartmentVM = new UcDepartmentViewModel();
-                                            UcDepartmentVM.IsShowDepartment = false;
-                                            UcDepartmentVM.IsShowTeamMember = false;
-                                            UcDepartmentVM.SelectedDepartment = UcDepartmentVM.DepartmentResult.Where(d => d.Key == "FRONT").Single();
-                                            IsShowUC_DEPT_MD = true;
+                                            if (pFunctionCd == "RMDBUSINESSRPT") {
+                                                UcDepartmentVM.IsShowDepartment = false;
+                                                UcDepartmentVM.IsShowTeamMember = false;
+                                                UcDepartmentVM.SelectedDepartment = UcDepartmentVM.DepartmentResult.Where(d => d.Key == "DEVELOP").Single();
+                                            } else if (pFunctionCd == "AGENTMDCONTACTNOTERPT") {
+                                                UcDepartmentVM.IsShowTeamMember = false;
+                                                UcDepartmentVM.SelectedDepartment = UcDepartmentVM.DepartmentResult.Where(d => d.Key == "DEVELOP").Single();
+                                            }
+                                            IsShowUC_DEPT = true;
                                         }
                                         break;
                                     case ParamType.UC_QUE:
                                         if (UcQuestionnaireVM == null) {
                                             UcQuestionnaireVM = new UcQuestionnaireViewModel();
                                             IsShowUC_QUE = true;
+                                        }
+                                        break;
+                                    case ParamType.UC_SEARCH:
+                                        if (_spvm == null) {
+                                            SearchPanelVM.ToString();
+                                            IsShowSearchPanelVM = true;
                                         }
                                         break;
                                     default:
@@ -1269,9 +1416,22 @@ namespace RollsMary.Report.ViewModel {
                 if (string.IsNullOrWhiteSpace(pSource))
                     return _lst;
 
+
+
                 OptionLstBase _op = null;
                 Assembly _assembly = Assembly.GetExecutingAssembly();
-                Type _Type = _assembly.GetType(pSource);
+                Type _Type;
+
+                if (LoginInfo.wIsDICJ) {
+                    string _tmpSource = pSource;
+                    pSource += "_DICJ";
+                    _Type = _assembly.GetType(pSource);
+                    if (_Type == null) {
+                        pSource = _tmpSource;
+                    }
+                }
+
+                _Type = _assembly.GetType(pSource);
 
                 _op = (OptionLstBase)Activator.CreateInstance(_Type);
 
@@ -1587,9 +1747,13 @@ namespace RollsMary.Report.ViewModel {
                                 _value = string.Format(_item.wParamName, UcMthEndFxRateVM.wYear + UcMthEndFxRateVM.wMonth, UcMthEndFxRateVM.wCurrCode);
                             }
                             break;
-                        case ParamType.UC_DEPT_MD:
+                        case ParamType.UC_DEPT:
                             if (UcDepartmentVM != null) {
-                                _value = string.Format(_item.wParamName, UcDepartmentVM.wTeamRid);
+                                if (__crtFunCd == "AGENTMDCONTACTNOTERPT") {
+                                    _value = string.Format(_item.wParamName, UcDepartmentVM.wDepartmentRid, UcDepartmentVM.wTeamRid);
+                                } else
+                                    _value = string.Format(_item.wParamName, UcDepartmentVM.wTeamRid);
+
                             }
                             break;
                         case ParamType.UC_QUE:
@@ -1607,6 +1771,18 @@ namespace RollsMary.Report.ViewModel {
                                 _q5Ans = string.Join(",", UcQuestionnaireVM.QueQ5AnsList.SelectedItems.ToList().Select(q => q.Key).ToArray<string>());
 
                                 _value = string.Format(_item.wParamName, UcQuestionnaireVM.SelectedVersion.Key, _q1Ans, _q2Ans, _q3Ans, _q4Ans, _q5Ans);
+                            }
+                            break;
+                        case ParamType.UC_SEARCH:
+                            if (SearchPanelVM != null) {
+                                long? _usrID = 0;
+
+                                _value = string.Format(_item.wParamName,
+                                            _usrID == 0 ? long.Parse(_spvm.UcList2VM.Key ?? "0") : _usrID,
+                                            (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "",
+                                            (_spvm != null && _spvm.UcList2VM != null && _spvm.UcList2VM.SelectedItem != null) ? _spvm.UcList2VM.SelectedItem.wDescr : "MEMBER",
+                                            (_spvm != null && _spvm.UcList1VM != null && _spvm.UcList1VM.SelectedItem != null) ? long.Parse(_spvm.UcList1VM.SelectedItem.Key) : 0
+                                        );
                             }
                             break;
                         default:
@@ -1741,6 +1917,31 @@ namespace RollsMary.Report.ViewModel {
             InsertDates.Clear();
             InsertUcDateTimePeriodList.Clear();
         }
+
+        private void SetDICJ(string pFunctionCd, List<GetParamListResult> pLst) {
+            if (LoginInfo.wIsDICJ) {
+                switch (pFunctionCd) {
+                    case "ROLLING1RPT":
+                        if (pLst != null) {
+                            pLst.RemoveAll(q => q.wParamName == "pShowTour={0}" ||
+                                        q.wParamName == "pRtnCur={0}" ||
+                                        q.wParamName == "pIsCompAcc={0}" ||
+                                        q.wParamName == "pIsSCMTelB={0}" ||
+                                        q.wParamName == "pIsSpecialCashAcc={0}" ||
+                                        q.wParamName == "pIsSpecialMAcc={0}" ||
+                                        q.wParamName == "pIsSpecAppMAcc={0}" ||
+                                        q.wParamName == "pIsEasyBet={0}");
+                            pLst.Where(q => q.wParamName == "pGroupByMType={0}").Select(q => { q.wLabelName = q.wLabelName + "_DICJ"; return q; }).ToList();
+                        }
+                        break;
+                    case "ROLLING2RPT":
+                        if (pLst != null) {
+                            pLst.RemoveAll(q => q.wParamName == "pShowTour={0}");
+                        }
+                        break;
+                }
+            }
+        }
         #endregion private functions
 
         #region "publi override function"
@@ -1789,7 +1990,7 @@ namespace RollsMary.Report.ViewModel {
         public override void Run_PrintCommand() {
 
             //Special right For Load report with Agent is null 
-            if (ReportItems.Where(q => q.wFunctionCd == __crtFunCd).Select(s => s.wCheckAgent).FirstOrDefault() == "Y" && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {
+            if (ReportItems.Where(q => q.wFunctionCd == __crtFunCd).Select(s => s.wCheckAgent).FirstOrDefault() == "Y" && UcAgentCdVM != null && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {
                 Check_ActionCodeProcess("RPT_CHECK_AGENT", new ModelBase() { bFunctionCd = "PRINT" }, __crtFunCd, Authorized);
             } else {
                 try {
@@ -1810,7 +2011,7 @@ namespace RollsMary.Report.ViewModel {
         public override void Run_ExportCommand() {
             CheckParam();
             //Special right For Load report with Agent is null 
-            if (ReportItems.Where(q => q.wFunctionCd == __crtFunCd).Select(s => s.wCheckAgent).FirstOrDefault() == "Y" && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {
+            if (ReportItems.Where(q => q.wFunctionCd == __crtFunCd).Select(s => s.wCheckAgent).FirstOrDefault() == "Y" && UcAgentCdVM != null && String.IsNullOrWhiteSpace(UcAgentCdVM.wAgentCode)) {
                 Check_ActionCodeProcess("RPT_CHECK_AGENT", new ModelBase() { bFunctionCd = "EXPORT" }, __crtFunCd, Authorized);
             } else {
                 try {
@@ -1858,6 +2059,92 @@ namespace RollsMary.Report.ViewModel {
             base.px_ProcessAction(pFunctionCd, pActionType, pParam);
         }
 
+        private void UcList1VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (e.PropertyName == "SelectedItem" && _spvm.UcList1VM.SelectedValue == "") {
+                _spvm.UcList1VM.SelectedValue = "0";
+            }
+
+            if (e.PropertyName == "SelectedItem") {
+                long _teamRid = 0;
+                if (_spvm.UcList1VM != null && _spvm.UcList1VM.ItemList.Count() > 0 && !string.IsNullOrEmpty(_spvm.UcList1VM.Key))
+                    _teamRid = long.Parse(_spvm.UcList1VM.Key ?? "0");
+                Task.Run(async () => { await LoadTeamMemberList(_teamRid); }).Wait();
+                _spvm.UcList2VM.ItemList = MemberList;
+                _spvm.UcList2VM.SelectedValue = (LoginInfo.wUserRid ?? 0).ToString();
+            }
+        }
+
+        private void UcDateVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (e.PropertyName == "wYear" || e.PropertyName == "wMonth") {
+                filterTeamListByYearMonth();
+            }
+        }
+
+        private async Task GetTeamList() {
+            try {
+                GetTeamListByUsrIdRt _rt = new GetTeamListByUsrIdRt() {
+                    pUsrId = LoginInfo.wUserRid.ToString()
+                };
+
+                GetTeamListByUsrIdRp _rp = await __repository.GetTeamListByUsrId(_rt);
+
+                //_lst.Add(new Option() { Title = Lang.btnSelAll, Key = "0", wDescr = "" });
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        TeamList = _rp.wLst.ToList<GetTeamListByUsrIdResult>();
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+
+                filterTeamListByYearMonth();
+            } catch (System.Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
+            }
+        }
+
+        private async Task LoadTeamMemberList(long pTeamRid = 0) {
+            List<Option> _mbrList = new List<Option>();
+
+            try {
+                if (pTeamRid > 0) {
+                    GetTeamMemberList_MarketingRp _u = await __repository.GetTeamMemberList_MarketingAsync(new GetTeamMemberList_MarketingRt() { pTeamRid = pTeamRid, pYearMth = (_spvm != null && _spvm.UcDateVM != null) ? _spvm.UcDateVM.wYearMth : "" });
+
+                    if (_u.msg == "OK" && _u.wRecordCount > 0) {
+                        foreach (GetTeamMemberList_MarketingResult _item in _u.wLst.Where(s => s.wRole == "MEMBER" || s.wUsrRID == (LoginInfo.wUserRid ?? 0))) {
+                            _mbrList.Add(new Option { Title = _item.wCName, Key = _item.wUsrRID.ToString(), wDescr = _item.wRole });
+                        }
+                    }
+                } else {
+                    _mbrList.Add(new Option { Title = string.Empty, Key = (LoginInfo.wUserRid ?? 0).ToString(), wDescr = string.Empty });
+                }
+
+                MemberList = _mbrList;
+            } catch (Exception _ex) {
+            }
+        }
+
+        private void filterTeamListByYearMonth() {
+            if (_spvm.UcList1VM != null && TeamList != null) {
+                List<Option> _lst = new List<Option>();
+
+                foreach (GetTeamListByUsrIdResult _result in TeamList) {
+
+                    if (
+                            (_spvm.UcDateVM.wYearMth == LoginInfo.wYearMth && _result.wYearMth == "")
+                            ||
+                            _spvm.UcDateVM.wYearMth == _result.wYearMth
+                        ) {
+                        _lst.Add(new Option() { Title = _result.wName, Key = _result.wTeamRID.ToString(), wDescr = _result.wRole });
+                    }
+                }
+
+                if (_lst.Count() <= 0)
+                    _lst.Add(new Option { Title = string.Empty, Key = "0", wDescr = string.Empty });
+
+                _spvm.UcList1VM.ItemList = _lst;
+            }
+        }
         #endregion "public override function"
     }
 }

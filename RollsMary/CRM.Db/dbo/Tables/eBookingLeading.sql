@@ -6,7 +6,7 @@
     [wNoofPolice]      INT             NOT NULL,
     [wStartDt]         DATETIME2 (7)   NOT NULL,
     [wCurrCode]        VARCHAR (6)     NOT NULL,
-    [wPaymentMethod]   VARCHAR (10)    NOT NULL,
+    [wPaymentMethod]   VARCHAR (30)    NOT NULL,
     [wReceiptNo]       NVARCHAR (50)   CONSTRAINT [DF_eBookingLeading_wReceiptNo] DEFAULT ('') NOT NULL,
     [wExpenseAmt]      NUMERIC (18, 4) NOT NULL,
     [wTotalAmt]        NUMERIC (18, 4) NOT NULL,
@@ -32,4 +32,13 @@
 
 
 
+
+
+
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingLeading_01]
+    ON [dbo].[eBookingLeading]([wBookingRid] ASC, [wStatus] ASC);
 

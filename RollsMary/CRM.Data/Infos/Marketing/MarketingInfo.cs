@@ -13,6 +13,7 @@ namespace CRM.Data.Infos.Marketing {
     public class MarketingInfo {
         private string connectionString = CRM.Data.Properties.Settings.Default.CRMConnectionString;
         private string rollsMaryConnectionString = CRM.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string crmdocConnectionString = CRM.Data.Properties.Settings.Default.CRM_DocConnectionString;
 
         #region ParentChild             
 
@@ -316,7 +317,7 @@ namespace CRM.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetContactTranLst(pRt.pDeptCd, pRt.pCategoryCd, pRt.pContactStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetContactTranLst(pRt.pDeptCd, pRt.pCategoryCd, pRt.pContactStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.pUpdBy, pRt.pAgentCodeIn, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -334,6 +335,11 @@ namespace CRM.Data.Infos.Marketing {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtn = _dc.GetContactTran(pRt.pRowID).FirstOrDefault();
                 }
+                _rtn.wFromDt = _rtn.wDateFrom.ToDateTimeString();
+                _rtn.wToDt = _rtn.wDateTo.ToDateTimeString();
+                _rtn.wAssistantDate = _rtn.wAssistantDt?.ToDateTimeString();
+                _rtn.wApproverDate = _rtn.wApproverDt?.ToDateTimeString();
+
                 pMsg = "OK";
                 return _rtn;
             } catch (System.Exception _ex) {
@@ -377,6 +383,16 @@ namespace CRM.Data.Infos.Marketing {
         public List<SetContactTranResult> SetContactTran(SetContactTranRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetContactTranResult> _rtn = null;
             try {
+                foreach (var item in pRt.wLst) {
+                    if (!string.IsNullOrEmpty(item.wFromDt))
+                        item.wDateFrom = Convert.ToDateTime(item.wFromDt);
+                    if (!string.IsNullOrEmpty(item.wToDt))
+                        item.wDateTo = Convert.ToDateTime(item.wToDt);
+                    if (!string.IsNullOrEmpty(item.wAssistantDate))
+                        item.wAssistantDt = Convert.ToDateTime(item.wAssistantDate);
+                    if (!string.IsNullOrEmpty(item.wApproverDate))
+                        item.wApproverDt = Convert.ToDateTime(item.wApproverDate);
+                }
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
@@ -478,6 +494,21 @@ namespace CRM.Data.Infos.Marketing {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetDocumentByRefTable", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetAdviceRefNoLstResult> GetAdviceRefNoLst(ref string pMsg) {
+            List<GetAdviceRefNoLstResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetAdviceRefNoLst().ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAdviceRefNoLst", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -674,7 +705,26 @@ namespace CRM.Data.Infos.Marketing {
 
             return list;
         }
-
+        public List<SetCorpEventImportResult> SetCorpEventImport(SetCorpEventImportRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetCorpEventImportResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCorpEventGuestLstResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetCorpEventImport(pXML, pRt.pCorpEventRid, pRt.bMainCompNo, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         #endregion
 
         #region "送禮/特批"
@@ -701,7 +751,7 @@ namespace CRM.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetGiftLst(pRt.pAgentCodeIn, pRt.pDate, pRt.pReqCounterRid, pRt.pType, pRt.pDeptCd, pRt.pReasonCd, pRt.pIsReceived, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnLst = _dc.GetGiftLst(pRt.pAgentCodeIn, pRt.pDateFrom, pRt.pDateTo, pRt.pReqCounterRid, pRt.pType, pRt.pDeptCd, pRt.pReasonCd, pRt.pIsReceived, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;
@@ -709,6 +759,23 @@ namespace CRM.Data.Infos.Marketing {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
+            }
+        }
+
+        public byte[] GetRptGift(GetRptGiftRt pRt, out string pMsg) {
+            try {
+                using (var dc = new MarketingDataContext(connectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    var rltLst = dc.GetRptGift(pRt.pAgentCodeIn, pRt.pDateFrom, pRt.pDateTo, pRt.pReqCounterRid, pRt.pType, pRt.pDeptCd, pRt.pReasonCd, pRt.pIsReceived, pRt.pStatus, pRt.bLangCd).ToArray();
+                    string msg = null;
+                    var buffer = new GiftReport().Export(rltLst, ref msg);
+                    pMsg = msg ?? "OK";
+                    return buffer;
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetRptGift", e);
+                return null;
             }
         }
 
@@ -877,8 +944,6 @@ namespace CRM.Data.Infos.Marketing {
                     _rtnLst = _dc.GetPromotionSMSAgentLst(
                         pRt.pManaualAgentCodeIn,
                         pRt.pAgentCodeIn,
-                        pRt.pRollingMthCnt,
-                        pRt.pRollingAmountOver,
                         pRt.pAgentType,
                         pRt.pAccountType,
                         pRt.pDateType,
@@ -908,7 +973,7 @@ namespace CRM.Data.Infos.Marketing {
             try {
                 using (var sc = new MarketingDataContext(connectionString)) {
                     sc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    list = sc.GetPromotionSMSAgentByAgentCodeLst(pRt.pAgentCode, pRt.pRollingMthCnt, pRt.pRollingAmountOver, pRt.pAgentType, pRt.pAccountType, pRt.pLangCd).ToList();
+                    list = sc.GetPromotionSMSAgentByAgentCodeLst(pRt.pAgentCode, pRt.pLangCd).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
@@ -924,7 +989,7 @@ namespace CRM.Data.Infos.Marketing {
         public List<SetDocumentResult> CRMSetDocument(SetDocumentRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetDocumentResult> _rtnLst = null;
             try {
-                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                using (MarketingDataContext _dc = new MarketingDataContext(crmdocConnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML(pRt.pDocumentModel).InnerXml;
@@ -1025,5 +1090,22 @@ namespace CRM.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
+        #region 活動代碼
+        public List<GetEventCodeListResult> GetEventCodeList(GetEventCodeListRt pRt, ref string pMsg) {
+            List<GetEventCodeListResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetEventCodeList(pRt.pStatus, pRt.pLangCd).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetEventCodeList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
     }
 }

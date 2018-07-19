@@ -67,6 +67,7 @@ AS
                                 LEFT JOIN RollsMary.dbo.mUsr u_s ON u_s.RowID = ss.wSalesmanRid
                        WHERE    ss.wOutWarehouseRid = @pWarehouseRid
                                 AND ssd.wItemRid = @pItemRid
+                                AND ssd.wStatus = 'A'
                      ),
                 cteCount
                   AS ( SELECT   wRecordCount = COUNT(*)

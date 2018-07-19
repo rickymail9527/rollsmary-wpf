@@ -1,19 +1,22 @@
 ﻿using CRM.Agent.AgentService;
+using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace CRM.Agent.Service {
     public class AgentRepository : IAgentRepository {
 
         private AgentServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            //WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
+            //_certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
+            //_certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             AgentServiceClient _client = new AgentServiceClient(_certBaseBinding, ConnectionSet.CRM_AgentEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<AgentService.IAgentService>.Configure(_client);
+            //Acs.Gz.ServiceModel.Proxy<AgentService.IAgentService>.Configure(_client);
+            //AgentServiceClient _client = new AgentServiceClient(SysInfo.WCF_BINDING);
+            RollsMary.Share.Utils.ConfigureCustomBinding<IAgentService>(_client);
             return _client;
         }
 

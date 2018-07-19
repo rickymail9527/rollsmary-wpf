@@ -20,11 +20,15 @@
     <local:BaseCore.Resources>
         <ResourceDictionary>
             <converter:YesNoToStringConverter x:Key="YesNoToStringConverter"/>
+            <converter:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
             <uc:UcBusyCtrl x:Key="UcBusy1"/>
             <uc:UcBusyCtrl x:Key="UcBusy2"/>
             <uc:UcBusyCtrl x:Key="UcBusy3"/>
             <uc:UcBusyCtrl x:Key="UcBusy4"/>
+            <Style x:Key="ListboxItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                <Setter Property="IsSelected" Value="{Binding Mode=TwoWay, Path=wIsSelected}" />
+            </Style>
         </ResourceDictionary>
     </local:BaseCore.Resources>
     <local:BaseCore.InputBindings>
@@ -78,6 +82,11 @@
                                   IsEnabled="{Binding isEnableChipCode}" SelectedValue="{Binding wChipCode}" SelectedIndex="0"/>
                         <uc:UcCompanyView Margin="0,3,0,0" DataContext="{Binding UcCompanyCurrVM}"/>
                     </StackPanel>
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding VisSettleCurrCode}">
+                        <TextBlock Text="{x:Static lang:Lang.txtSettleCurrCode}" Style="{StaticResource LabelStyle}" />
+                        <ComboBox ItemsSource="{Binding SettleCurrCodeList}" DisplayMemberPath="wCName" SelectedValuePath="wCurrCode" Width="100" 
+                                  IsEnabled="{Binding IsEnableSettleCurrCode}" SelectedValue="{Binding wSettleCurrCode}" SelectedIndex="0"/>
+                    </StackPanel>
 
                     <StackPanel IsEnabled="{Binding isEnableRef}">
                         <StackPanel x:Name="spOperateRefNo" Margin="0,5,0,0">
@@ -130,7 +139,7 @@
 
                         <StackPanel Orientation="Horizontal" >
                             <TextBlock Text="{x:Static lang:Lang.txtIOURecord}" Style="{StaticResource LabelStyle}" />
-                            <b:ListBoxEx SelectedValuePath="wRefNo" SelectionMode="Single" MinWidth="240" MaxHeight="100" ItemsSource="{Binding IOUTranForRollingRefLst}" SelectedItem="{Binding IOURecordSelected}">
+                            <b:ListBoxEx SelectedValuePath="wRefNo" SelectionMode="Single" MinWidth="240" MaxHeight="100" ItemsSource="{Binding IOUTranForRollingRefLst}" SelectedItem="{Binding IOURecordSelected, Mode=TwoWay}" ItemContainerStyle="{StaticResource ListboxItemStyle}">
                                 <!--SelectionChanged="lbIOURefNo_SelectionChanged"-->
                                 <b:ListBoxEx.ItemTemplate>
                                     <DataTemplate>
@@ -217,12 +226,13 @@
             <!-- 轉碼場次 -->
             <AdornerDecorator Grid.Row="0" >
                 <b:ListViewEx ItemsSource="{Binding RollingTranData}" 
-                      Tag="GetCounterRollingRollTranResult" SelectedItem="{Binding selectedRollTran}"
+                      SelectedItem="{Binding selectedRollTran}"
                       ScrollViewer.HorizontalScrollBarVisibility="Auto"
                       ScrollViewer.VerticalScrollBarVisibility="Auto"
                       VerticalAlignment="Stretch"
                       b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                     b:AdornerBehaviour.Control="{StaticResource UcBusy1}">
+                     b:AdornerBehaviour.Control="{StaticResource UcBusy1}"
+                      base:ListViewBehavior.HideColumns="{Binding HideColumns}">
                     <i:Interaction.Behaviors>
                         <base:ScrollIntoViewForListBox />
                     </i:Interaction.Behaviors>
@@ -265,6 +275,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtSCMGunner}" DisplayMemberBinding="{Binding wIsSCGunner, Converter={StaticResource YesNoToStringConverter}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wInDateTime}" DisplayMemberBinding="{Binding wInDateTime,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" />
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtSettleCurrCode}" DisplayMemberBinding="{Binding wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wChipCode}" DisplayMemberBinding="{Binding wChipCode}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.global_txtCustWinLoss}" DisplayMemberBinding="{Binding wCustWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.txtCapital}">
@@ -275,7 +286,29 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Header="{x:Static lang:Lang.txtRelatedRefNo}" DisplayMemberBinding="{Binding wRefNo}" />
+                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtRelatedRefNo}" DisplayMemberBinding="{Binding wRefNo}" />-->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtRelatedRefNo}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+
+                                            <TextBlock Text="{Binding wRefNo}" Style="{StaticResource TextStyle_Path}">
+
+                                                <TextBlock.InputBindings>
+                                                    <MouseBinding
+                                                        Command="{Binding DataContext.OnBPlayEditCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        MouseAction="LeftClick" />
+                                                </TextBlock.InputBindings>
+
+
+
+                                            </TextBlock>
+                                        </StackPanel>
+
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <GridViewColumn Header="{x:Static lang:Lang.txtChipType}" DisplayMemberBinding="{Binding wShowType}"/>
                         </GridView>
                     </b:ListViewEx.View>

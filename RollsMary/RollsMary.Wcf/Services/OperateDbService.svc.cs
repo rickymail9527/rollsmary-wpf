@@ -1205,5 +1205,95 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetCustomerMappingByCustRIDRp GetCustomerMappingByCustRID(GetCustomerMappingByCustRIDRt pRt) {
+            GetCustomerMappingByCustRIDRp _rp = new GetCustomerMappingByCustRIDRp();
+            string _msg = string.Empty;
+            try {
+                OperateDbInfo _info = new OperateDbInfo();
+                _rp.wLst = _info.GetCustomerMappingByCustRID(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                _rp.wRecordCount = 0;
+            }
+            return _rp;
+        }
+
+        public GetCustomerMappingLstRp GetCustomerMappingLst(GetCustomerMappingLstRt pRt) {
+            GetCustomerMappingLstRp _rp = new GetCustomerMappingLstRp();
+            string _msg = string.Empty;
+            try {
+                OperateDbInfo _info = new OperateDbInfo();
+                _rp.wLst = _info.GetCustomerMappingLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                _rp.wRecordCount = 0;
+            }
+            return _rp;
+        }
+
+        public ResponseModels.OnlyMsgRp SetCustomerMapping(SetCustomerMappingRt pRt) {
+            var _rp = new ResponseModels.OnlyMsgRp();
+            string _msg = string.Empty;
+            int? _code = 0;
+            try {
+                OperateDbInfo _info = new OperateDbInfo();
+                _info.SetCustomerMapping(pRt, ref _code, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_msg ?? "") + (_ex.Message ?? "");
+            }
+            return _rp;
+        }
+
+        public GetOperateTableHisListRp GetOperateTableHisList(GetOperateTableHisListRt pRt) {
+            GetOperateTableHisListRp _rp = new GetOperateTableHisListRp();
+            string _msg = string.Empty;
+            try {
+                OperateDbInfo _info = new OperateDbInfo();
+                _rp.wLst = _info.GetOperateTableHisList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                _rp.wRecordCount = 0;
+            }
+            return _rp;
+        }
+
+        public GetOperateTableHis_ByRowIDRp GetOperateTableHis_ByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt) {
+            GetOperateTableHis_ByRowIDRp _rp = new GetOperateTableHis_ByRowIDRp();
+            string _msg = string.Empty;
+            try {
+                OperateDbInfo _info = new OperateDbInfo();
+                _rp.wLst = _info.GetOperateTableHis_ByRowID(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public ResponseModels.OnlyMsgRp SetOperateTableHis(SetOperateTableHisRt pRt) {
+            var _rp = new ResponseModels.OnlyMsgRp();
+            string _msg = string.Empty;
+            int? _code = 0;
+
+            try {
+                OperateDbInfo _info = new OperateDbInfo();
+                _info.SetOperateTableHis(pRt, ref _code, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
     }
 }

@@ -1,19 +1,22 @@
 ﻿using CRM.Other.OtherService;
+using RollsMary.Base.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace CRM.Other.Service {
     public class OtherRepository : IOtherRepository {
 
         private OtherServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            //WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
+            //_certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
+            //_certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             OtherServiceClient _client = new OtherServiceClient(_certBaseBinding, ConnectionSet.CRM_OtherEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<OtherService.IOtherService>.Configure(_client);
+            //Acs.Gz.ServiceModel.Proxy<OtherService.IOtherService>.Configure(_client);
+            //OtherServiceClient _client = new OtherServiceClient(SysInfo.WCF_BINDING);
+            RollsMary.Share.Utils.ConfigureCustomBinding<IOtherService>(_client);
             return _client;
         }
 
@@ -154,11 +157,35 @@ namespace CRM.Other.Service {
             return _rtn;
         }
 
+        public GetPointsTradingLstRp GetPointsTradingLst(GetPointsTradingLstRt GetPointsTradingLstRt) {
+            GetPointsTradingLstRp _rtn = new GetPointsTradingLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPointsTradingLst(GetPointsTradingLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetPointsTradingRp> GetPointsTradingAsync(GetPointsTradingRt GetPointsTradingRt) {
             GetPointsTradingRp _rtn = new GetPointsTradingRp();
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetPointsTradingAsync(GetPointsTradingRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetPointsTradingRp GetPointsTrading(GetPointsTradingRt GetPointsTradingRt) {
+            GetPointsTradingRp _rtn = new GetPointsTradingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPointsTrading(GetPointsTradingRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -189,11 +216,35 @@ namespace CRM.Other.Service {
             }
             return _rtn;
         }
+        public GetPointsTradingRemarksRp GetPointsTradingRemarks(GetPointsTradingRemarksRt GetPointsTradingRemarksRt) {
+            GetPointsTradingRemarksRp _rtn = new GetPointsTradingRemarksRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPointsTradingRemarks(GetPointsTradingRemarksRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetPointsTradingRemarksLstRp> GetPointsTradingRemarksLstAsync(GetPointsTradingRemarksLstRt GetPointsTradingRemarksLstRt) {
             GetPointsTradingRemarksLstRp _rtn = new GetPointsTradingRemarksLstRp();
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetPointsTradingRemarksLstAsync(GetPointsTradingRemarksLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetPointsTradingRemarksLstRp GetPointsTradingRemarksLst(GetPointsTradingRemarksLstRt GetPointsTradingRemarksLstRt) {
+            GetPointsTradingRemarksLstRp _rtn = new GetPointsTradingRemarksLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPointsTradingRemarksLst(GetPointsTradingRemarksLstRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -213,11 +264,35 @@ namespace CRM.Other.Service {
             return _rtn;
         }
 
+        public GetPointsTradingHistoryRp GetPointsTradingHistory(GetPointsTradingHistoryRt GetPointsTradingHistoryRt) {
+            GetPointsTradingHistoryRp _rtn = new GetPointsTradingHistoryRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPointsTradingHistory(GetPointsTradingHistoryRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetPointsTradingHistoryLstRp> GetPointsTradingHistoryLstAsync(GetPointsTradingHistoryLstRt GetPointsTradingHistoryLstRt) {
             GetPointsTradingHistoryLstRp _rtn = new GetPointsTradingHistoryLstRp();
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetPointsTradingHistoryLstAsync(GetPointsTradingHistoryLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetPointsTradingHistoryLstRp GetPointsTradingHistoryLst(GetPointsTradingHistoryLstRt GetPointsTradingHistoryLstRt) {
+            GetPointsTradingHistoryLstRp _rtn = new GetPointsTradingHistoryLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPointsTradingHistoryLst(GetPointsTradingHistoryLstRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -247,6 +322,12 @@ namespace CRM.Other.Service {
                 }
             }
             return _rtn;
+        }
+
+        public GetRptPointsTradingRp GetRptPointsTrading(GetRptPointsTradingRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetRptPointsTrading(pRt);
+            }
         }
 
         #endregion

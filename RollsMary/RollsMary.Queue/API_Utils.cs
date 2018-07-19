@@ -44,13 +44,13 @@ namespace RollsMary.Queue {
                 HttpWebRequest request = CreateWebRequest(endPoint, bytes.Length);
                 if (pApiName == QueueType.SUNApp)
                     request.Accept = "application/vnd.suncitygroup.v1.0+json";
-                if (pApiName == QueueType.LUCKY_DRAW) {
+                if (pApiName == QueueType.LUCKY_DRAW || pApiName == QueueType.SMS_OPSMAN) {
                     request.Accept = "application/vnd.suncitygroup.v1.0+json";
                     request.ContentType = "application/json";
                 }
                 if (endPoint.StartsWith("https")) {
                     ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
-                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
+                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
                     request.ProtocolVersion = HttpVersion.Version10;
                 }
                 using (var requestStream = request.GetRequestStream()) {

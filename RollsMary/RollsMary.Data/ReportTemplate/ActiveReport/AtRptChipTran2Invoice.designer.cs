@@ -37,7 +37,6 @@
             this.hTime = new DataDynamics.ActiveReports.Label();
             this.hRefNo = new DataDynamics.ActiveReports.Label();
             this.hCustomer = new DataDynamics.ActiveReports.Label();
-            this.hRemark = new DataDynamics.ActiveReports.Label();
             this.hWithdraw = new DataDynamics.ActiveReports.Label();
             this.pDate = new DataDynamics.ActiveReports.TextBox();
             this.tbPrintDate = new DataDynamics.ActiveReports.Label();
@@ -46,20 +45,17 @@
             this.reportInfo2 = new DataDynamics.ActiveReports.ReportInfo();
             this.tbType = new DataDynamics.ActiveReports.Label();
             this.pSearchType = new DataDynamics.ActiveReports.TextBox();
-            this.hUpdBy = new DataDynamics.ActiveReports.Label();
             this.hDeposit = new DataDynamics.ActiveReports.Label();
             this.pAgent = new DataDynamics.ActiveReports.TextBox();
             this.tbAgent = new DataDynamics.ActiveReports.TextBox();
             this.hBalance = new DataDynamics.ActiveReports.Label();
             this.crossSectionLine1 = new DataDynamics.ActiveReports.CrossSectionLine();
             this.crossSectionLine2 = new DataDynamics.ActiveReports.CrossSectionLine();
-            this.crossSectionLine3 = new DataDynamics.ActiveReports.CrossSectionLine();
             this.crossSectionLine4 = new DataDynamics.ActiveReports.CrossSectionLine();
             this.crossSectionLine5 = new DataDynamics.ActiveReports.CrossSectionLine();
             this.crossSectionLine6 = new DataDynamics.ActiveReports.CrossSectionLine();
             this.crossSectionLine7 = new DataDynamics.ActiveReports.CrossSectionLine();
             this.crossSectionLine8 = new DataDynamics.ActiveReports.CrossSectionLine();
-            this.crossSectionLine9 = new DataDynamics.ActiveReports.CrossSectionLine();
             this.textBox2 = new DataDynamics.ActiveReports.TextBox();
             this.tbCurrCode = new DataDynamics.ActiveReports.Label();
             this.textBox3 = new DataDynamics.ActiveReports.TextBox();
@@ -77,10 +73,8 @@
             this.line17 = new DataDynamics.ActiveReports.Line();
             this.line21 = new DataDynamics.ActiveReports.Line();
             this.line3 = new DataDynamics.ActiveReports.Line();
-            this.wRemark = new DataDynamics.ActiveReports.TextBox();
             this.wBalAmt = new DataDynamics.ActiveReports.TextBox();
             this.wCRAmt = new DataDynamics.ActiveReports.TextBox();
-            this.wUpUserName = new DataDynamics.ActiveReports.TextBox();
             this.wDepositor = new DataDynamics.ActiveReports.TextBox();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
@@ -97,7 +91,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.hTime)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.hRefNo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.hCustomer)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hRemark)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.hWithdraw)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pDate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPrintDate)).BeginInit();
@@ -106,7 +99,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.reportInfo2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pSearchType)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hUpdBy)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.hDeposit)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pAgent)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbAgent)).BeginInit();
@@ -123,10 +115,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.wRefNo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wTranTypeDesc)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCSAmt)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wRemark)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wBalAmt)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCRAmt)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wUpUserName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wDepositor)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbChipTotal)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pSumValue)).BeginInit();
@@ -143,7 +133,6 @@
             this.hTime,
             this.hRefNo,
             this.hCustomer,
-            this.hRemark,
             this.hWithdraw,
             this.pDate,
             this.tbPrintDate,
@@ -152,20 +141,17 @@
             this.reportInfo2,
             this.tbType,
             this.pSearchType,
-            this.hUpdBy,
             this.hDeposit,
             this.pAgent,
             this.tbAgent,
             this.hBalance,
             this.crossSectionLine1,
             this.crossSectionLine2,
-            this.crossSectionLine3,
             this.crossSectionLine4,
             this.crossSectionLine5,
             this.crossSectionLine6,
             this.crossSectionLine7,
             this.crossSectionLine8,
-            this.crossSectionLine9,
             this.textBox2,
             this.tbCurrCode,
             this.textBox3,
@@ -289,23 +275,6 @@
             this.hCustomer.Top = 1.393F;
             this.hCustomer.Width = 0.8280001F;
             // 
-            // hRemark
-            // 
-            this.hRemark.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hRemark.Border.LeftColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
-            this.hRemark.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hRemark.Border.RightColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
-            this.hRemark.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hRemark.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hRemark.Height = 0.2F;
-            this.hRemark.HyperLink = null;
-            this.hRemark.Left = 7.551001F;
-            this.hRemark.Name = "hRemark";
-            this.hRemark.Style = "font-family: PMingLiU";
-            this.hRemark.Text = "備註";
-            this.hRemark.Top = 1.393F;
-            this.hRemark.Width = 1.459F;
-            // 
             // hWithdraw
             // 
             this.hWithdraw.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
@@ -339,7 +308,7 @@
             // 
             this.tbPrintDate.Height = 0.2F;
             this.tbPrintDate.HyperLink = null;
-            this.tbPrintDate.Left = 6.482F;
+            this.tbPrintDate.Left = 5.242F;
             this.tbPrintDate.Name = "tbPrintDate";
             this.tbPrintDate.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
             this.tbPrintDate.Text = "列印日期: ";
@@ -350,7 +319,7 @@
             // 
             this.tbPage.Height = 0.2F;
             this.tbPage.HyperLink = null;
-            this.tbPage.Left = 6.503F;
+            this.tbPage.Left = 5.263F;
             this.tbPage.Name = "tbPage";
             this.tbPage.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
             this.tbPage.Text = "頁數: ";
@@ -361,7 +330,7 @@
             // 
             this.reportInfo1.FormatString = "{PageNumber} / {PageCount}";
             this.reportInfo1.Height = 0.2F;
-            this.reportInfo1.Left = 7.481F;
+            this.reportInfo1.Left = 6.241F;
             this.reportInfo1.MultiLine = false;
             this.reportInfo1.Name = "reportInfo1";
             this.reportInfo1.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
@@ -372,11 +341,11 @@
             // 
             this.reportInfo2.FormatString = "{RunDateTime:yyyy-MM-dd HH:mm}";
             this.reportInfo2.Height = 0.2F;
-            this.reportInfo2.Left = 4.775F;
+            this.reportInfo2.Left = 3.345F;
             this.reportInfo2.MultiLine = false;
             this.reportInfo2.Name = "reportInfo2";
             this.reportInfo2.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle";
-            this.reportInfo2.Top = 0.5100001F;
+            this.reportInfo2.Top = 0.49F;
             this.reportInfo2.Visible = false;
             this.reportInfo2.Width = 1.248F;
             // 
@@ -402,23 +371,6 @@
             this.pSearchType.Text = "@pSearchType";
             this.pSearchType.Top = 0.7099999F;
             this.pSearchType.Width = 3.879F;
-            // 
-            // hUpdBy
-            // 
-            this.hUpdBy.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hUpdBy.Border.LeftColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
-            this.hUpdBy.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hUpdBy.Border.RightColor = System.Drawing.Color.FromArgb(((int)(((byte)(211)))), ((int)(((byte)(211)))), ((int)(((byte)(211)))));
-            this.hUpdBy.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hUpdBy.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hUpdBy.Height = 0.2F;
-            this.hUpdBy.HyperLink = null;
-            this.hUpdBy.Left = 6.66F;
-            this.hUpdBy.Name = "hUpdBy";
-            this.hUpdBy.Style = "font-family: PMingLiU";
-            this.hUpdBy.Text = "經手人";
-            this.hUpdBy.Top = 1.393F;
-            this.hUpdBy.Width = 0.8910003F;
             // 
             // hDeposit
             // 
@@ -493,15 +445,6 @@
             this.crossSectionLine2.Name = "crossSectionLine2";
             this.crossSectionLine2.Top = 1.393F;
             // 
-            // crossSectionLine3
-            // 
-            this.crossSectionLine3.Bottom = 0.2400001F;
-            this.crossSectionLine3.Left = 7.551001F;
-            this.crossSectionLine3.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.crossSectionLine3.LineWeight = 1F;
-            this.crossSectionLine3.Name = "crossSectionLine3";
-            this.crossSectionLine3.Top = 1.417F;
-            // 
             // crossSectionLine4
             // 
             this.crossSectionLine4.Bottom = 0.216F;
@@ -546,15 +489,6 @@
             this.crossSectionLine8.LineWeight = 1F;
             this.crossSectionLine8.Name = "crossSectionLine8";
             this.crossSectionLine8.Top = 1.393F;
-            // 
-            // crossSectionLine9
-            // 
-            this.crossSectionLine9.Bottom = 0.2400001F;
-            this.crossSectionLine9.Left = 7.551001F;
-            this.crossSectionLine9.LineColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.crossSectionLine9.LineWeight = 1F;
-            this.crossSectionLine9.Name = "crossSectionLine9";
-            this.crossSectionLine9.Top = 1.417F;
             // 
             // textBox2
             // 
@@ -606,7 +540,7 @@
             // 
             this.txtPrtDateTime.DataField = "=param:pPrtDateTime";
             this.txtPrtDateTime.Height = 0.2F;
-            this.txtPrtDateTime.Left = 7.373F;
+            this.txtPrtDateTime.Left = 6.133F;
             this.txtPrtDateTime.Name = "txtPrtDateTime";
             this.txtPrtDateTime.Style = "font-family: PMingLiU";
             this.txtPrtDateTime.Text = "@pPrtDateTime";
@@ -617,7 +551,7 @@
             // 
             this.txtPrintedSite.DataField = "=param:pPrtSiteCName";
             this.txtPrintedSite.Height = 0.2F;
-            this.txtPrintedSite.Left = 7.373F;
+            this.txtPrintedSite.Left = 6.133F;
             this.txtPrintedSite.Name = "txtPrintedSite";
             this.txtPrintedSite.Style = "font-family: PMingLiU";
             this.txtPrintedSite.Text = "@pPrtSiteCName";
@@ -628,7 +562,7 @@
             // 
             this.tbPrintedSite.Height = 0.2F;
             this.tbPrintedSite.HyperLink = null;
-            this.tbPrintedSite.Left = 5.774F;
+            this.tbPrintedSite.Left = 4.534F;
             this.tbPrintedSite.Name = "tbPrintedSite";
             this.tbPrintedSite.Style = "font-family: PMingLiU; text-align: right; vertical-align: middle; ddo-char-set: 1" +
     "";
@@ -649,10 +583,8 @@
             this.line17,
             this.line21,
             this.line3,
-            this.wRemark,
             this.wBalAmt,
             this.wCRAmt,
-            this.wUpUserName,
             this.wDepositor});
             this.detail.Height = 0.2104166F;
             this.detail.Name = "detail";
@@ -776,17 +708,6 @@
             this.line3.Y1 = 0F;
             this.line3.Y2 = 0.2F;
             // 
-            // wRemark
-            // 
-            this.wRemark.DataField = "wRemark";
-            this.wRemark.Height = 0.2F;
-            this.wRemark.Left = 7.551001F;
-            this.wRemark.Name = "wRemark";
-            this.wRemark.Style = "font-family: PMingLiU";
-            this.wRemark.Text = "wRemark";
-            this.wRemark.Top = 0F;
-            this.wRemark.Width = 1.459F;
-            // 
             // wBalAmt
             // 
             this.wBalAmt.DataField = "wBalAmt";
@@ -810,17 +731,6 @@
             this.wCRAmt.Text = "wCRAmt";
             this.wCRAmt.Top = 0F;
             this.wCRAmt.Width = 1.03F;
-            // 
-            // wUpUserName
-            // 
-            this.wUpUserName.DataField = "wUpUserName";
-            this.wUpUserName.Height = 0.2F;
-            this.wUpUserName.Left = 6.66F;
-            this.wUpUserName.Name = "wUpUserName";
-            this.wUpUserName.Style = "font-family: PMingLiU";
-            this.wUpUserName.Text = "wUpUserName";
-            this.wUpUserName.Top = 0F;
-            this.wUpUserName.Width = 0.8910003F;
             // 
             // wDepositor
             // 
@@ -891,7 +801,7 @@
             // 
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;
-            this.PrintWidth = 8.98875F;
+            this.PrintWidth = 7.499167F;
             this.Sections.Add(this.reportHeader1);
             this.Sections.Add(this.pageHeader);
             this.Sections.Add(this.groupHeader1);
@@ -913,7 +823,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.hTime)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.hRefNo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.hCustomer)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hRemark)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.hWithdraw)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pDate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbPrintDate)).EndInit();
@@ -922,7 +831,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.reportInfo2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbType)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pSearchType)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hUpdBy)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.hDeposit)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pAgent)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbAgent)).EndInit();
@@ -939,10 +847,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.wRefNo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wTranTypeDesc)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCSAmt)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wRemark)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wBalAmt)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCRAmt)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wUpUserName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wDepositor)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbChipTotal)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pSumValue)).EndInit();
@@ -955,7 +861,6 @@
         private DataDynamics.ActiveReports.Label hDate;
         private DataDynamics.ActiveReports.Label hTime;
         private DataDynamics.ActiveReports.Label hCustomer;
-        private DataDynamics.ActiveReports.Label hRemark;
         private DataDynamics.ActiveReports.Label hWithdraw;
         private DataDynamics.ActiveReports.Line line2;
         private DataDynamics.ActiveReports.Label tbDate;
@@ -973,12 +878,9 @@
         private DataDynamics.ActiveReports.TextBox wCSAmt;
         private DataDynamics.ActiveReports.Line line17;
         private DataDynamics.ActiveReports.Line line21;
-        private DataDynamics.ActiveReports.TextBox wRemark;
         private DataDynamics.ActiveReports.Line line3;
         private DataDynamics.ActiveReports.Label tbType;
         private DataDynamics.ActiveReports.TextBox pSearchType;
-        private DataDynamics.ActiveReports.Label hUpdBy;
-        private DataDynamics.ActiveReports.TextBox wUpUserName;
         private DataDynamics.ActiveReports.GroupHeader groupHeader1;
         private DataDynamics.ActiveReports.GroupFooter groupFooter1;
         private DataDynamics.ActiveReports.ReportHeader reportHeader1;
@@ -991,13 +893,11 @@
         private DataDynamics.ActiveReports.TextBox wBalAmt;
         private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine1;
         private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine2;
-        private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine3;
         private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine4;
         private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine5;
         private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine6;
         private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine7;
         private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine8;
-        private DataDynamics.ActiveReports.CrossSectionLine crossSectionLine9;
         private DataDynamics.ActiveReports.Label hRefNo;
         private DataDynamics.ActiveReports.TextBox wRefNo;
         private DataDynamics.ActiveReports.TextBox textBox2;

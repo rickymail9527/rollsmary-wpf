@@ -51,9 +51,10 @@ AS
 
 				EXEC [spa].[SetTicketCollection] @pXMLTicketCollection,	@sActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pTicketCollRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
             END
-			    
-            IF @pXMLVoucher IS NOT NULL
-                EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 		
+			
+            -- 當@pXMLVoucher IS NULL時也要Call，因為刪除的時候，可能不會傳值過來
+            -- @pXMLVoucher IS NULL 刪除所有eVoucher.wBookingRid = @pBookingRid 的消費券
+            EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 		
 			    
             IF @pXMLPassengerDetailsCheckInServices IS NOT NULL
                 EXEC [spa].[SetPassengerDetailsCheckInServices] @pXMLPassengerDetailsCheckInServices, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, 0, 0, @pErrCode OUTPUT, @pErrMsg OUTPUT;

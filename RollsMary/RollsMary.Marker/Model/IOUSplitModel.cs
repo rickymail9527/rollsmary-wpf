@@ -17,13 +17,16 @@ namespace RollsMary.Marker.Model {
         public long wRefRID { get; set; }
 
         public string wRefNo { get; set; }
-        
+
 
         private string __wAgentCodeIn = "";
         public string wAgentCodeIn { get { return __wAgentCodeIn; } set { __wAgentCodeIn = value; RaisePropertyChanged("wAgentCodeIn"); } }
 
         private string __wAgentCode_Display = "";
         public string wAgentCode_Display { get { return __wAgentCode_Display; } set { __wAgentCode_Display = value; RaisePropertyChanged("wAgentCode_Display"); } }
+
+        private string __wAgentCName = "";
+        public string wAgentCName { get { return __wAgentCName; } set { __wAgentCName = value; RaisePropertyChanged("wAgentCName"); } }
 
         private decimal __wDisplayAmount = 0;
         public decimal wDisplayAmount { get { return __wDisplayAmount; } set { __wDisplayAmount = value; RaisePropertyChanged("wDisplayAmount"); } }
@@ -48,7 +51,7 @@ namespace RollsMary.Marker.Model {
 
         private string __wRollSource = "";
         public string wRollSource { get { return __wRollSource; } set { __wRollSource = value; RaisePropertyChanged("wRollSource"); } }
-        
+
         private string __wIOUSource = "";
         public string wIOUSource { get { return __wIOUSource; } set { __wIOUSource = value; RaisePropertyChanged("wIOUSource"); } }
 

@@ -43,6 +43,7 @@ namespace CRM.Marketing.ViewModel {
                 //Load when using control
                 if (_UcAgentVM1 == null) {
                     _UcAgentVM1 = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM1.IncludeTerminate = "I";
                     _UcAgentVM1.VisAgentCodeText = Visibility.Collapsed;
                     _UcAgentVM1.PropertyChanged += _UcAgentVM1_PropertyChanged;
                     _UcAgentVM1.IsPopup = false;
@@ -144,7 +145,8 @@ namespace CRM.Marketing.ViewModel {
             try {
 
                 GetContactTranParticipantRt _rt = new GetContactTranParticipantRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetContactTranParticipantRp _u = await __repository.GetContactTranParticipantAsync(_rt);
                 if (_u.msg == "OK") {
@@ -184,6 +186,7 @@ namespace CRM.Marketing.ViewModel {
 
                 SetContactTranParticipantRt _rt = new SetContactTranParticipantRt();
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
                 GetContactTranParticipantResult[] _lst = new GetContactTranParticipantResult[1];
 
                 _lst[0] = ContactTranParticipantResultData;

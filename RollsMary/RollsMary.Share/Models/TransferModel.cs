@@ -157,6 +157,13 @@ namespace RollsMary.Share.Models {
         public char wSkipSpecialIOU { get { return _wSkipSpecialIOU; } set { _wSkipSpecialIOU = value; } }
 
         /// <summary>
+        /// Skip IVR with CRM Call
+        /// </summary>
+        private char _wCRMSkipIVR = 'N';
+        public char wCRMSkipIVR { get { return _wCRMSkipIVR; } set { _wCRMSkipIVR = value; } }
+
+
+        /// <summary>
         /// Transfer Detail
         /// </summary>
         public List<TransferModelDtl> TransferDtl { get; set; }
@@ -365,6 +372,15 @@ namespace RollsMary.Share.Models {
 
         private string _wCreditAgentCodeIn = "";
         public string wCreditAgentCodeIn { get { return _wCreditAgentCodeIn; } set { _wCreditAgentCodeIn = value; } }
+
+        private string _wSourceCurrCode = "";
+        public string wSourceCurrCode { get { return _wSourceCurrCode; } set { _wSourceCurrCode = value; } }
+
+        private decimal _wSourceFxRate = 0;
+        public decimal wSourceFxRate { get { return _wSourceFxRate; } set { _wSourceFxRate = value; } }
+
+        private decimal _wIOUDialRID = 0;
+        public decimal wIOUDialRID { get { return _wIOUDialRID; } set { _wIOUDialRID = value; } }
 
     }
 

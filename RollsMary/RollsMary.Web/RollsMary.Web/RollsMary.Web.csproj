@@ -290,6 +290,13 @@
     <Compile Include="Api_For_UO\AgentXiaoFei.aspx.designer.cs">
       <DependentUpon>AgentXiaoFei.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Api_For_UO\BTMBFTran.aspx.cs">
+      <DependentUpon>BTMBFTran.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\BTMBFTran.aspx.designer.cs">
+      <DependentUpon>BTMBFTran.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Api_For_UO\BTMCard.aspx.cs">
       <DependentUpon>BTMCard.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -438,6 +445,7 @@
     <Content Include="Api_For_UO\AgentInfo\AgentSummaryApps.aspx" />
     <Content Include="Api_For_UO\AgentInfo\AgentSummaryAppsElite.aspx" />
     <Content Include="Api_For_UO\AgentXiaoFei.aspx" />
+    <Content Include="Api_For_UO\BTMBFTran.aspx" />
     <Content Include="Api_For_UO\BTMCard.aspx" />
     <Content Include="Api_For_UO\GetXiaoFeiByCardNo.aspx" />
     <Content Include="Api_For_UO\KeyCode_Check.aspx" />

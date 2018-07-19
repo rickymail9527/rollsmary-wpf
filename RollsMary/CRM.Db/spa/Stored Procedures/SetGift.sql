@@ -85,7 +85,8 @@ AS
                 wCrtBy BIGINT,
                 wUpdDt DATETIME2,
                 wUpdBy BIGINT,
-                RecordState VARCHAR(1)
+                RecordState VARCHAR(1),
+                wCost NUMERIC(18, 4)
          );
 		        
         BEGIN TRY	                
@@ -177,7 +178,8 @@ AS
                               wCrtDt ,
                               wCrtBy ,
                               wUpdDt ,
-                              wUpdBy
+                              wUpdBy,
+                              wCost
                             )
                             SELECT  RowID ,
                                     wRefBookingRid ,
@@ -205,7 +207,8 @@ AS
                                     wCrtDt ,
                                     wCrtBy ,
                                     wUpdDt ,
-                                    wUpdBy
+                                    wUpdBy,
+                                    wCost
                             FROM    #sDataSet_SetGift
                             WHERE   RecordState = 'I';
                 END;
@@ -241,7 +244,8 @@ AS
                             wCrtDt = tmp.wCrtDt ,
                             wCrtBy = tmp.wCrtBy ,
                             wUpdDt = @sNow ,
-                            wUpdBy = tmp.wUpdBy
+                            wUpdBy = tmp.wUpdBy,
+                            wCost = tmp.wCost
                     FROM    [dbo].[eGift] g_t
                             INNER JOIN #sDataSet_SetGift tmp ON g_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'U';
@@ -261,10 +265,21 @@ AS
                     WHERE   tmp.RecordState = 'D';
                 END;          
 			
-			-- 【Calendar】-->【Mary】
-			IF @sRowID IS NOT NULL AND @sRowID > 0 BEGIN
-				EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eGift';
-			END;
+            -- 【Calendar】-->【Mary】
+            IF EXISTS (SELECT 1 FROM #sDataSet_SetGift WHERE ISNULL(RowID, 0) > 0) 
+            BEGIN
+                DECLARE c_Gift CURSOR FOR SELECT RowID FROM #sDataSet_SetGift WHERE ISNULL(RowID, 0) > 0;
+                OPEN c_Gift;
+                FETCH NEXT FROM c_Gift INTO @sRowID
+                WHILE @@fetch_status = 0
+                BEGIN
+                    EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @sRowID, @pBookingType = 'eGift';
+
+                    FETCH NEXT FROM c_Gift INTO @sRowID;
+                END;
+                CLOSE c_Gift;
+                DEALLOCATE c_Gift;
+            END;
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

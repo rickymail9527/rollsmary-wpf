@@ -1,4 +1,5 @@
 ﻿using RollsMary.Share.Global;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using System;
 using System.Collections;
@@ -10,23 +11,28 @@ using WpfControls.Editors;
 namespace CRM.Booking.Provider {
 
     public class RegionSuggestionProvider : ISuggestionProvider {
+        public IEnumerable<Option> RegionList { get; set; }
 
         public RegionSuggestionProvider() {
-            ObservableCollection<Option> regionList = new ObservableCollection<Option>();
-            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "REGION").ToList())
-                    regionList.Add(new Option { Title = result.wCode.Trim() + " - " + result.wTitle.Trim(), Key = result.wCode });
+            var _regionLst = new ObservableCollection<Option>();
+
+            if (SysInfo.mCRMDBLookup?.Count > 0) {
+                var list = SysInfo.mCRMDBLookup.Where(item => item.wType == "REGION");
+                _regionLst.AddRange(list.Select(item => new Option { Title = item.wCode.Trim() + " - " + item.wTitle.Trim(), Key = item.wCode }));
             }
-            RegionList = regionList;
+
+            RegionList = _regionLst;
+        }
+
+        public RegionSuggestionProvider(IEnumerable<Option> regionLst) {
+            this.RegionList = regionLst;
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
             if (string.IsNullOrWhiteSpace(filter)) return RegionList;
-            return RegionList
+            return RegionList?
                      .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || dp.Key.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                      .ToList();
         }
-
-        public IEnumerable<Option> RegionList { get; set; }
     }
 }

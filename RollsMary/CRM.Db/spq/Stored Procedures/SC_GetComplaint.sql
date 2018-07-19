@@ -9,28 +9,36 @@ AS
 
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;      
-			  
-        SELECT  RowID ,
-                wTranDt ,
-                wAgentCodeIn ,
-                wComplainantName ,
-                wComplainantNickname ,
-                wComplainantTitle ,
-                wComplainantTel ,
-                wType ,
-                wChannel ,
-                wReceivedBy ,
-				wReceivedDeptCd ,
-                wReceivedLocation ,
-                wComplainBy ,
-				wComplainDeptCd ,
-                wComplainLocation ,
-                wComplainCompNo ,
-                wContent ,
-                wComplaintStatus ,
-                wCancelRemark ,
-				wUpdBy
-        FROM    dbo.eComplaint c
-        WHERE   c.RowID = @pRowID
-                AND c.wStatus = 'A'; 
+		
+        SELECT
+            RowID,
+            wTranDt,
+            wRefNo,
+            wAgentCodeIn,
+            wComplainantName,
+            wPersonRid,
+            wComplainantNickname,
+            wComplainantTitle,
+            wComplainantTel,
+            wType,
+            wChannel,
+            wReceivedBy,
+            wReceivedDeptCd,
+            wReceivedLocation,
+            wComplainBy,
+            wComplainDeptCd,
+            wComplainLocation,
+            wComplainCompNo,
+            wContent,
+            wComplaintStatus,
+            wStatus,
+            wCrtDt,
+            wCrtBy,
+            wUpdDt,
+            wUpdBy,
+            wCancelRemark,
+            wIntroduction
+        FROM dbo.eComplaint c
+        WHERE c.RowID = @pRowID
+            AND c.wStatus = 'A'; 
     END;

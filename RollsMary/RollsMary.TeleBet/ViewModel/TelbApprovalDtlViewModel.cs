@@ -587,7 +587,8 @@ namespace RollsMary.TeleBet.ViewModel {
                                         pRollTranID = _Result.wRollTranID,
                                         pCompNo = LoginInfo.wCompNo,
                                         pCageCodeIn = LoginInfo.wCageCodeIn,
-                                        pTelSMS = _Result.wTelSMS
+                                        pTelSMS = _Result.wTelSMS,
+                                        pUpdBy = __TelbOption == TelbOption.Reject ? 0 : base.UpdateUserRid ?? 0
                                     });
 
                         ShowMessage(DialogType.Information, Lang.glabal_msgRetryPhoneMapping);
@@ -604,7 +605,8 @@ namespace RollsMary.TeleBet.ViewModel {
                                         pExtNo = _Result.wExtNo,
                                         pTel = _Result.wTelSMS,
                                         pUpdBy = base.UpdateUserRid ?? 0,
-                                        pReservationRid = _Result.wReservationRid
+                                        pReservationRid = _Result.wReservationRid,
+                                        pIsVoiceCall = _Result.wIsVoiceCall
                                     });
 
                         ShowMessage(DialogType.Information, Lang.msgSystemBusy);
@@ -614,7 +616,8 @@ namespace RollsMary.TeleBet.ViewModel {
                         _lockCustomerTelebetRequestRp = _repository.LockCustomerTelebetRequest(new LockCustomerTelebetRequestRt {
                             pCompNo = LoginInfo.wCompNo,
                             pTelebetRid = _telebetLogRid,
-                            pUpdBy = base.UpdateUserRid ?? 0
+                            pUpdBy = base.UpdateUserRid ?? 0,
+                            pReservedBy = __TelbOption == TelbOption.Reject ? 0 : base.UpdateUserRid ?? 0
                         });
                         if (_lockCustomerTelebetRequestRp.pResult) {
                             if (__TelbOption == TelbOption.Reject) {
@@ -636,7 +639,8 @@ namespace RollsMary.TeleBet.ViewModel {
                                             pUpdBy = base.UpdateUserRid ?? 0,
                                             pCurrCode = _Result.wTelbCurrCode,
                                             pExtNo = _Result.wExtNo,
-                                            pTelSMS = _Result.wTelSMS
+                                            pTelSMS = _Result.wTelSMS,
+                                            pIsVoiceCall = _Result.wIsVoiceCall//2018-02-22 R#44396,OP#15894 一次性買碼時間加入讓客人選擇 [語音]/[非語音]投注,默认为Y
                                         });
                                     Run_ResetCommand();
                                 } else {
@@ -653,10 +657,12 @@ namespace RollsMary.TeleBet.ViewModel {
                                             pRtnStatus = 'S',
                                             pRolling = _Result.wRolling ?? 0,
                                             pRequestID = _Result.RowID ?? 0,
-                                            pCurrCode = _Result.wTelbCurrCode
+                                            pCurrCode = _Result.wTelbCurrCode,
+                                            pUpdBy = base.UpdateUserRid ?? 0
                                         });
                                     if (_fastStartRp.pRtnCode != "0001") {
                                         ShowMessage(DialogType.Information, Lang.msgSystemBusy);
+                                        LoadData();
                                         return;
                                     }
 
@@ -707,8 +713,8 @@ namespace RollsMary.TeleBet.ViewModel {
                                     new ModelBase() { }, ActionType.NONE
                                  );
                                 }
-
                             }
+                            LoadData();
                         } else {
                             if (_Result.wUpdby != base.UpdateUserRid) {
                                 ShowMessage(DialogType.Error, Lang.msgDifferentUpdBy);

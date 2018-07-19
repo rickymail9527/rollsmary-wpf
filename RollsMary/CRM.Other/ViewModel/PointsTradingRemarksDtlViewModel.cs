@@ -6,6 +6,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace CRM.Other.ViewModel {
 
@@ -21,10 +22,11 @@ namespace CRM.Other.ViewModel {
         }
 
         #region private properties
-        private IOtherRepository _repository;     
+        private IOtherRepository __repository;
         #endregion private properties
+
         public PointsTradingRemarksDtlViewModel(IOtherRepository pRepository) {
-            _repository = pRepository;
+            __repository = pRepository;
         }
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -33,86 +35,109 @@ namespace CRM.Other.ViewModel {
             TitleName = Lang.typePOINTSTRADINGREMARKSDTL_Core;
             base.Set_ViewModel();
         }
-        
-        private long _PointsTradingRid;
-        public long PointsTradingRid {
-            get { return this._PointsTradingRid; }
-            set {
-                Set(() => PointsTradingRid, ref _PointsTradingRid, value);
 
-            }
+        private long __pointsTradingRid;
+        public long PointsTradingRid {
+            get { return this.__pointsTradingRid; }
+            set { Set(() => PointsTradingRid, ref __pointsTradingRid, value); }
         }
-          
-     
-        private GetPointsTradingRemarksResult __PointsTradingRemarksResultData;
-        public GetPointsTradingRemarksResult PointsTradingRemarksResultData {
-            get { return __PointsTradingRemarksResultData; }
-            set {
-                Set(() => PointsTradingRemarksResultData, ref __PointsTradingRemarksResultData, value);
-                RaisePropertyChanged("PointsTradingRemarksResultData");
-            }
-        }     
+
+        private GetPointsTradingRemarksResult __pointsTradingRemarksResult;
+        public GetPointsTradingRemarksResult PointsTradingRemarksResult {
+            get { return __pointsTradingRemarksResult; }
+            set { Set(() => PointsTradingRemarksResult, ref __pointsTradingRemarksResult, value); }
+        }
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
-            //Set_CommandEnable(CommandLst.SaveCommand, true);
-            PointsTradingRemarksResultData = new GetPointsTradingRemarksResult();
-                        
+
+            this.OnLoaded();
+        }
+
+        public async void OnLoaded() {
+            PointsTradingRemarksResult = new GetPointsTradingRemarksResult();
+
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 if (ParamIn.bRowID > 0) {
-                    LoadPointsTradingRemarks(ParamIn.bRowID);                   
-                } 
-            } else {                
+                    bool hasError = await this.LoadData(ParamIn.bRowID);
+                    if (hasError) {
+                        base.PopupClose();
+                        return;
+                    }
+                }
+            } else {
                 if ((ParamIn.bData as GetPointsTradingRemarksLstResult) != null) {
                     PointsTradingRid = (ParamIn.bData as GetPointsTradingRemarksLstResult).wPointsTradingRid;
                 } else {
                     PointsTradingRid = (ParamIn.bData as GetPointsTradingResult).RowID;
                 }
-                PointsTradingRemarksResultData.wStatus = 'A';
-            }    
+                PointsTradingRemarksResult.wStatus = 'A';
+            }
             base.Preload();
         }
 
-        private async void LoadPointsTradingRemarks(long pRID) {
-            try {
+        private async Task<bool> LoadData(long pRID) {
+            bool hasError = false;
+            if (pRID > 0) {
+                GetPointsTradingRemarksRp _pointsTradingRemar = null;
+                _pointsTradingRemar = await Task.Factory.StartNew(() => this.LoadPointsTradingRemarks(pRID));
 
-                GetPointsTradingRemarksRt _rt = new GetPointsTradingRemarksRt() {
-                    pRowID =pRID
-                };
-                GetPointsTradingRemarksRp _u = await _repository.GetPointsTradingRemarksAsync(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetPointsTradingRemarksResult[] _lst = _u.wLst;
-                        PointsTradingRemarksResultData = _lst.FirstOrDefault();
-                        PointsTradingRid = _lst.FirstOrDefault().wPointsTradingRid;                        
-                    } 
+                hasError = this.LoadPointsTradingRemarksCallback(_pointsTradingRemar);
+
+            } else {
+                hasError = true;
+                ShowMessage(DialogType.Error, string.Format(Lang.txtMsgNoRecord, pRID));
+            }
+            return hasError;
+        }
+
+        private GetPointsTradingRemarksRp LoadPointsTradingRemarks(long pRID) {
+            GetPointsTradingRemarksRt _rt = new GetPointsTradingRemarksRt() {
+                pRowID = pRID,
+                bIp = LoginInfo.wCurrentIp
+            };
+            return __repository.GetPointsTradingRemarks(_rt);
+        }
+
+        private bool LoadPointsTradingRemarksCallback(GetPointsTradingRemarksRp _rp) {
+            bool hasError = false;
+            try {
+                if (_rp?.msg == "OK") {
+                    if (_rp.wLst?.Length > 0) {
+                        GetPointsTradingRemarksResult[] _lst = _rp.wLst;
+                        PointsTradingRemarksResult = _lst.FirstOrDefault();
+                        PointsTradingRid = _lst.FirstOrDefault().wPointsTradingRid;
+                    }
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                    hasError = true;
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
 
             } catch (Exception ex) {
+                hasError = true;
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             }
+
+            return hasError;
         }
+
         #region Command
 
-        //#region SaveCommand
         public override bool Before_SaveCommand() {
-            if (string.IsNullOrEmpty(PointsTradingRemarksResultData.wRemarks)) {
+            if (string.IsNullOrEmpty(PointsTradingRemarksResult.wRemarks)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wRemarks)));
                 return false;
             }
             return base.Before_SaveCommand();
         }
 
-        public override void Run_SaveCommand() {
+        public async override void Run_SaveCommand() {
             try {
-                bool isNoError = SaveResults();
-                if (isNoError) {                    
-                   Run_CloseCommand();
+                bool isNoError = await SaveResults();
+                if (isNoError) {
+                    Run_CloseCommand();
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Points Trading Remarks Detail", ParamIn.bActionType.ToString(), ex.Message));
@@ -121,32 +146,33 @@ namespace CRM.Other.ViewModel {
             }
             base.Run_SaveCommand();
         }
-     
-        private bool SaveResults() {
+
+        private async Task<bool> SaveResults() {
             try {
-                PointsTradingRemarksResultData.wPointsTradingRid = PointsTradingRid;                
-                PointsTradingRemarksResultData.wUpdBy = base.UpdateUserRid ?? 0;
-                PointsTradingRemarksResultData.wUpdDt = DateTime.UtcNow.AddHours(8);
+                PointsTradingRemarksResult.wPointsTradingRid = PointsTradingRid;
+                PointsTradingRemarksResult.wUpdBy = base.UpdateUserRid ?? 0;
+                PointsTradingRemarksResult.wUpdDt = DateTime.UtcNow.AddHours(8);
                 if (ParamIn.bActionType == ActionType.INSERT) {
-                    PointsTradingRemarksResultData.RowID = 0;
-                    PointsTradingRemarksResultData.wCrtBy = (long)LoginInfo.wUserRid;
-                    PointsTradingRemarksResultData.wCrtDt = PointsTradingRemarksResultData.wUpdDt;
+                    PointsTradingRemarksResult.RowID = 0;
+                    PointsTradingRemarksResult.wCrtBy = (long)LoginInfo.wUserRid;
+                    PointsTradingRemarksResult.wCrtDt = PointsTradingRemarksResult.wUpdDt;
                 }
 
                 SetPointsTradingRemarksRt _rt = new SetPointsTradingRemarksRt();
                 GetPointsTradingRemarksResult[] _lst = new GetPointsTradingRemarksResult[1];
-                _lst[0] = PointsTradingRemarksResultData;
+                _lst[0] = PointsTradingRemarksResult;
+                _rt.bIp = LoginInfo.wCurrentIp;
                 _rt.pLst = _lst;
-                SetPointsTradingRemarksRp _rp = _repository.SetPointsTradingRemarks(_rt, ParamIn.bActionType);
+                SetPointsTradingRemarksRp _rp = __repository.SetPointsTradingRemarks(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Points Trading Remarks Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
                 } else {
                     if (_rp != null && _rp.wLst.Count() > 0) {
-                        PointsTradingRemarksResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
+                        PointsTradingRemarksResult.RowID = _rp.wLst.FirstOrDefault().RowID;
 
                         if (ParamIn.bActionType == ActionType.INSERT) {
-                            LoadPointsTradingRemarks(_rp.wLst.FirstOrDefault().RowID);                            
+                            await this.LoadData(_rp.wLst.FirstOrDefault().RowID);
                         }
                     }
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
@@ -157,8 +183,8 @@ namespace CRM.Other.ViewModel {
             }
             return true;
         }
-        #endregion        
-      
+        #endregion
+
     }
 
 }

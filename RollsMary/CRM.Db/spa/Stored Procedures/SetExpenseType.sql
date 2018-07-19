@@ -1,11 +1,11 @@
 ﻿CREATE PROCEDURE [spa].[SetExpenseType]
     (
-      @pXML XML,
-      @pActionType CHAR(1), -- I/U/D
-      @pMainCompNo INT,
-      @pNonceToken VARCHAR(64),
-	  @pReturnResultSet CHAR(1) = 'N',
-      @pErrCode INT = 0 OUTPUT,
+      @pXML XML ,
+      @pActionType CHAR(1) , -- I/U/D
+      @pMainCompNo INT ,
+      @pNonceToken VARCHAR(64) ,
+      @pReturnResultSet CHAR(1) = 'N' ,
+      @pErrCode INT = 0 OUTPUT ,
       @pErrMsg NVARCHAR(200) = '' OUTPUT
 	)
 AS
@@ -14,7 +14,7 @@ AS
 		
 		-- SELECT wExpCat AS wExpenseCategory,* from dbo.mExpenseType;
 	    
-		DECLARE @sThisTableName VARCHAR(50) = 'mExpenseType' , -- For RowID 
+        DECLARE @sThisTableName VARCHAR(50) = 'mExpenseType' , -- For RowID 
             @sBeginTranCount INT = 0 ,
             @sRecCount INT = 0 ,
             @sRuningIndex INT = 1 ,
@@ -25,13 +25,15 @@ AS
         DECLARE @sReturnRowID TABLE ( RowID BIGINT );
 	        
         SET @sBeginTranCount = @@trancount;
-        SELECT  @pErrCode = 0,@pErrMsg = '';
+        SELECT  @pErrCode = 0 ,
+                @pErrMsg = '';
 	    
         EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
         
-		SELECT wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ),*
-		INTO #sDataSet_SetExpenseType
-        FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)
+        SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
+                *
+        INTO    #sDataSet_SetExpenseType
+        FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
 				RowID BIGINT ,
 				wCode  NVARCHAR(30) ,
@@ -51,34 +53,42 @@ AS
 	    
         BEGIN TRY
 
-			DECLARE @pErrorMsg varchar(max);
+            DECLARE @pErrorMsg VARCHAR(MAX);
 		    -- Try to make the transaction scope as small as possible to reduce locking
 	
             IF @sBeginTranCount = 0
-            BEGIN
-				BEGIN TRAN;
-            END;
+                BEGIN
+                    BEGIN TRAN;
+                END;
 	        
-			IF EXISTS( SELECT * FROM mExpenseType As MEXPENSETYPE INNER JOIN #sDataSet_SetExpenseType TEMPEXPENSETYPE ON TEMPEXPENSETYPE.wCode = MEXPENSETYPE.wCode AND TEMPEXPENSETYPE.ROWID != MEXPENSETYPE.RowID  )
-				throw 50001, 'Code already exist.', 1;
+            IF EXISTS ( SELECT  *
+                        FROM    mExpenseType AS MEXPENSETYPE
+                                INNER JOIN #sDataSet_SetExpenseType TEMPEXPENSETYPE ON TEMPEXPENSETYPE.wCode = MEXPENSETYPE.wCode
+                                                              AND TEMPEXPENSETYPE.RowID != MEXPENSETYPE.RowID )
+                THROW 50001, 'Code already exist.', 1;
 
-			IF @pActionType in ('I','U')
-			BEGIN
-					SELECT @pErrorMsg=CASE 
-										WHEN ISNULL(tmp.wCode,'')='' THEN 'Code name cannot be null.' 
-										WHEN ISNULL(tmp.wName,'')='' THEN 'Name cannot be null.' 
-										WHEN ISNULL(tmp.wGiftType,'')='' THEN 'Gift type cannot be null.' 
-										WHEN ISNULL(tmp.wExpenseCategory,'')='' THEN 'Expense category cannot be null.' 
-										WHEN ISNULL(tmp.wGiftSubtype,'')=''   THEN 'Gift sub type cannot be null.' 						
-									 END
-					FROM #sDataSet_SetExpenseType tmp;
-			END
+            IF @pActionType IN ( 'I', 'U' )
+                BEGIN
+                    SELECT  @pErrorMsg = CASE WHEN ISNULL(tmp.wCode, '') = ''
+                                              THEN 'Code name cannot be null.'
+                                              WHEN ISNULL(tmp.wName, '') = ''
+                                              THEN 'Name cannot be null.'
+                                              WHEN ISNULL(tmp.wGiftType, '') = ''
+                                              THEN 'Gift type cannot be null.'
+                                              WHEN ISNULL(tmp.wExpenseCategory,
+                                                          '') = ''
+                                              THEN 'Expense category cannot be null.'
+                                              WHEN ISNULL(tmp.wGiftSubtype, '') = ''
+                                              THEN 'Gift sub type cannot be null.'
+                                         END
+                    FROM    #sDataSet_SetExpenseType tmp;
+                END;
 
-			IF(@pErrorMsg<>'')
-				THROW 51000, @pErrorMsg, 1;  
+            IF ( @pErrorMsg <> '' )
+                THROW 51000, @pErrorMsg, 1;  
 
             IF @pActionType = 'I'
-            BEGIN
+                BEGIN
 				-- Set RowID by Sequence
                     UPDATE  #sDataSet_SetExpenseType
                     SET     RowID = 0;
@@ -97,61 +107,75 @@ AS
 				
 				-- MAIN Logic here, example here is inserting dataset to eIOUPenalty
                     INSERT  INTO dbo.[mExpenseType]
-                            (
-								[RowID],
-								[wCode],
-								[wName],
-								[wExpCat],
-								[wGiftType],
-								[wGiftSubtype],
-								[wSeqNo],
-								[wStatus],
-								[wCrtBy],
-								[wCrtDt],
-								[wUpdBy],
-								[wUpdDt]
+                            ( [RowID] ,
+                              [wCode] ,
+                              [wName] ,
+                              [wExpCat] ,
+                              [wGiftType] ,
+                              [wGiftSubtype] ,
+                              [wSeqNo] ,
+                              [wStatus] ,
+                              [wCrtBy] ,
+                              [wCrtDt] ,
+                              [wUpdBy] ,
+                              [wUpdDt]
 								
 							)
-                            SELECT
-	            	                s.RowID ,
-									s.wCode ,
-									s.wName ,
-									s.wExpenseCategory ,
-									s.wGiftType ,
-									s.wGiftSubtype ,
-									s.wSeqNo ,
-									s.wStatus ,
-									s.wUpdBy ,
-									dbo.fnUTC8Now(),
-									s.wUpdBy ,
-									dbo.fnUTC8Now()
+                            SELECT  s.RowID ,
+                                    s.wCode ,
+                                    s.wName ,
+                                    s.wExpenseCategory ,
+                                    s.wGiftType ,
+                                    s.wGiftSubtype ,
+                                    s.wSeqNo ,
+                                    s.wStatus ,
+                                    s.wUpdBy ,
+                                    dbo.fnUTC8Now() ,
+                                    s.wUpdBy ,
+                                    dbo.fnUTC8Now()
                             FROM    #sDataSet_SetExpenseType s;
                 END;
             ELSE
                 IF @pActionType = 'U'
                     BEGIN
-                        UPDATE  met
-                        SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string
-								met.wCode = tmp.wCode ,
-								met.wName = tmp.wName ,
-								met.wExpCat= tmp.wExpenseCategory ,
-								met.wGiftType= tmp.wGiftType ,
-								met.wGiftSubtype= tmp.wGiftSubtype ,
-								met.wStatus= tmp.wStatus ,
-								met.wSeqNo= tmp.wSeqNo ,
-                                met.wUpdBy = tmp.wUpdBy ,
-                                met.wUpdDt = dbo.fnUTC8Now()
-                        FROM    dbo.mExpenseType AS met
-                                INNER JOIN #sDataSet_SetExpenseType tmp ON met.RowID = tmp.RowID
-                        WHERE   met.RowID = tmp.RowID;
+                        IF EXISTS (SELECT 1 FROM #sDataSet_SetExpenseType ds INNER JOIN CRM.dbo.eAdditionalExpense e ON e.wExpenseType=ds.RowID WHERE ds.wStatus='T')
+                           BEGIN
+                               SET @pErrMsg =N'该消費類型已被使用,不能删除或终止';	
+                           END;
+                        ELSE
+                           BEGIN
+                               UPDATE  met
+                               SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string
+                                       met.wCode = tmp.wCode ,
+                                       met.wName = tmp.wName ,
+                                       met.wExpCat = tmp.wExpenseCategory ,
+                                       met.wGiftType = tmp.wGiftType ,
+                                       met.wGiftSubtype = tmp.wGiftSubtype ,
+                                       met.wStatus = tmp.wStatus ,
+                                       met.wSeqNo = tmp.wSeqNo ,
+                                       met.wUpdBy = tmp.wUpdBy ,
+                                       met.wUpdDt = dbo.fnUTC8Now()
+                               FROM    dbo.mExpenseType AS met
+                                       INNER JOIN #sDataSet_SetExpenseType tmp ON met.RowID = tmp.RowID
+                               WHERE   met.RowID = tmp.RowID;
+                        END;
                     END;
                 ELSE
                     IF @pActionType = 'D'
-                    BEGIN						
-                           UPDATE dbo.mExpenseType
-								SET wStatus='T',
-									wUpdDt = dbo.fnUTC8Now()  
-							WHERE   RowID IN (SELECT RowID FROM #sDataSet_SetExpenseType );
+                        BEGIN
+                        IF EXISTS (SELECT 1 FROM #sDataSet_SetExpenseType ds INNER JOIN CRM.dbo.eAdditionalExpense e ON e.wExpenseType=ds.RowID )
+                           BEGIN
+                               SET @pErrMsg =N'该消費類型已被使用,不能删除或终止';	
+                           END;
+                        ELSE
+                           BEGIN						
+                               UPDATE  dbo.mExpenseType
+                               SET     wStatus = 'T' ,
+                                       wUpdDt = dbo.fnUTC8Now()
+                               WHERE   RowID IN (
+                                       SELECT  RowID
+                                       FROM    #sDataSet_SetExpenseType );
+                            END;
                         END;
 
             IF @sBeginTranCount = 0
@@ -203,6 +227,7 @@ AS
 	
         EXEC sp_xml_removedocument @sDocHandle;
 
-		IF OBJECT_ID('tempdb..#sDataSet_SetExpenseType') IS NOT NULL DROP TABLE #sDataSet_SetExpenseType;
+        IF OBJECT_ID('tempdb..#sDataSet_SetExpenseType') IS NOT NULL
+            DROP TABLE #sDataSet_SetExpenseType;
 		
-END;
+    END;

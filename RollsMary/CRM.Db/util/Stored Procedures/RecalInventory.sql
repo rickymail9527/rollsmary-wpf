@@ -26,7 +26,7 @@ AS
         SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
         DECLARE @sThisTableName VARCHAR(50) = 'eStockInventory' ,
-            @sRecalInventoryXML NVARCHAR(4000) = '' ,
+            @sRecalInventoryXML NVARCHAR(MAX) = '' ,
             @sBeginTranCount INT = 0 ,
             @sDocHandle INT ,
             @sNow DATETIME2 = dbo.fnUTC8Now();
@@ -195,9 +195,7 @@ AS
                                     INNER JOIN dbo.eStockMovement sm ON sm.RowID = smd.wStockMovementRid
                                     INNER JOIN #sDataSet_RecalInventory ds ON smd.wItemRid = ds.wItemRid
                                                                               AND (ds.wOutWarehouseRid = sm.wInWarehouseRid
-                                                                                  OR ( ds.wInWarehouseRid = sm.wInWarehouseRid
-                                                                                       AND  ds.wOutWarehouseRid = sm.wOutWarehouseRid                                                                                    
-                                                                                      )
+                                                                                  OR ds.wInWarehouseRid = sm.wInWarehouseRid                                                                                       
                                                                                   )
                                                                               AND ds.wPurchaseRid = smi.wPurchaseRid
                            WHERE    smd.wStatus = 'A'
@@ -219,14 +217,15 @@ AS
                                     INNER JOIN dbo.eStockMovementDtl smd ON smd.RowID = smi.wStockMovementDtlRid
                                     INNER JOIN dbo.eStockMovement sm ON sm.RowID = smd.wStockMovementRid
                                     INNER JOIN #sDataSet_RecalInventory ds ON smd.wItemRid = ds.wItemRid
-                                                                              AND ( ( ds.wOutWarehouseRid = sm.wOutWarehouseRid
-                                                                                      AND ( ds.wInWarehouseRid = sm.wInWarehouseRid
-                                                                                            OR ds.wInWarehouseRid = 0
-                                                                                          )
-                                                                                    )
-                                                                                    OR ( ds.wInWarehouseRid = sm.wOutWarehouseRid
-                                                                                       )
-                                                                                  )
+                                                                              --AND ( ( ds.wOutWarehouseRid = sm.wOutWarehouseRid
+                                                                              --        AND ( ds.wInWarehouseRid = sm.wInWarehouseRid
+                                                                              --              OR ds.wInWarehouseRid = 0
+                                                                              --            )
+                                                                              --      )
+                                                                              --      OR ( ds.wInWarehouseRid = sm.wOutWarehouseRid
+                                                                              --         )
+                                                                              --    )
+                                                                              AND (ds.wOutWarehouseRid = sm.wOutWarehouseRid OR ds.wInWarehouseRid = sm.wOutWarehouseRid ) 
                                                                               AND ds.wPurchaseRid = smi.wPurchaseRid
                            WHERE    smd.wStatus = 'A'
                                     AND sm.wStatus = 'A'
@@ -380,8 +379,8 @@ AS
                         FROM    #sDataSet_RecalInventory_Result ri_result
                         WHERE   ri_result.wQty < 0 )
                 BEGIN			 
-                    ;
-                    THROW 50001, N'倉庫沒有足夠貨品數量', 1;
+                    SET @pErrMsg=dbo.fnGetErrorMsg('2007','zh-TW');
+                    THROW 50001, @pErrMsg, 1;
                 END;
 
             IF @pTestMode = 0
@@ -404,6 +403,17 @@ AS
                                                 XML RAW('Record') ,
                                                     ROOT('DataSet')
                                               );
+
+                    --DECLARE @vTmp NVARCHAR(MAX);
+                    ----SET @vTmp = (SELECT * FROM #sDataSet_SetHotelChange FOR XML RAW('Record'), ROOT ('DataSet'));
+                    --SET @vTmp = CONVERT(NVARCHAR(MAX), @pXML);
+
+                    --EXEC spa.WriteErrorLog @pMainCompNo = 0, -- int
+                    --    @pCompNo = @pMainCompNo, -- int
+                    --    @pLogCode = N'recal_xml', -- nvarchar(50)
+                    --    @pLogInfo = @vTmp, -- nvarchar(max)
+                    --    @pRtnCode = 0, -- int
+                    --    @pErrMsg = '' -- nvarchar(2000)
 
                     EXEC spa.SetStockInventory @pXML = @sRecalInventoryXML, -- xml
                         @pMainCompNo = @pMainCompNo, -- int

@@ -5,21 +5,10 @@
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
-    xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars"
-    xmlns:dxc="http://schemas.devexpress.com/winfx/2008/xaml/charts"
-    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
-    xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
-    d:DesignHeight="430"
-    d:DesignWidth="3000"
-    Background="Transparent"
-    mc:Ignorable="d">
-
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"    
+    Background="Transparent">
     <DockPanel>
         <DockPanel.Resources>
             <ResourceDictionary>
@@ -65,7 +54,7 @@
                                         <Run
                                             FontSize="25"
                                             Foreground="White"
-                                            Style="{DynamicResource FontAwesome}"
+                                            Style="{StaticResource FontAwesome}"
                                             Text="&#xf05a;" />
                                     </TextBlock.Inlines>
                                 </TextBlock>
@@ -149,6 +138,13 @@
         </DockPanel.Resources>-->
         <AdornerDecorator>
             <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                <StackPanel
+                    HorizontalAlignment="Left"
+                    Orientation="Horizontal">
+                    <TextBlock Text="{x:Static lang:Lang.wModifiedDate}"/>
+                    <TextBlock Text=" : "/>
+                    <TextBlock Text="{Binding LoadDateTime,StringFormat={x:Static const:ConstantString.STR_DATETIME}}"/>
+                </StackPanel>
                 <StackPanel
                     Margin="0,20,0,0"
                     HorizontalAlignment="Left"

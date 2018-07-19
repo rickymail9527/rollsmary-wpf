@@ -52,6 +52,11 @@
         <!--  To load Booking Passenger data in Grid format using User Control  -->
         <AdornerDecorator>
             <DockPanel>
+                <DockPanel.Resources>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                    </Style>
+                </DockPanel.Resources>
                 <b:ListViewEx
                     x:Name="lvList"
                     HorizontalAlignment="Stretch"
@@ -79,6 +84,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wAdviceRefNo}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAim}" Header="{x:Static lang:Lang.wSubject}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAdviceStatus, Converter={StaticResource AdviceStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />
@@ -95,6 +101,10 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
+                            <GridViewColumn
+                                Width="300"
+                                DisplayMemberBinding="{Binding wContent}"
+                                Header="{x:Static lang:Lang.txtContent}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wReceivedDeptCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.Options}}" Header="{x:Static lang:Lang.wCollectDeptCd}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wReceivedByCName}" Header="{x:Static lang:Lang.wCollectBy}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wLatestFollowUpDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wLatestFollowUpDt}" />

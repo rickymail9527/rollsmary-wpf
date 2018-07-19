@@ -1,8 +1,8 @@
 ﻿using SMSEngine.Models;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Globalization;
+using System.Linq;
 using System.Threading;
 
 namespace SMSEngine {
@@ -211,15 +211,15 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
             }
             if (_multiStoreAmountLst.Count() > 0) {
                 foreach (var _multiStoretotalAmt in _multiStoreAmountLst) {
-                    if (_multiStoretotalAmt.wCurrCode != "USD") {
-                        _msgStoretttl += "<wtxt" + _multiStoretotalAmt.wCurrCode + ">: ";
-                        if (pLangCode == "zh-TW") {
-                            _msgStoretttl += formatHKGAmtWithString(_multiStoretotalAmt.wAmount);
-                        } else {
-                            _msgStoretttl += formatAmtWithString(_multiStoretotalAmt.wAmount);
-                        }
-                        _msgStoretttl += Environment.NewLine;
+                    //if (_multiStoretotalAmt.wCurrCode != "USD") {
+                    _msgStoretttl += "<wtxt" + _multiStoretotalAmt.wCurrCode + ">: ";
+                    if (pLangCode == "zh-TW") {
+                        _msgStoretttl += formatHKGAmtWithString(_multiStoretotalAmt.wAmount);
+                    } else {
+                        _msgStoretttl += formatAmtWithString(_multiStoretotalAmt.wAmount);
                     }
+                    _msgStoretttl += Environment.NewLine;
+                    //}
                 }
             }
             return _msgStoretttl;
@@ -325,7 +325,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
 
 
         public static string ConvertUsrID(string pUsrID, string pUsrCName) {
-            return pUsrID + " " + pUsrCName;
+            return (pUsrID + " " + pUsrCName).Trim();
         }
 
         public static string ConvertDateFormat(DateTime pDateTime, string pFormat, string pisUCTCode) {

@@ -65,6 +65,7 @@ namespace RollsMary.Core.ViewModel {
         private NavigationBarViewModel __navigationBarViewModel = null;
         private SearchDepositViewModel __searchDepositVM = null;
         private SearchMarkerViewModel __searchMarkerVM = null;
+        private SearchCRMBookingViewModel __searchCRMBookingVM = null;
         private DispatcherTimer __timer;
         private DispatcherTimer __telbTimer;
         private bool __cardReaderInited = false;
@@ -114,6 +115,9 @@ namespace RollsMary.Core.ViewModel {
             //if (_isEnableF1 == "TRUE" || _isEnableF1 == "A" || _isEnableF1 == "1") {
             ShowDevCommand = new RelayCommand(OnShowDevCommand);
             //}
+            StartTrace = new RelayCommand(OnStartTrace);
+            EndTrace = new RelayCommand(OnEndTrace);
+
 
             AddControlsView();
             CreateControlsViewModelInstance();
@@ -132,6 +136,7 @@ namespace RollsMary.Core.ViewModel {
             _CoreSysInfoService.GetSysTableType();
             _CoreSysInfoService.GetLineGrpUsr();
             //Start SignalR connection after init data ready
+            __signalRHubService.UnRegisterListener();
             __signalRHubService.RegisterListener();
 
             ShowTelbDet = false;
@@ -190,6 +195,8 @@ namespace RollsMary.Core.ViewModel {
                     pActionType = ActionType.NONE,
                     pMenuFunctionCd = ViewModelCode.AGENTRECENTREMARKHIS
                 });
+
+                SetDICJ();
             }
 
             string _allowQRScan = SysInfo.mSysTable.Where(x => x.wItemCode == "ALLOW_QR_SCAN" && x.wType == "SYS" && x.wCompNo == LoginInfo.wCompMainNo).Select(s => s.wValue).FirstOrDefault() ?? "";
@@ -220,7 +227,53 @@ namespace RollsMary.Core.ViewModel {
 
                 //StartListenQRNamedPipeServerStream();
             }
+            //var xmpp = XMPPChatService.GetSingleton();
+            ////xmpp.NewGroupChatMessage += Xmpp_NewGroupChatMessage;
+            ////xmpp.NewInvitation += Xmpp_NewInvitation;
+            ////xmpp.NewMessage += Xmpp_NewMessage;
+            ////xmpp.OnAuthError += Xmpp_OnAuthError;
+            ////xmpp.CreateRoom("", "test1_nickname");
+            ////xmpp.Invite("testxmpp");
+
+            //Task.Run(() => {
+            //    if (!xmpp.IsAuth) {
+            //        ShowMessage(DialogType.Error, "IM Service Auth failure");
+            //    }
+            //});
         }
+
+        //private void Xmpp_NewMessage(User arg1, string arg2) {
+        //    //CreatePopup(typeof(ProfileView),
+        //    //    "",
+        //    //    new ModelBase() { bFunctionCd = ViewModelCode.PROFILE },
+        //    //    true,
+        //    //    ActionType.EDIT,
+        //    //    true
+        //    //    );
+        //}
+        //private WeChatWindow wechat;
+        //private void Xmpp_NewInvitation(string subject) {
+        //    if (wechat == null) {
+        //        wechat = new WeChatWindow();
+
+        //        wechat.Closed += (sender, e) => {
+        //            var _xmpp = XMPPChatService.GetSingleton();
+        //            _xmpp.ExitRoom();
+        //            wechat = null;
+        //        };
+        //        var dept_crm = SysInfo.Department
+        //            .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
+        //            .Select(x => x.wDeptCode_CRM).FirstOrDefault();
+        //        Messenger.Default.Send<string>(subject, "WeChat_Title");
+        //        var xmpp = XMPPChatService.GetSingleton();
+        //        xmpp.EnterRoom((String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm) + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName);
+        //        wechat.Show();
+        //    }
+        //}
+
+        //private void Xmpp_NewGroupChatMessage(User user, string message) {
+        //    //throw new NotImplementedException();
+        //}
 
         private List<DynamicUC> __agentsummarypool = new List<DynamicUC>();
 
@@ -292,7 +345,7 @@ namespace RollsMary.Core.ViewModel {
                 try {
                     string[] _strArr = _agentStr.Split('|');
 
-                    if (_strArr.Length == 3) {
+                    if (_strArr.Length >= 3) {
                         string _agentCode = _strArr[0] + _strArr[1];
                         string _agentName = _strArr[2];
 
@@ -431,7 +484,7 @@ namespace RollsMary.Core.ViewModel {
                         //MessageBox.Show(__QRDataResult + "-->" + _decryptedStr);
                         string[] _strArr = _decryptedStr.Split('|');
 
-                        if (_strArr.Length == 3) {
+                        if (_strArr.Length >= 3) {
                             string _agentCode = _strArr[0] + _strArr[1];
                             string _agentName = _strArr[2];
 
@@ -892,6 +945,14 @@ namespace RollsMary.Core.ViewModel {
 
         #region getters and setters
 
+        private bool __tracing = false;
+
+        public bool Tracing {
+            get { return __tracing; }
+            set { Set(() => Tracing, ref __tracing, value); }
+        }
+
+
         private bool __signalRConnected = false;
 
         public bool SignalRConnected {
@@ -1025,6 +1086,13 @@ namespace RollsMary.Core.ViewModel {
                 return __searchMarkerVM ?? new SearchMarkerViewModel();
             }
         }
+
+        public SearchCRMBookingViewModel SearchCRMBookingVM {
+            get {
+                return __searchCRMBookingVM ?? new SearchCRMBookingViewModel();
+            }
+        }
+
 
         private string __appTitle = ConstantString.APP_TITLE + " " + SysInfo.SysVer + " (" + SysInfo.STR_ENDPOINT + ")"
             + (!string.IsNullOrEmpty(LoginInfo.TelExt) ? (" " + Lang.global_txtTelExtIn + ": " + LoginInfo.TelExt) : "") + (LoginInfo.wExt > 0 ? (" " + Lang.global_txtTelExtOut + ": " + LoginInfo.wExt) : "")
@@ -1183,6 +1251,12 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        public bool IsNotDICJ {
+            get {
+                return !LoginInfo.wIsDICJ;
+            }
+            set { }
+        }
 
         #endregion getters and setters
 
@@ -1860,10 +1934,11 @@ namespace RollsMary.Core.ViewModel {
                         //SysInfo.CiscoAppIVR.Status = "1200";    //已接通客戶  
 
                         if (SysInfo.CiscoAppIVR.IsPassReset) {
+                            SysInfo.IVR = new IVRModel();
                             SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
                             SysInfo.IVR.wAgentCodeIn = SysInfo.CiscoAppIVR.TargetAgentCodeIn;
                             SysInfo.IVR.wCheckAgentCodeIn = SysInfo.CiscoAppIVR.AgentCodeIn;
-                            SysInfo.IVR.wIVRpw = SysInfo.CiscoAppIVR.AgentIVR;
+                            SysInfo.IVR.wIVRpw = pMessage.PIN;
                             SysInfo.IVR.wAgentCode_Display = SysInfo.CiscoAppIVR.AgentCode;
                         }
 
@@ -1871,6 +1946,7 @@ namespace RollsMary.Core.ViewModel {
                     } else if (pMessage.Status == "0007") {   //戶主認証密碼成功
                         _prevStatus = SysInfo.CiscoAppIVR.Status;
                         //SysInfo.CiscoAppIVR.Status = "1200";   //已接通客戶
+                        SysInfo.IVR = new IVRModel();
                         SysInfo.IVR.wExpireDateTime = DateTime.UtcNow.AddHours(8).AddMinutes(30);
                         SysInfo.IVR.wAgentCodeIn = SysInfo.CiscoAppIVR.TargetAgentCodeIn;
                         SysInfo.IVR.wCheckAgentCodeIn = SysInfo.CiscoAppIVR.AgentCodeIn;
@@ -2008,9 +2084,9 @@ namespace RollsMary.Core.ViewModel {
         private bool IsCiscoCallActive() {
             bool _rtn = false;
 
-            if (SysInfo.CiscoIn != null
-                || SysInfo.CiscoOut != null
-                || SysInfo.CiscoAppIVR != null) {
+            if ((SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid))
+                || (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid))
+                || SysInfo.CiscoAppIVR != null && !string.IsNullOrEmpty(SysInfo.CiscoAppIVR.Guid)) {
                 _rtn = true;
             }
 
@@ -2740,21 +2816,21 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void OnUpdateCurrencyPeriodMessage(UpdateCurrencyPeriodMessage pMessage) {
-            GetCurrListRp _rp = __repository.GetCurrList(new GetCurrListRt() {
-                pCurrCode = "",
-                pLineGrp = "",
-                pToCurrCode = "HKD",
-                pYearMth = ""
-            });
+            //GetCurrListToCurrRp _rp = __repository.GetCurrListToCurr(new GetCurrListRt() {
+            //    pCurrCode = "",
+            //    pLineGrp = "",
+            //    pToCurrCode = "HKD",
+            //    pYearMth = ""
+            //});
 
-            List<Share.Models.CurrencyModel> _lst = new List<Share.Models.CurrencyModel>();
+            //List<Share.Models.CurrencyModel> _lst = new List<Share.Models.CurrencyModel>();
 
-            if (_rp.wLst != null)
-                _rp.wLst.ToList().ForEach(e => _lst.Add(e.CastWithPropertyNames<Share.Models.CurrencyModel>()));
+            //if (_rp.wLst != null)
+            //    _rp.wLst.ToList().ForEach(e => _lst.Add(e.CastWithPropertyNames<Share.Models.CurrencyModel>()));
 
-            SysInfo.CurrencyList = _lst;
+            //SysInfo.CurrencyList = _lst;
 
-            GetCurrListRp _rpAll = __repository.GetCurrList(new GetCurrListRt() {
+            GetCurrListToCurrRp _rpAll = __repository.GetCurrListToCurr(new GetCurrListRt() {
                 pCurrCode = "",
                 pLineGrp = "",
                 pToCurrCode = "",
@@ -2767,6 +2843,7 @@ namespace RollsMary.Core.ViewModel {
                 _rpAll.wLst.ToList().ForEach(e => _lstAll.Add(e.CastWithPropertyNames<CurrencyModel>()));
 
             SysInfo.CurrencyList_All = _lstAll;
+            SysInfo.CurrencyList = _lstAll.Where(q => q.wToCurrCode == "HKD").ToList();
         }
 
         private void OnUpdateFunctionMessage(UpdateFunctionMessage pMessage) {
@@ -2922,6 +2999,31 @@ namespace RollsMary.Core.ViewModel {
             CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RemoteOperationLst", "", new ModelBase() { });
         }
 
+        private void OnStartTrace() {
+            Tracing = true;
+            RollsMary.Share.Global.Variable.bIsTracing = true;
+            RollsMary.Share.Global.Variable.TraceID = Environment.MachineName + DateTime.Now.ToString("yyyyMMddHHmmss");
+            Messenger.Default.Send(new DialogMessage {
+                dialogType = DialogType.Information,
+                Message = "Start Trace. ID: " + RollsMary.Share.Global.Variable.TraceID,
+                timeoutInMilliseconds = 3 * 1000,
+                PopupCloseMsg = false
+            });
+        }
+
+        private void OnEndTrace() {
+            Tracing = false;
+            RollsMary.Share.Global.Variable.bIsTracing = false;
+            RollsMary.Share.Global.Variable.TraceID = null;
+            Messenger.Default.Send(new DialogMessage {
+                dialogType = DialogType.Information,
+                Message = "End Trace",
+                timeoutInMilliseconds = 3 * 1000,
+                PopupCloseMsg = false
+            });
+        }
+
+
         private void OnShowDevCommand() {
             string _msg = RollsMary.Share.Global.SysInfo.HelperPageInfo + "\n" + RollsMary.Share.Global.SysInfo.HelperCurrentMessage ?? string.Empty;
             //_msg += "\r\n" + SysInfo.StaffCardID + "(" + SysInfo.StaffCardCode + ")";
@@ -2930,7 +3032,7 @@ namespace RollsMary.Core.ViewModel {
         }
 
         private void OnShowIVRCommand() {
-            if (string.IsNullOrEmpty(SysInfo.IVR.wAgentCodeIn)) {
+            if (SysInfo.IVR == null || string.IsNullOrEmpty(SysInfo.IVR.wAgentCodeIn)) {
                 ShowMessage(DialogType.Information, Lang.msgErrIVRAuthIncorrect);
             } else {
                 ShowMessage(DialogType.Information, string.Concat(Lang.global_CurrentIVR, " ", SysInfo.IVR.wAgentCode_Display, "\r\n", Lang.wIVRAuthDt, " ", SysInfo.IVR.wExpireDateTime));
@@ -3464,7 +3566,18 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
-
+        private async void SetDICJ() {
+            if (LoginInfo.wIsDICJ) {
+                await Task.Delay(1000);
+                SysInfo.CurrencyList.RemoveAll(q => q.wCurrCode != "HKD");
+                SysInfo.CurrencyList_All.RemoveAll(q => q.wCurrCode != "HKD");
+                SysInfo.UcCompany.RemoveAll(q => q.wCompNo == 95 || q.wLocation != "macau");
+                SysInfo.UcCompany.Where(q => q.wCompNo != 0).Select(q => { q.wCurrCodeAvailable = "HKD"; return q; }).ToList();
+                SysInfo.vwCountry.RemoveAll(q => q.wLocation != "macau");
+                SysInfo.RollCombo.RemoveAll(q => q.wCurrCode != "HKD");
+                SysInfo.mLookup.RemoveAll(q => q.wType == "MCHIP" && q.wCode != "HKD");
+            }
+        }
 
         #endregion private functions
 
@@ -3740,6 +3853,12 @@ namespace RollsMary.Core.ViewModel {
                 return _DeptNotificationDetailCommand;
             }
         }
+
+
+        public RelayCommand StartTrace { get; set; }
+
+        public RelayCommand EndTrace { get; set; }
+
 
         public RelayCommand ShowDevCommand { get; set; }
         public RelayCommand ShowIVRCommand { get; set; }
@@ -4085,6 +4204,7 @@ namespace RollsMary.Core.ViewModel {
             RaisePropertyChanged("VisExt3");
             RaisePropertyChanged("VisExt4");
             RaisePropertyChanged("VisExt5");
+            RaisePropertyChanged("IsSearchBookingShow");
         }
 
         private void OnDeptNotificationDetailCommand() {

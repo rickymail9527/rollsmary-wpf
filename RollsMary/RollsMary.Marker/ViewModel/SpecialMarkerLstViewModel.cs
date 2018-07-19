@@ -260,6 +260,7 @@ namespace RollsMary.Marker.ViewModel {
             }
 
             //LoadIOUData();
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -357,7 +358,11 @@ namespace RollsMary.Marker.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadIOUData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadIOUData();
+                    }
                     break;
             }
         }

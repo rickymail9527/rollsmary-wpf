@@ -13,7 +13,7 @@ namespace RollsMary.Data.Infos.Base {
             SUNCRM_GetAgentProfileResult _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentProfile(pRt.AgentCodeIn).FirstOrDefault();
                 }
                 return _rtn;
@@ -28,7 +28,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentFollowResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentFollow(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -39,11 +39,26 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public List<SUNCRM_GetAgentFollow_LeaderResult> GetAgentFollow_Leader(GetAgentCRMBarByKeyRt pRt, ref string pMsg) {
+            List<SUNCRM_GetAgentFollow_LeaderResult> _rtn = null;
+
+            try {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
+                    _rtn = _dc.SUNCRM_GetAgentFollow_Leader(pRt.AgentCodeIn).ToList();
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentFollow_LeaderResult", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<SUNCRM_GetAgentType_tagsResult> GetAgentType_tags(GetAgentCRMBarByKeyRt pRt, ref string pMsg) {
             List<SUNCRM_GetAgentType_tagsResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentType_tags(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -59,7 +74,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentPerformanceResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentPerformance(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -74,7 +89,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentPerformance_RollingResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentPerformance_Rolling(pRt.AgentCodeIn, pRt.AgentTypeAP).ToList();
                 }
                 return _rtn;
@@ -89,7 +104,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentCreditResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentCredit(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -104,7 +119,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentCredit_tagsResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentCredit_tags(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -120,7 +135,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentCheckInResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentCheckIn(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -135,7 +150,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentCheckIn_tagsResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentCheckIn_tags(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -150,7 +165,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentGamingProductsResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = 600;
                     _rtn = _dc.SUNCRM_GetAgentGamingProducts(pRt.AgentCodeIn).ToList();
                 }
@@ -166,7 +181,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentWinLossDtlResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = 600;
                     _rtn = _dc.SUNCRM_GetAgentWinLossDtl(pRt.AgentCodeIn).ToList();
                 }
@@ -182,7 +197,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentExpensesResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentExpenses(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -197,7 +212,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentLastActivityResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentLastActivity(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -212,7 +227,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentCheckinActivitiesResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentCheckinActivities(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -227,7 +242,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentCheckinActivitiesDtlResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentCheckinActivitiesDtl(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -242,7 +257,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentFavoriteVIPHotelResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentFavoriteVIPHotel(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -257,7 +272,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentTreeViewResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentTreeView(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -272,7 +287,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentScheduleResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentSchedule(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -287,7 +302,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentMeetUpResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentMeetUp(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -302,7 +317,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentMeetUpDtlResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentMeetUpDtl(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -313,11 +328,26 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
+        public List<SUNCRM_GetAgentMeetUpV2Result> GetAgentMeetUpV2(GetAgentCRMBarByKeyRt pRt, ref string pMsg) {
+            List<SUNCRM_GetAgentMeetUpV2Result> _rtn = null;
+
+            try {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
+                    _rtn = _dc.SUNCRM_GetAgentMeetUpV2(pRt.AgentCodeIn).ToList();
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNCRM_GetAgentMeetUpV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<SUNCRM_GetAgentCommentResult> GetAgentComment(GetAgentCRMBarByKeyRt pRt, ref string pMsg) {
             List<SUNCRM_GetAgentCommentResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentComment(pRt.AgentCodeIn, pRt.CommentType).ToList();
                 }
                 return _rtn;
@@ -332,7 +362,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentPreferenceAndInterestResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentPreferenceAndInterest(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;
@@ -347,7 +377,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentShoppingRecordResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentShoppingRecord(pRt.AgentCodeIn, pRt.ShowLang).ToList();
                 }
                 return _rtn;
@@ -363,7 +393,7 @@ namespace RollsMary.Data.Infos.Base {
             int? pErrCode = 0;
             string pErrMsg = "";
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentScheduleByDate(pRt.AgentCodeIn, pRt.pFmDate, pRt.pToDate, ref pErrCode, ref pErrMsg).ToList();
                 }
                 return _rtn;
@@ -379,7 +409,7 @@ namespace RollsMary.Data.Infos.Base {
             int? pErrCode = 0;
             string pErrMsg = "";
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentActivityDate(pRt.AgentCodeIn, pRt.pDate, ref pErrCode, ref pErrMsg).ToList();
                 }
                 return _rtn;
@@ -394,7 +424,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentPreferenceAndInterestV2_Master().ToList();
                 }
                 return _rtn;
@@ -409,7 +439,7 @@ namespace RollsMary.Data.Infos.Base {
             List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> _rtn = null;
 
             try {
-                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString)) {
+                using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
                     _rtn = _dc.SUNCRM_GetAgentPreferenceAndInterestV2_Details(pRt.AgentCodeIn).ToList();
                 }
                 return _rtn;

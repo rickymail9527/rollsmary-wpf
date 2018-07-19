@@ -3,6 +3,7 @@ using CRM.Booking.Service;
 using CRM.Share.ViewModel;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -217,17 +218,18 @@ namespace CRM.Booking.ViewModel {
             IsBusy = true;
             try {
                 GetRoomAllotmentDailyRecordRt _rt = new GetRoomAllotmentDailyRecordRt() {
-                    pwStatus = null,
+                    pStatus = null,
                     bPageNum = 1,
                     bPageSize = 999,
-                    pwHotelRid = HotelId,
-                    pwFromDate = (ParamIn.bData as GetHotelAllotmentDailyRecordResult).wDate,
-                    pwToDate = (ParamIn.bData as GetHotelAllotmentDailyRecordResult).wDate
-            };
+                    pHotelRid = HotelId,
+                    pFromDate = (ParamIn.bData as GetHotelAllotmentDailyRecordResult).wDate,
+                    pToDate = (ParamIn.bData as GetHotelAllotmentDailyRecordResult).wDate,
+                    bIp = LoginInfo.wCurrentIp
+                };
                 GetRoomAllotmentDailyRecordRp _u = __repository.GetRoomAllotmentDailyRecord(_rt);
 
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         GetRoomAllotmentDailyRecordResult[] _lst = _u.wLst;
                         RoomAllotmentDailyRecordResult = new ObservableCollection<GetRoomAllotmentDailyRecordResult>(_lst);
                         if (__spvm != null) {

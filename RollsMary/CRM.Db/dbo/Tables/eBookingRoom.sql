@@ -51,34 +51,18 @@
     [wRoomSMSSent]           CHAR (1)        CONSTRAINT [DF__eBookingR__wRoom__wRoomSMSSent] DEFAULT ('N') NOT NULL,
     [wDisplayAgencyHotel]    CHAR (1)        CONSTRAINT [DF__eBookingR__wDisplayAgencyHotel] DEFAULT ('N') NOT NULL,
     [wUseAgencyAllotment]    CHAR (1)        CONSTRAINT [DF__eBookingR__wUseAgencyAllotment] DEFAULT ('N') NOT NULL,
-    [wCancelDebitDt]         DATETIME2 (7)   NULL,
-    [wCancelReasonCd]        VARCHAR (30)    NULL,
-    [wCancelBy]              BIGINT          NULL,
-    [wCancelDt]              DATETIME2 (7)   NULL,
     [wStatus]                CHAR (1)        CONSTRAINT [DF__eBookingR__wStatus] DEFAULT ('A') NOT NULL,
     [wSeqNo]                 INT             CONSTRAINT [DF_eBookingRoom_wSeqNo] DEFAULT ((1)) NOT NULL,
-    [wReqCounterRid]         BIGINT          CONSTRAINT [DF_eBookingRoom_wReqCounterRid_1] DEFAULT ((-1)) NOT NULL,
-    [wAsstBooker]            NVARCHAR (50)   CONSTRAINT [DF_eBookingRoom_wAsstBooker_1] DEFAULT ('') NOT NULL,
-    [wAssBookerTel]          VARCHAR (100)   CONSTRAINT [DF_eBookingRoom_wAssBookerTel_1] DEFAULT ('') NOT NULL,
-    [wReqDepartment]         VARCHAR (30)    CONSTRAINT [DF_eBookingRoom_wReqDepartment_1] DEFAULT ('') NOT NULL,
-    [wReqUserRid]            BIGINT          CONSTRAINT [DF_eBookingRoom_wReqUserRid_1] DEFAULT ((-1)) NOT NULL,
-    [wApprovalAgentCodeIn]   VARCHAR (14)    CONSTRAINT [DF_eBookingRoom_wApprovalAgentCodeIn] DEFAULT ('') NOT NULL,
     [wBookingStatus]         VARCHAR (5)     CONSTRAINT [DF_mLookUp_wBookingStatus] DEFAULT ('P') NOT NULL,
-    [wOtherReason]           NVARCHAR (200)  CONSTRAINT [DF_eBookingRoom_wOtherReason_1] DEFAULT ('') NOT NULL,
-    [wTravelPkgRid]          BIGINT          CONSTRAINT [DF_eBookingRoom_wTravelPkgRid] DEFAULT ((-1)) NOT NULL,
-    [wEventCodeRid]          BIGINT          CONSTRAINT [DF_eBookingRoom_wEventCodeRid_1] DEFAULT ((-1)) NOT NULL,
-    [wAsstBookerEmail]       NVARCHAR (50)   CONSTRAINT [DF_eBookingRoom_wAsstBookerEmail] DEFAULT ('') NOT NULL,
-    [wDeptFollwedCd]         VARCHAR (30)    CONSTRAINT [DF_eBookingRoom_wDeptFollwedCd] DEFAULT ('') NOT NULL,
-    [wStaffFollwedRid]       BIGINT          CONSTRAINT [DF_eBookingRoom_wStaffFollwedRid] DEFAULT ((-1)) NOT NULL,
-    [wStaffTelephone]        VARCHAR (100)   CONSTRAINT [DF_eBookingRoom_wStaffTelephone] DEFAULT ('') NOT NULL,
-    [wOwnerAuthTelephone]    VARCHAR (100)   CONSTRAINT [DF_eBookingRoom_wOwnerAuthTelephone] DEFAULT ('') NOT NULL,
-    [wDebitCounterRid]       BIGINT          CONSTRAINT [DF_eBookingRoom_wDebitCounterRid] DEFAULT ((-1)) NOT NULL,
     [wUnqualifiedRid]        BIGINT          CONSTRAINT [DF_eBookingRoom_wUnqualifiedRid] DEFAULT ((0)) NOT NULL,
     [wBookingRid]            BIGINT          CONSTRAINT [DF_eBookingRoom_wBookingRid] DEFAULT ((0)) NOT NULL,
     [wCheckoutRemarks]       NVARCHAR (500)  NULL,
-    [wUseTravelPkg]          CHAR (1)        DEFAULT ('N') NULL,
     CONSTRAINT [PK_eBookingRoom] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
+
+
 
 
 
@@ -177,5 +161,17 @@ CREATE NONCLUSTERED INDEX [PI_eBookingRoom_02]
 
 
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'是否選擇旅遊套票', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eBookingRoom', @level2type = N'COLUMN', @level2name = N'wUseTravelPkg';
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingRoom_05]
+    ON [dbo].[eBookingRoom]([wStatus] ASC, [wBookingRid] ASC)
+    INCLUDE([RowID], [wBookingStatus], [wEndtDate], [wStartDate]);
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingRoom_04]
+    ON [dbo].[eBookingRoom]([wStatus] ASC, [wEndtDate] ASC, [wBookingStatus] ASC)
+    INCLUDE([RowID], [wBookingRid], [wStartDate]);
 

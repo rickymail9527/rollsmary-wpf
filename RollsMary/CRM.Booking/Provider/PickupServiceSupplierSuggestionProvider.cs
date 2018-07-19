@@ -1,38 +1,26 @@
-﻿using CRM.Booking.BookingService;
-using CRM.Booking.Service;
-using RollsMary.Share.Global;
-using RollsMary.Share.Models;
+﻿using RollsMary.Share.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using WpfControls.Editors;
 
 namespace CRM.Booking.Provider {
 
     internal class PickupServiceSupplierSuggestionProvider : ISuggestionProvider {
-
-        public PickupServiceSupplierSuggestionProvider() {
-            var repository = new BookingRepository();
-            ObservableCollection<Option> travelAgencyList = new ObservableCollection<Option>();
-            var rsponse = repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang });
-            travelAgencyList.Add(new Option { Title = string.Empty, Key = "0" });
-            if (rsponse.msg.Equals("OK") && rsponse.wRecordCount > 0) {
-                foreach (var item in rsponse.wLst.Where(obj => obj.wIsPickup == 'Y'))
-                    travelAgencyList.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
-            }
-            SupplierLst = travelAgencyList;
+        private IEnumerable<Option> __supplierLst { get; set; }
+        public void LoadData() {
+            __supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetPickupTravelAgencyLst(false);
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
-            if (string.IsNullOrWhiteSpace(filter)) return SupplierLst;
+            if (string.IsNullOrWhiteSpace(filter)) return __supplierLst;
 
-            return SupplierLst
+            return __supplierLst
                     .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                     .ToList();
         }
 
-        public IEnumerable<Option> SupplierLst { get; set; }
+
     }
 }

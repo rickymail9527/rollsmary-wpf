@@ -238,6 +238,7 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override void Run_SearchCommand() {
+            SearchStr_Org = _spvm.GetSearchStr();
             //LoadData();
             ClearTempData();
             _UcPagerVM.PageNum = 1;
@@ -355,7 +356,11 @@ namespace RollsMary.Settlement.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    LoadData();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
                     break;
             }
         }

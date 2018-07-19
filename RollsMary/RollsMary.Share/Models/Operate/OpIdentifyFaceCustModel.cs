@@ -9,7 +9,7 @@ namespace RollsMary.Share.Models.Operate {
     /// wRefNo = PersonIdentity.name
     /// </summary>
     [DataContract]
-    public class OpIdentifyFaceCustModel {
+    public class OpIdentifyFaceCustModel : System.ComponentModel.INotifyPropertyChanged {
         /// <summary>
         /// wFaceGroupGuid = PersonIdentity.person_guid  
         /// </summary>
@@ -49,13 +49,28 @@ namespace RollsMary.Share.Models.Operate {
         public string wAgentCode_Display { get; set; }
         [DataMember]
         public string wAgentCName { get; set; }
-        [DataMember]
-        public bool wIsSelected { get; set; }
 
         [DataMember]
         public char? wIsBlackList { get; set; }
         [DataMember]
         public string wBlackListRemark { get; set; }
+
+        private bool _wIsSelected = true;
+        public bool wIsSelected {
+            get { return _wIsSelected; }
+            set {
+                _wIsSelected = value;
+                RaisePropertyChanged("wIsSelected");
+            }
+        }
+
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
 
     }
 }

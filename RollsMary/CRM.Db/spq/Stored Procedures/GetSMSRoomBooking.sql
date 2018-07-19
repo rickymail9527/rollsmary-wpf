@@ -40,12 +40,25 @@ AS
                                 INNER JOIN cteClientMin AS cm ON pd.wRoomBookingRid = cm.wRoomBookingRid
                                                                  AND pd.wSeqNo = cm.wMinSeqNo
                                 INNER JOIN mPerson p ON pd.wPersonRid = p.RowID
-                     )
+                     ),
+                cteSMSSendToPeople
+                    AS( SELECT top 1 a.wAgentCodeIn,
+                                     wReqByName= CASE WHEN @pLangCd = 'en-gb' THEN u.wName ELSE u.wCName END,
+                                     wServiceCounterTel=CASE WHEN ISNULL(u.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u.wPrivateTel, '') ELSE '' END
+                          FROM       RollsMary.dbo.mAgent AS a
+                                     INNER JOIN RollsMary.dbo.mAgentFollow AS f ON a.wAgentCodeIn = f.wAgentCodeIn AND f.wStatus = 'A'
+                                     INNER JOIN RollsMary.dbo.mAgentFollowDtl AS l ON f.RowID = l.wAgentFollowRid AND l.wStatus = 'A'
+                                     INNER JOIN RollsMary.dbo.mDepartment AS d ON f.wDeptRid = d.RowID
+                                     INNER JOIN RollsMary.dbo.mUsr AS u ON l.wUsrRid = u.RowID
+                                     INNER JOIN eBooking b ON b.wReqAgentCodeIn=a.wAgentCodeIn
+                                     INNER JOIN eBookingRoom br ON br.wBookingRid = b.RowID
+                          WHERE      a.wAgentType = 'GAMBLERS' AND d.wCode = 'DEVELOP' AND d.wUserLineGrp = '' AND br.RowID=@pBookingRoomRowID AND NULLIF(f.wYearMth, '') IS NULL AND NULLIF(l.wYearMth, '') IS NULL
+                    )
             SELECT  bh.RowID ,
                     bh.wBookingRid ,
                     bh.wRequestRid ,
-                    bh.wUseTravelAgency ,
-                    bh.wTravelAgencyRid ,
+                    wUseTravelAgency = br.wUseAgencyAllotment,
+                    br.wTravelAgencyRid ,
                     bh.wRoomInProgress ,
                     bh.wRoomCompleted ,
                     bh.wRoomNotArrange ,
@@ -82,12 +95,10 @@ AS
                     b.wDebitCustomerRid ,
                     b.wReqDepartment ,
                     b.wReqUserRid ,
-                    CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
-                                                                     ELSE u_req.wCName
-                                                                END
-                         ELSE CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName
-                                   ELSE u_crt.wCName
-                              END
+                    CASE WHEN ISNULL(ss.wReqByName, '') <> '' THEN ss.wReqByName
+                         WHEN b.wReqDepartment = 'DEVELOP' THEN (CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName ELSE u_req.wCName END)
+                         ELSE CASE WHEN @pLangCd = 'en-gb' THEN u_crt.wName ELSE u_crt.wCName
+                    END
                     END AS wReqByName ,
                     b.wAsstBooker ,
                     b.wAssBookerTel ,
@@ -99,6 +110,9 @@ AS
                     b.wCancelDt ,
                     b.wTravePkgRid ,
                     b.wReqAgentCodeIn ,
+                    b.wCoordinator,
+                    b.wUser,
+                    b.wIsUser,
                     CASE WHEN @pLangCd = 'en-gb' THEN a_r.wEName
                          ELSE a_r.wCName
                     END AS wReqAgentName ,
@@ -122,7 +136,8 @@ AS
                     u.wCName AS wUpdByCName ,
                     ISNULL(c.wName, '') AS wClientName ,
                     --scc.wTel AS wServiceCounterTel ,
-                    ( CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
+                    ( CASE WHEN ISNULL(ss.wServiceCounterTel, '') <> '' THEN ss.wServiceCounterTel
+                           WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
                                                                        ELSE ''
                                                                   END
                            ELSE scc.wTel
@@ -152,5 +167,6 @@ AS
                                                                     AND scc.wContactType = 'CSSMS'
                     LEFT JOIN cteAdditionExpensesData cg ON cg.wRoomBookingRid = br.RowID
                     LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
+                    LEFT JOIN cteSMSSendToPeople ss ON ss.wAgentCodeIn = b.wReqAgentCodeIn
             WHERE   br.RowID = @pBookingRoomRowID;
     END;

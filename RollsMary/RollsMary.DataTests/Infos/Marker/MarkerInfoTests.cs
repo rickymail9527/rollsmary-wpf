@@ -580,6 +580,7 @@ namespace RollsMary.Data.Infos.Marker.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
+     
         [Test()]
         public void GetIOUTran_BySIOURefNoTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetIOUTran_BySIOURefNo").ToList();
@@ -587,7 +588,7 @@ namespace RollsMary.Data.Infos.Marker.Tests {
             foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetSpecialIOUTran_SameRefNoResult> _rtnList = __info.GetSpecialIOUTran_SameRefNo(JsonConvert.DeserializeObject<GetSpecialIOUTran_SameRefNoRt>(_t.wInputJson), ref _rtnMsg);
+                List<GetIOUTran_BySIOURefNoResult> _rtnList = __info.GetIOUTran_BySIOURefNo(JsonConvert.DeserializeObject<GetIOUTran_BySIOURefNoRt>(_t.wInputJson), ref _rtnMsg);
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));

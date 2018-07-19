@@ -1,5 +1,4 @@
 ﻿using CRM.Inventory.InventoryService;
-using RollsMary.Share.Global.Constants;
 using System.Threading.Tasks;
 
 namespace CRM.Inventory.Service {
@@ -54,6 +53,7 @@ namespace CRM.Inventory.Service {
 
         #region Stock Adjustment Management
         Task<GetStockAdjustmentLstRp> GetStockAdjustmentLstAsync(GetStockAdjustmentLstRt pRt);
+        GetStockAdjustmentLstRp GetStockAdjustmentLst(GetStockAdjustmentLstRt pRt);
         GetStockAdjustmentRp GetStockAdjustment(GetStockAdjustmentRt pRt);
         GetStockAdjustmentDtlRp GetStockAdjustmentDtl(GetStockAdjustmentDtlRt pRt);
         GetStockAdjustmentDtlLstRp GetStockAdjustmentDtlLst(GetStockAdjustmentDtlLstRt pRt);
@@ -98,11 +98,17 @@ namespace CRM.Inventory.Service {
         #region Stock Inventory Query
         GetStockInventoryLstRp GetStockInventoryLst(GetStockInventoryLstRt pRt);
         GetStockInventorySummaryLstRp GetStockInventorySummaryLst(GetStockInventorySummaryLstRt pRt);
+        GetStockInventoryTotalLstRp GetStockInventoryTotalLst(GetStockInventoryTotalLstRt pRt);
         GetPurchaseDtlLstByItemRp GetPurchaseDtlLstByItem(GetPurchaseDtlLstByItemRt pRt);
         GetStockAdjustmentDtlLstByItemRp GetStockAdjustmentDtlLstByItem(GetStockAdjustmentDtlLstByItemRt pRt);
         GetStockMovementDtlLstByItemRp GetStockMovementDtlLstByItem(GetStockMovementDtlLstByItemRt pRt);
         GetStockSalesDtlLstByItemRp GetStockSalesDtlLstByItem(GetStockSalesDtlLstByItemRt pRt);
+
         #endregion
+
+        byte[] GetRptPurchase(GetPurchaseLstRt pRt);
+        byte[] GetRptStockSales(GetStockSalesLstRt pRt);
+        void CheckIsStockEnough(long pRowID, string pType, ref bool? pResult);
 
         #region User Maser
         GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt);

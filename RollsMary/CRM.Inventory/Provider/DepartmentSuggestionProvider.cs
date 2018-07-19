@@ -9,6 +9,10 @@ using WpfControls.Editors;
 namespace CRM.Inventory.Provider {
     public class DepartmentSuggestionProvider : ISuggestionProvider {
         public DepartmentSuggestionProvider() {
+            this.LoadData();
+        }
+
+        public void LoadData() {
             DepartmentLst = new ObservableCollection<Option>(RollsMary.Share.Global.OptionLst.DepartmentLst.OptionsForRealDept);
         }
 

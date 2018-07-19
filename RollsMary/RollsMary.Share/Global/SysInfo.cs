@@ -16,6 +16,8 @@ namespace RollsMary.Share.Global {
 
         public const int MAX_NUM_OF_HISTORY = 5;
         public const int MAX_NUM_OF_AGENT_HISTORY = 5;
+        public const string WCF_USERNAME = "RollsmaryWCFUser";
+        public const string WCF_PASSWORD = "@cs7788";
 
         public static string SysVer = "";
 
@@ -179,7 +181,8 @@ namespace RollsMary.Share.Global {
                     __currencyList_All = new List<CurrencyModel>();
                     __currencyList_All.Add(new CurrencyModel() { wCName = Resources.Lang.global_txtAll, wCurrCode = "" });
                 }
-                return __currencyList_All.Union(__currencyList).ToList();
+                //return __currencyList_All.Union(__currencyList).ToList();
+                return __currencyList_All;
             }
 
             set { __currencyList_All = value; }
@@ -554,6 +557,8 @@ namespace RollsMary.Share.Global {
 
         public static CiscoModel CiscoOut { get; set; }
 
+        public static CiscoModel CiscoIOU { get; set; }
+
         public static CiscoModel CiscoAppIVR { get; set; }
 
         /// <summary>
@@ -593,6 +598,7 @@ namespace RollsMary.Share.Global {
         public static string OP_STR_ENDPOINT { get; set; }
 
         public static string UPDATETOOLS_ENDPOINT { get; set; }
+        public static bool USE_HTTPS { get; set; }
 
         public static bool IsOK(string msg) {
             return "OK" == (msg ?? string.Empty).ToUpper();

@@ -89,6 +89,7 @@ namespace CRM.Share.Model {
         public DateTime wCancelDebitDt { get; set; }
         public string wCancelReason { get; set; }
         public string wOtherReason { get; set; }
+        public string wGiftReasonCd { get; set; }
         public AdditionalExpenseServiceCounter pAdditionalExpensesServiceCounter { get; set; }
         public List<VoucherDetails> pVoucherList { get; set; }
     }

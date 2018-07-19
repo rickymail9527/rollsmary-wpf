@@ -45,6 +45,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "agent_hidden_boss")]
         public string wMDBOSS_CName { get; set; }
+
+        [JsonProperty(PropertyName = "is_responsible_agent")]
+        public char wIsResponsibleAgent { get; set; }
     }
 
     #region GetAgentProfile
@@ -333,6 +336,18 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     }
 
+    public class commission_condition_tags_v2 {
+        [JsonProperty(PropertyName = "name")]
+        public string wCommCondition { get; set; }
+
+        [JsonProperty(PropertyName = "bgColor")]
+        public string wbg_color { get; set; }
+
+        [JsonProperty(PropertyName = "txtColor")]
+        public string wtxt_color { get; set; }
+
+    }
+
     public class credit_tags {
 
         [JsonProperty(PropertyName = "name")]
@@ -445,6 +460,144 @@ namespace RollsMary.WebAPI.SUN.Models {
     }
     #endregion GetAgentGamingProducts
 
+    #region GetAgentGamingProductsV2
+    public class GetAgentGamingProductsV2Model : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "hasMacau")]
+        public char wHasMacau { get; set; }
+
+        [JsonProperty(PropertyName = "hasAustralia")]
+        public char wHasAustralia { get; set; }
+
+        [JsonProperty(PropertyName = "hasManila")]
+        public char wHasManila { get; set; }
+
+        [JsonProperty(PropertyName = "hasKorea")]
+        public char wHasKorea { get; set; }
+
+        [JsonProperty(PropertyName = "hasVietnam")]
+        public char wHasVietnam { get; set; }
+
+        [JsonProperty(PropertyName = "hasCambodia")]
+        public char wHasCambodia { get; set; }
+
+        [JsonProperty(PropertyName = "hasForeign")]
+        public char wHasForeign { get; set; }
+
+        [JsonProperty(PropertyName = "hasCNY")]
+        public char wHasCNY { get; set; }
+
+        [JsonProperty(PropertyName = "lastSixMonthsProductDetail")]
+        public List<lastSixMonthsProductDetail> wLastSixMonthsProductDetail { get; set; }
+
+        [JsonProperty(PropertyName = "pastProductDetail")]
+        public List<pastProductDetail> wPastProductDetail { get; set; }
+
+    }
+
+    public class lastSixMonthsProductDetail {
+        [JsonProperty(PropertyName = "location")]
+        public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "year")]
+        public string wYear { get; set; }
+
+        [JsonProperty(PropertyName = "month")]
+        public string wMonth { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingAHKD")]
+        public decimal wRollingAHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationAHKD")]
+        public decimal wRollingOperationAHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetAHKD")]
+        public decimal wRollingTelebetAHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingBHKD")]
+        public decimal wRollingBHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationBHKD")]
+        public decimal wRollingOperationBHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetBHKD")]
+        public decimal wRollingTelebetBHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingACNY")]
+        public decimal wRollingACNY { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationACNY")]
+        public decimal wRollingOperationACNY { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetACNY")]
+        public decimal wRollingTelebetACNY { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingBCNY")]
+        public decimal wRollingBCNY { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationBCNY")]
+        public decimal wRollingOperationBCNY { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetBCNY")]
+        public decimal wRollingTelebetBCNY { get; set; }
+    }
+
+    public class pastProductDetail {
+
+        [JsonProperty(PropertyName = "location")]
+        public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "rollingAHKD")]
+        public decimal wRollingAHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationAHKD")]
+        public decimal wRollingOperationAHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetAHKD")]
+        public decimal wRollingTelebetAHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingBHKD")]
+        public decimal wRollingBHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationBHKD")]
+        public decimal wRollingOperationBHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetBHKD")]
+        public decimal wRollingTelebetBHKD { get; set; }
+
+        [JsonProperty(PropertyName = "rollingACNY")]
+        public decimal wRollingACNY { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationACNY")]
+        public decimal wRollingOperationACNY { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetACNY")]
+        public decimal wRollingTelebetACNY { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingBCNY")]
+        public decimal wRollingBCNY { get; set; }
+
+        [JsonProperty(PropertyName = "rollingOperationBCNY")]
+        public decimal wRollingOperationBCNY { get; set; }
+
+
+        [JsonProperty(PropertyName = "rollingTelebetBCNY")]
+        public decimal wRollingTelebetBCNY { get; set; }
+
+    }
+    #endregion GetAgentGamingProductsV2
+
     #region GetAgentCreditHistory
     public class GetAgentCreditHistoryModel : SUNApiResponseBase {
         [JsonProperty(PropertyName = "wAgentCodeIn")]
@@ -540,6 +693,8 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "suggest_comp_amount_HKD")]
         public decimal wSuggestRefuneAmtHKD { get; set; }
+        [JsonProperty(PropertyName = "this_month_suggest_comp_amount_HKD")]
+        public decimal wThisMonthSuggestRefuneAmtHKD { get; set; }
 
         public AgentExpensesModel() {
             Code = "";
@@ -890,6 +1045,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "type")]
         public string wType { get; set; }
 
+        [JsonProperty(PropertyName = "referNo")]
+        public string wRefNo { get; set; }
+
         [JsonProperty(PropertyName = "rowId")]
         public long rowId { get; set; }
 
@@ -897,7 +1055,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public DateTime? wCrtDt { get; set; }
 
         [JsonProperty(PropertyName = "create_by")]
-        public long wCrtBy { get; set; }
+        public string wCrtBy { get; set; }
 
         [JsonProperty(PropertyName = "last_modify_datetime")]
         public DateTime? wUpdDt { get; set; }
@@ -928,6 +1086,11 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "md_contact_dataset")]
         public List<MeetUpComment_MD_Contact> wMDContactDataset { get; set; }
+
+        //OP#17630 加新dataset:dating_dataset 20180330 UAT_MDV2
+        [JsonProperty(PropertyName = "dating_dataset")]
+        public List<MeetUpComment_CRM_Contact> wCRM_ContactDataset { get; set; }
+
 
         public AgentMeetUpModel() {
             Code = "";
@@ -1015,6 +1178,50 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wMDContactValue { get; set; }
     }
 
+    //OP#17630 加新dataset:dating_dataset 20180330 UAT_MDV2
+    public class MeetUpComment_CRM_Contact {
+        [JsonProperty(PropertyName = "rowid")]
+        public long? RowID { get; set; }
+        [JsonProperty(PropertyName = "title")]
+        public string wTitle { get; set; }
+
+        [JsonProperty(PropertyName = "refNo")]
+        public string wRefNo { get; set; }
+
+        [JsonProperty(PropertyName = "location")]
+        public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "deptCName")]
+        public string wDeptCName { get; set; }
+
+        [JsonProperty(PropertyName = "category")]
+        public List<MeetUpComment_CRM_Contact_Category> wCategoryLst { get; set; }
+
+        [JsonProperty(PropertyName = "regionName")]
+        public string wRegionName { get; set; }
+
+        [JsonProperty(PropertyName = "dateFrom")]
+        public DateTime? wDateFrom { get; set; }
+
+        [JsonProperty(PropertyName = "dateTo")]
+        public DateTime? wDateTo { get; set; }
+
+        [JsonProperty(PropertyName = "contactStatus")]
+        public string wContactStatus { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_datetime")]
+        public DateTime? wUpdDt { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_by")]
+        public string wUpdByCName { get; set; }
+
+    }
+
+    public class MeetUpComment_CRM_Contact_Category {
+        [JsonProperty(PropertyName = "categoryName")]
+        public string wCategoryName { get; set; }
+
+    }
     public class AgentPreferenceAndInterestModel : SUNApiResponseBase {
 
         [JsonProperty(PropertyName = "agent_codein")]
@@ -1264,6 +1471,489 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "wIsMainIncharge")]
         public char wIsMainIncharge { get; set; }
+    }
+
+    public class AgentListForSMSModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agentListProfile")]
+        public List<AgentListForSMSProfileModel> wProfile { get; set; }
+
+        public AgentListForSMSModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentListForSMSProfileModel {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "comment")]
+        public string wComment { get; set; }
+    }
+
+    public class AgentListForSMSCommentModel {
+        [JsonProperty(PropertyName = "帳戶編號")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "戶口姓名")]
+        public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "幕後老闆")]
+        public string wMDBOSS_CName { get; set; }
+
+        [JsonProperty(PropertyName = "級別")]
+        public string wAccountType { get; set; }
+
+        [JsonProperty(PropertyName = "身份")]
+        public string wAgentIdentity { get; set; }
+
+        [JsonProperty(PropertyName = "類型")]
+        public string wAgentLabel { get; set; }
+
+        [JsonProperty(PropertyName = "性別")]
+        public string wSex { get; set; }
+
+        [JsonProperty(PropertyName = "語言")]
+        public string wLang { get; set; }
+
+        [JsonProperty(PropertyName = "上線編號")]
+        public string wLvlAgentCodeIn_Display { get; set; }
+
+        [JsonProperty(PropertyName = "上線姓名")]
+        public string wLvlCName { get; set; }
+
+        [JsonProperty(PropertyName = "上線幕後老闆")]
+        public string wLvlMDBOSS_CName { get; set; }
+
+        [JsonProperty(PropertyName = "跟進人員/組別")]
+        public string wFollowUsr { get; set; }
+    }
+
+
+    public class AgentListForSMS_CREDITCommentModel {
+        [JsonProperty(PropertyName = "帳戶編號")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "戶口姓名")]
+        public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "幕後老闆")]
+        public string wMDBOSS_CName { get; set; }
+
+        [JsonProperty(PropertyName = "直接授信")]
+        public string wIsDirectCreditAcc { get; set; }
+
+
+        [JsonProperty(PropertyName = "信貸額")]
+        public string wCreditTotalinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "已簽額")]
+        public string wMarkerTotalinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "信貸餘額")]
+        public string wCreditRemaininHKD { get; set; }
+
+        [JsonProperty(PropertyName = "過期額")]
+        public string wMarkerOverdueinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "未結算")]
+        public string wMarkerNonSettleinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "暫存/未取")]
+        public string wTempStoreinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "股本已簽")]
+        public string wMarkerCreditShareinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "U已簽")]
+        public string wMarkerUinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "個人已簽")]
+        public string wMarkerPersonalinHKD { get; set; }
+
+        [JsonProperty(PropertyName = "營運已簽")]
+        public string wMarkerOperationinHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "海外已簽")]
+        public string wMarkerOverseainHKD { get; set; }
+
+    }
+
+    public class AgentListForSMS_SAVINGCommentModel {
+        [JsonProperty(PropertyName = "帳戶編號")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty(PropertyName = "戶口姓名")]
+        public string wCName { get; set; }
+
+        [JsonProperty(PropertyName = "幕後老闆")]
+        public string wMDBOSS_CName { get; set; }
+
+        [JsonProperty(PropertyName = "折算港幣結餘")]
+        public string wTotalSavingAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "結餘")]
+        public string wTotalSavingAmount { get; set; }
+    }
+
+    #region "AgentPerformanceV2Model"
+    public class AgentPerformanceV2Model : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "thisMonthWinLossRatio")]
+        public decimal wThisMonthWinLossRatio { get; set; }
+
+        [JsonProperty(PropertyName = "thisMonthWinLossAmountHKD")]
+        public decimal wThisMonthWinLossAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "lastMonthWinLossRatio")]
+        public decimal wLastMonthWinLossRatio { get; set; }
+
+        [JsonProperty(PropertyName = "lastMonthWinLossAmountHKD")]
+        public decimal wLastMonthWinLossAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "pastSixMonthsWinLossRatio")]
+        public decimal wPastSixMonthsWinLossRatio { get; set; }
+
+        [JsonProperty(PropertyName = "pastSixMonthsWinLossAmountHKD")]
+        public decimal wPastSixMonthsWinLossAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "pastTwelveMonthsWinLossRatio")]
+        public decimal wPastTwelveMonthsWinLossRatio { get; set; }
+
+        [JsonProperty(PropertyName = "pastTwelveMonthsWinLossAmountHKD")]
+        public decimal wPastTwelveMonthsWinLossAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "winLossRatio")]
+        public decimal wWinLossRatio { get; set; }
+
+        [JsonProperty(PropertyName = "winLossAmountHKD")]
+        public decimal wWinLossAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "avgPastSixMonthsRollingAmountHKD")]
+        public decimal wAvgPastSixMonthsRollingAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "avgPastSixMonthsCheckInCount")]
+        public decimal wAvgPastSixMonthsCheckInCount { get; set; }
+
+        [JsonProperty(PropertyName = "avgPastSixMonthsCheckInAmountHKD")]
+        public decimal wAvgPastSixMonthsCheckInAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "avgPastSixMonthsRollingAndCreditRatio")]
+        public decimal wAvgPastSixMonthsRollingAndCreditRatio { get; set; }
+
+        [JsonProperty(PropertyName = "hasCredit")]
+        public char? wHasCredit { get; set; }
+
+        [JsonProperty(PropertyName = "hasLargeDeposit")]
+        public char? wHasLargeDeposit { get; set; }
+
+        [JsonProperty(PropertyName = "hasSpecialApprovedCredit")]
+        public char? wHasSpecialApprovedCredit { get; set; }
+
+        [JsonProperty(PropertyName = "hasCreditExpired")]
+        public char? wHasCreditExpired { get; set; }
+
+        [JsonProperty(PropertyName = "isSeniorAccount")]
+        public char? wIsSeniorAccount { get; set; }
+
+        [JsonProperty(PropertyName = "activePeriodInDays")]
+        public int? wActivePeriodInDays { get; set; }
+
+        [JsonProperty(PropertyName = "hasMacau")]
+        public char? wHasMacau { get; set; }
+
+        [JsonProperty(PropertyName = "hasAustralia")]
+        public char? wHasAustralia { get; set; }
+
+        [JsonProperty(PropertyName = "hasManila")]
+        public char? wHasManila { get; set; }
+
+        [JsonProperty(PropertyName = "hasKorea")]
+        public char? wHasKorea { get; set; }
+
+        [JsonProperty(PropertyName = "hasVietnam")]
+        public char? wHasVietnam { get; set; }
+
+        [JsonProperty(PropertyName = "hasCambodia")]
+        public char? wHasCambodia { get; set; }
+
+        [JsonProperty(PropertyName = "hasForeign")]
+        public char? wHasForeign { get; set; }
+
+        [JsonProperty(PropertyName = "hasCNY")]
+        public char? wHasCNY { get; set; }
+
+        [JsonProperty(PropertyName = "pastSixMonthsRollingDetail")]
+        public List<PastSixMonthsRollingDetailModel> wPastSixMonthsRollingDetail { get; set; }
+
+        [JsonProperty(PropertyName = "pastSixMonthsCreditDetail")]
+        public List<PastSixMonthsCreditDetailModel> wPastSixMonthsCreditDetail { get; set; }
+
+
+
+    }
+
+    public class PastSixMonthsRollingDetailModel {
+        [JsonProperty(PropertyName = "location")]
+        public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "year")]
+        public string wYear { get; set; }
+
+        [JsonProperty(PropertyName = "month")]
+        public string wMonth { get; set; }
+
+        [JsonProperty(PropertyName = "rollingAmountHKD")]
+        public decimal wRollingAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "checkInCount")]
+        public int wCheckInCount { get; set; }
+
+        [JsonProperty(PropertyName = "checkInAmountHKD")]
+        public decimal wTotalCheckInAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "highestCheckInAmountHKD")]
+        public decimal wHighestCheckInAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "winLossAmountHKD")]
+        public decimal wWinLossAmountHKD { get; set; }
+    }
+
+    public class PastSixMonthsCreditDetailModel {
+        [JsonProperty(PropertyName = "year")]
+        public string wYear { get; set; }
+
+        [JsonProperty(PropertyName = "month")]
+        public string wMonth { get; set; }
+
+        [JsonProperty(PropertyName = "monthEndCreditAmount")]
+        public decimal wMonthEndCreditAmount { get; set; }
+    }
+    #endregion
+
+    public class AgentCreditV2Model : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "iouContractNo")]
+        public string wIOUContractNo { get; set; }
+
+        [JsonProperty(PropertyName = "commissionConditionTags")]
+        public commission_condition_tags_v2 wCommission_condition_tags { get; set; }
+
+        [JsonProperty(PropertyName = "lastMonthTotalRollingAmountHKD")]
+        public decimal wLastMonthTotalRollingAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "lastMonthAvgCheckInAmountHKD")]
+        public decimal wLastMonthAvgCheckInAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "totalCreditAmountHKD")]
+        public decimal wTotalCreditAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "presetCreditAmountHKD")]
+        public decimal wPresetCreditAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "masterExpiredMarker")]
+        public AgentCreditV2MarkerModel wMasterExpiredMarker { get; set; }
+
+        [JsonProperty(PropertyName = "masterNonExpiredMarker")]
+        public AgentCreditV2MarkerModel wMasterNonExpiredMarker { get; set; }
+
+        [JsonProperty(PropertyName = "subExpiredMarker")]
+        public AgentCreditV2MarkerModel wSubExpiredMarker { get; set; }
+
+        [JsonProperty(PropertyName = "subNonExpiredMarker")]
+        public AgentCreditV2MarkerModel wSubNonExpiredMarker { get; set; }
+
+        [JsonProperty(PropertyName = "pastSixMonthsCreditDetail")]
+        public List<AgentCreditV2MonthDtl> wPastSixMonthsCreditDetail { get; set; }
+
+        public AgentCreditV2Model() {
+            Code = "";
+            Message = "";
+        }
+
+    }
+
+    public class AgentCreditV2MarkerModel {
+        [JsonProperty(PropertyName = "markerAmonutHKD")]
+        public decimal wMarkerAmonutHKD { get; set; }
+
+        [JsonProperty(PropertyName = "operationMarkerAmountHKD")]
+        public decimal wOperationMarkerAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "overseaMarkerAmountHKD")]
+        public decimal wOverseaMarkerAmountHKD { get; set; }
+    }
+
+    public class AgentCreditV2MonthDtl {
+        [JsonProperty(PropertyName = "year")]
+        public string wYear { get; set; }
+
+        [JsonProperty(PropertyName = "month")]
+        public string wMonth { get; set; }
+
+        [JsonProperty(PropertyName = "highestCreditSetAmountHKD")]
+        public decimal wHighestCreditSetAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "highestCreditUseAmountHKD")]
+        public decimal wHighestCreditUseAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "monthEndCreditAmountHKD")]
+        public decimal wMonthEndCreditAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "monthEndExpiredMarkerAmountHKD")]
+        public decimal wMonthEndExpiredMarkerAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "monthEndNonExpiredMarkerAmountHKD")]
+        public decimal wMonthEndNonExpiredMarkerAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "returnMarkerAmountHKD")]
+        public decimal wReturnMarkerAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "cashReturnMarkerAmountHKD")]
+        public decimal wCashReturnMarkerAmountHKD { get; set; }
+
+        [JsonProperty(PropertyName = "expiredCount")]
+        public decimal wExpiredCount { get; set; }
+
+        [JsonProperty(PropertyName = "rollingAndCreditRatio")]
+        public decimal wRollingAndCreditRatio { get; set; }
+    }
+    public class AgentSavingHistoryModel : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "savingAmountHKD")]
+        public decimal wStoreCashChipHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "frozenAmountHKD")]
+        public decimal wFreezeAmtHKD { get; set; }
+
+        [JsonProperty(PropertyName = "savingDetailRecord")]
+        public List<AgentSavingHistoryList> wLst { get; set; }
+
+        public AgentSavingHistoryModel() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentSavingHistoryV2Model : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "savingAmountHKD")]
+        public decimal wStoreCashChipHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "frozenAmountHKD")]
+        public decimal wFreezeAmtHKD { get; set; }
+
+        [JsonProperty(PropertyName = "savingDetailRecord")]
+        public List<AgentSavingHistoryList> wLst { get; set; }
+
+        [JsonProperty(PropertyName = "totalPageNum")]
+        public int? wTotalPageNum { get; set; }
+
+        public AgentSavingHistoryV2Model() {
+            Code = "";
+            Message = "";
+        }
+    }
+
+    public class AgentSavingHistoryList {
+        [JsonProperty(PropertyName = "rownum")]
+        public int? wRowNum { get; set; }
+
+        [JsonProperty(PropertyName = "datetime")]
+        public DateTime? wDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "type")]
+        public string wType { get; set; }
+
+        [JsonProperty(PropertyName = "currencyCode")]
+        public string wCurrencyCode { get; set; }
+
+        [JsonProperty(PropertyName = "amount")]
+        public decimal? wAmount { get; set; }
+
+        [JsonProperty(PropertyName = "relateAccount")]
+        public string wRelateAccount { get; set; }
+
+        [JsonProperty(PropertyName = "balanceDetail")]
+        public List<BalanceDetailModel> wBalanceDetailList { get; set; }
+    }
+    public class BalanceDetailModel {
+
+        [JsonProperty(PropertyName = "currencyCode")]
+        public string wCurrencyCode { get; set; }
+
+        [JsonProperty(PropertyName = "amount")]
+        public decimal? wAmount { get; set; }
+
+    }
+
+    public class AgentFundFlowSummaryModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "chipCnt")]
+        public Nullable<int> wChipCnt { get; set; }
+
+        [JsonProperty(PropertyName = "saveAmt")]
+        public Nullable<decimal> wCSAmt { get; set; }
+
+        [JsonProperty(PropertyName = "withdrawAmt")]
+        public Nullable<decimal> wCRAmt { get; set; }
+
+        [JsonProperty(PropertyName = "ttlChip")]
+        public Nullable<decimal> wTtlChip { get; set; }
+
+        [JsonProperty(PropertyName = "iouCnt")]
+        public Nullable<int> wIOUCnt { get; set; }
+
+        [JsonProperty(PropertyName = "iouAmt")]
+        public Nullable<decimal> wIOUAmt { get; set; }
+
+        [JsonProperty(PropertyName = "rtnCnt")]
+        public Nullable<decimal> wRTNCnt { get; set; }
+
+        [JsonProperty(PropertyName = "winCnt")]
+        public Nullable<decimal> wWINCnt { get; set; }
+
+        [JsonProperty(PropertyName = "storeCCnt")]
+        public Nullable<decimal> wSTORECCnt { get; set; }
+
+        [JsonProperty(PropertyName = "rtnAmt")]
+        public Nullable<decimal> wRTNAmt { get; set; }
+
+        [JsonProperty(PropertyName = "winAmt")]
+        public Nullable<decimal> wWINAmt { get; set; }
+
+        [JsonProperty(PropertyName = "storeCAmt")]
+        public Nullable<decimal> wSTORECAmt { get; set; }
+
+        [JsonProperty(PropertyName = "overdueAmt")]
+        public Nullable<decimal> wOverdueAmt { get; set; }
+
+        [JsonProperty(PropertyName = "nonOverdueAmt")]
+        public Nullable<decimal> wNonOverdueAmt { get; set; }
+
+        [JsonProperty(PropertyName = "curTtlCreditAmt")]
+        public Nullable<decimal> wCurTtlCreditAmt { get; set; }
+
+        [JsonProperty(PropertyName = "ttlCreditAmtDiff")]
+        public Nullable<decimal> wTtlCreditAmtDiff { get; set; }
+
+        [JsonProperty(PropertyName = "creditTranPresetCnt")]
+        public Nullable<decimal> wCreditTranPresetCnt { get; set; }
+
+        [JsonProperty(PropertyName = "creditTranPresetAmt")]
+        public Nullable<decimal> wCreditTranPresetAmt { get; set; }
+
+        [JsonProperty(PropertyName = "creditTranCnt")]
+        public Nullable<decimal> wCreditTranCnt { get; set; }
     }
 }
 

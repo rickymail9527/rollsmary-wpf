@@ -144,6 +144,13 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
         #endregion commands
 
         #region "getter and setter"
+
+        private DateTime __loadDateTime;
+        public DateTime LoadDateTime {
+            get { return __loadDateTime; }
+            set { Set(() => LoadDateTime, ref __loadDateTime, value); }
+        }
+
         private UcMDMonthScheduleViewModel __UcMDMonthScheduleVM;
         public UcMDMonthScheduleViewModel UcMDMonthScheduleVM {
             get {
@@ -245,6 +252,9 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
         private Visibility __visSearchPanel = Visibility.Collapsed;
         public Visibility VisSearchPanel { get { return __visSearchPanel; } set { Set(() => VisSearchPanel, ref __visSearchPanel, value); } }
+
+        private Visibility __visTitle = Visibility.Collapsed;
+        public Visibility VisTitle { get { return __visTitle; } set { Set(() => VisTitle, ref __visTitle, value); } }
 
         private SearchPanelV2ViewModel __spV2;
         public SearchPanelV2ViewModel SearchPanelVM {
@@ -422,6 +432,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
                                                  }).ToList();
 
                     UcMDMonthScheduleVM.ScheduleLst = new System.Collections.ObjectModel.ObservableCollection<ScheduleModel>(_list);
+
+                    LoadDateTime = DateTime.UtcNow.AddHours(8);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
@@ -844,7 +856,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMDashboard {
 
             if (((MDAgentTripDataList_Month_MDDModel)pData).wMDBossPhotoImage == null) {
 
-                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((MDAgentTripDataList_Month_MDDModel)pData).wAgentCodeIn });
+                GetMDBossPhoto_ByAgentCodeInRp _u = await __repository.GetMDBossPhoto_ByAgentCodeIn(new GetMDBossPhoto_ByAgentCodeInRt { pAgentCodeIn = ((MDAgentTripDataList_Month_MDDModel)pData).wAgentCodeIn, pSizeType = 'M' });
                 if (_u.wRecordCount > 0) {
                     ((MDAgentTripDataList_Month_MDDModel)pData).wMDBossPhotoImage = LoadImage(_u.wLst.FirstOrDefault().wFileData);
                 } else {

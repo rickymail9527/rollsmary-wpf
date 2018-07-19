@@ -498,12 +498,12 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         #region public functions
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = "UCAGENTAUTH";
+            FunctionCd = "CRM_RIGHT_BAR";
         }
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
                 default:
-                    //__Authorized = Authorized;
+                    __Authorized = Authorized;
                     GalaSoft.MvvmLight.Messaging.Messenger.Default.Send<Model.Messages.AuthorizedMessage>(
                     new Model.Messages.AuthorizedMessage() { pAuthorized = __Authorized });
                     Show_Detail(pFunctionCd);
@@ -650,8 +650,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                                                  && (x.wCategoryDetailType == "OTHERS" || x.wCategoryDetailType == "FERRY")
                                                  && x.wCategoryType == "BOOKING").Any(),
                         wIsComplain = _rtn.wData.Where(x => x.wDate == _FrmDate.AddDays(i)
-                                                 && x.wCategoryType == "COMPLAIN"
-                                                 && x.wCategoryDetailType == "COMPLAIN").Any(),
+                                                 && (x.wCategoryType == "COMPLAIN" || x.wCategoryType == "REQUEST")
+                                                 && (x.wCategoryDetailType == "COMPLAIN" || x.wCategoryDetailType == "REQUEST")).Any(),
                         IsShowLeft = (i == 0),
                         IsShowRight = (i == 6)
 
@@ -857,34 +857,49 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     ((CRMBarScheduleTableLst)pRecord).wBackColor = "#daebeb";
 
 
-                    _LocLst.Add(new ScheduleLocationLst {
-                        wLocationName = Lang.wLocation
-                    });
+                    //_LocLst.Add(new ScheduleLocationLst {
+                    //    wLocationName = Lang.wLocation
+                    //});
 
-                    foreach (var Locateitem in this.SUNCRM_GetAgentScheduleByDateLst
-                        .Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate)) {
-
-
-
-                        string[] _region = Locateitem.wRegionLstStr.Split(',');
-                        foreach (var item in _region) {
-
-                            if (!_LocLst.Where(x => x.wLocationName == item).Any())
-                                _LocLst.Add(new ScheduleLocationLst {
-                                    wLocationName = item
-                                });
-
-                        }
+                    //foreach (var Locateitem in this.SUNCRM_GetAgentScheduleByDateLst
+                    //    .Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate)) {
 
 
 
+                    //    string[] _region = Locateitem.wRegionLstStr.Split(',');
+                    //    foreach (var item in _region) {
+
+                    //        if (!_LocLst.Where(x => x.wLocationName == item).Any())
+                    //            _LocLst.Add(new ScheduleLocationLst {
+                    //                wLocationName = item
+                    //            });
+
+                    //    }
+
+
+
+
+                    //}
+
+                    var AgentScheduleByDateLst = this.SUNCRM_GetAgentScheduleByDateLst.Where(x => x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate && (x.wCategoryType == wCategoryFilterStr || string.IsNullOrEmpty(wCategoryFilterStr) || (x.wCategoryType == "REQUEST" && wCategoryFilterStr == "COMPLAIN")));
+
+                    foreach (var item in Share.Global.OptionLst.ScheduleLocationOptLst.OptionsAll) {
+                        if (item.Key == "" || (item.Key == "Other" && AgentScheduleByDateLst.Where(x => IsOther(x.wRegionLstStr)).Any())
+                            || AgentScheduleByDateLst.Where(x => x.wRegionLstStr.Contains(item.Title)).Any())
+                            _LocLst.Add(new ScheduleLocationLst {
+                                wLocationName = item.Title
+                            });
 
                     }
 
-                    foreach (var item in this.SUNCRM_GetAgentScheduleByDateLst
-                    .Where(x => (x.wRegionLstStr.Contains(this.wLocationName) || this.wLocationName == Lang.wLocation)
-                        && (x.wCategoryType == wCategoryFilterStr || string.IsNullOrEmpty(wCategoryFilterStr))
-                        && x.wDate == ((CRMBarScheduleTableLst)pRecord).wDate)) {
+                    if (wLocationName == Lang.txtOther)
+                        AgentScheduleByDateLst = AgentScheduleByDateLst.Where(x => IsOther(x.wRegionLstStr));
+                    else
+                        AgentScheduleByDateLst = AgentScheduleByDateLst.Where(x => (x.wRegionLstStr.Contains(this.wLocationName) || this.wLocationName == Lang.wLocation || this.wLocationName == Lang.txtAll));
+
+
+
+                    foreach (var item in AgentScheduleByDateLst) {
 
                         string _MentionTime = "";
                         if (DateTime.Now.Date == item.wStartDateTime.Value.Date && DateTime.Now < item.wStartDateTime) {
@@ -930,7 +945,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     this.wCheckInCount = Lang.txtInOutPlace + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "GAMING").Count() + ")";
                     this.wContactCount = Lang.txtContect + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "CONTACT").Count() + ")";
                     this.wBookingCount = Lang.global_txtShowAgentSummaryOrderService + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "BOOKING").Count() + ")";
-                    this.wRequestCount = Lang.txtComplain_Request + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "COMPLAIN").Count() + ")";
+                    this.wRequestCount = Lang.txtComplain_Request + " (" + _ScheduleLstByLoc.Where(x => x.wCategoryType == "COMPLAIN" || x.wCategoryType == "REQUEST").Count() + ")";
 
 
 
@@ -975,7 +990,11 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         private void OnCategoryFilterCommand(object pFilter) {
 
-            this.wCategoryFilterStr = pFilter.ToString();
+            if (this.wCategoryFilterStr == pFilter.ToString())
+                this.wCategoryFilterStr = "";
+            else
+                this.wCategoryFilterStr = pFilter.ToString();
+
         }
 
 
@@ -1125,6 +1144,7 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
                     _rtn = ImgPath + "Calendar_OtherV2.png";
                     break;
                 case "COMPLAIN_COMPLAIN":
+                case "REQUEST_REQUEST":
                     _rtn = ImgPath + "Calendar_Complaints.png";
                     break;
             }
@@ -1137,18 +1157,48 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
         private string GetStatusColor(string pStatus) {
             string _rtn = "";
 
+            /*
+
+            離場 = 綠
+            在場 = 紅
+            待處理 = 紅
+            處理中 = 黃
+            已確認 = 綠
+            未確認 = 紅
+            未開始 = 紅
+            未領取 = 紅
+            已領取 = 綠
+            已完成 = 綠
+
+            紅 : E49394, 綠 : 8ABF78. 黃 : E4B75D  , 3隻色, 
+            如果status 的文字mapping 唔到的, 就統一用紅色
+
+            */
+
             switch (pStatus) {
+                case null:
+                    _rtn = "Transparent";
+                    break;
                 case "離場":
                 case "已領取":
                 case "已處理":
                 case "已確認":
-                    _rtn = "#89bf75";
+                case "已完成":
+                    _rtn = "#8ABF78";
                     break;
                 case "在場":
                 case "未領取":
                 case "未完成":
                 case "未確認":
-                    _rtn = "#e59393";
+                case "待處理":
+                case "未開始":
+                    _rtn = "#E49394";
+                    break;
+                case "處理中":
+                    _rtn = "#E4B75D";
+                    break;
+                default:
+                    _rtn = "#E49394";
                     break;
 
             }
@@ -1258,6 +1308,24 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
             }
         }
 
+        private bool IsOther(string pRegionStr) {
+
+            bool _isOther = false;
+
+            if (string.IsNullOrEmpty(pRegionStr)) return true;
+
+            string[] _str = pRegionStr.Split(',');
+
+            foreach (var item in _str) {
+                if (Share.Global.OptionLst.ScheduleLocationOptLst.Options.Where(x => x.Title == item).Any())
+                    _isOther = true;
+
+            }
+
+
+
+            return _isOther;
+        }
 
 
         #endregion private functions

@@ -147,11 +147,15 @@
     <Compile Include="Models\RequestModels\CustDailyInfoRt.cs" />
     <Compile Include="Models\RequestModels\EasyBetGameHistRt.cs" />
     <Compile Include="Models\RequestModels\CustFundOutRt.cs" />
+    <Compile Include="Models\RequestModels\EasyBetGameInfoRt.cs" />
     <Compile Include="Models\RequestModels\GetAgent_ByKeyRt.cs" />
     <Compile Include="Models\RequestModels\GetCustSummaryRt.cs" />
+    <Compile Include="Models\RequestModels\GetTelebetTranInfoRt.cs" />
+    <Compile Include="Models\RequestModels\GetTelebet_Agent_WalletBalRt.cs" />
     <Compile Include="Models\RequestModels\NewTelebetRollingRequestRt.cs" />
     <Compile Include="Models\RequestModels\SetTelebetRollingRequestRt.cs" />
     <Compile Include="Models\RequestModels\CustPlayExitRt.cs" />
+    <Compile Include="Models\RequestModels\TelebetAgentWalletAssignPointRequestRt.cs" />
     <Compile Include="Models\RequestModels\UpdateTelebetCustomerRt.cs" />
     <Compile Include="Models\RequestModels\TelebetCustLoginRt.cs" />
     <Compile Include="Models\RequestModels\NewTelebetCustomerRt.cs" />
@@ -160,7 +164,11 @@
     <Compile Include="Models\ResponseModels\CustFundOutRp.cs" />
     <Compile Include="Models\ResponseModels\EasyBetGameHistRp.cs" />
     <Compile Include="Models\ResponseModels\CustPlayExitRp.cs" />
+    <Compile Include="Models\ResponseModels\EasyBetGameInfoRp.cs" />
+    <Compile Include="Models\ResponseModels\GetTelebetTranInfoRp.cs" />
+    <Compile Include="Models\ResponseModels\GetTelebet_Agent_WalletBalRp.cs" />
     <Compile Include="Models\ResponseModels\NewTelebetRollingRequestRp.cs" />
+    <Compile Include="Models\ResponseModels\TelebetAgentWalletAssignPointRequestRp.cs" />
     <Compile Include="Models\ResponseModels\UpdateTelebetCustomerRp.cs" />
     <Compile Include="Models\ResponseModels\TelebetCustLoginRp.cs" />
     <Compile Include="Models\ResponseModels\GetCustSummaryRp.cs" />
@@ -177,6 +185,7 @@
     </Content>
     <Content Include="NLog.config" />
     <None Include="Properties\PublishProfiles\Rollsmary.WebAPI.SCM.pubxml" />
+    <None Include="Properties\PublishProfiles\SCM.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

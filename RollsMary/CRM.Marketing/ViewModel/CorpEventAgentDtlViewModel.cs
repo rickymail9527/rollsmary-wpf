@@ -183,6 +183,7 @@ namespace CRM.Marketing.ViewModel {
                 //Load when using control
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new RollsMary.Base.ViewModel.UserControls.UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM.IncludeTerminate = "I";
                 }
                 return _UcAgentVM;
             }
@@ -210,25 +211,36 @@ namespace CRM.Marketing.ViewModel {
 
 
         private void NewGuestDtl() {
-            ModelBase _param = new ModelBase() { bData = new CorpEventGuestDtlView(), bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
-            _param.bPageActionType = "CorpEventAgentDetail";
-            _param.bType = CorpEventAgentResultData.wResponseType;
-            _param.bData = CorpEventAgentResultData;
-            _param.bRowID = CorpEventRid;
-            _param.bAgentCodeIn = CorpEventAgentResultData.wAgentCodeIn;
-            _param.bRefNo = CorpEventName;
-            CreatePopup(typeof(CorpEventGuestDtlView), "", _param, true, ActionType.INSERT);
-            LoadGuestData(CorpEventAgentResultData.wCorpEventRid, CorpEventAgentResultData.wAgentCodeIn);
+            if (CorpEventAgentResultData.wResponseType != ResponseType) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.msg_GuestInviteInfoDataFisrtSave));
+                return;
+            } else {
+                ModelBase _param = new ModelBase() { bData = new CorpEventGuestDtlView(), bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
+                _param.bPageActionType = "CorpEventAgentDetail";
+                _param.bType = CorpEventAgentResultData.wResponseType;
+                _param.bData = CorpEventAgentResultData;
+                _param.bRowID = CorpEventRid;
+                _param.bAgentCodeIn = CorpEventAgentResultData.wAgentCodeIn;
+                _param.bRefNo = CorpEventName;
+                CreatePopup(typeof(CorpEventGuestDtlView), "", _param, true, ActionType.INSERT);
+                LoadGuestData(CorpEventAgentResultData.wCorpEventRid, CorpEventAgentResultData.wAgentCodeIn);
+            }
         }
         private void EditGuestDtl(object pRecord) {
-            ModelBase _param = new ModelBase() { bData = new CorpEventGuestDtlView(), bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
-            _param.bRowID = ((GetCorpEventGuestLstResult)pRecord).RowID;
-            _param.bPageActionType = "EditGuestDetail";
-            _param.bType = CorpEventAgentResultData.wResponseType;
-            _param.bData = (GetCorpEventGuestLstResult)pRecord;
-            _param.bRefNo = CorpEventName;
-            CreatePopup(typeof(CorpEventGuestDtlView), "", _param, true, ActionType.UPDATE);
-            LoadGuestData(CorpEventAgentResultData.wCorpEventRid, CorpEventAgentResultData.wAgentCodeIn);
+            if (CorpEventAgentResultData.wResponseType != ResponseType) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.msg_GuestInviteInfoDataFisrtSave));
+                return;
+            } else {
+                ModelBase _param = new ModelBase() { bData = new CorpEventGuestDtlView(), bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
+                _param.bRowID = ((GetCorpEventGuestLstResult)pRecord).RowID;
+                _param.bPageActionType = "EditGuestDetail";
+                _param.bType = CorpEventAgentResultData.wResponseType;
+                _param.bData = (GetCorpEventGuestLstResult)pRecord;
+                _param.bRefNo = CorpEventName;
+                CreatePopup(typeof(CorpEventGuestDtlView), "", _param, true, ActionType.UPDATE);
+                LoadGuestData(CorpEventAgentResultData.wCorpEventRid, CorpEventAgentResultData.wAgentCodeIn);
+            }
+
         }
         public CorpEventAgentDtlViewModel(IMarketingRepository pRepository) {
             _repository = pRepository;
@@ -290,7 +302,8 @@ namespace CRM.Marketing.ViewModel {
             try {
 
                 GetCorpEventAgentRt _rt = new GetCorpEventAgentRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetCorpEventAgentRp _u = await _repository.GetCorpEventAgentAsync(_rt);
                 if (_u.msg == "OK") {
@@ -357,7 +370,7 @@ namespace CRM.Marketing.ViewModel {
                 CorpEventAgentResultData.wUpdBy = (long)LoginInfo.wUserRid;
                 CorpEventAgentResultData.wRemark = CorpEventAgentResultData.wRemark ?? "";
 
-                SetCorpEventAgentRt _rt = new SetCorpEventAgentRt();
+                SetCorpEventAgentRt _rt = new SetCorpEventAgentRt() { bIp = LoginInfo.wCurrentIp };
                 GetCorpEventAgentResult[] _lst = new GetCorpEventAgentResult[1];
                 _lst[0] = CorpEventAgentResultData;
                 _rt.pLst = _lst;
@@ -369,6 +382,7 @@ namespace CRM.Marketing.ViewModel {
                     if (_rp != null && _rp.wLst.Count() > 0) {
                         ParamIn.bActionType = ActionType.UPDATE;
                         IsVisGuestLst = Visibility.Visible;
+                        CorpEventAgentResultData.RowID = _rp.wLst.First().RowID;
                         LoadGuestData(CorpEventAgentResultData.wCorpEventRid, CorpEventAgentResultData.wAgentCodeIn);
                     }
                     ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
@@ -390,7 +404,8 @@ namespace CRM.Marketing.ViewModel {
                             pAgentCodeIn = pAgentCodeIn,
                             pLangCd = LoginInfo.wUsrSysLang,
                             pPageSize = 99999,
-                            pPageNum = 1
+                            pPageNum = 1,
+                            bIp = LoginInfo.wCurrentIp
                         };
                         GetCorpEventGuestLstRp _u = await _repository.GetCorpEventGuestLstAsync(_rt);
                         if (_u.msg == "OK") {

@@ -194,6 +194,7 @@ namespace RollsMary.Accounting.ViewModel {
             return base.Before_SearchCommand();
         }
         public override void Run_SearchCommand() {
+            SearchStr_Org = _spvm.GetSearchStr();
             LoadData();
             //_UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
@@ -212,7 +213,11 @@ namespace RollsMary.Accounting.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != _spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
                     break;
             }
         }

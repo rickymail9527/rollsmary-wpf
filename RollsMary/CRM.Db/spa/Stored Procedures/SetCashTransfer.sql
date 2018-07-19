@@ -47,6 +47,8 @@ AS
             wInAgentCodeIn        varchar(14)         NULL,
             wOutAgentCodeIn       varchar(14)         NULL,
             wIsAuthorized         char(1)             NULL DEFAULT('N'),
+            wIsByPass             char(1)             NULL DEFAULT('N'),
+            wIsIVRProcess         char(1)             NULL DEFAULT('N'),
             wInCurrCd             varchar(30)         NULL DEFAULT(''),
             wOutCurrCd            varchar(30)         NULL,
             wInCurrRate           numeric(18,4)       NULL DEFAULT((0)),
@@ -79,6 +81,8 @@ AS
             wInAgentCodeIn,
             wOutAgentCodeIn,
             wIsAuthorized,
+            wIsByPass,
+            wIsIVRProcess,
             wInCurrCd,
             wOutCurrCd,
             wInCurrRate,
@@ -108,6 +112,8 @@ AS
             b.value('@wInAgentCodeIn[1]', 'varchar(14)') AS wInAgentCodeIn,
             b.value('@wOutAgentCodeIn[1]', 'varchar(14)') AS wOutAgentCodeIn,
             b.value('@wIsAuthorized[1]', 'char(1)') AS wIsAuthorized,
+            b.value('@wIsByPass[1]', 'char(1)') AS wIsByPass,
+            b.value('@wIsIVRProcess[1]', 'char(1)') AS wIsIVRProcess,
             b.value('@wInCurrCd[1]', 'varchar(30)') AS wInCurrCd,
             b.value('@wOutCurrCd[1]', 'varchar(30)') AS wOutCurrCd,
             b.value('@wInCurrRate[1]', 'numeric(18,4)') AS wInCurrRate,
@@ -141,7 +147,7 @@ AS
                         WHERE   RecordState = 'I' )
                 BEGIN
 
-                    SET @sGuid = RollsMary.dbo.fnGetGuid(@pMainCompNo, 'STC');
+                    SET @sGuid = RollsMary.dbo.fnGetGuid(@pMainCompNo, 'CTC');
 
                     EXEC RollsMary.spa.SetTransferCentre @pXMLTransferCentre, @sTryRun,
                         '', 'Y', @sGuid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;
@@ -184,7 +190,8 @@ AS
                                     UPDATE  @tbl
                                     SET     RowID = @pCashTransferRid ,
                                             wRefNo = @refNo ,
-                                            wTransferGUID = @sGuid
+                                            wTransferGUID = @sGuid,
+                                            wRemark=CASE WHEN ISNULL(wRemark,'') <> '' THEN wRemark+'，'+@refNo ELSE @refNo END
                                     WHERE   wRowNum = @sRuningIndex;
                                 END;
 
@@ -199,6 +206,8 @@ AS
                               wInAgentCodeIn ,
                               wOutAgentCodeIn ,
                               wIsAuthorized ,
+                              wIsByPass,
+                              wIsIVRProcess,
                               wInCurrCd,
                               wOutCurrCd,
                               wInCurrRate,
@@ -225,6 +234,8 @@ AS
                                     s.wInAgentCodeIn ,
                                     s.wOutAgentCodeIn ,
                                     s.wIsAuthorized ,
+                                    s.wIsByPass,
+                                    s.wIsIVRProcess,
                                     s.wInCurrCd,
                                     s.wOutCurrCd,
                                     s.wInCurrRate,
@@ -259,6 +270,8 @@ AS
                             [wInAgentCodeIn] = tmp.wInAgentCodeIn ,
                             [wOutAgentCodeIn] = tmp.wOutAgentCodeIn ,
                             [wIsAuthorized] = tmp.wIsAuthorized ,
+                            wIsByPass=tmp.wIsByPass,
+                            wIsIVRProcess=tmp.wIsIVRProcess,
                             wInCurrCd = tmp.wInCurrCd,
                             wOutCurrCd = tmp.wOutCurrCd,
                             wInCurrRate = tmp.wInCurrRate,

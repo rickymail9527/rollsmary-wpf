@@ -50,6 +50,7 @@ namespace CRM.Master.ViewModel {
         private ObservableCollection<Option> __serviceCounterLst;
         private UcUpdatedbyViewModel __ucUpdatedbyVM;
         private GetShiftHandoverResult _oldShiftHandoverResult;
+        private bool __isFirstLoad;
         #endregion
 
         #region Public Properties
@@ -208,6 +209,7 @@ namespace CRM.Master.ViewModel {
             _oldShiftHandoverResult.wShiftDt = ShowResultData.wShiftDt;
             _oldShiftHandoverResult.wStatus = ShowResultData.wStatus;
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+                __isFirstLoad = true;
                 ShowResultData = new GetShiftHandoverResult();
                 GetShiftHandoverResult _shiftHandoverResult = ParamIn.bData as GetShiftHandoverResult;
                 _oldShiftHandoverResult = (GetShiftHandoverResult)RollsMary.Share.Utils.CloneObject(ParamIn.bData);
@@ -220,6 +222,9 @@ namespace CRM.Master.ViewModel {
                     ShowResultData.wShiftDt = _shiftHandoverResult.wShiftDt;
                     ShowResultData.wDepartment = _shiftHandoverResult.wDepartment;
                     Department = _shiftHandoverResult.wDepartment;
+                    if (DepartmentLst?.Count > 0 && Department != null) {
+                        SelectedDeparture = DepartmentLst.Where(obj => obj.Key == Department).FirstOrDefault();
+                    }
                     ShowResultData.wShiftRid = _shiftHandoverResult.wShiftRid;
                     ShowResultData.wCounterRid = _shiftHandoverResult.wCounterRid;
                     ShowResultData.wStatus = _shiftHandoverResult.wStatus;
@@ -247,12 +252,11 @@ namespace CRM.Master.ViewModel {
                 }
                 UcUpdatedbyVM.IsShow = false;
             }
-            if (DepartmentLst != null && DepartmentLst.Count > 0 && Department != null) {
-                SelectedDeparture = DepartmentLst.Where(obj => obj.Key == Department).FirstOrDefault();
-            }
+
             if (ServiceCounterLst != null && ServiceCounterLst.Count > 0 && ShowResultData.wCounterRid > 0) {
                 SelectedServiceCounter = ServiceCounterLst.Where(obj => obj.Key == ShowResultData.wCounterRid.ToString()).FirstOrDefault();
             }
+            __isFirstLoad = false;
             base.Preload();
         }
 
@@ -274,11 +278,16 @@ namespace CRM.Master.ViewModel {
         }
         private void LoadShift(string Dept) {
             List<Option> ShiftList = new List<Option>();
-            GetShiftPeriodByDepartmentRp _u = __repository.GetShiftPeriodByDepartment(new GetShiftPeriodByDepartmentRt { pwDepartment = Dept });
+            GetShiftPeriodByDepartmentRp _u = __repository.GetShiftPeriodByDepartment(new GetShiftPeriodByDepartmentRt { pwDepartment = Dept, bIp = LoginInfo.wCurrentIp });
             ShiftList.Add(new Option { Title = string.Empty, Key = " " });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
-                foreach (GetShiftPeriodByDepartmentResult result in _u.wLst)
-                    ShiftList.Add(new Option { Title = result.wName, Key = result.RowID.ToString() });
+                if (__isFirstLoad) {
+                    foreach (GetShiftPeriodByDepartmentResult result in _u.wLst)
+                        ShiftList.Add(new Option { Title = result.wName, Key = result.RowID.ToString() });
+                } else {
+                    foreach (GetShiftPeriodByDepartmentResult result in _u.wLst.Where(obj => obj.wStatus == 'A'))
+                        ShiftList.Add(new Option { Title = result.wName, Key = result.RowID.ToString() });
+                }
             }
             ShiftPeriod = ShiftList;
         }
@@ -375,6 +384,7 @@ namespace CRM.Master.ViewModel {
                      });
                 SetShiftHandoverDetailsRt rt = new SetShiftHandoverDetailsRt();
                 SetShiftHandoverDetailsRp rp = new SetShiftHandoverDetailsRp();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;

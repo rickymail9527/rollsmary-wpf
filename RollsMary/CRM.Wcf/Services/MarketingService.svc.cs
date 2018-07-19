@@ -1,9 +1,12 @@
-﻿using CRM.Data.Infos.Marketing;
+﻿using CRM.Data.Helpers;
+using CRM.Data.Infos.Marketing;
 using CRM.Data.RequestModels.Marketing;
 using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Marketing;
+using Newtonsoft.Json;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using System;
 using System.Linq;
 using System.ServiceModel;
@@ -425,6 +428,20 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+        public GetAdviceRefNoLstRp GetAdviceRefNoLst() {
+            GetAdviceRefNoLstRp _rp = new GetAdviceRefNoLstRp();
+            string _msg = String.Empty;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetAdviceRefNoLst(ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         #endregion
 
         #region 節目管理
@@ -605,6 +622,23 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+        public SetCorpEventImportRp SetCorpEventImport(SetCorpEventImportRt pRt) {
+            SetCorpEventImportRp _rp = new SetCorpEventImportRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.SetCorpEventImport(pRt, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         #endregion
 
         #region "送禮/特批"
@@ -698,6 +732,28 @@ namespace CRM.Wcf.Services {
                 _rp.wLst = null;
             }
             return _rp;
+        }
+
+        public GetRptGiftRp GetRptGift(GetRptGiftRt pRt) {
+            var response = new GetRptGiftRp();
+            try {
+                string msg;
+                var info = new MarketingInfo();
+                response.pData = info.GetRptGift(pRt, out msg);
+                response.msg = msg;
+            } catch (RequestException _re) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                if (string.IsNullOrWhiteSpace(_re.errorLog))
+                    _exParam += ",@ip=" + _re.errorLog;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "Marketingervice_GetRptTaskSheet", _re, _exParam);
+                response.msg = _re.Message;
+            } catch (Exception _ex) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "MarketingService_GetRptTaskSheet", _ex, _exParam);
+                response.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+                response.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+            }
+            return response;
         }
         #endregion
 
@@ -923,6 +979,26 @@ namespace CRM.Wcf.Services {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
+            return _rp;
+        }
+        #endregion
+
+        #region 活動代碼
+        public GetEventCodeListRp GetEventCodeList(GetEventCodeListRt pRt) {
+            GetEventCodeListRp _rp = new GetEventCodeListRp();
+            string _msg = String.Empty;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetEventCodeList(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
             return _rp;
         }
         #endregion

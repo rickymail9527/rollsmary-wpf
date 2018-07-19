@@ -1,12 +1,16 @@
-﻿using DataDynamics.ActiveReports.Document;
-using DataDynamics.ActiveReports.Export.Pdf;
+﻿using DataDynamics.ActiveReports.Export.Pdf;
 using GemBox.Spreadsheet;
+//using Ghostscript.NET;
+//using Ghostscript.NET.Rasterizer;
+using iTextSharp.text.pdf;
+using Microsoft.Office.Interop.Excel;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
@@ -100,6 +104,8 @@ namespace RollsMary.Data.Infos.Report {
         protected string pOperateRefNo = string.Empty;
         protected string pInstantCardCodeIn = "";
         protected string pSeason = string.Empty;
+        protected string pLocation = string.Empty;
+        protected string pIncludeDecimal = string.Empty;
         protected string pLocationGrp = string.Empty;
         protected string pForeignTourNo = string.Empty;
         protected string bUsrId = string.Empty;
@@ -129,7 +135,8 @@ namespace RollsMary.Data.Infos.Report {
 
         public BaseExcelReport() {
             //Get Update: http://www.gemboxsoftware.com/Spreadsheet/downloads/BugFixes.htm
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
             // __valCollect = valCollect;
             __currDirectory = System.AppDomain.CurrentDomain.BaseDirectory;
             __excel = new ExcelFile();
@@ -486,12 +493,159 @@ namespace RollsMary.Data.Infos.Report {
             MemoryStream ms = new MemoryStream();
             var saveOptions = new PdfSaveOptions();
             saveOptions.SelectionType = SelectionType.EntireFile;
+            excelFile.Save(ms, saveOptions);
+            return ms.ToArray();
+
+        }
+
+
+        protected byte[] ExportPDF_ExcelChart(ExcelFile excelFile, string pFolderName) {
+            string _fileName = __reportName ?? string.Empty + "Report.xlsx";
+            string _FolderPath = AppDomain.CurrentDomain.BaseDirectory + pFolderName + "\\";
+            string _time = DateTime.Now.ToString("yyyyMMddhhmmss");
+            excelFile.Save(_FolderPath + _time + _fileName);
+
+            string sourcexlsx = _FolderPath + _time + _fileName;
+            string targetpdf = (_FolderPath + _time + _fileName).Replace(".xlsx", ".pdf");
+
+            Microsoft.Office.Interop.Excel.Application appExcel;
+            appExcel = new Microsoft.Office.Interop.Excel.Application();
+            var xlsxDocument = appExcel.Workbooks.Open(sourcexlsx);
+            xlsxDocument.ExportAsFixedFormat(XlFixedFormatType.xlTypePDF, targetpdf);
+            xlsxDocument.Close();
+            appExcel.Quit();
+
+
+            byte[] bytes = File.ReadAllBytes(targetpdf);
+            File.Delete(sourcexlsx);
+            File.Delete(targetpdf);
+
+            return bytes;
+
+
+        }
+
+
+
+        protected byte[] ExportPDF(ExcelFile excelFile, byte[] watermarkPic) {
+            string _fileName = __reportName ?? string.Empty + "Report.xlsx";
+            MemoryStream ms = new MemoryStream();
+            var saveOptions = new PdfSaveOptions();
+            saveOptions.SelectionType = SelectionType.EntireFile;
+
 
             excelFile.Save(ms, saveOptions);
+
+
+            var img = iTextSharp.text.Image.GetInstance(watermarkPic);
+            img.SetAbsolutePosition(0, 500);
+            //img.SetAbsolutePosition((iTextSharp.text.PageSize.A4.Width - img.ScaledWidth) / 2, (iTextSharp.text.PageSize.A4.Height - img.ScaledHeight) / 2);
+
+            var img2 = iTextSharp.text.Image.GetInstance(watermarkPic);
+            img2.SetAbsolutePosition(0, 200);
+            //img2.SetAbsolutePosition((iTextSharp.text.PageSize.A4.Width - img2.ScaledWidth) / 2, (iTextSharp.text.PageSize.A4.Height - img2.ScaledHeight) / 2);
+
+            var img3 = iTextSharp.text.Image.GetInstance(watermarkPic);
+            img3.SetAbsolutePosition(0, -100);
+
+            //img3.SetAbsolutePosition((iTextSharp.text.PageSize.A4.Width - img3.ScaledWidth) / 2, (iTextSharp.text.PageSize.A4.Height - img3.ScaledHeight) / 3);
+
+
+            PdfContentByte waterMark;
+
+            byte[] bytes = ms.ToArray();
+
+            using (MemoryStream stream = new MemoryStream()) {
+                PdfReader reader = new PdfReader(bytes);
+                using (PdfStamper stamper = new PdfStamper(reader, stream)) {
+                    int pages = reader.NumberOfPages;
+                    for (int i = 1; i <= pages; i++) {
+                        waterMark = stamper.GetOverContent(i);
+                        waterMark.AddImage(img);
+                        waterMark.AddImage(img2);
+                        waterMark.AddImage(img3);
+                    }
+                }
+
+                ms = stream;
+            }
+
+
             return ms.ToArray();
         }
 
-        protected byte[] ExportPDF(Document _document) {
+
+        protected byte[] ExportImage(ExcelFile excelFile) {
+
+            string _fileName = __reportName ?? string.Empty + "Report.xlsx";
+
+            byte[] _rtn;
+            using (MemoryStream ms = new MemoryStream()) {
+                var saveOptions = new PdfSaveOptions();
+                saveOptions.SelectionType = SelectionType.EntireFile;
+                excelFile.Save(ms, saveOptions);
+
+
+                ms.Position = 0;
+
+                //GhostscriptRasterizer rasterizer = new GhostscriptRasterizer();
+
+
+                List<Image> Images = new List<Image>();
+
+                //// string dllFilePath = @"C:\Project\Rollsmary\rollsmary_Master\RollsMary\RollsMary.Core\bin\Debug\gsdll64.dll";
+
+                string dllFilePath = System.AppDomain.CurrentDomain.BaseDirectory + "\\Reference\\gsdll64.dll";
+
+                //rasterizer.Open(ms, new GhostscriptVersionInfo(dllFilePath), true);
+
+                //for (int pageNumber = 1; pageNumber <= rasterizer.PageCount; pageNumber++) {
+
+
+                //    Image img = rasterizer.GetPage(300, 300, pageNumber);
+
+                //    Images.Add(img);
+
+                //}
+
+                _rtn = MergeImg(Images);
+            }
+
+
+
+            return _rtn;
+        }
+
+        private byte[] MergeImg(List<Image> pImgLst) {
+
+            int ImageWidth = pImgLst[0].Width;
+            int ImageHeight = pImgLst[0].Height * pImgLst.Count;
+
+            Bitmap Finalimg = new Bitmap(ImageWidth, ImageHeight);
+            Graphics g = Graphics.FromImage(Finalimg);
+
+
+            int _PointY = 0;
+
+            foreach (var item in pImgLst) {
+                g.DrawImage(item, new System.Drawing.Point(0, _PointY));
+                _PointY = _PointY + item.Height;
+            }
+
+            g.Dispose();
+
+            MemoryStream ms = new MemoryStream();
+            Finalimg.Save(ms, ImageFormat.Jpeg);
+            Finalimg.Dispose();
+
+            return ms.ToArray();
+
+        }
+
+
+
+
+        protected byte[] ExportPDF(DataDynamics.ActiveReports.Document.Document _document) {
             System.IO.MemoryStream m_stream = new System.IO.MemoryStream();
             PdfExport pdf = new DataDynamics.ActiveReports.Export.Pdf.PdfExport();
             //pdf.Security.Encrypt = true;
@@ -511,7 +665,7 @@ namespace RollsMary.Data.Infos.Report {
         public byte[] EmptyPDFDocument {
             get {
                 if (_emptyPDFDocument == null) {
-                    _emptyPDFDocument = ExportPDF(new Document());
+                    _emptyPDFDocument = ExportPDF(new DataDynamics.ActiveReports.Document.Document());
                 }
                 return _emptyPDFDocument;
             }
@@ -554,7 +708,7 @@ namespace RollsMary.Data.Infos.Report {
             //move image back
             g.TranslateTransform(-(float)b.Width / 2, -(float)b.Height / 2);
             //draw passed in image onto graphics object
-            g.DrawImage(b, new Point(0, 0));
+            g.DrawImage(b, new System.Drawing.Point(0, 0));
             return returnBitmap;
         }
 

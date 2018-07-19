@@ -3,91 +3,244 @@ using CRM.Share.Service;
 using CRM.Share.ShareService;
 using RollsMary.Share;
 using RollsMary.Share.Global;
-using System;
+using RollsMary.Share.Helper;
+using RollsMary.Share.Models;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace CRM.Share.Global {
     public static class Common {
-        private static List<RouteModel> _mCRMRouteList;
-        public static List<RouteModel> mCRMRouteList {
-            get {
-                if (_mCRMRouteList == null) {
-                    _mCRMRouteList = new List<RouteModel>();
-                    IShareRepository _shareRepository = new ShareRepository();
-                    GetRoute_ShareRp _u = _shareRepository.GetRoute(new GetRoute_ShareRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = null });
-                    List<RouteModel> _convertList = new List<RouteModel>();
-                    if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
-                        if (_u.wLst != null)
-                            _u.wLst.ToList().ForEach(e => _convertList.Add(e.CastWithPropertyNames<RouteModel>()));
-                    } else {
-                        _convertList = null;
-                    }
-                    _mCRMRouteList = _convertList;
-                }
-                return _mCRMRouteList;
-            }
-            set { _mCRMRouteList = value; }
+        #region 航線
+        private static List<RouteModel> __routeLst;
+        public static void ClearRouteLst() {
+            __routeLst = null;
         }
 
-        private static GetAirportListForShareRp _airportList;
-        public static GetAirportListForShareRp AirportList {
-            get {
-                if (_airportList == null) {
-                    _airportList = new GetAirportListForShareRp();
-                    IShareRepository _shareRepository = new ShareRepository();
-                    GetAirportListForShareRp _u = _shareRepository.GetAirportList(new GetAirportListForShareRt());
-                    if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
-                        _airportList = _u;
-                    } else {
-                        _airportList = null;
-                    }
-                }
-                return _airportList;
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static List<RouteModel> GetRouteLst() {
+            if (__routeLst?.Any() != true) {
+                try {
+                    var _rt = new GetRoute_ShareRt {
+                        bPageSize = int.MaxValue,
+                        pwLangCd = LoginInfo.wUsrSysLang,
+                        pwStatus = null,
+                        pwVehicle = null,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+
+                    var _shareRepository = new ShareRepository();
+                    var _rp = _shareRepository.GetRoute(_rt);
+                    __routeLst = (_rp.msg == "OK" && _rp.wLst?.Length > 0) ? _rp.wLst.Select(item => item.CastWithPropertyNames<RouteModel>()).ToList() : null;
+                } catch { }
             }
-            set { _airportList = value; }
+            return __routeLst;
+        }
+        #endregion
+
+        #region 機場
+        private static List<GetAirportListForShareResult> __airportLst;
+        public static void ClearAirportLst() {
+            __airportLst = null;
         }
 
-        private static GetTicketCollectionPoint_ShareRp _ticketCollectionPointList;
-        public static GetTicketCollectionPoint_ShareRp TicketCollectionPointList {
-            get {
-                if (_ticketCollectionPointList == null) {
-                    _ticketCollectionPointList = new GetTicketCollectionPoint_ShareRp();
-                    IShareRepository _shareRepository = new ShareRepository();
-                    var _u = _shareRepository.GetTicketCollectionPoint(new GetTicketCollectionPoint_ShareRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, pwCode = String.Empty, pName = String.Empty, bPageNum = 1, bPageSize = int.MaxValue });
-                    if (_u.msg == "OK" && _u.wLst != null && _u.wLst.Count() > 0) {
-                        _ticketCollectionPointList = _u;
-                    } else {
-                        _ticketCollectionPointList = null;
-                    }
-                }
-                return _ticketCollectionPointList;
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static List<GetAirportListForShareResult> GetAirportLst() {
+            if (__airportLst?.Any() != true) {
+                try {
+                    var _shareRepository = new ShareRepository();
+                    var _rp = _shareRepository.GetAirportList(new GetAirportListForShareRt() { bIp = LoginInfo.wCurrentIp });
+                    __airportLst = (_rp.msg == "OK" && _rp.wLst?.Length > 0) ? _rp.wLst.ToList() : new List<GetAirportListForShareResult>();
+                } catch { }
             }
-            set { _ticketCollectionPointList = value; }
 
+            return __airportLst;
+        }
+        #endregion
+
+        #region 取票地點
+        private static List<GetTicketCollectionPointResult> __ticketCollectionPointLst;
+        // 清空緩存，重新Get db數據
+        public static void ClearTicketCollectionPointLst() {
+            __ticketCollectionPointLst = null;
         }
 
-        public static Dictionary<string, List<GetUsers_ByDeptResult>> allStaffList = new Dictionary<string, List<GetUsers_ByDeptResult>>();
-        public static List<GetUsers_ByDeptResult> GetUsers_ByDept(string sDept, string sStatus, string sLangCd) {
-            List<GetUsers_ByDeptResult> temp = new List<GetUsers_ByDeptResult>();
-            if (allStaffList.Any(x => x.Key == sDept)) {
-                foreach (var p in allStaffList) {
-                    if (p.Key == sDept) {
-                        return temp = p.Value;
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static List<GetTicketCollectionPointResult> GetTicketCollectionPointLst() {
+            if (__ticketCollectionPointLst?.Any() != true) {
+                try {
+                    var _rt = new GetTicketCollectionPoint_ShareRt() {
+                        pStatus = 'A',
+                        bLangCd = LoginInfo.wUsrSysLang,
+                        pwCode = string.Empty,
+                        pName = string.Empty,
+                        bPageNum = 1,
+                        bPageSize = int.MaxValue,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+
+                    var _shareRepository = new ShareRepository();
+                    var _rp = _shareRepository.GetTicketCollectionPoint(_rt);
+                    __ticketCollectionPointLst = (_rp.msg == "OK" && _rp.wLst?.Length > 0) ? _rp.wLst.ToList() : null;
+                } catch { }
+            }
+
+            return __ticketCollectionPointLst;
+        }
+        #endregion
+
+        #region 部門同事
+        private static Dictionary<string, List<GetUsers_ByDeptResult>> __deptStaffLst = new Dictionary<string, List<GetUsers_ByDeptResult>>();
+        // 清空緩存部門員工，重新Get db數據
+        public static void ClearDeptUsers() {
+            __deptStaffLst.Clear();
+        }
+
+        // 線程同步，防止同時多次同一部門Call WCF
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static List<GetUsers_ByDeptResult> GetUsers_ByDept(string pDeptCd, string pStatus, string pLangCd) {
+            pDeptCd = string.IsNullOrWhiteSpace(pDeptCd) ? string.Empty : pDeptCd;
+
+            if (!__deptStaffLst.Keys.Contains(pDeptCd)) {
+                var _shareRepository = new ShareRepository();
+                var _rp = _shareRepository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = pDeptCd, pStatus = pStatus, bLangCd = pLangCd, bIp = LoginInfo.wCurrentIp });
+                if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
+                    // 如果是返回所有部門同事，添加一條全部同事的記錄
+                    if (string.IsNullOrWhiteSpace(pDeptCd)) {
+                        __deptStaffLst.Remove(pDeptCd);
+                        __deptStaffLst.Add(pDeptCd, _rp.wLst.ToList());
+                    }
+
+                    // 當pDeptCd = NULL 時，返回所有部門同事，此處應分組
+                    foreach (var group in _rp.wLst.Foreach(item => item.wDept = item.wDept ?? string.Empty).GroupBy(item => item.wDept)) {
+                        // 刪除舊數據后再添加新數據
+                        __deptStaffLst.Remove(group.Key);
+                        __deptStaffLst.Add(group.Key, group.ToList());
                     }
                 }
+            }
+
+            return (__deptStaffLst.FirstOrDefault(item => item.Key == pDeptCd).Value ?? new List<GetUsers_ByDeptResult>()).Where(item => string.IsNullOrWhiteSpace(pStatus) || item.wStatus == pStatus).ToList();
+        }
+        #endregion
+
+        #region 酒店
+        private static ObservableCollection<Option> __hotelList;
+        public static void ClearHotelLst() {
+            __hotelList = null;
+        }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static ObservableCollection<Option> GetHotelLst(string wRegionCode = "ALL") {
+            ObservableCollection<Option> tmphotelList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            if (__hotelList?.Any() != true) {
+                __hotelList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+
+                var _rt = new GetHotel_ShareRt() {
+                    pStatus = 'A',
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bPageSize = int.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
+                };
+                var _repository = new ShareRepository();
+                var _rp = _repository.GetHotel(_rt);
+                if (_rp?.wLst?.Length > 0) {
+                    __hotelList.AddRange(_rp.wLst.Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode, wDescr = result.wRegionCode }));
+                }
+            }
+            if (wRegionCode != "ALL") {
+                tmphotelList.AddRange(__hotelList.Where(result => result.wDescr == wRegionCode));
             } else {
-                IShareRepository _shareRepository = new ShareRepository();
-                if (!string.IsNullOrEmpty(sDept)) {
-                    var rep = _shareRepository.GetUsers_ByDept(new GetUsers_ByDept_ShareRt { pDept = sDept, pStatus = sStatus, bLangCd = sLangCd });
-                    if (rep.msg.Equals("OK") && rep.wLst.Count() > 0) {
-                        temp = rep.wLst.ToList();
-                        allStaffList.Add(sDept, rep.wLst.ToList());
-                    }
-                }
+                tmphotelList = __hotelList;
             }
-            return temp;
+            return tmphotelList;
         }
 
+        #endregion
+
+        #region 供应商
+        private static GetTravelAgencyListForShareResult[] __travelAgencyList;
+        public static void ClearTravelAgencyList() {
+            __travelAgencyList = null;
+        }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static GetTravelAgencyListForShareResult[] GetTravelAgencyList() {
+            if (__travelAgencyList?.Any() != true) {
+                var _rt = new GetTravelAgencyList_ShareRt() {
+                    pStatus = 'A',
+                    bPageNum = 1,
+                    bPageSize = int.MaxValue,
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                var _repository = new ShareRepository();
+                var rp = _repository.GetTravelAgencyList(_rt);
+                __travelAgencyList = rp.wLst;
+            }
+            return __travelAgencyList;
+        }
+
+
+        public static ObservableCollection<Option> GetHotelTravelAgency() {
+            GetTravelAgencyList();
+            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _travelAgencyList.AddRange(__travelAgencyList.Where(result => result.wIsHotel == 'Y').Select(result => new Option { Title = result.wCode + "-" + result.wName, Key = result.wCode }));
+
+            return _travelAgencyList;
+        }
+
+        public static ObservableCollection<Option> GetShowTicketTravelAgency() {
+            GetTravelAgencyList();
+            var _travelAgencyList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = "0" } };
+            _travelAgencyList.AddRange(__travelAgencyList.Where(result => result.wIsShowTic == 'Y').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+
+            return _travelAgencyList;
+        }
+
+        #endregion
+
+        #region 获取所有的服務櫃台
+        private static GetServiceCounterResult[] __serviceCounterAllList;
+        public static void ClearServiceCounterAllList() {
+            __serviceCounterAllList = null;
+        }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static GetServiceCounterResult[] GetServiceCounterAllList() {
+            if (__serviceCounterAllList?.Any() != true) {
+                var _repository = new ShareRepository();
+                var _rp = _repository.GetServiceCounterAllList();
+                __serviceCounterAllList = _rp?.wLst;
+            }
+            return __serviceCounterAllList;
+        }
+        #endregion
+
+        #region 获取所有的活动代码
+
+        private static GetEventCodeListResult[] __eventCodeAllList;
+        public static void ClearEventCodeAllList() {
+            __eventCodeAllList = null;
+        }
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        public static GetEventCodeListResult[] GetEvenCodeAllList() {
+            if (__eventCodeAllList?.Any() != true) {
+                var _repository = new ShareRepository();
+                var _rt = new GetEventCodeList_ShareRt() {
+                    pStatus = null,
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+                var _rp = _repository.GetEventCodeList(_rt);
+                __eventCodeAllList = (_rp != null && _rp.msg == "OK" && _rp.wLst?.Length > 0) ? _rp.wLst : null;
+            }
+
+            return __eventCodeAllList;
+        }
+        #endregion
     }
 }

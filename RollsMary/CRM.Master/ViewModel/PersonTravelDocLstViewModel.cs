@@ -169,6 +169,7 @@ namespace CRM.Master.ViewModel {
                 SetPersonTravelDocRt rt = new SetPersonTravelDocRt();
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
+                rt.bIp = LoginInfo.wCurrentIp;
                 _repository.SetPersonTravelDoc(rt, ActionType.DELETE);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "PersonTravelDoc Delete", ex.Message));
@@ -259,7 +260,8 @@ namespace CRM.Master.ViewModel {
                     pStatus = string.IsNullOrWhiteSpace(__statusKey3) ? ' ' : __statusKey3.ToCharArray()[0],
                     pwLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = _UcPagerVM.PageNum,
-                    bPageSize = _UcPagerVM.PageSize
+                    bPageSize = _UcPagerVM.PageSize,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetPersonTravelDocRp _u = await _repository.GetPersonTravelDocAsync(_rt);
                 if (_u.msg == "OK") {
@@ -353,8 +355,10 @@ namespace CRM.Master.ViewModel {
                 pCName = null,
                 pRole = null,
                 pStatus = null,
-                pwIsCompanyAgentCode = false,
-                pLangCd = LoginInfo.wUsrSysLang
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
             };
 
             GetPersonRp personLst = _repository.GetPerson(temp);

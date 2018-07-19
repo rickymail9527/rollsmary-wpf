@@ -26,13 +26,21 @@
                 <converter:TeamTargetTypeToVisibilityConverter />
                 <converter:InverseBoolToVisibilityConverter />
             </converter:CRMConverterGroup>
+            <converter:CRMConverterGroup x:Key="BoolToVisibilityConverterKeyRatio">
+                <converter:TeamTargetTypeRatioToVisibilityConverter />
+                <converter:BoolToVisibilityConverter />
+            </converter:CRMConverterGroup>
         </DockPanel.Resources>
         <TextBlock
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{x:Static lang:Lang.typeTEAMTARGET_SETTING_Core}" />
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+        <local:SearchPanelView DataContext="{Binding SearchPanelVM}"  />
+            <Button x:Name="btnCopy" Content="{x:Static lang:Lang.txtCopyLastMth}" IsEnabled="{Binding IsCopyLastMthEnabled}" Command="{Binding CopyLastMthCommand}" Padding="5" Width="100" Margin="0,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Bottom"  />
+        </StackPanel>
 
-        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
+        
         <!--<TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.txtBPLAYSET_Remark}" Style="{StaticResource TextStyle_Data}"/>-->
         <AdornerDecorator>
             <b:ListViewEx
@@ -88,12 +96,28 @@
                                                 Text="{Binding wTarget, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                             <TextBlock Text="{x:Static lang:Lang.txt10K}" />
                                         </StackPanel>
-                                        <StackPanel Visibility="{Binding wType, Converter={StaticResource InverseBoolToVisibilityConverterKey}}">
+                                        <StackPanel Orientation="Horizontal" Visibility="{Binding wType, Converter={StaticResource InverseBoolToVisibilityConverterKey}}">
                                             <TextBox
                                                 Name="txtTarget"
                                                 PreviewTextInput="NumberValidationTextBox"
                                                 Style="{StaticResource TextBoxStyle_Text}"
                                                 Text="{Binding wTarget}" />
+                                            <TextBlock Text="%"  Visibility="{Binding wType, Converter={StaticResource BoolToVisibilityConverterKeyRatio}}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Width="50" Header="{x:Static lang:Lang.wPoint}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBox
+                                                Name="txtPoint"
+                                                PreviewTextInput="NumberValidationTextBox"
+                                                Style="{StaticResource TextBoxStyle_Text}"
+                                                Text="{Binding wPoint}" />
                                         </StackPanel>
                                     </StackPanel>
                                 </DataTemplate>

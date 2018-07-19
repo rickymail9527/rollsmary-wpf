@@ -8,100 +8,94 @@
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
-    <DockPanel>
-        <DockPanel.Resources>
-            <ResourceDictionary>
-                <ResourceDictionary.MergedDictionaries />
-                <uc:UcBusyCtrl x:Key="BusyCtrl" />
-                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-                <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
-                <convert:CRMMultiLookupConverter x:Key="CRMMultiLookupConverterKey" />
-                
-            </ResourceDictionary>
-        </DockPanel.Resources>
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        <convert:CRMBookingIsDisableStatusConverter x:Key="CRMBookingIsDisableStatusConverterKey" />
+        <convert:CRMMultiLookupConverter x:Key="CRMMultiLookupConverterKey" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+    </local:BaseCore.Resources>
 
-        <TextBlock
-            DockPanel.Dock="Top"
-            Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.typeAIRTICKETPASSENGERINFOLST_Core}" />
-        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
-        <StackPanel DockPanel.Dock="Bottom">
+    <AdornerDecorator>
+        <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+            <TextBlock
+                DockPanel.Dock="Top"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{x:Static lang:Lang.typeAIRTICKETPASSENGERINFOLST_Core}" />
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
             <uc:UcPagerView
                 x:Name="pvAirTicketPassengerInfo"
                 HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}" />
-        </StackPanel>
-
-        <AdornerDecorator>
-            <DockPanel>
-                <b:ListViewEx
-                    x:Name="lvAirTicketPassengerInfo"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Stretch"
-                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                    b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
-                    b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
-                    b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
-                    b:GridViewSort.PagerObj="{Binding ElementName=lvAirTicketPassengerInfo}"
-                    ContextMenu="{StaticResource Template_ContextMenu_All}"
-                    ItemsSource="{Binding AirTicketPassengerData}"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                    SelectionMode="Single"
-                    Tag="AirTicketPassengerInfo">
-                    <b:ListViewEx.View>
-                        <GridView>
-                            <GridViewColumn Header="">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button
-                                                Command="{Binding Path=DataContext.EditPassengerDetailCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                            <Button
-                                                Command="{Binding Path=DataContext.DeletePassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                IsEnabled="{Binding wPassengerBookingStatus, Converter={StaticResource CRMBookingIsDisableStatusConverterKey}}"
-                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  預訂編號  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtQueryBookingNo}" />
-                            <!--  扣數日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDebitDt}" />
-                            <!--  扣數戶口  -->
-                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtQueryAgentCode_Display}" />
-                            <!--  使用戶口  -->
-                            <GridViewColumn CellTemplate="{StaticResource Template_ReqAgentCodeIn}" Header="{x:Static lang:Lang.txtQueryReqAgentCode_Display}" />
-                            <!--  客戶名稱  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.txtQueryCName}" />
-                            <!--  名稱(英)  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wEName}" Header="{x:Static lang:Lang.txtQueryEName}" />
-                            <!--  英文名稱(拼音)  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wEnglishPinyin}" Header="{x:Static lang:Lang.txtQueryEnglishPinyin}" />
-                            <!--  旅行證件類型  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wIDType, Converter={StaticResource CRMMultiLookupConverterKey}, ConverterParameter='ID_TYPE'}" Header="{x:Static lang:Lang.txtQueryIDType}" />
-                            <!--  旅行證件號碼  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wIDNo}" Header="{x:Static lang:Lang.txtQueryIDNo}" />
-                            <!--  性別  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wGender}" Header="{x:Static lang:Lang.txtQueryGender}" />
-                            <!--  票編號  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wClientTicketNo}" Header="{x:Static lang:Lang.txtQueryClientTicketNo}" />
-                            <!--  預訂類型  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wFlightType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='AIR_TICKET_TYPE'}" Header="{x:Static lang:Lang.txtQueryFlightType}" />
-                            <!--  艙等  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wClassCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='AIR_CLASS'}" Header="{x:Static lang:Lang.txtQueryClassCd}" />
-                            <!--  航機  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wAirline, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='AIRLINES'}" Header="{x:Static lang:Lang.txtQueryAirline}" />
-                            <!--  航班  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDepartFlightNo}" Header="{x:Static lang:Lang.txtQueryDepartFlightNo}" />
-                            <!--  出發地  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wDepartureAirportAndCity}" Header="{x:Static lang:Lang.txtQueryDepartureAirport}" />
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryDepartureAirport}">
+                DataContext="{Binding UcPagerVM}"
+                DockPanel.Dock="Bottom" />
+            <b:ListViewEx
+                x:Name="lvAirTicketPassengerInfo"
+                b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
+                b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
+                b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
+                b:GridViewSort.PagerObj="{Binding ElementName=lvAirTicketPassengerInfo}"
+                ContextMenu="{StaticResource Template_ContextMenu_All}"
+                ItemsSource="{Binding AirTicketPassengerData, Mode=OneWay}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                SelectionMode="Single"
+                Tag="AirTicketPassengerInfo">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button
+                                            Command="{Binding Path=DataContext.EditPassengerDetailCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        <Button
+                                            Command="{Binding Path=DataContext.DeletePassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            IsEnabled="False"
+                                            Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--  預訂編號  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtQueryBookingNo}" />
+                        <!--  扣數日期  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wDebitDt, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtQueryDebitDt}" />
+                        <!--  扣數戶口  -->
+                        <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtQueryAgentCode_Display}" />
+                        <!--  扣數戶口名稱  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryAgentCodeByName}" />
+                        <!--  使用戶口  -->
+                        <GridViewColumn CellTemplate="{StaticResource Template_ReqAgentCodeIn}" Header="{x:Static lang:Lang.txtQueryReqAgentCode_Display}" />
+                        <!--  使用戶口名稱  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wReqAgentCodeByName}" Header="{x:Static lang:Lang.txtQueryReqAgentCodeByName}" />
+                        <!--  客戶名稱  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.txtQueryCName}" />
+                        <!--  名稱(英)  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wEName}" Header="{x:Static lang:Lang.txtQueryEName}" />
+                        <!--  英文名稱(拼音)  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wEnglishPinyin}" Header="{x:Static lang:Lang.txtQueryEnglishPinyin}" />
+                        <!--  旅行證件類型  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wIDType, Converter={StaticResource CRMMultiLookupConverterKey}, ConverterParameter='ID_TYPE'}" Header="{x:Static lang:Lang.txtQueryIDType}" />
+                        <!--  旅行證件號碼  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wIDNo}" Header="{x:Static lang:Lang.txtQueryIDNo}" />
+                        <!--  性別  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wGender}" Header="{x:Static lang:Lang.txtQueryGender}" />
+                        <!--  票編號  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wClientTicketNo}" Header="{x:Static lang:Lang.txtQueryClientTicketNo}" />
+                        <!--  預訂類型  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wFlightType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='AIR_TICKET_TYPE'}" Header="{x:Static lang:Lang.txtQueryFlightType}" />
+                        <!--  艙等  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wClassCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='AIR_CLASS'}" Header="{x:Static lang:Lang.txtQueryClassCd}" />
+                        <!--  航機  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wAirline, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='AIRLINES'}" Header="{x:Static lang:Lang.txtQueryAirline}" />
+                        <!--  航班  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wDepartFlightNo}" Header="{x:Static lang:Lang.txtQueryDepartFlightNo}" />
+                        <!--  出發地  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wDepartureAirportAndCity}" Header="{x:Static lang:Lang.txtQueryDepartureAirport}" />
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryDepartureAirport}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
@@ -114,9 +108,9 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>-->
-                            <!--  目的地  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wArrivalAirportAndCity}" Header="{x:Static lang:Lang.txtQueryArrivalAirport}" />
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryArrivalAirport}">
+                        <!--  目的地  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wArrivalAirportAndCity}" Header="{x:Static lang:Lang.txtQueryArrivalAirport}" />
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryArrivalAirport}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
@@ -129,13 +123,13 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>-->
-                            <!--  出發日期/時間  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryTakeOffDt}" />
-                            <!--  到達日期/時間  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wArrivalDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryArrivalDt}" />
-                            <!--  第一程出發地  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wFirstDepartureAirportAndCity}" Header="{x:Static lang:Lang.txtQueryFirstDepartureAirport}" />
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryFirstDepartureAirport}">
+                        <!--  出發日期/時間  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryTakeOffDt}" />
+                        <!--  到達日期/時間  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wArrivalDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryArrivalDt}" />
+                        <!--  第一程出發地  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wFirstDepartureAirportAndCity}" Header="{x:Static lang:Lang.txtQueryFirstDepartureAirport}" />
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryFirstDepartureAirport}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
@@ -148,13 +142,13 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>-->
-                            <!--  第一程出發日期/時間  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wFirstTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryFirstTakeOffDt}" />
-                            <!--  第一程出發航班  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wFirstDepartFlightNo}" Header="{x:Static lang:Lang.txtQueryFirstDepartFlightNo}" />
-                            <!--  最後一程目的地/回程出發地  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wLastAirportAndCity}" Header="{x:Static lang:Lang.txtQueryLastAirport}" />
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryLastAirport}">
+                        <!--  第一程出發日期/時間  -->
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wFirstTakeOffDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryFirstTakeOffDt}" />-->
+                        <!--  第一程出發航班  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wFirstDepartFlightNo}" Header="{x:Static lang:Lang.txtQueryFirstDepartFlightNo}" />
+                        <!--  最後一程目的地/回程出發地  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wLastAirportAndCity}" Header="{x:Static lang:Lang.txtQueryLastAirport}" />
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryLastAirport}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
@@ -167,62 +161,61 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>-->
-                            <!--  最後一程/回程出發日期/時間  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wLastDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryLastDt}" />
-                            <!--  最後一程/回程出發航班  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wLastFlightNo}" Header="{x:Static lang:Lang.txtQueryLastFlightNo}" />
-                            <!--  改票次數  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wChangeOrderCount}" Header="{x:Static lang:Lang.txtQueryChangeOrderCount}" />
-                            <!--  是否待飛  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.wIsWaiting}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wIsWaiting, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  單價  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryAmount}" />
-                            <!--  成本  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryCost}" />
-                            <!--  乘客編號  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wRefNoAndSeqNo}" Header="{x:Static lang:Lang.txtQueryPassengerRefNo}" />
-                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryPassengerRefNo}">
+                        <!--  最後一程/回程出發日期/時間  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wLastDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryLastDt}" />
+                        <!--  最後一程/回程出發航班  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wLastFlightNo}" Header="{x:Static lang:Lang.txtQueryLastFlightNo}" />
+                        <!--  改票次數  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wChangeOrderCount}" Header="{x:Static lang:Lang.txtQueryChangeOrderCount}" />
+                        <!--  是否待飛  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.wIsWaiting}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding wIsWaiting, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--  單價  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryAmount}" />
+                        <!--  成本  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.txtQueryCost}" />
+                        <!--  乘客編號  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wRefNoAndSeqNo}" Header="{x:Static lang:Lang.txtQueryRefNoAndSeqNo}" />
+                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtQueryPassengerRefNo}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock
                                             Width="160"
                                             Style="{StaticResource TextStyle_Data}"
                                             TextWrapping="Wrap">
-                            -->
-                            <!--  Don't break into multiple lines, there are spaces between Text  -->
-                            <!--
+                        -->
+                        <!--  Don't break into multiple lines, there are spaces between Text  -->
+                        <!--
                                             <Run Text="{Binding wRefNo}" /><Run Text="-" /><Run Text="{Binding wSeqNo, StringFormat={}{0:D3}}" />
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>-->
-                            <!--  公司戶口  -->
-                            <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsCompAcc}">
-                                <GridViewColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <CheckBox IsChecked="{Binding wIsCompAcc, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
-                                    </DataTemplate>
-                                </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
-                            <!--  狀態  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PASSENGER_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
-                            <!--  經手人  -->
-                            <GridViewColumn
-                                b:GridViewSort.PropertyName="wUpdByName"
-                                DisplayMemberBinding="{Binding wUpdByName}"
-                                Header="{x:Static lang:Lang.txtQueryUpdByName}" />
-                            <!--  經手日期  -->
-                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
-                        </GridView>
-                    </b:ListViewEx.View>
-                </b:ListViewEx>
-            </DockPanel>
-        </AdornerDecorator>
-    </DockPanel>
+                        <!--  公司戶口  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsCompAcc}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding wIsCompAcc, Converter={convert:BoolYNConverter}}" IsEnabled="False" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <!--  狀態  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wPassengerBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PASSENGER_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
+                        <!--  經手人  -->
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wUpdByName"
+                            DisplayMemberBinding="{Binding wUpdByName}"
+                            Header="{x:Static lang:Lang.txtQueryUpdByName}" />
+                        <!--  經手日期  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </DockPanel>
+    </AdornerDecorator>
 </local:BaseCore>

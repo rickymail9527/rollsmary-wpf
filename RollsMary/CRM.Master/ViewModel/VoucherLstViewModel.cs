@@ -101,7 +101,8 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadVoucherData();
+            //LoadVoucherData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
 
@@ -123,7 +124,6 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadVoucherData();
             base.Run_ResetCommand();
         }
         #endregion
@@ -138,6 +138,7 @@ namespace CRM.Master.ViewModel {
 
         public override void Run_SearchCommand() {
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadVoucherData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -151,8 +152,7 @@ namespace CRM.Master.ViewModel {
             //CreatePage(typeof(VoucherDtlView).Module.Name, typeof(VoucherDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
             CreatePopup(typeof(VoucherDtlView), "", _param, true, _param.bActionType);
 
-            LoadVoucherData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         #endregion
@@ -189,6 +189,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetVoucherRt rt = new SetVoucherRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetVoucher(rt, ActionType.DELETE);
@@ -343,7 +344,8 @@ namespace CRM.Master.ViewModel {
                     bLangCd = LoginInfo.wUsrSysLang,
                     pFromVoucherRefNo = null,
                     pToVoucherRefNo = null,
-                    pSort = SortedCustomQueryColumn
+                    pSort = SortedCustomQueryColumn,
+                    bIp = LoginInfo.wCurrentIp
                 });
 
                 if (_u.msg == "OK") {
@@ -425,7 +427,8 @@ namespace CRM.Master.ViewModel {
                     bLangCd = LoginInfo.wUsrSysLang,
                     pFromVoucherRefNo = null,
                     pToVoucherRefNo = null,
-                    pSort = SortedCustomQueryColumn
+                    pSort = SortedCustomQueryColumn,
+                    bIp = LoginInfo.wCurrentIp
                 });
 
                 if (_u.msg == "OK") {
@@ -454,7 +457,8 @@ namespace CRM.Master.ViewModel {
                     @pDefaultHotelCode = "",
                     @pName = "",
                     @pStatus = ' ',
-                    bPageSize = 999
+                    bPageSize = 999,
+                    bIp = LoginInfo.wCurrentIp
                 });
                 list.Add(new Option { Title = string.Empty, Key = "0" });
                 if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
@@ -540,9 +544,7 @@ namespace CRM.Master.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                __UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -708,7 +710,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadVoucherData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadVoucherData();
+                    }
+
                     break;
             }
         }

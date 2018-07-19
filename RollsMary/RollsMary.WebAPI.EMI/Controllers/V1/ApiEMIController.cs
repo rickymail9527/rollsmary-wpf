@@ -1,20 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Web.Http;
-using RollsMary.WebAPI.EMI.Models;
-
-using RollsMary.Data.Infos.WebApi;
-using RollsMary.Data.DataContext.WebApiContext;
-using RollsMary.Data.RequestModels.WebApi;
 using Newtonsoft.Json;
 using System.Linq;
 using System.Xml.Linq;
 using AcsFabric.Data.Helper;
+using RollsMary.WebAPI.EMI.Models;
+using RollsMary.WebAPI.EMI.Service;
+using RollsMary.WebAPI.EMI.DataContext;
 
 namespace RollsMary.WebAPIEMI.Controllers.V1 {
 
     public class ApiEMIController : ApiController {
-        WebApiInfo _webApiInfo = new WebApiInfo();
+        EmiWebApiInfo _webApiInfo = new EmiWebApiInfo();
         private string __errMsg = string.Empty;
         //private int? __errNo = 0;
 
@@ -113,7 +111,7 @@ namespace RollsMary.WebAPIEMI.Controllers.V1 {
                         _isValid = false;
                     } else {
                         _rtn.wMsgNo = _errCode ?? 0;
-                        _rtn.wAcsId = _result.RowID;
+                        _rtn.wAcsId = _result.RowID.GetValueOrDefault();
                         _rtn.wSuccess = true;                       
                         _rtn.wMsg = "";
                     }

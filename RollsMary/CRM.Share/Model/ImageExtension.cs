@@ -16,13 +16,16 @@ namespace CRM.Share.Model {
 
         public string wType { get; set; }
 
-        public ImageExtension(long RowID, long wRefRID, BitmapImage image, string wDocExt, Byte[] wFileData, string wDocName) {
+        public long wTmpRID { get; set; }
+
+        public ImageExtension(long RowID, long wRefRID, BitmapImage image, string wDocExt, Byte[] wFileData, string wDocName, long wTmpRID = 0) {
             this.RowID = RowID;
             this.wRefRID = wRefRID;
             this.Image = image;
             this.wDocExt = wDocExt;
             this.wFileData = wFileData;
             this.wDocName = wDocName;
+            this.wTmpRID = wTmpRID;
         }
     }
 }

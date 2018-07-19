@@ -1,0 +1,428 @@
+﻿<UserControl
+    x:Class="RollsMary.VIP.View.Birthday.CalendarView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:sdk="clr-namespace:RollsMary.Share.CRM.Controls;assembly=RollsMary.Share"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.VIP.View.Birthday"
+    mc:Ignorable="d"
+    d:DesignWidth="1920">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <convert:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <convert:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+            <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+            <BindingProxy x:Key="ExpandProxy" Value="{x:True}" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <AdornerDecorator>
+        <DockPanel>
+            <StackPanel
+                DockPanel.Dock="Top"
+                Height="50"
+                Orientation="Horizontal"
+                Background="{StaticResource Faded_LightBlue_FFB6C7DA}"
+                Visibility="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=OneWay, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                <ToggleButton IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Style="{StaticResource DropDownToggleButtonStyle}">
+                    <Path Style="{StaticResource DropdownPathStyle}" />
+                </ToggleButton>
+                <TextBlock
+                    FontSize="16"
+                    FontWeight="Bold"
+                    VerticalAlignment="Center"
+                    Foreground="{StaticResource Faded_Black_FF3A3F4B}">
+                    <Run Text="{Binding Year}" />
+                    <Run Text="{x:Static lang:Lang.txtYear}" />
+                    <Run Text="{Binding Month}" />
+                    <Run Text="{x:Static lang:Lang.txtMonth}" />
+                    <Run Text="{Binding SelectedRegion.Title}" />
+                </TextBlock>
+            </StackPanel>
+            <!--  收起時不顯示BusyCtrl  -->
+            <Grid b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" Visibility="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Grid.Style>
+                    <Style TargetType="{x:Type Grid}">
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsBusy}" Value="True" />
+                                    <Condition Binding="{Binding Source={StaticResource ExpandProxy}, Path=Value}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="b:AdornerBehaviour.ShowAdorner" Value="True" />
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="7*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="2*" />
+                </Grid.ColumnDefinitions>
+                <DockPanel
+                    LastChildFill="False"
+                    VerticalAlignment="Top"
+                    Height="50"
+                    Panel.ZIndex="1">
+                    <ToggleButton IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Style="{StaticResource DropDownToggleButtonStyle}">
+                        <Path Style="{StaticResource DropdownPathStyle}" />
+                    </ToggleButton>
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{Binding SelectedRegion.Title}" />
+                </DockPanel>
+                <sdk:Calendar SelectedDate="{Binding SelectedDate, Mode=OneWayToSource}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="ItemsChanged">
+                            <ei:CallMethodAction MethodName="Calendar_ItemsChanged" TargetObject="{Binding}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <sdk:Calendar.Style>
+                        <Style TargetType="{x:Type sdk:Calendar}">
+                            <Setter Property="CalendarDayStyle">
+                                <Setter.Value>
+                                    <Style TargetType="{x:Type ListBoxItem}">
+                                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                        <Setter Property="BorderBrush" Value="{StaticResource Faded_Gray_FF8F8F8F}" />
+                                        <Setter Property="BorderThickness" Value="0,0,0,1" />
+                                        <Setter Property="Foreground" Value="#FF475F77" />
+                                        <Setter Property="Height" Value="87" />
+                                        <Setter Property="Padding" Value="10" />
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                    <Border
+                                                        Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        Padding="{TemplateBinding Padding}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                                                <i:Interaction.Behaviors>
+                                                                    <ei:ConditionBehavior>
+                                                                        <ei:ConditionalExpression>
+                                                                            <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsSelected}" Operator="Equal" RightOperand="{x:True}" />
+                                                                        </ei:ConditionalExpression>
+                                                                    </ei:ConditionBehavior>
+                                                                </i:Interaction.Behaviors>
+                                                                <i:CallMethodAction MethodName="ShowBirthdayDaily" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}">
+                                                                    <i:CallMethodAction.Parameter>
+                                                                        <i:ParameterCollection>
+                                                                            <i:Parameter Key="Birthday" Value="{Binding Date}" />
+                                                                            <i:Parameter Key="TargetType" Value="{x:Type local:BirthdayDailyLstView}" />
+                                                                            <i:Parameter Key="Parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=5}}" />
+                                                                        </i:ParameterCollection>
+                                                                    </i:CallMethodAction.Parameter>
+                                                                </i:CallMethodAction>
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                        <DockPanel>
+                                                            <TextBlock DockPanel.Dock="Top">
+                                                                <TextBlock
+                                                                    x:Name="CalendarDayText"
+                                                                    Width="22"
+                                                                    Height="22"
+                                                                    Padding="0,2"
+                                                                    FontSize="14"
+                                                                    FontWeight="Bold"
+                                                                    TextAlignment="Center"
+                                                                    HorizontalAlignment="Center"
+                                                                    VerticalAlignment="Center"
+                                                                    Text="{Binding Date.Day, Mode=OneTime}" />
+                                                                <TextBlock
+                                                                    FontSize="10"
+                                                                    Padding="5,0"
+                                                                    VerticalAlignment="Center"
+                                                                    Text="{Binding ChineseDate, Mode=OneTime}" />
+                                                            </TextBlock>
+                                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" DataContext="{Binding Schedule, Mode=OneWay}">
+                                                                <Label Background="{StaticResource Faded_Blue_FF347BCC}" Content="{x:Static lang:Lang.txtBirthdayCountTitle}" Tag="{Binding TotalCount, Mode=OneWay}">
+                                                                    <Label.Style>
+                                                                        <Style TargetType="{x:Type Label}" BasedOn="{StaticResource CounterLabelStyle}">
+                                                                            <Style.Triggers>
+                                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                                    <Setter Property="ToolTip">
+                                                                                        <Setter.Value>
+                                                                                            <Label
+                                                                                                FontSize="14"
+                                                                                                Background="White"
+                                                                                                BorderBrush="{StaticResource Faded_Blue_FF347BCC}"
+                                                                                                VerticalContentAlignment="Center"
+                                                                                                HorizontalContentAlignment="Center"
+                                                                                                Style="{StaticResource PopupLabelStyle}">
+                                                                                                <TextBlock>
+                                                                                                    <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{Binding GiftTitle_002, Mode=OneWay}" />
+                                                                                                    <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text=":" />
+                                                                                                    <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{Binding TotalCount_002, Mode=OneWay}" />
+                                                                                                    <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
+                                                                                                    <LineBreak />
+                                                                                                    <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{Binding GiftTitle_003, Mode=OneWay}" />
+                                                                                                    <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text=":" />
+                                                                                                    <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{Binding TotalCount_003, Mode=OneWay}" />
+                                                                                                    <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
+                                                                                                    <LineBreak />
+                                                                                                    <Run Foreground="{Binding GiftColor_001, Mode=OneWay}" Text="{Binding GiftTitle_001, Mode=OneWay}" />
+                                                                                                    <Run Foreground="{Binding GiftColor_001, Mode=OneWay}" Text=":" />
+                                                                                                    <Run Foreground="{Binding GiftColor_001, Mode=OneWay}" Text="{Binding TotalCount_001, Mode=OneWay}" />
+                                                                                                    <Run Foreground="{Binding GiftColor_001, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
+                                                                                                </TextBlock>
+                                                                                            </Label>
+                                                                                        </Setter.Value>
+                                                                                    </Setter>
+                                                                                </Trigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Label.Style>
+                                                                </Label>
+                                                                <Label Background="{StaticResource Faded_Orange_FFF5A623}" Content="{x:Static lang:Lang.txtPresentCountTitle}" Tag="{Binding ApprovedCount, Mode=OneWay}">
+                                                                    <Label.Style>
+                                                                        <Style TargetType="{x:Type Label}" BasedOn="{StaticResource CounterLabelStyle}">
+                                                                            <Style.Triggers>
+                                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                                    <Setter Property="ToolTip">
+                                                                                        <Setter.Value>
+                                                                                            <Label
+                                                                                                FontSize="14"
+                                                                                                Background="White"
+                                                                                                BorderBrush="{StaticResource Faded_Blue_FF347BCC}"
+                                                                                                VerticalContentAlignment="Center"
+                                                                                                HorizontalContentAlignment="Center"
+                                                                                                Style="{StaticResource PopupLabelStyle}">
+                                                                                                <TextBlock>
+                                                                                                    <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{Binding GiftTitle_002, Mode=OneWay}" />
+                                                                                                    <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text=":" />
+                                                                                                    <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{Binding ApprovedCount_002, Mode=OneWay}" />
+                                                                                                    <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
+                                                                                                    <LineBreak />
+                                                                                                    <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{Binding GiftTitle_003, Mode=OneWay}" />
+                                                                                                    <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text=":" />
+                                                                                                    <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{Binding ApprovedCount_003, Mode=OneWay}" />
+                                                                                                    <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
+                                                                                                </TextBlock>
+                                                                                            </Label>
+                                                                                        </Setter.Value>
+                                                                                    </Setter>
+                                                                                </Trigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Label.Style>
+                                                                </Label>
+                                                                <Label Background="{StaticResource Faded_Gray_FF8F8F8F}" Content="{x:Static lang:Lang.txtUnPresentCountTitle}" Tag="{Binding UnSendCount, Mode=OneWay}">
+                                                                    <Label.Style>
+                                                                        <Style TargetType="{x:Type Label}" BasedOn="{StaticResource CounterLabelStyle}">
+                                                                            <Style.Triggers>
+                                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                                    <Setter Property="ToolTip">
+                                                                                        <Setter.Value>
+                                                                                            <Label
+                                                                                                FontSize="14"
+                                                                                                Background="White"
+                                                                                                BorderBrush="{StaticResource Faded_Blue_FF347BCC}"
+                                                                                                Foreground="{StaticResource Faded_Blue_FF347BCC}"
+                                                                                                VerticalContentAlignment="Center"
+                                                                                                HorizontalContentAlignment="Center"
+                                                                                                Style="{StaticResource PopupLabelStyle}">
+                                                                                                <TextBlock>
+                                                                                                    <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{Binding GiftTitle_002, Mode=OneWay}" />
+                                                                                                    <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text=":" />
+                                                                                                    <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{Binding UnSendCount_002, Mode=OneWay}" />
+                                                                                                    <Run Foreground="{Binding GiftColor_002, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
+                                                                                                    <LineBreak />
+                                                                                                    <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{Binding GiftTitle_003, Mode=OneWay}" />
+                                                                                                    <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text=":" />
+                                                                                                    <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{Binding UnSendCount_003, Mode=OneWay}" />
+                                                                                                    <Run Foreground="{Binding GiftColor_003, Mode=OneWay}" Text="{x:Static lang:Lang.txtPerson}" />
+                                                                                                </TextBlock>
+                                                                                            </Label>
+                                                                                        </Setter.Value>
+                                                                                    </Setter>
+                                                                                </Trigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Label.Style>
+                                                                </Label>
+                                                            </StackPanel>
+                                                        </DockPanel>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <DataTrigger Binding="{Binding IsToday}" Value="True">
+                                                            <Setter TargetName="CalendarDayText" Property="Background">
+                                                                <Setter.Value>
+                                                                    <VisualBrush>
+                                                                        <VisualBrush.Visual>
+                                                                            <Ellipse Width="22" Height="22" Fill="#FF17B4A9" />
+                                                                        </VisualBrush.Visual>
+                                                                    </VisualBrush>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Setter TargetName="CalendarDayText" Property="Foreground" Value="White" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsInactive}" Value="True">
+                                                            <Setter Property="Opacity" Value="0.5" />
+                                                        </DataTrigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter Property="Background" Value="#FFB6C7DA" />
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </sdk:Calendar.Style>
+                </sdk:Calendar>
+                <DockPanel Grid.Column="2" Background="{StaticResource Faded_LightBlue_FFEFF9FF}">
+                    <DockPanel DockPanel.Dock="Top" Height="50" Background="{StaticResource Faded_LightBlue_FFB6C7DA}">
+                        <ToggleButton IsChecked="{Binding Source={StaticResource ExpandProxy}, Path=Value, Mode=TwoWay}" Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}" Style="{StaticResource DropDownToggleButtonStyle}">
+                            <Path Style="{StaticResource DropdownPathStyle}" />
+                        </ToggleButton>
+                        <TextBlock
+                            FontSize="16"
+                            FontWeight="Bold"
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource Faded_Black_FF3A3F4B}">
+                            <Run Text="{Binding Year}" />
+                            <Run Text="{x:Static lang:Lang.txtYear}" />
+                            <Run Text="{Binding Month}" />
+                            <Run Text="{x:Static lang:Lang.txtMonth}" />
+                        </TextBlock>
+                        <ComboBox
+                            DockPanel.Dock="Right"
+                            Width="150"
+                            Height="35"
+                            Margin="0,0,10,0"
+                            Background="White"
+                            HorizontalAlignment="Right"
+                            DisplayMemberPath="Title"
+                            SelectedItem="{Binding SelectedRegion, Mode=TwoWay}"
+                            ItemsSource="{Binding RegionLst, Mode=OneWay}">
+                            <ComboBox.Resources>
+                                <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+                                    <Style.Resources>
+                                        <Style TargetType="{x:Type ToggleButton}">
+                                            <Setter Property="Background" Value="Transparent" />
+                                            <Setter Property="BorderBrush" Value="#FF347BCC" />
+                                            <Setter Property="BorderThickness" Value="0" />
+                                            <Setter Property="RenderTransformOrigin" Value=".5,.5" />
+                                            <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                                        <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                                                            <DockPanel>
+                                                                <Path
+                                                                    x:Name="PART_DropDown"
+                                                                    DockPanel.Dock="Right"
+                                                                    Margin="2"
+                                                                    Fill="#FF347BCC"
+                                                                    Style="{StaticResource FilterPathStyle}" />
+                                                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                                            </DockPanel>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </Style.Resources>
+                                </Style>
+                            </ComboBox.Resources>
+                        </ComboBox>
+                    </DockPanel>
+                    <UniformGrid
+                        Columns="1"
+                        Margin="50,0,60,0"
+                        TextBlock.FontSize="18"
+                        TextBlock.Foreground="{StaticResource Faded_Blue_FF347BCC}">
+                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
+                            <TextBlock DockPanel.Dock="Right" Width="50" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding TotalCount, Mode=OneWay}" />
+                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtGiftTotalCountOfMonth}" />
+                        </DockPanel>
+                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
+                            <TextBlock DockPanel.Dock="Right" Width="50" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding ApprovedCount, Mode=OneWay}" />
+                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtGiftApprovedCountOfMonth}" />
+                        </DockPanel>
+                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
+                            <TextBlock DockPanel.Dock="Right" Width="50" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding UnSendCount}" />
+                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtGiftUnSendCountOfMonth}" />
+                        </DockPanel>
+                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
+                            <TextBlock DockPanel.Dock="Right" Width="50" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding TotalBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
+                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtTotalBudgetAmtOfMonth}" />
+                        </DockPanel>
+                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
+                            <TextBlock
+                                DockPanel.Dock="Right"
+                                Width="50"
+                                Text="&#xF70F;"
+                                TextAlignment="Center"
+                                FontSize="22"
+                                Foreground="{StaticResource Faded_Red_FFD0021B}"
+                                FontFamily="{IconFontFamily}">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding UnApprovedCount}" Value="0">
+                                                <Setter Property="Visibility" Value="Hidden" />
+                                            </DataTrigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="ToolTip">
+                                                    <Setter.Value>
+                                                        <Label
+                                                            FontSize="14"
+                                                            Background="White"
+                                                            BorderBrush="{StaticResource Faded_Red_FFD0021B}"
+                                                            Foreground="{StaticResource Faded_Red_FFD0021B}"
+                                                            VerticalContentAlignment="Center"
+                                                            HorizontalContentAlignment="Center"
+                                                            Style="{StaticResource PopupLabelStyle}">
+                                                            <TextBlock>
+                                                                <TextBlock.Text>
+                                                                    <MultiBinding StringFormat="{}{0} {1}{2}">
+                                                                        <Binding Path="UnApprovedCount" Mode="OneWay" />
+                                                                        <Binding Source="{x:Static lang:Lang.txtUnitTitle}" Mode="OneWay" />
+                                                                        <Binding Source="{x:Static lang:Lang.txtNotApprove}" Mode="OneWay" />
+                                                                    </MultiBinding>
+                                                                </TextBlock.Text>
+                                                            </TextBlock>
+                                                        </Label>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding ApprovedBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
+                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtApprovedBudgetAmtOfMonth}" />
+                        </DockPanel>
+                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
+                            <TextBlock DockPanel.Dock="Right" Width="50" />
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding BalanceBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
+                            <TextBlock Text="{x:Static lang:Lang.txtBalanceBudgetAmtOfMonth}" />
+                        </DockPanel>
+                    </UniformGrid>
+                </DockPanel>
+            </Grid>
+        </DockPanel>
+    </AdornerDecorator>
+</UserControl>

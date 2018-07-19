@@ -1,5 +1,6 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
+using RollsMary.Share.Global;
 using RollsMary.Share.Models;
 using System;
 using System.Collections;
@@ -14,7 +15,7 @@ namespace CRM.Master.Provider {
         public ExpenseTypeRegionSuggestionProvider() {
             _repository = new MasterRepository();
             ObservableCollection<GetExpenseType_MasterResult> ExpenseTypeResultData = new ObservableCollection<GetExpenseType_MasterResult>();
-            GetExpenseTypeRp _u = _repository.GetExpenseType(new GetExpenseTypeRt { bPageSize = int.MaxValue, pwExpenseCategory = "", pwCode = "", pwName = "", pwStatus = ' ' });
+            GetExpenseTypeRp _u = _repository.GetExpenseType(new GetExpenseTypeRt { bPageSize = int.MaxValue, pwExpenseCategory = "", pwCode = "", pwName = "", pwStatus = ' ', bIp = LoginInfo.wCurrentIp });
             if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
                 ExpenseTypeResultData = new ObservableCollection<GetExpenseType_MasterResult>(_u.wLst);
                 ObservableCollection<Option> expenseTypeLst = new ObservableCollection<Option>();

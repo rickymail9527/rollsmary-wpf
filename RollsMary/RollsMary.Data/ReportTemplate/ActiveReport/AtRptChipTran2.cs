@@ -1,7 +1,7 @@
-using System;
-using System.Collections.Generic;
 using DataDynamics.ActiveReports.Document;
 using RollsMary.Data.DataContext.ReportContext;
+using System;
+using System.Collections.Generic;
 
 namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// <summary>
@@ -22,8 +22,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.PageSettings.Margins = new Margins((float)0.05, (float)0.05, (float)0.05, (float)0.05);
         }
 
-        public void SetParam(List<GetRptChipTranDtlResult> _SubDatalst, Dictionary<string, string> _langDict)
-        {
+        public void SetParam(List<GetRptChipTranDtlResult> _SubDatalst, Dictionary<string, string> _langDict) {
             __SubDataList = _SubDatalst;
             __langDict = _langDict;
             //subReport1.Report = new AtRptChipTran2_Sub();
@@ -52,8 +51,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             hWithdraw.Text = __langDict["txtWithdraw"];
             hBalance.Text = __langDict["txtBalance"];
             hCustomer.Text = __langDict["txtCustomer"];
-            hUpdBy.Text = __langDict["txtUpdBy"];
-            hRemark.Text = __langDict["txtRemark"];
+           // hUpdBy.Text = __langDict["txtUpdBy"];
+            //hRemark.Text = __langDict["txtRemark"]; -- R#42805 OP#15760, ´æ´a?”µ±íPDFÒÆ×ß‚äÔ]™Ú  (Branch: GZ-LittleTasks) 20180119
         }
 
         private void detail_Format(object sender, EventArgs e) {

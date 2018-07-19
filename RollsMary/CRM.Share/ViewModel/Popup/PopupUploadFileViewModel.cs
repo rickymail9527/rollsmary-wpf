@@ -1,6 +1,7 @@
 ﻿using CRM.Share.Service;
 using CRM.Share.ShareService;
 using GalaSoft.MvvmLight.Command;
+using GalaSoft.MvvmLight.Messaging;
 using Microsoft.Win32;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -152,6 +153,15 @@ namespace CRM.Share.ViewModel.Popup {
         public override void Preload() {
             var file = ParamIn as UploadFileModel;
 
+            if (file != null) {
+                if (file.wRefTable == "eContactTran") {
+                    FunctionCd = ViewModelCode.CONTACTPOPUPUPLOADFILE;
+                } else if (file.wRefTable == "eBooking") {
+                    FunctionCd = ViewModelCode.BOOKINGPOPUPUPLOADFILE;
+                }
+                base.Set_ViewModel();
+                Messenger.Default.Send(new ReinitializeCommandStateMessage());
+            }
             UcAgentVM.wAgentCodeIn = file.wRefRID; // ??
             wFilePath = file.wFile;
             wDesc = file.wDesc;
@@ -269,7 +279,8 @@ namespace CRM.Share.ViewModel.Popup {
                     bActionType = PageActionType == ActionType.INSERT ? 'I' : PageActionType == ActionType.EDIT && !isNewFile ? 'U' : 'D',
                     pDocumentModel = agentDocLst,
                     pByteFile = wByteFile,
-                    bMainCompNo = LoginInfo.wCompMainNo
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bIp = LoginInfo.wCurrentIp
                 };
 
                 var _rp = await Task.Factory.StartNew(() => __repository.SetDocument(rt));
@@ -278,7 +289,8 @@ namespace CRM.Share.ViewModel.Popup {
                         bActionType = 'I',
                         pDocumentModel = agentDocLst,
                         pByteFile = wByteFile,
-                        bMainCompNo = LoginInfo.wCompMainNo
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
                     };
                     _rp = await Task.Factory.StartNew(() => __repository.SetDocument(rt));
                 }

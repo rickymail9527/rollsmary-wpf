@@ -157,6 +157,11 @@ namespace CRM.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/SetPointsTradingHistory")]
         SetPointsTradingHistoryRp SetPointsTradingHistory(SetPointsTradingHistoryRt pRt, ActionType type);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRptPointsTrading")]
+        GetRptPointsTradingRp GetRptPointsTrading(GetRptPointsTradingRt pRt);
+
         #endregion
 
         #region Process List

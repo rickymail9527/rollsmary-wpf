@@ -214,15 +214,16 @@ namespace RollsMary.Data.Infos.Report {
                         foreach (GetRptEasyBetRollingSumByCageResult item in _slst.OrderBy(x => x.wCageCName)) {
 
                             _ws.Cells["A" + _StartRow].Value = item.wCageCName;
-                            _ws.Cells["B" + _StartRow].Value = FormatAmount(item.wCashRoll);
-                            _ws.Cells["C" + _StartRow].Value = FormatAmount(item.wCapitalRoll);
-                            _ws.Cells["D" + _StartRow].Value = FormatAmount(item.wMIRoll);
-                            _ws.Cells["E" + _StartRow].Value = FormatAmount(item.wMCashRoll);
-                            _ws.Cells["F" + _StartRow].Value = FormatAmount(item.wIOURoll);
-                            _ws.Cells["G" + _StartRow].Value = FormatAmount(item.wCIOURoll);
-                            _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wRollSum);
+                            _ws.Cells["B" + _StartRow].Value = item.wCurrCode;
+                            _ws.Cells["C" + _StartRow].Value = FormatAmount(item.wCashRoll);
+                            _ws.Cells["D" + _StartRow].Value = FormatAmount(item.wCapitalRoll);
+                            _ws.Cells["E" + _StartRow].Value = FormatAmount(item.wMIRoll);
+                            _ws.Cells["F" + _StartRow].Value = FormatAmount(item.wMCashRoll);
+                            _ws.Cells["G" + _StartRow].Value = FormatAmount(item.wIOURoll);
+                            _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wCIOURoll);
+                            _ws.Cells["I" + _StartRow].Value = FormatAmount(item.wRollSum);
 
-                            SetRowStyle(_ws, _StartRow, false, 7);
+                            SetRowStyle(_ws, _StartRow, false, 8);
 
                             _StartRow++;
 
@@ -230,20 +231,21 @@ namespace RollsMary.Data.Infos.Report {
                                 FormatAmount(item.wIOURollBE) != 0 || FormatAmount(item.wMIRollBE) != 0) {
 
                                 _ws.Cells["A" + _StartRow].Value = item.wCageCName + "BE";
-                                _ws.Cells["B" + _StartRow].Value = FormatAmount(item.wCashRollBE);
-                                _ws.Cells["C" + _StartRow].Value = FormatAmount(item.wCapitalRollBE);
-                                _ws.Cells["D" + _StartRow].Value = FormatAmount(item.wMIRollBE);
-                                _ws.Cells["E" + _StartRow].Value = FormatAmount(item.wMCashRollBE);
-                                _ws.Cells["F" + _StartRow].Value = FormatAmount(item.wIOURollBE);
-                                _ws.Cells["G" + _StartRow].Value = FormatAmount(item.wCIOURollBE);
-                                _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wRollSumBE);
+                                _ws.Cells["B" + _StartRow].Value = item.wCurrCode;
+                                _ws.Cells["C" + _StartRow].Value = FormatAmount(item.wCashRollBE);
+                                _ws.Cells["D" + _StartRow].Value = FormatAmount(item.wCapitalRollBE);
+                                _ws.Cells["E" + _StartRow].Value = FormatAmount(item.wMIRollBE);
+                                _ws.Cells["F" + _StartRow].Value = FormatAmount(item.wMCashRollBE);
+                                _ws.Cells["G" + _StartRow].Value = FormatAmount(item.wIOURollBE);
+                                _ws.Cells["H" + _StartRow].Value = FormatAmount(item.wCIOURollBE);
+                                _ws.Cells["I" + _StartRow].Value = FormatAmount(item.wRollSumBE);
 
                                 _StartRow++;
                             }
 
                         }
 
-                        SetRowStyle(_ws, _StartRow - 1, true, 7);
+                        SetRowStyle(_ws, _StartRow - 1, true, 8);
                     }
                 }
 

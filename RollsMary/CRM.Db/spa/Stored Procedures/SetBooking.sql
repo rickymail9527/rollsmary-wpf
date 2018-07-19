@@ -1,190 +1,301 @@
 ﻿CREATE PROCEDURE [spa].[SetBooking]
-    (
-      @pXML XML ,
-      @pActionType CHAR(1) , -- I/U/D    
-      @pMainCompNo INT ,
-      @pNonceToken VARCHAR(64) ,
-      @pReturnResultSet CHAR(1) = 'N' ,
-      @pBookingRid BIGINT OUTPUT ,
-      @pErrCode INT = 0 OUTPUT ,
-      @pErrMsg NVARCHAR(200) = '' OUTPUT
-    )
+(
+    @pXML XML ,
+    @pActionType CHAR(1) , -- I/U/D    
+    @pMainCompNo INT ,
+    @pNonceToken VARCHAR(64) ,
+    @pReturnResultSet CHAR(1) = 'N' ,
+    @pBookingRid BIGINT OUTPUT ,
+    @pErrCode INT = 0 OUTPUT ,
+    @pErrMsg NVARCHAR(200) = '' OUTPUT
+)
 AS
     BEGIN    
         SET NOCOUNT ON;
 
-		-- dbml		
-		--SELECT
-		--	RowID,
-		--	wBookingType, 
-		--	wRefNo, 
-		--	[GUID], 
-		--	wReqCounterRid, 
-		--	wDebitCounterRid, 
-		--	wReqAgentCodeIn, 
-		--	wDebitAgentCodeIn, 
-		--	wReqCustomerRid, 
-		--	wDebitCustomerRid, 
-		--	wReqDepartment, 
-		--	wReqUserRid, 
-		--	wAsstBooker, 
-		--	wAssBookerTel, 
-		--	wApprovalAgentCodeIn, 
-		--	wDebitDt, 
-		--	wExpDt, 
-		--	wCancelDebitDt, 
-		--	wCancelReasonCd, 
-		--	wCancelBy, 
-		--	wCancelDt, 
-		--	wCrtDt, 
-		--	wCrtBy, 
-		--	wUpdDt, 
-		--	wUpdBy, 
-		--	wTravePkgRid, 
-		--	wEventCodeRid, 
-		--	wAsstBookerEmail, 
-		--	wDeptFollwedCd, 
-		--	wStaffFollwedRid, 
-		--	wStaffTelephone, 
-		--	wOwnerAuthTelephone, 
-		--	wOtherReason, 
-		--	wDepositAmt, 
-		--	wGiftReasonCd, 
-		--	wUseTravelPkg, 
-		--	wDepositDebitDt,
-		--  wBookingStatus = CAST('' AS VARCHAR(10)),
-		--	CAST('' as UNIQUEIDENTIFIER) AS wGUID, 
-		--	CAST('' as NVARCHAR(20)) AS wAgentCode
-		--FROM dbo.eBooking
-		--RETURN
+        ---- dbml		
+        --SELECT
+        --	RowID,
+        --	wBookingType, 
+        --	wRefNo, 
+        --	[GUID], 
+        --	wReqCounterRid, 
+        --	wDebitCounterRid, 
+        --	wReqAgentCodeIn, 
+        --	wDebitAgentCodeIn, 
+        --	wReqCustomerRid, 
+        --	wDebitCustomerRid, 
+        --	wReqDepartment, 
+        --	wReqUserRid, 
+        --	wAsstBooker, 
+        --	wAssBookerTel, 
+        --	wApprovalAgentCodeIn, 
+        --	wDebitDt, 
+        --	wExpDt, 
+        --	wCancelDebitDt, 
+        --	wCancelReasonCd, 
+        --	wCancelBy, 
+        --	wCancelDt, 
+        --	wCrtDt, 
+        --	wCrtBy, 
+        --	wUpdDt, 
+        --	wUpdBy, 
+        --	wTravePkgRid, 
+        --	wEventCodeRid, 
+        --	wAsstBookerEmail, 
+        --	wDeptFollwedCd, 
+        --	wStaffFollwedRid, 
+        --	wStaffTelephone, 
+        --	wOwnerAuthTelephone, 
+        --	wOtherReason, 
+        --	wDepositAmt, 
+        --	wGiftReasonCd, 
+        --	wUseTravelPkg, 
+        --	wDepositDebitDt,
+        --  wBookingStatus = CAST('' AS VARCHAR(10)),
+        --	CAST('' as UNIQUEIDENTIFIER) AS wGUID, 
+        --	CAST('' as NVARCHAR(20)) AS wAgentCode,
+        --    wCoordinator,
+        --    wIsUser,
+        --    wUser
+        --FROM dbo.eBooking
+        --RETURN
        
         DECLARE @sThisTableName VARCHAR(50) = 'eBooking' ,-- For RowID    
-            @sBeginTranCount INT = 0 ,
-            @sRecCount INT = 0 ,
-            @sRuningIndex INT = 1 ,
-            @sRowID BIGINT = 0 ,
-			@sBookingHotelRid BIGINT, --由於按金插入數據的時候拿不到 hotel 的資料，所以此處需要用此參數傳值到 setBooking
-            @vNow DATETIME2 = dbo.fnUTC8Now() ,
-            @sAnyDepositChange INT = 0 ,
-            @vMthEndYearMth VARCHAR(6) ,
-            @vDateUsingCRM DATETIME2 ,
-            @sDocHandle INT;
+                @sBeginTranCount INT = 0 ,
+                @sRecCount INT = 0 ,
+                @sRuningIndex INT = 1 ,
+                @sRowID BIGINT = 0 ,
+                @sBookingHotelRid BIGINT, --由於按金插入數據的時候拿不到 hotel 的資料，所以此處需要用此參數傳值到 setBooking
+                @vNow DATETIME2 = dbo.fnUTC8Now() ,
+                @sAnyDepositChange INT = 0 ,
+                @vMthEndYearMth VARCHAR(6) ,
+                @vDateUsingCRM DATETIME2 ,
+                @sDocHandle INT;
         
-        DECLARE @bookingType VARCHAR(30), @refNo VARCHAR(30), @changHotelRefNo VARCHAR(30);
-             
-        SET @sBeginTranCount = @@trancount;    
+        DECLARE @bookingType VARCHAR(30),
+                @refNo VARCHAR(30),
+                @changHotelRefNo VARCHAR(30);
 
-		SET @sBookingHotelRid = @pBookingRid;
-           
-        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;    
-         
+        SET @sBeginTranCount = @@trancount;
+        SET @sBookingHotelRid = @pBookingRid;
+
+        EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
 
         SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
-                *
+            *
         INTO    #sDataSet_SetBooking
         FROM    OPENXML (@sDocHandle, 'DataSet/SetBookingResult', 1)    
-		WITH (    
-			RowID BIGINT ,        
-			wBookingType  VARCHAR(30) ,    
-			wRefNo  VARCHAR(30) ,    
-			[GUID] UNIQUEIDENTIFIER,           
-			wReqCounterRid BIGINT ,    
-			wDebitCounterRid BIGINT ,    
-			wReqAgentCodeIn VARCHAR(14),    
-			wDebitAgentCodeIn VARCHAR(14),    
-			wReqCustomerRid BIGINT,    
-			wDebitCustomerRid BIGINT,    
-			wReqDepartment VARCHAR(30),    
-			wReqUserRid BIGINT,    
-			wAsstBooker NVARCHAR(50),    
-			wAssBookerTel VARCHAR(100),    
-			wApprovalAgentCodeIn VARCHAR(14),    
-			wDebitDt DATETIME2,    
-			wExpDt DATETIME2,    
-			wCancelDebitDt DATETIME2,    
-			wCancelReasonCd VARCHAR(30),   
-			wOtherReason NVARCHAR(200), 
-			wCancelBy BIGINT,    
-			wCancelDt DATETIME2(7),
-			wCrtBy BIGINT,    
-			wCrtDt DATETIME2(7),  
-			wUpdBy BIGINT,    
-			wUpdDt DATETIME2(7),  
-			wTravePkgRid BIGINT,
-			wEventCodeRid BIGINT,
-			wAsstBookerEmail NVARCHAR(50),
-			wDeptFollwedCd VARCHAR(30),
-			wStaffFollwedRid BIGINT,
-			wStaffTelephone VARCHAR(100),
-			wOwnerAuthTelephone VARCHAR(100),
-			wDepositAmt NUMERIC(18, 4),
-			wGiftReasonCd VARCHAR(30),
-			wUseTravelPkg CHAR(1),
-			wDepositDebitDt DATETIME2(7),
-			wBookingStatus VARCHAR(10)
-		);  
-    
-		--- Booking Required Field Validation Start
-        DECLARE @errorMsg VARCHAR(MAX);
-        IF @pActionType IN ( 'I', 'U' )
-            BEGIN				 
-                SELECT  @errorMsg = CASE WHEN eb.wReqCounterRid <= 0 THEN 'Requested Counter is Missing'
-                                         WHEN eb.wDebitCounterRid <= 0 THEN 'Debit Counter is Missing'
-                                         WHEN RTRIM(ISNULL(eb.wReqAgentCodeIn, '')) = '' THEN 'Account Requested  is Missing'
-                                         WHEN RTRIM(ISNULL(eb.wDebitAgentCodeIn, '')) = '' THEN 'Debit Account is Missing'
-                                         WHEN RTRIM(ISNULL(eb.wReqDepartment, '')) = '' THEN 'Department Requested is Missing'
-                                    END
-                FROM    #sDataSet_SetBooking eb
-            END
-        IF @errorMsg <> ''
-            THROW 50001, @errorMsg, 1;		
-		--- Booking Required Field Validation end
+        WITH (    
+            RowID BIGINT ,        
+            wBookingType  VARCHAR(30) ,    
+            wRefNo  VARCHAR(30) ,    
+            [GUID] UNIQUEIDENTIFIER,           
+            wReqCounterRid BIGINT ,    
+            wDebitCounterRid BIGINT ,    
+            wReqAgentCodeIn VARCHAR(14),    
+            wDebitAgentCodeIn VARCHAR(14),    
+            wReqCustomerRid BIGINT,    
+            wDebitCustomerRid BIGINT,    
+            wReqDepartment VARCHAR(30),    
+            wReqUserRid BIGINT,    
+            wAsstBooker NVARCHAR(50),    
+            wAssBookerTel VARCHAR(100),    
+            wApprovalAgentCodeIn VARCHAR(14),    
+            wDebitDt DATETIME2,    
+            wExpDt DATETIME2,    
+            wCancelDebitDt DATETIME2,    
+            wCancelReasonCd VARCHAR(30),   
+            wOtherReason NVARCHAR(200), 
+            wCancelBy BIGINT,    
+            wCancelDt DATETIME2(7),
+            wCrtBy BIGINT,    
+            wCrtDt DATETIME2(7),  
+            wUpdBy BIGINT,    
+            wUpdDt DATETIME2(7),  
+            wTravePkgRid BIGINT,
+            wEventCodeRid BIGINT,
+            wAsstBookerEmail NVARCHAR(50),
+            wDeptFollwedCd VARCHAR(30),
+            wStaffFollwedRid BIGINT,
+            wStaffTelephone VARCHAR(100),
+            wOwnerAuthTelephone VARCHAR(100),
+            wDepositAmt NUMERIC(18, 4),
+            wGiftReasonCd VARCHAR(30),
+            wUseTravelPkg CHAR(1),
+            wDepositDebitDt DATETIME2(7),
+            wBookingStatus VARCHAR(10),
+            wCoordinator NVARCHAR(50),
+            wIsUser CHAR(1),
+            wUser NVARCHAR(50)
+        );  
+        
+        --------------------------------------------------------------------------Checking-----------------------------------------------------------------------------
+        DECLARE @sErrorMsg NVARCHAR(MAX);
+        IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType NOT IN ('I', 'U', 'D')
+            SET @sErrorMsg = N'非法操作！';
+
+        IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType IN ( 'I', 'U' )
+        BEGIN
+            SELECT @sErrorMsg = CASE WHEN ISNULL(eb.wReqCounterRid, 0) <= 0   THEN N'要求櫃台不能為空。'
+                                     WHEN ISNULL(eb.wDebitCounterRid, 0) <= 0 THEN N'扣數櫃台不能為空。'
+                                     WHEN NULLIF(eb.wReqAgentCodeIn, '') IS NULL   THEN N'使用戶口不能為空。'
+                                     WHEN NULLIF(eb.wDebitAgentCodeIn, '') IS NULL THEN N'扣數戶口不能為空。'
+                                     WHEN NULLIF(eb.wReqDepartment, '') IS NULL    THEN N'要不部門不能為空。'
+                                END
+            FROM #sDataSet_SetBooking eb
+        END
+        
+        -- 酒店（非房间）预订、更改入住日期、餐厅，没有按金，此时按金日期可以为空，其他预订，不可以为空
+        IF NULLIF(@sErrorMsg, '') IS NULL
+        BEGIN
+            SELECT @sErrorMsg = N'「按金日期」不能為空或者「0001-01-01」！'
+            FROM #sDataSet_SetBooking
+            WHERE wBookingType NOT IN ('CHANGEHOTEL', 'HOTEL', 'RESTAURANT') AND (wDepositDebitDt IS NULL OR CAST(wDepositDebitDt AS DATE) = '0001-01-01')
+        END;
+        
+        IF NULLIF(@sErrorMsg, '') IS NOT NULL
+            THROW 50001, @sErrorMsg, 1;
+
+        -- 非P狀態下，部份字段不能Update，此處修正XML偉過來的參數
+        IF @pActionType IN ('U', 'D')
+        BEGIN
+            DECLARE @sCount INT,
+                    @sBookingRid BIGINT,
+                    @sBookingType VARCHAR(30),
+                    @sBookingStatus VARCHAR(10);
+            SELECT @sCount = COUNT(1) FROM #sDataSet_SetBooking;
+
+            WHILE @sCount > 0
+            BEGIN
+                SELECT @sBookingRid = RowID, @sBookingType = wBookingType FROM #sDataSet_SetBooking WHERE wRowNum = @sCount;
+                IF ISNULL(@sBookingRid, 0) > 0 AND NULLIF(@sBookingType, '') IS NOT NULL
+                BEGIN
+                    IF @sBookingType = 'ADDITIONALEXPENSES'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eAdditionalExpense WHERE wBookingRefRid = @sBookingRid;
+
+                    IF @sBookingType = 'AIRTICKET'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingAirTicket WHERE wBookingRid = @sBookingRid;
+
+                    -- 更改入住日期永遠都是C狀態 
+                    IF @sBookingType = 'CHANGEHOTEL'
+                        SET @sBookingStatus = 'C';
+
+                    IF @sBookingType = 'CHK_IN_SVC'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingCheckInService WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'FERRY'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingFerry WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'HELI'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingHeli WHERE wBookingRid = @sBookingRid;
+
+                    -- 酒店沒有射數，先不理會
+                    --IF @sBookingType = 'HOTEL'
+                        --SELECT @sBookingStatus = wBookingStatus FROM dbo.eAdditionalExpense WHERE wBookingRefRid = @sBookingRid;
+
+                    IF @sBookingType = 'LEADING_SERVICE'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingLeading WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'PickUp_SERVICE'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingPickUpService WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'PP'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingPrivatePlane WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'RESTAURANT'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingRestaurant WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'ROOM'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingRoom WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'SHOWTICKET'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingShow WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'TOUR'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingTourGuide WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'TRAVEL_PACKAGE'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingTravelPackage WHERE wBookingRid = @sBookingRid;
+
+                    IF @sBookingType = 'Visa'
+                        SELECT @sBookingStatus = wBookingStatus FROM dbo.eBookingVisa WHERE wBookingRid = @sBookingRid;
+
+                    IF NULLIF(@sBookingStatus, '') IS NOT NULL AND @sBookingStatus NOT IN ('P')
+                    BEGIN
+                        UPDATE sb
+                        SET sb.wReqAgentCodeIn = eb.wReqAgentCodeIn,
+                            sb.wDebitAgentCodeIn = eb.wDebitAgentCodeIn
+                        FROM #sDataSet_SetBooking AS sb
+                        INNER JOIN dbo.eBooking AS eb ON eb.RowID = sb.RowID
+                        WHERE @sBookingRid = eb.RowID
+                    END;
+                END;
+
+                SET @sCount = @sCount - 1;
+            END;
+        END;
+        
+        -- 刪除操作，扣數日期、按金日期、取消扣數日期用加db的
+        IF @pActionType IN ('D')
+        BEGIN
+            UPDATE sb
+            SET sb.wDebitDt = eb.wDebitDt,
+                sb.wDepositDebitDt = eb.wDepositDebitDt,
+                sb.wCancelDebitDt = eb.wCancelDebitDt
+            FROM #sDataSet_SetBooking AS sb
+            INNER JOIN dbo.eBooking AS eb ON eb.RowID = sb.RowID
+            WHERE @sBookingRid = eb.RowID
+        END;
+        --------------------------------------------------------------------------Checking-----------------------------------------------------------------------------		
+        
+        --- Booking Required Field Validation end
         SELECT TOP 1 @bookingType = wBookingType, @changHotelRefNo = wRefNo FROM #sDataSet_SetBooking ;
 
-		-- Validations for Private Plane Booking
-		--IF @bookingType = 'PP'  
-		--BEGIN
-		--	SELECT @errorMsg =
-		--	CASE WHEN eb.wReqCounterRid <> tmp.wReqCounterRid THEN 'Can not be updated requested sevice counter when booking status code is ' + EBPP.wBookingStatus
-		--	 WHEN eb.wDebitCounterRid <> tmp.wDebitCounterRid THEN 'Can not be updated debit sevice counter  when booking status code is ' + EBPP.wBookingStatus    
-		--	 --WHEN eb.wReqAgentCodeIn <> tmp.wReqAgentCodeIn THEN 'Can not be updated account requested when booking status code is ' + EBPP.wBookingStatus
-		--	 --WHEN eb.wDebitAgentCodeIn <> tmp.wDebitAgentCodeIn THEN 'Can not be updated debit account requested  when booking status code is '+ EBPP.wBookingStatus
-		--	 --WHEN eb.wReqCustomerRid <> tmp.wReqCustomerRid THEN 'Can not be updated requested cutomer when booking status code is '+ EBPP.wBookingStatus
-		--	 --WHEN eb.wDebitCustomerRid <> tmp.wDebitCustomerRid THEN 'Can not be updated debit cutomer when booking status code is '+ EBPP.wBookingStatus
-		--	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wReqDepartment <> tmp.wReqDepartment THEN 'Can not be updated requested department when booking status code is '+ EBPP.wBookingStatus
-		--	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL') AND eb.wReqUserRid <> tmp.wReqUserRid THEN 'Can not be updated requested user when booking status code is '+ EBPP.wBookingStatus
-		--	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wAsstBooker <> tmp.wAsstBooker THEN 'Can not be updated asst booker when booking status code is '+ EBPP.wBookingStatus
-		--	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wAssBookerTel <> tmp.wAssBookerTel THEN 'Can not be updated asst booker phone when booking status code is '+ EBPP.wBookingStatus
-		--	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wApprovalAgentCodeIn <> tmp.wApprovalAgentCodeIn THEN 'Can not be updated owner when booking status code is '+ EBPP.wBookingStatus
-		--	 WHEN eb.wDebitDt <> tmp.wDebitDt THEN 'Can not be updated debit date  when booking status code is '+ EBPP.wBookingStatus
-		--	 WHEN eb.wExpDt <> tmp.wExpDt  THEN 'Can not be updated Exp date when booking status code is '+ EBPP.wBookingStatus					
-		--	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wAsstBookerEmail <> ISNULL(tmp.wAsstBookerEmail,'') THEN 'Can not be updated asst email when booking status code is '+ EBPP.wBookingStatus
-		--	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wDeptFollwedCd <> ISNULL(tmp.wDeptFollwedCd,'') THEN 'Can not be updated staff followed department when booking status code is '+ EBPP.wBookingStatus
-		--	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wStaffFollwedRid <> ISNULL(tmp.wStaffFollwedRid,-1) THEN 'Can not be updated staff followed  when booking status code is '+ EBPP.wBookingStatus
-		--	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wStaffTelephone <> ISNULL(tmp.wStaffTelephone,'') THEN 'Can not be updated staff phone when booking status code is '+ EBPP.wBookingStatus
-		--	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wOwnerAuthTelephone <> ISNULL(tmp.wOwnerAuthTelephone,'') THEN 'Can not be updated owner phone when booking status code is '+ EBPP.wBookingStatus
-		--	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C','RF') AND eb.wDepositAmt <> ISNULL(tmp.wDepositAmt,0)
-		--		  THEN 'Can not be updated deposit amount when booking status code is '+ EBPP.wBookingStatus
-		--	END
-		--	FROM dbo.eBooking AS eb    
-		--	INNER JOIN #sDataSet_SetBooking tmp ON eb.RowID = tmp.RowID
-		--	INNER JOIN (SELECT * FROM dbo.eBookingPrivatePlane WHERE wBookingRid=@pBookingRid
-		--	AND wBookingStatus IN ('C','CO','DL','CL','RF','UQ')
-		--	) EBPP ON EBPP.wBookingRid=eb.RowID
-		--	WHERE eb.RowID = tmp.RowID;
+        -- Validations for Private Plane Booking
+        --IF @bookingType = 'PP'  
+        --BEGIN
+        --	SELECT @sErrorMsg =
+        --	CASE WHEN eb.wReqCounterRid <> tmp.wReqCounterRid THEN 'Can not be updated requested sevice counter when booking status code is ' + EBPP.wBookingStatus
+        --	 WHEN eb.wDebitCounterRid <> tmp.wDebitCounterRid THEN 'Can not be updated debit sevice counter  when booking status code is ' + EBPP.wBookingStatus    
+        --	 --WHEN eb.wReqAgentCodeIn <> tmp.wReqAgentCodeIn THEN 'Can not be updated account requested when booking status code is ' + EBPP.wBookingStatus
+        --	 --WHEN eb.wDebitAgentCodeIn <> tmp.wDebitAgentCodeIn THEN 'Can not be updated debit account requested  when booking status code is '+ EBPP.wBookingStatus
+        --	 --WHEN eb.wReqCustomerRid <> tmp.wReqCustomerRid THEN 'Can not be updated requested cutomer when booking status code is '+ EBPP.wBookingStatus
+        --	 --WHEN eb.wDebitCustomerRid <> tmp.wDebitCustomerRid THEN 'Can not be updated debit cutomer when booking status code is '+ EBPP.wBookingStatus
+        --	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wReqDepartment <> tmp.wReqDepartment THEN 'Can not be updated requested department when booking status code is '+ EBPP.wBookingStatus
+        --	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL') AND eb.wReqUserRid <> tmp.wReqUserRid THEN 'Can not be updated requested user when booking status code is '+ EBPP.wBookingStatus
+        --	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wAsstBooker <> tmp.wAsstBooker THEN 'Can not be updated asst booker when booking status code is '+ EBPP.wBookingStatus
+        --	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wAssBookerTel <> tmp.wAssBookerTel THEN 'Can not be updated asst booker phone when booking status code is '+ EBPP.wBookingStatus
+        --	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wApprovalAgentCodeIn <> tmp.wApprovalAgentCodeIn THEN 'Can not be updated owner when booking status code is '+ EBPP.wBookingStatus
+        --	 WHEN eb.wDebitDt <> tmp.wDebitDt THEN 'Can not be updated debit date  when booking status code is '+ EBPP.wBookingStatus
+        --	 WHEN eb.wExpDt <> tmp.wExpDt  THEN 'Can not be updated Exp date when booking status code is '+ EBPP.wBookingStatus					
+        --	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wAsstBookerEmail <> ISNULL(tmp.wAsstBookerEmail,'') THEN 'Can not be updated asst email when booking status code is '+ EBPP.wBookingStatus
+        --	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wDeptFollwedCd <> ISNULL(tmp.wDeptFollwedCd,'') THEN 'Can not be updated staff followed department when booking status code is '+ EBPP.wBookingStatus
+        --	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wStaffFollwedRid <> ISNULL(tmp.wStaffFollwedRid,-1) THEN 'Can not be updated staff followed  when booking status code is '+ EBPP.wBookingStatus
+        --	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wStaffTelephone <> ISNULL(tmp.wStaffTelephone,'') THEN 'Can not be updated staff phone when booking status code is '+ EBPP.wBookingStatus
+        --	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C') AND eb.wOwnerAuthTelephone <> ISNULL(tmp.wOwnerAuthTelephone,'') THEN 'Can not be updated owner phone when booking status code is '+ EBPP.wBookingStatus
+        --	 WHEN EBPP.wBookingStatus IN ('DL','UQ','CL','C','RF') AND eb.wDepositAmt <> ISNULL(tmp.wDepositAmt,0)
+        --		  THEN 'Can not be updated deposit amount when booking status code is '+ EBPP.wBookingStatus
+        --	END
+        --	FROM dbo.eBooking AS eb    
+        --	INNER JOIN #sDataSet_SetBooking tmp ON eb.RowID = tmp.RowID
+        --	INNER JOIN (SELECT * FROM dbo.eBookingPrivatePlane WHERE wBookingRid=@pBookingRid
+        --	AND wBookingStatus IN ('C','CO','DL','CL','RF','UQ')
+        --	) EBPP ON EBPP.wBookingRid=eb.RowID
+        --	WHERE eb.RowID = tmp.RowID;
 
-		--	IF @errorMsg <> '' THROW 50001, @errorMsg, 1;	
+        --	IF @sErrorMsg <> '' THROW 50001, @sErrorMsg, 1;	
 
-		--END
+        --END
 
-		--better don't put everything within try, for example    
-		--getting mSysTable value    
-		--getting currency, period, mCompany ...  
+        --better don't put everything within try, for example    
+        --getting mSysTable value    
+        --getting currency, period, mCompany ...  
         
         --------------------------------------------------------
         -- wDepositAmt
         --------------------------------------------------------
-        SELECT  @vMthEndYearMth = MAX(wYearMth) FROM RollsMary.dbo.eSettleTran (NOLOCK);	
+        SELECT  @vMthEndYearMth = MAX(wYearMth) FROM RollsMary.dbo.eSettleTran (NOLOCK) WHERE wSettleLineGrp = '';	
         SET @vDateUsingCRM = ( SELECT TOP 1
                                         wValue
                                FROM     RollsMary.dbo.mSysTable
@@ -194,19 +305,19 @@ AS
         
         IF @pActionType = 'I'
             BEGIN
-			-- 新增時有按金, 當 wBookingType = 'CHANGEHOTEL' 的時候，如果已經有按金輸入，則需要執行扣減按金的操作
+            -- 新增時有按金, 當 wBookingType = 'CHANGEHOTEL' 的時候，如果已經有按金輸入，則需要執行扣減按金的操作
                 SELECT  @sAnyDepositChange = COUNT(1)
                 FROM    #sDataSet_SetBooking tmp
                 WHERE   tmp.wDepositAmt > 0 AND tmp.wBookingType != 'CHANGEHOTEL';
 
-				SELECT  @sAnyDepositChange = 1
+                SELECT  @sAnyDepositChange = 1
                 FROM    #sDataSet_SetBooking tmp
                 WHERE   tmp.wBookingType = 'CHANGEHOTEL';
             END
         ELSE
             IF @pActionType = 'U'
                 BEGIN
-			-- 扣數戶口 / 按金金額有變動
+            -- 扣數戶口 / 按金金額有變動
                     SELECT  @sAnyDepositChange = COUNT(1)
                     FROM    #sDataSet_SetBooking tmp
                             INNER JOIN dbo.eBooking b ON tmp.RowID = b.RowID
@@ -215,20 +326,20 @@ AS
             ELSE
                 IF @pActionType = 'D'
                     BEGIN
-						-- 刪除既話就點都check一 check 有無按金了
+                        -- 刪除既話就點都check一 check 有無按金了
                         SET @sAnyDepositChange = 1;
                     END
                     
         IF @sAnyDepositChange > 0 AND EXISTS(
-        	SELECT 1 
+            SELECT 1 
             FROM 
-            	#sDataSet_SetBooking tmp 
+                #sDataSet_SetBooking tmp 
             LEFT JOIN 
-            	dbo.mServiceCounter sc ON tmp.wDebitCounterRid = sc.RowID
+                dbo.mServiceCounter sc ON tmp.wDebitCounterRid = sc.RowID
             INNER JOIN 
-            	Rollsmary.dbo.mSettlePeriod sp ON ISNULL(tmp.wCancelDebitDt, tmp.wDebitDt) BETWEEN sp.wStartDateTime AND sp.wEndDateTime
+                Rollsmary.dbo.mSettlePeriod sp ON sc.wRollexCompNo = sp.wCompNo AND CAST(FORMAT(tmp.wDepositDebitDt, 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime
             WHERE
-            	CONCAT(sp.wYear, sp.wMonth) < @vMthEndYearMth
+                CONCAT(sp.wYear, sp.wMonth) <= @vMthEndYearMth
         ) BEGIN
             SET @pErrMsg = CONCAT(@vMthEndYearMth, ' already month end, cannot insert expense on or before that.');
             THROW 50001, @pErrMsg, 1;
@@ -236,7 +347,7 @@ AS
         --------------------------------------------------------
         -- END wDepositAmt
         --------------------------------------------------------
-		
+        
         SELECT  tmp.RowID ,
                 tmp.wRowNum ,
                 tmp.wBookingType ,
@@ -265,7 +376,7 @@ AS
                 tmp.wUpdBy ,
                 tmp.wUpdDt ,
                 tmp.wTravePkgRid ,
-				tmp.wUseTravelPkg,
+                tmp.wUseTravelPkg,
                 tmp.wEventCodeRid ,
                 tmp.wAsstBookerEmail ,
                 tmp.wDeptFollwedCd ,
@@ -274,14 +385,17 @@ AS
                 tmp.wOwnerAuthTelephone ,
                 tmp.wDepositAmt ,
                 wOriginalDepositAmt = b.wDepositAmt,
-				tmp.wDepositDebitDt, -- 按金日期
-				tmp.wBookingStatus -- 預訂狀態
+                tmp.wDepositDebitDt, -- 按金日期
+                tmp.wBookingStatus, -- 預訂狀態
+                tmp.wCoordinator ,
+                tmp.wIsUser ,
+                tmp.wUser 
         INTO    #sTmpDepositAmt
         FROM    #sDataSet_SetBooking tmp
                 LEFT JOIN dbo.eBooking b ON tmp.RowID = b.RowID
                 
         BEGIN TRY
-		-- Try to make the transaction scope as small as possible to reduce locking            
+        -- Try to make the transaction scope as small as possible to reduce locking            
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
@@ -289,193 +403,193 @@ AS
 
             IF @pActionType = 'I'
                 BEGIN    
-			            --- All records from #sDataSet_SetBooking should be having same booking type, so takan booking type of first record
+                        --- All records from #sDataSet_SetBooking should be having same booking type, so takan booking type of first record
                     IF @bookingType = 'ADDITIONALEXPENSES'  
-					BEGIN 
-						IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeAdditionalExpensesRefNo') AND type = 'SO') BEGIN
-							CREATE SEQUENCE seqeAdditionalExpensesRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-						END							
-					END
-					ELSE IF @bookingType = 'HOTEL'  
-					BEGIN  
-						IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeHotelRefNo') AND type = 'SO') BEGIN
-							CREATE SEQUENCE seqeHotelRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-						END							
-					END						
-					ELSE IF @bookingType = 'SHOWTICKET'  
-					BEGIN  						    
-						IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeShowTicketRefNo') AND type = 'SO') BEGIN
-							CREATE SEQUENCE seqeShowTicketRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-						END
-					END  
+                    BEGIN 
+                        IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeAdditionalExpensesRefNo') AND type = 'SO') BEGIN
+                            CREATE SEQUENCE seqeAdditionalExpensesRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                        END							
+                    END
+                    ELSE IF @bookingType = 'HOTEL'  
+                    BEGIN  
+                        IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeHotelRefNo') AND type = 'SO') BEGIN
+                            CREATE SEQUENCE seqeHotelRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                        END							
+                    END						
+                    ELSE IF @bookingType = 'SHOWTICKET'  
+                    BEGIN  						    
+                        IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeShowTicketRefNo') AND type = 'SO') BEGIN
+                            CREATE SEQUENCE seqeShowTicketRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                        END
+                    END  
 
-					ELSE IF @bookingType = 'TRAVEL_PACKAGE'  
-					BEGIN  
-						IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeTravelPackageRefNo') AND type = 'SO') BEGIN
-							CREATE SEQUENCE seqeTravelPackageRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-						END							  							  							
-					END  
+                    ELSE IF @bookingType = 'TRAVEL_PACKAGE'  
+                    BEGIN  
+                        IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeTravelPackageRefNo') AND type = 'SO') BEGIN
+                            CREATE SEQUENCE seqeTravelPackageRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                        END							  							  							
+                    END  
 
-					ELSE IF @bookingType = 'FERRY'  
-					BEGIN  
-						IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeFerryRefNo') AND type = 'SO') BEGIN
-							CREATE SEQUENCE seqeFerryRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-						END							  							  							
-					END  
+                    ELSE IF @bookingType = 'FERRY'  
+                    BEGIN  
+                        IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeFerryRefNo') AND type = 'SO') BEGIN
+                            CREATE SEQUENCE seqeFerryRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                        END							  							  							
+                    END  
 
-					ELSE IF @bookingType = 'HELI'  
-					BEGIN 
-						IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeHeliRefNo') AND type = 'SO') BEGIN
-							CREATE SEQUENCE seqeHeliRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-						END							  							  							
-					END  
+                    ELSE IF @bookingType = 'HELI'  
+                    BEGIN 
+                        IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeHeliRefNo') AND type = 'SO') BEGIN
+                            CREATE SEQUENCE seqeHeliRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                        END							  							  							
+                    END  
 
-					ELSE IF @bookingType = 'AIRTICKET'  
-					BEGIN  
-						IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeAirTicketRefNo') AND type = 'SO') BEGIN
-							CREATE SEQUENCE seqeAirTicketRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-						END							  							  							
-					END  
+                    ELSE IF @bookingType = 'AIRTICKET'  
+                    BEGIN  
+                        IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeAirTicketRefNo') AND type = 'SO') BEGIN
+                            CREATE SEQUENCE seqeAirTicketRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                        END							  							  							
+                    END  
 
-					ELSE IF @bookingType = 'PP'  
-					BEGIN  
-						IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqePrivatePlaneRefNo') AND type = 'SO') BEGIN
-							CREATE SEQUENCE seqePrivatePlaneRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-						END							  							  							
-					END 
+                    ELSE IF @bookingType = 'PP'  
+                    BEGIN  
+                        IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqePrivatePlaneRefNo') AND type = 'SO') BEGIN
+                            CREATE SEQUENCE seqePrivatePlaneRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                        END							  							  							
+                    END 
 
-					ELSE IF @bookingType = 'CHK_IN_SVC'  
-					BEGIN 						
-						IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeCheckInServiceRefNo') AND type = 'SO') BEGIN
-							CREATE SEQUENCE seqeCheckInServiceRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-						END							  							  							
-					END  
+                    ELSE IF @bookingType = 'CHK_IN_SVC'  
+                    BEGIN 						
+                        IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeCheckInServiceRefNo') AND type = 'SO') BEGIN
+                            CREATE SEQUENCE seqeCheckInServiceRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                        END							  							  							
+                    END  
 
-					ELSE IF @bookingType = 'LEADING_SERVICE'  
-					BEGIN  
-						IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeLeadingServiceRefNo') AND type = 'SO') BEGIN
-							CREATE SEQUENCE seqeLeadingServiceRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-						END							  							  							
-					END 
+                    ELSE IF @bookingType = 'LEADING_SERVICE'  
+                    BEGIN  
+                        IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeLeadingServiceRefNo') AND type = 'SO') BEGIN
+                            CREATE SEQUENCE seqeLeadingServiceRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                        END							  							  							
+                    END 
 
-					ELSE IF @bookingType = 'PickUp_SERVICE'  
-					BEGIN
-						IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqePickUpServiceRefNo') AND type = 'SO') BEGIN
-							CREATE SEQUENCE seqePickUpServiceRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-						END							  							  							
-					END 
+                    ELSE IF @bookingType = 'PickUp_SERVICE'  
+                    BEGIN
+                        IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqePickUpServiceRefNo') AND type = 'SO') BEGIN
+                            CREATE SEQUENCE seqePickUpServiceRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                        END							  							  							
+                    END 
 
-					ELSE IF @bookingType = 'TOUR'  
-					BEGIN  
-						IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeTourRefNo') AND type = 'SO') BEGIN
-							CREATE SEQUENCE seqeTourRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-						END							  							  							
-					END
+                    ELSE IF @bookingType = 'TOUR'  
+                    BEGIN  
+                        IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeTourRefNo') AND type = 'SO') BEGIN
+                            CREATE SEQUENCE seqeTourRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                        END							  							  							
+                    END
 
-					ELSE IF @bookingType = 'RESTAURANT'  
-					BEGIN  
-						IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeRestaurantRefNo') AND type = 'SO') BEGIN
-							CREATE SEQUENCE seqeRestaurantRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-						END							  							  							
-					END 
+                    ELSE IF @bookingType = 'RESTAURANT'  
+                    BEGIN  
+                        IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeRestaurantRefNo') AND type = 'SO') BEGIN
+                            CREATE SEQUENCE seqeRestaurantRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                        END							  							  							
+                    END 
 
-					ELSE IF @bookingType = 'Visa'  
-					BEGIN  
-						IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeVisaRefNo') AND type = 'SO') BEGIN
-							CREATE SEQUENCE seqeVisaRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
-						END							  							  							
-					END 
+                    ELSE IF @bookingType = 'Visa'  
+                    BEGIN  
+                        IF NOT EXISTS(SELECT 1 FROM sys.objects WHERE OBJECT_ID = OBJECT_ID('seqeVisaRefNo') AND type = 'SO') BEGIN
+                            CREATE SEQUENCE seqeVisaRefNo START WITH 10000 INCREMENT BY 1 MAXVALUE 99999999999999
+                        END							  							  							
+                    END 
 
-				-- Set RowID by Sequence    
+                -- Set RowID by Sequence    
                     UPDATE  #sDataSet_SetBooking SET RowID = 0; 
                     SELECT  @sRecCount = COUNT(1) FROM #sDataSet_SetBooking;
   
                     WHILE @sRuningIndex <= @sRecCount
                         BEGIN
                             EXEC spq.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;        
-						---- Generating reference number for booking
-						
-							IF @bookingType = 'ADDITIONALEXPENSES'  
-							BEGIN 
-							   SET @refNo = 'D' + FORMAT(NEXT VALUE FOR dbo.seqeAdditionalExpensesRefNo, '0000000')
-							END  
+                        ---- Generating reference number for booking
+                        
+                            IF @bookingType = 'ADDITIONALEXPENSES'  
+                            BEGIN 
+                               SET @refNo = 'D' + FORMAT(NEXT VALUE FOR dbo.seqeAdditionalExpensesRefNo, '0000000')
+                            END  
 
-							ELSE IF @bookingType = 'HOTEL'  
-							BEGIN  
-							   SET @refNo = 'H' + FORMAT(NEXT VALUE FOR dbo.seqeHotelRefNo, '0000000')	
-							END
-							ELSE IF @bookingType = 'ROOM'  
-							BEGIN  
-							   SELECT TOP 1 @refNo = wRefNo FROM #sDataSet_SetBooking;
-							END
+                            ELSE IF @bookingType = 'HOTEL'  
+                            BEGIN  
+                               SET @refNo = 'H' + FORMAT(NEXT VALUE FOR dbo.seqeHotelRefNo, '0000000')	
+                            END
+                            ELSE IF @bookingType = 'ROOM'  
+                            BEGIN  
+                               SELECT TOP 1 @refNo = wRefNo FROM #sDataSet_SetBooking;
+                            END
 
-							ELSE IF @bookingType = 'SHOWTICKET'  
-							BEGIN  						    
-								 SET @refNo = 'S' + FORMAT(NEXT VALUE FOR dbo.seqeShowTicketRefNo, '0000000')	
-							END  
+                            ELSE IF @bookingType = 'SHOWTICKET'  
+                            BEGIN  						    
+                                 SET @refNo = 'S' + FORMAT(NEXT VALUE FOR dbo.seqeShowTicketRefNo, '0000000')	
+                            END  
 
-							ELSE IF @bookingType = 'TRAVEL_PACKAGE'  
-							BEGIN  
-								 SET @refNo = 'K' + FORMAT(NEXT VALUE FOR dbo.seqeTravelPackageRefNo, '0000000')
-							END  
+                            ELSE IF @bookingType = 'TRAVEL_PACKAGE'  
+                            BEGIN  
+                                 SET @refNo = 'K' + FORMAT(NEXT VALUE FOR dbo.seqeTravelPackageRefNo, '0000000')
+                            END  
 
-							ELSE IF @bookingType = 'FERRY'  
-							BEGIN  
-							   SET @refNo = 'F' + FORMAT(NEXT VALUE FOR dbo.seqeFerryRefNo, '0000000')	
-							END  
+                            ELSE IF @bookingType = 'FERRY'  
+                            BEGIN  
+                               SET @refNo = 'F' + FORMAT(NEXT VALUE FOR dbo.seqeFerryRefNo, '0000000')	
+                            END  
 
-							ELSE IF @bookingType = 'HELI'  
-							BEGIN 
-							   SET @refNo = 'L' + FORMAT(NEXT VALUE FOR dbo.seqeHeliRefNo, '0000000')	 
-							END  
+                            ELSE IF @bookingType = 'HELI'  
+                            BEGIN 
+                               SET @refNo = 'L' + FORMAT(NEXT VALUE FOR dbo.seqeHeliRefNo, '0000000')	 
+                            END  
 
-							ELSE IF @bookingType = 'AIRTICKET'  
-							BEGIN  
-							   SET @refNo = 'A' + FORMAT(NEXT VALUE FOR dbo.seqeAirTicketRefNo, '0000000')	 
-							END  
+                            ELSE IF @bookingType = 'AIRTICKET'  
+                            BEGIN  
+                               SET @refNo = 'A' + FORMAT(NEXT VALUE FOR dbo.seqeAirTicketRefNo, '0000000')	 
+                            END  
 
-							ELSE IF @bookingType = 'PP'  
-							BEGIN  
-							   SET @refNo = 'P' + FORMAT(NEXT VALUE FOR dbo.seqePrivatePlaneRefNo, '0000000')	 
-							END 
+                            ELSE IF @bookingType = 'PP'  
+                            BEGIN  
+                               SET @refNo = 'P' + FORMAT(NEXT VALUE FOR dbo.seqePrivatePlaneRefNo, '0000000')	 
+                            END 
 
-							ELSE IF @bookingType = 'CHK_IN_SVC'  
-							BEGIN 						
-							   SET @refNo = 'C' + FORMAT(NEXT VALUE FOR dbo.seqeCheckInServiceRefNo, '0000000')	  
-							END  
+                            ELSE IF @bookingType = 'CHK_IN_SVC'  
+                            BEGIN 						
+                               SET @refNo = 'C' + FORMAT(NEXT VALUE FOR dbo.seqeCheckInServiceRefNo, '0000000')	  
+                            END  
 
-							ELSE IF @bookingType = 'LEADING_SERVICE'  
-							BEGIN  
-							   SET @refNo = 'E' + FORMAT(NEXT VALUE FOR dbo.seqeLeadingServiceRefNo, '0000000')	 
-							END 
+                            ELSE IF @bookingType = 'LEADING_SERVICE'  
+                            BEGIN  
+                               SET @refNo = 'E' + FORMAT(NEXT VALUE FOR dbo.seqeLeadingServiceRefNo, '0000000')	 
+                            END 
 
-							ELSE IF @bookingType = 'PickUp_SERVICE'  
-							BEGIN
-							   SET @refNo = 'U' + FORMAT(NEXT VALUE FOR dbo.seqePickUpServiceRefNo, '0000000')	
-							END 
+                            ELSE IF @bookingType = 'PickUp_SERVICE'  
+                            BEGIN
+                               SET @refNo = 'U' + FORMAT(NEXT VALUE FOR dbo.seqePickUpServiceRefNo, '0000000')	
+                            END 
 
-							ELSE IF @bookingType = 'TOUR'  
-							BEGIN  
-							   SET @refNo = 'G' + FORMAT(NEXT VALUE FOR dbo.seqeTourRefNo, '0000000')
-							END
+                            ELSE IF @bookingType = 'TOUR'  
+                            BEGIN  
+                               SET @refNo = 'G' + FORMAT(NEXT VALUE FOR dbo.seqeTourRefNo, '0000000')
+                            END
 
-							ELSE IF @bookingType = 'RESTAURANT'  
-							BEGIN  
-							   SET @refNo = 'R' + FORMAT(NEXT VALUE FOR dbo.seqeRestaurantRefNo, '0000000')								  
-							END 
+                            ELSE IF @bookingType = 'RESTAURANT'  
+                            BEGIN  
+                               SET @refNo = 'R' + FORMAT(NEXT VALUE FOR dbo.seqeRestaurantRefNo, '0000000')								  
+                            END 
 
-							ELSE IF @bookingType = 'Visa'  
-							BEGIN  
-							   SET @refNo = 'V' + FORMAT(NEXT VALUE FOR dbo.seqeVisaRefNo, '0000000')								
-							END
+                            ELSE IF @bookingType = 'Visa'  
+                            BEGIN  
+                               SET @refNo = 'V' + FORMAT(NEXT VALUE FOR dbo.seqeVisaRefNo, '0000000')								
+                            END
 
-							ELSE IF @bookingType = 'CHANGEHOTEL'
-							BEGIN
-								SET @refNo = @changHotelRefNo;
-							END
+                            ELSE IF @bookingType = 'CHANGEHOTEL'
+                            BEGIN
+                                SET @refNo = @changHotelRefNo;
+                            END
 
                             SET @refNo = ISNULL(@refNo, '');
-						---- Update row id and refNo
+                        ---- Update row id and refNo
                             UPDATE  #sDataSet_SetBooking
                             SET     RowID = @sRowID ,
                                     wRefNo = @refNo
@@ -489,7 +603,7 @@ AS
                             SET @sRuningIndex = @sRuningIndex + 1;  
                         END;                  
             
-					-- MAIN Logic here, example here is inserting dataset to eIOUPenalty    
+                    -- MAIN Logic here, example here is inserting dataset to eIOUPenalty    
                     INSERT  INTO dbo.[eBooking]
                             ( [RowID] ,
                               [wBookingType] ,
@@ -528,8 +642,12 @@ AS
                               [wDepositAmt] ,
                               [wGiftReasonCd],
                               [wHasDeposit],
-							  [wDepositDebitDt]
-					        )
+                              [wDepositDebitDt],
+                              [wBookingStatus],
+                              [wCoordinator] ,
+                              [wIsUser] ,
+                              [wUser] 
+                            )
                             SELECT  s.RowID ,
                                     s.wBookingType ,
                                     s.wRefNo ,
@@ -567,13 +685,17 @@ AS
                                     ISNULL(s.wDepositAmt, 0) ,
                                     ISNULL(s.wGiftReasonCd, ''),
                                     wHasDeposit = CASE WHEN ISNULL(s.wDepositAmt, 0) != 0 THEN 'Y' ELSE 'N' END, -- INSERT，按金不等於0， wHasDeposit = 'Y' ELSE 'N'
-									wDepositDebitDt = CAST(FORMAT(ISNULL(s.wDepositDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) 
+                                    wDepositDebitDt = CAST(FORMAT(ISNULL(s.wDepositDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) ,
+                                    ISNULL(s.wBookingStatus,''),
+                                    ISNULL(s.wCoordinator, '') ,
+                                    s.wIsUser ,
+                                    ISNULL(s.wUser, '') 
                             FROM    #sDataSet_SetBooking s;  
                 END;
             ELSE
                 IF @pActionType = 'U'
                     BEGIN
-				--- Logic for Updating booking data
+                --- Logic for Updating booking data
                         UPDATE  eb
                         SET     eb.wReqCounterRid = tmp.wReqCounterRid ,
                                 eb.wDebitCounterRid = tmp.wDebitCounterRid ,
@@ -608,61 +730,67 @@ AS
                                 eb.wDepositAmt = ISNULL(tmp.wDepositAmt, 0) ,
                                 eb.wGiftReasonCd = ISNULL(tmp.wGiftReasonCd, ''),
                                 eb.wHasDeposit = CASE WHEN eb.wHasDeposit = 'Y' OR ISNULL(tmp.wDepositAmt, 0) != 0 THEN 'Y' ELSE 'N' END, -- UPDATE，按金不等於0 OR wHasDeposit = 'Y'， wHasDeposit = 'Y' ELSE 'N'（如果已經Set過按金的，就不能再Set回N）
-								eb.wDepositDebitDt = CAST(FORMAT(ISNULL(tmp.wDepositDebitDt, eb.wDepositDebitDt), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) -- 按金日期如果沒空，不能改變舊值
+                                eb.wDepositDebitDt = CAST(FORMAT(ISNULL(tmp.wDepositDebitDt, eb.wDepositDebitDt), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2), -- 按金日期如果沒空，不能改變舊值
+                                eb.wBookingStatus=ISNULL(tmp.wBookingStatus,''),
+                                eb.wCoordinator = ISNULL(tmp.wCoordinator, '') ,
+                                eb.wIsUser = tmp.wIsUser ,
+                                eb.wUser = ISNULL(tmp.wUser, '') 
                         FROM    dbo.eBooking AS eb
                                 INNER JOIN #sDataSet_SetBooking tmp ON eb.RowID = tmp.RowID
                         WHERE   eb.RowID = tmp.RowID;
 
-						-- UPDATE Gift ReasonCd if exists
-						IF EXISTS(Select g.RowID from dbo.eGift g INNER JOIN #sDataSet_SetBooking tmp ON tmp.RowID = g.wRefBookingRid AND g.wRefTableName='eBooking')
-						BEGIN
-							DECLARE @sGiftRowID BIGINT
-							Select TOP 1 @sGiftRowID =g.RowID from dbo.eGift g INNER JOIN #sDataSet_SetBooking tmp ON tmp.RowID = g.wRefBookingRid AND g.wRefTableName='eBooking' ORDER BY g.wUpdDt DESC
+                        -- UPDATE Gift ReasonCd if exists
+                        IF EXISTS(Select g.RowID from dbo.eGift g INNER JOIN #sDataSet_SetBooking tmp ON tmp.RowID = g.wRefBookingRid AND g.wRefTableName='eBooking')
+                        BEGIN
+                            DECLARE @sGiftRowID BIGINT
+                            Select TOP 1 @sGiftRowID =g.RowID from dbo.eGift g INNER JOIN #sDataSet_SetBooking tmp ON tmp.RowID = g.wRefBookingRid AND g.wRefTableName='eBooking' ORDER BY g.wUpdDt DESC
 
-							UPDATE g SET g.wReasonCd=tmp.wGiftReasonCd,
-										 g.wUpdBy =tmp.wUpdBy,
-										 g.wUpdDt =tmp.wUpdDt
-							 FROM    dbo.eGift AS g
+                            UPDATE g SET g.wReasonCd=tmp.wGiftReasonCd,
+                                         g.wUpdBy =tmp.wUpdBy,
+                                         g.wUpdDt =tmp.wUpdDt
+                             FROM    dbo.eGift AS g
                                      INNER JOIN #sDataSet_SetBooking tmp ON tmp.RowID = g.wRefBookingRid AND g.wRefTableName='eBooking' AND g.RowID=@sGiftRowID
-						END
-						/*
-						IF EXISTS(Select g.RowID from dbo.eGift g INNER JOIN #sDataSet_SetBooking tmp ON tmp.RowID = g.wRefBookingRid AND g.wRefTableName='eBooking' AND g.wOriActionType='RF')
-						BEGIN
-							UPDATE g SET g.wReasonCd=tmp.wGiftReasonCd,
-										 g.wUpdBy =tmp.wUpdBy,
-										 g.wUpdDt =tmp.wUpdDt
-							 FROM    dbo.eGift AS g
+                        END
+                        /*
+                        IF EXISTS(Select g.RowID from dbo.eGift g INNER JOIN #sDataSet_SetBooking tmp ON tmp.RowID = g.wRefBookingRid AND g.wRefTableName='eBooking' AND g.wOriActionType='RF')
+                        BEGIN
+                            UPDATE g SET g.wReasonCd=tmp.wGiftReasonCd,
+                                         g.wUpdBy =tmp.wUpdBy,
+                                         g.wUpdDt =tmp.wUpdDt
+                             FROM    dbo.eGift AS g
                                 INNER JOIN #sDataSet_SetBooking tmp ON tmp.RowID = g.wRefBookingRid AND g.wRefTableName='eBooking' AND g.wOriActionType='RF'                        
-						END
+                        END
                         ELSE IF  EXISTS(Select g.RowID from dbo.eGift g INNER JOIN #sDataSet_SetBooking tmp ON tmp.RowID = g.wRefBookingRid AND g.wRefTableName='eBooking' AND g.wOriActionType='C')
-						BEGIN
-							UPDATE g SET g.wReasonCd=tmp.wGiftReasonCd,
-										 g.wUpdBy =tmp.wUpdBy ,
-										 g.wUpdDt =tmp.wUpdDt
-							 FROM    dbo.eGift AS g
+                        BEGIN
+                            UPDATE g SET g.wReasonCd=tmp.wGiftReasonCd,
+                                         g.wUpdBy =tmp.wUpdBy ,
+                                         g.wUpdDt =tmp.wUpdDt
+                             FROM    dbo.eGift AS g
                                 INNER JOIN #sDataSet_SetBooking tmp ON tmp.RowID = g.wRefBookingRid AND g.wRefTableName='eBooking' AND g.wOriActionType='C'                        
-						END;*/
-						-----------------------------------------------------------------------------------------------
+                        END;*/
+                        -----------------------------------------------------------------------------------------------
                     END;    
                 ELSE
                     IF @pActionType = 'D'
                         BEGIN
-			   --- Logic for Updating booking data
+               --- Logic for Updating booking data
                             UPDATE  eb
-                            SET     wCancelDt = dbo.fnUTC8Now() ,
+                            SET     wDepositAmt = 0, -- 刪除，強行把按金設置為0，退按金
+                                    wCancelDt = dbo.fnUTC8Now() ,
                                     wUpdDt = dbo.fnUTC8Now() ,
                                     wUpdBy = tmp.wUpdBy ,
-                                    wCancelBy = tmp.wUpdBy
+                                    wCancelBy = tmp.wUpdBy,
+                                    wBookingStatus=tmp.wBookingStatus
                             FROM    dbo.eBooking AS eb
                                     INNER JOIN #sDataSet_SetBooking tmp ON eb.RowID = tmp.RowID
                             WHERE   eb.RowID = tmp.RowID;  
                         END;  
-			
-		-- Set booking id
+            
+        -- Set booking id
             SELECT  @pBookingRid = RowID FROM #sDataSet_SetBooking;
-		----------------------------------------------------------------------------------
-		-- Sync DepositAmt to Rollsmary.dbo.eExpTran
-		---------------------------------------------------------------------------------- 
+        ----------------------------------------------------------------------------------
+        -- Sync DepositAmt to Rollsmary.dbo.eExpTran
+        ---------------------------------------------------------------------------------- 
             IF @sAnyDepositChange > 0
                 BEGIN
                     DECLARE @pAcsId_In BIGINT ,
@@ -705,8 +833,8 @@ AS
                         @vwStaffTelephone VARCHAR(100) ,
                         @vwOwnerAuthTelephone VARCHAR(100) ,
                         @vwDepositAmt NUMERIC(18, 4) ,
-						@vwDepositDebitDt DATETIME2(7),
-						@vwBookingStatus VARCHAR(10),
+                        @vwDepositDebitDt DATETIME2(7),
+                        @vwBookingStatus VARCHAR(10),
                         @vwCompNo INT,
                         @vwCageCodeIn BIGINT,
                         @vwCurrCode	VARCHAR(6),
@@ -715,7 +843,10 @@ AS
                         @vExpDesc NVARCHAR(4000) = '' ,
                         @vExpCategory NVARCHAR(10),
                         @vPeriodCodeIn VARCHAR(30),
-                        @vXMLInsertExp NVARCHAR(MAX) = '';
+                        @vXMLInsertExp NVARCHAR(MAX) = '',
+                        @vwCoordinator NVARCHAR(50) ,
+                        @vwIsUser CHAR(1) ,
+                        @vwUser NVARCHAR(50) ;
 
                     DECLARE curXMLTempTbl CURSOR
                     FOR
@@ -754,17 +885,20 @@ AS
                                 tmp.wStaffTelephone ,
                                 tmp.wOwnerAuthTelephone ,
                                 tmp.wDepositAmt,
-								tmp.wDepositDebitDt, -- 按金日期
-								tmp.wBookingStatus, -- 預訂狀態
+                                tmp.wDepositDebitDt, -- 按金日期
+                                tmp.wBookingStatus, -- 預訂狀態
                                 sc.wRollexCompNo,
                                 sc.wCurrCode,
                                 sc.wDefaultHotelCode,
-                                c.wCageCodeIn
+                                c.wCageCodeIn,
+                                tmp.wCoordinator ,
+                                tmp.wIsUser ,
+                                tmp.wUser 
                         FROM    #sTmpDepositAmt tmp
                                 LEFT JOIN dbo.eBooking b ON tmp.RowID = b.RowID
                                 LEFT JOIN dbo.mServiceCounter sc ON b.wDebitCounterRid = sc.RowID
                                 LEFT JOIN Rollsmary.dbo.mCage c ON sc.wRollexCompNo = c.wCompNo AND c.wStatus = 'A' AND c.wCageCode = '001'
-                                	
+                                    
                         WHERE   CASE WHEN @pActionType = 'D' THEN ISNULL(b.wCancelDebitDt, dbo.fnUTC8Now())
                                      ELSE ISNULL(b.wDebitDt, dbo.fnUTC8Now())
                                 END >= @vDateUsingCRM
@@ -779,7 +913,8 @@ AS
 
                     OPEN curXMLTempTbl
                     FETCH NEXT FROM curXMLTempTbl
-                    INTO @vRowID, @vwBookingType, @vwRefNo, @vGUID, @vwReqCounterRid, @vwDebitCounterRid, @vwReqAgentCodeIn, @vwDebitAgentCodeIn, @vwReqCustomerRid, @vwDebitCustomerRid, @vwReqDepartment, @vwReqUserRid, @vwAsstBooker, @vwAssBookerTel, @vwApprovalAgentCodeIn, @vwDebitDt, @vwExpDt, @vwCancelDebitDt, @vwCancelReasonCd, @vwOtherReason, @vwCancelBy, @vwCancelDt, @vwCrtBy, @vwCrtDt, @vwUpdBy, @vwUpdDt, @vwTravePkgRid, @vwUseTravelPkg, @vwEventCodeRid, @vwAsstBookerEmail, @vwDeptFollwedCd, @vwStaffFollwedRid, @vwStaffTelephone, @vwOwnerAuthTelephone, @vwDepositAmt,@vwDepositDebitDt, @vwBookingStatus, @vwCompNo, @vwCurrCode, @vwDefaultHotelCode, @vwCageCodeIn
+                    INTO @vRowID, @vwBookingType, @vwRefNo, @vGUID, @vwReqCounterRid, @vwDebitCounterRid, @vwReqAgentCodeIn, @vwDebitAgentCodeIn, @vwReqCustomerRid, @vwDebitCustomerRid, @vwReqDepartment, @vwReqUserRid, @vwAsstBooker, @vwAssBookerTel, @vwApprovalAgentCodeIn, @vwDebitDt, @vwExpDt, @vwCancelDebitDt, @vwCancelReasonCd, @vwOtherReason, @vwCancelBy, @vwCancelDt, @vwCrtBy, @vwCrtDt, @vwUpdBy, @vwUpdDt, @vwTravePkgRid, @vwUseTravelPkg, @vwEventCodeRid, @vwAsstBookerEmail, @vwDeptFollwedCd, @vwStaffFollwedRid, @vwStaffTelephone, @vwOwnerAuthTelephone, @vwDepositAmt,@vwDepositDebitDt, @vwBookingStatus, @vwCompNo, @vwCurrCode, @vwDefaultHotelCode, @vwCageCodeIn,
+                         @vwCoordinator, @vwIsUser, @vwUser
 
                     WHILE @@FETCH_STATUS = 0
                         BEGIN 
@@ -791,32 +926,32 @@ AS
                                                      WHEN @vwBookingType IN ( 'LEADING', 'PRIVATE_PLANE', 'PICK_UP', 'HELI', 'AIR_TICKET', 'CHECK_IN', 'FERRY' ) THEN N'TRAVEL'
                                                      WHEN @vwBookingType IN ( 'TRAVEL_PACKAGE' ) THEN N'ENTERTAINM'
                                                 END;
-				-- LATER: Need to create the description to ROllsmary expense
+                -- LATER: Need to create the description to ROllsmary expense
                             SET @vExpDesc = '';
 
-				-- 房間存儲的 bookingRid 跟 wRefId 比較特別需要特別處理
-							DECLARE @vwRoomOldBookingStatus VARCHAR(10); -- 房間預訂之前的預訂狀態
+                -- 房間存儲的 bookingRid 跟 wRefId 比較特別需要特別處理
+                            DECLARE @vwRoomOldBookingStatus VARCHAR(10); -- 房間預訂之前的預訂狀態
 
-							IF @vwBookingType = 'ROOM'
-							BEGIN
-								SELECT @vRefRid = br.RowID, @vwRoomOldBookingStatus = br.wBookingStatus
-									FROM dbo.eBookingRoom AS br
-									WHERE br.wBookingRid = @vRowID;
-								--- insert 的時候 eBookingRoom 還沒有 update 數據，wHotelBookingRid 仍然為 null, 取不到..
-								SELECT @vRowID = wBookingRid FROM dbo.eBookingHotel WHERE RowID = ISNULL(@sBookingHotelRid, 0);
-							END
-							ELSE IF @vwBookingType = 'CHANGEHOTEL'
-							BEGIN
-								SELECT @vRefRid = br.RowID, @vRowID = bh.wBookingRid, @vwRoomOldBookingStatus = br.wBookingStatus
-									FROM dbo.eBookingRoom AS br 
-										 INNER JOIN dbo.eBookingHotel AS bh ON br.wHotelBookingRid = bh.RowID
-									WHERE br.RowID = @sBookingHotelRid;
+                            IF @vwBookingType = 'ROOM'
+                            BEGIN
+                                SELECT @vRefRid = br.RowID, @vwRoomOldBookingStatus = br.wBookingStatus
+                                    FROM dbo.eBookingRoom AS br
+                                    WHERE br.wBookingRid = @vRowID;
+                                --- insert 的時候 eBookingRoom 還沒有 update 數據，wHotelBookingRid 仍然為 null, 取不到..
+                                SELECT @vRowID = wBookingRid FROM dbo.eBookingHotel WHERE RowID = ISNULL(@sBookingHotelRid, 0);
+                            END
+                            ELSE IF @vwBookingType = 'CHANGEHOTEL'
+                            BEGIN
+                                SELECT @vRefRid = br.RowID, @vRowID = bh.wBookingRid, @vwRoomOldBookingStatus = br.wBookingStatus
+                                    FROM dbo.eBookingRoom AS br 
+                                         INNER JOIN dbo.eBookingHotel AS bh ON br.wHotelBookingRid = bh.RowID
+                                    WHERE br.RowID = @sBookingHotelRid;
 
-								--SELECT @vRowID = wBookingRid FROM dbo.eBookingHotel WHERE RowID = ISNULL(@sBookingHotelRid, 0);
-							END
-				-- 房間存儲的 bookingRid 跟 wRefId 比較特別需要特別處理 end
-				
-				-- VOID original deposit Amt
+                                --SELECT @vRowID = wBookingRid FROM dbo.eBookingHotel WHERE RowID = ISNULL(@sBookingHotelRid, 0);
+                            END
+                -- 房間存儲的 bookingRid 跟 wRefId 比較特別需要特別處理 end
+                
+                -- VOID original deposit Amt
                             IF @pActionType IN ( 'U', 'D' ) OR (@pActionType = 'I' AND @vwBookingType = 'CHANGEHOTEL')
                             BEGIN
                                     -- 退按金【扣數日期】
@@ -848,9 +983,15 @@ AS
                                         @pReturnResultSet = 'N', -- char(1)
                                         @pErrCode = @vErrCodeVoidDeposit OUTPUT, -- int
                                         @pErrMsg = @vErrMsgVoidDeposit OUTPUT -- nvarchar(200)
+
+                                    IF @vErrCodeVoidDeposit != 0
+                                    BEGIN
+                                        SET @pErrMsg = @vErrMsgVoidDeposit;
+                                        THROW 50001, @vErrMsgVoidDeposit, 1;
+                                    END;
                            END
-								
-				-- INSERT NEW Deposit Amt
+                                
+                -- INSERT NEW Deposit Amt
                             IF @pActionType IN ( 'I', 'U' ) AND @vwDepositAmt > 0
                                 BEGIN
                                     -- 按金【扣數日期】(都是使用wDepositDebitDt)
@@ -863,10 +1004,17 @@ AS
                                                          WHEN @vwBookingType = 'CHANGEHOTEL' THEN @vwDepositDebitDt -- @vwDepositAmt > 0
                                                          ELSE @vwDepositDebitDt END;
 
-									SET @vRemark = CONCAT(N'預訂按金, 編號: ', @vwRefNo);
+                                    SET @vRemark = CONCAT(N'<預訂按金>', dbo.fnGetBookingTypeName(@vwBookingType), N', 編號: ', @vwRefNo);
 
-									SET @vXMLInsertExp = (
-										SELECT RowID = 0 ,
+                                    IF NOT EXISTS (SELECT sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND CAST(FORMAT(ISNULL(@sDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime)
+                                    BEGIN
+                                        DECLARE @zTmpDate DATE;
+                                        SET @zTmpDate =  CAST(ISNULL(@vwCancelDebitDt, @vwDebitDt) AS date);
+                                        EXEC RollsMary.dbo.spqGetCompPeriod @vwCompNo, @vwCompNo, @zTmpDate, 'Y', 'N';
+                                    END
+
+                                    SET @vXMLInsertExp = (
+                                        SELECT RowID = 0 ,
                                                 wCompNo = @vwCompNo ,
                                                 wCageCodeIn = @vwCageCodeIn ,
                                                 wTranNo = '' ,
@@ -896,7 +1044,7 @@ AS
                                                 wVoucherNo = '' ,
                                                 wVoucherDt = FORMAT(@sDebitDt, 'yyyy-MM-dd') ,
                                                 wRemark = @vRemark ,
-                                                wPeriodCodeIn = (SELECT TOP 1 sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND ISNULL(@vwCancelDebitDt, @vwDebitDt) BETWEEN sp.wStartDateTime AND sp.wEndDateTime) ,
+                                                wPeriodCodeIn = (SELECT TOP 1 sp.wPeriodCodeIn FROM Rollsmary.dbo.mSettlePeriod sp WHERE wCompNo = @vwCompNo AND CAST(FORMAT(ISNULL(@sDebitDt, GETDATE()), 'yyyy-MM-dd') + ' 12:00:00' AS DATETIME2) BETWEEN sp.wStartDateTime AND sp.wEndDateTime ORDER BY sp.wPeriodCodeIn) ,
                                                 wExpType = 'I' ,
                                                 wExpGroup = 'RCRM' ,
                                                 wDeductType = 'DC' ,
@@ -932,7 +1080,7 @@ AS
                                                 wBookingActionRid = -1,
                                                 wIsDepositExposed = 'N',
                                                 wBookingStatus = ''
-                                    	 FOR XML RAW('Record'), ROOT('DataSet')
+                                         FOR XML RAW('Record'), ROOT('DataSet')
                                     );
                                     
                                     IF @vXMLInsertExp != ''
@@ -978,26 +1126,27 @@ AS
                                         @pErrMsg_In = @vErrMsg OUTPUT -- nvarchar(200)*/
                                 END
 
-                            FETCH NEXT FROM curXMLTempTbl INTO @vRowID, @vwBookingType, @vwRefNo, @vGUID, @vwReqCounterRid, @vwDebitCounterRid, @vwReqAgentCodeIn, @vwDebitAgentCodeIn, @vwReqCustomerRid, @vwDebitCustomerRid, @vwReqDepartment, @vwReqUserRid, @vwAsstBooker, @vwAssBookerTel, @vwApprovalAgentCodeIn, @vwDebitDt, @vwExpDt, @vwCancelDebitDt, @vwCancelReasonCd, @vwOtherReason, @vwCancelBy, @vwCancelDt, @vwCrtBy, @vwCrtDt, @vwUpdBy, @vwUpdDt, @vwTravePkgRid, @vwUseTravelPkg, @vwEventCodeRid, @vwAsstBookerEmail, @vwDeptFollwedCd, @vwStaffFollwedRid, @vwStaffTelephone, @vwOwnerAuthTelephone, @vwDepositAmt,@vwDepositDebitDt, @vwBookingStatus, @vwCompNo, @vwCurrCode, @vwDefaultHotelCode, @vwCageCodeIn
+                            FETCH NEXT FROM curXMLTempTbl INTO @vRowID, @vwBookingType, @vwRefNo, @vGUID, @vwReqCounterRid, @vwDebitCounterRid, @vwReqAgentCodeIn, @vwDebitAgentCodeIn, @vwReqCustomerRid, @vwDebitCustomerRid, @vwReqDepartment, @vwReqUserRid, @vwAsstBooker, @vwAssBookerTel, @vwApprovalAgentCodeIn, @vwDebitDt, @vwExpDt, @vwCancelDebitDt, @vwCancelReasonCd, @vwOtherReason, @vwCancelBy, @vwCancelDt, @vwCrtBy, @vwCrtDt, @vwUpdBy, @vwUpdDt, @vwTravePkgRid, @vwUseTravelPkg, @vwEventCodeRid, @vwAsstBookerEmail, @vwDeptFollwedCd, @vwStaffFollwedRid, @vwStaffTelephone, @vwOwnerAuthTelephone, @vwDepositAmt,@vwDepositDebitDt, @vwBookingStatus, @vwCompNo, @vwCurrCode, @vwDefaultHotelCode, @vwCageCodeIn,
+                                                               @vwCoordinator, @vwIsUser, @vwUser
                         END
                     CLOSE curXMLTempTbl;  
                     DEALLOCATE curXMLTempTbl; 
                 END
-		----------------------------------------------------------------------------------
-		-- END Sync DepositAmt to Rollsmary.dbo.eExpTran
-		---------------------------------------------------------------------------------- 
+        ----------------------------------------------------------------------------------
+        -- END Sync DepositAmt to Rollsmary.dbo.eExpTran
+        ---------------------------------------------------------------------------------- 
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0
                 BEGIN
                     COMMIT;
                 END;
-			
-		-- Return RowID affected
+            
+        -- Return RowID affected
             IF @pReturnResultSet = 'Y'
                 SELECT  RowID
                 FROM    #sDataSet_SetBooking;	
-			        
+                    
             RETURN;
         END TRY
         BEGIN CATCH
@@ -1007,18 +1156,18 @@ AS
                 @vProcedureName VARCHAR(100) ,
                 @vRtnCodeLog INT ,
                 @vErrMessageLog NVARCHAR(4000);
-	        
+            
             SET @vErrorNum = ERROR_NUMBER();
             SET @vCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @vProcedureName = OBJECT_NAME(@@PROCID);
-			
+            
             IF ISNULL(@pErrCode, 0) = 0
                 BEGIN
                     SET @pErrCode = 999;
                 END;
             SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @vErrorNum, ') ', @vCatchErrorMessage);
-			
+            
             IF @sBeginTranCount = 0
                 BEGIN
                     IF @xstate != 0
@@ -1031,10 +1180,10 @@ AS
         END CATCH;		    
                  
         EXEC sp_xml_removedocument @sDocHandle; 
-		
+        
         IF OBJECT_ID('tempdb..#sDataSet_SetBooking') IS NOT NULL
             DROP TABLE #sDataSet_SetBooking 
         IF OBJECT_ID('tempdb..#sTmpDepositAmt') IS NOT NULL
             DROP TABLE #sTmpDepositAmt 
-		
+        
     END;

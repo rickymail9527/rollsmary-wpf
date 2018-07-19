@@ -182,9 +182,9 @@ namespace RollsMary.Store.ViewModel {
                     if (__EnableAmtTrigger) {
                         __EnableAmtTrigger = false;
 
-                        var _divRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == ToUcAmountVM.wCurrCode).Select(s => s.wFxRateDivide).FirstOrDefault() ?? 1;
+                        //var _divRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == ToUcAmountVM.wCurrCode).Select(s => s.wFxRateDivide).FirstOrDefault() ?? 1;
 
-                        FmUcAmountVM.wAmount = ToUcAmountVM.wAmount * _divRate;
+                        FmUcAmountVM.wAmount = ToUcAmountVM.wAmount / wExchangeFmToRate;
 
                         __EnableAmtTrigger = true;
                     }
@@ -273,7 +273,7 @@ namespace RollsMary.Store.ViewModel {
                 wCompNo = UcCompanyVM.wCompNo,
                 wCageCodeIn = UcCompanyVM.wCageCodeIn,
                 wCounter = LoginInfo.wCounter,
-                wAmount = Math.Round(FmUcAmountVM.wAmount),
+                wAmount = Math.Round(FmUcAmountVM.wAmount, 0, MidpointRounding.AwayFromZero),
                 wCurrCode = FmUcAmountVM.wCurrCode,
                 wFxRate = SysInfo.CurrencyList.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 1,
                 wFxRateToHKD = SysInfo.CurrencyList.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 1,
@@ -296,7 +296,7 @@ namespace RollsMary.Store.ViewModel {
                 wCompNo = UcCompanyVM.wCompNo,
                 wCageCodeIn = UcCompanyVM.wCageCodeIn,
                 wCounter = LoginInfo.wCounter,
-                wAmount = Math.Round(FmUcAmountVM.wAmount),
+                wAmount = Math.Round(FmUcAmountVM.wAmount, 0, MidpointRounding.AwayFromZero),
                 wCurrCode = FmUcAmountVM.wCurrCode,
                 wFxRate = SysInfo.CurrencyList.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 1,
                 wFxRateToHKD = SysInfo.CurrencyList.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 1,
@@ -320,7 +320,7 @@ namespace RollsMary.Store.ViewModel {
                 wCompNo = UcCompanyVM.wCompNo,
                 wCageCodeIn = UcCompanyVM.wCageCodeIn,
                 wCounter = LoginInfo.wCounter,
-                wAmount = Math.Round(ToUcAmountVM.wAmount),
+                wAmount = Math.Round(ToUcAmountVM.wAmount, 0, MidpointRounding.AwayFromZero),
                 wCurrCode = ToUcAmountVM.wCurrCode,
                 wFxRate = SysInfo.CurrencyList.Where(q => q.wCurrCode == ToUcAmountVM.wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 1,
                 wFxRateToHKD = SysInfo.CurrencyList.Where(q => q.wCurrCode == ToUcAmountVM.wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 1,
@@ -343,7 +343,7 @@ namespace RollsMary.Store.ViewModel {
                 wCompNo = UcCompanyVM.wCompNo,
                 wCageCodeIn = UcCompanyVM.wCageCodeIn,
                 wCounter = LoginInfo.wCounter,
-                wAmount = Math.Round(ToUcAmountVM.wAmount),
+                wAmount = Math.Round(ToUcAmountVM.wAmount, 0, MidpointRounding.AwayFromZero),
                 wCurrCode = ToUcAmountVM.wCurrCode,
                 wFxRate = SysInfo.CurrencyList.Where(q => q.wCurrCode == ToUcAmountVM.wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 1,
                 wFxRateToHKD = SysInfo.CurrencyList.Where(q => q.wCurrCode == ToUcAmountVM.wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 1,

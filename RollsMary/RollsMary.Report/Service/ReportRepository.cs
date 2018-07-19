@@ -1,22 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using RollsMary.Report.ReportService;
+﻿using RollsMary.Report.ReportService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
-using System.ServiceModel;
-using RollsMary.Share.Models;
+using System;
+using System.Threading.Tasks;
 
 namespace RollsMary.Report.Service {
     public class ReportRepository : IReportRepository {
         private ReportServiceClient CreateClient() {
-            WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
-            _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
-            _certBaseBinding.Security.Message.EstablishSecurityContext = false;
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
             ReportServiceClient _client = new ReportServiceClient(_certBaseBinding, ConnectionSet.ReportEndpointAddress);
-            Acs.Gz.ServiceModel.Proxy<ReportService.IReportService>.Configure(_client);
+            Share.Utils.ConfigureCustomBinding<IReportService>(_client);
             return _client;
         }
 
@@ -26,8 +19,7 @@ namespace RollsMary.Report.Service {
                 try {
                     GenAccessTokenRt _rt = new GenAccessTokenRt() { pParam = pParam, bUsrId = LoginInfo.wUserId, bIp = LoginInfo.wCurrentIp };
                     _rtn = await _client.GenAccessTokenAsync(_rt);
-                }
-                catch (Exception ex) {
+                } catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -42,8 +34,7 @@ namespace RollsMary.Report.Service {
                     _rt.wReportToken = pToken;
                     _rtn = await _client.ExcelExportAsync(_rt);
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 throw ex;
             }
             return _rtn;
@@ -57,8 +48,7 @@ namespace RollsMary.Report.Service {
                     _rt.wReportToken = pToken;
                     _rtn = await _client.ActiveRptAsync(_rt);
                 }
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 throw ex;
             }
             return _rtn;
@@ -70,8 +60,7 @@ namespace RollsMary.Report.Service {
                 try {
                     GetParamListRt _rt = new GetParamListRt() { pFunctionCd = pFunctionCd, bUsrId = LoginInfo.wUserId, bIp = LoginInfo.wCurrentIp };
                     _rtn = await _client.GetParamListAsync(_rt);
-                }
-                catch (Exception ex) {
+                } catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -84,8 +73,7 @@ namespace RollsMary.Report.Service {
                 try {
                     GetReportListRt _rt = new GetReportListRt() { bUsrId = LoginInfo.wUserId, bIp = LoginInfo.wCurrentIp };
                     _rtn = await _client.GetReportListAsync(_rt);
-                }
-                catch (Exception ex) {
+                } catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -109,7 +97,7 @@ namespace RollsMary.Report.Service {
             GetReportAccountingOptLstRp _rtn = new GetReportAccountingOptLstRp();
             using (var _client = CreateClient()) {
                 try {
-                   OnlyBaseRt _rt = new OnlyBaseRt() { bUsrId = LoginInfo.wUserId, bIp = LoginInfo.wCurrentIp };
+                    OnlyBaseRt _rt = new OnlyBaseRt() { bUsrId = LoginInfo.wUserId, bIp = LoginInfo.wCurrentIp };
                     _rtn = await _client.GetReportAccountingOptLstAsync(_rt);
                 } catch (Exception ex) {
                     throw;
@@ -125,6 +113,32 @@ namespace RollsMary.Report.Service {
                     _rtn = await _client.OPDB_GetReportOperateCompOptLst_REPORTAsync();
                 } catch (Exception ex) {
                     throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTeamMemberList_MarketingRp> GetTeamMemberList_MarketingAsync(GetTeamMemberList_MarketingRt pRt) {
+            GetTeamMemberList_MarketingRp _rtn = new GetTeamMemberList_MarketingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTeamMemberList_MarketingAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetTeamListByUsrIdRp> GetTeamListByUsrId(GetTeamListByUsrIdRt pRt) {
+            GetTeamListByUsrIdRp _rtn = new GetTeamListByUsrIdRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTeamListByUsrIdAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
                 }
             }
             return _rtn;

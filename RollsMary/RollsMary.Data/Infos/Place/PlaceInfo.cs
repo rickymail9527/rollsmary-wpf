@@ -25,11 +25,12 @@ namespace RollsMary.Data.Infos.Place {
 
     public class PlaceInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
 
         public List<GetCustWinLossTranByCompResult> GetCustWinLossTranByComp(GetCustWinLossTranByCompRt pRt, ref string pMsg) {
             List<GetCustWinLossTranByCompResult> _rtnList = null;
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     GetPlaceExcludeLineGrpResult _elg = _dc.GetPlaceExcludeLineGrp(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, "").FirstOrDefault();
@@ -50,7 +51,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetRollTranInForPlaceByCageResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     GetPlaceExcludeLineGrpResult _elg = _dc.GetPlaceExcludeLineGrp(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, "").FirstOrDefault();
@@ -71,7 +72,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetRollTranDtlByTranResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     _rtnList = _dc.GetRollTranDtlByTran(pRt.pTranNo).ToList();
@@ -89,7 +90,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetIOU_PLACEResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     _rtnList = _dc.GetIOU_PLACE(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pRollTranNo, pRt.pStartDateTime, pRt.pCurrCode, pRt.pCurrCodeAvailable).ToList();
@@ -107,7 +108,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCustomer_PLACEResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCustomer_PLACE(pRt.pAgentCodeIn, pRt.pRollTranNo, pRt.pCustName, pRt.pGroup, pRt.pStatus).ToList();
                 }
@@ -125,7 +126,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCompTableResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCompTable(pRt.pCompNo, pRt.bCageCodeIn, pRt.pStatus, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
@@ -143,7 +144,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetTableSummaryResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     _rtnList = _dc.GetTableSummary().ToList();
@@ -161,7 +162,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetTableResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     _rtnList = _dc.GetTable(pRt.pCompNo, pRt.bCageCodeIn, pRt.pTableCName, pRt.pRoomCName, pRt.pStatus, pRt.bPageSize, pRt.bPageNum).ToList();
@@ -179,7 +180,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetTableDtl_ByTableCodeInResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
 
                     _rtnList = _dc.GetTableDtl_ByTableCodeIn(pRt.pTableCodeIn, pRt.bPageSize, pRt.bPageNum).ToList();
@@ -197,7 +198,7 @@ namespace RollsMary.Data.Infos.Place {
             GetTableDtl_ByRowIdResult _rtn = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
 
                     _rtn = _dc.GetTableDtl_ByRowId(pRt.RowID).FirstOrDefault();
@@ -236,13 +237,13 @@ namespace RollsMary.Data.Infos.Place {
             List<GetFloorPlanResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
                     //Update @2017-2-14 
                     //pRt.pIsShowCustInTable = true， For Rollback處理load 客人List果part有d慢的問題
                     //IPAD要用 1月19日的ver. + B數改為B, B數編號改為編號 + 備註分行  要等聽日 or 後日update完Live先重新上返 
                     pRt.pIsShowCustInTable = true; //要等聽日 or 後日update完Live后再去掉這句.
-                    _rtnList = _dc.GetFloorPlan(pRt.pCompNo, pRt.pCageCodeIn, pRt.pType, pRt.pSeatType, pRt.pIsShowCustNoIn, pRt.pIsShowCustInTable, pRt.pIsShowCustInLobby, pRt.pIsShowPlaceSeat, pRt.pTableCodeIn, pRt.pRoomCName, pRt.pLineGrp, pRt.pPlaceExcludeLineGrp, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetFloorPlan(pRt.pCompNo, pRt.pCageCodeIn, pRt.pType, pRt.pSeatType, pRt.pIsShowCustNoIn, pRt.pIsShowCustInTable, pRt.pIsShowCustInLobby, pRt.pIsShowPlaceSeat, pRt.pTableCodeIn, pRt.pRoomCName, pRt.pLineGrp, pRt.pPlaceExcludeLineGrp, pRt.pFollowStaffRid, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
@@ -323,7 +324,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCustWinLoss_PLACEResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCustWinLoss_PLACE(pRt.pLineGrp, pRt.pRowID, pRt.pCurrCode, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
@@ -341,7 +342,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetPlaceShiftResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetPlaceShift(pRt.pCompNo, pRt.bCageCodeIn, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
@@ -368,6 +369,7 @@ namespace RollsMary.Data.Infos.Place {
                 using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     pRt.pData.wOccupiedTable = pRt.pData.wOccupiedTable == char.MinValue ? 'N' : pRt.pData.wOccupiedTable;
+                    pRt.pData.wIsCertification = pRt.pData.wIsCertification == char.MinValue ? 'N' : pRt.pData.wIsCertification;
                     List<Share.Models.CustWinLossModel> _lst = new List<Share.Models.CustWinLossModel>();
                     _lst.Add(pRt.pData);
 
@@ -422,7 +424,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetRemark_PLACEResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetRemark_PLACE(pRt.pCustWinLossTranRID, pRt.pRemarkType, pRt.pInputType, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
@@ -513,7 +515,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCustomerByAgentCodeInResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCustomerByAgentCodeIn(pRt.pAgentCodeIn, pRt.pRollTranNo, pRt.pGroup, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
@@ -531,7 +533,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCustWinLossRemarkResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCustWinLossRemark(pRt.pTranRID, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
@@ -549,7 +551,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetTableStatusResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetTableStatus().ToList();
                 }
@@ -567,7 +569,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetBPlayTranDtl_PLACEResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetBPlayTranDtl_PLACE(pRt.pAgentCodeIn, pRt.pBPlayTranRefNo, pRt.bPageSize, pRt.bPageNum).ToList();
                     //_rtnList = _dc.GetBPlayTranDtl(0,pRt.pAgentCodeIn, pRt.pBPlayTranRefNo,null,null,null,null,null, pRt.bPageSize, pRt.bPageNum).ToList();
@@ -586,7 +588,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetBPlayTranAgent_PLACEResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetBPlayTranAgent_PLACE(pRt.pAgentCodeIn, pRt.pTranRID).ToList();
                     //_rtnList = _dc.GetBPlayTranAgent(pRt.pTranRID).ToList();
@@ -701,7 +703,7 @@ namespace RollsMary.Data.Infos.Place {
         public List<GetTable_ByRowIdResult> GetTable_ByRowId(RequestModels.GetByRowIdRt pRt, ref string pMsg) {
             List<GetTable_ByRowIdResult> _rtn = new List<GetTable_ByRowIdResult>();
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtn = _dc.GetTable_ByRowId(pRt.RowID).ToList();
                     pMsg = "OK";
@@ -739,7 +741,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetSysTable_ByItemCode_PlaceResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetSysTable_ByItemCode_Place(pItemCode).ToList();
                 }
 
@@ -755,7 +757,7 @@ namespace RollsMary.Data.Infos.Place {
         public List<GetTableSummary_ByCompNoResult> GetTableSummary_ByCompNo(RequestModels.GetByRowIdRt pRt, ref string pMsg) {
             List<GetTableSummary_ByCompNoResult> _rtn = new List<GetTableSummary_ByCompNoResult>();
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtn = _dc.GetTableSummary_ByCompNo(pRt.bMainCompNo, pRt.bMainCageCodeIn).ToList();
                     pMsg = "OK";
@@ -772,7 +774,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetMCustomerTelbLogBySessionIDResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetMCustomerTelbLogBySessionID(pRt.pSessionID, pRt.pRollTranRid).ToList();
                 }
@@ -790,7 +792,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetIOUByRollTranNo_PLACEResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetIOUByRollTranNo_PLACE(pRt.pRollTranNo).ToList();
                 }
@@ -808,7 +810,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCustTotalWinLossByRollTranNo_PLACEResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCustTotalWinLossByRollTranNo_PLACE(pRt.pRollTranNo).ToList();
                 }
@@ -841,7 +843,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetOperateTranDtl_PLACEResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetOperateTranDtl_PLACE(pRt.pCompNo).ToList();
                 }
@@ -885,7 +887,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCustWinLossTranByCustomerResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCustWinLossTranByCustomer(pRt.pRowID, pRt.pCustomerRid, pRt.pRollTranNo).ToList();
                 }
@@ -902,7 +904,7 @@ namespace RollsMary.Data.Infos.Place {
         public List<GetCustomerCountTelebetTranResult> GetCustomerCountTelebetTran(GetCustomerCountTelebetTranRt pRt, ref string pMsg) {
             List<GetCustomerCountTelebetTranResult> _rtn = new List<GetCustomerCountTelebetTranResult>();
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtn = _dc.GetCustomerCountTelebetTran(pRt.pCompNo, pRt.pOperateType).ToList();
                     pMsg = "OK";
@@ -919,7 +921,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetPlaceNotifyTranLstResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetPlaceNotifyTranLst(pRt.pCompNo).ToList();
                 }
@@ -937,7 +939,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetPlaceNotifyTranMDLstResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetPlaceNotifyTranMDLst(pRt.pCompNo).ToList();
                 }
@@ -956,7 +958,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetRemark_InReading_PLACEResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetRemark_InReading_PLACE(pRt.pCustWinLossTranRID, pRt.pRemarkType, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
@@ -1010,7 +1012,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCustWinLossStaffResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCustWinLossStaff(pRt.pCustWinLossTranRID, pRt.pOperateTranDtlRID).ToList();
                 }
@@ -1065,7 +1067,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetShiftUser_PlaceFollowResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetShiftUser_PlaceFollow(pRt.pDate, pRt.pCompNo, pRt.pDeptCode, pRt.pShift, pRt.pRejectUseID, pRt.pSetDateTime).ToList();
                 }
@@ -1083,7 +1085,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetAllShiftUser_PlaceResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetAllShiftUser_Place(pRt.pDate, pRt.pCompNo, pRt.pDeptCode, pRt.pShift, pRt.pSetDateTime).ToList();
                 }
@@ -1117,7 +1119,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCompWinLossTranResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
 
                     _rtnList = _dc.GetCompWinLossTran(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLocation, pRt.pFromDate, pRt.pToDate, pRt.bPageSize, pRt.bPageNum).ToList();
@@ -1135,7 +1137,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCompWinLossTranDtl_ByCompWLTranRIDResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
 
                     _rtnList = _dc.GetCompWinLossTranDtl_ByCompWLTranRID(pRt.pCompWLTranRowID, pRt.pCompNo, pRt.bCageCodeIn, pRt.pDate, pRt.pSpecialRole, pRt.pIsTemplate).ToList();
@@ -1173,7 +1175,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetTable_MaroonResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
 
                     _rtnList = _dc.GetTable_Maroon(pRt.pCompNo, pRt.pCageCodeIn).ToList();
@@ -1358,7 +1360,7 @@ namespace RollsMary.Data.Infos.Place {
         public List<GetCustWinLossRemarkByRollTranNoResult> GetCustWinLossRemarkByRollTranNo(GetCustWinLossRemarkByRollTranNoRt pRt, ref string pMsg) {
             List<GetCustWinLossRemarkByRollTranNoResult> _rtnList = new List<GetCustWinLossRemarkByRollTranNoResult>();
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCustWinLossRemarkByRollTranNo(pRt.pRollTranNo).ToList();
                 }
@@ -1546,7 +1548,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCustWinLoss_RelatedResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetCustWinLoss_Related(pRowID).ToList();
                 }
 
@@ -1563,7 +1565,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetSMSCustWinLossRemarkResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetSMSCustWinLossRemark(pCustWinLossTranRID).ToList();
                 }
 
@@ -1654,6 +1656,23 @@ namespace RollsMary.Data.Infos.Place {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetCustWinLossTableStaff_ShifCut", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCustWinLossIPadTableAmtResult> GetCustWinLossIPadTableAmt(GetCustWinLossIPadTableAmtRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<GetCustWinLossIPadTableAmtResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _rtnList = _dc.GetCustWinLossIPadTableAmt(pRt.pFollowBy, pRt.pCompNo, pRt.pCageCodeIn).ToList();
+                }
+
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCustWinLossIPadTableAmt", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -1774,7 +1793,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetQuickTranRequestByRowIDResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetQuickTranRequestByRowID(pRowID).ToList();
                 }
 
@@ -1827,6 +1846,8 @@ namespace RollsMary.Data.Infos.Place {
         /// <returns></returns>
         public SUNCRM_GetAgentResult GetAgentBySPNameAndParam(string spName, string[] param, ref string pMsg) {
             SUNCRM_GetAgentResult _rtnList = new SUNCRM_GetAgentResult();
+            string errMsg = "";
+            int? errCode = 0;
             try {
                 using (Place_CRMDataContext _dc = new Place_CRMDataContext(connectionString)) {
                     _dc.CommandTimeout = 180;
@@ -1844,11 +1865,10 @@ namespace RollsMary.Data.Infos.Place {
                         case "SUNCRM_GetAgentImage":
                             _rtnList.Image = _dc.SUNCRM_GetAgentImage(param[0]).ToList();
                             break;
+                        case "SUNCRM_GetAgentPerformance_Rolling":
                         case "SUNCRM_GetAgentPerformance":
                             _rtnList.Performance = _dc.SUNCRM_GetAgentPerformance(param[0]).ToList();
-                            break;
-                        case "SUNCRM_GetAgentPerformance_Rolling":
-                            _rtnList.Performance_Rolling = _dc.SUNCRM_GetAgentPerformance_Rolling(param[0], param[1]).ToList();
+                            _rtnList.Performance_Rolling = _dc.SUNCRM_GetAgentPerformance_Rolling(param[0], _rtnList.Performance.FirstOrDefault()?.wAgentTypeAP).ToList();
                             break;
                         case "SUNCRM_GetAgentCredit":
                             _rtnList.Credit = _dc.SUNCRM_GetAgentCredit(param[0]).ToList();
@@ -1885,20 +1905,25 @@ namespace RollsMary.Data.Infos.Place {
                             }
                             break;
                         case "SUNCRM_GetAgentSchedule":
-                            _rtnList.Schedule = _dc.SUNCRM_GetAgentSchedule(param[0]).ToList();
+                            _rtnList.Schedule = _dc.SUNCRM_GetAgentScheduleByDate(param[0], DateTime.Parse(param[1]).AddDays(-3), DateTime.Parse(param[1]).AddDays(3), ref errCode, ref errMsg).ToList();
+                            _rtnList.AgentActivity = _dc.SUNCRM_GetAgentActivityDate(param[0], DateTime.Parse(param[1]), ref errCode, ref errMsg).ToList();
                             break;
                         case "SUNCRM_GetAgentMeetUp":
-                            _rtnList.Meet = _dc.SUNCRM_GetAgentMeetUp(param[0]).ToList();
+                            _rtnList.Meet = _dc.SUNCRM_GetAgentMeetUpV2(param[0]).ToList();
                             break;
-                        case "SUNCRM_GetAgentComment":
+                        case "SUNCRM_GetAgentRequest":
                             _rtnList.Request = _dc.SUNCRM_GetAgentComment(param[0], "R").ToList();
+                            break;
+                        case "SUNCRM_GetAgentComplaint":
                             _rtnList.Complaint = _dc.SUNCRM_GetAgentComment(param[0], "C").ToList();
                             break;
                         case "SUNCRM_GetAgentShoppingRecord":
-                            _rtnList.ShoppingRecord = _dc.SUNCRM_GetAgentShoppingRecord(param[0]).ToList();
+                            _rtnList.ShoppingRecord = _dc.SUNCRM_GetAgentShoppingRecord(param[0], param[1]).ToList();
                             break;
                         case "SUNCRM_GetAgentPreferenceAndInterest":
-                            _rtnList.PreferenceAndInterest = _dc.SUNCRM_GetAgentPreferenceAndInterest(param[0]).ToList();
+                            //_rtnList.PreferenceAndInterest = _dc.SUNCRM_GetAgentPreferenceAndInterest(param[0]).ToList();
+                            _rtnList.PreferenceMaster = _dc.SUNCRM_GetAgentPreferenceAndInterestV2_Master().ToList();
+                            _rtnList.PreferenceDetail = _dc.SUNCRM_GetAgentPreferenceAndInterestV2_Details(param[0]).ToList();
                             break;
                         case "SUNCRM_GetAgentFavoriteVIPHotel":
                             _rtnList.FavoriteVIPHotel = _dc.SUNCRM_GetAgentFavoriteVIPHotel(param[0]).ToList();
@@ -1941,16 +1966,16 @@ namespace RollsMary.Data.Infos.Place {
                     }
 
                     //行程
-                    agent.Schedule = _dc.SUNCRM_GetAgentSchedule(pAgentCodeIn).ToList();
+                    //agent.Schedule = _dc.SUNCRM_GetAgentSchedule(pAgentCodeIn).ToList();
                     //客戶接觸
-                    agent.Meet = _dc.SUNCRM_GetAgentMeetUp(pAgentCodeIn).ToList();
+                    //agent.Meet = _dc.SUNCRM_GetAgentMeetUp(pAgentCodeIn).ToList();
                     //需求
                     agent.Request = _dc.SUNCRM_GetAgentComment(pAgentCodeIn, "R").ToList();
 
                     //投訴
                     agent.Complaint = _dc.SUNCRM_GetAgentComment(pAgentCodeIn, "C").ToList();
                     //消費記錄
-                    agent.ShoppingRecord = _dc.SUNCRM_GetAgentShoppingRecord(pAgentCodeIn).ToList();
+                    //agent.ShoppingRecord = _dc.SUNCRM_GetAgentShoppingRecord(pAgentCodeIn).ToList();
                     //喜好
                     agent.PreferenceAndInterest = _dc.SUNCRM_GetAgentPreferenceAndInterest(pAgentCodeIn).ToList();
                     //戶口資訊
@@ -1971,7 +1996,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCompWinLossTranRatioResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     _rtnList = _dc.GetCompWinLossTranRatio(pRt.pType, pRt.pCode, pRt.pYearMth, pRt.bPageSize, pRt.bPageNum).ToList();
@@ -2012,7 +2037,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetMDContactNotesLstResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     _rtnList = _dc.GetMDContactNotesLst(pRt.pRowID, pRt.bMainCompNo, pRt.bCageCodeIn, pRt.pYearMth).ToList();
@@ -2030,7 +2055,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetMDContactNotesDtlLstResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     _rtnList = _dc.GetMDContactNotesDtlLst(pRt.pRefRowID).ToList();
@@ -2193,7 +2218,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCustomerMemberClub_CompanyResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     _rtnList = _dc.GetCustomerMemberClub_Company(pRt.pCustomerRID, pRt.pCompNo, pRt.pAgentCodeIn).ToList();
@@ -2211,7 +2236,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCustWinLossTableStaffLstResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
 
@@ -2262,7 +2287,7 @@ namespace RollsMary.Data.Infos.Place {
                     string _pDtlXMLStr = Transform.ToXML<GetMDContactNotesDtlLstResult>(pRt.pDltLst).InnerXml;
                     pDtlXML = XElement.Parse(_pDtlXMLStr);
 
-                    _dc.SetProcessMDContactNotes(pXML, pDtlXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                    _rtnRowID = _dc.SetProcessMDContactNotes(pXML, pDtlXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).Select(s => s.RowID).FirstOrDefault();
 
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
@@ -2280,7 +2305,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetRollTranInForPlaceByCageV2Result> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     GetPlaceExcludeLineGrpResult _elg = _dc.GetPlaceExcludeLineGrp(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, "").FirstOrDefault();
@@ -2301,7 +2326,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCustWinLossTranByCompV2Result> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     GetPlaceExcludeLineGrpResult _elg = _dc.GetPlaceExcludeLineGrp(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, "").FirstOrDefault();
@@ -2321,7 +2346,7 @@ namespace RollsMary.Data.Infos.Place {
         public List<GetAgentTripDtlByTranResult> GetAgentTripDtlByTran(GetAgentTripDtlByTranRt pRt, ref string pMsg) {
             List<GetAgentTripDtlByTranResult> _rtnList = null;
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetAgentTripDtlByTran(pRt.pTranNo, pRt.pCustWinLossTranRowID).ToList();
                 }
                 pMsg = "OK";
@@ -2336,13 +2361,13 @@ namespace RollsMary.Data.Infos.Place {
             List<GetRollTranPlaceAgentPhotoResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     GetPlaceExcludeLineGrpResult _elg = _dc.GetPlaceExcludeLineGrp(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, "").FirstOrDefault();
                     string _elgStr = _elg == null ? "" : _elg.wPlaceExcludeLineGrp ?? "";
 
-                    _rtnList = _dc.GetRollTranPlaceAgentPhoto(pRt.pCompNo, pRt.pCageCodeIn, pRt.pLineGrp, _elgStr, pRt.pShowOffline, pRt.pDate, pRt.pRowID).ToList();
+                    _rtnList = _dc.GetRollTranPlaceAgentPhoto(pRt.pCompNo, pRt.pCageCodeIn, pRt.pLineGrp, _elgStr, pRt.pShowOffline, pRt.pDate, pRt.pRowID, pRt.pSizeType).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
@@ -2357,7 +2382,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetRollTranDtlByTranV2Result> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
 
@@ -2376,7 +2401,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetAgentTripListByRollInTimeResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
 
@@ -2443,7 +2468,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetMDContactNotesByRollTranNoResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetMDContactNotesByRollTranNo(pRt.pRollTranNo).ToList();
                 }
@@ -2460,9 +2485,9 @@ namespace RollsMary.Data.Infos.Place {
             List<GetMDBossPhoto_ByAgentCodeInResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetMDBossPhoto_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                    _rtnList = _dc.GetMDBossPhoto_ByAgentCodeIn(pRt.pAgentCodeIn, pRt.pSizeType).ToList();
                 }
                 pMsg = "";
                 return _rtnList;
@@ -2477,7 +2502,7 @@ namespace RollsMary.Data.Infos.Place {
         public List<GetCustWinLossTranLogResult> GetCustWinLossTranLog(GetCustWinLossTranLogRt pRt, ref string pMsg) {
             List<GetCustWinLossTranLogResult> _rtnList = null;
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCustWinLossTranLog(pRt.pCustWinLossTranRID).ToList();
                 }
@@ -2492,7 +2517,7 @@ namespace RollsMary.Data.Infos.Place {
         public List<GetAgentTypeRatioResult> GetAgentTypeRatio(GetAgentTypeRatioRt pRt, ref string pMsg) {
             List<GetAgentTypeRatioResult> _rtnList = null;
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetAgentTypeRatio(pRt.pAgentCodeIn).ToList();
                 }
                 pMsg = "OK";
@@ -2686,7 +2711,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetCustWinLossDtl_DraftResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetCustWinLossDtl_Draft(pRt.pCustWinLossTranRID).ToList();
                 }
@@ -2724,7 +2749,7 @@ namespace RollsMary.Data.Infos.Place {
         public List<GetFollowTeamMember_ByAgentCodeInResult> GetFollowTeamMember_ByAgentCodeIn(GetFollowTeamMember_ByAgentCodeInRt pRt, ref string pMsg) {
             List<GetFollowTeamMember_ByAgentCodeInResult> _rtnList = null;
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetFollowTeamMember_ByAgentCodeIn(pRt.pAgentCodeIn, pRt.pDeptCode).ToList();
                 }
@@ -2752,7 +2777,7 @@ namespace RollsMary.Data.Infos.Place {
             GetCustWinLossTran_MDAgentTypeResult _rtn = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
 
                     _rtn = _dc.GetCustWinLossTran_MDAgentType(pRt.RowID).FirstOrDefault();
@@ -2770,7 +2795,7 @@ namespace RollsMary.Data.Infos.Place {
             List<GetAgentAuthByCodeInResult> _rtnList = null;
 
             try {
-                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
                     _rtnList = _dc.GetAgentAuthByCodeIn(pRt.pAgentCodeIn, pRt.pType).ToList();
@@ -2780,6 +2805,76 @@ namespace RollsMary.Data.Infos.Place {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetDocumentByGuidResult> GetDocumentByGuid(GetDocumentByGuidRt pRt, ref string pMsg) {
+            List<GetDocumentByGuidResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetDocumentByGuid(pRt.pGuid, pRt.pSizeType).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<GetAgentFollowMD_ByAgentCodeInResult> GetAgentFollowMD_ByAgentCodeIn(GetAgentFollowMD_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetAgentFollowMD_ByAgentCodeInResult> _rtnList = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentFollowMD_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentFollowMD_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+        public void Add_ErrorLog(Add_ErrorLogRt pRt, ref string pMsg) {
+
+            int? _errCode = 0;
+            string _errMessage = "";
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.WriteErrorLog(pRt.pMainCompNo, pRt.pCompNo, pRt.pFormID, pRt.pError, ref _errCode, ref _errMessage);
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetVersionResult> GetVersion(GetVersionRt pRt, ref string pMsg) {
+            List<GetVersionResult> _rtnList = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetVersion(pRt.pType, pRt.pVersion).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //  AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -2823,5 +2918,40 @@ namespace RollsMary.Data.Infos.Place {
 
         }
         #endregion
+
+        public List<GetSMSCustWinLossTripResult> GetSMSCustWinLossTrip(GetSMSCustWinLossTripRt pRt, ref long? pTripRid, ref string pMsg) {
+            List<GetSMSCustWinLossTripResult> _rtnList = null;
+
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSCustWinLossTrip(pRt.pTableRid, pRt.pTableName, ref pTripRid).ToList();
+                }
+
+                pMsg = "";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRoleFunctionList_ByTypeResult> GetRoleFunctionList(GetRoleFunctionList_ByTypeRt pRt, ref string pMsg) {
+            List<GetRoleFunctionList_ByTypeResult> _rtnList = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetRoleFunctionList_ByType(pRt.pUsrId, pRt.pType, ref pMsg).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //  AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

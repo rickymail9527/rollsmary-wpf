@@ -1,5 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
+using RollsMary.Share.Global;
 using RollsMary.Share.Models;
 using System;
 using System.Collections;
@@ -14,7 +15,7 @@ namespace CRM.Booking.Provider {
         public ExpenseTypeProvider() {
             List<Option> _expenseList = new List<Option>();
             IBookingRepository _shareRepository = new BookingRepository();
-            GetExpenseTypeRp _expenseType = _shareRepository.GetExpenseType(new GetExpenseTypeRt() { pName = null, pwCode = null, bPageSize = int.MaxValue, pwExpenseCategory = null, pStatus = "A" });
+            GetExpenseTypeRp _expenseType = _shareRepository.GetExpenseType(new GetExpenseTypeRt() { pName = null, pCode = null, bPageSize = int.MaxValue, pExpenseCategory = null, pStatus = "A", bIp = LoginInfo.wCurrentIp });
 
             List<GetExpenseType_BookingResult> _expenseTypeList = _expenseType.wLst.ToList();
 
@@ -25,9 +26,15 @@ namespace CRM.Booking.Provider {
             ExpenseTypeList = _expenseList.OrderBy(ob => ob.Key);
         }
 
+        public ExpenseTypeProvider(IEnumerable<GetExpenseType_BookingResult> _expenseTypeLst) {
+            if (_expenseTypeLst?.Count() > 0) {
+                ExpenseTypeList = _expenseTypeLst.Where(item => item.wStatus == 'A').Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.wCode.ToString() }).OrderBy(item => item.Key);
+            }
+        }
+
         public IEnumerable GetSuggestions(string filter, string paramIn) {
             if (string.IsNullOrWhiteSpace(filter)) return ExpenseTypeList;
-            return ExpenseTypeList
+            return ExpenseTypeList?
                     .Where(dp => dp.Title.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || dp.Key.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                     .ToList();
         }

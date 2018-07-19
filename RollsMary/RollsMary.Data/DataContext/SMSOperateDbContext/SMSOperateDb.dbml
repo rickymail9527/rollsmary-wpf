@@ -21,29 +21,6 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
-  <Function Name="spq.GetSMSOperateShareTelLst" Method="GetSMSOperateShareTelLst">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pSectionNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pXMLDelCompRIDLst" Type="System.Xml.Linq.XElement" DbType="Xml" />
-    <ElementType Name="GetSMSOperateShareTelLstResult">
-      <Column Name="rowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wOperateCompRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wShareCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wTelSMS" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wSMSLanguage" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wIsSMSShowAllRatio" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsSMSShowAgent" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsManagement" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wCompPortionStr" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
-      <Column Name="wOperateAgent" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wCustomerCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wIsNewOpen" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spa.WriteErrorLog" Method="WriteErrorLog">
     <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
@@ -233,5 +210,34 @@
       <Column Name="wTotalWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wTotalWinLossHKD_Comp" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSOperateShareTelLst" Method="GetSMSOperateShareTelLst">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pSectionNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pXMLDelCompRIDLst" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="GetSMSOperateShareTelLstResult">
+      <Column Name="rowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wOperateCompRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wShareCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTelSMS" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wSMSLanguage" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIsSMSShowAllRatio" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsSMSShowAgent" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsManagement" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCompPortionStr" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wOperateAgent" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wCustomerCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsNewOpen" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wNewSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetProcessOperateSMSToOpsMan" Method="SetProcessOperateSMSToOpsMan">
+    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
   </Function>
 </Database>

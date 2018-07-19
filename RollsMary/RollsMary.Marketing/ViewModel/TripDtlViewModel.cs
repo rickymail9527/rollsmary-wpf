@@ -385,6 +385,7 @@ namespace RollsMary.Marketing.ViewModel {
                 TripResult.wUpdBy = this.UpdateUserRid ?? 0;
                 _list.Add(TripResult);
                 SetProcessTripRt _rt = new SetProcessTripRt() {
+                    bMainCompNo = LoginInfo.wCompMainNo,
                     pTripData = _list.ToArray(),
                     pTripDtlListData = (new List<GetTripDtlLst_ByTripRidResult>()).ToArray()
 

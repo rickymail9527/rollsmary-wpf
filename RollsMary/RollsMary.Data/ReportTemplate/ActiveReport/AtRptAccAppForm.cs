@@ -13,15 +13,13 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
     /// <summary>
     /// Summary description for AtRptAccTypeUpDn.
     /// </summary>
-    public partial class AtRptAccAppForm : DataDynamics.ActiveReports.ActiveReport
-    {
+    public partial class AtRptAccAppForm : DataDynamics.ActiveReports.ActiveReport {
 
         private List<GetRptAccAppFormResult> _appFormDataLst = new List<GetRptAccAppFormResult>();
         //private BitmapImage _image = new BitmapImage();
         Dictionary<string, BitmapImage> _imageLst = new Dictionary<string, BitmapImage>();
 
-        public AtRptAccAppForm()
-        {
+        public AtRptAccAppForm() {
             //
             // Required for Windows Form Designer support
             //
@@ -63,7 +61,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 txtCreateDate.Text = _rtn.wCreateDate == null ? "" : _rtn.wCreateDate.Value.ToString(ConstantString.STR_DATE);
                 txtComp.Text = _rtn.wCompCName;
                 txtReferStaff.Text = string.IsNullOrEmpty(_rtn.wIntroducerStaff) ? "無" : _rtn.wIntroducerStaff;
-                txtExpAutoTransfer.Text = _rtn.wExpAutoTransfer == 'Y' ? "是" : "否";
+                txtFollowStaff.Text = _rtn.wFollowStaff;
                 txtAccType.Text = _rtn.wAppliedByCName;
 
                 txtType.Text = _rtn.wAcctTypeCName;
@@ -109,13 +107,13 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                         AuthSignData.Image = Func.BitmapImage2Bitmap(_imageLst[_agentCodeIn_Auth]);
                     }
                 }
-            }            
+            }
         }
 
         private void CheckField(Label txb, Label txbData) {
             if (txbData == null || txbData.Text == null) return;
             string _text = txbData.Text.ToString().Trim();
-            if (_text == "Y") {                
+            if (_text == "Y") {
                 txb.BackColor = System.Drawing.Color.PeachPuff;
             } else {
                 txb.BackColor = System.Drawing.Color.Transparent;

@@ -1,6 +1,5 @@
 ﻿using DevExpress.Xpf.Charts;
 using GalaSoft.MvvmLight.Command;
-using Newtonsoft.Json;
 using RollsMary.Base.Model.Messages;
 using RollsMary.Share.Global.OptionLst.Marketing;
 using RollsMary.Share.Models;
@@ -144,6 +143,13 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
                 Set(() => BarDataList, ref _barDataList, value);
             }
         }
+
+        private bool __HorizontalBar = true;
+        public bool HorizontalBar {
+            get { return __HorizontalBar; }
+            set { Set(() => HorizontalBar, ref __HorizontalBar, value); }
+        }
+
         #endregion "getter and setter"
 
         #region "Private function"
@@ -156,8 +162,9 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
 
         private void OnViewBarCommand(object pParam) {
             try {
-                ChartXYBarDisplayModel _barDisplay = JsonConvert.DeserializeObject<ChartXYBarDisplayModel>(pParam.ToString());
-                ChartDisplayModelMessage _message = new ChartDisplayModelMessage() { wGroupTypeCode = _barDisplay.wGroupTypeCode };
+                //ChartXYBarDisplayModel _barDisplay = JsonConvert.DeserializeObject<ChartXYBarDisplayModel>(pParam.ToString());
+                ChartXYBarDisplayModel _barDisplay = pParam as ChartXYBarDisplayModel;
+                ChartDisplayModelMessage _message = new ChartDisplayModelMessage() { wGroupTypeCode = _barDisplay.wGroupTypeCode2, wGroupAgentList = _barDisplay.wGroupAgentList };
                 GalaSoft.MvvmLight.Messaging.Messenger.Default.Send(_message);
             } catch (System.Exception _ex) {
             }

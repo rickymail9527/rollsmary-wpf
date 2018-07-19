@@ -18,7 +18,7 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
@@ -66,9 +66,11 @@
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
@@ -97,11 +99,21 @@
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\Constants\CRMConstant.cs" />
     <Compile Include="Global\Constants\CRMEnum.cs" />
+    <Compile Include="Global\OptionLst\AirportLst.cs" />
+    <Compile Include="Global\OptionLst\EventCodeLst.cs" />
+    <Compile Include="Global\OptionLst\UserLst.cs" />
+    <Compile Include="Global\OptionLst\HotelLst.cs" />
     <Compile Include="Global\OptionLst\PromotionSMSAgentTabButtonLst.cs" />
+    <Compile Include="Global\OptionLst\RouteLst.cs" />
+    <Compile Include="Global\OptionLst\ServiceCounterLst.cs" />
+    <Compile Include="Global\OptionLst\TicketCollectionPointLst.cs" />
+    <Compile Include="Global\OptionLst\TravelAgencyList.cs" />
+    <Compile Include="Helper\ComparisonExtension.cs" />
     <Compile Include="Helper\ExportExcel.cs" />
-    <Compile Include="Helper\IEnumerableUtil.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Helper\CustomQueryView.cs" />
+    <Compile Include="Helper\ValueTypeUtils.cs" />
+    <Compile Include="Helper\WindowHelper.cs" />
     <Compile Include="Model\AdditionalExpensesDetails.cs" />
     <Compile Include="Model\AdditionalExpensesModel.cs" />
     <Compile Include="Model\AdditionalExpenseServiceCounter.cs" />
@@ -110,7 +122,6 @@
     <Compile Include="Model\Extend\GetTaskSheetLst_BaseResult.cs" />
     <Compile Include="Model\GridStatusHandler.cs" />
     <Compile Include="Model\ImageExtension.cs" />
-    <Compile Include="Model\PassengerInfoModel.cs" />
     <Compile Include="Model\RouteModel.cs" />
     <Compile Include="Model\SetPersonInfoResult.cs" />
     <Compile Include="Model\SetPersonTravelDocInfoResult.cs" />
@@ -150,7 +161,7 @@
     <Compile Include="ViewModel\UserControls\UcTicketCollectionViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcDebitDateViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcUpdatedbyViewModel.cs" />
-    <Compile Include="ViewModel\UserControls\ucAdditionalExpensesLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAdditionalExpensesLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcStrCounterAndAccountViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="ViewModel\eVoucherLstViewModel.cs" />
@@ -202,8 +213,8 @@
     <Compile Include="View\UserControls\UcUpdatedbyView.xaml.cs">
       <DependentUpon>UcUpdatedbyView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\UserControls\ucAdditionalExpensesLstView.xaml.cs">
-      <DependentUpon>ucAdditionalExpensesLstView.xaml</DependentUpon>
+    <Compile Include="View\UserControls\UcAdditionalExpensesLstView.xaml.cs">
+      <DependentUpon>UcAdditionalExpensesLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcStrCounterAndAccountView.xaml.cs">
       <DependentUpon>UcStrCounterAndAccountView.xaml</DependentUpon>
@@ -214,6 +225,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="Service References\ShareService\CRM.Share.ShareService.CRM_GetUsrSMSGroupBySMSTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.CRM_GetUsrSMSTel_ForManageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetAgentAuthListDtl_ByAgentCodeIn_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -245,6 +262,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetCompByUser_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetComplaintForShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetCustomQueryColumnLst_ShareRp.datasource">
@@ -280,7 +300,7 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetEventCodeList_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRequestByRid_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRequestNoForShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetHotelRoom_ShareRp.datasource">
@@ -292,22 +312,7 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetMUsr_ById_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetPassengerDetailListByType_ShareRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetPassengerDetailsByBookingId_ShareRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetPersonAuth_ShareRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetPersonList_ShareRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetPersonTravelDoc_ShareRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetPerson_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetRestaurantSettingByName_ShareRp.datasource">
@@ -316,10 +321,13 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoomAllotment_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoomBookingRefNoByRid_ShareRp.datasource">
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoomBookingRefNoForShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetRoute_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetServiceCounter_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetShiftDetails_ShareRp.datasource">
@@ -328,7 +336,16 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetShow_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSAdditionalExpensesBookingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSHistory_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSSendToSunPeopleForInventoryRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSSendToSunPeopleRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp.datasource">
@@ -355,6 +372,9 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetTicketCollectionPoint_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetTravelAgencyList_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetTravelPackageList_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -362,6 +382,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetUnqualifiedRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetUserByRowIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetUsers_ByDept_ShareRp.datasource">
@@ -521,7 +544,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\UserControls\ucAdditionalExpensesLstView.xaml">
+    <Page Include="View\UserControls\UcAdditionalExpensesLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -244,14 +244,16 @@ namespace CRM.Master.ViewModel {
 
                 SetExpenseTypeRt rt = new SetExpenseTypeRt();
                 SetExpenseTypeRp _rp = new SetExpenseTypeRp();
-
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rp = _repository.SetExpenseType(rt, ParamIn.bActionType);
 
-                if (!_rp.msg.Equals("OK") && _rp.msg.Contains("50001")) {
-                    string _msg = _rp.msg.Replace("(50001)", "");
+                if (!_rp.msg.Equals("OK")) {
+                    string _msg = _rp.msg;
+                    if (_rp.msg.Contains("50001"))
+                        _msg = _rp.msg.Replace("(50001)", "");
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Expense Type Details ", ParamIn.bActionType.ToString(), _msg));
                 } else {
                     Run_CloseCommand();
@@ -291,6 +293,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0,
                     });
                 SetExpenseTypeRt rt = new SetExpenseTypeRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetExpenseType(rt, ActionType.DELETE);

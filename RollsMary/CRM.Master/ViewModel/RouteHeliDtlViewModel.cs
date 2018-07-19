@@ -1,6 +1,5 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
-using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
@@ -294,6 +293,7 @@ namespace CRM.Master.ViewModel {
                      });
                 SetRouteRt rt = new SetRouteRt();
                 SetRouteRp rp = new SetRouteRp();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
@@ -306,7 +306,7 @@ namespace CRM.Master.ViewModel {
                 } else {
                     IsError = false;
                     //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
-                    Common.mCRMRouteList = null;
+                    CRM.Share.Global.OptionLst.RouteLst.ClearRouteLst();
                     Run_CloseCommand();
                 }
 
@@ -345,6 +345,7 @@ namespace CRM.Master.ViewModel {
                         wUpdBy = base.UpdateUserRid ?? 0
                     });
                 SetRouteRt rt = new SetRouteRt();
+                rt.bIp = LoginInfo.wCurrentIp;
                 rt.pLst = list.ToArray();
                 rt.bActionType = 'D';
                 _repository.SetRoute(rt, ActionType.DELETE);

@@ -1310,6 +1310,9 @@ namespace RollsMary.CreditControl.ViewModel {
                         UcCreditControlDtlVM.UcCreditTabItemVM.Load_ContactHistory(ContactResult.wAgentCodeIn);
 
                         SelectedAgent(ContactResult.wAgentCodeIn);
+
+                        //2018-06-07 版面每次SAVE後都要User refresh一下，User當然可以不refresh
+                        Run_Base_Command(CommandLst.SearchCommand);
                     } else {
                         ShowMessage(DialogType.Error, string.Format("{0}({1})", Lang.global_msgFail, _rtn.ErrCode) + "\n" + _rtn.msg);
                     }

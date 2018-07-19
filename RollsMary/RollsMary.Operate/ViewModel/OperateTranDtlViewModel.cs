@@ -34,6 +34,32 @@ namespace RollsMary.Operate.ViewModel {
     /// </summary>
     public class OperateTranDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
         public override void Cleanup() {
+
+            if (_UcAgentVM != null) {
+                _UcAgentVM.Cleanup();
+                _UcAgentVM = null;
+            }
+
+            if (_UcAgentIntroducerVM != null) {
+                _UcAgentIntroducerVM.Cleanup();
+                _UcAgentIntroducerVM = null;
+            }
+            if (_UcCustomerVM != null) {
+                _UcCustomerVM.Cleanup();
+                _UcCustomerVM = null;
+            }
+
+            if (_UcGameSiteVM != null) {
+                _UcGameSiteVM.Cleanup();
+                _UcGameSiteVM = null;
+            }
+
+
+            if (_UcOpPhotoVM != null) {
+                _UcOpPhotoVM.Cleanup();
+                _UcOpPhotoVM = null;
+            }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<OperateTranDtlViewModel>(TypeKey);
@@ -150,8 +176,24 @@ namespace RollsMary.Operate.ViewModel {
                 return false;
             }
             //Task #37422 黑名單客人不能開新營運數(營運單)
-            if (OperateTranDtl.RowID == 0 && UcCustomerVM.CustomerData != null && UcCustomerVM.CustomerData.wIsBlackList == 'Y') {
+            if (OperateTranDtl.RowID == 0 && UcCustomerVM.CustomerDataFullLst != null && UcCustomerVM.CustomerDataFullLst.Where(r => r.RowID == UcCustomerVM.wCustomerRID).Select(s => s.wIsBlackList).FirstOrDefault() == 'Y') {
                 ShowMessage(DialogType.Caution, Lang.txtCustInBlackListGetOrderErrorInfo);
+                return false;
+            }
+
+            //Task #41337 (Story #41334) OP#15163 Feature 營運客人黑名單 （Phase 2） 關聯的Mapping客人,如果有黑名單,則提醒
+            if (OperateTranDtl.RowID == 0 && UcCustomerVM.BlackCustomerMappingData != null && UcCustomerVM.BlackCustomerMappingData.RowID > 0) {
+                string _agentInfo = string.Empty;
+                string _custInfo = string.Empty;
+                if (UcCustomerVM.BlackCustomerMappingData.wIsBlackList == 'Y') {
+                    _agentInfo = UcCustomerVM.BlackCustomerMappingData.wAgentCode_Display + " " + UcCustomerVM.BlackCustomerMappingData.wAgentCName;
+                    _custInfo = UcCustomerVM.BlackCustomerMappingData.wCustCName;
+                } else if (UcCustomerVM.BlackCustomerMappingData.wMappingIsBlackList == 'Y') {
+                    _agentInfo = UcCustomerVM.BlackCustomerMappingData.wMappingAgentCode_Display + " " + UcCustomerVM.BlackCustomerMappingData.wMappingAgentCName;
+                    _custInfo = UcCustomerVM.BlackCustomerMappingData.wMappingCustCName;
+                }
+
+                ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoSimilarCustBlackList, UcCustomerVM.wCustCName, _agentInfo, _custInfo));
                 return false;
             }
 
@@ -501,6 +543,26 @@ namespace RollsMary.Operate.ViewModel {
                 if (__ShowDtl_Command == null)
                     __ShowDtl_Command = new RelayCommand<object>((param) => Check_Detail(param as string));
                 return __ShowDtl_Command;
+            }
+        }
+
+        private ICommand _AddOperateTableHisCommand;
+        public ICommand AddOperateTableHisCommand {
+            get {
+                if (_AddOperateTableHisCommand == null) {
+                    _AddOperateTableHisCommand = new RelayCommand(OnAddOperateTableHisCommand);
+                }
+                return _AddOperateTableHisCommand;
+            }
+        }
+
+        private ICommand _EditOperateTableHisCommand;
+        public ICommand EditOperateTableHisCommand {
+            get {
+                if (_EditOperateTableHisCommand == null) {
+                    _EditOperateTableHisCommand = new RelayCommand<GetOperateTableHisListResult>(OnEditOperateTableHisCommand);
+                }
+                return _EditOperateTableHisCommand;
             }
         }
 
@@ -922,9 +984,16 @@ namespace RollsMary.Operate.ViewModel {
             set { Set(() => FollowStaffLst, ref __FollowStaffLst, value); }
         }
 
+        private ObservableCollection<GetOperateTableHisListResult> __OperateTableHisLst;
+        public ObservableCollection<GetOperateTableHisListResult> OperateTableHisLst {
+            get { return __OperateTableHisLst; }
+            set { Set(() => OperateTableHisLst, ref __OperateTableHisLst, value); }
+        }
+
         private ShiftUserModel __getShiftUserModel = new ShiftUserModel();
 
         private List<OpFaceModel> __opFaceLst = new List<OpFaceModel>();
+        private List<GetCustomerMappingByCustRIDResult> __customerMappingByCustRIDLst = new List<GetCustomerMappingByCustRIDResult>();
 
         private ObservableCollection<GetOperateTranSettleDtlByOperateTranRIDResult> _OperateTranSettleDtlByOperateTranRIDLst;
         public ObservableCollection<GetOperateTranSettleDtlByOperateTranRIDResult> OperateTranSettleDtlByOperateTranRIDLst {
@@ -1543,6 +1612,26 @@ namespace RollsMary.Operate.ViewModel {
             }
             set { Set(() => TxtFollowerCName, ref _TxtFollowerCName, value); }
         }
+
+        private bool _IsEnableAddOperateTableHis = true;
+        public bool IsEnableAddOperateTableHis {
+            get {
+                return _IsEnableAddOperateTableHis;
+            }
+            set {
+                Set(() => IsEnableAddOperateTableHis, ref _IsEnableAddOperateTableHis, value);
+            }
+        }
+
+        private bool _IsBusyCtrlOperateTableHis;
+        public bool IsBusyCtrlOperateTableHis {
+            get {
+                return _IsBusyCtrlOperateTableHis;
+            }
+            set {
+                Set(() => IsBusyCtrlOperateTableHis, ref _IsBusyCtrlOperateTableHis, value);
+            }
+        }
         #endregion
 
         #region functions
@@ -1568,7 +1657,8 @@ namespace RollsMary.Operate.ViewModel {
             //SelectedCommType = OperateTranDtl.wCommType;
 
             LoadOpTranDtlPhoto();
-            LoadOpCustPhotoDtl();
+            //2018-03-05 17:32 LoadOpCustPhotoDtl更改為Load完OperateTranDtl后再Load, 因為Function里面會從OperateTranDtl取值
+            //LoadOpCustPhotoDtl();
         }
 
         private void NewData() {
@@ -1668,7 +1758,7 @@ namespace RollsMary.Operate.ViewModel {
                 __tmpCustFixRate = 0;
                 __tmpCapitalFixRate = 0;
                 IsEnableFollow = false;
-
+                IsEnableAddOperateTableHis = false;//新增單的時候，不給報數
                 //第一次加載的時候需要默認值
                 if (LookUpByTypeLst != null && LookUpByTypeLst.Where(s => s.wCode == OperateTranDtl.wCommType && s.wType == "COMMTYPERATE") != null) {
                     OperateTranDtl.wCommRate = Convert.ToDecimal(LookUpByTypeLst.Where(s => s.wCode == OperateTranDtl.wCommType && s.wType == "COMMTYPERATE").Select(p => p.wTitle).FirstOrDefault());
@@ -1756,6 +1846,7 @@ namespace RollsMary.Operate.ViewModel {
             }
 
             LoadOpTranCustHis();
+            LoadOperateTableHis(OperateTranDtl.wOperateTranRID);
         }
         private async void LoadOperateTranDtl(bool pIsPreload = true) {
             try {
@@ -1914,10 +2005,16 @@ namespace RollsMary.Operate.ViewModel {
                     } else {
                         UcGameSiteVM.wTitleField = OperateTranDtl.wGameSiteName;
                     }
+                    if (OperateTranDtl.RowID <= 0) {
+                        UcCustomerVM.IsShowBlackCustMessage = true;
+                    }
 
                     //因為TranComp要跟局數，而局數要從OperateTranDtl取得，所以修改到此
                     LoadOpTranComp();
                     SetVisCommDay();
+
+                    //2018-03-05 17:32 LoadOpCustPhotoDtl更改為Load完OperateTranDtl后再Load, 因為Function里面會從OperateTranDtl取值
+                    LoadOpCustPhotoDtl();
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                     if (OperateTranDtlLst != null) {
@@ -2285,6 +2382,27 @@ namespace RollsMary.Operate.ViewModel {
             }
         }
 
+        private async void LoadOperateTableHis(long pOperateTranRID) {
+            try {
+                IsBusyCtrlOperateTableHis = true;
+                GetOperateTableHisListRt _rt = new GetOperateTableHisListRt() { pOperateTranRID = pOperateTranRID };
+                GetOperateTableHisListRp _rp = await __repositoryDb.GetOperateTableHisList(_rt);
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, _rp.msg);
+                    return;
+                } else {
+                    if (_rp.wRecordCount > 0) {
+                        OperateTableHisLst = new ObservableCollection<GetOperateTableHisListResult>(_rp.wLst);
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                }
+            } finally {
+                IsBusyCtrlOperateTableHis = false;
+            }
+
+        }
+
         private void UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "wAgentCodeIn") {
                 UcCustomerVM.wAgentCodeIn = _UcAgentVM.wAgentCodeIn;
@@ -2385,6 +2503,7 @@ namespace RollsMary.Operate.ViewModel {
             if (SysInfo.IsOK(_rp.msg)) {
                 SavePhotoFile(_rp.wDtlRID);
                 SaveFaceProcessData(_rp.wDtlRID);
+                SaveCustomerMapping();
                 SaveCustPhoto(_rp.wDtlRID, _rp.wOpeateTranDtlResult.wRefNo);
                 //這里改為自動發送SMS的原因是怕造假,場面狀態要為確認的才發，不是確認要到場面-->場面管理那邊確認，並且dbo.mSysTable 的 wItemCode='IS_OPERATESMS_SEND_BY_PLACE' 為 'Y'才發
                 //admin mode做的任何修改都不發SMS
@@ -2531,6 +2650,26 @@ namespace RollsMary.Operate.ViewModel {
                 }
             }
 
+        }
+
+        private async void SaveCustomerMapping() {
+            if (__customerMappingByCustRIDLst != null && __customerMappingByCustRIDLst.Where(r => r.wCustomerRID == OperateTranDtl.wCustomerRID && r.wCustomerRID != r.wMappingCustRID && (r.RecordState == "I" || r.RecordState == "D")).Count() > 0) {
+                GetCustomerMappingByCustRIDResult[] _lst = (from o in __customerMappingByCustRIDLst
+                                                            where o.wCustomerRID != o.wMappingCustRID && (o.RecordState == "I" || o.RecordState == "D")
+                                                            select new GetCustomerMappingByCustRIDResult {
+                                                                RowID = o.RowID,
+                                                                wCustomerRID = o.wCustomerRID,
+                                                                wMappingCustRID = o.wMappingCustRID,
+                                                                wUpdBy = o.wUpdBy,
+                                                                wUpdDt = o.wUpdDt,
+                                                                RecordState = o.RecordState
+                                                            }).ToArray();
+                SetCustomerMappingRt _rt = new SetCustomerMappingRt() { pLst = _lst, bMainCompNo = LoginInfo.wCompNo };
+                OperateDbService.OnlyMsgRp _rp = await __repositoryDb.SetCustomerMapping(_rt);
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            }
         }
 
         private void SendSMS(GetOperateTranDtlResult pResult) {
@@ -2932,6 +3071,28 @@ namespace RollsMary.Operate.ViewModel {
 
         }
 
+        private void OnAddOperateTableHisCommand() {
+            if (OperateTranDtl != null && OperateTranDtl.RowID > 0) {
+                if(CreatePopup(typeof(View.Popup.PopupOperateTableHisView), "", new ModelBase() {
+                    bRowID = OperateTranDtl.wOperateTranRID,
+                    bActionType = ActionType.INSERT
+                }, true)) {
+                    LoadOperateTableHis(OperateTranDtl.wOperateTranRID);
+                }
+            }
+        }
+
+        private void OnEditOperateTableHisCommand(GetOperateTableHisListResult pRecord) {
+            if (OperateTranDtl != null && OperateTranDtl.RowID > 0) {
+                if(CreatePopup(typeof(View.Popup.PopupOperateTableHisView), "", new ModelBase() {
+                    bRowID = pRecord.RowID,
+                    bActionType = ActionType.EDIT
+                }, true)) {
+                    LoadOperateTableHis(OperateTranDtl.wOperateTranRID);
+                }
+            }
+        }
+
         private void SetCompControlVisibility() {
             UcAgentVM.IsShowAgentRemark = false;
             UcAgentIntroducerVM.IsShowAgentRemark = false;
@@ -3289,6 +3450,7 @@ namespace RollsMary.Operate.ViewModel {
                         } else if (m.pResultModel is OperateFaceProcessModel && m.pResultModel != null) {
                             if ((OperateFaceProcessModel)m.pResultModel != null) {
                                 __opFaceLst = ((OperateFaceProcessModel)m.pResultModel).opFaceLst;
+                                __customerMappingByCustRIDLst = ((OperateFaceProcessModel)m.pResultModel).customerMappingLst;
                             }
                         }
 
@@ -3296,6 +3458,7 @@ namespace RollsMary.Operate.ViewModel {
                     LoadOpCustPhotoDtl();
                 }
             });
+            OperateTranDtl.wCustomerRID = UcCustomerVM.wCustomerRID;
             CreatePopup(typeof(PopupOperateFaceProcessView), "FACEPROCESS", new ModelBase() { bData = ((RollsMary.Operate.ViewModel.OperateTranDtlViewModel)param).OperateTranDtl }, true, ActionType.INSERT);
         }
 
@@ -3541,16 +3704,36 @@ namespace RollsMary.Operate.ViewModel {
 
         private void _UcCustomerVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
+                case "wCustomerRID": //fix相同名字的客人不能觸發PropertyChanged的問題 20171229
                 case "wCustCName":
                     LoadOpCustPhotoDtl();
-                    if (UcCustomerVM.wCustomerRID > 0 && UcCustomerVM.CustomerData != null && UcCustomerVM.CustomerData.wIsBlackList == 'Y') {
+                    GetCustomerResult _selectedData = new GetCustomerResult();
+                    if (UcCustomerVM.wCustomerRID > 0 && UcCustomerVM.CustomerDataFullLst != null) {
+                        _selectedData = UcCustomerVM.CustomerDataFullLst.Where(r => r.RowID == UcCustomerVM.wCustomerRID).FirstOrDefault();
+                    }
+                    if (_selectedData != null && _selectedData.wIsBlackList == 'Y') {
                         VischkBlackList = Visibility.Visible;
                         if (OperateTranDtl.RowID <= 0) {
-                            ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoCustBlackList, UcCustomerVM.CustomerData.wCustCName, UcCustomerVM.CustomerData.wBlackListRemark));
+                            ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoCustBlackList, _selectedData.wCustCName, _selectedData.wBlackListRemark));
                         }
 
                     } else {
                         VischkBlackList = Visibility.Collapsed;
+                        //轉移到UcOpCustomerViewModel.GetCustomerMappingLst裡面
+                        //if (OperateTranDtl.RowID <= 0 && UcCustomerVM.wCustomerRID > 0 && UcCustomerVM.BlackCustomerMappingData != null && UcCustomerVM.BlackCustomerMappingData.RowID > 0) {
+                        //    string _agentInfo = string.Empty;
+                        //    string _custInfo = string.Empty;
+                        //    if (UcCustomerVM.BlackCustomerMappingData.wIsBlackList == 'Y') {
+                        //        _agentInfo = UcCustomerVM.BlackCustomerMappingData.wAgentCode_Display + " " + UcCustomerVM.BlackCustomerMappingData.wAgentCName;
+                        //        _custInfo = UcCustomerVM.BlackCustomerMappingData.wCustCName;
+                        //    } else if (UcCustomerVM.BlackCustomerMappingData.wMappingIsBlackList == 'Y') {
+                        //        _agentInfo = UcCustomerVM.BlackCustomerMappingData.wMappingAgentCode_Display + " " + UcCustomerVM.BlackCustomerMappingData.wMappingAgentCName;
+                        //        _custInfo = UcCustomerVM.BlackCustomerMappingData.wMappingCustCName;
+                        //    }
+                        //    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoSimilarCustBlackList, _agentInfo, _custInfo));
+                        //}
+
+
                     }
                     break;
                 default:

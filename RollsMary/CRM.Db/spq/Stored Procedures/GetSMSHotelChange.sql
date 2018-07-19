@@ -48,13 +48,32 @@ AS
                                 INNER JOIN cteClientMin AS cm ON pd.wRoomBookingRid = cm.wRoomBookingRid
                                                                  AND pd.wSeqNo = cm.wMinSeqNo
                                 INNER JOIN mPerson p ON pd.wPersonRid = p.RowID
-                     )
+                     ),
+                cteSMSSendToPeople
+                    AS( SELECT top 1 a.wAgentCodeIn,
+                                     wReqByName= CASE WHEN @pLangCd = 'en-gb' THEN u.wName ELSE u.wCName END,
+                                     wServiceCounterTel=CASE WHEN ISNULL(u.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u.wPrivateTel, '') ELSE '' END
+                          FROM       RollsMary.dbo.mAgent AS a
+                                     INNER JOIN RollsMary.dbo.mAgentFollow AS f ON a.wAgentCodeIn = f.wAgentCodeIn AND f.wStatus = 'A'
+                                     INNER JOIN RollsMary.dbo.mAgentFollowDtl AS l ON f.RowID = l.wAgentFollowRid AND l.wStatus = 'A'
+                                     INNER JOIN RollsMary.dbo.mDepartment AS d ON f.wDeptRid = d.RowID
+                                     INNER JOIN RollsMary.dbo.mUsr AS u ON l.wUsrRid = u.RowID
+                                     INNER JOIN eBooking b ON b.wReqAgentCodeIn=a.wAgentCodeIn
+                                     INNER JOIN eHotelChange hc ON hc.wBookingRid = b.RowID
+                          WHERE      a.wAgentType = 'GAMBLERS' AND d.wCode = 'DEVELOP' AND d.wUserLineGrp = '' AND hc.RowID = @pHotelChangeRowId
+                    )
             SELECT  hc.RowID ,
                     b.wRefNo ,
                     b.wReqAgentCodeIn ,
                     b.wAsstBooker ,
                     b.wAssBookerTel ,
-                    CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
+                    wUseTravelAgency = br.wUseAgencyAllotment,
+                    br.wTravelAgencyRid ,
+                    b.wCoordinator,
+                    b.wUser,
+                    b.wIsUser,
+                    CASE WHEN ISNULL(ss.wReqByName, '') <> '' THEN ss.wReqByName
+                         WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN @pLangCd = 'en-gb' THEN u_req.wName
                                                                      ELSE u_req.wCName
                                                                 END
                          ELSE CASE WHEN @pLangCd = 'en-gb' THEN u.wName
@@ -147,7 +166,8 @@ AS
                                       ELSE u.wName
                                  END ,
                    -- wServiceCounterTel = scc.wTel ,
-                    ( CASE WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
+                    ( CASE WHEN ISNULL(ss.wServiceCounterTel, '') <> '' THEN ss.wServiceCounterTel
+                           WHEN b.wReqDepartment = 'DEVELOP' THEN CASE WHEN ISNULL(u_req.wPrivateTel, '') <> '' THEN '+' + REPLACE(ISNULL(u_req.wPrivateTelCountryCode, ''), '+', '') + '-' + ISNULL(u_req.wPrivateTel, '')
                                                                        ELSE ''
                                                                   END
                            ELSE scc.wTel
@@ -175,6 +195,7 @@ AS
                     LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = hc.wUpdBy
                     LEFT JOIN cteAdditionExpensesData cg ON cg.wHotelChangeRid = hc.RowID
                     LEFT JOIN RollsMary.dbo.mUsr u_req ON u_req.RowID = b.wReqUserRid
+                    LEFT JOIN cteSMSSendToPeople ss ON ss.wAgentCodeIn = b.wReqAgentCodeIn
             WHERE   hc.RowID = @pHotelChangeRowId;
     
     END;

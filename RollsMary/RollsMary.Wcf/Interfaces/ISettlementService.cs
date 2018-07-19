@@ -609,5 +609,65 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetEasyBetMthEndSettle")]
         string SetEasyBetMthEndSettle(SetEasyBetMthEndSettleRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSettleInstantCommSetLst")]
+        GetSettleInstantCommSetLstRp GetSettleInstantCommSetLst(GetSettleInstantCommSetLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSettleInstantCommSet")]
+        ResponseModels.OnlyMsgRp SetSettleInstantCommSet(SetSettleInstantCommSetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSettleInstantCommSetProcess")]
+        ResponseModels.OnlyMsgRp SetSettleInstantCommSetProcess(SetSettleInstantCommSetProcessRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSettleInstantCardSetLst")]
+        GetSettleInstantCardSetLstRp GetSettleInstantCardSetLst(GetSettleInstantCardSetLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSettleInstantCardSet")]
+        ResponseModels.OnlyMsgRp SetSettleInstantCardSet(SetSettleInstantCardSetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSettleInstantCardSetProcess")]
+        ResponseModels.OnlyMsgRp SetSettleInstantCardSetProcess(SetSettleInstantCardSetProcessRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSettleInstantCardSetLst_ByAgent")]
+        GetSettleInstantCardSetLst_ByAgentRp GetSettleInstantCardSetLst_ByAgent(GetSettleInstantCardSetLst_ByAgentRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSettleInstantRollingV3")]
+        GetSettleInstantRollingV3Rp GetSettleInstantRollingV3(GetSettleInstantRollingV3Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetSettleInstantV3")]
+        SetSettleInstantV3Rp SetSettleInstantV3(SetSettleInstantV3Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetChip_ByCompNo")]
+        GetChip_ByCompNoRp GetChip_ByCompNo(GetChip_ByCompNoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOutLineSettleItemSet")]
+        GetOutLineSettleItemSetRp GetOutLineSettleItemSet(GetOutLineSettleItemSetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSettleTranComplexLst_HKD")]
+        GetSettleTranComplex_HKDRp GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt);
     }
 }

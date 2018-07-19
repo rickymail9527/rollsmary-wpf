@@ -202,7 +202,8 @@ namespace CRM.Inventory.ViewModel {
             try {
 
                 GetWarehouseRt _rt = new GetWarehouseRt() {
-                    pRowID = pRowID
+                    pRowID = pRowID,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetWarehouseRp _u = _repository.GetWarehouse(_rt);
                 if (_u.msg == "OK") {
@@ -313,6 +314,7 @@ namespace CRM.Inventory.ViewModel {
                 _lst[0] = WarehouseResultData;
                 _rt.pLst = _lst;
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
+                _rt.bIp = LoginInfo.wCurrentIp;
 
                 SetWarehouseRp _rp = _repository.SetWarehouse(_rt);
                 if (!_rp.msg.Equals("OK")) {
@@ -373,7 +375,8 @@ namespace CRM.Inventory.ViewModel {
                     pWarehouseRidXML = null,
                     pStatus = 'A',
                     pPageNum = 1,
-                    pPageSize = int.MaxValue
+                    pPageSize = int.MaxValue,
+                    bIp = LoginInfo.wCurrentIp
                 };
                 GetWarehouseLstRp _u = _repository.GetWarehouseLst(_rt);
                 if (_u.msg == "OK") {

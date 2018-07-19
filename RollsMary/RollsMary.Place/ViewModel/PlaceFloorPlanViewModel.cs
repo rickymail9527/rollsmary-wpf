@@ -709,7 +709,10 @@ namespace RollsMary.Place.ViewModel {
                                         break;
                                     }
 
-                                    _seatID++;
+                                    _seatID++; 
+                                    if (_seatID == 4) {//Fix 平面圖的Bug: 只係Load到星際, 其他場都load唔到  佢地表示底圖都set唔到 2018-02-11 11:24
+                                        _seatID++;
+                                    }
                                 }
                             }
                             //這裡加上判斷wDisplayID為0的原因是因為要獲取座位的坐標，所以在load完的時候就給wDisplayID賦值過了
@@ -744,6 +747,9 @@ namespace RollsMary.Place.ViewModel {
                                     }
 
                                     _tableSeatID++;
+                                    if (_tableSeatID == 4) {//Fix 平面圖的Bug: 只係Load到星際, 其他場都load唔到  佢地表示底圖都set唔到 2018-02-11 11:24
+                                        _tableSeatID++;
+                                    }
                                 }
                             }
                         }
@@ -1147,7 +1153,7 @@ namespace RollsMary.Place.ViewModel {
 
         }
         private void OnUpdateRowIDMessage(UpdateRowIDMessage pMsg) {
-            if (pMsg.Type == Share.Global.Constants.SignalRCode.QuickTranRequest && pMsg.RowIDLst.Contains(LoginInfo.wUserRid ?? 0)) {
+            if (pMsg.Type == Share.Global.Constants.SignalRCode.QuickTranRequest) { // && pMsg.RowIDLst.Contains(LoginInfo.wUserRid ?? 0)
                 LoadData(true);
             }
         }

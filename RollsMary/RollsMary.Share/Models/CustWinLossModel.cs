@@ -19,6 +19,7 @@ namespace RollsMary.Share.Models {
 
         public string wCustName { get; set; }
         public string wIDNo { get; set; }
+        public string wIDType { get; set; }
         public char wIsCertification { get; set; }
         public System.Nullable<decimal> wCapitalAmt { get; set; }
 
@@ -165,5 +166,8 @@ namespace RollsMary.Share.Models {
 
         public string wIpadCapitalRemark { get; set; }
         public string wIpadLeaveRemark { get; set; }
+        public string wMDAgentType { get; set; }
+        public char wOpenSMSStatus { get; set; }
+        public string wGuid { get; set; }
     }
 }
