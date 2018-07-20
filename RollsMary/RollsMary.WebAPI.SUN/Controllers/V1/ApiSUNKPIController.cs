@@ -85,9 +85,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wOutStandingAmtHKD = 40000,
                         wCheckOutDateTime = DateTime.Now,
                         wLatestReturnDateTime = DateTime.Now,
-                        wStatus = "A",
-                        wIsCurMthIOU = "Y",
-                        wIsCurMthRTN = "N"
+                        wStatus = "A"
+                        //wIsCurMthIOU = "Y",
+                        //wIsCurMthRTN = "N"
                     };
                     _rp_wLst.Add(fakeData);
                     _rp.wLst = _rp_wLst;
@@ -117,12 +117,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     List<SUNKPI_GetAgentInLostLstResult> _dataLst =  _dc.SUNKPI_GetAgentInLostLst(pRt.pUsrID, pRt.pYearMth).ToList();
 
                     foreach (SUNKPI_GetAgentInLostLstResult data in _dataLst) {
-                        if (data.wIsLost == "N") {
+                        if (data.wIsLost == "Y") {
                             _rp_LstLost.Add(data.CastWithPropertyNames<GetAgentInLostDataModel>());
-                        } else if (data.wIsCurMth == "Y") {
-                            _rp_LstNotIn.Add(data.CastWithPropertyNames<GetAgentInLostDataModel>());
-                        } else if (data.wIsCurMth == "N") {
+                        }
+                        if (data.wIsCurMth == "Y") {
                             _rp_LstIn.Add(data.CastWithPropertyNames<GetAgentInLostDataModel>());
+                        }
+                        else if (data.wIsCurMth == "N") {
+                            _rp_LstNotIn.Add(data.CastWithPropertyNames<GetAgentInLostDataModel>());
                         }
                     }
                     _rp.wLst_In = _rp_LstIn;

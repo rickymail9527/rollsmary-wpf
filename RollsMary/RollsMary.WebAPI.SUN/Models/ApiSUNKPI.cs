@@ -119,11 +119,11 @@ namespace RollsMary.WebAPI.SUNKPI.Models {
         [JsonProperty(PropertyName = "LatestInDateTime")]
         public DateTime wLatestInDateTime { get; set; }
 
-        [JsonProperty(PropertyName = "IsCurMth")]
-        public string wIsCurMth { get; set; }
+        //[JsonProperty(PropertyName = "IsCurMth")]
+        //public string wIsCurMth { get; set; }
 
-        [JsonProperty(PropertyName = "IsLost")]
-        public string wIsLost { get; set; }
+        //[JsonProperty(PropertyName = "IsLost")]
+        //public string wIsLost { get; set; }
 
 
     }
@@ -174,11 +174,11 @@ namespace RollsMary.WebAPI.SUNKPI.Models {
         [JsonProperty(PropertyName = "Status")]
         public string wStatus { get; set; }
 
-        [JsonProperty(PropertyName = "IsCurMthIOU")]
-        public string wIsCurMthIOU { get; set; }
+        //[JsonProperty(PropertyName = "IsCurMthIOU")]
+        //public string wIsCurMthIOU { get; set; }
 
-        [JsonProperty(PropertyName = "IsCurMthRTN")]
-        public string wIsCurMthRTN { get; set; }
+        //[JsonProperty(PropertyName = "IsCurMthRTN")]
+        //public string wIsCurMthRTN { get; set; }
     }
 
     public class GetAgentSummaryDetailDataModel {
