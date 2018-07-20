@@ -373,6 +373,7 @@
     <Content Include="ExcelTemplate\ExRptMDContactTranList.xlsx" />
     <Content Include="ExcelTemplate\RptMDWinLossFormV3.xlsx" />
     <Content Include="packages.config" />
+    <Content Include="ExcelTemplate\AtRptRollingOpenPlace.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

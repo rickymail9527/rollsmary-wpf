@@ -1532,6 +1532,9 @@ namespace RollsMary.Report.ViewModel {
                                     _selectedValue += ((Share.Models.Option)_mutiListBox.wListBoxOption[i]).Key;
                                 }
                             }
+                            if (__crtFunCd == "ROLLINGOPENPLACERPT" && string.IsNullOrWhiteSpace(_selectedValue)) {
+                                throw new CustomException(DialogType.Error, Lang.msgRptNeedCompNo);
+                            }
                             _value = string.Format(_item.wParamName, _selectedValue);
                             break;
                         case ParamType.MCHECKLIST:

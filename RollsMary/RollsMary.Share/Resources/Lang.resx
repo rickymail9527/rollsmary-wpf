@@ -28217,4 +28217,10 @@
   <data name="txtDICJ" xml:space="preserve">
     <value>(DICJ)</value>
   </data>
+  <data name="typeROLLINGOPENPLACERPT_Report" xml:space="preserve">
+    <value>開戶地點轉碼報表</value>
+  </data>
+  <data name="msgRptNeedCompNo" xml:space="preserve">
+    <value>必須選擇公司</value> 
+  </data>
 </root>
