@@ -196,6 +196,9 @@ namespace RollsMary.Store.ViewModel {
 
                 //-- }
 
+            } else if (((FinancialCentreModel)ParamIn).bFlowCd == "IVR_ChipB_Roll") {//IVR_ChipB_Roll
+                UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
             }
 
             // Flow
@@ -1885,7 +1888,7 @@ namespace RollsMary.Store.ViewModel {
                         UcAgentVM_Transfer.Reset();
                     }
                 }
-            } else if (((FinancialCentreModel)ParamIn).bFlowCd != "Telebet_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "TelebetB_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBet" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet" && ((FinancialCentreModel)ParamIn).bFlowCd != "IVR_Chip_transfer") {
+            } else if (((FinancialCentreModel)ParamIn).bFlowCd != "Telebet_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "TelebetB_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBet" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet" && ((FinancialCentreModel)ParamIn).bFlowCd != "IVR_Chip_transfer" && (((FinancialCentreModel)ParamIn).bFlowCd != "IVR_ChipB_Roll")) {
                 if (e.PropertyName == "wAgentCodeIn") {
                     UcAgentVM_Transfer.Reset();
                 }
