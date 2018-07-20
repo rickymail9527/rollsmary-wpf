@@ -432,7 +432,7 @@ namespace RollsMary.SignalR.Model {
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
 
                                         foreach (IVRActionVerifyRequestChangeModel _pd in _IVRActionVerifyRequestList) {
-                                            _context.Clients.Group("CISCO_" + _pd.wTelExt_In).pushDeviceData(_pd.wGuid, _pd.wStatus);
+                                            _context.Clients.Group("CISCO_" + _pd.wTelExt_In).pushIVRActionVerifyRequestData(_pd.wGuid, _pd.wStatus);
                                         }
                                     }
                                 }
