@@ -38,6 +38,6 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels {
         public decimal wWinLossAmt { get; set; }
 
         [JsonProperty(PropertyName = "followUserID")]
-        public long wFollowUserID { get; set; }
+        public string wFollowUserID { get; set; }
     }
 }
