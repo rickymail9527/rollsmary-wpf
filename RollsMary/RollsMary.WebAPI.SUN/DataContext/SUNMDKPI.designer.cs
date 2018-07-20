@@ -9,7 +9,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace RollsMary.WebAPI.SUN.DataContext.SUNKPIDataContext
+namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 {
 	using System.Data.Linq;
 	using System.Data.Linq.Mapping;
@@ -23,7 +23,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNKPIDataContext
 	
 	
 	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
-	public partial class SUNKPIDataContext : System.Data.Linq.DataContext
+	public partial class SUNMDKPIDataContext : System.Data.Linq.DataContext
 	{
 		
 		private static System.Data.Linq.Mapping.MappingSource mappingSource = new AttributeMappingSource();
@@ -32,31 +32,31 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNKPIDataContext
     partial void OnCreated();
     #endregion
 		
-		public SUNKPIDataContext() : 
+		public SUNMDKPIDataContext() : 
 				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryConnectionString"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public SUNKPIDataContext(string connection) : 
+		public SUNMDKPIDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public SUNKPIDataContext(System.Data.IDbConnection connection) : 
+		public SUNMDKPIDataContext(System.Data.IDbConnection connection) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public SUNKPIDataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
+		public SUNMDKPIDataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public SUNKPIDataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
+		public SUNMDKPIDataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();

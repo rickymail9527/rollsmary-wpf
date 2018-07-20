@@ -6,6 +6,37 @@
 	},
 	"item": [
 		{
+			"name": "1.2 GetAgentSummaryDetail",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"usrId\": 1000002252,\r\n\t\"yearMth\" : 201807\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/ApiSUNKPI/v1/GetAgentSummaryDetail",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"ApiSUNKPI",
+						"v1",
+						"GetAgentSummaryDetail"
+					]
+				},
+				"description": "入場,無入場,流失"
+			},
+			"response": []
+		},
+		{
 			"name": "1.3 GetAgentMarker 出M,回M,全部",
 			"request": {
 				"method": "POST",

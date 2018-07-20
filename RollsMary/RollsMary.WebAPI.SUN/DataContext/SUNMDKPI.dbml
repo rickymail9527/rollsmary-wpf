@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNKPIDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNKPIDataContext" Class="SUNKPIDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext" Class="SUNMDKPIDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMary.Data.Properties.Settings.RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.SUNKPI_GetAgentInLostLst" Method="SUNKPI_GetAgentInLostLst">
     <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />

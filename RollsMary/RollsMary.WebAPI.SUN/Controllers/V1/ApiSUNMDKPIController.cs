@@ -1,24 +1,15 @@
-﻿using AcsFabric.Data.Helper;
-using RollsMary.Data.Infos.SMS;
-using RollsMary.Data.RequestModels.SMS;
-using Newtonsoft.Json;
-using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Global.OptionLst;
-using RollsMary.WebAPI.SUNKPI.Models;
-using RollsMary.WebAPI.SUN.DataContext.SUNKPIDataContext;
+﻿using RollsMary.Share;
+using RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext;
+using RollsMary.WebAPI.SUNMDKPI.Models;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Web.Http;
 using System.Web.Http.Results;
-using System.Xml.Linq;
-using RollsMary.Share.Models;
-using System.Transactions;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
-    public class ApiSUNKPIController : ApiController {
+    public class ApiSUNMDKPIController : ApiController {
         //write db
         public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
         //readonly db
@@ -38,9 +29,29 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<GetAgentSummaryDetailDataModel> _rp_wLst = new List<GetAgentSummaryDetailDataModel>();
 
             try {
-                using (var _dc = new SUNKPIDataContext(__cs_API)) {
+                using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
 
-
+                    GetAgentSummaryDetailDataModel fakeData = new GetAgentSummaryDetailDataModel() {
+                        wTotalCommAmt = 100,
+                        wCommM_Rate = 100,
+                        wCommM_Amt = 200,
+                        wCommM_Win_Amt = 200,
+                        wCommM_Loss_Amt = 10,
+                        wCommC_Rate = 300,
+                        wCommC_Amt = 300,
+                        wCommC_Win_Amt = 400,
+                        wCommC_Loss_Amt = 200,
+                        wTotalSettleMRate = 5,
+                        wMarkerAmt = 600,
+                        wSettleMarkerAmt = 700,
+                        wTotalActiveRate = 2000,
+                        wActiveRate = 5,
+                        wActiveCount = 6,
+                        wLossRate = 9,
+                        wLossCount = 10,
+                        wAgentCount = 10
+                    };
+                    _rp_wLst.Add(fakeData);
                     _rp.wLst = _rp_wLst;
                 }
                 _rp.wCode = 0;
@@ -64,7 +75,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<GetAgentMarkerDataModel> _rp_wLst = new List<GetAgentMarkerDataModel>();
 
             try {
-                using (var _dc = new SUNKPIDataContext(__cs_API)) {
+                using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
                     //List<SUNKPI_GetAgentInLostLstResult> _dataLst = _dc.SUNKPI_GetAgentInLostLst(pRt.pUsrID, pYearMth).ToList();
 
                     //foreach (SUNKPI_GetAgentInLostLstResult data in _dataLst) {
@@ -85,9 +96,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wOutStandingAmtHKD = 40000,
                         wCheckOutDateTime = DateTime.Now,
                         wLatestReturnDateTime = DateTime.Now,
-                        wStatus = "A"
-                        //wIsCurMthIOU = "Y",
-                        //wIsCurMthRTN = "N"
+                        wStatus = "A",
+                        wIsCurMthIOU = "Y",
+                        wIsCurMthRTN = "N"
                     };
                     _rp_wLst.Add(fakeData);
                     _rp.wLst = _rp_wLst;
@@ -112,9 +123,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<GetAgentInLostDataModel> _rp_LstLost = new List<GetAgentInLostDataModel>();
 
             try {
-                using (var _dc = new SUNKPIDataContext(__cs_API)) {
+                using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
                     //string pYearMth = DateTime.Now.Year.ToString() + DateTime.Now.Month.ToString("00");
-                    List<SUNKPI_GetAgentInLostLstResult> _dataLst =  _dc.SUNKPI_GetAgentInLostLst(pRt.pUsrID, pRt.pYearMth).ToList();
+                    List<SUNKPI_GetAgentInLostLstResult> _dataLst = _dc.SUNKPI_GetAgentInLostLst(pRt.pUsrID, pRt.pYearMth).ToList();
 
                     foreach (SUNKPI_GetAgentInLostLstResult data in _dataLst) {
                         if (data.wIsLost == "Y") {
@@ -122,8 +133,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         }
                         if (data.wIsCurMth == "Y") {
                             _rp_LstIn.Add(data.CastWithPropertyNames<GetAgentInLostDataModel>());
-                        }
-                        else if (data.wIsCurMth == "N") {
+                        } else if (data.wIsCurMth == "N") {
                             _rp_LstNotIn.Add(data.CastWithPropertyNames<GetAgentInLostDataModel>());
                         }
                     }
@@ -142,7 +152,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
-       
+
 
 
 

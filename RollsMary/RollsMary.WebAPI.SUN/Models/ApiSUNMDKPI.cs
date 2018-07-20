@@ -1,14 +1,11 @@
 ﻿using Newtonsoft.Json;
-using RollsMary.Share.Global.OptionLst;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Xml.Linq;
 
-namespace RollsMary.WebAPI.SUNKPI.Models {
+namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
     #region Request Models 
-   
+
     public class GetAgentInLostRt {
         [JsonProperty(PropertyName = "usrId")]
         public long? pUsrID { get; set; }
@@ -80,160 +77,160 @@ namespace RollsMary.WebAPI.SUNKPI.Models {
     }
 
     public class GetAgentInLostDataModel {
-        [JsonProperty(PropertyName = "AgentCodeIn")]
+        [JsonProperty(PropertyName = "wAgentCodeIn")]
         public string wAgentCodeIn { get; set; }
 
-        [JsonProperty(PropertyName = "AgentCode_Display")]
+        [JsonProperty(PropertyName = "wAgentCode_Display")]
         public string wAgentCode_Display { get; set; }
 
-        [JsonProperty(PropertyName = "AgentCName")]
+        [JsonProperty(PropertyName = "wAgentCName")]
         public string wAgentCName { get; set; }
 
-        [JsonProperty(PropertyName = "AgentNickName")]
+        [JsonProperty(PropertyName = "wAgentNickName")]
         public string wAgentNickName { get; set; }
 
-        [JsonProperty(PropertyName = "MDBossCName")]
+        [JsonProperty(PropertyName = "wMDBossCName")]
         public string wMDBossCName { get; set; }
 
-        [JsonProperty(PropertyName = "MDBossNickName")]
+        [JsonProperty(PropertyName = "wMDBossNickName")]
         public string wMDBossNickName { get; set; }
 
-        [JsonProperty(PropertyName = "AccountType")]
+        [JsonProperty(PropertyName = "wAccountType")]
         public string wAccountType { get; set; }
 
-        [JsonProperty(PropertyName = "StayArea")]
+        [JsonProperty(PropertyName = "wStayArea")]
         public string wStayArea { get; set; }
 
-        [JsonProperty(PropertyName = "Language")]
+        [JsonProperty(PropertyName = "wLanguage")]
         public string wLanguage { get; set; }
 
-        [JsonProperty(PropertyName = "FollowTeam")]
+        [JsonProperty(PropertyName = "wFollowTeam")]
         public string wFollowTeam { get; set; }
 
-        [JsonProperty(PropertyName = "ActivePeriodInDays")]
+        [JsonProperty(PropertyName = "wActivePeriodInDays")]
         public int wActivePeriodInDays { get; set; }
 
-        [JsonProperty(PropertyName = "LatestCompCName")]
+        [JsonProperty(PropertyName = "wLatestCompCName")]
         public string wLatestCompCName { get; set; }
 
-        [JsonProperty(PropertyName = "LatestInDateTime")]
+        [JsonProperty(PropertyName = "wLatestInDateTime")]
         public DateTime wLatestInDateTime { get; set; }
 
-        //[JsonProperty(PropertyName = "IsCurMth")]
+        //[JsonProperty(PropertyName = "wIsCurMth")]
         //public string wIsCurMth { get; set; }
 
-        //[JsonProperty(PropertyName = "IsLost")]
+        //[JsonProperty(PropertyName = "wIsLost")]
         //public string wIsLost { get; set; }
 
 
     }
 
     public class GetAgentMarkerDataModel {
-        [JsonProperty(PropertyName = "AgentCodeIn")]
+        [JsonProperty(PropertyName = "wAgentCodeIn")]
         public string wAgentCodeIn { get; set; }
 
-        [JsonProperty(PropertyName = "AgentCode_Display")]
+        [JsonProperty(PropertyName = "wAgentCode_Display")]
         public string wAgentCode_Display { get; set; }
 
-        [JsonProperty(PropertyName = "AgentCName")]
+        [JsonProperty(PropertyName = "wAgentCName")]
         public string wAgentCName { get; set; }
 
-        [JsonProperty(PropertyName = "AgentNickName")]
+        [JsonProperty(PropertyName = "wAgentNickName")]
         public string wAgentNickName { get; set; }
 
-        [JsonProperty(PropertyName = "RefNo")]
+        [JsonProperty(PropertyName = "wRefNo")]
         public string wRefNo { get; set; }
 
-        [JsonProperty(PropertyName = "Amount")]
+        [JsonProperty(PropertyName = "wAmount")]
         public decimal wAmount { get; set; }
 
-        [JsonProperty(PropertyName = "AmountHKD")]
+        [JsonProperty(PropertyName = "wAmountHKD")]
         public decimal wAmountHKD { get; set; }
 
-        [JsonProperty(PropertyName = "CurrCode")]
+        [JsonProperty(PropertyName = "wCurrCode")]
         public string wCurrCode { get; set; }
 
-        [JsonProperty(PropertyName = "CurMthSetAmt")]
+        [JsonProperty(PropertyName = "wCurMthSetAmt")]
         public decimal wCurMthSetAmt { get; set; }
 
-        [JsonProperty(PropertyName = "CurMthSetAmtHKD")]
+        [JsonProperty(PropertyName = "wCurMthSetAmtHKD")]
         public decimal wCurMthSetAmtHKD { get; set; }
 
-        [JsonProperty(PropertyName = "OutStandingAmt")]
+        [JsonProperty(PropertyName = "wOutStandingAmt")]
         public decimal wOutStandingAmt { get; set; }
 
-        [JsonProperty(PropertyName = "OutStandingAmtHKD")]
+        [JsonProperty(PropertyName = "wOutStandingAmtHKD")]
         public decimal wOutStandingAmtHKD { get; set; }
 
-        [JsonProperty(PropertyName = "CheckOutDateTime")]
+        [JsonProperty(PropertyName = "wCheckOutDateTime")]
         public DateTime wCheckOutDateTime { get; set; }
 
-        [JsonProperty(PropertyName = "LatestReturnDateTime")]
+        [JsonProperty(PropertyName = "wLatestReturnDateTime")]
         public DateTime wLatestReturnDateTime { get; set; }
 
-        [JsonProperty(PropertyName = "Status")]
+        [JsonProperty(PropertyName = "wStatus")]
         public string wStatus { get; set; }
 
-        //[JsonProperty(PropertyName = "IsCurMthIOU")]
-        //public string wIsCurMthIOU { get; set; }
+        [JsonProperty(PropertyName = "wIsCurMthIOU")]
+        public string wIsCurMthIOU { get; set; }
 
-        //[JsonProperty(PropertyName = "IsCurMthRTN")]
-        //public string wIsCurMthRTN { get; set; }
+        [JsonProperty(PropertyName = "wIsCurMthRTN")]
+        public string wIsCurMthRTN { get; set; }
     }
 
     public class GetAgentSummaryDetailDataModel {
-        [JsonProperty(PropertyName = "TotalCommAmt")]
+        [JsonProperty(PropertyName = "wTotalCommAmt")]
         public decimal wTotalCommAmt { get; set; }
 
-        [JsonProperty(PropertyName = "CommM_Rate")]
+        [JsonProperty(PropertyName = "wCommM_Rate")]
         public decimal wCommM_Rate { get; set; }
 
-        [JsonProperty(PropertyName = "CommM_Amt")]
+        [JsonProperty(PropertyName = "wCommM_Amt")]
         public decimal wCommM_Amt { get; set; }
 
-        [JsonProperty(PropertyName = "CommM_Win_Amt")]
+        [JsonProperty(PropertyName = "wCommM_Win_Amt")]
         public decimal wCommM_Win_Amt { get; set; }
 
-        [JsonProperty(PropertyName = "CommM_Loss_Amt")]
+        [JsonProperty(PropertyName = "wCommM_Loss_Amt")]
         public decimal wCommM_Loss_Amt { get; set; }
 
-        [JsonProperty(PropertyName = "CommC_Rate")]
+        [JsonProperty(PropertyName = "wCommC_Rate")]
         public decimal wCommC_Rate { get; set; }
 
         [JsonProperty(PropertyName = "wCommC_Amt")]
-        public decimal CommC_Amt { get; set; }
+        public decimal wCommC_Amt { get; set; }
 
-        [JsonProperty(PropertyName = "CommC_Win_Amt")]
+        [JsonProperty(PropertyName = "wCommC_Win_Amt")]
         public decimal wCommC_Win_Amt { get; set; }
 
-        [JsonProperty(PropertyName = "CommC_Loss_Amt")]
+        [JsonProperty(PropertyName = "wCommC_Loss_Amt")]
         public decimal wCommC_Loss_Amt { get; set; }
 
-        [JsonProperty(PropertyName = "TotalSettleMRate")]
+        [JsonProperty(PropertyName = "wTotalSettleMRate")]
         public decimal wTotalSettleMRate { get; set; }
 
-        [JsonProperty(PropertyName = "MarkerAmt")]
+        [JsonProperty(PropertyName = "wMarkerAmt")]
         public decimal wMarkerAmt { get; set; }
 
-        [JsonProperty(PropertyName = "SettleMarkerAmt")]
+        [JsonProperty(PropertyName = "wSettleMarkerAmt")]
         public decimal wSettleMarkerAmt { get; set; }
 
-        [JsonProperty(PropertyName = "TotalActiveRate")]
-        public decimal TotalActiveRate { get; set; }
+        [JsonProperty(PropertyName = "wTotalActiveRate")]
+        public decimal wTotalActiveRate { get; set; }
 
-        [JsonProperty(PropertyName = "ActiveRate")]
+        [JsonProperty(PropertyName = "wActiveRate")]
         public decimal wActiveRate { get; set; }
 
-        [JsonProperty(PropertyName = "ActiveCount")]
+        [JsonProperty(PropertyName = "wActiveCount")]
         public decimal wActiveCount { get; set; }
 
-        [JsonProperty(PropertyName = "LossRate")]
+        [JsonProperty(PropertyName = "wLossRate")]
         public decimal wLossRate { get; set; }
 
-        [JsonProperty(PropertyName = "LossCount")]
+        [JsonProperty(PropertyName = "wLossCount")]
         public decimal wLossCount { get; set; }
 
-        [JsonProperty(PropertyName = "AgentCount")]
+        [JsonProperty(PropertyName = "wAgentCount")]
         public decimal wAgentCount { get; set; }
 
     }
