@@ -1,4 +1,6 @@
 apiSet.SCM_GenTeleBetMonitoringSMS
+spa.WriteApiLog
+
 
 IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'TELEBET_MONITORING_SMS_GROUPID')
 BEGIN
