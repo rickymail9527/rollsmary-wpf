@@ -384,17 +384,20 @@ namespace RollsMary.Base.ViewModel.Popup {
                     if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                         SetProcessIVRActionVerifyRequestResult _result = _rp.wLst.ToList().FirstOrDefault();
                         __IVRActionVerifyRequestRID = _result.RowID ?? 0;
-                        if (!IsTelebetOrEasyBet) {//電投/好E投 不需要popup{
+                        if (IsTelebetOrEasyBet) {//電投/好E投 不需要popup{
                             ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                             IsBusy = false;
                             base.Run_CloseCommand();
                         }
                     } else {
                         __IVRActionVerifyRequestRID = 0;
+                        IsBusy = false;
+                        ShowMessage(DialogType.Error, Lang.global_msgFail);
                     }
 
                 } else {
                     __IVRActionVerifyRequestRID = 0;
+                    IsBusy = false;
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
                 }
 
@@ -502,7 +505,11 @@ namespace RollsMary.Base.ViewModel.Popup {
                             }
 
                         }
-                    } else {
+
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        IsBusy = false;
+                        base.Run_CloseCommand();
+                    } else if (pMsg.wStatus == "F") {
                         ShowMessage(DialogType.Error, Lang.global_msgFail);
                         IsBusy = false;
                     }
