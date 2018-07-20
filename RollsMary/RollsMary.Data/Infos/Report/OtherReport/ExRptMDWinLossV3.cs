@@ -373,7 +373,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
 
-            _ws.Cells["F3"].Value = AgentGamblersOptLst.Options.Where(x => x.Key == LstMDInfo[0].wAgentType).Select(x => x.Title).FirstOrDefault();
+            //_ws.Cells["F3"].Value = AgentGamblersOptLst.Options.Where(x => x.Key == LstMDInfo[0].wAgentType).Select(x => x.Title).FirstOrDefault();
+
+            _ws.Cells["F3"].Value = Share.Global.OptionLst.AgentIdentityDtlV2Lst.Options.Where(x => x.Key == LstMDInfo[0].wAgentIdentity).Select(x => x.Title).FirstOrDefault() ?? "";
             FormatFreeStyle(_ws, "F", 2, Color.FromArgb(218, 130, 202), Color.FromArgb(218, 130, 202), Color.White, 440);
 
             _ws.Cells["B5"].Value = Lang.txtRegionTitle + "(" + Lang.txtCountry + "/" + Lang.txtProvince_County_City + ")";
@@ -459,9 +461,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             var _imageBoss = new BitmapImage();
 
             double _imageSizeRate = 0;
-            double _imageHeightRate = 0;
-            double _imageBossSizeRate = 0;
             double _imageResizeWidth = 0;
+            double _imageBossResizeWidth = 0;
+            double _imageBossSizeRate = 0;
 
             if (wPhoto != null) {
                 _image.BeginInit();
@@ -482,7 +484,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _imageBoss.EndInit();
 
                 _imageBossSizeRate = _imageBoss.Height / 300;
-                _imageResizeWidth = _image.Width / _imageSizeRate;
+                _imageBossResizeWidth = _imageBoss.Width / _imageBossSizeRate;
             }
 
 
@@ -519,14 +521,16 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txt_RptMDBossInfo;
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
                 if (wBossPhoto != null)
-                    _ws.Pictures.Add(CropImage(_imageBoss, _imageResizeWidth), PositioningMode.FreeFloating,
-                    new AnchorCell(_ws.Columns["H"], _ws.Rows[CurrRow], 100000, 50000), 160, 180,
+                    _ws.Pictures.Add(CropImage(_imageBoss, _imageBossResizeWidth), PositioningMode.FreeFloating,
+                    new AnchorCell(_ws.Columns["H"], _ws.Rows[CurrRow], 100000, 50000), 240, 260,
                     ExcelPictureFormat.Jpeg);
 
+                CurrRow++;
                 CurrRow++;
                 _ws.Cells["B" + (CurrRow + 1)].Value = LstMDInfo[0].wMDBossName + " (" + LstMDInfo[0].wMDBossNickName + ")";
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Left, false, "", true, 1, 4);
 
+                CurrRow++;
                 CurrRow++;
                 _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtRegionTitle + "(" + Lang.txtCountry + "/" + Lang.txtProvince_County_City + ")";
                 _ws.Cells["D" + (CurrRow + 1)].Value = LstMDInfo[0].wMDBossProvince;
@@ -540,6 +544,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "G", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left);
 
                 CurrRow++;
+                CurrRow++;
                 _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wBirthDate;
                 _ws.Cells["D" + (CurrRow + 1)].Value = (LstMDInfo[0].wMDBossBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
@@ -549,6 +554,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["G" + (CurrRow + 1)].Value = LstMDInfo[0].wMDBossAge;
                 FormatFreeStyle(_ws, "F", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left);
                 FormatFreeStyle(_ws, "G", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left);
+                CurrRow++;
             }
 
 
