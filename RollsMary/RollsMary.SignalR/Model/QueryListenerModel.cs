@@ -426,6 +426,15 @@ namespace RollsMary.SignalR.Model {
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
                                         _context.Clients.All.PushCRMDataChanged(__queryName, _message);
                                     }
+                                } else if (__queryName == QueryName.IVRActionVerifyRequest) {
+                                    List<IVRActionVerifyRequestChangeModel> _IVRActionVerifyRequestList = _tbl.DataTableToList<IVRActionVerifyRequestChangeModel>();
+                                    if (_IVRActionVerifyRequestList.Count() > 0) {
+                                        var _context = GlobalHost.ConnectionManager.GetHubContext<RollsMaryHub>();
+
+                                        foreach (IVRActionVerifyRequestChangeModel _pd in _IVRActionVerifyRequestList) {
+                                            _context.Clients.Group("CISCO_" + _pd.wTelExt_In).pushDeviceData(_pd.wGuid, _pd.wStatus);
+                                        }
+                                    }
                                 }
 
                                 DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);

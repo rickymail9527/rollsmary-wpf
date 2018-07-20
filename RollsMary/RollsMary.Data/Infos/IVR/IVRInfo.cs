@@ -1029,7 +1029,7 @@ namespace RollsMary.Data.Infos.IVR {
                             List<SetPlayActionItem> _lisItem = new List<SetPlayActionItem>();
                             foreach (var item in _rtnList) {
                                 SetPlayActionItem _actionitem = new SetPlayActionItem();
-                                _actionitem.agent = _actionitem.type != "TRANSFER" ? "" : (string.IsNullOrWhiteSpace(item.wToAgentCode_Old) ? item.wToAgentCode : item.wToAgentCode_Old);
+                                _actionitem.agent = item.wActionType != "TRANSFER" ? "" : (string.IsNullOrWhiteSpace(item.wToAgentCode_Old) ? item.wToAgentCode : item.wToAgentCode_Old);
                                 _actionitem.amount = item.wAmount;
                                 _actionitem.currency = item.wCurrCode;
                                 _actionitem.type = item.wActionType;
@@ -1102,7 +1102,7 @@ namespace RollsMary.Data.Infos.IVR {
                             string _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
                             SetPlayActionsRp rp = JsonConvert.DeserializeObject<SetPlayActionsRp>(_responseStr);
 
-                            _dc.WriteApiLog(99, "SetPlayActions", _url, _setPlayActionRt.pGuid + "&" + _setPlayActionRt.pRequestRid + "&" + _setPlayActionRt.pLanguage
+                            _dc.WriteApiLog(99, "SetPlayActions", _url, _setPlayActionRt.pGuid + "&" + _setPlayActionRt.pRequestRid + "&" + _setPlayActionRt.pLanguage + String.Concat(_lisItem.Select(s => "1." + s.type + "2." + s.agent + "3." + s.currency + "4." + s.amount))
                                 , "O", "RollsMary", _responseStr, 0, _rtn.RowID, "C", DateTime.UtcNow.AddHours(8), "", ref _errorCode, ref _errorMsg);
                             if (rp == null || rp.status != "OK") {
                                 pMsg = (rp == null ? "Set Action Error" : rp.message + "," + rp.error);
