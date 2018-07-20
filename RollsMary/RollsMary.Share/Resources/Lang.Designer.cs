@@ -26763,6 +26763,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 開發率.
+        /// </summary>
+        public static string txtDevelopRatio {
+            get {
+                return ResourceManager.GetString("txtDevelopRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 裝置記錄.
         /// </summary>
         public static string txtDeviceDtl {
@@ -32926,6 +32935,15 @@ namespace RollsMary.Share.Resources {
         public static string txtKPICommissionRate {
             get {
                 return ResourceManager.GetString("txtKPICommissionRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 回M率.
+        /// </summary>
+        public static string txtKPIReturnMRatio {
+            get {
+                return ResourceManager.GetString("txtKPIReturnMRatio", resourceCulture);
             }
         }
         

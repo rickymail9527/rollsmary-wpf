@@ -4,6 +4,7 @@ using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -46,9 +47,9 @@ namespace RollsMary.Marketing.ViewModel {
             _paramIn = ParamIn.bData as GetKPITeamTargetLstRt;
             SetInitSearchPanel();
 
-            if (ParamIn.bActionType == ActionType.EDIT) {
-                LoadData();
-            }
+            //if (ParamIn.bActionType == ActionType.EDIT) {
+            //    LoadData();
+            //} 
 
             //else {
             //    LoadRoleTargetCategory();
@@ -158,35 +159,34 @@ namespace RollsMary.Marketing.ViewModel {
         #region Function
         private async void OnCopyLastMthCommand() {
             string _LastYearMth = new DateTime(Int16.Parse(UcDateVM.wYear), Int16.Parse(UcDateVM.wMonth), 1).AddMonths(-1).ToString(ConstantString.STR_DATE_YEARMTH);
+            if (UcDepartmentVM.wDepartmentRid == null || UcDepartmentVM.wDepartmentRid == 0) {
+
+                ShowMessage(DialogType.Error, Lang.global_msgInfoPlsChoose + Lang.global_txtDept);
+                return;
+            }
 
             try {
                 IsBusy = true;
 
-                GetRoleTargetDtlRp _u = await _repository.GetRoleTargetDtlAsync(new GetRoleTargetRt() {
-                    pDeptRid = UcDepartmentVM.wDepartmentRid,
-                    pYearMth = _LastYearMth,
+                GetKPITeamTargetDtlRp _u = await _repository.GetKPITeamTargetDtlAsync(new GetKPITeamTargetLstRt() {
+                    pDeptRID = UcDepartmentVM.wDepartmentRid,
+                    pYearMth = _LastYearMth
 
                 });
 
+
                 if (_u.wRecordCount > 0) {
-                    //GetRoleTargetDtlData = new DataList<GetRoleTargetDtlResult>(_u.wLst.Join(RoleTargetTypeLst.AllOptions,
-                    //    l => l.wType,
-                    //    t => t.Key,
-                    //    (l, t) => {
-                    //        l.RowID = 0;
-                    //        l.wCategory = t.Type;
-                    //        l.wYearMth = UcDateVM.wYearMth;
-                    //        l.wUpdBy = 0;
-                    //        l.wUpdByName = "";
-                    //        l.wUpdDt = DateTime.Now;
-                    //        l.RecordState = "I";
-                    //        return l;
-                    //    }));
 
-                    // LoadRoleTargetCategory();
 
-                    //if (SearchPanelVM != null)
-                    //    SearchPanelVM.ShowShortSearchPanel();
+                    (from p in _u.wLst select p).ToList()
+                                    .ForEach(x => { x.RowID = 0; x.wStatus = 'A'; x.wYearMth = UcDateVM.wYear + UcDateVM.wMonth; x.RecordState = "I"; });
+                    GetReturnMTargetDtlData = new DataList<GetKPITeamTargetDtlResult>(_u.wLst.Where(x => x.wType.Contains("KPI_RETURNM")));
+                    GetDevlopTargetDtlData = new DataList<GetKPITeamTargetDtlResult>(_u.wLst.Where(x => x.wType.Contains("KPI_DEVELOP")));
+
+
+                    IsCopyLastMthEnabled = false;
+
+
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
@@ -210,7 +210,7 @@ namespace RollsMary.Marketing.ViewModel {
 
                 if (_u.wRecordCount > 0) {
                     GetReturnMTargetDtlData = new DataList<GetKPITeamTargetDtlResult>(_u.wLst.Where(x => x.wType.Contains("KPI_RETURNM")));
-                    GetDevlopTargetDtlData = new DataList<GetKPITeamTargetDtlResult>(_u.wLst.Where(x => x.wType.Contains("KPI_DEVLPOP")));
+                    GetDevlopTargetDtlData = new DataList<GetKPITeamTargetDtlResult>(_u.wLst.Where(x => x.wType.Contains("KPI_DEVELOP")));
                     // LoadRoleTargetCategory();
 
                     IsCopyLastMthEnabled = false;
@@ -218,12 +218,10 @@ namespace RollsMary.Marketing.ViewModel {
                     //if (SearchPanelVM != null)
                     //    SearchPanelVM.ShowShortSearchPanel();
                 } else {
-                    GetReturnMTargetDtlData = new DataList<GetKPITeamTargetDtlResult>();
-                    GetDevlopTargetDtlData = new DataList<GetKPITeamTargetDtlResult>();
-                    //   LoadRoleTargetCategory();
 
                     IsCopyLastMthEnabled = true;
                     ParamIn.bActionType = ActionType.INSERT;
+                    GetNewData();
                 }
 
             } catch (Exception _ex) {
@@ -234,20 +232,60 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private async void SaveData() {
+
+            if (UcDepartmentVM.wDepartmentRid == null || UcDepartmentVM.wDepartmentRid == 0) {
+
+                ShowMessage(DialogType.Error, Lang.global_msgInfoPlsChoose + Lang.global_txtDept);
+                return;
+            }
+
             IsBusy = true;
             try {
-                List<GetRoleTargetDtlResult> _chgLst = new List<GetRoleTargetDtlResult>();
 
-                //foreach (var _dtl in RoleTargetSettingLst) {
-                //    var _tmp = _dtl.GetChanges();
-                //    _chgLst.AddRange(_tmp);
-                //}
+                DataList<GetKPITeamTargetDtlResult> ReturnMData = GetReturnMTargetDtlData.GetChange();
+                DataList<GetKPITeamTargetDtlResult> DevelopData = GetDevlopTargetDtlData.GetChange();
+                List<GetKPITeamTargetDtlResult> _chgLst = new List<GetKPITeamTargetDtlResult>();
 
-                foreach (var item in _chgLst) {
-                    item.wUpdBy = UpdateUserRid ?? 0;
+
+                foreach (var item in ReturnMData) {
+
+                    GetKPITeamTargetDtlResult data = new GetKPITeamTargetDtlResult() {
+                        RowID = item.RowID,
+                        wYearMth = item.wYearMth,
+                        wDeptRid = item.wDeptRid,
+                        wPoint = item.wPoint,
+                        wTarget = item.wTarget,
+                        wTeamRid = item.wTeamRid,
+                        wType = item.wType,
+                        wStatus = item.wStatus,
+                        wUpdBy = UpdateUserRid ?? 0,
+                        wUpdDt = item.wUpdDt,
+                        wKPIType = "RollComm_MD",
+                        RecordState = item.RecordState
+                    };
+                    _chgLst.Add(data);
                 }
 
-                SetRoleTargetSetRp _u = await _repository.SetRoleTargetSetAsync(new SetRoleTargetSetRt() {
+                foreach (var item in DevelopData) {
+
+                    GetKPITeamTargetDtlResult data = new GetKPITeamTargetDtlResult() {
+                        RowID = item.RowID,
+                        wYearMth = item.wYearMth,
+                        wDeptRid = item.wDeptRid,
+                        wPoint = item.wPoint,
+                        wTarget = item.wTarget,
+                        wTeamRid = item.wTeamRid,
+                        wType = item.wType,
+                        wStatus = item.wStatus,
+                        wUpdBy = UpdateUserRid ?? 0,
+                        wUpdDt = item.wUpdDt,
+                        wKPIType = "RollComm_MD",
+                        RecordState = item.RecordState
+                    };
+                    _chgLst.Add(data);
+                }
+
+                SetKPITeamTargetRp _u = await _repository.SetKPITeamTargetAsync(new SetKPITeamTargetRt() {
                     bMainCompNo = LoginInfo.wCompMainNo,
                     pData = _chgLst.OrderBy(o => o.RecordState).ToArray()
                 });
@@ -279,15 +317,6 @@ namespace RollsMary.Marketing.ViewModel {
             UcDepartmentVM.IsShowAllDepartment = false;
             UcDateVM.wYearMth = _paramIn.pYearMth;
 
-        }
-
-
-        private void TeamRoleLstVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "SelectedItem":
-                    LoadData();
-                    break;
-            }
         }
 
         private void UcDateVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -329,6 +358,54 @@ namespace RollsMary.Marketing.ViewModel {
         //    RoleTargetSettingLst = new ObservableCollection<UcRoleTargetSettingViewModel>(_tmpLst);
 
         //}
+
+        private void GetNewData() {
+            DataList<GetKPITeamTargetDtlResult> ReturnMTargetDtlData = new DataList<GetKPITeamTargetDtlResult>();
+            DataList<GetKPITeamTargetDtlResult> DevelopTargetDtlData = new DataList<GetKPITeamTargetDtlResult>();
+
+            foreach (var item in RoleTargetTypeLst.ReturnMOptions) {
+
+                ReturnMTargetDtlData.Add(new GetKPITeamTargetDtlResult {
+                    RowID = 0,
+                    wDeptRid = _paramIn.pDeptRID,
+                    wKPIType = "RollComm_MD",
+                    wStatus = 'A',
+                    wPoint = 0,
+                    wTarget = 0,
+                    wTeamRid = 0,
+                    wType = item.Key,
+                    wYearMth = _paramIn.pYearMth,
+                    RecordState = "I"
+                });
+
+
+
+            }
+            GetReturnMTargetDtlData = ReturnMTargetDtlData;
+            RaisePropertyChanged("GetReturnMTargetDtlData");
+
+            foreach (var item in RoleTargetTypeLst.DevelopOptions) {
+
+                DevelopTargetDtlData.Add(new GetKPITeamTargetDtlResult {
+                    RowID = 0,
+                    wDeptRid = _paramIn.pDeptRID,
+                    wKPIType = "RollComm_MD",
+                    wStatus = 'A',
+                    wPoint = 0,
+                    wTarget = 0,
+                    wTeamRid = 0,
+                    wType = item.Key,
+                    wYearMth = _paramIn.pYearMth,
+                    RecordState = "I"
+                });
+
+
+
+            }
+            GetDevlopTargetDtlData = DevelopTargetDtlData;
+            RaisePropertyChanged("GetDevlopTargetDtlData");
+
+        }
 
         #endregion
 

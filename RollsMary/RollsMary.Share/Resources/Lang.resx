@@ -28236,4 +28236,10 @@
  <data name="txtDevlopTarget" xml:space="preserve">
       <value>開發目標設定</value>
     </data>
+  <data name="txtKPIReturnMRatio" xml:space="preserve">
+      <value>回M率</value>
+    </data>
+  <data name="txtDevelopRatio" xml:space="preserve">
+      <value>開發率</value>
+    </data>
 </root>
