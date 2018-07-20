@@ -466,6 +466,8 @@
         public const string PRINTPREVIEWSPECIALMARKER = "PRINTPREVIEWSPECIALMARKER";
         public const string IOUPENALTYSTATUS = "IOUPENALTYSTATUS";
 
+        public const string MARKERDTLV2_DICJ = "MARKERDTLV2_DICJ";
+
         //Other
         public const string REMITTANCETRANLST = "REMITTANCETRANLST";
         public const string REMITTANCETRAN_EXLST = "REMITTANCETRAN_EXLST";
