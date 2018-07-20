@@ -86,8 +86,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             try {
                 using (var _dc = new SUNKPIDataContext(__cs_API)) {
-                    string pYearMth = DateTime.Now.Year.ToString() + DateTime.Now.Month.ToString("00");
-                    List<SUNKPI_GetAgentInLostLstResult> _dataLst =  _dc.SUNKPI_GetAgentInLostLst(pRt.pUsrID, pYearMth).ToList();
+                    //string pYearMth = DateTime.Now.Year.ToString() + DateTime.Now.Month.ToString("00");
+                    List<SUNKPI_GetAgentInLostLstResult> _dataLst =  _dc.SUNKPI_GetAgentInLostLst(pRt.pUsrID, pRt.pYearMth).ToList();
 
                     foreach (SUNKPI_GetAgentInLostLstResult data in _dataLst) {
                         if (data.wIsLost == "N") {

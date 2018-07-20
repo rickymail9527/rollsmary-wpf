@@ -12,11 +12,19 @@ namespace RollsMary.WebAPI.SUNKPI.Models {
     public class GetAgentInLostRt {
         [JsonProperty(PropertyName = "usrId")]
         public long? pUsrID { get; set; }
+
+        [JsonProperty(PropertyName = "yearMth")]
+        public string pYearMth { get; set; }
+
     }
 
     public class GetAgentMarkerRt {
         [JsonProperty(PropertyName = "usrId")]
         public long? pUsrID { get; set; }
+
+        [JsonProperty(PropertyName = "yearMth")]
+        public string pYearMth { get; set; }
+
     }
 
 
