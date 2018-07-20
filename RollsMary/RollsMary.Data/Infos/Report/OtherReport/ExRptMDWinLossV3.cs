@@ -326,7 +326,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
             _ws.Cells["B5"].Value = Lang.txtAccount_Type;
-            _ws.Cells["D5"].Value = Share.Global.OptionLst.AgentIdentityDtlV2Lst.Options.Where(x => x.Key == LstMDInfo[0].wAgentIdentity).Select(x => x.Title).FirstOrDefault() ?? "";
+            _ws.Cells["D5"].Value = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == LstMDInfo[0].wAgentLevel).Select(x => x.Title).FirstOrDefault() ?? "";
             FormatFreeStyle(_ws, "B", 4, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
             FormatFreeStyle(_ws, "D", 4, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 3, 4);
 
@@ -386,6 +386,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     }
                     _labelCount++;
                 }
+
+                CurrRow = CurrRow + _labelCount;
 
             }
 
