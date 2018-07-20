@@ -26763,6 +26763,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 開發率.
+        /// </summary>
+        public static string txtDevelopRatio {
+            get {
+                return ResourceManager.GetString("txtDevelopRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 裝置記錄.
         /// </summary>
         public static string txtDeviceDtl {
@@ -26786,6 +26795,15 @@ namespace RollsMary.Share.Resources {
         public static string txtDeviceLst {
             get {
                 return ResourceManager.GetString("txtDeviceLst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開發目標設定.
+        /// </summary>
+        public static string txtDevlopTarget {
+            get {
+                return ResourceManager.GetString("txtDevlopTarget", resourceCulture);
             }
         }
         
@@ -32917,6 +32935,15 @@ namespace RollsMary.Share.Resources {
         public static string txtKPICommissionRate {
             get {
                 return ResourceManager.GetString("txtKPICommissionRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 回M率.
+        /// </summary>
+        public static string txtKPIReturnMRatio {
+            get {
+                return ResourceManager.GetString("txtKPIReturnMRatio", resourceCulture);
             }
         }
         
@@ -44991,6 +45018,15 @@ namespace RollsMary.Share.Resources {
         public static string txtReturnMRatio {
             get {
                 return ResourceManager.GetString("txtReturnMRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 回M目標設定.
+        /// </summary>
+        public static string txtReturnMTarget {
+            get {
+                return ResourceManager.GetString("txtReturnMTarget", resourceCulture);
             }
         }
         
@@ -61488,7 +61524,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to KPI職級佣金佔成設定.
+        ///   Looks up a localized string similar to KPI回M及開發目標設定.
         /// </summary>
         public static string typeKPITEAMTARGETLST_Core {
             get {

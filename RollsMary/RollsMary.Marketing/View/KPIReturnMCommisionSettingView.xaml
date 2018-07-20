@@ -122,7 +122,10 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBox Style="{StaticResource TextBoxStyle_Text}" Text="{Binding wCommRate, Converter={StaticResource PercentConvertor}, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT}}" />
+                                        <TextBox
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Style="{StaticResource TextBoxStyle_Text}"
+                                            Text="{Binding wCommRate, Converter={StaticResource PercentConvertor}}" />
                                         <TextBlock Text="%" />
                                     </StackPanel>
                                 </DataTemplate>

@@ -109,12 +109,18 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            if (!_IsEnableAdd) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Format("{0}, {1}, {2}, {3}", Lang.global_txtDept, Lang.txtYearMth, Lang.wRole, Lang.txtGroup)));
-                return;
-            }
 
-            Check_ActionCodeProcess("INSERT", new ModelBase() {
+
+            //Check_ActionCodeProcess("INSERT", new ModelBase() {
+            //    bData = new GetKPITeamTargetLstRt {
+            //        pDeptRID = _spvm.UcDepartmentVM.wDepartmentRid,
+            //        pYearMth = _spvm.UcDateVM.wYearMth
+
+            //    },
+            //    bActionType = ActionType.INSERT
+            //});
+
+            CreatePage(typeof(KPITeamTargetSettingDtlView).Module.Name, typeof(KPITeamTargetSettingDtlView).FullName, ViewModelCode.KPITEAMTARGETDTL, new ModelBase() {
                 bData = new GetKPITeamTargetLstRt {
                     pDeptRID = _spvm.UcDepartmentVM.wDepartmentRid,
                     pYearMth = _spvm.UcDateVM.wYearMth
@@ -181,7 +187,7 @@ namespace RollsMary.Marketing.ViewModel {
         private void EditData(object pRecord) {
             var _r = ((GetKPITeamTargetLstResult)pRecord);
             Check_ActionCodeProcess("EDIT", new ModelBase() {
-                bData = new GetRoleTargetRt { pDeptRid = _r.wDeptRid, pYearMth = _r.wYearMth },
+                bData = new GetKPITeamTargetLstRt { pDeptRID = _r.wDeptRid, pYearMth = _r.wYearMth },
                 bActionType = ActionType.EDIT
             });
         }
