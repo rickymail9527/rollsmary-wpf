@@ -87,7 +87,7 @@ namespace RollsMary.Core.ViewModel.UserControls {
                         GetDepositByRefNoRp _u = await __repository.GetDepositByRefNo(_rt);
                         if (_u.msg == "OK") {
                             if (_u.wRecordCount == 1) {
-                                if (Check_RoleFunction("UPDATE", "FINANCIAL_CENTRE")) {
+                                if (Check_RoleFunction("UPDATE", "FINANCIAL_CENTRE") || LoginInfo.wIsDICJ) {
                                     GetDepositByRefNoResult _data = _u.wLst.FirstOrDefault();
                                     CreatePage("RollsMary.Store.dll",
                                         "RollsMary.Store.View.ChipTranDtlView",
