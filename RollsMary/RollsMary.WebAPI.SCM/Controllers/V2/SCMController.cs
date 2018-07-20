@@ -1051,6 +1051,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
                     if (_lst.Any()) {
                         _lst.ForEach(s => _rp.wData.wTelebetAgentWalletTranList.Add(s.CastWithPropertyNames<GetTelebetAgentWalletTranListModel>()));
+                        _rp.wData.wRecordCount = _lst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
                     }
                     _rp.code = "0001";
                     _rp.msg = "Success";

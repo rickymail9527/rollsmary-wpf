@@ -19,6 +19,8 @@ namespace RollsMary.WebAPI.SCM.Models.ResponseModels {
     }
 
     public class GetTelebetAgentWalletTranDataModel {
+        [JsonProperty(PropertyName = "recordCount")]
+        public int wRecordCount { get; set; }
         private List<GetTelebetAgentWalletTranListModel> _wData = new List<GetTelebetAgentWalletTranListModel>();
         [JsonProperty(PropertyName = "TelebetAgentWalletTranList")]
         public List<GetTelebetAgentWalletTranListModel> wTelebetAgentWalletTranList { get { return _wData; } set { _wData = value; } }
@@ -59,7 +61,6 @@ namespace RollsMary.WebAPI.SCM.Models.ResponseModels {
         public string wRemark { get; set; }
         [JsonProperty(PropertyName = "updByCName")]
         public string wUpdByCName { get; set; }
-        [JsonProperty(PropertyName = "recordCount")]
-        public int? wRecordCount { get; set; }
+
     }
 }
