@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNKPIDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNKPIDataContext" Class="SUNKPIDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMary.Data.Properties.Settings.RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="apiGet.SUNKPI_GetAgentInLostLst" Method="SUNKPI_GetAgentInLostLst">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="SUNKPI_GetAgentInLostLstResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wMDBossCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDBossNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wStayArea" Type="System.String" DbType="NVarChar(460)" CanBeNull="true" />
+      <Column Name="wLanguage" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wFollowTeam" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wFollowMember" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wActivePeriodInDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLatestCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wLatestInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wIsCurMth" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsLost" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>
