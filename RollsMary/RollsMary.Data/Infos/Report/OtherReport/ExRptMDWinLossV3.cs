@@ -13,6 +13,8 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Interop;
 using System.Windows.Media.Imaging;
 
 namespace RollsMary.Data.Infos.Report.OtherReport {
@@ -267,7 +269,66 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         }
 
 
+        private MemoryStream CropImage(BitmapImage pPhoto, double pMaxWidth) {
+            //MemoryStream mStream = new MemoryStream();
 
+            //CroppedBitmap cb = new CroppedBitmap(
+            //   pPhoto,
+            //   new Int32Rect(0, 200, 160, 160));
+
+            //JpegBitmapEncoder jEncoder = new JpegBitmapEncoder();
+
+            //jEncoder.Frames.Add(BitmapFrame.Create(cb));  //the croppedBitmap is a CroppedBitmap object 
+            //jEncoder.QualityLevel = 100;
+            //jEncoder.Save(mStream);
+
+            //pPhoto.StreamSource = mStream;
+
+            //  return pPhoto;
+
+            BitmapSource bitmapSource;
+
+            using (MemoryStream outStream = new MemoryStream()) {
+                BitmapEncoder enc = new BmpBitmapEncoder();
+                enc.Frames.Add(BitmapFrame.Create(pPhoto));
+                enc.Save(outStream);
+                System.Drawing.Bitmap bitmap = new System.Drawing.Bitmap(new MemoryStream(Utils.ResampleJPG2(outStream.ToArray(), 250, pMaxWidth)));
+
+
+
+
+                int height = 180;
+                int width = 160;
+                Bitmap bmpCrop = bitmap.Clone(new Rectangle(0, 0, (bitmap.Width > width ? width : bitmap.Width), (bitmap.Height > height ? height : bitmap.Height)), bitmap.PixelFormat);
+
+
+
+                bitmapSource = Imaging.CreateBitmapSourceFromHBitmap(
+                         bmpCrop.GetHbitmap(),
+                         IntPtr.Zero,
+                         Int32Rect.Empty,
+                         BitmapSizeOptions.FromEmptyOptions());
+
+                JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+                MemoryStream memoryStream = new MemoryStream();
+                BitmapImage bImg = new BitmapImage();
+
+                encoder.Frames.Add(BitmapFrame.Create(bitmapSource));
+                encoder.Save(memoryStream);
+
+                //memoryStream.Position = 0;
+                //bImg.BeginInit();
+                //bImg.StreamSource = memoryStream;
+                //bImg.EndInit();
+
+                // memoryStream.Close();
+
+                return memoryStream;
+
+            }
+
+
+        }
 
         private void GenSection1(string pPrintDate, string pUser, string pYear, MemoryStream wPhoto, MemoryStream wBossPhoto, ExcelWorksheet _ws, List<GetRptMDWinLossInfoV2Result> LstMDInfo,
             List<GetRptMDLabelResult> LstAgentLabel, List<GetAgentRelationResult> LstAgentRelation, List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow) {
@@ -327,7 +388,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
             _ws.Cells["B5"].Value = Lang.txtAccount_Type;
-            _ws.Cells["D5"].Value = Share.Global.OptionLst.AgentIdentityDtlV2Lst.Options.Where(x => x.Key == LstMDInfo[0].wAgentIdentity).Select(x => x.Title).FirstOrDefault() ?? "";
+            _ws.Cells["D5"].Value = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == LstMDInfo[0].wAgentLevel).Select(x => x.Title).FirstOrDefault() ?? "";
             FormatFreeStyle(_ws, "B", 4, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
             FormatFreeStyle(_ws, "D", 4, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 3, 4);
 
@@ -388,6 +449,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _labelCount++;
                 }
 
+                CurrRow = CurrRow + _labelCount;
+
             }
 
 
@@ -396,6 +459,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             var _imageBoss = new BitmapImage();
 
             double _imageSizeRate = 0;
+            double _imageHeightRate = 0;
             double _imageBossSizeRate = 0;
             double _imageResizeWidth = 0;
 
@@ -403,22 +467,29 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _image.BeginInit();
                 _image.StreamSource = wPhoto;
                 _image.EndInit();
-                _imageSizeRate = _image.Height / 165;
+
+                _imageSizeRate = _image.Height / 200;
                 _imageResizeWidth = _image.Width / _imageSizeRate;
+
+                //_image.StreamSource = ;
+
             }
+
 
             if (wBossPhoto != null) {
                 _imageBoss.BeginInit();
                 _imageBoss.StreamSource = wBossPhoto;
                 _imageBoss.EndInit();
-                _imageBossSizeRate = _imageBoss.Height / 165;
+
+                _imageBossSizeRate = _imageBoss.Height / 200;
+                _imageResizeWidth = _image.Width / _imageSizeRate;
             }
 
 
 
             if (wPhoto != null)
-                _ws.Pictures.Add(wPhoto, PositioningMode.FreeFloating,
-                new AnchorCell(_ws.Columns["H"], _ws.Rows[2], 100000, 50000), (int)_imageResizeWidth, _PrintPDF ? 160 : 160,
+                _ws.Pictures.Add(CropImage(_image, _imageResizeWidth), PositioningMode.FreeFloating,
+                new AnchorCell(_ws.Columns["H"], _ws.Rows[2], 100000, 50000), 160, 180,
                 ExcelPictureFormat.Jpeg);
 
 
@@ -448,8 +519,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txt_RptMDBossInfo;
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
                 if (wBossPhoto != null)
-                    _ws.Pictures.Add(wBossPhoto, PositioningMode.FreeFloating,
-                    new AnchorCell(_ws.Columns["H"], _ws.Rows[CurrRow], 100000, 50000), (int)(_imageBoss.Width / _imageBossSizeRate), _PrintPDF ? 160 : 160,
+                    _ws.Pictures.Add(CropImage(_imageBoss, _imageResizeWidth), PositioningMode.FreeFloating,
+                    new AnchorCell(_ws.Columns["H"], _ws.Rows[CurrRow], 100000, 50000), 160, 180,
                     ExcelPictureFormat.Jpeg);
 
                 CurrRow++;
