@@ -228,6 +228,7 @@
     <Compile Include="Model\Messages\DaySchedulerDblClickSelectedMessage.cs" />
     <Compile Include="Model\Messages\DaySchedulerSelectionChangedMessage.cs" />
     <Compile Include="Model\Messages\MthSchedulerSelectionChangedMessage.cs" />
+    <Compile Include="Model\Messages\IVRActionVerifyRequestMessage.cs" />
     <Compile Include="Model\Messages\UcMDMonthScheduleSingleDateSelectedMessage.cs" />
     <Compile Include="Model\Messages\UcMDMonthScheduleStartTimeChangedMessage.cs" />
     <Compile Include="Model\Messages\WeekSchedulerSelectionChangedMessage.cs" />
