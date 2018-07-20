@@ -1,0 +1,43 @@
+﻿using Newtonsoft.Json;
+using System;
+
+namespace RollsMary.WebAPI.SCM.Models.RequestModels {
+    /// <summary>
+    /// OP#20671  電投/好E投實時下水監察訊息
+    /// </summary>
+    public class TelebetMonitoringSMSRt {
+        /* 傳參數ParamIn
+            gamingType : SCM / EASYBET
+            condition : CAP10 / WIN10 / WIN10M / WIN20M
+            sessionID : 111111
+            custID : AA9999-0001
+            startDateTime : 2018-07-20 03:24
+            capitalAmt : 1000000
+            winlossAmt : 25000000
+            followUserID : 300197
+        */
+        [JsonProperty(PropertyName = "gamingType")]
+        public string wGamingType { get; set; }
+
+        [JsonProperty(PropertyName = "condition")]
+        public string wCondition { get; set; }
+
+        [JsonProperty(PropertyName = "sessionID")]
+        public string wSessionID { get; set; }
+
+        [JsonProperty(PropertyName = "custID")]
+        public string wCustID { get; set; }
+
+        [JsonProperty(PropertyName = "startDateTime")]
+        public DateTime wStartDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "capitalAmt")]
+        public decimal wCapitalAmt { get; set; }
+
+        [JsonProperty(PropertyName = "winlossAmt")]
+        public decimal wWinLossAmt { get; set; }
+
+        [JsonProperty(PropertyName = "followUserID")]
+        public long wFollowUserID { get; set; }
+    }
+}

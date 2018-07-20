@@ -61829,6 +61829,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 綜合借貸.
+        /// </summary>
+        public static string typeMarkerDtlV2_DICJ_Core {
+            get {
+                return ResourceManager.GetString("typeMarkerDtlV2_DICJ_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 綜合借貸-海外.
         /// </summary>
         public static string typeMarkerDtlV2_F_Core {
