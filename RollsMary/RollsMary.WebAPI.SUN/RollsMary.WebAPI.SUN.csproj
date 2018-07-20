@@ -121,6 +121,11 @@
       <LastGenOutput>SUNVIP.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="DataContext\SUNKPI.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>SUNKPI.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -137,6 +142,7 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\V1\ApiSUNController.cs" />
     <Compile Include="Controllers\V1\ApiSUNCRMController.cs" />
+    <Compile Include="Controllers\V1\ApiSUNKPIController.cs" />
     <Compile Include="Controllers\V1\ApiSUNVIPController.cs" />
     <Compile Include="Controllers\V1\ApiSUNMDController.cs" />
     <Compile Include="DataContext\SUN.designer.cs">
@@ -154,6 +160,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>SUNMD.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\SUNKPI.designer.cs">
+      <DependentUpon>SUNKPI.dbml</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
     <Compile Include="DataContext\SUNVIP.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -163,6 +174,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\ApiSUN.cs" />
+    <Compile Include="Models\ApiSUNKPI.cs" />
     <Compile Include="Models\ApiSUNVIP.cs" />
     <Compile Include="Models\ApiSUNMD.cs" />
     <Compile Include="Models\ApiSUNCRM.cs" />
@@ -260,6 +272,11 @@
   <ItemGroup>
     <None Include="DataContext\SUNVIP.dbml.layout">
       <DependentUpon>SUNVIP.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\SUNKPI.dbml.layout">
+      <DependentUpon>SUNKPI.dbml</DependentUpon>
     </None>
   </ItemGroup>
   <PropertyGroup>
