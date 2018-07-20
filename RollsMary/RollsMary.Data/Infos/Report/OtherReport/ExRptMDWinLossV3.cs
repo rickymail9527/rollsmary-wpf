@@ -291,13 +291,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 BitmapEncoder enc = new BmpBitmapEncoder();
                 enc.Frames.Add(BitmapFrame.Create(pPhoto));
                 enc.Save(outStream);
-                System.Drawing.Bitmap bitmap = new System.Drawing.Bitmap(new MemoryStream(Utils.ResampleJPG2(outStream.ToArray(), 250, pMaxWidth)));
+                System.Drawing.Bitmap bitmap = new System.Drawing.Bitmap(new MemoryStream(Utils.ResampleJPG2(outStream.ToArray(), 280, pMaxWidth)));
 
 
 
 
-                int height = 180;
-                int width = 160;
+                int height = 250;
+                int width = 230;
                 Bitmap bmpCrop = bitmap.Clone(new Rectangle(0, 0, (bitmap.Width > width ? width : bitmap.Width), (bitmap.Height > height ? height : bitmap.Height)), bitmap.PixelFormat);
 
 
@@ -375,47 +375,47 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["F3"].Value = AgentGamblersOptLst.Options.Where(x => x.Key == LstMDInfo[0].wAgentType).Select(x => x.Title).FirstOrDefault();
             FormatFreeStyle(_ws, "F", 2, Color.FromArgb(218, 130, 202), Color.FromArgb(218, 130, 202), Color.White, 440);
 
-            _ws.Cells["B4"].Value = Lang.txtRegionTitle + "(" + Lang.txtCountry + "/" + Lang.txtProvince_County_City + ")";
-            _ws.Cells["D4"].Value = LstMDInfo[0].wProvince;
-            FormatFreeStyle(_ws, "B", 3, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
-            FormatFreeStyle(_ws, "D", 3, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 3, 4);
-
-            _ws.Cells["F4"].Value = Lang.wLangCd;
-            _ws.Cells["G4"].Value = "";
-            FormatFreeStyle(_ws, "F", 3, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left);
-            FormatFreeStyle(_ws, "G", 3, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left);
-
-
-            _ws.Cells["B5"].Value = Lang.txtAccount_Type;
-            _ws.Cells["D5"].Value = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == LstMDInfo[0].wAgentLevel).Select(x => x.Title).FirstOrDefault() ?? "";
+            _ws.Cells["B5"].Value = Lang.txtRegionTitle + "(" + Lang.txtCountry + "/" + Lang.txtProvince_County_City + ")";
+            _ws.Cells["D5"].Value = LstMDInfo[0].wProvince;
             FormatFreeStyle(_ws, "B", 4, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
             FormatFreeStyle(_ws, "D", 4, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 3, 4);
 
-            _ws.Cells["F5"].Value = Lang.wGender;
-            _ws.Cells["G5"].Value = LstMDInfo[0].wSex == 'M' ? Lang.txtSexOptM : Lang.txtSexOptF;
+            _ws.Cells["F5"].Value = Lang.wLangCd;
+            _ws.Cells["G5"].Value = "";
             FormatFreeStyle(_ws, "F", 4, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left);
             FormatFreeStyle(_ws, "G", 4, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left);
 
-            _ws.Cells["B6"].Value = Lang.global_txtBirthDay;
-            _ws.Cells["D6"].Value = (LstMDInfo[0].wBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
-            FormatFreeStyle(_ws, "B", 5, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
-            FormatFreeStyle(_ws, "D", 5, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 3, 4);
 
-            _ws.Cells["F6"].Value = Lang.txtAge;
-            _ws.Cells["G6"].Value = LstMDInfo[0].wAge.ToString();
-            FormatFreeStyle(_ws, "F", 5, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left);
-            FormatFreeStyle(_ws, "G", 5, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left);
-
-            _ws.Cells["B7"].Value = Lang.wAgentCreateDate;
-            _ws.Cells["D7"].Value = (LstMDInfo[0].wCreateDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)
-                + "(" + (DateTime.Now - LstMDInfo[0].wCreateDate.Value).TotalDays.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.wDay + ")";
+            _ws.Cells["B7"].Value = Lang.txtAccount_Type;
+            _ws.Cells["D7"].Value = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == LstMDInfo[0].wAgentLevel).Select(x => x.Title).FirstOrDefault() ?? "";
             FormatFreeStyle(_ws, "B", 6, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
-            FormatFreeStyle(_ws, "D", 6, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 3, 5);
+            FormatFreeStyle(_ws, "D", 6, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 3, 4);
+
+            _ws.Cells["F7"].Value = Lang.wGender;
+            _ws.Cells["G7"].Value = LstMDInfo[0].wSex == 'M' ? Lang.txtSexOptM : Lang.txtSexOptF;
+            FormatFreeStyle(_ws, "F", 6, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left);
+            FormatFreeStyle(_ws, "G", 6, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left);
+
+            _ws.Cells["B9"].Value = Lang.global_txtBirthDay;
+            _ws.Cells["D9"].Value = (LstMDInfo[0].wBirthDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY);
+            FormatFreeStyle(_ws, "B", 8, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
+            FormatFreeStyle(_ws, "D", 8, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 3, 4);
+
+            _ws.Cells["F9"].Value = Lang.txtAge;
+            _ws.Cells["G9"].Value = LstMDInfo[0].wAge.ToString();
+            FormatFreeStyle(_ws, "F", 8, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left);
+            FormatFreeStyle(_ws, "G", 8, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left);
+
+            _ws.Cells["B11"].Value = Lang.wAgentCreateDate;
+            _ws.Cells["D11"].Value = (LstMDInfo[0].wCreateDate ?? DateTime.Now).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY)
+                + "(" + (DateTime.Now - LstMDInfo[0].wCreateDate.Value).TotalDays.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT) + Lang.wDay + ")";
+            FormatFreeStyle(_ws, "B", 10, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
+            FormatFreeStyle(_ws, "D", 10, _TitleBackColor, _TitleBackColor, _ValueTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 3, 5);
 
 
-            _ws.Cells["B8"].Value = Lang.txtAgentCategories;
-            FormatFreeStyle(_ws, "B", 7, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
-            CurrRow = 7;
+            _ws.Cells["B13"].Value = Lang.txtAgentCategories;
+            FormatFreeStyle(_ws, "B", 12, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 1, 2);
+            CurrRow = 12;
 
             int _labelRow = 0;
 
@@ -467,7 +467,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _image.StreamSource = wPhoto;
                 _image.EndInit();
 
-                _imageSizeRate = _image.Height / 200;
+                _imageSizeRate = _image.Height / 300;
                 _imageResizeWidth = _image.Width / _imageSizeRate;
 
                 //_image.StreamSource = ;
@@ -480,7 +480,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _imageBoss.StreamSource = wBossPhoto;
                 _imageBoss.EndInit();
 
-                _imageBossSizeRate = _imageBoss.Height / 200;
+                _imageBossSizeRate = _imageBoss.Height / 300;
                 _imageResizeWidth = _image.Width / _imageSizeRate;
             }
 
@@ -488,7 +488,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             if (wPhoto != null)
                 _ws.Pictures.Add(CropImage(_image, _imageResizeWidth), PositioningMode.FreeFloating,
-                new AnchorCell(_ws.Columns["H"], _ws.Rows[2], 100000, 50000), 160, 180,
+                new AnchorCell(_ws.Columns["H"], _ws.Rows[2], 100000, 50000), 240, 260,
                 ExcelPictureFormat.Jpeg);
 
 
