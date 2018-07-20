@@ -11,12 +11,12 @@
     WindowState="Maximized"
     mc:Ignorable="d">
     <Grid>
-        <TabControl>
+        <TabControl x:Name="MainTab">
             <TabItem Header="List">
                 <StackPanel>
                     <StackPanel Margin="5" Orientation="Horizontal">
                         <TextBlock
-                            Width="100"
+                            Width="110"
                             Margin="5,0"
                             Text="List Name" />
                         <TextBox
@@ -32,7 +32,17 @@
                             Width="150"
                             Text="" />
                     </StackPanel>
-
+                    <StackPanel  Margin="5" Orientation="Horizontal">
+                        <TextBlock
+                            Width="110"
+                            Margin="5,0"
+                            Text="Connection String" />
+                        <TextBox
+                            x:Name="currentConnectionString"
+                            Width="1000"                            
+                            IsReadOnly="True"
+                            Text="" />
+                    </StackPanel>
                     <StackPanel
                         Margin="0,10,0,5"
                         HorizontalAlignment="Center"
@@ -41,27 +51,29 @@
                             x:Name="search_list_btn"
                             Width="100"
                             Margin="5,0"
-                            Click="Search_List_Click">
-                            Search
-                        </Button>
+                            Click="Search_List_Click" Content="Search"/>
                         <Button
                             x:Name="save_list_btn"
                             Width="100"
                             Margin="5,0"
-                            Click="Save_List_Click">
-                            Save
-                        </Button>
+                            Click="Save_List_Click" Content="Save"/>
+                        <Button
+                            x:Name="clear_btn"
+                            Width="100"
+                            Margin="5,0"
+                            Click="Clear_Click" Content="Clear"/>
                     </StackPanel>
-
+                    <DockPanel>
                     <DataGrid
                         x:Name="CustomTestList"
-                        MaxHeight="700"
+                        MaxHeight="630"
                         Margin="5"
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Stretch"
                         AutoGenerateColumns="False"
                         ColumnWidth="*"
                         PreviewKeyDown="Delete_List_Click"
+                        KeyDown="paste_List"
                         ScrollViewer.CanContentScroll="True"
                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
                         ScrollViewer.VerticalScrollBarVisibility="Auto">
@@ -76,6 +88,7 @@
                             <DataGridTextColumn Binding="{Binding Path=wNewSPName}" Header="wNewSPName" />
                         </DataGrid.Columns>
                     </DataGrid>
+                        </DockPanel>
                 </StackPanel>
             </TabItem>
             <TabItem Header="Case">
@@ -119,7 +132,7 @@
                         <TextBox
                             x:Name="log_from"
                             Width="150"
-                            Text="eRequestLog20180606" />
+                            Text="" />
 
                         <TextBlock
                             Width="100"
@@ -128,7 +141,7 @@
                         <TextBox
                             x:Name="log_to"
                             Width="150"
-                            Text="eRequestLog20180613" />
+                            Text="" />
                     </StackPanel>
 
                     <StackPanel
@@ -151,62 +164,64 @@
                             Save
                         </Button>
                     </StackPanel>
-
+                    
                     <StackPanel>
                         <StackPanel>
                             <TextBlock Margin="0,5" Text="List Result" />
-
-                            <ListView
+                            <DockPanel>
+                                <ListView
                                 x:Name="CustomTestListInCase"
                                 MaxHeight="300"
                                 ScrollViewer.CanContentScroll="True"
                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                 ScrollViewer.VerticalScrollBarVisibility="Auto">
-                                <ListView.View>
-                                    <GridView>
-                                        <GridViewColumn Width="50">
-                                            <GridViewColumn.HeaderTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <CheckBox HorizontalAlignment="Center" IsChecked="{Binding IsSelectedAllCase, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}" />
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </GridViewColumn.HeaderTemplate>
-                                            <GridViewColumn.CellTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsSelected}" />
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </GridViewColumn.CellTemplate>
-                                        </GridViewColumn>
-                                        <GridViewColumn
+                                    <ListView.View>
+                                        <GridView>
+                                            <GridViewColumn Width="50">
+                                                <GridViewColumn.HeaderTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <CheckBox HorizontalAlignment="Center" IsChecked="{Binding IsSelectedAllCase, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.HeaderTemplate>
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsSelected}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            <GridViewColumn
                                             Width="50"
                                             DisplayMemberBinding="{Binding RowID}"
                                             Header="RowID" />
-                                        <GridViewColumn
+                                            <GridViewColumn
                                             Width="450"
                                             DisplayMemberBinding="{Binding wOperateName}"
                                             Header="wOperateName" />
-                                        <GridViewColumn
+                                            <GridViewColumn
                                             Width="450"
                                             DisplayMemberBinding="{Binding wSPName}"
                                             Header="wSPName" />
-                                        <GridViewColumn
+                                            <GridViewColumn
                                             Width="450"
                                             DisplayMemberBinding="{Binding wNewSPName}"
                                             Header="wNewSPName" />
-                                    </GridView>
-                                </ListView.View>
-                            </ListView>
+                                        </GridView>
+                                    </ListView.View>
+                                </ListView>
+                            </DockPanel>
                         </StackPanel>
                     </StackPanel>
 
                     <StackPanel x:Name="CaseResultStack" Visibility="Collapsed">
                         <TextBlock Margin="0,5" Text="Case Result" />
-                        <ListView
+                        <DockPanel>
+                            <ListView
                             x:Name="CustomTestCase"
-                            MaxHeight="300"
+                            MaxHeight="280"
                             ScrollViewer.CanContentScroll="True"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                             ScrollViewer.VerticalScrollBarVisibility="Auto">
@@ -235,8 +250,11 @@
                                 </GridView>
                             </ListView.View>
                         </ListView>
+                        </DockPanel>
                     </StackPanel>
+
                 </StackPanel>
+
             </TabItem>
             <TabItem Header="Run">
                 <StackPanel>
@@ -354,7 +372,10 @@
                         </Button>
                     </StackPanel>
 
-                    <TabControl x:Name="tab_control_run" />
+                    <TabControl x:Name="tab_control_run" 
+                                MaxHeight="550"
+                                SelectionChanged="TabControl_SelectionChanged"
+                                />
 
                 </StackPanel>
             </TabItem>
@@ -450,10 +471,12 @@
                     </StackPanel>
 
                     <StackPanel>
+                        <DockPanel>
                         <ListView
                             x:Name="CompareTableResult"
                             ScrollViewer.CanContentScroll="True"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            MaxHeight="550"
                             ScrollViewer.VerticalScrollBarVisibility="Auto">
                             <ListView.ItemContainerStyle>
                                 <Style TargetType="ListViewItem">
@@ -541,6 +564,7 @@
                                 </GridView>
                             </ListView.View>
                         </ListView>
+                            </DockPanel>
                     </StackPanel>
                 </StackPanel>
             </TabItem>
