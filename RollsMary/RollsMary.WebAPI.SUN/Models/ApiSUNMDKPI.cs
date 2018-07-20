@@ -107,6 +107,9 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         [JsonProperty(PropertyName = "wFollowTeam")]
         public string wFollowTeam { get; set; }
 
+        [JsonProperty(PropertyName = "wFollowMember")]
+        public string wFollowMember { get; set; }
+
         [JsonProperty(PropertyName = "wActivePeriodInDays")]
         public int wActivePeriodInDays { get; set; }
 
