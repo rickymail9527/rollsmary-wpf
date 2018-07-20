@@ -384,6 +384,11 @@ namespace RollsMary.Base.ViewModel.Popup {
                     if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                         SetProcessIVRActionVerifyRequestResult _result = _rp.wLst.ToList().FirstOrDefault();
                         __IVRActionVerifyRequestRID = _result.RowID ?? 0;
+                        if (!IsTelebetOrEasyBet) {//電投/好E投 不需要popup{
+                            ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                            IsBusy = false;
+                            base.Run_CloseCommand();
+                        }
                     } else {
                         __IVRActionVerifyRequestRID = 0;
                     }
@@ -444,55 +449,31 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        private bool CreatePopupBPlay(string pAgentCodeIn, decimal pAmount, string pCurrCode, decimal pRatio) {
-            bool _rtn = false;
-            _rtn = CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = pAgentCodeIn, wCapital = pAmount, wCurrCode = pCurrCode, wRatio = pRatio, wFmFunctionCd = "IVRACTIONVERIFYREQUEST" }, ActionType.INSERT);
-            return _rtn;
-        }
-
-        private bool CreatePageMarkerDtl(string pAgentCodeIn, decimal pAmount, string pCurrCode) {
-            bool _rtn = false;
-            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2", "") == "Y") {
-                _rtn = CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", ViewModelCode.MARKERDTLV2, new IVRActionVerifyRequestModel() { bAgentCodeIn = pAgentCodeIn, wAmount = pAmount, wCurrCode = pCurrCode, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTLV2 }, true, ActionType.INSERT);
-            } else {
-                _rtn = CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlView", ViewModelCode.MARKERDTL, new IVRActionVerifyRequestModel() { bAgentCodeIn = pAgentCodeIn, wAmount = pAmount, wCurrCode = pCurrCode, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTL }, true, ActionType.INSERT);
-            }
-            return _rtn;
-        }
-
         private void RegisterMessage() {
             Messenger.Default.Register<IVRActionVerifyRequestMessage>(this, OnIVRActionVerifyRequestMessage);
         }
 
         private void OnIVRActionVerifyRequestMessage(IVRActionVerifyRequestMessage pMsg) {
             if (pMsg != null) {
-                if (pMsg.wGuid == __guid && pMsg.wStatus == "S" && __IVRActionVerifyRequestRID > 0) {
-                    bool _isFlowCompleted = true;
-                    if (!IsTelebetOrEasyBet) {//電投/好E投 不需要popup
+                if (pMsg.wGuid == __guid && __IVRActionVerifyRequestRID > 0) {
+                    if (pMsg.wStatus == "S") {
                         foreach (GetIVRActionVerifyRequestDtlResult temp in IVRActionVerifyRequestDtlList) {
-
                             if (temp.wRatio > 0) {
                                 //B數
-                                if (!CreatePopupBPlay(UcAgentCdFrVM.wAgentCodeIn, temp.wAmount, temp.wCurrCode, temp.wRatio)) {
-                                    _isFlowCompleted = false;
-                                    break;
-                                }
+                                CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = UcAgentCdFrVM.wAgentCodeIn, wCapital = temp.wAmount, wCurrCode = temp.wCurrCode, wRatio = temp.wRatio, wFmFunctionCd = "IVRACTIONVERIFYREQUEST" }, ActionType.INSERT);
                             } else {
                                 //A數
                                 if (temp.wActionType == "WITHDRAW") { // 1.提取：WITHDRAW
-                                    if (!CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+                                    CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
                                         bAgentCodeIn = UcAgentCdFrVM.wAgentCodeIn,
                                         bFlowCd = "IVR_Chip_WithDrawal",
                                         wCurrCode = temp.wCurrCode,
                                         wAmount = temp.wAmount,
                                         wTranType = FinancialDisplayType.CHIP_B.ToString(),
                                         pDisplayType = FinancialDisplayType.CHIP_B,
-                                    }, true, ActionType.NONE, false)) {
-                                        _isFlowCompleted = false;
-                                        break;
-                                    }
+                                    }, true, ActionType.NONE, false);
                                 } else if (temp.wActionType == "TRANSFER") { //2.轉賬：TRANSFER
-                                    if (!CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+                                    CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
                                         bAgentCodeIn = UcAgentCdFrVM.wAgentCodeIn,
                                         bFlowCd = "IVR_Chip_transfer",
                                         wCurrCode = temp.wCurrCode,
@@ -501,70 +482,31 @@ namespace RollsMary.Base.ViewModel.Popup {
                                         wPropsChipAgentCodeIn = temp.wToAgentCodeIn,
                                         pDisplayType = FinancialDisplayType.CHIP_B,
                                         wFinancialServiceType = "TRANSFER"
-                                    }, true, ActionType.NONE, false)) {
-                                        _isFlowCompleted = false;
-                                        break;
-                                    }
+                                    }, true, ActionType.NONE, false);
                                 } else if (temp.wActionType == "MARKER_ROLL") { //3.出M:MARKER_ROLL
-                                    if (!CreatePageMarkerDtl(UcAgentCdFrVM.wAgentCodeIn, temp.wAmount, temp.wCurrCode)) {
-                                        _isFlowCompleted = false;
-                                        break;
+                                    if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2", "") == "Y") {
+                                        CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", ViewModelCode.MARKERDTLV2, new IVRActionVerifyRequestModel() { bAgentCodeIn = UcAgentCdFrVM.wAgentCodeIn, wAmount = temp.wAmount, wCurrCode = temp.wCurrCode, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTLV2 }, true, ActionType.INSERT);
+                                    } else {
+                                        CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlView", ViewModelCode.MARKERDTL, new IVRActionVerifyRequestModel() { bAgentCodeIn = UcAgentCdFrVM.wAgentCodeIn, wAmount = temp.wAmount, wCurrCode = temp.wCurrCode, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTL }, true, ActionType.INSERT);
                                     }
                                 } else if (temp.wActionType == "CHIPB_ROLL") { //4.提卡 CHIPB_ROLL
-                                    if (!CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
+                                    CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
                                         bAgentCodeIn = UcAgentCdFrVM.wAgentCodeIn,
                                         bFlowCd = "IVR_ChipB_Roll",
                                         wCurrCode = temp.wCurrCode,
                                         wAmount = temp.wAmount,
                                         wTranType = FinancialDisplayType.CHIP_B.ToString(),
                                         pDisplayType = FinancialDisplayType.CHIP_B,
-                                    }, true, ActionType.NONE, false)) {
-                                        _isFlowCompleted = false;
-                                        break;
-                                    }
+                                    }, true, ActionType.NONE, false);
                                 }
                             }
 
                         }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail);
+                        IsBusy = false;
                     }
-
-                    if (_isFlowCompleted) {
-                        ReSaveData(__IVRActionVerifyRequestRID, "S");
-                    }
-
-                } else {
-                    ReSaveData(__IVRActionVerifyRequestRID, "F");
                 }
-            }
-        }
-
-        private async void ReSaveData(long pRowID, string pStatus) {
-            try {
-                GetByRowIdRt _getByRowIdRt = new GetByRowIdRt() { RowID = pRowID };
-                GetIVRActionVerifyRequestByRowIDRp _getIVRActionVerifyRequestByRowIDRp = await __repository.GetIVRActionVerifyRequestByRowIDAsync(_getByRowIdRt);
-                if (_getIVRActionVerifyRequestByRowIDRp.msg == "OK") {
-                    if (_getIVRActionVerifyRequestByRowIDRp.wLst != null) {
-                        GetIVRActionVerifyRequestByRowIDResult _getResult = _getIVRActionVerifyRequestByRowIDRp.wLst;
-                        _getResult.wStatus = pStatus;
-                        _getResult.wUpdBy = base.UpdateUserRid ?? 0;
-                        _getResult.RecordState = "U";
-                        SetIVRActionVerifyRequestRt _setRt = new SetIVRActionVerifyRequestRt() { pData = new List<GetIVRActionVerifyRequestByRowIDResult>() { _getResult }.ToArray() };
-                        SetIVRActionVerifyRequestRp _setRp = await __repository.SetIVRActionVerifyRequestAsync(_setRt);
-                        if (_setRp.msg == "OK") {
-                            if (pStatus == "S") {//失敗的話不做提示，界面不動
-                                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                                base.Run_CloseCommand();
-                            }
-                        } else {
-                            ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _setRp.msg);
-                        }
-
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _getIVRActionVerifyRequestByRowIDRp.msg);
-                }
-            } finally {
-                IsBusy = false;
             }
         }
 
