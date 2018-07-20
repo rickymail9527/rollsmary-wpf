@@ -28242,4 +28242,18 @@
   <data name="txtDevelopRatio" xml:space="preserve">
       <value>開發率</value>
     </data>
+
+  <data name="typeKPIMDACHIEVEMENTDTLRPT_Report" xml:space="preserve">
+      <value>MD業績明細報表</value>
+    </data>
+  <data name="typeKPIMDMARKERDTLRPT_Report" xml:space="preserve">
+      <value>MD MARKER 明細報表</value>
+    </data>
+  <data name="typeKPIMDCOMMISSIONDTLRPT_Report" xml:space="preserve">
+      <value>MD佣金明細報表</value>
+    </data>
+  <data name="typeKPIMDCOMMISSIONSUMMARYRPT_Report" xml:space="preserve">
+      <value>MD佣金總表</value>
+    </data>
+  
 </root>

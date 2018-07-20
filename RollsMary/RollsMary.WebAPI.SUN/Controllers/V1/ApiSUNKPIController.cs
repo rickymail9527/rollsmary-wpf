@@ -29,6 +29,34 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return "V1";
         }
 
+
+
+        //1.2 GetAgentSummaryDetail
+        [HttpPost]
+        public JsonResult<GetAgentSummaryDetailRp> GetAgentSummaryDetail([FromBody]GetAgentSummaryDetailRt pRt) {
+            GetAgentSummaryDetailRp _rp = new GetAgentSummaryDetailRp();
+            List<GetAgentSummaryDetailDataModel> _rp_wLst = new List<GetAgentSummaryDetailDataModel>();
+
+            try {
+                using (var _dc = new SUNKPIDataContext(__cs_API)) {
+
+
+                    _rp.wLst = _rp_wLst;
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+            return Json(_rp);
+        }
+
+
+
+
         //1.3 出M,回M,全部
         [HttpPost]
         public JsonResult<GetAgentMarkerRp> GetAgentMarker([FromBody]GetAgentMarkerRt pRt) {
@@ -37,7 +65,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             try {
                 using (var _dc = new SUNKPIDataContext(__cs_API)) {
-                    string pYearMth = DateTime.Now.Year.ToString() + DateTime.Now.Month.ToString("00");
                     //List<SUNKPI_GetAgentInLostLstResult> _dataLst = _dc.SUNKPI_GetAgentInLostLst(pRt.pUsrID, pYearMth).ToList();
 
                     //foreach (SUNKPI_GetAgentInLostLstResult data in _dataLst) {

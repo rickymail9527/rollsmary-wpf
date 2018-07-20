@@ -27,6 +27,15 @@ namespace RollsMary.WebAPI.SUNKPI.Models {
 
     }
 
+    public class GetAgentSummaryDetailRt {
+        [JsonProperty(PropertyName = "usrId")]
+        public long? pUsrID { get; set; }
+
+        [JsonProperty(PropertyName = "yearMth")]
+        public string pYearMth { get; set; }
+
+    }
+
 
 
     #endregion
@@ -47,6 +56,12 @@ namespace RollsMary.WebAPI.SUNKPI.Models {
         [JsonProperty(PropertyName = "Marker")]
         public List<GetAgentMarkerDataModel> wLst { get; set; } //全部
     }
+
+    public class GetAgentSummaryDetailRp : SUNKPIApiResponseBase {
+        [JsonProperty(PropertyName = "Data")]
+        public List<GetAgentSummaryDetailDataModel> wLst { get; set; } //全部
+    }
+
 
 
     #endregion
@@ -166,6 +181,62 @@ namespace RollsMary.WebAPI.SUNKPI.Models {
         public string wIsCurMthRTN { get; set; }
     }
 
+    public class GetAgentSummaryDetailDataModel {
+        [JsonProperty(PropertyName = "TotalCommAmt")]
+        public decimal wTotalCommAmt { get; set; }
+
+        [JsonProperty(PropertyName = "CommM_Rate")]
+        public decimal wCommM_Rate { get; set; }
+
+        [JsonProperty(PropertyName = "CommM_Amt")]
+        public decimal wCommM_Amt { get; set; }
+
+        [JsonProperty(PropertyName = "CommM_Win_Amt")]
+        public decimal wCommM_Win_Amt { get; set; }
+
+        [JsonProperty(PropertyName = "CommM_Loss_Amt")]
+        public decimal wCommM_Loss_Amt { get; set; }
+
+        [JsonProperty(PropertyName = "CommC_Rate")]
+        public decimal wCommC_Rate { get; set; }
+
+        [JsonProperty(PropertyName = "wCommC_Amt")]
+        public decimal CommC_Amt { get; set; }
+
+        [JsonProperty(PropertyName = "CommC_Win_Amt")]
+        public decimal wCommC_Win_Amt { get; set; }
+
+        [JsonProperty(PropertyName = "CommC_Loss_Amt")]
+        public decimal wCommC_Loss_Amt { get; set; }
+
+        [JsonProperty(PropertyName = "TotalSettleMRate")]
+        public decimal wTotalSettleMRate { get; set; }
+
+        [JsonProperty(PropertyName = "MarkerAmt")]
+        public decimal wMarkerAmt { get; set; }
+
+        [JsonProperty(PropertyName = "SettleMarkerAmt")]
+        public decimal wSettleMarkerAmt { get; set; }
+
+        [JsonProperty(PropertyName = "TotalActiveRate")]
+        public decimal TotalActiveRate { get; set; }
+
+        [JsonProperty(PropertyName = "ActiveRate")]
+        public decimal wActiveRate { get; set; }
+
+        [JsonProperty(PropertyName = "ActiveCount")]
+        public decimal wActiveCount { get; set; }
+
+        [JsonProperty(PropertyName = "LossRate")]
+        public decimal wLossRate { get; set; }
+
+        [JsonProperty(PropertyName = "LossCount")]
+        public decimal wLossCount { get; set; }
+
+        [JsonProperty(PropertyName = "AgentCount")]
+        public decimal wAgentCount { get; set; }
+
+    }
 
 
 
