@@ -1,0 +1,789 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2B764EB5-EE84-46B5-858C-642D707D7A99}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.Master</RootNamespace>
+    <AssemblyName>RollsMary.Master</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GalaSoft.MvvmLight, Version=4.0.23.35518, Culture=neutral, PublicKeyToken=3e875cdb3903c512, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras, Version=4.0.23.35517, Culture=neutral, PublicKeyToken=48c5515dce1bf64d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\crm\RollsMary\Libs\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microstar.Navigator.MvvmSharp, Version=3.5.6409.25476, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\crm\RollsMary\Libs\Microstar.Navigator.MvvmSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\crm\RollsMary\Libs\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WpfControls, Version=1.0.0.8, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\WpfControls.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Helpers\RoleUtil.cs" />
+    <Compile Include="Model\ActionItemParamModel.cs" />
+    <Compile Include="Model\EventArgs\BindableDataGridArgs.cs" />
+    <Compile Include="Model\EventArgs\ResultsArgs.cs" />
+    <Compile Include="Model\Extend\GetCompanyPublicIPResult.cs" />
+    <Compile Include="Model\Extend\GetCurrencyRateResult.cs" />
+    <Compile Include="Model\Extend\GetDeviceListResult.cs" />
+    <Compile Include="Model\Extend\GetRoleFunctionList_ByFunctionCdResult.cs" />
+    <Compile Include="Model\Extend\GetSpecialSMSWorkLstResult.cs" />
+    <Compile Include="Model\FunctionColumnActionTypeModel.cs" />
+    <Compile Include="Model\FunctionRowItemExtModel.cs" />
+    <Compile Include="Model\FunctionRowItemModel.cs" />
+    <Compile Include="Model\FunctionRowRefModel.cs" />
+    <Compile Include="Model\Messages\EditAgentCategoryMessage.cs" />
+    <Compile Include="Model\Messages\EditDeviceMessage.cs" />
+    <Compile Include="Model\Messages\EditInterestRateMessage.cs" />
+    <Compile Include="Model\Messages\EditRoleMessage.cs" />
+    <Compile Include="Model\Messages\EditUsrMessage.cs" />
+    <Compile Include="Model\CompMemberClubMappingModel.cs" />
+    <Compile Include="Provider\CompanyLstProvider.cs" />
+    <Compile Include="Service References\MasterService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\IMasterRepository.cs" />
+    <Compile Include="Service\MasterRepository.cs" />
+    <Compile Include="ViewModel\AuthorSourceViewModel.cs" />
+    <Compile Include="ViewModel\CompanyDtlCompanyCoverageViewModel.cs" />
+    <Compile Include="ViewModel\CompanyPublicIPViewModel.cs" />
+    <Compile Include="ViewModel\CurrencyRateLstBatchViewModel.cs" />
+    <Compile Include="ViewModel\GiftLstViewModel.cs" />
+    <Compile Include="ViewModel\CompWinLossCompLstViewModel.cs" />
+    <Compile Include="ViewModel\CompWinLossCompDtlViewModel.cs" />
+    <Compile Include="ViewModel\DepartmentDtlViewModel.cs" />
+    <Compile Include="ViewModel\DepartmentLstViewModel.cs" />
+    <Compile Include="ViewModel\AgentCategoryLstViewModel.cs" />
+    <Compile Include="ViewModel\AgentCategoryDtlViewModel.cs" />
+    <Compile Include="ViewModel\CompanyGPSViewModel.cs" />
+    <Compile Include="ViewModel\ShiftUserDtlViewModel.cs" />
+    <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
+    <Compile Include="ViewModel\SpecialAgentCategoryDtlViewModel.cs" />
+    <Compile Include="ViewModel\SpecialAgentCategoryLstViewModel.cs" />
+    <Compile Include="ViewModel\SpecialSMSEditViewModel.cs" />
+    <Compile Include="ViewModel\SpecialSMSWorkLstViewModel.cs" />
+    <Compile Include="ViewModel\SysSMSEditViewModel.cs" />
+    <Compile Include="ViewModel\MonitorPhotoDtlViewModel.cs" />
+    <Compile Include="ViewModel\MonitorPhotoLstViewModel.cs" />
+    <Compile Include="ViewModel\RoleActionItemViewModel.cs" />
+    <Compile Include="ViewModel\RoleFunctionItemViewModel.cs" />
+    <Compile Include="ViewModel\ShiftAuthDtlViewModel.cs" />
+    <Compile Include="ViewModel\ShiftAuthLstViewModel.cs" />
+    <Compile Include="ViewModel\CompanyDtlViewModel.cs" />
+    <Compile Include="ViewModel\CurrencyRateDtlViewModel.cs" />
+    <Compile Include="ViewModel\CurrencyRateLstViewModel.cs" />
+    <Compile Include="ViewModel\CompanyLstViewModel.cs" />
+    <Compile Include="ViewModel\DeviceDtlViewModel.cs" />
+    <Compile Include="ViewModel\DeviceLstViewModel.cs" />
+    <Compile Include="ViewModel\InterestRateDtlViewModel.cs" />
+    <Compile Include="ViewModel\InterestRateLstViewModel.cs" />
+    <Compile Include="ViewModel\RoleDtlViewModel.cs" />
+    <Compile Include="ViewModel\RoleLstViewModel.cs" />
+    <Compile Include="ViewModel\SpecialSMSLstViewModel.cs" />
+    <Compile Include="ViewModel\SysSMSLstViewModel.cs" />
+    <Compile Include="ViewModel\SysTableLstViewModel.cs" />
+    <Compile Include="ViewModel\TeamMemberByUsrDtlViewModel.cs" />
+    <Compile Include="ViewModel\TeamMemberDtlViewModel.cs" />
+    <Compile Include="ViewModel\TeamMemberByUsrLstViewModel.cs" />
+    <Compile Include="ViewModel\TeamMemberLstViewModel.cs" />
+    <Compile Include="ViewModel\TeamTargetSettingViewModel.cs" />
+    <Compile Include="ViewModel\UsrDtlViewModel.cs" />
+    <Compile Include="ViewModel\UsrLstViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\CompanyGPSView.xaml.cs">
+      <DependentUpon>CompanyGPSView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AuthorSourceView.xaml.cs">
+      <DependentUpon>AuthorSourceView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompanyDtlCompanyCoverageView.xaml.cs">
+      <DependentUpon>CompanyDtlCompanyCoverageView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompanyPublicIPView.xaml.cs">
+      <DependentUpon>CompanyPublicIPView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CurrencyRateBatchLstView.xaml.cs">
+      <DependentUpon>CurrencyRateBatchLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\GiftLstView.xaml.cs">
+      <DependentUpon>GiftLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompWinLossCompDtlView.xaml.cs">
+      <DependentUpon>CompWinLossCompDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DepartmentDtlView.xaml.cs">
+      <DependentUpon>DepartmentDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompWinLossCompLstView.xaml.cs">
+      <DependentUpon>CompWinLossCompLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DepartmentLstView.xaml.cs">
+      <DependentUpon>DepartmentLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AgentCategoryLstView.xaml.cs">
+      <DependentUpon>AgentCategoryLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AgentCategoryDtlView.xaml.cs">
+      <DependentUpon>AgentCategoryDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ShiftUserDtlView.xaml.cs">
+      <DependentUpon>ShiftUserDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ShiftUserLstView.xaml.cs">
+      <DependentUpon>ShiftUserLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpecialAgentCategoryDtlView.xaml.cs">
+      <DependentUpon>SpecialAgentCategoryDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpecialAgentCategoryLstView.xaml.cs">
+      <DependentUpon>SpecialAgentCategoryLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpecialSMSEditView.xaml.cs">
+      <DependentUpon>SpecialSMSEditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpecialSMSWorkLstView.xaml.cs">
+      <DependentUpon>SpecialSMSWorkLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SysSMSEditView.xaml.cs">
+      <DependentUpon>SysSMSEditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MonitorPhotoDtlView.xaml.cs">
+      <DependentUpon>MonitorPhotoDtlView.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="View\MonitorPhotoLstView.xaml.cs">
+      <DependentUpon>MonitorPhotoLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoleActionItemView.xaml.cs">
+      <DependentUpon>RoleActionItemView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoleFunctionItemView.xaml.cs">
+      <DependentUpon>RoleFunctionItemView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ShiftAuthDtlView.xaml.cs">
+      <DependentUpon>ShiftAuthDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ShiftAuthLstView.xaml.cs">
+      <DependentUpon>ShiftAuthLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompanyDtlView.xaml.cs">
+      <DependentUpon>CompanyDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CurrencyRateDtlView.xaml.cs">
+      <DependentUpon>CurrencyRateDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CompanyLstView.xaml.cs">
+      <DependentUpon>CompanyLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CurrencyRateLstView.xaml.cs">
+      <DependentUpon>CurrencyRateLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DeviceDtlView.xaml.cs">
+      <DependentUpon>DeviceDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\DeviceLstView.xaml.cs">
+      <DependentUpon>DeviceLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\InterestRateDtlView.xaml.cs">
+      <DependentUpon>InterestRateDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\InterestRateLstView.xaml.cs">
+      <DependentUpon>InterestRateLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoleDtlView.xaml.cs">
+      <DependentUpon>RoleDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RoleLstView.xaml.cs">
+      <DependentUpon>RoleLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpecialSMSLstView.xaml.cs">
+      <DependentUpon>SpecialSMSLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SysSMSLstView.xaml.cs">
+      <DependentUpon>SysSMSLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SysTableLstView.xaml.cs">
+      <DependentUpon>SysTableLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TeamMemberByUsrDtlView.xaml.cs">
+      <DependentUpon>TeamMemberByUsrDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TeamMemberDtlView.xaml.cs">
+      <DependentUpon>TeamMemberDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TeamMemberByUsrLstView.xaml.cs">
+      <DependentUpon>TeamMemberByUsrLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TeamMemberLstView.xaml.cs">
+      <DependentUpon>TeamMemberLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TeamTargetSettingView.xaml.cs">
+      <DependentUpon>TeamTargetSettingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UsrDtlView.xaml.cs">
+      <DependentUpon>UsrDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UsrLstView.xaml.cs">
+      <DependentUpon>UsrLstView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="View\CompanyGPSView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AuthorSourceView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CompanyDtlCompanyCoverageView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CompanyPublicIPView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CurrencyRateBatchLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\GiftLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CompWinLossCompDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\DepartmentDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CompWinLossCompLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\DepartmentLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AgentCategoryLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AgentCategoryDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ShiftUserDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ShiftUserLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SpecialAgentCategoryDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SpecialAgentCategoryLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SpecialSMSEditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SpecialSMSWorkLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SysSMSEditView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\MonitorPhotoDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MonitorPhotoLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\RoleActionItemView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\RoleFunctionItemView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ShiftAuthDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ShiftAuthLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CompanyDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CurrencyRateDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CompanyLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CurrencyRateLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\DeviceDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\DeviceLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\InterestRateDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\InterestRateLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\RoleDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\RoleLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SpecialSMSLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SysSMSLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SysTableLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TeamMemberByUsrDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TeamMemberDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TeamMemberByUsrLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TeamMemberLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\TeamTargetSettingView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UsrDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UsrLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="Properties\DataSources\RollsMary.Share.Models.CardTransferResponseModel.datasource" />
+    <None Include="Properties\DataSources\RollsMary.Share.Models.CreateCardResponseModel.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="Service References\MasterService\MasterService.wsdl" />
+    <None Include="Service References\MasterService\MasterService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategoryLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategoryLst_ByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategory_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyCoverageLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyCoverageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyGPSLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyPublicIPRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompany_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompVIPMembershipClubRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompWinLossCompLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompWinLossComp_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCurrencyRateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCurrencyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetDepartmentLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetDepartmentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetDepartment_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetDeviceListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetDevice_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetDocumentByIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetDocumentLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetFunctionAction_RefNumByRoleRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetFunctionByRootRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetFunction_ByFunctionCdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetFunction_RefNumByRoleRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetGiftRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetInterestRateLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetInterestRate_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetMUserRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetMUser_ByDeptRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetNonTeamMemberListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetOperateLocationGrpLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetRoleFunctionList_ByFunctionCdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetRoleFunctionList_ByRoleCdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetRoleList_ByCompNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetRoleLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetRole_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetShiftAuthLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetShiftAuthMUserRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetShiftAuth_RowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetShiftUserLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetShiftUser_RowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetSpecialSMSSetLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetSpecialSMSWorkLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetSysTableEditRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetSysTableLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamLst_ByUsrRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamMemberListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamMemberLst_ByUsrRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetTeamTargetSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetUserLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetUserRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetUsrSMSTel_ByCompNo_ManageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetUsrSMSTel_BySMSGrpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetUsr_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyCoverageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyGPSRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyPublicIPRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCurrencyRateBatchRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCurrencyRateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetSpecialSMSRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetTeamMember_ByUsrRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetTeamRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetTeamTargetSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetUsrRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Design\" />
+    <Folder Include="Skins\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\MasterService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MasterService\MasterService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MasterService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MasterService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MasterService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

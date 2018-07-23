@@ -1,0 +1,21 @@
+﻿1.sp:[RollsMary].[dbo].[spaGenRollexWelcomeSMS]
+[RollsMary].[dbo].[spaGenSMS_RollexWelcome]
+[RollsMary].[spa].[SetQueProcs]
+
+2.insert data into mSysTable
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_SMS_ROLLEX_WELCOME')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('IS_ENABLE_SMS_ROLLEX_WELCOME', -- wItemCode - varchar(50)
+			 N'Rollex 開戶SMS 轉用寫落Queue 由MARY 去GEN', -- wDesc - nvarchar(100)
+			 N'N', -- wValue - nvarchar(3000)
+			 'SYS', -- wType - varchar(10)
+			 0, -- wCompNo - int
+			 0, -- wIsEditByUser - smallint
+			 ''  -- wLocationGrp - varchar(15)
+			 )
+END
+
+注意：1.因為新開戶訊息內容有修改，所以需要先Merge And Deploy OP#16177新開戶訊息部分的sp和table
+      2.Rollex需要deploy
+      3.需要Set mSysTable中wItemCode = 'IS_ENABLE_SMS_ROLLEX_WELCOME'為Y

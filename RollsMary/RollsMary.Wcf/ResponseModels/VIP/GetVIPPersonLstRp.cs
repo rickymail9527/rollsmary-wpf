@@ -1,0 +1,11 @@
+﻿using RollsMary.Data.DataContext;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
+
+namespace RollsMary.Wcf.ResponseModels.VIP {
+    [DataContract]
+    public class GetVIPPersonLstRp : BaseRp {
+        [DataMember]
+        public List<GetVIPPersonLstResult> wLst { get; set; }
+    }
+}

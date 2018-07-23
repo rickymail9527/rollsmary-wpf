@@ -1,0 +1,998 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [spa].[SetProcessSMS]
+(	/*FROM  Wcf.cs->InvokeInsertMultiLangeSMS*/
+	@pSmsXML		XML,
+	@pSmsMsgXML		XML,
+	@pSmsTelDtlXML	XML,
+	@pActionType	CHAR(1), -- I/U/D
+	@pMainCompNo	INT,
+	@pNonceToken	VARCHAR(64), 
+	@pErrCode		INT = 0 OUTPUT,
+	@pErrMsg		NVARCHAR(200) OUTPUT
+)
+AS
+BEGIN
+	SET NOCOUNT ON;
+
+	DECLARE
+	    @sThisTableName			VARCHAR(50) = 'eSMS', -- For RowID
+		@sMsgTableName			VARCHAR(50) = 'eSMSMessage', -- For RowID
+	    @sBeginTranCount		INT = 0,
+	    @sRecCount				INT = 0,
+		@sRecTelCount			INT = 0,
+		@sRecMsgCnt				INT = 0,
+		@sRuningMsgIndex		INT = 1,
+	    @sRuningIndex			INT = 1,
+		@sRuningTelIndex		INT = 1,
+
+		@sMsgRowId				BIGINT = 0,
+	    @sRowID					BIGINT = 0,
+	    @sDocSmsHandle			INT,
+		@sDocMsgHandle			INT,
+		@sDocSmsTelDtlHandle		INT;
+
+	DECLARE @pRowID			bigint,
+			@pMessage		nvarchar(4000),
+			@pMsgMessage	nvarchar(4000),
+			@pMsgLang		varchar(5),
+			@pUpdBy			bigint,
+			@pStatus		varchar(2),
+			@pRoomId		smallint,
+			@pCompNo		int,
+			@pCageCodeIn    bigint,
+			@pType			varchar(50),
+			@pReferRid		bigint,
+			@pSendGrp		varchar(1000),
+			@pReAgentCodeIn varchar(1000),
+			@pLineGrp		nvarchar(10),
+			@pIsSentUpLvl	char(1),
+			@pAgentLevel	smallint,
+			@pCRMTel		varchar(500),
+			@pSendType		VARCHAR(10),
+			@dLocationGrp	varchar(15) = '',
+			@dOpStatusSMS	varchar(5) = '0', @dOpRowId	bigint, @dOpDate date, @dOpCompNo int, @dOpMainDailySeqNo int = 0,
+			@sdRefRowId		bigint, @sdSendDateTime datetime2, @sdStatus varchar(5), @sdAppsID varchar(50), @sdAppsStatus char(1), @sdAppReadStatus char(1), @sdSendSMS varchar(1),
+			@sdSMSProvider  varchar(10), @sdTel varchar(500), @sdAgentCodeIn varchar(14), @sdLang varchar(5), @sdOutputFlag varchar(1),
+			@cRecipient		varchar(1000), @cRowId int, @csItem varchar(8000),@cSMSDtlItem varchar(8000),
+			@tUseAppNotify	char(1), @tSetInternal AS nvarchar(1),
+			@sSMSDtlTel VARCHAR(500),@sSMSDtlLang VARCHAR(5),
+			@pActionDt datetime2(7);
+
+	DECLARE @sSMSGrp varchar(50), @sIsUOSMS char(1), @sIsUOApp char(1), @sIsIntApp char(1), @sIsSunPeople char(1), @sIsSunPeopleID char(1)
+				  
+	DECLARE @dMsgtbl TABLE(
+		wRowNum	   INT ,
+		wRefRowID  bigint              NULL,
+		wLang      varchar(5)          NULL DEFAULT(''),
+		wMessage   nvarchar(4000)      NULL
+	);
+
+	DECLARE  @dSmsTbl  AS TABLE(
+		wRowNum INT ,
+		RowID bigint,wCompNo int,wCageCodeIn varchar(14),wDate date,wCurDateTime datetime2(7),
+	    wShift char(10),wSendGrp varchar(1000),wMessage nvarchar(4000),wSendDateTime datetime2(7),wType varchar(50),
+	    wLineGrp nvarchar(10),wStatus char(1),wUpdBy bigint,wUpdDt datetime2(7),wRelatedAgentCodeIn varchar(1000),
+	    wRoomId smallint,wIsSentUpLvl char(1),wBatchNo varchar(20),wAgentLevel smallint,wReferRid bigint,
+	    wActionDt datetime2(7), wCRMTel varchar(500), wSendType VARCHAR(10)
+	);
+
+	DECLARE  @dSmsTelDtlTbl  AS TABLE(
+		wRowNum	INT ,wLang VARCHAR(5),wTelNo VARCHAR(500), wAgentCodeIn VARCHAR(1000)
+		,wSMSGrp varchar(50), wIsUOSMS char(1), wIsUOApp char(1), wIsIntApp char(1), wIsSunPeople char(1), wIsSunPeopleID char(1)
+	);
+
+	DECLARE  @dSunTbl TABLE(        
+		RowID            bigint              NULL,
+		wRefRowID        bigint              NULL,
+		wAgentCodeIn     varchar(14)         NULL,
+		wTel             varchar(500)        NULL,
+		wSendDateTime    datetime2           NULL,
+		wStatus          varchar(5)          NULL,
+		wTranID          varchar(1000)       NULL,
+		wReportDateTime  datetime2           NULL,
+		wDoneDateTime    datetime2           NULL,
+		wLang            varchar(5)          NULL,
+		wSeqNo           varchar(20)         NULL,
+		wAppsID          varchar(50)         NULL,
+		wAppsStatus      char(1)             NULL,
+		wAppReadStatus   char(1)             NULL,
+		wSendSMS         varchar(1)          NULL,
+		wSMSProvider     varchar(10)         NULL,
+		wOutputFlag      varchar(1)          NULL
+	);
+
+	SET @sBeginTranCount = @@trancount;
+	SELECT @pErrCode = 0, @pErrMsg = '';
+	EXEC sp_xml_preparedocument @sDocSmsHandle OUTPUT, @pSmsXML;
+	EXEC sp_xml_preparedocument @sDocMsgHandle OUTPUT, @pSmsMsgXML;
+	EXEC sp_xml_preparedocument @sDocSmsTelDtlHandle OUTPUT, @pSmsTelDtlXML;
+	/*
+	CREATE TABLE #tmpSkipAgent(
+		wAgentCodeIn varchar(14)
+	)
+	
+	--INSERT INTO #tmpSkipAgent( wAgentCodeIn)VALUES('')
+	INSERT INTO #tmpSkipAgent( wAgentCodeIn)VALUES('1000047061')
+
+	--*/
+	INSERT INTO @dMsgtbl(wRowNum, wRefRowID, wLang, wMessage)
+		(SELECT ROW_NUMBER() OVER(ORDER BY wLang), wRefRowID, wLang, wMessage
+			FROM OPENXML (@sDocMsgHandle, 'DataSet/Record', 1)
+			WITH (wRefRowID bigint,wLang varchar(5),wMessage nvarchar(4000))
+		);
+
+	INSERT INTO @dSmsTbl(wRowNum, RowID, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wSendGrp, wMessage, wSendDateTime, wType, wLineGrp, wStatus, wUpdBy, wUpdDt
+		,wRelatedAgentCodeIn, wRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, wReferRid, wActionDt, wCRMTel, wSendType)
+		(SELECT ROW_NUMBER() OVER(ORDER BY wCurDateTime), RowID, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wSendGrp, wMessage, wSendDateTime, wType, wLineGrp, wStatus
+			,wUpdBy, wUpdDt, wRelatedAgentCodeIn, wRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, wReferRid, wActionDt, wCRMTel, wSendType
+			FROM OPENXML (@sDocSmsHandle, 'DataSet/Record', 1)
+			WITH (RowID bigint,wCompNo int,wCageCodeIn varchar(14),wDate date,wCurDateTime datetime2(7),
+				wShift char(1),wSendGrp varchar(1000),wMessage nvarchar(4000),wSendDateTime datetime2(7),wType varchar(50),
+				wLineGrp nvarchar(10),wStatus char(1),wUpdBy bigint,wUpdDt datetime2(7),wRelatedAgentCodeIn varchar(1000),
+				wRoomId smallint,wIsSentUpLvl char(1),wBatchNo varchar(20),wAgentLevel smallint,wReferRid bigint,
+				wActionDt datetime2(7), wCRMTel varchar(500), wSendType VARCHAR(10))
+		);
+
+	INSERT INTO @dSmsTelDtlTbl(wRowNum, wLang, wTelNo, wAgentCodeIn, wSMSGrp, wIsUOSMS, wIsUOApp, wIsIntApp, wIsSunPeople, wIsSunPeopleID)
+		(SELECT ROW_NUMBER() OVER(ORDER BY wLang), wLang, wTelNo, wAgentCodeIn, wSMSGrp, wIsUOSMS, wIsUOApp, wIsIntApp, wIsSunPeople, wIsSunPeopleID
+			FROM OPENXML (@sDocSmsTelDtlHandle, 'DataSet/Record', 1)
+			WITH (wLang VARCHAR(5),wTelNo VARCHAR(500), wAgentCodeIn VARCHAR(1000), wSMSGrp varchar(50), wIsUOSMS char(1), wIsUOApp char(1), wIsIntApp char(1), wIsSunPeople char(1), wIsSunPeopleID char(1))
+		);
+	SELECT TOP 1 @tSetInternal = wValue FROM dbo.mSysTable WHERE wItemCode = 'USE_SUNCITY_SMS_API';
+	/*
+	DELETE smsT
+	FROM @dSmsTbl smsT
+	INNER JOIN #tmpSkipAgent sa ON smsT.wSendGrp LIKE '%'+sa.wAgentCodeIn +'%'
+
+	DELETE smsTD
+	FROM @dSmsTelDtlTbl smsTD
+	INNER JOIN #tmpSkipAgent sa ON smsTD.wAgentCodeIn = sa.wAgentCodeIn
+	--*/
+	BEGIN TRY
+		SELECT @sRecCount = COUNT(1) FROM @dSmsTbl;
+		SELECT @sRecMsgCnt = COUNT(1) FROM @dMsgtbl;
+		IF @sBeginTranCount = 0 BEGIN
+	        BEGIN TRAN
+	    END
+		WHILE @sRuningIndex <= @sRecCount BEGIN ---  eSms list 循環
+		
+			SET @dOpStatusSMS = '0';
+			EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+
+			SELECT @pRowID = RowID, @pMessage = wMessage, @pUpdBy = wUpdBy, @pStatus = wStatus, @pRoomId = wRoomId, @pCompNo = wCompNo, @pType = wType, @pReferRid = wReferRid
+				,@pSendGrp = wSendGrp, @pLineGrp = wLineGrp, @pReAgentCodeIn = wRelatedAgentCodeIn, @pCRMTel = wCRMTel, @pIsSentUpLvl = wIsSentUpLvl, @pAgentLevel = wAgentLevel
+				,@pSendType = wSendType, @pCageCodeIn = wCageCodeIn, @pActionDt = wActionDt
+				FROM @dSmsTbl WHERE wRowNum = @sRuningIndex;
+
+			IF ISNULL(@pCageCodeIn,'') = '' BEGIN
+				SELECT TOP 1 @pCageCodeIn = mc.wCageCodeIn FROM dbo.mCage mc WHERE mc.wCompNo = @pCompNo AND mc.wStatus = 'A' ORDER BY mc.wCageCode
+			END
+						
+			WHILE @sRuningMsgIndex <= @sRecMsgCnt BEGIN  -- eSMSMessage list 循環
+				EXEC spa.GetRowId @pMainCompNo, @sMsgTableName, @sMsgRowId OUTPUT;
+				SELECT @pMsgLang = wLang, @pMsgMessage = wMessage FROM @dMsgtbl WHERE wRowNum = @sRuningMsgIndex;
+				INSERT INTO [dbo].[eSMSMessage] (RowID, wRefRowID, wLang, wMessage) VALUES (@sMsgRowId, @sRowID, @pMsgLang, @pMsgMessage);
+				SET @sRuningMsgIndex = @sRuningMsgIndex + 1;
+			END
+
+			-- Add Update User
+			IF CHARINDEX('<wUpdByCName>', @pMessage) > 0
+				SELECT TOP 1 @pMessage = REPLACE(@pMessage, '<wUpdByCName>', wUsrId + ' ' + wCName) FROM dbo.mUsr WHERE RowID = @pUpdBy;
+
+			-- For Operate Tran Only (Get Status SMS status and 場次, Update 場次), Status = 'Q' Send SMS
+			IF @pStatus = 'Q' AND @pType LIKE 'SMS_OPERATE_%' AND @pReferRid IS NOT NULL
+			BEGIN
+				SELECT @dOpRowId = NULL, @dOpDate = NULL, @dOpCompNo = NULL, @dOpMainDailySeqNo = NULL;
+				SELECT TOP 1 @dOpRowId = otd.RowID, @dOpDate = otd.wDate, @dOpCompNo = otd.wCompNo, @dOpMainDailySeqNo = otd.wMainDailySeqNo 
+					FROM dbo.eOperateTranDtl AS otd
+					     INNER JOIN dbo.eOperateTranComp AS otc ON otd.wOperateTranRID = otc.wOperateTranRID
+						 INNER JOIN dbo.mOperateComp AS oc ON otc.wOperateCompRID = oc.RowID
+					WHERE oc.wMain = 1 AND otd.RowID = @pReferRid;
+				IF @dOpRowId IS NOT NULL 
+				BEGIN
+					IF ISNULL(@dOpMainDailySeqNo, 0) = 0
+					BEGIN
+						SELECT @dLocationGrp = ISNULL(wLocationGrp, '') FROM dbo.mCompany WHERE wCompNo = @dOpCompNo;						
+						EXEC [spa].[GetOperateDtlSeqNo]
+						--(
+							@pDate			= @dOpDate,
+							@pLocationGrp	= @dLocationGrp,
+							@rtn			= @dOpMainDailySeqNo OUTPUT;
+						--)
+						UPDATE dbo.eOperateTranDtl SET wMainDailySeqNo = @dOpMainDailySeqNo WHERE RowID = @dOpRowId;
+					END
+
+					IF CHARINDEX('<txtDailySeqNo>', @pMessage) > 0
+						SET @pMessage = REPLACE(@pMessage, '<txtDailySeqNo>', N'是日場次: 第' + CAST(@dOpMainDailySeqNo AS varchar(20)) + N'場');
+				END
+				ELSE
+				BEGIN
+					IF CHARINDEX('<txtDailySeqNo>', @pMessage) > 0
+						SET @pMessage = REPLACE(@pMessage, '<txtDailySeqNo>', '');
+				END
+			END
+
+			-- Add Room ID
+			IF ISNULL(@pRoomId, 0) = 0 BEGIN
+				-- Default Company wRoomID
+				SELECT TOP 1 @pRoomId = wRoomId FROM dbo.mCompany WHERE wCompNo = @pCompNo;
+
+            	-- Routing wRoomID for special SMS type
+                IF @pType = 'SMS_STORE' OR  @pType = 'SMS_TRANSFER_CENTRE' BEGIN
+                	SET @pRoomId = 102;
+				END
+                ELSE IF @pType = 'SMS_ROLLDAILY' OR @pType = 'SMS_MONTHLYINT' OR @pType = 'SMS_IOUWARN' BEGIN
+                	SET @pRoomId = 31;
+                END
+				ELSE IF @pType = 'SMS_ONETIME_PW' BEGIN
+					SET @pRoomId = 80;
+				END
+                --
+            END
+
+			INSERT INTO dbo.eSMS (RowID, wCompNo, wCageCodeIn, wDate, wCurDateTime, wShift, wSendGrp, wMessage, wSendDateTime, wType, wLineGrp, wStatus, wUpdBy, wUpdDt
+				,wRelatedAgentCodeIn, wRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, wReferRid, wActionDt, wSendType)
+				SELECT @sRowID, @pCompNo, @pCageCodeIn, wDate, wCurDateTime, wShift, @pSendGrp, @pMessage, wSendDateTime, @pType, wLineGrp, @pStatus, @pUpdBy, wUpdDt
+					,wRelatedAgentCodeIn, @pRoomId, wIsSentUpLvl, wBatchNo, wAgentLevel, @pReferRid, wActionDt, @pSendType
+				FROM @dSmsTbl WHERE wRowNum = @sRuningIndex;
+	
+			IF @pStatus = 'Q' OR @pStatus = 'R'
+			BEGIN
+				SET @dOpStatusSMS = 
+					CASE WHEN @pType LIKE 'SMS_OPERATE_OPEN%' OR @pType LIKE 'SMS_FOREGIN_OPEN%' OR @pType LIKE 'SMS_BPLAY_OPEN%' OR @pType LIKE 'SMS_FBPLAY_OPEN%' THEN '1'
+						 WHEN @pType LIKE 'SMS_OPERATE_CLOSE%' OR @pType LIKE 'SMS_FOREGIN_CLOSE%' OR @pType LIKE 'SMS_BPLAY_CLOSE%' OR @pType LIKE 'SMS_FBPLAY_CLOSE%' THEN '2'
+						 WHEN @pType LIKE 'SMS_OPERATE_SETTLE_CU%' OR @pType LIKE 'SMS_FOREGIN_SETTLE_CU%' OR @pType LIKE 'SMS_BPLAY_SETTLE_CU%' OR @pType LIKE 'SMS_BPLAY_SETTLE_CU%' THEN '3'
+						 ELSE '0'
+					END;
+				-- For Operate Tran Only (upodate Status SMS status)
+				IF @pType LIKE 'SMS_OPERATE_%' AND @pReferRid IS NOT NULL
+					UPDATE dbo.eOperateTranDtl SET wStatusSMS = (CASE WHEN CAST(wStatusSMS AS int) < CAST(@dOpStatusSMS AS int) THEN @dOpStatusSMS ELSE wStatusSMS END) 
+						WHERE RowID = @pReferRid;
+
+				-- For Foregin Tran Only (upodate Status SMS status) 
+				IF @pType LIKE 'SMS_FOREGIN_%' AND @pReferRid IS NOT NULL
+					UPDATE dbo.eForeignTranDtl SET wStatusSMS = (CASE WHEN CAST(wStatusSMS AS int) < CAST(@dOpStatusSMS AS int) THEN @dOpStatusSMS ELSE wStatusSMS END) 
+						WHERE RowID = @pReferRid;
+
+				-- For BPlay Tran Only (upodate Status SMS status)
+				IF @pType LIKE 'SMS_BPLAY_%' AND @pReferRid IS NOT NULL
+					UPDATE dbo.eBPlayTranDtl SET wStatusSMS = (CASE WHEN CAST(wStatusSMS AS int) < CAST(@dOpStatusSMS AS int) THEN @dOpStatusSMS ELSE wStatusSMS END) 
+						WHERE RowID = @pReferRid;
+
+				-- For FBPlay Tran Only (upodate Status SMS status) 
+				IF @pType LIKE 'SMS_FBPLAY_%' AND @pReferRid IS NOT NULL
+					UPDATE dbo.eFBPlayTranDtl SET wStatusSMS = (CASE WHEN CAST(wStatusSMS AS int) < CAST(@dOpStatusSMS AS int) THEN @dOpStatusSMS ELSE wStatusSMS END) 
+						WHERE RowID = @pReferRid;
+
+				-- For SpecialSMS Only (update Status SMS status) 
+				IF @pType = 'SMS_DAILY_ACCOUNT' AND @pReferRid IS NOT NULL
+					UPDATE dbo.eSpecialSMS SET wStatus = 'S', wSendDateTime = dbo.fnUTC8Now() WHERE RowID = @pReferRid;
+
+				IF @pType = 'SMS_MD_TRIP' AND @pReferRid IS NOT NULL
+				BEGIN
+					INSERT INTO dbo.eTripSMSTraceLog(wTripRid, wTripDtlRid,wInfoType,wPriority,wIsNew,wMsg,wSMSRid)
+					SELECT tst.wTripRid, tst.wTripDtlRid,tst.wInfoType,tst.wPriority,tst.wIsNew,tst.wMsg,@sRowID
+					FROM dbo.eTripSMSTrace tst
+					WHERE tst.wTripRid = @pReferRid
+
+					UPDATE dbo.eTripSMSTrace
+					SET wIsNew = 'N'
+					WHERE wTripRid = @pReferRid
+                END
+					
+				
+								
+				DECLARE curSend CURSOR FOR 
+				SELECT item, RowId FROM dbo.fnSplit(@pSendGrp, ';') WHERE item <> '' ORDER BY RowId
+				OPEN curSend 
+				FETCH NEXT FROM curSend INTO @cRecipient, @cRowId
+				WHILE @@FETCH_STATUS = 0 BEGIN					
+					SELECT @sdRefRowId = @sRowID, @sdStatus = (CASE WHEN @pStatus = 'R' THEN 'R' ELSE 'O' END), @sdSendDateTime = GETDATE(), @sdAppsID = '', @sdAppsStatus = '', @sdAppReadStatus = '', @sdSendSMS = 'Y'
+						,@pRowID = NULL, @sdAgentCodeIn = NULL, @sdTel = NULL, @sdOutputFlag = '2';
+
+	        		SELECT TOP 1 @pRowID = a.RowID, @pRoomId = (CASE WHEN a.wSmsSingleRoom = 'Y' THEN 100 ELSE @pRoomId END), @sdAgentCodeIn = a.wAgentCodeIn, @sdLang = a.wWrittenLang
+					--Remark By Thomas For Not Use Agent Tel
+						--,@sdTel = CASE WHEN @pType = 'SMS_TABLEROLL' THEN ISNULL(a.wTelSMS_Roll, '')  --轉碼號碼
+						--			WHEN @pType IN ('SMS_IOU', 'SMS_IOURTN', 'SMS_IOU_FOREIGN', 'SMS_IOURTN_FOREIGN', 'SMS_IOU_OPERATE', 'SMS_IOURTN_OPERATE') THEN ISNULL(a.wTelSMS_IOU, '') --借貸號碼
+						--			WHEN @pType LIKE 'SMS_OPERATE_%' THEN ISNULL((SELECT TOP 1 wTelSMS 
+						--														FROM dbo.mOperateCompDtl 
+						--														WHERE wAgentCodeIn = @cRecipient 
+						--															  AND wOperateCompRID = (SELECT item FROM dbo.fnSplit(@pReAgentCodeIn, ';') 
+						--																						WHERE item <> '' AND RowId = @cRowId))
+						--														 , ISNULL(a.wTelSMS_OpIntroducer, '')) -- 營運來貨人Tel號碼
+						--			ELSE ISNULL(wTelSMS, '') -- 存款號碼
+						--		  END	
+						----------------------------------------------------					
+						FROM dbo.mAgent AS a WHERE a.wAgentCodeIn = @cRecipient;
+
+					IF @pRowID IS NOT NULL
+					BEGIN
+						IF @pType LIKE 'SMS_OPERATE_%'   -- 營運股東Tel號碼
+						BEGIN
+							SELECT TOP 1 @sdSendSMS = wSendSMS, @sdOutputFlag = '2', @tUseAppNotify = wUseAppNotify
+								FROM dbo.mOperateCompDtl 
+								WHERE wAgentCodeIn = @cRecipient
+									  AND wOperateCompRID = (SELECT item FROM dbo.fnSplit(@pReAgentCodeIn, ';') WHERE item <> '' AND RowId = @cRowId);
+
+							IF @tUseAppNotify = 'Y'  --插入数据
+							BEGIN
+								EXEC [spa].[SetSMSDtl]
+								--(
+									@pRefRowID        = @sdRefRowId,
+									@pAgentCodeIn     = @sdAgentCodeIn,
+									@pTel             = '',
+									@pSendDateTime    = @sdSendDateTime,
+									@pStatus          = @sdStatus,
+									@pTranID          = NULL,
+									@pReportDateTime  = NULL,
+									@pDoneDateTime    = NULL,
+									@pLang            = @sdLang,
+									@pSeqNo           = NULL,
+									@pAppsID          = 'RollexOperate',
+									@pAppsStatus      = 'Q',
+									@pAppReadStatus   = 'N',
+									@pSendSMS         = 'N',
+									@pOutputFlag      = '',
+									@pSMSProvider     = @sdSMSProvider,
+	
+									@pMainCompNo	  = @pMainCompNo,
+									@pResend		  = 'N',
+									@pErrCode		  = @pErrCode OUTPUT,
+									@pErrMsg		  = @pErrMsg OUTPUT;
+								--);
+							END	
+						END					
+					END
+					ELSE
+					BEGIN
+						SET @sdTel = ISNULL(@cRecipient, '');
+						-- use Suncity API for telNo in mSysTable
+						IF @tSetInternal = 'Y'
+							SET @sdSMSProvider = (CASE WHEN 
+													(SELECT STUFF((SELECT ',' + wValue
+														FROM dbo.mSysTable
+														WHERE wItemCode IN ('OVERSEA_STAFF_SMS','OVERSEA_MANAGE_TOURSMS','FOREIGN_MANAGE_MARKER_SMS','MARKETING_STAFF_SMS')
+															  AND wType IN ('SYS', 'SYS_SMS','COMP_CTRL')
+														ORDER BY RowID FOR XML PATH('')), 1, 0, '+853-66660003')) LIKE '%'+  @sdTel +'%' THEN 'INT' 
+												 ELSE @sdSMSProvider END);
+					END
+
+					-- Tel# formatting depends on SMS provider
+					IF (SELECT TOP 1 wValue FROM dbo.mSysTable WHERE wItemCode = 'SMS_PROVIDER') = 'UO'
+					BEGIN
+						
+						--Remark By Thomas For Not Use Agent Tel
+						-- 在 TEL 的國家區號後面加上 '-'
+						--;WITH c AS (
+						--	SELECT REPLACE(@sdTel, '+'+ CAST(wDialCode AS varchar(20)), '+'+ CAST(wDialCode AS varchar(20)) + '-') AS tel, CAST(wDialCode AS varchar(20)) AS dialcode
+						--		,ROW_NUMBER() OVER(ORDER BY wDialCode) AS wRowNum
+						--		FROM dbo.mCountry WHERE @sdTel LIKE '%+'+ CAST(wDialCode AS varchar(10)) +'%'
+						--	UNION ALL
+						--	SELECT REPLACE(c.tel, '+'+ y.dialcode, '+'+ y.dialcode + '-') AS tel , c.dialcode, y.wRowNum 
+						--		FROM (SELECT CAST(wDialCode AS varchar(20)) AS dialcode, ROW_NUMBER() OVER(ORDER BY wDialCode) AS wRowNum  
+						--				FROM dbo.mCountry WHERE @sdTel LIKE '%+'+ CAST(wDialCode AS varchar(10)) +'%') AS y 
+						--			 INNER JOIN c ON y.wRowNum = c.wRowNum -1
+						--)
+						--SELECT @sdTel = REPLACE(REPLACE(tel, '--', '-'), ' ', '') FROM c WHERE LEN(tel) = (SELECT MAX(LEN(tel)) FROM c) GROUP BY tel;
+
+						IF (@pLineGrp = 'F' AND @pType IN ('SMS_IOU', 'SMS_IOURTN', 'SMS_ROLLING_CASH', 'SMS_TABLEROLL')) 
+							OR (@pLineGrp = 'Q' AND @pType IN ('SMS_ROLLING_CASH', 'SMS_TABLEROLL'))
+							INSERT INTO @dSunTbl (wRefRowID, wAgentCodeIn, wTel, wSendDateTime, wStatus, wLang, wAppsID, wAppsStatus, wAppReadStatus, wSendSMS, wSMSProvider, wOutputFlag)
+								SELECT TOP 1 @sdRefRowId, @sdAgentCodeIn, REPLACE(wTel, ' ', ''), @sdSendDateTime, @sdStatus, @sdLang, @sdAppsID, @sdAppsStatus, @sdAppReadStatus
+									,@sdSendSMS, wOutput, @sdOutputFlag
+									FROM dbo.mSMSManageTel WHERE wType = 'OtherLine' AND wLineGrp = @pLineGrp AND ISNULL(wTel, '') <> '';
+
+						-- Suncity Copy & SMS RoomId Setting
+						IF (SELECT TOP 1 wValue FROM dbo.mSysTable WHERE wItemCode = 'COMPANY_GROUP_ID') = 'SUNCITY'
+						BEGIN
+							-- 因為業務發展部既電話係要 睇agent咁問CRM拎, 所以coding做
+							IF @pType IN ('SMS_CUSTWINLOSS_EXIT', 'SMS_CUSTWINLOSS_OPEN')
+							BEGIN
+								-- send to Cage Staff (the sendGrp Get From spqGetSMSCustWinLoss-wCompStaffTel at Client Side, so Add "[INTERNAL]" for this, 
+                                -- IF "[INTERNAL]" exist, this is internal sms (but now this must be Internal SMS
+								IF @pSendGrp LIKE '%[INTERNAL]%'
+									SELECT @pSendGrp = REPLACE(@pSendGrp, '[INTERNAL]', ''), @sdTel = REPLACE(@sdTel, '[INTERNAL]', '')
+										,@sdSMSProvider = CASE WHEN @tSetInternal = 'Y' THEN 'INT' ELSE @sdSMSProvider END;
+
+								IF ISNULL(@pCRMTel, '') <> ''
+									INSERT INTO @dSunTbl (wRefRowID, wAgentCodeIn, wTel, wSendDateTime, wStatus, wLang, wAppsID, wAppsStatus, wAppReadStatus, wSendSMS, wSMSProvider, wOutputFlag)
+										VALUES (@sdRefRowId, @sdAgentCodeIn, @pCRMTel, @sdSendDateTime, @sdStatus, @sdLang, @sdAppsID, @sdAppsStatus, @sdAppReadStatus
+											,@sdSendSMS, (CASE WHEN @tSetInternal = 'Y' THEN 'INT' ELSE @sdSMSProvider END), @sdOutputFlag);
+							END
+							
+							--OP#1176 and change to use new tel table for "MANAGE"
+							-- if wIsSentUpLvl='Y', then only send wAgentLevel=3 's SMS, if 'N', then send the base level sms
+							--IF @pType IN ('SMS_TABLEROLL', 'SMS_IOU', 'SMS_IOURTN', 'SMS_IOU_FOREIGN', 'SMS_IOURTN_FOREIGN', 'SMS_IOU_OPERATE', 'SMS_IOURTN_OPERATE',
+							--	'SMS_ROLLING_CASH','SMS_ROLLING_CASH_RTN') AND (ISNULL(@pIsSentUpLvl, 'N') = 'N' OR ISNULL(@pAgentLevel, 0) IN (3, 99))
+							IF @pType IN ('SMS_IOU', 'SMS_IOURTN', 'SMS_IOU_FOREIGN', 'SMS_IOURTN_FOREIGN', 'SMS_IOU_OPERATE', 'SMS_IOURTN_OPERATE',
+								'SMS_ROLLING_CASH','SMS_ROLLING_CASH_RTN') AND (ISNULL(@pIsSentUpLvl, 'N') = 'N' OR ISNULL(@pAgentLevel, 0) IN (3, 99))
+							BEGIN
+								-- send to Cage Staff
+								IF @pType NOT IN ('SMS_IOU', 'SMS_IOURTN', 'SMS_ROLLING_CASH', 'SMS_ROLLING_CASH_RTN') OR @pAgentLevel = 99
+									INSERT INTO @dSunTbl (wRefRowID, wAgentCodeIn, wTel, wSendDateTime, wStatus, wLang, wAppsID, wAppsStatus, wAppReadStatus, wSendSMS, wSMSProvider, wOutputFlag)
+										SELECT TOP 1 @sdRefRowId, @sdAgentCodeIn, REPLACE(wSmsStaffCage, ' ', ''), @sdSendDateTime, @sdStatus, @sdLang, @sdAppsID, @sdAppsStatus
+											,@sdAppReadStatus, @sdSendSMS, (CASE WHEN @tSetInternal = 'Y' THEN 'INT' ELSE @sdSMSProvider END), @sdOutputFlag
+											FROM dbo.mCompany WHERE wCompNo = @pCompNo;
+
+								-- send to Management Group if Foreign Marker SMS
+								IF @pType IN ('SMS_IOU_FOREIGN', 'SMS_IOURTN_FOREIGN')
+									INSERT INTO @dSunTbl (wRefRowID, wAgentCodeIn, wTel, wSendDateTime, wStatus, wLang, wAppsID, wAppsStatus, wAppReadStatus, wSendSMS, wSMSProvider, wOutputFlag)
+										SELECT TOP 1 @sdRefRowId, @sdAgentCodeIn, REPLACE(wValue, ' ', ''), @sdSendDateTime, @sdStatus, @sdLang, @sdAppsID, @sdAppsStatus
+											,@sdAppReadStatus, @sdSendSMS, (CASE WHEN @tSetInternal = 'Y' THEN 'INT' ELSE @sdSMSProvider END), @sdOutputFlag
+											FROM dbo.mSysTable WHERE wItemCode = 'FOREIGN_MANAGE_MARKER_SMS';
+							END
+
+							SET @pRoomId = CASE WHEN @pType IN ('SMS_ROLLDAILY','SMS_MONTHLYINT','SMS_IOUWARN') THEN 15
+												WHEN @pType = 'SMS_STORE' THEN 102
+												WHEN @pType LIKE 'SMS_OPERATE_%' THEN (CASE WHEN @pType = 'SMS_OPERATE_SETTLE_CU' OR @pType LIKE '%#INTRO%' THEN 31 ELSE 28 END)
+												WHEN @pType LIKE 'SMS_FOREIGN_%' THEN 22
+												ELSE @pRoomId END;
+
+							IF @pType = 'SMS_OPERATE_SETTLE_CU' OR (@pType LIKE 'SMS_OPERATE_%' AND @pType LIKE '%#INTRO%')
+								SET @pType = REPLACE(@pType, '#INTRO', '');
+
+							IF @pType IN ('SMS_BECOMESHAREHOLDER', 'SMS_CAPITAL_S','SMS_CAPITAL_C')
+								INSERT INTO @dSunTbl (wRefRowID, wAgentCodeIn, wTel, wSendDateTime, wStatus, wLang, wAppsID, wAppsStatus, wAppReadStatus, wSendSMS, wSMSProvider, wOutputFlag)
+									SELECT TOP 1 @sdRefRowId, @sdAgentCodeIn, REPLACE(wValue, ' ', ''), @sdSendDateTime, @sdStatus, @sdLang, @sdAppsID, @sdAppsStatus
+										,@sdAppReadStatus, @sdSendSMS, (CASE WHEN @tSetInternal = 'Y' THEN 'INT' ELSE @sdSMSProvider END), @sdOutputFlag
+										FROM dbo.mSysTable WHERE wItemCode = 'SHARE_CHANGE_MANAGE_SMS';
+										
+						END
+						UPDATE dbo.eSMS SET wRoomId = ISNULL(@pRoomId, wRoomId) WHERE dbo.eSMS.RowID = @sRowID
+					END
+
+					--INSERT eSMSDtl
+					IF @pType LIKE 'SMS_OPERATE_%'
+					BEGIN
+						--Tel
+						IF ISNULL(@sdTel,'') = ''
+						BEGIN
+							SELECT  @sdTel = '+'+ eus.wDialCode +'-'+ eus.wTel 
+								FROM dbo.eUsrSMSTel eus INNER JOIN 
+									dbo.mUsrSMSGroup mus ON mus.wSMSGrp = eus.wSMSGrp AND mus.wType = eus.wType 
+								WHERE wAgentCodeIn = @sdAgentCodeIn AND wSMSType = @pType;
+						END
+						EXEC [spa].[SetSMSDtl]
+						--(
+							@pRefRowID        = @sdRefRowId,
+							@pAgentCodeIn     = @sdAgentCodeIn,
+							@pTel             = @sdTel,
+							@pSendDateTime    = @sdSendDateTime,
+							@pStatus          = @sdStatus,
+							@pTranID          = NULL,
+							@pReportDateTime  = NULL,
+							@pDoneDateTime    = NULL,
+							@pLang            = @sdLang,
+							@pSeqNo           = NULL,
+							@pAppsID          = @sdAppsID,
+							@pAppsStatus      = @sdAppsStatus,
+							@pAppReadStatus   = @sdAppReadStatus,
+							@pSendSMS         = @sdSendSMS,
+							@pOutputFlag	  = @sdOutputFlag,
+							@pSMSProvider     = @sdSMSProvider,
+								
+							@pMainCompNo	  = @pMainCompNo,
+							@pResend		  = 'N',
+							@pErrCode		  = @pErrCode OUTPUT,
+							@pErrMsg		  = @pErrMsg OUTPUT;
+						--);
+					END
+					ELSE
+					BEGIN
+					--Remark By Thomas For Not Use Agent Tel
+						-- Send Sms one Tel by one Tel because of embeding Serial number to message content
+						--DECLARE curSignal CURSOR FOR 
+						--SELECT item FROM dbo.fnSplit(@sdTel, ',') WHERE item <> ''
+						--OPEN curSignal 
+						--FETCH NEXT FROM curSignal INTO @csItem
+						--WHILE @@FETCH_STATUS = 0 BEGIN
+						--	SET @sdTel = @csItem;
+						--	IF @pType LIKE '%SMS_BPLAY%'
+						--	BEGIN
+						--		IF @tSetInternal = 'Y' AND (SELECT COUNT(1) FROM dbo.mSMSManageTel WHERE wType = 'BPlay' AND wOutput = 'INT' AND wTel LIKE '%'+ @csItem +'%') > 0
+						--			SET @sdSMSProvider = 'INT';
+						--	END
+
+						--	IF ISNULL(@pAgentLevel, 0) <> 99
+						--		EXEC [spa].[SetSMSDtl]
+						--		--(
+						--			@pRefRowID        = @sdRefRowId,
+						--			@pAgentCodeIn     = @sdAgentCodeIn,
+						--			@pTel             = @csItem,
+						--			@pSendDateTime    = @sdSendDateTime,
+						--			@pStatus          = @sdStatus,
+						--			@pTranID          = NULL,
+						--			@pReportDateTime  = NULL,
+						--			@pDoneDateTime    = NULL,
+						--			@pLang            = @sdLang,
+						--			@pSeqNo           = NULL,
+						--			@pAppsID          = @sdAppsID,
+						--			@pAppsStatus      = @sdAppsStatus,
+						--			@pAppReadStatus   = @sdAppReadStatus,
+						--			@pSendSMS         = @sdSendSMS,
+						--			@pOutputFlag	  = @sdOutputFlag,
+						--			@pSMSProvider     = @sdSMSProvider,
+	
+						--			@pMainCompNo	  = @pMainCompNo,
+						--			@pErrCode		  = @pErrCode OUTPUT,
+						--			@pErrMsg		  = @pErrMsg OUTPUT;
+						--		--);
+
+    		--				FETCH NEXT FROM curSignal INTO @csItem
+						--END 
+						--CLOSE curSignal
+						--DEALLOCATE curSignal
+					---------------------------------------------------------------------------
+						
+						IF ((SELECT COUNT(*) FROM @dSmsTelDtlTbl WHERE  ISNULL(wAgentCodeIn,'') = '' OR wAgentCodeIn = @sdAgentCodeIn OR wAgentCodeIn = @cRecipient) > 0 ) BEGIN 
+							SELECT @sRecTelCount = COUNT(1), @sRuningTelIndex = 1 FROM @dSmsTelDtlTbl WHERE ISNULL(wAgentCodeIn,'') = '' OR  wAgentCodeIn = @sdAgentCodeIn OR wAgentCodeIn = @cRecipient;
+							WHILE @sRuningTelIndex <= @sRecTelCount BEGIN  
+								SELECT @sSMSDtlLang = a.wLang, @sSMSDtlTel = a.wTelNo, @sSMSGrp = a.wSMSGrp, @sIsIntApp = a.wIsIntApp, 
+										@sIsUOApp = a.wIsUOApp, @sIsUOSMS = a.wIsUOSMS, @sIsSunPeople = a.wIsSunPeople, @sIsSunPeopleID = a.wIsSunPeopleID FROM 
+									(SELECT ROW_NUMBER() OVER(ORDER BY wLang) AS wRowNum, wLang, wTelNo, wSMSGrp, wIsUOSMS, wIsUOApp, wIsIntApp, wIsSunPeople, wIsSunPeopleID 
+										FROM @dSmsTelDtlTbl WHERE  ISNULL(wAgentCodeIn,'') = '' OR  wAgentCodeIn = @sdAgentCodeIn OR wAgentCodeIn = @cRecipient) AS a 
+									WHERE a.wRowNum = @sRuningTelIndex;
+							
+								;WITH c AS (
+									SELECT REPLACE(@sSMSDtlTel, '+'+ CAST(wDialCode AS varchar(20)), '+'+ CAST(wDialCode AS varchar(20)) + '-') AS tel, CAST(wDialCode AS varchar(20)) AS dialcode
+										,ROW_NUMBER() OVER(ORDER BY wDialCode) AS wRowNum
+									FROM dbo.mCountry WHERE @sSMSDtlTel LIKE '%+'+ CAST(wDialCode AS varchar(10)) +'%'
+									UNION ALL
+									SELECT REPLACE(c.tel, '+'+ y.dialcode, '+'+ y.dialcode + '-') AS tel , c.dialcode, y.wRowNum 
+									FROM (SELECT CAST(wDialCode AS varchar(20)) AS dialcode, ROW_NUMBER() OVER(ORDER BY wDialCode) AS wRowNum  
+											FROM dbo.mCountry WHERE @sdTel LIKE '%+'+ CAST(wDialCode AS varchar(10)) +'%') AS y 
+											INNER JOIN c ON y.wRowNum = c.wRowNum -1
+									)
+								SELECT @sSMSDtlTel = REPLACE(REPLACE(tel, '--', '-'), ' ', '') FROM c WHERE LEN(tel) = (SELECT MAX(LEN(tel)) FROM c) GROUP BY tel;
+									DECLARE cuTelDtl CURSOR FOR 
+									SELECT item FROM dbo.fnSplit(@sSMSDtlTel, ',') WHERE item <> ''
+									OPEN cuTelDtl 
+									FETCH NEXT FROM cuTelDtl INTO @cSMSDtlItem
+									WHILE @@FETCH_STATUS = 0 BEGIN
+										SET @sSMSDtlTel = @cSMSDtlItem;
+										IF @pType LIKE '%SMS_BPLAY%' BEGIN
+												IF @tSetInternal = 'Y' AND (SELECT COUNT(1) FROM dbo.mSMSManageTel WHERE wType = 'BPlay' AND wOutput = 'INT' AND wTel LIKE '%'+ @cSMSDtlItem +'%') > 0 BEGIN
+													SET @sdSMSProvider = 'INT';
+												END
+										END
+
+										DECLARE @sUsrSMS_UOStatus varchar(1) = 'A'
+										DECLARE @sUsrAPP_UOStatus varchar(1) = 'A'
+										DECLARE @sIntAPP_SCStatus varchar(1) = 'A'
+										DECLARE @sSunPeople_Status varchar(1) = 'A'
+										DECLARE @sUsrSMS_SAStatus varchar(1) = 'A'
+										DECLARE @sSunPeopleID_Status varchar(1) = 'A'
+
+										IF ISNULL(@pAgentLevel, 0) <> 99 or @pSendType = 'CUST' BEGIN
+
+											SET @sdSMSProvider = ''
+
+											--- @sUsrSMS_UOStatus='Y' - Send SMS
+											SELECT 
+												@sUsrSMS_UOStatus = (CASE WHEN count(*) > 0 THEN euss.wStatus ELSE 'A' END)
+											FROM 
+												dbo.eUsrSMSGroupSet euss INNER JOIN dbo.mUsrSMSGroup mus ON mus.wSMSGrp = euss.wSMSGrp
+											WHERE 
+												mus.wType = 'AGENT'
+												AND euss.wAgentCodeIn = @sdAgentCodeIn
+												AND euss.wOutputType = 'SMS_UO'
+												AND mus.wSMSType = @pType
+											GROUP BY euss.wStatus
+
+											--- @sUsrAPP_UOStatus='Y' - Send UO APP
+											SELECT 
+												@sUsrAPP_UOStatus = (CASE WHEN count(*) > 0 THEN euss.wStatus ELSE 'A' END)
+											FROM 
+												dbo.eUsrSMSGroupSet euss INNER JOIN dbo.mUsrSMSGroup mus ON mus.wSMSGrp = euss.wSMSGrp
+											WHERE 
+												mus.wType = 'AGENT'
+												AND euss.wAgentCodeIn = @sdAgentCodeIn
+												AND euss.wOutputType = 'APP_UO'
+												AND mus.wSMSType = @pType
+											GROUP BY euss.wStatus
+																					
+											--- Send SMS	
+											IF @sUsrSMS_UOStatus != 'A' And @sUsrAPP_UOStatus != 'A' AND @pSendType = 'AGENT'
+												SET @sdSendSMS = 'N';
+
+											-- Special for this 華哥Tel No not recevice Rolling Cash SMS (20151219 marco)
+											IF @cSMSDtlItem like N'%852-96963300%' And @pType In ('SMS_ROLLING_CASH','SMS_ROLLING_CASH_RTN') BEGIN																							
+												SET @sdSendSMS = 'N';
+											END
+
+											-- Special for Cel test app, only send sunapps
+											IF @cSMSDtlItem like N'%853-62231122%' BEGIN
+												IF (SELECT TOP 1 wSeq FROM dbo.eUsrSMSTel eus WHERE eus.wAgentCodeIn = @sdAgentCodeIn AND wDialCode = '853' AND wTel = '62231122') = 50 BEGIN
+													SET @sdSendSMS = 'N';
+													SET @sUsrAPP_UOStatus = 'A';
+												END
+											END
+
+											IF @pStatus = 'R' BEGIN
+												SET @sdSendSMS = 'N';
+											END
+
+											--- Set AppsID
+											IF @sUsrAPP_UOStatus != 'A'
+												SET @sdAppsID = '';
+
+											--- Send SMS And Push UO App can select both											
+											SET @sdOutputFlag = (CASE WHEN @sUsrSMS_UOStatus = 'A' And @sUsrAPP_UOStatus = 'A' THEN '2'	-- SNS + Push App
+																	  WHEN @sUsrSMS_UOStatus = 'A' THEN '0'		-- SMS
+																	  WHEN @sUsrAPP_UOStatus = 'A' THEN '1'		-- Push App																	  
+																 ELSE '2' END)
+
+											------------------------
+												EXEC [spa].[SetSMSDtl]
+								--(
+												@pRefRowID        = @sdRefRowId,
+												@pAgentCodeIn     = @sdAgentCodeIn,
+												@pTel             = @cSMSDtlItem,
+												@pSendDateTime    = @sdSendDateTime,
+												@pStatus          = @sdStatus,
+												@pTranID          = NULL,
+												@pReportDateTime  = NULL,
+												@pDoneDateTime    = NULL,
+												@pLang            = @sSMSDtlLang,
+												@pSeqNo           = NULL,
+												@pAppsID          = @sdAppsID,
+												@pAppsStatus      = @sdAppsStatus,
+												@pAppReadStatus   = @sdAppReadStatus,
+												@pSendSMS         = @sdSendSMS,
+												@pOutputFlag	  = @sdOutputFlag,
+												@pSMSProvider     = @sdSMSProvider,
+	
+												@pMainCompNo	  = @pMainCompNo,
+												@pResend		  = 'N',
+												@pErrCode		  = @pErrCode OUTPUT,
+												@pErrMsg		  = @pErrMsg OUTPUT;
+														--);
+
+											--OP#5763 20161207
+											IF @sUsrAPP_UOStatus = 'A' AND @pSendType <> 'CUST' AND @pSendType <> 'MANUAL' AND (@pType NOT LIKE 'SMS_CRM_%') BEGIN
+												SET @sdSMSProvider = 'SUNSMS'
+												SET @sdSendSMS = 'Y';
+												EXEC [spa].[SetSMSDtl]
+												@pRefRowID        = @sdRefRowId,
+												@pAgentCodeIn     = @sdAgentCodeIn,
+												@pTel             = @cSMSDtlItem,
+												@pSendDateTime    = @sdSendDateTime,
+												@pStatus          = @sdStatus,
+												@pTranID          = NULL,
+												@pReportDateTime  = NULL,
+												@pDoneDateTime    = NULL,
+												@pLang            = @sSMSDtlLang,
+												@pSeqNo           = NULL,
+												@pAppsID          = @sdAppsID,
+												@pAppsStatus      = @sdAppsStatus,
+												@pAppReadStatus   = @sdAppReadStatus,
+												@pSendSMS         = @sdSendSMS,
+												@pOutputFlag	  = @sdOutputFlag,
+												@pSMSProvider     = @sdSMSProvider,
+	
+												@pMainCompNo	  = @pMainCompNo,
+												@pResend		  = 'N',
+												@pErrCode		  = @pErrCode OUTPUT,
+												@pErrMsg		  = @pErrMsg OUTPUT;
+											END
+										END
+										ELSE BEGIN
+											--- @sUsrSMS_UOStatus='Y' - Send SMS
+											SET @sUsrSMS_UOStatus = @sIsUOSMS
+											SET @sUsrAPP_UOStatus = @sIsUOApp
+											SET @sIntAPP_SCStatus = 'N'--@sIsIntApp  --OP#5914
+											SET @sSunPeople_Status = @sIsSunPeople
+											SET @sSunPeopleID_Status = @sIsSunPeopleID
+
+											--SELECT 
+											--	@sUsrSMS_UOStatus = euss.wStatus
+											--FROM 
+											--	dbo.eUsrSMSGroupSet euss 
+											--INNER JOIN dbo.mUsrSMSGroup mus ON mus.wSMSGrp = euss.wSMSGrp
+											--INNER JOIN dbo.eUsrSMSTel eus ON mus.wSMSGrp = eus.wSMSGrp AND eus.wType = mus.wType
+											--WHERE 
+											--	mus.wType = @pSendType
+											--	AND euss.wOutputType = 'SMS_UO'
+											--	AND mus.wSMSType = @pType
+											--	--AND @cSMSDtlItem LIKE N'%'+eus.wDialCode + '-'+eus.wTel+'%'
+											--	AND @cSMSDtlItem = '+' + eus.wDialCode + '-'+eus.wTel
+											--GROUP BY euss.wStatus
+
+											----- @sIntAPP_SCStatus='Y' - Send UO APP
+											--SELECT 
+											--	@sUsrAPP_UOStatus = euss.wStatus
+											--FROM 
+											--	dbo.eUsrSMSGroupSet euss 
+											--INNER JOIN dbo.mUsrSMSGroup mus ON mus.wSMSGrp = euss.wSMSGrp
+											--INNER JOIN dbo.eUsrSMSTel eus ON mus.wSMSGrp = eus.wSMSGrp AND eus.wType = mus.wType
+											--WHERE 
+											--	mus.wType = @pSendType
+											--	AND euss.wOutputType = 'APP_UO'
+											--	AND mus.wSMSType = @pType
+											--	--AND @cSMSDtlItem LIKE N'%'+eus.wDialCode + '-'+eus.wTel+'%'
+											--	AND @cSMSDtlItem = '+' + eus.wDialCode + '-'+eus.wTel
+											--GROUP BY euss.wStatus
+											
+											--SELECT 
+											--	@sIntAPP_SCStatus = euss.wStatus
+											--FROM 
+											--	dbo.eUsrSMSGroupSet euss 
+											--INNER JOIN dbo.mUsrSMSGroup mus ON mus.wSMSGrp = euss.wSMSGrp
+											--INNER JOIN dbo.eUsrSMSTel eus ON mus.wSMSGrp = eus.wSMSGrp AND eus.wType = mus.wType
+											--WHERE 
+											--	mus.wType = @pSendType
+											--	AND euss.wOutputType = 'APP_SC'
+											--	AND mus.wSMSType = @pType
+											--	--AND @cSMSDtlItem LIKE N'%'+eus.wDialCode + '-'+eus.wTel+'%'
+											--	AND @cSMSDtlItem = '+' + eus.wDialCode + '-'+eus.wTel
+											--GROUP BY euss.wStatus
+																					
+											--- Send SMS	
+											IF @sUsrSMS_UOStatus != 'A' And @sUsrAPP_UOStatus != 'A'
+												SET @sdSendSMS = 'N';
+
+											-- Special for this 華哥Tel No not recevice Rolling Cash SMS (20151219 marco)
+											IF @cSMSDtlItem like N'%852-96963300%' And @pType In ('SMS_ROLLING_CASH','SMS_ROLLING_CASH_RTN') BEGIN																							
+												SET @sdSendSMS = 'N';
+											END
+
+											IF @pStatus = 'R' BEGIN
+												SET @sdSendSMS = 'N';
+											END
+
+											--- Set AppsID
+											IF @sUsrAPP_UOStatus != 'A'
+												SET @sdAppsID = '';
+
+											--- Send SMS And Push UO App can select both											
+											SET @sdOutputFlag = (CASE WHEN @sUsrSMS_UOStatus = 'A' And @sUsrAPP_UOStatus = 'A' THEN '2'	-- SNS + Push App
+																	  WHEN @sUsrSMS_UOStatus = 'A' THEN '0'		-- SMS
+																	  WHEN @sUsrAPP_UOStatus = 'A' THEN '1'		-- Push App																	  
+																 ELSE '2' END)
+
+											------------------------
+											IF (ISNULL(@sSunPeople_Status,'') <> 'A' AND ISNULL(@sSunPeopleID_Status,'') <> 'A')
+											BEGIN
+												SET @sdSMSProvider = 'UO'
+													EXEC [spa].[SetSMSDtl]
+								--(
+													@pRefRowID        = @sdRefRowId,
+													@pAgentCodeIn     = @sdAgentCodeIn,
+													@pTel             = @cSMSDtlItem,
+													@pSendDateTime    = @sdSendDateTime,
+													@pStatus          = @sdStatus,
+													@pTranID          = NULL,
+													@pReportDateTime  = NULL,
+													@pDoneDateTime    = NULL,
+													@pLang            = @sSMSDtlLang,
+													@pSeqNo           = NULL,
+													@pAppsID          = @sdAppsID,
+													@pAppsStatus      = @sdAppsStatus,
+													@pAppReadStatus   = @sdAppReadStatus,
+													@pSendSMS         = @sdSendSMS,
+													@pOutputFlag	  = @sdOutputFlag,
+													@pSMSProvider     = @sdSMSProvider,
+	
+													@pMainCompNo	  = @pMainCompNo,
+													@pResend		  = 'N',
+													@pErrCode		  = @pErrCode OUTPUT,
+													@pErrMsg		  = @pErrMsg OUTPUT;
+											END
+														--);
+
+								--			IF @sIntAPP_SCStatus = 'A' BEGIN
+								--				SET @sdSMSProvider = 'INT'
+								--				SET @sdSendSMS = 'Y';
+								--				EXEC [spa].[SetSMSDtl]
+								----(
+								--				@pRefRowID        = @sdRefRowId,
+								--				@pAgentCodeIn     = @sdAgentCodeIn,
+								--				@pTel             = @cSMSDtlItem,
+								--				@pSendDateTime    = @sdSendDateTime,
+								--				@pStatus          = @sdStatus,
+								--				@pTranID          = NULL,
+								--				@pReportDateTime  = NULL,
+								--				@pDoneDateTime    = NULL,
+								--				@pLang            = @sSMSDtlLang,
+								--				@pSeqNo           = NULL,
+								--				@pAppsID          = @sdAppsID,
+								--				@pAppsStatus      = @sdAppsStatus,
+								--				@pAppReadStatus   = @sdAppReadStatus,
+								--				@pSendSMS         = @sdSendSMS,
+								--				@pOutputFlag	  = @sdOutputFlag,
+								--				@pSMSProvider     = @sdSMSProvider,
+	
+								--				@pMainCompNo	  = @pMainCompNo,
+								--				@pResend		  = 'N',
+								--				@pErrCode		  = @pErrCode OUTPUT,
+								--				@pErrMsg		  = @pErrMsg OUTPUT;
+								--			END
+											IF @sSunPeople_Status = 'A' BEGIN
+												SET @sdSMSProvider = 'SUNPPL'
+												SET @sdSendSMS = 'Y';
+												SET @cSMSDtlItem = REPLACE(REPLACE(@cSMSDtlItem, '-', ''), '+', '')
+												EXEC [spa].[SetSMSDtl]
+								--(
+												@pRefRowID        = @sdRefRowId,
+												@pAgentCodeIn     = @sdAgentCodeIn,
+												@pTel             = @cSMSDtlItem,
+												@pSendDateTime    = @sdSendDateTime,
+												@pStatus          = @sdStatus,
+												@pTranID          = NULL,
+												@pReportDateTime  = NULL,
+												@pDoneDateTime    = NULL,
+												@pLang            = @sSMSDtlLang,
+												@pSeqNo           = NULL,
+												@pAppsID          = @sdAppsID,
+												@pAppsStatus      = @sdAppsStatus,
+												@pAppReadStatus   = @sdAppReadStatus,
+												@pSendSMS         = @sdSendSMS,
+												@pOutputFlag	  = @sdOutputFlag,
+												@pSMSProvider     = @sdSMSProvider,
+	
+												@pMainCompNo	  = @pMainCompNo,
+												@pResend		  = 'N',
+												@pErrCode		  = @pErrCode OUTPUT,
+												@pErrMsg		  = @pErrMsg OUTPUT;
+											END
+											IF @sSunPeopleID_Status = 'A' BEGIN
+												SET @sdSMSProvider = 'SUNPPL_ID'
+												SET @sdSendSMS = 'Y';
+												SET @cSMSDtlItem = REPLACE(REPLACE(@cSMSDtlItem, '-', ''), '+', '')
+												EXEC [spa].[SetSMSDtl]
+								--(
+												@pRefRowID        = @sdRefRowId,
+												@pAgentCodeIn     = @sdAgentCodeIn,
+												@pTel             = @cSMSDtlItem,
+												@pSendDateTime    = @sdSendDateTime,
+												@pStatus          = @sdStatus,
+												@pTranID          = NULL,
+												@pReportDateTime  = NULL,
+												@pDoneDateTime    = NULL,
+												@pLang            = @sSMSDtlLang,
+												@pSeqNo           = NULL,
+												@pAppsID          = @sdAppsID,
+												@pAppsStatus      = @sdAppsStatus,
+												@pAppReadStatus   = @sdAppReadStatus,
+												@pSendSMS         = @sdSendSMS,
+												@pOutputFlag	  = @sdOutputFlag,
+												@pSMSProvider     = @sdSMSProvider,
+	
+												@pMainCompNo	  = @pMainCompNo,
+												@pResend		  = 'N',
+												@pErrCode		  = @pErrCode OUTPUT,
+												@pErrMsg		  = @pErrMsg OUTPUT;
+											END
+											--OP#5763 20161207
+											IF @sUsrAPP_UOStatus = 'A' BEGIN
+												SET @sdSMSProvider = 'SUNSMS'
+												SET @sdSendSMS = 'Y';
+												--EXEC [spa].[SetSMSDtl]
+												--@pRefRowID        = @sdRefRowId,
+												--@pAgentCodeIn     = @sdAgentCodeIn,
+												--@pTel             = @cSMSDtlItem,
+												--@pSendDateTime    = @sdSendDateTime,
+												--@pStatus          = @sdStatus,
+												--@pTranID          = NULL,
+												--@pReportDateTime  = NULL,
+												--@pDoneDateTime    = NULL,
+												--@pLang            = @sSMSDtlLang,
+												--@pSeqNo           = NULL,
+												--@pAppsID          = @sdAppsID,
+												--@pAppsStatus      = @sdAppsStatus,
+												--@pAppReadStatus   = @sdAppReadStatus,
+												--@pSendSMS         = @sdSendSMS,
+												--@pOutputFlag	  = @sdOutputFlag,
+												--@pSMSProvider     = @sdSMSProvider,
+	
+												--@pMainCompNo	  = @pMainCompNo,
+												--@pResend		  = 'N',
+												--@pErrCode		  = @pErrCode OUTPUT,
+												--@pErrMsg		  = @pErrMsg OUTPUT;
+											END
+										END
+										
+    									FETCH NEXT FROM cuTelDtl INTO @cSMSDtlItem
+									END 
+									CLOSE cuTelDtl
+									DEALLOCATE cuTelDtl
+
+								SET @sRuningTelIndex = @sRuningTelIndex + 1;
+							END
+							
+						END
+
+						DECLARE curSuncity CURSOR FOR 
+						SELECT wRefRowID, wAgentCodeIn, wTel, wSendDateTime, wStatus, wLang, wAppsID, wAppsStatus, wAppReadStatus, wSendSMS, wSMSProvider, wOutputFlag FROM @dSunTbl
+						OPEN curSuncity 
+						FETCH NEXT FROM curSuncity INTO @sdRefRowId, @sdAgentCodeIn, @sdTel, @sdSendDateTime, @sdStatus, @sdLang, @sdAppsID, @sdAppsStatus, @sdAppReadStatus, @sdSendSMS, @sdSMSProvider, @sdOutputFlag
+						WHILE @@FETCH_STATUS = 0 BEGIN
+						SET @sdLang = CASE WHEN isnull(@sdLang,'') = '' THEN 'HKG' ELSE @sdLang END;
+							EXEC [spa].[SetSMSDtl]
+							--(
+								@pRefRowID        = @sdRefRowId,
+								@pAgentCodeIn     = @sdAgentCodeIn,
+								@pTel             = @sdTel,
+								@pSendDateTime    = @sdSendDateTime,
+								@pStatus          = @sdStatus,
+								@pTranID          = NULL,
+								@pReportDateTime  = NULL,
+								@pDoneDateTime    = NULL,
+								@pLang            = @sdLang,
+								@pSeqNo           = NULL,
+								@pAppsID          = @sdAppsID,
+								@pAppsStatus      = @sdAppsStatus,
+								@pAppReadStatus   = @sdAppReadStatus,
+								@pSendSMS         = @sdSendSMS,
+								@pOutputFlag	  = @sdOutputFlag,
+								@pSMSProvider     = @sdSMSProvider,
+	
+								@pMainCompNo	  = @pMainCompNo,
+								@pResend		  = 'N',
+								@pErrCode		  = @pErrCode OUTPUT,
+								@pErrMsg		  = @pErrMsg OUTPUT;
+							--);
+
+    						FETCH NEXT FROM curSuncity INTO @sdRefRowId, @sdAgentCodeIn, @sdTel, @sdSendDateTime, @sdStatus, @sdLang, @sdAppsID, @sdAppsStatus, @sdAppReadStatus, @sdSendSMS, @sdSMSProvider, @sdOutputFlag
+						END 
+						CLOSE curSuncity
+						DEALLOCATE curSuncity
+
+					END
+    				FETCH NEXT FROM curSend INTO @cRecipient, @cRowId
+				END 
+				CLOSE curSend
+				DEALLOCATE curSend				
+			END
+
+			UPDATE dbo.eSMS SET wCompNo = ISNULL(@pCompNo, wCompNo), wSendGrp = ISNULL(@pSendGrp, wSendGrp), wMessage = ISNULL(@pMessage, wMessage), wType = ISNULL(@pType, wType)
+				,wLineGrp = ISNULL(@pLineGrp, wLineGrp), wStatus = ISNULL(@pStatus, wStatus), wUpdBy = ISNULL(@pUpdBy, wUpdBy)
+				,wRelatedAgentCodeIn = ISNULL(@pReAgentCodeIn, wRelatedAgentCodeIn), wRoomId = ISNULL(@pRoomId, wRoomId), wIsSentUpLvl = ISNULL(@pIsSentUpLvl, wIsSentUpLvl)
+				,wAgentLevel = ISNULL(@pAgentLevel, wAgentLevel), wReferRid = ISNULL(@pReferRid, wReferRid), wSendType = ISNULL(@pSendType, wSendType)			
+				WHERE RowID = @sRowID;
+
+			SET @sRuningIndex = @sRuningIndex + 1;
+		END
+
+		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
+	        COMMIT
+	    END
+	END TRY
+	BEGIN CATCH
+		DECLARE 
+	        @sErrorNum INT, 
+	        @sCatchErrorMessage NVARCHAR(4000), 
+	        @xstate INT,
+	        @sProcedureName VARCHAR(100),
+	        @sRtnCodeLog INT,
+	        @sErrMessageLog NVARCHAR(4000)
+	        
+		SELECT 
+	        @sErrorNum = ERROR_NUMBER(), 
+	        @sCatchErrorMessage = ERROR_MESSAGE(), 
+	        @xstate = XACT_STATE(), 
+	        @sProcedureName = OBJECT_NAME(@@PROCID)
+			
+	    IF ISNULL(@pErrCode, 0) = 0 BEGIN
+	        SET @pErrCode = 999;
+	    END
+	    SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+			
+	    IF @sBeginTranCount = 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
+			-- transaction created within this sp
+	        ROLLBACK;
+		END
+	        
+	    -- Write Log
+	  	EXEC spa.WriteErrorLog @pMainCompNo, @pMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT
+	END CATCH
+	
+	EXEC sp_xml_removedocument @sDocSmsHandle;
+	EXEC sp_xml_removedocument @sDocMsgHandle;
+	EXEC sp_xml_removedocument @sDocSmsTelDtlHandle;
+END
+
+GO

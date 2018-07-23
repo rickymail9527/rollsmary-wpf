@@ -1,0 +1,29 @@
+﻿--1.SP
+
+--RollsMary_Operate db
+RollsMary_Operate.spq.GetOpsTotalWinLossRollingByDate 
+RollsMary_Operate.spa.GenOpsTotalWinLossRollingByDate   
+RollsMary_Operate.spa.GenOpsTotalWinLossRollingByDateSMS  
+RollsMary_Operate.spa.GenOpsTotalWinLossRollingByShiftSMS 
+RollsMary_Operate.spa.SetQueProcs 
+RollsMary_Operate.spa.WriteApiLog 
+RollsMary_Operate.spa.SetProcessOpsTotalWinLossRollingByDateSMS 
+
+--RollsMary db
+RollsMary.apiGet.OP_GetOpsSettlePeriod_ByDateTime
+
+--2. Insert data to mSysTable
+
+--UAT的wValue為=bw55B, LIVE的話需要改wValue為=bw55A
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID', -- wItemCode - varchar(50)
+			 N'OPSMAN 營運總匯SMS To OpsMAN -GroupID', -- wDesc - nvarchar(100)
+			 N'=bw55B', -- wValue - nvarchar(3000)
+			 'SYS', -- wType - varchar(10)
+			 0, -- wCompNo - int
+			 0, -- wIsEditByUser - smallint
+			 ''  -- wLocationGrp - varchar(15)
+			 )
+END
