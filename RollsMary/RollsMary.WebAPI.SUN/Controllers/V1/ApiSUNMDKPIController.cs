@@ -1,12 +1,17 @@
-﻿using RollsMary.Share;
+﻿using Newtonsoft.Json;
+using RollsMary.Share;
 using RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext;
 using RollsMary.WebAPI.SUNMDKPI.Models;
+using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using System.Web.Http;
 using System.Web.Http.Results;
+
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNMDKPIController : ApiController {
@@ -15,12 +20,75 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //readonly db
         public string __cs_API = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
+        //Client RSA
+        private const string __clientRSAPublic = "<RSAKeyValue><Modulus>s61klONCfMHpPdDOV042OhNqwd8IAWQYiEKO5efWZRzIyNQ6i1Zf005+s31eUsHgMEPmi20REwWIrwfR9ZcQLoObgkHh4rw+Y4Vq69X29IYUDRoW+EQpDF/VbnuGECg8qaebmVgqQJ+tSeAjxOSsKPo/LycY/OyTRhJoMjXtgo0=</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>";
+        private const string __clientRSAPrivate = "<RSAKeyValue><Modulus>s61klONCfMHpPdDOV042OhNqwd8IAWQYiEKO5efWZRzIyNQ6i1Zf005+s31eUsHgMEPmi20REwWIrwfR9ZcQLoObgkHh4rw+Y4Vq69X29IYUDRoW+EQpDF/VbnuGECg8qaebmVgqQJ+tSeAjxOSsKPo/LycY/OyTRhJoMjXtgo0=</Modulus><Exponent>AQAB</Exponent><P>3omeRZOEJMEsVuhinoGcbaA2V+xTf0xX9eawXrl44SF3ZknOjUludoDw0abYlpcXP0Jpv7AOJM2mPf4cUUyGsw==</P><Q>zrHodQ3xU61lOXxNEXdJRvOgut2j0DJFXamgI9jAcIKeuSz52YMl9/H5B9J8nEJR7eY8ygJd/eccfh9iUCBxvw==</Q><DP>z4rnWho+9oxWTuNB/nQAsNjndc6I/ML1kfdI677sdoJgubwB8BDY/Zo5fj2t55wX6T6GI2kNd9N3xH82Z7gIMw==</DP><DQ>xQ9VApSCaja8dSwPBgHmOOD5cm7xSQNEouGfrc1u21WNIhrBMiEZR+TIei6xYwDPv7JsbmQHXJTE03H0d1QXXQ==</DQ><InverseQ>XzFRp5JTYN60l29ne+AbPR2GqDMt9GUkz2Cx1OtYWolK6MgF3JCogYIg2Tu/KGNK/ARYLI6mT5dVD0rn0rvDvQ==</InverseQ><D>GrV1tCQsJ/tzPnshkRzRNsTYI8WRnRNSCj9KmqZh2lnzBtd1dGz8hZ6veuLx+H9VYhdV1/f4h8lUzh/teAJipyee0PcD/roL1HwF1z8WiwFde6qOKcw04ZkDVTdCl/cCazvbrSuT7xrKQKf9Ael/GH/WD6zGKFO5vfA/3n3+tYk=</D></RSAKeyValue>";
+        //Server RSA
+        private const string __serverRSAPublic = "<RSAKeyValue><Modulus>xwqTfTZto7ntNQcm90D3Ckt6IxjimwuamULw84VFluI9f6jYvTb1Pzu4xt8BiohYz3Rf2D8R7n3fdfuyUA/bkXHBHzLMT8cqxuultxTq4uET2VU8oaQRdVgXCs1rlOw7l/Hm53ggKADiE9kf4wr5AzUUS5RxRVxrxdP1zFASccU=</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>";
+        private const string __serverRSAPrivate = "<RSAKeyValue><Modulus>xwqTfTZto7ntNQcm90D3Ckt6IxjimwuamULw84VFluI9f6jYvTb1Pzu4xt8BiohYz3Rf2D8R7n3fdfuyUA/bkXHBHzLMT8cqxuultxTq4uET2VU8oaQRdVgXCs1rlOw7l/Hm53ggKADiE9kf4wr5AzUUS5RxRVxrxdP1zFASccU=</Modulus><Exponent>AQAB</Exponent><P>2pPomHP16PNAMVcCIcXL8ha4WpIXqSujPz8TdLHX/w4VUZA+2JcKRxHSqfmAyYV+ePUKgjfx7yz8X0AE/3hiUw==</P><Q>6R5mbmf+Miz/WsW7mc1Vg3o1/+S09xIbgdaDNPzuM8Rbp7he8OnyMBMVXZGqao+8wKW5oUmxi+6PXG/6EOwIhw==</Q><DP>rsbekikHVYJMridYuRCkh6vLNgDjko4mNwiE0ibzBCuKuHGTDzWXLkT+IpQzevCXtLib8owxlIJwOunCFVV5qQ==</DP><DQ>HfJk0DwVwJZdO2j5X5msKZayhyv3P2IZHIXVFyKC6y2HZLVfpO04yoo5DWsgDE5ovgrMHPcdks9TpVlRM4lO0w==</DQ><InverseQ>QeL+W3/KQB8IrRl5IHgXKW8s/V32L6aCstaEabE5pezPkQ1y78lKuhU40NlPj91UcWiecXtA/s8y1WyVY8Zx4A==</InverseQ><D>EaOuTnp0XP4tN3Xazi7DtfXabSHXc0Yj/VEhaXN2J1kFejrMenhUY7Y3Oeipik1rEXeOxutP+4LMOviDZPUC0EjspyY9tuIYTMb6rJ5uWIXepFR1E9uy94uKZXCFWwyzdPCzlnQTRxh921RHicNRjHeM3aP0mLQPGBbumLH8CkE=</D></RSAKeyValue>";
+
         [HttpPost]
         public string GetVersion() {
             return "V1";
         }
 
+        //1.1 GenToken
+        [HttpPost]
+        public JsonResult<GenTokenRp> GenToken([FromBody]GenTokenRt pRt) {
+            GenTokenRp _rp = new GenTokenRp();
+            DateTime _rtDatetime = new DateTime(1990, 1, 1);
+            RSACryptoServiceProvider _rsa = new RSACryptoServiceProvider();
 
+            // sample cypher generation
+            //_rsa.FromXmlString(__serverRSAPublic);
+            //string _cypher = Convert.ToBase64String(_rsa.Encrypt(Encoding.Unicode.GetBytes(DateTime.UtcNow.ToString(Share.Global.Constants.ConstantString.STR_DATETIME)), true));
+
+            _rsa.FromXmlString(__serverRSAPrivate);
+            string _strRtDatetime = Encoding.Unicode.GetString(_rsa.Decrypt(Convert.FromBase64String(pRt.pSign), true));
+
+            try {
+                if (!DateTime.TryParse(_strRtDatetime, out _rtDatetime)) {
+                    throw new Exception("Invalid message");
+                }
+                if ((DateTime.UtcNow - _rtDatetime).TotalHours >= 1) {
+                    throw new Exception("Request timeout, over 1 hour.");
+                }
+
+                string _token = Guid.NewGuid().ToString();
+
+                _rsa.FromXmlString(__clientRSAPublic);
+                _rp.cypher_token = Convert.ToBase64String(_rsa.Encrypt(Encoding.Unicode.GetBytes(_token), true));
+
+                string _redisConnectionString = ConfigurationManager.AppSettings["RedisConn"].ToString();
+                ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(_redisConnectionString);
+                IDatabase _redisDB = _redis.GetDatabase(2);
+                string _redisKey = string.Format("KPIToken_{0}", _token);
+                _redisDB.StringSet(_redisKey, JsonConvert.SerializeObject(pRt), new TimeSpan(1, 0, 0));
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+            return Json(_rp);
+        }
+
+        private GenTokenRt GetTokenInfomation(string pToken) {
+            GenTokenRt _rtn = new GenTokenRt();
+            string _redisConnectionString = ConfigurationManager.AppSettings["RedisConn"].ToString();
+
+            ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(_redisConnectionString);
+            IDatabase _redisDB = _redis.GetDatabase(2);
+            string _redisKey = string.Format("KPIToken_{0}", pToken);
+            if (_redisDB.KeyExists(_redisKey)) {
+                _rtn = JsonConvert.DeserializeObject<GenTokenRt>(_redisDB.StringGet(_redisKey));
+            }
+
+            return _rtn;
+        }
 
         //1.2 GetAgentSummaryDetail
         [HttpPost]
@@ -64,9 +132,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return Json(_rp);
         }
-
-
-
 
         //1.3 出M,回M,全部
         [HttpPost]
@@ -154,7 +219,58 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
 
+        static public byte[] RSAEncrypt(byte[] DataToEncrypt, RSAParameters RSAKeyInfo, bool DoOAEPPadding) {
+            try {
+                byte[] encryptedData;
+                //Create a new instance of RSACryptoServiceProvider.
+                using (RSACryptoServiceProvider RSA = new RSACryptoServiceProvider()) {
 
+                    //Import the RSA Key information. This only needs
+                    //toinclude the public key information.
+                    RSA.ImportParameters(RSAKeyInfo);
+
+                    //Encrypt the passed byte array and specify OAEP padding.  
+                    //OAEP padding is only available on Microsoft Windows XP or
+                    //later.  
+                    encryptedData = RSA.Encrypt(DataToEncrypt, DoOAEPPadding);
+                }
+                return encryptedData;
+            }
+            //Catch and display a CryptographicException  
+            //to the console.
+            catch (CryptographicException e) {
+                Console.WriteLine(e.Message);
+
+                return null;
+            }
+
+        }
+
+        static public byte[] RSADecrypt(byte[] DataToDecrypt, RSAParameters RSAKeyInfo, bool DoOAEPPadding) {
+            try {
+                byte[] decryptedData;
+                //Create a new instance of RSACryptoServiceProvider.
+                using (RSACryptoServiceProvider RSA = new RSACryptoServiceProvider()) {
+                    //Import the RSA Key information. This needs
+                    //to include the private key information.
+                    RSA.ImportParameters(RSAKeyInfo);
+
+                    //Decrypt the passed byte array and specify OAEP padding.  
+                    //OAEP padding is only available on Microsoft Windows XP or
+                    //later.  
+                    decryptedData = RSA.Decrypt(DataToDecrypt, DoOAEPPadding);
+                }
+                return decryptedData;
+            }
+            //Catch and display a CryptographicException  
+            //to the console.
+            catch (CryptographicException e) {
+                Console.WriteLine(e.ToString());
+
+                return null;
+            }
+
+        }
 
 
     }

@@ -6,13 +6,25 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
     #region Request Models 
 
+    public class GenTokenRt {
+        // Datetime encrypted by server public key
+        // ie. decrpt by server private key
+        [JsonProperty(PropertyName = "sign")]
+        public string pSign { get; set; }
+
+        [JsonProperty(PropertyName = "usrId")]
+        public long? pUsrID { get; set; }
+
+        [JsonProperty(PropertyName = "yearMth")]
+        public string pYearMth { get; set; }
+    }
+
     public class GetAgentInLostRt {
         [JsonProperty(PropertyName = "usrId")]
         public long? pUsrID { get; set; }
 
         [JsonProperty(PropertyName = "yearMth")]
         public string pYearMth { get; set; }
-
     }
 
     public class GetAgentMarkerRt {
@@ -38,6 +50,13 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
     #endregion
 
     #region Response Models
+    public class GenTokenRp : SUNKPIApiResponseBase {
+        // guid encrypted by client public key
+        // ie. decrpt by client private key
+        [JsonProperty(PropertyName = "cypher_token")]
+        public string cypher_token { get; set; }
+    }
+
     public class GetAgentInLostRp : SUNKPIApiResponseBase {
         [JsonProperty(PropertyName = "InLost_In")]
         public List<GetAgentInLostDataModel> wLst_In { get; set; } //本月入場
