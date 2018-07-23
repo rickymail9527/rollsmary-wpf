@@ -674,4 +674,10 @@
       <Column Name="wSessionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SCM_GenTeleBetMonitoringSMS" Method="SCM_GenTeleBetMonitoringSMS">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
 </Database>

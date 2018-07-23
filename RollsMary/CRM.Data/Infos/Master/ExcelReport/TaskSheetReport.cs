@@ -9,7 +9,8 @@ namespace CRM.Data.Infos.Master {
         protected ExcelFile excel;
 
         public TaskSheetReport() {
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
             this.currDirectory = AppDomain.CurrentDomain.BaseDirectory;
             this.excel = new ExcelFile();
             this.excel.GroupMethodsAffectedCellsLimit = 50000;

@@ -592,6 +592,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 登入.
+        /// </summary>
+        public static string action_LOGIN_type {
+            get {
+                return ResourceManager.GetString("action_LOGIN_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 市場部系統.
         /// </summary>
         public static string action_MDDETAIL_type {
@@ -606,6 +615,15 @@ namespace RollsMary.Share.Resources {
         public static string action_MDEDIT_type {
             get {
                 return ResourceManager.GetString("action_MDEDIT_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 接觸.
+        /// </summary>
+        public static string action_MEETUP_type {
+            get {
+                return ResourceManager.GetString("action_MEETUP_type", resourceCulture);
             }
         }
         
@@ -655,11 +673,29 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 開場/完場.
+        /// </summary>
+        public static string action_OPENREQ_type {
+            get {
+                return ResourceManager.GetString("action_OPENREQ_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 換更.
         /// </summary>
         public static string action_OPERATESHIFTCUT_type {
             get {
                 return ResourceManager.GetString("action_OPERATESHIFTCUT_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 跟單.
+        /// </summary>
+        public static string action_PLACE_type {
+            get {
+                return ResourceManager.GetString("action_PLACE_type", resourceCulture);
             }
         }
         
@@ -8548,7 +8584,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ipad本金備註.
+        ///   Looks up a localized string similar to iPad本金備註.
         /// </summary>
         public static string global_txtIpadCapitalRemark {
             get {
@@ -8566,7 +8602,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ipad離枱備註.
+        ///   Looks up a localized string similar to iPad離枱備註.
         /// </summary>
         public static string global_txtIpadLeaveRemark {
             get {
@@ -8575,7 +8611,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to IPAD內部備註.
+        ///   Looks up a localized string similar to iPad內部備註.
         /// </summary>
         public static string global_txtIpadRemark {
             get {
@@ -8584,7 +8620,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ipad狀態.
+        ///   Looks up a localized string similar to iPad狀態.
         /// </summary>
         public static string global_txtIpadStatus {
             get {
@@ -8602,7 +8638,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ipad輸贏數(萬).
+        ///   Looks up a localized string similar to iPad輸贏數(萬).
         /// </summary>
         public static string global_txtIpadWinLoss10k {
             get {
@@ -30320,6 +30356,15 @@ namespace RollsMary.Share.Resources {
         public static string txtGroupByComM {
             get {
                 return ResourceManager.GetString("txtGroupByComM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 以M現金，本地現金出碼及數類 分類.
+        /// </summary>
+        public static string txtGroupByComM_DICJ {
+            get {
+                return ResourceManager.GetString("txtGroupByComM_DICJ", resourceCulture);
             }
         }
         
@@ -61856,6 +61901,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 綜合借貸.
+        /// </summary>
+        public static string typeMarkerDtlV2_DICJ_Core {
+            get {
+                return ResourceManager.GetString("typeMarkerDtlV2_DICJ_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 綜合借貸-海外.
         /// </summary>
         public static string typeMarkerDtlV2_F_Core {
@@ -62896,6 +62950,15 @@ namespace RollsMary.Share.Resources {
         public static string typePIERLST_Core {
             get {
                 return ResourceManager.GetString("typePIERLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PitPad.
+        /// </summary>
+        public static string typePITPAD_ROOT_Core {
+            get {
+                return ResourceManager.GetString("typePITPAD_ROOT_Core", resourceCulture);
             }
         }
         
