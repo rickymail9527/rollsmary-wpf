@@ -28220,9 +28220,9 @@
   <data name="typeROLLINGOPENPLACERPT_Report" xml:space="preserve">
     <value>開戶地點轉碼報表</value>
   </data>
-  <data name="msgRptNeedCompNo" xml:space="preserve">
-    <value>必須選擇公司</value> 
- </data>
+  <data name="msgRptNeedShareGrp" xml:space="preserve">
+    <value>必須選擇戶口組</value> 
+  </data>
   <data name="txtGroupByComM_DICJ" xml:space="preserve">
     <value>以M現金，本地現金出碼及數類 分類</value>
   </data>
