@@ -23189,13 +23189,13 @@
     <value>申請豁免</value>
   </data>
   <data name="global_txtIpadStatus" xml:space="preserve">
-    <value>Ipad狀態</value>
+    <value>iPad狀態</value>
   </data>
   <data name="global_txtIpadCapitalRemark" xml:space="preserve">
-    <value>Ipad本金備註</value>
+    <value>iPad本金備註</value>
   </data>
   <data name="global_txtIpadLeaveRemark" xml:space="preserve">
-    <value>Ipad離枱備註</value>
+    <value>iPad離枱備註</value>
   </data>
   <data name="action_Copy_type" xml:space="preserve">
     <value>複製</value>
@@ -23204,7 +23204,7 @@
     <value>IPAD離場時間</value>
   </data>
   <data name="global_txtIpadRemark" xml:space="preserve">
-    <value>IPAD內部備註</value>
+    <value>iPad內部備註</value>
   </data>
   <data name="global_txtIpadWinLoss" xml:space="preserve">
     <value>IPAD輸贏數</value>
@@ -24269,7 +24269,7 @@
     <value>[市場部系統]新代理跟進</value>
   </data>
   <data name="global_txtIpadWinLoss10k" xml:space="preserve">
-    <value>Ipad輸贏數(萬)</value>
+    <value>iPad輸贏數(萬)</value>
   </data>
   <data name="txtxFailedTofind" xml:space="preserve">
     <value>查詢不到</value>
@@ -28222,5 +28222,26 @@
   </data>
   <data name="msgRptNeedCompNo" xml:space="preserve">
     <value>必須選擇公司</value> 
+ </data>
+  <data name="txtGroupByComM_DICJ" xml:space="preserve">
+    <value>以M現金，本地現金出碼及數類 分類</value>
+  </data>
+  <data name="typeMarkerDtlV2_DICJ_Core" xml:space="preserve">
+    <value>綜合借貸</value>
+  </data>
+  <data name="typePITPAD_ROOT_Core" xml:space="preserve">
+    <value>PitPad</value>
+  </data>
+  <data name="action_LOGIN_type" xml:space="preserve">
+    <value>登入</value>
+  </data>
+  <data name="action_PLACE_type" xml:space="preserve">
+    <value>跟單</value>
+  </data>
+  <data name="action_MEETUP_type" xml:space="preserve">
+    <value>接觸</value>
+  </data>
+  <data name="action_OPENREQ_type" xml:space="preserve">
+    <value>開場/完場</value>
   </data>
 </root>

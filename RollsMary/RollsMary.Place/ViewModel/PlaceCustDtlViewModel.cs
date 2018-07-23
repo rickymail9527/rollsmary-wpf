@@ -646,6 +646,12 @@ namespace RollsMary.Place.ViewModel {
             set { Set(() => IpadLeaveRemark, ref __IpadLeaveRemark, value); }
         }
 
+        private string __IpadRemark = "";
+        public string IpadRemark {
+            get { return __IpadRemark; }
+            set { Set(() => IpadRemark, ref __IpadRemark, value); }
+        }
+
         private string __operateType = "";
         public string OperateType {
             get { return __operateType; }
@@ -1346,6 +1352,8 @@ namespace RollsMary.Place.ViewModel {
                     //CapitalRemark = __capitalRemarkStr;
                     LeaveRemark = CustWinLossData.wLeaveRemark ?? "";
                     IpadLeaveRemark = CustWinLossData.wIpadLeaveRemark ?? "";
+                    IpadRemark = CustWinLossData.wIpadRemark ?? "";
+
                     //if (__capitalRemarkStr == string.Empty) __capitalRemarkStr = tbCapitalRemark.Text ?? "";
                     CapitalPrefix = (CustWinLossData.wOperateType == null) ? ""
                         : (CustWinLossData.wOperateType == "EXOP") ? EXPO_PREFIX
@@ -1504,13 +1512,14 @@ namespace RollsMary.Place.ViewModel {
                 CustWinLossData.wLeaveRemark = LeaveRemark;
                 CustWinLossData.wIpadCapitalRemark = CapitalPrefix + IpadCapitalRemark;
                 CustWinLossData.wIpadLeaveRemark = IpadLeaveRemark;
+                CustWinLossData.wIpadRemark = IpadRemark;
 
             } else if (pParam.bActionType.HasFlag(ActionType.UPDATE)) {
                 CustWinLossData.wCapitalRemark = CapitalPrefix + CapitalRemark;
                 CustWinLossData.wLeaveRemark = LeaveRemark;
                 CustWinLossData.wIpadCapitalRemark = CapitalPrefix + IpadCapitalRemark;
                 CustWinLossData.wIpadLeaveRemark = IpadLeaveRemark;
-
+                CustWinLossData.wIpadRemark = IpadRemark;
             }
 
             if (CustWinLossData.wStartTime == CustWinLossData.wRealStartTime)

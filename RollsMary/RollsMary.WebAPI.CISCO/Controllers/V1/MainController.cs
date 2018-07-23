@@ -182,7 +182,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                 _rslt.code = "50001";
                                 _rslt.msg = "Invalid PIN";
 
-                                SetPushData(model, _tr, _dc);
+                                SetPushData(model, _tr, _dc, ref _code);
 
                                 return Json(_rslt);
                             }
@@ -192,7 +192,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                             _rslt.code = "50001";
                             _rslt.msg = "Invalid Agent";
 
-                            SetPushData(model, _tr, _dc);
+                            SetPushData(model, _tr, _dc, ref _code);
 
                             return Json(_rslt);
                         }
@@ -210,7 +210,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                 _rslt.code = "50002";
                                 _rslt.msg = "Data Error: PIN decryption failed";
 
-                                SetPushData(model, _tr, _dc);
+                                SetPushData(model, _tr, _dc, ref _code);
                                 return Json(_rslt);
                             }
                         }
@@ -221,7 +221,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                             _rslt.code = "50001";
                             _rslt.msg = "PIN cannot be null or empty";
 
-                            SetPushData(model, _tr, _dc);
+                            SetPushData(model, _tr, _dc, ref _code);
                             return Json(_rslt);
                         }
 
@@ -232,7 +232,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                             _rslt.code = "50001";
                             _rslt.msg = "PIN should be 4 to 6 number";
 
-                            SetPushData(model, _tr, _dc);
+                            SetPushData(model, _tr, _dc, ref _code);
                             return Json(_rslt);
                         }
 
@@ -265,7 +265,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                 _rslt.code = "70001";
                                 _rslt.msg = "Cannot save PIN";
 
-                                SetPushData(model, _tr, _dc);
+                                SetPushData(model, _tr, _dc, ref _code);
                                 return Json(_rslt);
                             }
                         } else {
@@ -274,7 +274,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                             _rslt.code = "50001";
                             _rslt.msg = "Invalid Agent";
 
-                            SetPushData(model, _tr, _dc);
+                            SetPushData(model, _tr, _dc, ref _code);
                             return Json(_rslt);
                         }
                     } else if (model.status == "0008") {
@@ -312,7 +312,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                 _rslt.code = "50001";
                                 _rslt.msg = "Invalid PIN";
 
-                                SetPushData(model, _tr, _dc);
+                                SetPushData(model, _tr, _dc, ref _code);
 
                                 return Json(_rslt);
                             }
@@ -322,7 +322,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                             _rslt.code = "50001";
                             _rslt.msg = "Invalid Agent";
 
-                            SetPushData(model, _tr, _dc);
+                            SetPushData(model, _tr, _dc, ref _code);
 
                             return Json(_rslt);
                         }
@@ -340,7 +340,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                 _rslt.code = "50002";
                                 _rslt.msg = "Data Error: PIN decryption failed";
 
-                                SetPushData(model, _tr, _dc);
+                                SetPushData(model, _tr, _dc, ref _code);
                                 return Json(_rslt);
                             }
                         }
@@ -351,7 +351,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                             _rslt.code = "50001";
                             _rslt.msg = "PIN cannot be null or empty";
 
-                            SetPushData(model, _tr, _dc);
+                            SetPushData(model, _tr, _dc, ref _code);
                             return Json(_rslt);
                         }
 
@@ -362,7 +362,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                             _rslt.code = "50001";
                             _rslt.msg = "PIN should be 6 to 10 number";
 
-                            SetPushData(model, _tr, _dc);
+                            SetPushData(model, _tr, _dc, ref _code);
                             return Json(_rslt);
                         }
 
@@ -395,7 +395,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                                 _rslt.code = "70001";
                                 _rslt.msg = "Cannot save PIN";
 
-                                SetPushData(model, _tr, _dc);
+                                SetPushData(model, _tr, _dc, ref _code);
                                 return Json(_rslt);
                             }
                         } else {
@@ -404,13 +404,13 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                             _rslt.code = "50001";
                             _rslt.msg = "Invalid Agent";
 
-                            SetPushData(model, _tr, _dc);
+                            SetPushData(model, _tr, _dc, ref _code);
                             return Json(_rslt);
                         }
                     }
 
                     //Set ePushData
-                    SetPushData(model, _tr, _dc);
+                    SetPushData(model, _tr, _dc, ref _code);
 
                     _rslt.code = (_code ?? 0).ToString();
                     _rslt.msg = _msg ?? "";
@@ -460,7 +460,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
 
 
 
-        private void SetPushData(UpdateStatusModel model, GetTelRequestResult pTelRequest, CoreDataContext pDc) {
+        private void SetPushData(UpdateStatusModel model, GetTelRequestResult pTelRequest, CoreDataContext pDc, ref int? pErrCode) {
             XElement _XML = null;
             string _XMLStr = "";
 
@@ -477,12 +477,11 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
 
             _XMLStr = Transform.ToXML(_lst).InnerXml;
             _XML = XElement.Parse(_XMLStr);
-
-            int? _code = -1;
+            
             string _msg = "";
             long? _rsltRID = -1;
 
-            pDc.SetPushData(_XML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
+            pDc.SetPushData(_XML, 'I', 0, "", ref pErrCode, ref _msg, ref _rsltRID);
         }
 
         [ActionName("get_caller_info")]
