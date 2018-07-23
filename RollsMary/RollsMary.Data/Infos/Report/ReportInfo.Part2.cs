@@ -782,6 +782,18 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public GetRptAccQueFormDataV2Result GetRptAccQueFormV2(string pAgentCodeIn) {
+            try {
+                GetRptAccQueFormDataV2Result _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptAccQueFormDataV2(pAgentCodeIn, 2, "", "", "", "", "").FirstOrDefault();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
         //GetRptExpTranDtlResult
         public List<GetRptExpTranDtlResult> GetRptExpTranDtl(DateTime? pFromDate, DateTime? pToDate, string pAgentCodeIn, string pLineGrp) {
@@ -825,6 +837,19 @@ namespace RollsMary.Data.Infos {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRptAccQueFormDataByDate(pFromDate, pToDate, pVersion, _XMLCompNo, pLineGrp, pQ1Ans, pQ2Ans, pQ3Ans, pQ4Ans, pQ5Ans).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptAccQueFormDataByDateV2Result> GetRptAccQueFormByDateV2(DateTime? pFromDate, DateTime? pToDate, int? pVersion, string pCompNo, string pLineGrp, string pQ1Ans, string pQ2Ans, string pQ3Ans, string pQ4Ans, string pQ5Ans) {
+            try {
+                List<GetRptAccQueFormDataByDateV2Result> _return = null;
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptAccQueFormDataByDateV2(pFromDate, pToDate, pVersion, _XMLCompNo, pLineGrp, pQ1Ans, pQ2Ans, pQ3Ans, pQ4Ans, pQ5Ans).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
