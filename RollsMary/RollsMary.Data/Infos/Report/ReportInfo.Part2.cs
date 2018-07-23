@@ -1890,6 +1890,20 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //2018-07-19 OP#19665, 開戶地點轉碼報表
+        public List<GetRptRollingSummaryByCompNoResult> GetRptRollingSummaryByCompNo(string pCompNo, string pLineGrp) {
+            try {
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+
+                List<GetRptRollingSummaryByCompNoResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptRollingSummaryByCompNo(_XMLCompNo, pLineGrp).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
         public List<GetUsr_ByRowIDResult> GetUsr_ByRowID(long? pUsrRid) {
             try {
                 List<GetUsr_ByRowIDResult> _return = null;
@@ -1912,6 +1926,5 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-
     }
 }

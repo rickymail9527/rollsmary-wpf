@@ -1,0 +1,17 @@
+﻿1.[spq].[GetRptRollingSummaryByCompNo]
+
+2.INSERT DATA INTO dbo.mFunction AND [dbo].[mParam]
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd = 'ROLLINGOPENPLACERPT')
+BEGIN
+	INSERT INTO dbo.mFunction(wFunctionCd, wParentCd, wNamespace, wActionType, wStatus, wDllName, wSort, wChkStaffCard, wChkActionCode, wChkAuthStaffCard, wChkAuthActionCode, wChkIVR, wIsKeepLog, wReqAgentLock, wDesc)
+	SELECT 'ROLLINGOPENPLACERPT','ROLLINGRPT','RollsMary.Report.View.ReportSummaryView','EXPORT','A','RollsMary.Report.dll',1,'Y','N','N','N','N','Y','N',NULL  UNION ALL
+	SELECT 'ROLLINGOPENPLACERPT','ROLLINGRPT','RollsMary.Report.View.ReportSummaryView','REPORT','A','RollsMary.Report.dll',6,'N','N','N','N','N','Y','N',NULL
+END
+
+
+IF NOT EXISTS(SELECT 1 FROM [dbo].[mParam] WHERE wFunctionCd = 'ROLLINGOPENPLACERPT')
+BEGIN
+     INSERT INTO [dbo].[mParam](wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption, wSort)
+     SELECT 'ROLLINGOPENPLACERPT','pCompanies={0}','global_txtComp','MLISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.CompanyByOpenPlaceLst',NULL,'N','公司','N',NULL
+END
