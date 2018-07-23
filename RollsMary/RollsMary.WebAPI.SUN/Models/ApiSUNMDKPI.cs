@@ -9,14 +9,8 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
     public class GenTokenRt {
         // Datetime encrypted by server public key
         // ie. decrpt by server private key
-        [JsonProperty(PropertyName = "sign")]
-        public string pSign { get; set; }
-
-        [JsonProperty(PropertyName = "usrId")]
-        public long? pUsrID { get; set; }
-
-        [JsonProperty(PropertyName = "yearMth")]
-        public string pYearMth { get; set; }
+        [JsonProperty(PropertyName = "cypher")]
+        public string pCypher { get; set; }
     }
 
     public class GetAgentInLostRt {
@@ -257,11 +251,19 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
     }
 
+    public class KPIRequestContent {
+        //Required fields
+        [JsonProperty(PropertyName = "requestDt")]
+        public DateTime pRequestDt { get; set; }
+        [JsonProperty(PropertyName = "usrId")]
+        public long pUsrID { get; set; }
+        [JsonProperty(PropertyName = "yearMth")]
+        public string pYearMth { get; set; }
 
-
-
-
-
+        //Optional Field for future
+        [JsonProperty(PropertyName = "ip")]
+        public string pIp { get; set; }
+    }
     #endregion
 
 }

@@ -40,17 +40,22 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             RSACryptoServiceProvider _rsa = new RSACryptoServiceProvider();
 
             // sample cypher generation
+            // ** Becareful that the plain text cannot longer than 128 bytes for RSA, therefore use csv format rather than json
             //_rsa.FromXmlString(__serverRSAPublic);
-            //string _cypher = Convert.ToBase64String(_rsa.Encrypt(Encoding.Unicode.GetBytes(DateTime.UtcNow.ToString(Share.Global.Constants.ConstantString.STR_DATETIME)), true));
-
-            _rsa.FromXmlString(__serverRSAPrivate);
-            string _strRtDatetime = Encoding.Unicode.GetString(_rsa.Decrypt(Convert.FromBase64String(pRt.pSign), true));
+            //pRt.pCypher = Convert.ToBase64String(_rsa.Encrypt(Encoding.UTF8.GetBytes("2018-12-05 16:16:16,123456789123456789,201806,"), true));
 
             try {
-                if (!DateTime.TryParse(_strRtDatetime, out _rtDatetime)) {
-                    throw new Exception("Invalid message");
-                }
-                if ((DateTime.UtcNow - _rtDatetime).TotalHours >= 1) {
+                _rsa.FromXmlString(__serverRSAPrivate);
+                string _requestParamStr = Encoding.UTF8.GetString(_rsa.Decrypt(Convert.FromBase64String(pRt.pCypher), true));
+                string[] _requestParamAry = _requestParamStr.Split(',');
+                KPIRequestContent _KPIRequest = new KPIRequestContent() {
+                    pRequestDt = DateTime.Parse(_requestParamAry[0]),
+                    pUsrID = long.Parse(_requestParamAry[1]),
+                    pYearMth = _requestParamAry[2],
+                    pIp = _requestParamAry[3]
+                };
+
+                if ((DateTime.UtcNow - _KPIRequest.pRequestDt).TotalHours >= 1) {
                     throw new Exception("Request timeout, over 1 hour.");
                 }
 
@@ -63,7 +68,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(_redisConnectionString);
                 IDatabase _redisDB = _redis.GetDatabase(2);
                 string _redisKey = string.Format("KPIToken_{0}", _token);
-                _redisDB.StringSet(_redisKey, JsonConvert.SerializeObject(pRt), new TimeSpan(1, 0, 0));
+                _redisDB.StringSet(_redisKey, JsonConvert.SerializeObject(_KPIRequest), new TimeSpan(1, 0, 0));
+
+                //Test Get Token Info back
+                //KPIRequestContent _testRtn = GetTokenInfomation(_token);
 
                 _rp.wCode = 0;
                 _rp.wSuccess = true;
@@ -76,15 +84,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
-        private GenTokenRt GetTokenInfomation(string pToken) {
-            GenTokenRt _rtn = new GenTokenRt();
+        private KPIRequestContent GetTokenInfomation(string pToken) {
+            KPIRequestContent _rtn = new KPIRequestContent();
             string _redisConnectionString = ConfigurationManager.AppSettings["RedisConn"].ToString();
 
             ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(_redisConnectionString);
             IDatabase _redisDB = _redis.GetDatabase(2);
             string _redisKey = string.Format("KPIToken_{0}", pToken);
             if (_redisDB.KeyExists(_redisKey)) {
-                _rtn = JsonConvert.DeserializeObject<GenTokenRt>(_redisDB.StringGet(_redisKey));
+                _rtn = JsonConvert.DeserializeObject<KPIRequestContent>(_redisDB.StringGet(_redisKey));
             }
 
             return _rtn;
