@@ -28259,4 +28259,10 @@
   <data name="txtDICJ" xml:space="preserve">
     <value>(DICJ)</value>
   </data>
+  <data name="txtGroupByComM_DICJ" xml:space="preserve">
+    <value>以M現金，本地現金出碼及數類 分類</value>
+  </data>
+  <data name="typeMarkerDtlV2_DICJ_Core" xml:space="preserve">
+    <value>綜合借貸</value>
+  </data>
 </root>

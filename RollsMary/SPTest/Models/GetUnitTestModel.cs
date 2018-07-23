@@ -8,6 +8,7 @@ namespace SPTest.Models {
         public long wParamRID { get; set; }
         public string wVersion { get; set; }
         public string wDBName { get; set; }
+        public string wConnectionString { get; set; }
         public string wSPName { get; set; }
         public string wParams { get; set; }
         public DateTime? wStartTime { get; set; }
@@ -17,5 +18,6 @@ namespace SPTest.Models {
         public Char? wStatus { get; set; }
         public string wRemark { get; set; }
         public Task task { get; set; }
+        public char tbl { get; set; }
     }
 }

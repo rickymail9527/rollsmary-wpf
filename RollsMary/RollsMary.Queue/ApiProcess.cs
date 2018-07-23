@@ -78,6 +78,8 @@ namespace RollsMary.Queue {
                 CallApi_Lucky_Draw(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.SMS_OPSMAN) {
                 CallApi_OpsMan(pData, ref _isFind);
+            } else if (pData.wQueueType == QueueType.SMS_V2ARTICLE) {
+                CallApi_V2Article(pData, ref _isFind);
             }
 
             //如果沒找到，再從所有的function 找.
@@ -110,10 +112,10 @@ namespace RollsMary.Queue {
             string pCompNo = "";
 
             //2018-07-11 OP#20440,READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS这个wProcsType要不斷call，真正完成的時候才AddQueProcsDone
-            if (pData.wProcsType != "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS") { 
+            if (pData.wProcsType != "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS") {
                 QueueInfo.AddQueProcsDone(pData.RowID);
             }
-            
+
             //有一些先要執行成功才sp才算OK的，並且ProcessQueProcs不處理其它內容，e.g.Get Report，
             //為了避免下面的執行有錯，還Update Status，所以ProcessQueProcs放到後面才執行
             string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS", "TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS", "TELEBET_WALLET_CUST_FUND_OUT_SMS", "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS" };
@@ -858,7 +860,7 @@ namespace RollsMary.Queue {
                 case "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS":
                     string _isBeginSMS = string.Empty;
                     ProcessReadyTo_OpsTotalWinLossRollingByDateSMS(pData.RowID, ref _isBeginSMS);
-                    if(_isBeginSMS == "Y") {
+                    if (_isBeginSMS == "Y") {
                         QueueInfo.AddQueProcsDone(pData.RowID);//這裡才算真正的完成，才Add進去
                     }
                     break;
@@ -1179,6 +1181,13 @@ namespace RollsMary.Queue {
             if (pData.wSrc == "MARY") {
                 pIsFind = true;
                 ProcessOpsManSMS(pData);
+            }
+        }
+
+        private void CallApi_V2Article(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wSrc == "MARY") {
+                pIsFind = true;
+                ProcessV2ArticleSMS(pData);
             }
         }
     }

@@ -1251,13 +1251,6 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
-        public bool IsNotDICJ {
-            get {
-                return !LoginInfo.wIsDICJ;
-            }
-            set { }
-        }
-
         #endregion getters and setters
 
         #region public functions
@@ -3574,6 +3567,8 @@ namespace RollsMary.Core.ViewModel {
                 SysInfo.UcCompany.RemoveAll(q => q.wCompNo == 95 || q.wLocation != "macau");
                 SysInfo.UcCompany.Where(q => q.wCompNo != 0).Select(q => { q.wCurrCodeAvailable = "HKD"; return q; }).ToList();
                 SysInfo.vwCountry.RemoveAll(q => q.wLocation != "macau");
+                SysInfo.RollCombo.RemoveAll(q => q.wCurrCode != "HKD");
+                SysInfo.mLookup.RemoveAll(q => q.wType == "MCHIP" && q.wCode != "HKD");
             }
         }
 
