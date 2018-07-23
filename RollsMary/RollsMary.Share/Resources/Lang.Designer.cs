@@ -13192,15 +13192,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 必須選擇公司.
-        /// </summary>
-        public static string msgRptNeedCompNo {
-            get {
-                return ResourceManager.GetString("msgRptNeedCompNo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 客人必須填寫.
         /// </summary>
         public static string msgRptNeedCustomerName {
@@ -13215,6 +13206,15 @@ namespace RollsMary.Share.Resources {
         public static string msgRptNeedDate {
             get {
                 return ResourceManager.GetString("msgRptNeedDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 必須選擇戶口組.
+        /// </summary>
+        public static string msgRptNeedShareGrp {
+            get {
+                return ResourceManager.GetString("msgRptNeedShareGrp", resourceCulture);
             }
         }
         
