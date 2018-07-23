@@ -143,6 +143,7 @@
     <Compile Include="Global\OptionLst\AgentIdentityDtlV2Lst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\BFItemGrpTypeLst.cs" />
     <Compile Include="Global\OptionLst\CRMContactTranStatusOpt.cs" />
     <Compile Include="Global\OptionLst\InstantDownLvOptLst.cs" />
     <Compile Include="Global\OptionLst\InstantSettleTypeOptLst.cs" />
@@ -177,6 +178,7 @@
     <Compile Include="Global\OptionLst\RoleTargetTypeLst.cs" />
     <Compile Include="Global\OptionLst\SpecialAgentCagegoryOptLst.cs" />
     <Compile Include="Global\OptionLst\SettleInstantCardTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\SpecialDiscountAgentCagegoryOptLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletActionTypeLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletCapitalTypeLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletStatusLst.cs" />

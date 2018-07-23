@@ -423,14 +423,14 @@ namespace RollsMary.Data.Infos {
 
         //GetMarkerReturnTypeLstResult
         public List<GetRptMarkerReturnTypeLstResult> GetMarkerReturnTypeList(string pAgentCodeIn, string pShowSubLevel, string pCompNo, string pCageCodeIn, DateTime? pFDate, DateTime? pTDate, string pRefNo,
-                                 string pReturnType, string pUseCurDateTimeFilter, string pLineGrp, string pType, string pMarkerType, DateTime pSettleDate, string pIOUSource, string pLang) {
+                                 string pReturnType, string pUseCurDateTimeFilter, string pLineGrp, string pType, string pMarkerType, DateTime pSettleDate, string pIOUSource, string pLang, string pIncludeNonSettle) {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
 
                 List<GetRptMarkerReturnTypeLstResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptMarkerReturnTypeLst(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pFDate, pTDate, pRefNo, pReturnType, pUseCurDateTimeFilter, pLineGrp, pType, pMarkerType, pSettleDate, pIOUSource, pLang).ToList();
+                    _return = _db.GetRptMarkerReturnTypeLst(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pFDate, pTDate, pRefNo, pReturnType, pUseCurDateTimeFilter, pLineGrp, pType, pMarkerType, pSettleDate, pIOUSource, pLang, pIncludeNonSettle).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -1890,6 +1890,20 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //2018-07-19 OP#19665, 開戶地點轉碼報表
+        public List<GetRptRollingSummaryByCompNoResult> GetRptRollingSummaryByCompNo(string pCompNo, string pLineGrp) {
+            try {
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+
+                List<GetRptRollingSummaryByCompNoResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptRollingSummaryByCompNo(_XMLCompNo, pLineGrp).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
         public List<GetUsr_ByRowIDResult> GetUsr_ByRowID(long? pUsrRid) {
             try {
                 List<GetUsr_ByRowIDResult> _return = null;
@@ -1912,6 +1926,5 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-
     }
 }
