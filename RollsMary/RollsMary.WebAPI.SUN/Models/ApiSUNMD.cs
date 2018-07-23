@@ -554,6 +554,10 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "performanceFlag")]
         public string wPerformanceFlag { get; set; }
+
+        [JsonProperty(PropertyName = "usrId")]
+        public long wUsrID { get; set; }
+
     }
     #endregion
 
@@ -2087,11 +2091,20 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     public class GetCurActiveRollTranDataModelV2_Location {
 
+        [JsonProperty(PropertyName = "customerName")]
+        public string wCustomerName { get; set; }
+
+        [JsonProperty(PropertyName = "customerIdentityName")]
+        public string wCustomerIdentityName { get; set; }
+
         [JsonProperty(PropertyName = "tableName")]
         public string wTableCName { get; set; }
 
         [JsonProperty(PropertyName = "position")]
         public string wSeatID { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public string wStatus { get; set; }
 
 
 

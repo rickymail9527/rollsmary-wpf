@@ -1841,5 +1841,52 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<GetRptMDWinLossInfo_AchieveChartResult> GetRptMDWinLossInfo_AchieveChart(string pAgentCodeIn, string pYearMth, string pShowSubLevel) {
+            try {
+                List<GetRptMDWinLossInfo_AchieveChartResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDWinLossInfo_AchieveChart(pAgentCodeIn, pYearMth, pShowSubLevel).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetSysTable_ByItemCodeResult> GetSysTable_ByItemCode(string pItemCode) {
+            try {
+                List<GetSysTable_ByItemCodeResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetSysTable_ByItemCode(pItemCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetUsr_ByRowIDResult> GetUsr_ByRowID(long? pUsrRid) {
+            try {
+                List<GetUsr_ByRowIDResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetUsr_ByRowID(pUsrRid ?? 0).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetFollowTeamMember_ByAgentCodeInResult> GetFollowTeamMember_ByAgentCodeIn(string pAgentCodeIn, string pDeptCode) {
+            try {
+                List<GetFollowTeamMember_ByAgentCodeInResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetFollowTeamMember_ByAgentCodeIn(pAgentCodeIn, pDeptCode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

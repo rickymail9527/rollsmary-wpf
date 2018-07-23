@@ -69,7 +69,7 @@ namespace RollsMary.Share.CRM.Controls {
             set { this.SetValue(SelectedDateProperty, value); }
         }
         public static readonly DependencyProperty SelectedDateProperty = DependencyProperty.Register(
-            "SelectedDate", typeof(DateTime?), typeof(Calendar), new FrameworkPropertyMetadata(DateTime.Now, (sender, e) => {
+            "SelectedDate", typeof(DateTime?), typeof(Calendar), new FrameworkPropertyMetadata((sender, e) => {
                 var _calendar = sender as Calendar;
                 if (_calendar?.Items != null) {
                     _calendar.SelectedItem = _calendar.Items.FirstOrDefault(item => item.Date == (DateTime?)e.NewValue);

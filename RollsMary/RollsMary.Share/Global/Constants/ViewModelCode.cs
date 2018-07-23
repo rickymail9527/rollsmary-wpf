@@ -197,6 +197,8 @@
         public const string CUSTWINLOSSTABLESTAFF = "CUSTWINLOSSTABLESTAFF";
 
         public const string EVOUCHERLST = "EVOUCHERLST";
+
+        public const string AGENT_SUMMARY_DICJ = "AGENT_SUMMARY_DICJ";
         //Master
 
         public const string AGENTCATEGORYLST = "AGENTCATEGORYLST";
@@ -259,6 +261,7 @@
         public const string SPECIALAGENTCATEGORYDTL = "SPECIALAGENTCATEGORYDTL";
         public const string SPECIALAGENTCATEGORYLST = "SPECIALAGENTCATEGORYLST";
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
+        public const string COMPANYGPS = "COMPANYGPS";
 
         //User Control
         public const string USRDTL = "USRDTL";
@@ -413,6 +416,9 @@
 
         public const string GROUP_MARKER_INFO = "GROUP_MARKER_INFO";
 
+        public const string CHIPTRAN_B_LST_DICJ = "CHIPTRAN_B_LST_DICJ";
+        public const string CHIPTRAN_I_LST_DICJ = "CHIPTRAN_I_LST_DICJ";
+
         //MARKER
         public const string CREDITLST = "CREDITLST";
 
@@ -458,6 +464,8 @@
         public const string PRINTPREVIEWPENALTYRTNRECEIPT = "PRINTPREVIEWPENALTYRTNRECEIPT";
         public const string PRINTPREVIEWSPECIALMARKER = "PRINTPREVIEWSPECIALMARKER";
         public const string IOUPENALTYSTATUS = "IOUPENALTYSTATUS";
+
+        public const string MARKERDTLV2_DICJ = "MARKERDTLV2_DICJ";
 
         //Other
         public const string REMITTANCETRANLST = "REMITTANCETRANLST";
@@ -564,6 +572,7 @@
         public const string SETTLEINSTANTCARDSETLST = "SETTLEINSTANTCARDSETLST";
         public const string POPUPCUSTOMER = "POPUPCUSTOMER";
         public const string SETTLEOUTLINEITEMSETLST = "SETTLEOUTLINEITEMSETLST";
+        public const string SETTLETRANCOMPLEXLST_DICJ = "SETTLETRANCOMPLEXLST_DICJ";
         //SMSENQUIRY
         //SMS查詢-add
         public const string SMSENQUIRY = "SMSENQUIRY";
@@ -1052,6 +1061,7 @@
         public const string MDAGENTINFO = "MDAGENTINFO";
         public const string RETURNMCOMMISSIONSETTING = "RETURNMCOMMISSIONSETTING";
         public const string RETURNMCOMMISSIONSETTING_USR = "RETURNMCOMMISSIONSETTING_USR";
+        public const string KPIRETURNMCOMMISSIONSETTING = "KPIRETURNMCOMMISSIONSETTING";
 
         //Contact Tran
         public const string CRM_CONTACTTRANLST = "CRM_CONTACTTRANLST";

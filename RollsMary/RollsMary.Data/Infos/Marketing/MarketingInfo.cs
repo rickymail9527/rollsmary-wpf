@@ -1614,7 +1614,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
-                    _rtnLst = _dc.GetUsrFilter(rt.pName, rt.pTeamRid,rt.pDeptRID).ToList();
+                    _rtnLst = _dc.GetUsrFilter(rt.pName, rt.pTeamRid, rt.pDeptRID).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;
@@ -1642,7 +1642,7 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
-       
+
         public List<SetSpecifyDinnerResult> SetSpecifyDinner(SetSpecifyDinnerRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetSpecifyDinnerResult> _rtnLst = null;
             try {
@@ -1662,6 +1662,50 @@ namespace RollsMary.Data.Infos.Marketing {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetSpecifyDinner", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<GetKPIReturnMCommSetResult> GetKPIReturnMCommSet(GetKPIReturnMCommSetRt pRt, ref string pMsg) {
+            List<GetKPIReturnMCommSetResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetKPIReturnMCommSet(pRt.pYearMth, pRt.pRole).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetKPIReturnMCommSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetKPIReturnMCommSetResult> SetKPIReturnMCommSet(SetKPIReturnMCommSetRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetKPIReturnMCommSetResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+
+                    string _pXMLStr = Transform.ToXML<GetKPIReturnMCommSetResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    foreach (GetKPIReturnMCommSetResult data in pRt.pData) {
+                        data.wYearMth = data.YearMth_Year + data.YearMth_Month;
+                    }
+                    _rtnLst = _dc.SetKPIReturnMCommSet(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetKPIReturnMCommSet", _ex);
                 throw new Exception(_ex.Message);
             }
 
