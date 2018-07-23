@@ -1533,7 +1533,7 @@ namespace RollsMary.Report.ViewModel {
                                 }
                             }
                             if (__crtFunCd == "ROLLINGOPENPLACERPT" && string.IsNullOrWhiteSpace(_selectedValue)) {
-                                throw new CustomException(DialogType.Error, Lang.msgRptNeedCompNo);
+                                throw new CustomException(DialogType.Error, Lang.msgRptNeedShareGrp);
                             }
                             _value = string.Format(_item.wParamName, _selectedValue);
                             break;

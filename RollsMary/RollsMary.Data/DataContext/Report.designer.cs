@@ -3078,11 +3078,11 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetRptMDWinLossInfo_AchieveChartResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptRollingSummaryByCompNo")]
-		public ISingleResult<GetRptRollingSummaryByCompNoResult> GetRptRollingSummaryByCompNo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pCompNoXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.GetRptRollingSummaryByShareGrp")]
+		public ISingleResult<GetRptRollingSummaryByShareGrpResult> GetRptRollingSummaryByShareGrp([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pShareGrpStr)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNoXML, pLineGrp);
-			return ((ISingleResult<GetRptRollingSummaryByCompNoResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pShareGrpStr);
+			return ((ISingleResult<GetRptRollingSummaryByShareGrpResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -169086,30 +169086,32 @@ namespace RollsMary.Data.DataContext.ReportContext
 		}
 	}
 	
-	public partial class GetRptRollingSummaryByCompNoResult
+	public partial class GetRptRollingSummaryByShareGrpResult
 	{
 		
 		private System.Nullable<int> _wCompNo;
 		
 		private string _wCompName;
 		
+		private string _wShareGrp;
+		
 		private string _wAgentCodeIn;
 		
 		private string _wAgentCode_Display;
 		
-		private string _wAgentCName;
+		private string _wCName;
 		
 		private string _wCurrCode;
 		
-		private string _wType;
+		private string _wShowType;
 		
-		private decimal _wRolling;
+		private System.Nullable<decimal> _wTotRoll;
 		
-		private decimal _wSettleRolling;
+		private System.Nullable<decimal> _wTotRoll_Instant;
 		
-		private System.Nullable<decimal> _wAfterSettleRolling;
+		private System.Nullable<decimal> _wTotRoll_AfterInstant;
 		
-		public GetRptRollingSummaryByCompNoResult()
+		public GetRptRollingSummaryByShareGrpResult()
 		{
 		}
 		
@@ -169129,7 +169131,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompName", DbType="NVarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompName", DbType="NVarChar(10)")]
 		public string wCompName
 		{
 			get
@@ -169145,7 +169147,23 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShareGrp", DbType="NVarChar(10)")]
+		public string wShareGrp
+		{
+			get
+			{
+				return this._wShareGrp;
+			}
+			set
+			{
+				if ((this._wShareGrp != value))
+				{
+					this._wShareGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="NVarChar(14)")]
 		public string wAgentCodeIn
 		{
 			get
@@ -169177,23 +169195,23 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
-		public string wAgentCName
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
 		{
 			get
 			{
-				return this._wAgentCName;
+				return this._wCName;
 			}
 			set
 			{
-				if ((this._wAgentCName != value))
+				if ((this._wCName != value))
 				{
-					this._wAgentCName = value;
+					this._wCName = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
 		public string wCurrCode
 		{
 			get
@@ -169209,66 +169227,66 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(1)")]
-		public string wType
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShowType", DbType="VarChar(10)")]
+		public string wShowType
 		{
 			get
 			{
-				return this._wType;
+				return this._wShowType;
 			}
 			set
 			{
-				if ((this._wType != value))
+				if ((this._wShowType != value))
 				{
-					this._wType = value;
+					this._wShowType = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRolling", DbType="Decimal(22,4) NOT NULL")]
-		public decimal wRolling
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotRoll", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotRoll
 		{
 			get
 			{
-				return this._wRolling;
+				return this._wTotRoll;
 			}
 			set
 			{
-				if ((this._wRolling != value))
+				if ((this._wTotRoll != value))
 				{
-					this._wRolling = value;
+					this._wTotRoll = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSettleRolling", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wSettleRolling
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotRoll_Instant", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotRoll_Instant
 		{
 			get
 			{
-				return this._wSettleRolling;
+				return this._wTotRoll_Instant;
 			}
 			set
 			{
-				if ((this._wSettleRolling != value))
+				if ((this._wTotRoll_Instant != value))
 				{
-					this._wSettleRolling = value;
+					this._wTotRoll_Instant = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAfterSettleRolling", DbType="Decimal(23,4)")]
-		public System.Nullable<decimal> wAfterSettleRolling
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotRoll_AfterInstant", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTotRoll_AfterInstant
 		{
 			get
 			{
-				return this._wAfterSettleRolling;
+				return this._wTotRoll_AfterInstant;
 			}
 			set
 			{
-				if ((this._wAfterSettleRolling != value))
+				if ((this._wTotRoll_AfterInstant != value))
 				{
-					this._wAfterSettleRolling = value;
+					this._wTotRoll_AfterInstant = value;
 				}
 			}
 		}

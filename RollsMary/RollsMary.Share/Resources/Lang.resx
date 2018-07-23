@@ -28220,7 +28220,7 @@
   <data name="typeROLLINGOPENPLACERPT_Report" xml:space="preserve">
     <value>開戶地點轉碼報表</value>
   </data>
-  <data name="msgRptNeedCompNo" xml:space="preserve">
-    <value>必須選擇公司</value> 
+  <data name="msgRptNeedShareGrp" xml:space="preserve">
+    <value>必須選擇戶口組</value> 
   </data>
 </root>
