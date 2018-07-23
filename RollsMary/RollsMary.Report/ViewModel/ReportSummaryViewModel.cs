@@ -1070,6 +1070,7 @@ namespace RollsMary.Report.ViewModel {
                     if (_rp.msg == "OK") {
                         if (_rp.mLst != null && _rp.mLst.Any()) {
                             __paramList = _rp.mLst.ToList();
+                            SetDICJ(pFunctionCd, __paramList);
                             IsSelected = true;
                             foreach (var _item in __paramList) {
                                 ParamType _tmpType = Utils.ParseEnum<ParamType>(_item.wParamType);
@@ -1182,7 +1183,7 @@ namespace RollsMary.Report.ViewModel {
                                                     IsShowAllLocation = _showUcCompanyAllLocFilter,
                                                     IsShowCurrCode = _showUcCompanyCurrCodeFilter,
                                                     IsShowChipCode = _showUcCompanyAdvFilter,
-                                                    IsShowChipType = _showUcCompanyAdvFilter,
+                                                    IsShowChipType = LoginInfo.wIsDICJ ? false : _showUcCompanyAdvFilter,
                                                     IsShowPlayType = _showUcCompanyAdvFilter,
                                                     IsShowDoubleIdentity = _showUcCompanyAdvFilter
                                                 };
@@ -1918,6 +1919,31 @@ namespace RollsMary.Report.ViewModel {
             InsertCheckBoxs.Clear();
             InsertDates.Clear();
             InsertUcDateTimePeriodList.Clear();
+        }
+
+        private void SetDICJ(string pFunctionCd, List<GetParamListResult> pLst) {
+            if (LoginInfo.wIsDICJ) {
+                switch (pFunctionCd) {
+                    case "ROLLING1RPT":
+                        if (pLst != null) {
+                            pLst.RemoveAll(q => q.wParamName == "pShowTour={0}" ||
+                                        q.wParamName == "pRtnCur={0}" ||
+                                        q.wParamName == "pIsCompAcc={0}" ||
+                                        q.wParamName == "pIsSCMTelB={0}" ||
+                                        q.wParamName == "pIsSpecialCashAcc={0}" ||
+                                        q.wParamName == "pIsSpecialMAcc={0}" ||
+                                        q.wParamName == "pIsSpecAppMAcc={0}" ||
+                                        q.wParamName == "pIsEasyBet={0}");
+                            pLst.Where(q => q.wParamName == "pGroupByMType={0}").Select(q => { q.wLabelName = q.wLabelName + "_DICJ"; return q; }).ToList();
+                        }
+                        break;
+                    case "ROLLING2RPT":
+                        if (pLst != null) {
+                            pLst.RemoveAll(q => q.wParamName == "pShowTour={0}");
+                        }
+                        break;
+                }
+            }
         }
         #endregion private functions
 
