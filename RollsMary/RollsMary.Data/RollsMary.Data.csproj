@@ -866,6 +866,7 @@
     <Compile Include="Infos\Report\RollingReport\ExRptRollingDaily.cs" />
     <Compile Include="Infos\Report\RollingReport\ExRptRollingListDtl.cs" />
     <Compile Include="Infos\Report\RollingReport\ExRptRollingListDtlV2.cs" />
+    <Compile Include="Infos\Report\RollingReport\ExRptRollingOpenPlace.cs" />
     <Compile Include="Infos\Report\RollingReport\ExRptRollingShare.cs" />
     <Compile Include="Infos\Report\RoveReport\RptBatchRoveReport.cs" />
     <Compile Include="Infos\Report\RoveReport\RptRoveReport.cs" />
